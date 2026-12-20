@@ -46,6 +46,20 @@ export const games: readonly Game[] = [
     socialImage: "/social/tic-tac-toe.jpg",
   },
   {
+    slug: "ludo",
+    title: "Ludo",
+    category: "Strategy",
+    description:
+      "Roll, race and capture tokens in a colorful four-way board game against three computer opponents.",
+    instructions:
+      "You control red. Roll a six to leave the yard, then move one token by the number rolled. A six gives you another roll, but three consecutive sixes forfeit the third roll. Capture opponents on unprotected squares to send them back to the yard, avoid opposing blockades, and roll the exact number to reach home. The first player to bring all four tokens home wins.",
+    players: [1],
+    artwork: { src: "/social/ludo.jpg" },
+    accent: "#ffa4b8",
+    addedAt: "2026-12-20",
+    socialImage: "/social/ludo.jpg",
+  },
+  {
     slug: "image-puzzle",
     title: "Image Puzzle",
     category: "Puzzle",
