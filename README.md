@@ -1,7 +1,36 @@
-<img src="https://user-images.githubusercontent.com/41794735/140662448-d1808aba-1edb-4f11-8036-c4e5db7bf801.png" />
-<h2>
-  <span>Japps</span>
-  <img src="https://user-images.githubusercontent.com/41794735/140662248-b995e8d1-5f04-4e2d-9b9e-a85cd3965943.png" align="right"/>
-</h2>
-<h4>Applications and games built using JavaScript.</h4>
-Link: https://japps.almir.info/
+# Japps
+
+A colorful, free browser arcade built with Next.js, TypeScript, Tailwind CSS and shadcn/ui. Play 2048, Tic-Tac-Toe and Image Puzzle instantly.
+
+## Development
+
+Requires Node.js 22 or newer.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000.
+
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
+
+## Add a game
+
+1. Add metadata to `src/lib/games.ts`. Use an optimized cover image via `artwork: { src: "/covers/my-game.webp" }` for new games.
+2. Build the game's browser-only logic and UI in `src/features/games/<slug>/`.
+3. Add `src/app/games/<slug>/page.tsx` with its metadata, shared GamePage layout and game component.
+4. Keep assets in `public/`, optimized for web delivery. Use the shared sound hook and shadcn components where appropriate.
+
+Each game is statically pre-rendered and its interactive code is loaded by its own route. Catalog links disable eager game-route prefetching. Games work with browser memory or local storage. There are no APIs, databases, accounts, or background services.
+
+Deploy on Vercel's free plan using the Next.js preset. Follow the deployment constraints in [AGENTS.md](AGENTS.md).
+
+## Design inspiration
+
+The original Japps visual system combines the bright game art and dark arcade atmosphere explored in [Retro Dark Themed Classic Gaming Website](https://dribbble.com/shots/25982508-Retro-Dark-Themed-Classic-Gaming-Website), [Pixel Picnic](https://dribbble.com/designsucks/shots), and [Vanta](https://dribbble.com/shots/27728322-Gaming-Brand-Dashboard-Design-Vanta).
