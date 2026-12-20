@@ -1,34 +1,185 @@
-.numbers-banner { color: #ffdc8d; border: 1px solid #f7c96760; background: #f7c96717; }
-.numbers-board { --gap: 9px; position: relative; width: min(100%, 415px); aspect-ratio: 1; padding: var(--gap); background: #30233e; border: 1px solid #69516c; border-radius: 19px; box-shadow: 0 7px 0 #110c1d; touch-action: none; user-select: none; }
-.numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); width: 100%; height: 100%; gap: var(--gap); }
-.numbers-grid > span { background: #493851; border-radius: 9px; box-shadow: inset 0 2px #21182c63; }
-.numbers-tiles { position: absolute; inset: var(--gap); --tile-size: calc((100% - var(--gap) * 3) / 4); }
-.number-tile { position: absolute; width: var(--tile-size); height: var(--tile-size); top: calc(var(--row) * (var(--tile-size) + var(--gap))); left: calc(var(--column) * (var(--tile-size) + var(--gap))); transition: left .12s ease-out, top .12s ease-out; }
-.number-face { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 9px; color: #291d3c; background: #f7c967; box-shadow: inset 0 -5px #00000020; font-size: clamp(16px, 5.6vw, 33px); font-weight: 900; letter-spacing: -.055em; }
-.tile-appeared { animation: tile-pop .22s cubic-bezier(.15,.7,.3,1.2) both; }
-.value-2 { background: #f6e1fc; }
-.value-4 { background: #dcc4fb; }
-.value-8 { background: #a8e4ff; }
-.value-16 { background: #82ecc8; }
-.value-32 { background: #c8f76d; }
-.value-64 { background: #ffdf7c; }
-.value-128 { background: #ffbc78; }
-.value-256 { background: #ff8b9c; }
-.value-512 { background: #ef83cc; }
-.value-1024 { background: #a690ff; color: #1f153e; font-size: clamp(14px, 4.7vw, 27px); }
-.value-2048 { background: #f8dc67; color: #36241e; font-size: clamp(14px, 4.7vw, 27px); box-shadow: inset 0 -5px #00000020, 0 0 12px #f8dc6760; }
-.number-overlay { position: absolute; inset: 0; background: #20162bf0; z-index: 1; border-radius: inherit; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; text-align: center; color: #ffdc8d; animation: overlay-in .25s ease-out; }
-.number-overlay h2 { font-size: 34px; font-weight: 850; letter-spacing: -.04em; }
-.number-overlay p { color: #e5d5f2; }
-.direction-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.direction-pad [data-slot="button"] { height: 49px; border-radius: 10px; background: #393047; color: #f7dd9a; box-shadow: 0 3px 0 #15101e; border-color: #51435e; }
-.direction-pad [data-slot="button"]:hover { background: #51415f; }
-.direction-up { grid-column: 2; grid-row: 1; }
-.direction-left { grid-column: 1; grid-row: 2; }
-.direction-down { grid-column: 2; grid-row: 2; }
-.direction-right { grid-column: 3; grid-row: 2; }
-@keyframes tile-pop { from { transform: scale(.65); opacity: .2; } to { transform: scale(1); opacity: 1; } }
-@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
-@media (max-width: 660px) { .numbers-board { --gap: 7px; } }
+.numbers-banner {
+  color: #ffdc8d;
+  border: 1px solid #f7c96760;
+  background: #f7c96717;
+}
+.numbers-board {
+  --gap: 9px;
+  position: relative;
+  width: min(100%, 415px);
+  aspect-ratio: 1;
+  padding: var(--gap);
+  background: #30233e;
+  border: 1px solid #69516c;
+  border-radius: 19px;
+  box-shadow: 0 7px 0 #110c1d;
+  touch-action: none;
+  user-select: none;
+}
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  width: 100%;
+  height: 100%;
+  gap: var(--gap);
+}
+.numbers-grid > span {
+  background: #493851;
+  border-radius: 9px;
+  box-shadow: inset 0 2px #21182c63;
+}
+.numbers-tiles {
+  position: absolute;
+  inset: var(--gap);
+  --tile-size: calc((100% - var(--gap) * 3) / 4);
+}
+.number-tile {
+  position: absolute;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  top: calc(var(--row) * (var(--tile-size) + var(--gap)));
+  left: calc(var(--column) * (var(--tile-size) + var(--gap)));
+  transition:
+    left 0.12s ease-out,
+    top 0.12s ease-out;
+}
+.number-face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  color: #291d3c;
+  background: #f7c967;
+  box-shadow: inset 0 -5px #00000020;
+  font-size: clamp(16px, 5.6vw, 33px);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+}
+.tile-appeared {
+  animation: tile-pop 0.22s cubic-bezier(0.15, 0.7, 0.3, 1.2) both;
+}
+.value-2 {
+  background: #f6e1fc;
+}
+.value-4 {
+  background: #dcc4fb;
+}
+.value-8 {
+  background: #a8e4ff;
+}
+.value-16 {
+  background: #82ecc8;
+}
+.value-32 {
+  background: #c8f76d;
+}
+.value-64 {
+  background: #ffdf7c;
+}
+.value-128 {
+  background: #ffbc78;
+}
+.value-256 {
+  background: #ff8b9c;
+}
+.value-512 {
+  background: #ef83cc;
+}
+.value-1024 {
+  background: #a690ff;
+  color: #1f153e;
+  font-size: clamp(14px, 4.7vw, 27px);
+}
+.value-2048 {
+  background: #f8dc67;
+  color: #36241e;
+  font-size: clamp(14px, 4.7vw, 27px);
+  box-shadow:
+    inset 0 -5px #00000020,
+    0 0 12px #f8dc6760;
+}
+.number-overlay {
+  position: absolute;
+  inset: 0;
+  background: #20162bf0;
+  z-index: 1;
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  color: #ffdc8d;
+  animation: overlay-in 0.25s ease-out;
+}
+.number-overlay h2 {
+  font-size: 34px;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+.number-overlay p {
+  color: #e5d5f2;
+}
+.direction-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.direction-pad [data-slot="button"] {
+  height: 49px;
+  border-radius: 10px;
+  background: #393047;
+  color: #f7dd9a;
+  box-shadow: 0 3px 0 #15101e;
+  border-color: #51435e;
+}
+.direction-pad [data-slot="button"]:hover {
+  background: #51415f;
+}
+.direction-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+.direction-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.direction-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+.direction-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+@keyframes tile-pop {
+  from {
+    transform: scale(0.65);
+    opacity: 0.2;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 660px) {
+  .numbers-board {
+    --gap: 7px;
+  }
+}
 
-.direction-pad [data-slot="button"] svg { width: 22px; height: 22px; }
+.direction-pad [data-slot="button"] svg {
+  width: 22px;
+  height: 22px;
+}
