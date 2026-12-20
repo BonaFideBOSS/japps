@@ -5,6 +5,7 @@ import {
   homeLanes,
   legalMoves,
   move,
+  movementSteps,
   newGame,
   pass,
   players,
@@ -35,6 +36,12 @@ test("the four clockwise routes each connect the start, shared track and private
     }
     assert.equal(sharedIndex(player, 51), null);
   }
+});
+
+test("token movement follows each track square, including the bend into home", () => {
+  assert.deepEqual(movementSteps(tokenYard, 0), [0]);
+  assert.deepEqual(movementSteps(47, 53), [48, 49, 50, 51, 52, 53]);
+  assert.deepEqual(movementSteps(55, tokenHome), [56]);
 });
 
 test("fair dice cover all six equally sized intervals", () => {

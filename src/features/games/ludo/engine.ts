@@ -292,6 +292,13 @@ export function move(state: GameState, token: number): GameState {
   return completeTurn(next, message);
 }
 
+// Presentation can traverse each legal square in order while the engine keeps
+// scoring, captures and turn changes atomic at the destination.
+export function movementSteps(from: number, to: number): number[] {
+  if (from === tokenYard) return [to];
+  return Array.from({ length: to - from }, (_, index) => from + index + 1);
+}
+
 export function computerMove(state: GameState): number | null {
   if (state.die === null) return null;
   const die = state.die;

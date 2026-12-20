@@ -1,8 +1,14 @@
 "use client";
 
 import "./game.css";
-import { Bot, Dices, Star, Trophy } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Star, Trophy } from "lucide-react";
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { GameControls } from "@/components/game-controls";
 import { PlayPanel } from "@/components/play-panel";
 import { Button } from "@/components/ui/button";
@@ -16,6 +22,7 @@ import {
   labels,
   legalMoves,
   move,
+  movementSteps,
   newGame,
   type Player,
   pass,
@@ -47,28 +54,154 @@ const dicePips = [
   [0, 2, 3, 5, 6, 8],
 ];
 
-function Dice({ value, count }: { value: number; count: number }) {
+const dieFaces = [
+  { value: 1, transform: "translateZ(var(--die-depth))", x: 0, y: 0 },
+  {
+    value: 2,
+    transform: "rotateX(90deg) translateZ(var(--die-depth))",
+    x: -90,
+    y: 0,
+  },
+  {
+    value: 3,
+    transform: "rotateY(90deg) translateZ(var(--die-depth))",
+    x: 0,
+    y: -90,
+  },
+  {
+    value: 4,
+    transform: "rotateY(-90deg) translateZ(var(--die-depth))",
+    x: 0,
+    y: 90,
+  },
+  {
+    value: 5,
+    transform: "rotateX(-90deg) translateZ(var(--die-depth))",
+    x: 90,
+    y: 0,
+  },
+  {
+    value: 6,
+    transform: "rotateX(180deg) translateZ(var(--die-depth))",
+    x: 180,
+    y: 0,
+  },
+];
+
+function Dice({
+  value,
+  rolling,
+  canRoll,
+  onRoll,
+}: {
+  value: number;
+  rolling: boolean;
+  canRoll: boolean;
+  onRoll: () => void;
+}) {
+  const face = dieFaces[value - 1];
   return (
-    <div
-      className={cn("ludo-die", count > 0 && "ludo-die-rolled")}
-      role="img"
-      aria-label={count ? `Dice showing ${value}` : "Dice ready to roll"}
-      key={count}
+    <Button
+      variant="ghost"
+      className={cn("ludo-dice-control", rolling && "ludo-dice-rolling")}
+      aria-label={
+        rolling
+          ? "Dice rolling"
+          : canRoll
+            ? "Roll dice"
+            : `Dice showing ${value}`
+      }
+      disabled={!canRoll}
+      onClick={onRoll}
     >
-      {count ? (
-        pipPositions.map((index) => (
-          <span
-            key={`pip-${index}`}
-            className={
-              dicePips[value - 1].includes(index) ? "ludo-pip" : undefined
-            }
-          />
-        ))
-      ) : (
-        <Dices aria-hidden="true" />
-      )}
-    </div>
+      <span className="ludo-die-scene" aria-hidden="true">
+        <span className="ludo-die-shadow" />
+        <span className="ludo-die-hop">
+          <span className="ludo-die-tilt">
+            <span
+              className="ludo-die-cube"
+              style={
+                {
+                  "--die-final-x": `${face.x}deg`,
+                  "--die-final-y": `${face.y}deg`,
+                } as CSSProperties
+              }
+            >
+              {dieFaces.map((side) => (
+                <span
+                  key={side.value}
+                  className="ludo-die-face"
+                  style={{ transform: side.transform }}
+                >
+                  {pipPositions.map((index) => (
+                    <span
+                      key={index}
+                      className={
+                        dicePips[side.value - 1].includes(index)
+                          ? "ludo-pip"
+                          : undefined
+                      }
+                    />
+                  ))}
+                </span>
+              ))}
+            </span>
+          </span>
+        </span>
+      </span>
+      <span className="ludo-die-label">
+        {rolling ? "Rolling…" : canRoll ? "Roll dice" : value}
+      </span>
+    </Button>
   );
+}
+
+type Animation =
+  | { type: "roll"; value: number }
+  | {
+      type: "move";
+      player: Player;
+      token: number;
+      steps: readonly number[];
+      stepIndex: number;
+      next: GameState;
+    };
+
+interface RoundView {
+  game: GameState;
+  animation: Animation | null;
+}
+
+interface MoveFeedback {
+  token: number;
+  message: string;
+}
+
+function freshRound(): RoundView {
+  return { game: newGame(), animation: null };
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function invalidMoveMessage(
+  game: GameState,
+  token: number,
+  animation: Animation | null,
+) {
+  if (animation?.type === "roll") return "Wait for the die to land.";
+  if (animation?.type === "move") return "Wait for the token to land.";
+  if (game.phase === "finished") return "Start a new game for another match.";
+  if (game.turn !== 0) return `It’s ${labels[game.turn]}’s turn.`;
+  if (game.phase === "roll") return "Roll the dice before choosing a token.";
+  if (game.phase === "pass") return "No tokens can move on this roll.";
+  const progress = game.tokens[0][token];
+  if (progress === tokenHome) return `Token ${token + 1} is already home.`;
+  if (progress === tokenYard) return "Roll a six to leave the yard.";
+  if (game.die !== null && progress + game.die > tokenHome)
+    return "This token needs an exact roll to reach home.";
+  return "An opposing blockade is in this token’s path.";
 }
 
 interface BoardPiece {
@@ -76,28 +209,36 @@ interface BoardPiece {
   token: number;
   row: number;
   column: number;
+  moving: boolean;
 }
 
 function Board({
   game,
   legal,
+  animation,
+  feedback,
   onMove,
 }: {
   game: GameState;
   legal: number[];
+  animation: Animation | null;
+  feedback: MoveFeedback | null;
   onMove: (token: number) => void;
 }) {
   const positions = new Map<string, BoardPiece[]>();
   for (const player of players) {
     for (const token of tokenNumbers) {
-      const [row, column] = tokenPosition(
-        player,
-        token,
-        game.tokens[player][token],
-      );
+      const moving =
+        animation?.type === "move" &&
+        animation.player === player &&
+        animation.token === token;
+      const progress = moving
+        ? animation.steps[animation.stepIndex]
+        : game.tokens[player][token];
+      const [row, column] = tokenPosition(player, token, progress);
       const key = `${row}-${column}`;
       const group = positions.get(key) ?? [];
-      group.push({ player, token, row, column });
+      group.push({ player, token, row, column, moving });
       positions.set(key, group);
     }
   }
@@ -111,8 +252,16 @@ function Board({
         columns > 1 ? ((index % columns) - (columns - 1) / 2) / columns : 0;
       const rowOffset =
         rows > 1 ? (Math.floor(index / columns) - (rows - 1) / 2) / rows : 0;
+      // One expanded tap target covers a tight stack. Individual tokens remain
+      // separate keyboard controls and are layered above the expanded target.
+      const leadingLegal = group.find(
+        (candidate) =>
+          candidate.player === 0 && legal.includes(candidate.token),
+      );
       return {
         ...piece,
+        expanded: piece === leadingLegal,
+        stacked: group.length > 1,
         style: {
           top: `${((piece.row + 0.5 + rowOffset) * 100) / 15}%`,
           left: `${((piece.column + 0.5 + columnOffset) * 100) / 15}%`,
@@ -131,13 +280,20 @@ function Board({
         {players.map((player) => (
           <div
             key={player}
-            className={cn("ludo-yard", colorClasses[player])}
+            className={cn(
+              "ludo-yard",
+              colorClasses[player],
+              game.turn === player ? "ludo-yard-active" : "ludo-yard-idle",
+            )}
             style={{
               gridRow: `${yardCorners[player][0]} / span 6`,
               gridColumn: `${yardCorners[player][1]} / span 6`,
             }}
           >
-            <span>{labels[player]}</span>
+            <span>
+              {labels[player]}{" "}
+              {game.turn === player && <i className="ludo-active-dot" />}
+            </span>
             <div className="ludo-yard-pads">
               {tokenNumbers.map((token) => (
                 <i key={token} />
@@ -154,6 +310,7 @@ function Board({
                 "ludo-square",
                 start !== undefined && colorClasses[start],
                 start !== undefined && "ludo-start",
+                start === game.turn && "ludo-path-active",
                 safeSquares.has(index) && "ludo-safe",
               )}
               style={{ gridRow: row + 1, gridColumn: column + 1 }}
@@ -170,7 +327,12 @@ function Board({
             .map(([row, column]) => (
               <div
                 key={`${row}-${column}`}
-                className={cn("ludo-square", "ludo-lane", colorClasses[player])}
+                className={cn(
+                  "ludo-square",
+                  "ludo-lane",
+                  colorClasses[player],
+                  game.turn === player && "ludo-path-active",
+                )}
                 style={{ gridRow: row + 1, gridColumn: column + 1 }}
               />
             )),
@@ -179,12 +341,16 @@ function Board({
           <Trophy />
         </div>
       </div>
-      {pieces.map(({ player, token, style }) => {
+      {pieces.map(({ player, token, style, moving, expanded, stacked }) => {
         const canMove = player === 0 && legal.includes(token);
         const className = cn(
           "ludo-token",
           colorClasses[player],
           canMove && "ludo-token-legal",
+          expanded && "ludo-token-expanded",
+          stacked && "ludo-token-stacked",
+          moving && "ludo-token-moving",
+          player === 0 && feedback?.token === token && "ludo-token-invalid",
         );
         return player === 0 ? (
           <button
@@ -193,7 +359,7 @@ function Board({
             style={style}
             type="button"
             aria-label={`Move red token ${token + 1}`}
-            disabled={!canMove}
+            aria-disabled={!canMove}
             onClick={() => onMove(token)}
           >
             {token + 1}
@@ -237,67 +403,150 @@ function moveSound(previous: GameState, next: GameState) {
 }
 
 export function Ludo() {
-  const [game, setGame] = useState(newGame);
-  const round = useRef(0);
+  const [view, setView] = useState(freshRound);
+  const latestView = useRef(view);
+  const [feedback, setFeedback] = useState<MoveFeedback | null>(null);
+  const { game, animation } = view;
   const sound = useGameSound();
   const { play } = sound;
-  const canRoll = game.turn === 0 && game.phase === "roll";
-  const legal = game.turn === 0 ? legalMoves(game) : [];
+  const canRoll = !animation && game.turn === 0 && game.phase === "roll";
+  const legal = !animation && game.turn === 0 ? legalMoves(game) : [];
   const activePlayer = game.winner ?? game.turn;
 
+  // Update the authoritative view synchronously before React renders so fast
+  // clicks, keyboard repeats and delayed bot callbacks cannot start a second
+  // roll or move while an earlier animation is in flight.
+  const publish = useCallback((next: RoundView) => {
+    latestView.current = next;
+    setView(next);
+    setFeedback(null);
+  }, []);
+
+  const startRoll = useCallback(
+    (current: RoundView) => {
+      if (current.animation || current.game.phase !== "roll") return;
+      publish({
+        game: current.game,
+        animation: { type: "roll", value: rollDie() },
+      });
+      play("dice");
+    },
+    [play, publish],
+  );
+
+  const startMove = useCallback(
+    (current: RoundView, token: number) => {
+      if (current.animation || !legalMoves(current.game).includes(token))
+        return;
+      const game = current.game;
+      const next = move(game, token);
+      const destination = next.tokens[game.turn][token];
+      const steps = prefersReducedMotion()
+        ? [destination]
+        : movementSteps(game.tokens[game.turn][token], destination);
+      publish({
+        game,
+        animation: {
+          type: "move",
+          player: game.turn,
+          token,
+          steps,
+          stepIndex: 0,
+          next,
+        },
+      });
+      play("step");
+    },
+    [play, publish],
+  );
+
   function reset() {
-    round.current++;
-    setGame(newGame());
+    publish(freshRound());
     play("reset");
   }
 
   function rollForPlayer() {
-    if (!canRoll) return;
-    setGame(roll(game, rollDie()));
-    play("move");
+    const current = latestView.current;
+    if (current.game.turn === 0) startRoll(current);
   }
 
   function moveForPlayer(token: number) {
-    if (!legal.includes(token)) return;
-    const next = move(game, token);
-    setGame(next);
-    play(moveSound(game, next));
+    const current = latestView.current;
+    if (
+      current.animation ||
+      current.game.turn !== 0 ||
+      !legalMoves(current.game).includes(token)
+    ) {
+      setFeedback({
+        token,
+        message: invalidMoveMessage(current.game, token, current.animation),
+      });
+      return;
+    }
+    startMove(current, token);
   }
 
   useEffect(() => {
-    if (game.phase === "finished" || (game.turn === 0 && game.phase !== "pass"))
+    if (
+      game.phase === "finished" ||
+      (!animation && game.turn === 0 && game.phase !== "pass")
+    )
       return;
 
-    const currentRound = round.current;
-    const delay = game.phase === "roll" ? 750 : 600;
+    const delay =
+      animation?.type === "roll"
+        ? 780
+        : animation?.type === "move"
+          ? 132
+          : game.phase === "pass"
+            ? 540
+            : 360;
     const timer = window.setTimeout(() => {
-      if (round.current !== currentRound) return;
-      if (game.phase === "pass") {
-        setGame(pass(game));
+      if (latestView.current !== view) return;
+      if (animation?.type === "roll") {
+        publish({ game: roll(game, animation.value), animation: null });
+      } else if (animation?.type === "move") {
+        if (animation.stepIndex + 1 < animation.steps.length) {
+          publish({
+            game,
+            animation: { ...animation, stepIndex: animation.stepIndex + 1 },
+          });
+          play("step");
+        } else {
+          publish({ game: animation.next, animation: null });
+          const outcome = moveSound(game, animation.next);
+          if (outcome !== "move") play(outcome);
+        }
+      } else if (game.phase === "pass") {
+        publish({ game: pass(game), animation: null });
       } else if (game.phase === "roll") {
-        setGame(roll(game, rollDie()));
-        play("move");
+        startRoll(view);
       } else {
         const token = computerMove(game);
-        if (token !== null) {
-          const next = move(game, token);
-          setGame(next);
-          play(moveSound(game, next));
-        }
+        if (token !== null) startMove(view, token);
       }
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [game, play]);
+  }, [game, animation, play, publish, startMove, startRoll, view]);
 
-  let status = game.turn === 0 ? "Your turn" : `${labels[game.turn]}'s turn`;
+  const playerName =
+    game.turn === 0 ? "Your turn" : `${labels[game.turn]}’s turn`;
+  let status = playerName;
+  let instruction = "";
   if (game.phase === "finished") {
     status = game.winner === 0 ? "You win!" : `${labels[activePlayer]} wins!`;
+    instruction = "Start a new game for another match.";
+  } else if (animation?.type === "roll") {
+    instruction = "Rolling the dice…";
+  } else if (animation?.type === "move") {
+    instruction = `Moving token ${animation.token + 1}…`;
   } else if (game.phase === "roll") {
-    status += game.turn === 0 ? " · Roll the dice" : " · Rolling";
+    instruction = game.turn === 0 ? "Roll the dice." : "Get ready…";
   } else if (game.phase === "move") {
-    status += game.turn === 0 ? " · Choose a token" : " · Choosing a token";
+    instruction =
+      game.turn === 0 ? "Choose a glowing red token." : "Choosing a token…";
   } else {
-    status += " · Passing";
+    instruction = "No legal moves. Passing…";
   }
 
   return (
@@ -351,56 +600,29 @@ export function Ludo() {
       }
     >
       <div className="play-area ludo-area">
-        <div className="ludo-top">
+        <Board
+          game={game}
+          legal={legal}
+          animation={animation}
+          feedback={feedback}
+          onMove={moveForPlayer}
+        />
+        <div className="ludo-action-bar">
+          <Dice
+            value={animation?.type === "roll" ? animation.value : game.lastDie}
+            rolling={animation?.type === "roll"}
+            canRoll={canRoll}
+            onRoll={rollForPlayer}
+          />
           <div
-            className={cn(
-              "turn-banner",
-              "ludo-status",
-              colorClasses[activePlayer],
-            )}
+            className={cn("ludo-status", colorClasses[activePlayer])}
             role="status"
           >
-            {game.phase === "finished" ? (
-              <Trophy size={20} />
-            ) : game.turn !== 0 ? (
-              <Bot size={20} />
-            ) : (
-              <Dices size={20} />
-            )}
-            {status}
-            <span className="sr-only">{game.message}</span>
-          </div>
-          <div className="ludo-roll">
-            <Dice value={game.lastDie} count={game.rollCount} />
-            <Button
-              className="ludo-roll-button"
-              onClick={rollForPlayer}
-              disabled={!canRoll}
-              size="lg"
-            >
-              Roll dice
-            </Button>
+            <strong>{status}</strong>
+            <span>{feedback?.message ?? instruction}</span>
+            {!animation && !feedback && <small>{game.message}</small>}
           </div>
         </div>
-        <Board game={game} legal={legal} onMove={moveForPlayer} />
-        <div className="ludo-actions">
-          <fieldset className="ludo-moves" aria-label="Move a token">
-            {tokenNumbers.map((token) => (
-              <Button
-                key={token}
-                variant="outline"
-                className={cn(legal.includes(token) && "ludo-move-legal")}
-                disabled={!legal.includes(token)}
-                onClick={() => moveForPlayer(token)}
-                aria-label={`Select token ${token + 1}`}
-              >
-                <span className="ludo-action-number">{token + 1}</span>
-                Token {token + 1}
-              </Button>
-            ))}
-          </fieldset>
-        </div>
-        <p className="board-hint ludo-message">{game.message}</p>
       </div>
     </PlayPanel>
   );
