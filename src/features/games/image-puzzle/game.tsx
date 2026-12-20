@@ -1,7 +1,7 @@
 "use client";
 
 import "./game.css";
-import { CheckCircle2, ImagePlus, Shuffle, Trophy } from "lucide-react";
+import { CheckCircle2, EyeOff, ImagePlus, Shuffle, Trophy } from "lucide-react";
 import Image from "next/image";
 import {
   type ChangeEvent,
@@ -14,9 +14,13 @@ import { GameControls } from "@/components/game-controls";
 import { PlayPanel } from "@/components/play-panel";
 import { Button } from "@/components/ui/button";
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { useGameSound } from "@/lib/use-game-sound";
 import { cn } from "@/lib/utils";
 import {
@@ -65,12 +69,14 @@ export function ImagePuzzle() {
   const [selected, setSelected] = useState<number | null>(null);
   const [moves, setMoves] = useState(0);
   const [started, setStarted] = useState(false);
+  const [hideReference, setHideReference] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const uploadRequest = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
   const sound = useGameSound();
   const solved = started && isSolved(pieces);
+  const referenceHidden = hideReference && started && !solved;
   const options = customImage ? [...images, customImage] : images;
   const count = size * size;
 
@@ -168,20 +174,30 @@ export function ImagePuzzle() {
         <>
           <div className="game-setting">
             <label htmlFor="puzzle-size">Puzzle difficulty</label>
-            <NativeSelect
-              id="puzzle-size"
-              value={size}
+            <Select
+              value={String(size)}
               disabled={uploading}
-              onChange={(event) =>
-                setup(image, Number(event.target.value), started)
-              }
+              onValueChange={(value) => setup(image, Number(value), started)}
             >
-              {puzzleSizes.map((value) => (
-                <NativeSelectOption key={value} value={value}>
-                  {value} × {value} · {value * value} pieces
-                </NativeSelectOption>
-              ))}
-            </NativeSelect>
+              <SelectTrigger id="puzzle-size">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {puzzleSizes.map((value) => (
+                  <SelectItem key={value} value={String(value)}>
+                    {value} × {value} · {value * value} pieces
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="reference-setting">
+            <label htmlFor="hide-reference">Hide reference while playing</label>
+            <Switch
+              id="hide-reference"
+              checked={hideReference}
+              onCheckedChange={setHideReference}
+            />
           </div>
           <GameControls
             sound={sound}
@@ -208,14 +224,26 @@ export function ImagePuzzle() {
       details={
         <>
           <h2>Reference picture</h2>
-          <div className="reference-image">
-            <Image
-              src={image.src}
-              alt={image.name}
-              width={900}
-              height={900}
-              unoptimized
-            />
+          <div
+            className={cn(
+              "reference-image",
+              referenceHidden && "reference-hidden",
+            )}
+          >
+            {referenceHidden ? (
+              <>
+                <EyeOff size={24} aria-hidden="true" />
+                <span>Reference hidden</span>
+              </>
+            ) : (
+              <Image
+                src={image.src}
+                alt={image.name}
+                width={900}
+                height={900}
+                unoptimized
+              />
+            )}
           </div>
           <h2>Choose a picture</h2>
           <div className="image-options">
@@ -231,13 +259,19 @@ export function ImagePuzzle() {
                 aria-pressed={image.src === option.src}
                 onClick={() => choosePicture(option)}
               >
-                <Image
-                  src={option.thumbnail}
-                  alt=""
-                  width={72}
-                  height={72}
-                  unoptimized
-                />
+                {referenceHidden && image.src === option.src ? (
+                  <span className="hidden-thumbnail">
+                    <EyeOff aria-hidden="true" />
+                  </span>
+                ) : (
+                  <Image
+                    src={option.thumbnail}
+                    alt=""
+                    width={72}
+                    height={72}
+                    unoptimized
+                  />
+                )}
                 {image.src === option.src && <CheckCircle2 size={17} />}
               </Button>
             ))}
@@ -282,14 +316,23 @@ export function ImagePuzzle() {
                 ? "Put the pieces together"
                 : "Ready to shuffle?"}
           </div>
-          <div className="mobile-reference">
-            <Image
-              src={image.src}
-              alt={`Reference: ${image.name}`}
-              width={80}
-              height={80}
-              unoptimized
-            />
+          <div
+            className={cn(
+              "mobile-reference",
+              referenceHidden && "reference-hidden",
+            )}
+          >
+            {referenceHidden ? (
+              <EyeOff aria-label="Reference hidden" role="img" />
+            ) : (
+              <Image
+                src={image.src}
+                alt={`Reference: ${image.name}`}
+                width={80}
+                height={80}
+                unoptimized
+              />
+            )}
           </div>
         </div>
         <section

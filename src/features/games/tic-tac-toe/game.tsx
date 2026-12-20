@@ -7,9 +7,12 @@ import { GameControls } from "@/components/game-controls";
 import { PlayPanel } from "@/components/play-panel";
 import { Button } from "@/components/ui/button";
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useGameSound } from "@/lib/use-game-sound";
 import { cn } from "@/lib/utils";
 import {
@@ -125,16 +128,18 @@ export function TicTacToe() {
           {mode === "computer" && (
             <div className="game-setting">
               <label htmlFor="ttt-difficulty">Computer difficulty</label>
-              <NativeSelect
-                id="ttt-difficulty"
+              <Select
                 value={difficulty}
-                onChange={(event) =>
-                  changeDifficulty(event.target.value as Difficulty)
-                }
+                onValueChange={(value) => changeDifficulty(value as Difficulty)}
               >
-                <NativeSelectOption value="casual">Casual</NativeSelectOption>
-                <NativeSelectOption value="expert">Expert</NativeSelectOption>
-              </NativeSelect>
+                <SelectTrigger id="ttt-difficulty">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="casual">Casual</SelectItem>
+                  <SelectItem value="expert">Expert</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           )}
           <GameControls sound={sound} onReset={reset} resetLabel="New round" />

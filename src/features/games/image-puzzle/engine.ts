@@ -1,5 +1,5 @@
 export const defaultSize = 3;
-export const puzzleSizes = [2, 3, 4, 5, 6, 9] as const;
+export const puzzleSizes = [2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 export function orderedPieces(size: number) {
   return Array.from({ length: size * size }, (_, index) => index);

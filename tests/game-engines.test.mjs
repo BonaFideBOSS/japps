@@ -13,6 +13,7 @@ import {
 } from "../src/features/games/tic-tac-toe/engine.ts";
 
 test("each difficulty shuffles every unique piece and never starts solved", () => {
+  assert.deepEqual(puzzleSizes, [2, 3, 4, 5, 6, 7, 8, 9]);
   for (const size of puzzleSizes) {
     const pieces = shuffledPieces(size);
     assert.equal(pieces.length, size * size);

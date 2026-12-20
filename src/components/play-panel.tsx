@@ -3,6 +3,7 @@
 import { Maximize, Minimize } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { SelectPortalContainer } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 export function PlayPanel({
@@ -14,7 +15,7 @@ export function PlayPanel({
   children: ReactNode;
   details: ReactNode;
 }) {
-  const panel = useRef<HTMLDivElement>(null);
+  const [panel, setPanel] = useState<HTMLDivElement | null>(null);
   const fullscreenButton = useRef<HTMLButtonElement>(null);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
   const [focusMode, setFocusMode] = useState(false);
@@ -22,29 +23,38 @@ export function PlayPanel({
 
   useEffect(() => {
     function onFullscreenChange() {
-      setNativeFullscreen(document.fullscreenElement === panel.current);
+      setNativeFullscreen(
+        panel !== null && document.fullscreenElement === panel,
+      );
     }
     document.addEventListener("fullscreenchange", onFullscreenChange);
     return () =>
       document.removeEventListener("fullscreenchange", onFullscreenChange);
-  }, []);
+  }, [panel]);
 
   // Browsers without element fullscreen (including mobile Safari) still get
   // an immersive, scrollable viewport with keyboard navigation contained inside.
   useEffect(() => {
-    if (!focusMode) return;
+    if (!focusMode || !panel) return;
+    const focusPanel = panel;
     const oldOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     fullscreenButton.current?.focus();
 
     function onKeyDown(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented ||
+        (event.target instanceof HTMLElement &&
+          event.target.closest("[data-slot=select-content]"))
+      )
+        return;
       if (event.key === "Escape") {
         setFocusMode(false);
         return;
       }
-      if (event.key !== "Tab" || !panel.current) return;
+      if (event.key !== "Tab") return;
       const focusable = Array.from(
-        panel.current.querySelectorAll<HTMLElement>(
+        focusPanel.querySelectorAll<HTMLElement>(
           "button:not(:disabled), input:not(:disabled), select:not(:disabled), a[href], [tabindex='0']",
         ),
       ).filter((element) => element.getClientRects().length > 0);
@@ -65,16 +75,16 @@ export function PlayPanel({
       document.removeEventListener("keydown", onKeyDown);
       fullscreenButton.current?.focus();
     };
-  }, [focusMode]);
+  }, [focusMode, panel]);
 
   async function toggleFullscreen() {
     if (focusMode) {
       setFocusMode(false);
-    } else if (document.fullscreenElement === panel.current) {
+    } else if (panel && document.fullscreenElement === panel) {
       await document.exitFullscreen().catch(() => undefined);
-    } else if (panel.current?.requestFullscreen && document.fullscreenEnabled) {
+    } else if (panel?.requestFullscreen && document.fullscreenEnabled) {
       try {
-        await panel.current.requestFullscreen();
+        await panel.requestFullscreen();
       } catch {
         setFocusMode(true);
       }
@@ -86,7 +96,7 @@ export function PlayPanel({
   return (
     // biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-modal is only present when the role is dialog.
     <div
-      ref={panel}
+      ref={setPanel}
       className={cn(
         "play-panel",
         fullscreen && "play-panel-fullscreen",
@@ -96,21 +106,23 @@ export function PlayPanel({
       aria-modal={focusMode || undefined}
       aria-label={focusMode ? "Fullscreen game" : undefined}
     >
-      <div className="fullscreen-bar">
-        <Button
-          ref={fullscreenButton}
-          variant="outline"
-          className="fullscreen-toggle"
-          onClick={toggleFullscreen}
-          aria-pressed={fullscreen}
-        >
-          {fullscreen ? <Minimize /> : <Maximize />}{" "}
-          {fullscreen ? "Exit fullscreen" : "Fullscreen"}
-        </Button>
-      </div>
-      <div className="game-toolbar">{toolbar}</div>
-      {children}
-      <aside className="game-sidebar">{details}</aside>
+      <SelectPortalContainer.Provider value={fullscreen ? panel : null}>
+        <div className="fullscreen-bar">
+          <Button
+            ref={fullscreenButton}
+            variant="outline"
+            className="fullscreen-toggle"
+            onClick={toggleFullscreen}
+            aria-pressed={fullscreen}
+          >
+            {fullscreen ? <Minimize /> : <Maximize />}{" "}
+            {fullscreen ? "Exit fullscreen" : "Fullscreen"}
+          </Button>
+        </div>
+        <div className="game-toolbar">{toolbar}</div>
+        {children}
+        <aside className="game-sidebar">{details}</aside>
+      </SelectPortalContainer.Provider>
     </div>
   );
 }

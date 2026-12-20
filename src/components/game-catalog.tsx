@@ -6,9 +6,12 @@ import { GameCard } from "@/components/game-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { type Game, newestGames } from "@/lib/games";
 
 export function GameCatalog({ games }: { games: readonly Game[] }) {
@@ -66,46 +69,47 @@ export function GameCatalog({ games }: { games: readonly Game[] }) {
         </div>
         <div className="filter-group">
           <label htmlFor="category-filter">Category</label>
-          <NativeSelect
-            id="category-filter"
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-          >
-            <NativeSelectOption value="all">All categories</NativeSelectOption>
-            {categories.map((value) => (
-              <NativeSelectOption key={value} value={value}>
-                {value}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
+          <Select value={category} onValueChange={setCategory}>
+            <SelectTrigger id="category-filter">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All categories</SelectItem>
+              {categories.map((value) => (
+                <SelectItem key={value} value={value}>
+                  {value}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
         <div className="filter-group">
           <label htmlFor="players-filter">Players</label>
-          <NativeSelect
-            id="players-filter"
-            value={players}
-            onChange={(event) => setPlayers(event.target.value)}
-          >
-            <NativeSelectOption value="all">
-              Any player count
-            </NativeSelectOption>
-            {playerCounts.map((count) => (
-              <NativeSelectOption key={count} value={count}>
-                {count} {count === 1 ? "player" : "players"}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
+          <Select value={players} onValueChange={setPlayers}>
+            <SelectTrigger id="players-filter">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Any player count</SelectItem>
+              {playerCounts.map((count) => (
+                <SelectItem key={count} value={String(count)}>
+                  {count} {count === 1 ? "player" : "players"}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
         <div className="filter-group">
           <label htmlFor="sort-filter">Sort by</label>
-          <NativeSelect
-            id="sort-filter"
-            value={sort}
-            onChange={(event) => setSort(event.target.value)}
-          >
-            <NativeSelectOption value="newest">Newest first</NativeSelectOption>
-            <NativeSelectOption value="title">A–Z</NativeSelectOption>
-          </NativeSelect>
+          <Select value={sort} onValueChange={setSort}>
+            <SelectTrigger id="sort-filter">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="newest">Newest first</SelectItem>
+              <SelectItem value="title">A–Z</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </div>
       <div className="section-heading catalog-results">

@@ -1126,10 +1126,7 @@ button:focus-visible,
   font-size: 14px;
   border-color: var(--input);
 }
-.catalog-filters [data-slot="native-select-wrapper"] {
-  width: 100%;
-}
-.catalog-filters select {
+.catalog-filters [data-slot="select-trigger"] {
   width: 100%;
   min-width: 0;
   height: 43px;
@@ -1265,11 +1262,8 @@ button:focus-visible,
   font-size: 12px;
   font-weight: 650;
 }
-.game-setting [data-slot="native-select-wrapper"],
-.game-setting select {
+.game-setting [data-slot="select-trigger"] {
   width: 100%;
-}
-.game-setting select {
   font-size: 13px;
   height: 38px;
 }
