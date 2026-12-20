@@ -4,9 +4,21 @@ export const RADIUS = 11;
 const SPACING = 9;
 const FOOD_GOAL = 72;
 const MAX_LENGTH = 115;
+const TURN_RATE = 5.8;
+const COLLISION_DISTANCE = RADIUS * 1.7;
+const PICKUP_DISTANCE = RADIUS + 6;
+const THINK_INTERVAL = 0.16;
+const PROGRESS_INTERVAL = 1.5;
 
 export type Difficulty = "relaxed" | "classic" | "expert";
 export type Point = { x: number; y: number };
+type Navigation = {
+  goal: Point | null;
+  goalUntil: number;
+  anchor: Point;
+  checkAt: number;
+  escapeUntil: number;
+};
 export type Snake = {
   id: number;
   name: string;
@@ -17,12 +29,17 @@ export type Snake = {
   score: number;
   boost: number;
   rethink: number;
+  navigation: Navigation | null;
+  trail: Point[];
+  trailOffset: number;
+  lastPickup: number;
 };
 export type Arena = {
   snakes: Snake[];
   food: Point[];
   elapsed: number;
   ended: boolean;
+  crashReason: "wall" | "rival" | null;
   difficulty: Difficulty;
 };
 
@@ -59,19 +76,33 @@ function edgeDistance(p: Point) {
 }
 
 function makeSnake(id: number, start: Point, angle: number): Snake {
+  const body = Array.from({ length: 10 }, (_, i) => ({
+    x: start.x - i * SPACING * Math.cos(angle),
+    y: start.y - i * SPACING * Math.sin(angle),
+  }));
   return {
     id,
     name: names[id],
     color: palette[id],
-    body: Array.from({ length: 10 }, (_, i) => ({
-      x: start.x - i * SPACING * Math.cos(angle),
-      y: start.y - i * SPACING * Math.sin(angle),
-    })),
+    body,
+    trail: body.map((part) => ({ ...part })),
+    trailOffset: 0,
+    lastPickup: -Infinity,
     angle,
     targetAngle: angle,
     score: 0,
     boost: 100,
     rethink: 0,
+    navigation:
+      id === 0
+        ? null
+        : {
+            goal: null,
+            goalUntil: 0,
+            anchor: { ...start },
+            checkAt: 0,
+            escapeUntil: 0,
+          },
   };
 }
 
@@ -100,67 +131,182 @@ export function createArena(
     food: [],
     elapsed: 0,
     ended: false,
+    crashReason: null,
     difficulty,
   };
   fillFood(arena, random);
   return arena;
 }
 
+function angleDifference(from: number, to: number) {
+  return Math.atan2(Math.sin(to - from), Math.cos(to - from));
+}
+
 function turnToward(angle: number, target: number, limit: number) {
-  const delta = Math.atan2(Math.sin(target - angle), Math.cos(target - angle));
+  const delta = angleDifference(angle, target);
   return angle + Math.max(-limit, Math.min(limit, delta));
 }
 
-function chooseDirection(snake: Snake, arena: Arena) {
+function bearing(from: Point, to: Point) {
+  return Math.atan2(to.y - from.y, to.x - from.x);
+}
+
+// A target inside the snake's minimum turning circle cannot be approached
+// head-on. Chasing it would make the snake orbit the same pellet indefinitely.
+function canReach(snake: Snake, target: Point, speed: number) {
   const head = snake.body[0];
-  const closest = arena.food.reduce((best, food) =>
-    distance(head, food) < distance(head, best) ? food : best,
+  const delta = Math.abs(angleDifference(snake.angle, bearing(head, target)));
+  const gap = distance(head, target);
+  const turnRadius = speed / TURN_RATE;
+  return (
+    delta < Math.PI * 0.72 &&
+    (delta < 0.4 ||
+      gap + PICKUP_DISTANCE * 0.5 >= 2 * turnRadius * Math.sin(delta))
   );
-  const goal = Math.atan2(closest.y - head.y, closest.x - head.x);
+}
+
+function chooseGoal(snake: Snake, arena: Arena, speed: number): Point | null {
+  const head = snake.body[0];
+  let target: Point | null = null;
+  let best = Infinity;
+  for (const food of arena.food) {
+    if (!canReach(snake, food, speed)) continue;
+    const delta = Math.abs(angleDifference(snake.angle, bearing(head, food)));
+    const cost = distance(head, food) + delta * 42;
+    if (cost < best) {
+      best = cost;
+      target = food;
+    }
+  }
+  return target;
+}
+
+function clearanceAt(point: Point, rivals: Snake[]) {
+  let clearance = edgeDistance(point);
+  const limit = 78;
+  let squared = limit * limit;
+  for (const rival of rivals) {
+    for (const part of rival.body) {
+      const dx = point.x - part.x;
+      const dy = point.y - part.y;
+      squared = Math.min(squared, dx * dx + dy * dy);
+    }
+  }
+  clearance = Math.min(clearance, Math.sqrt(squared));
+  return clearance;
+}
+
+function chooseDirection(snake: Snake, arena: Arena, speed: number) {
+  const navigation = snake.navigation;
+  if (!navigation) return snake.angle;
+  const head = snake.body[0];
+  if (arena.elapsed >= navigation.checkAt) {
+    if (
+      navigation.checkAt > 0 &&
+      distance(head, navigation.anchor) < speed * PROGRESS_INTERVAL * 0.34
+    ) {
+      // Break out of a tight turn or blocked approach by committing to open
+      // space for a while. Safety checks still steer around walls and rivals.
+      navigation.escapeUntil = arena.elapsed + 1.2;
+      navigation.goal = null;
+    }
+    navigation.anchor = { ...head };
+    navigation.checkAt = arena.elapsed + PROGRESS_INTERVAL;
+  }
+
+  const escaping = arena.elapsed < navigation.escapeUntil;
+  if (
+    !escaping &&
+    (!navigation.goal ||
+      !arena.food.includes(navigation.goal) ||
+      arena.elapsed >= navigation.goalUntil ||
+      !canReach(snake, navigation.goal, speed))
+  ) {
+    navigation.goal = chooseGoal(snake, arena, speed);
+    navigation.goalUntil = arena.elapsed + 2.4;
+  }
+  const goal = escaping ? null : navigation.goal;
+  const desired = goal ? bearing(head, goal) : snake.angle;
+  const targetDelta = angleDifference(snake.angle, desired);
+  const rivals = arena.snakes.filter((other) => other.id !== snake.id);
   let bestScore = -Infinity;
   let best = snake.angle;
-  const rivals = arena.snakes.filter((other) => other.id !== snake.id);
-  for (let offset = -4; offset <= 4; offset++) {
-    const angle = goal + (offset * Math.PI) / 5;
-    const near = {
-      x: head.x + Math.cos(angle) * 35,
-      y: head.y + Math.sin(angle) * 35,
-    };
-    const far = {
-      x: head.x + Math.cos(angle) * 80,
-      y: head.y + Math.sin(angle) * 80,
-    };
-    let safety = Math.min(edgeDistance(near), edgeDistance(far));
-    for (const other of rivals) {
-      for (const part of other.body) {
-        safety = Math.min(safety, distance(part, near), distance(part, far));
-      }
+
+  // Score the actual curved trajectory, not a ray pointing at the target.
+  // Looking only along a ray allowed bots to turn toward pellets they would
+  // miss and repeatedly circle instead of making progress.
+  for (const delta of [
+    0,
+    targetDelta,
+    -0.45,
+    0.45,
+    -0.9,
+    0.9,
+    -1.45,
+    1.45,
+    -2.2,
+    2.2,
+  ]) {
+    const target = snake.angle + delta;
+    let heading = snake.angle;
+    const projected = { ...head };
+    let clearance = Infinity;
+    let closestGoal = goal ? distance(head, goal) : 0;
+    const interval = 0.12;
+    for (let i = 0; i < 6; i++) {
+      heading = turnToward(heading, target, TURN_RATE * interval);
+      projected.x += Math.cos(heading) * speed * interval;
+      projected.y += Math.sin(heading) * speed * interval;
+      clearance = Math.min(clearance, clearanceAt(projected, rivals));
+      if (goal) closestGoal = Math.min(closestGoal, distance(projected, goal));
     }
+    const safe = clearance >= COLLISION_DISTANCE + 5;
+    const progress = goal ? distance(head, goal) - closestGoal : 0;
+    const remaining = goal ? distance(projected, goal) : 0;
+    const safetyPenalty = Math.max(0, 42 - clearance) * 2;
     const score =
-      Math.min(safety, 65) +
-      Math.cos(angle - goal) * 25 +
-      Math.cos(angle - snake.angle) * 14;
+      (safe ? 0 : -500) +
+      progress * 1.4 -
+      remaining * 0.22 -
+      Math.abs(delta) * (escaping ? 28 : 8) -
+      safetyPenalty +
+      Math.min(clearance, 78) * 0.13;
     if (score > bestScore) {
       bestScore = score;
-      best = angle;
+      best = target;
     }
   }
   return best;
 }
 
 function moveSnake(snake: Snake, speed: number, seconds: number) {
-  snake.angle = turnToward(snake.angle, snake.targetAngle, 5.8 * seconds);
+  snake.angle = turnToward(snake.angle, snake.targetAngle, TURN_RATE * seconds);
   const head = snake.body[0];
-  head.x += Math.cos(snake.angle) * speed * seconds;
-  head.y += Math.sin(snake.angle) * speed * seconds;
+  const x = head.x;
+  const y = head.y;
+  const travelled = speed * seconds;
+  head.x += Math.cos(snake.angle) * travelled;
+  head.y += Math.sin(snake.angle) * travelled;
+  // Keep the body on the path travelled by its head, at a constant arc-length
+  // spacing. Following the preceding segment with only a distance constraint
+  // compressed the body into a blob when the snake turned sharply.
+  if (snake.trailOffset + travelled >= SPACING) {
+    const fraction = (SPACING - snake.trailOffset) / travelled;
+    snake.trail.unshift({
+      x: x + (head.x - x) * fraction,
+      y: y + (head.y - y) * fraction,
+    });
+    if (snake.trail.length > MAX_LENGTH + 1) snake.trail.pop();
+    snake.trailOffset -= SPACING;
+  }
+  snake.trailOffset += travelled;
+
+  const fraction = 1 - snake.trailOffset / SPACING;
   for (let i = 1; i < snake.body.length; i++) {
-    const previous = snake.body[i - 1];
-    const part = snake.body[i];
-    const gap = distance(previous, part);
-    if (gap > SPACING) {
-      part.x = previous.x + ((part.x - previous.x) / gap) * SPACING;
-      part.y = previous.y + ((part.y - previous.y) / gap) * SPACING;
-    }
+    const a = snake.trail[Math.min(i - 1, snake.trail.length - 1)];
+    const b = snake.trail[Math.min(i, snake.trail.length - 1)];
+    snake.body[i].x = a.x + (b.x - a.x) * fraction;
+    snake.body[i].y = a.y + (b.y - a.y) * fraction;
   }
 }
 
@@ -220,8 +366,12 @@ export function stepArena(
     if (snake.id !== 0) {
       snake.rethink -= dt;
       if (snake.rethink <= 0) {
-        snake.targetAngle = chooseDirection(snake, arena);
-        snake.rethink = 0.16;
+        snake.targetAngle = chooseDirection(
+          snake,
+          arena,
+          settings[arena.difficulty].speed,
+        );
+        snake.rethink = THINK_INTERVAL;
       }
     }
     moveSnake(
@@ -231,9 +381,10 @@ export function stepArena(
     );
     const head = snake.body[0];
     for (let i = arena.food.length - 1; i >= 0; i--) {
-      if (distance(head, arena.food[i]) < RADIUS + 6) {
+      if (distance(head, arena.food[i]) < PICKUP_DISTANCE) {
         arena.food.splice(i, 1);
         snake.score++;
+        snake.lastPickup = arena.elapsed;
         if (snake.body.length < MAX_LENGTH)
           snake.body.push({ ...snake.body[snake.body.length - 1] });
         if (snake.id === 0) eaten++;
@@ -248,12 +399,14 @@ export function stepArena(
       arena.snakes.some(
         (other) =>
           other.id !== snake.id &&
-          other.body.some((part) => distance(head, part) < RADIUS * 1.7),
+          other.body.some((part) => distance(head, part) < COLLISION_DISTANCE),
       )
     );
   });
   if (dead.some((snake) => snake.id === 0)) {
     arena.ended = true;
+    arena.crashReason =
+      edgeDistance(player.body[0]) < RADIUS ? "wall" : "rival";
     return { eaten, crashed: true, opponentsCrashed: 0 };
   }
   for (const snake of dead) {
@@ -261,6 +414,7 @@ export function stepArena(
     arena.food.push(
       ...snake.body
         .filter((_, index) => index % 3 === 0)
+        .filter((part) => edgeDistance(part) > RADIUS)
         .map((part) => ({ ...part })),
     );
   }

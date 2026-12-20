@@ -106,7 +106,40 @@
   min-width: 0;
   max-width: 185px;
   height: 9px;
-  accent-color: var(--game-accent);
+  appearance: none;
+  background: #3c304f;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.snake-energy progress::-webkit-progress-bar {
+  background: #3c304f;
+  border-radius: inherit;
+}
+.snake-energy progress::-webkit-progress-value {
+  background: var(--game-accent);
+  border-radius: inherit;
+  transition: width 150ms linear;
+}
+.snake-energy progress::-moz-progress-bar {
+  background: var(--game-accent);
+  border-radius: inherit;
+}
+.snake-best {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid #62537a;
+  border-radius: 10px;
+  color: #d2c5e3;
+  font-size: 13px;
+  font-weight: 700;
+}
+.snake-best strong {
+  color: var(--game-accent);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
 }
 .snake-boost {
   touch-action: none;

@@ -37,6 +37,7 @@ type Summary = {
   length: number;
   boost: number;
   seconds: number;
+  crashReason: Arena["crashReason"];
   ranks: { id: number; name: string; score: number; color: string }[];
 };
 
@@ -47,10 +48,28 @@ function summarize(arena: Arena): Summary {
     length: player.body.length,
     boost: Math.round(player.boost),
     seconds: Math.floor(arena.elapsed),
+    crashReason: arena.crashReason,
     ranks: arena.snakes
       .map(({ id, name, score, color }) => ({ id, name, score, color }))
       .sort((a, b) => b.score - a.score),
   };
+}
+
+type BestScores = Record<Difficulty, number>;
+const emptyBestScores: BestScores = { relaxed: 0, classic: 0, expert: 0 };
+const bestKey = "japps:snake-arena:best:";
+
+function readBestScores(): BestScores {
+  const scores = { ...emptyBestScores };
+  try {
+    for (const difficulty of ["relaxed", "classic", "expert"] as const) {
+      const score = Number(localStorage.getItem(bestKey + difficulty));
+      if (Number.isSafeInteger(score) && score >= 0) scores[difficulty] = score;
+    }
+  } catch {
+    // Storage can be unavailable; the scores still work for this session.
+  }
+  return scores;
 }
 
 const directions: Record<string, number> = {
@@ -70,11 +89,18 @@ export function SnakeArena() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const arena = useRef<Arena | null>(null);
   const boosting = useRef(false);
+  const bestRef = useRef<BestScores>({ ...emptyBestScores });
+  const [bestScores, setBestScores] = useState<BestScores>(emptyBestScores);
   const [difficulty, setDifficulty] = useState<Difficulty>("classic");
   const [phase, setPhase] = useState<Phase>("ready");
   const [summary, setSummary] = useState(() =>
     summarize(createArena("classic", () => 0.5)),
   );
+
+  useEffect(() => {
+    bestRef.current = readBestScores();
+    setBestScores(bestRef.current);
+  }, []);
 
   useEffect(() => {
     const surface = canvas.current;
@@ -95,6 +121,20 @@ export function SnakeArena() {
     let last = 0;
     let elapsed = 0;
     let updateTime = 0;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function updateBest(state: Arena) {
+      const score = state.snakes[0].score;
+      if (score <= bestRef.current[state.difficulty]) return;
+      const storedBest = readBestScores()[state.difficulty];
+      const nextBest = Math.max(score, storedBest);
+      bestRef.current = { ...bestRef.current, [state.difficulty]: nextBest };
+      setBestScores(bestRef.current);
+      try {
+        localStorage.setItem(bestKey + state.difficulty, String(nextBest));
+      } catch {
+        // Personal best remains available for this session.
+      }
+    }
     function tick(now: number) {
       if (!arena.current || !canvas.current) return;
       elapsed += last ? Math.min(0.1, (now - last) / 1000) : 0;
@@ -102,17 +142,25 @@ export function SnakeArena() {
       while (elapsed >= 1 / 60) {
         const result = stepArena(arena.current, 1 / 60, boosting.current);
         elapsed -= 1 / 60;
-        if (result.eaten) play("merge");
+        if (result.eaten) {
+          play("merge");
+          updateBest(arena.current);
+        }
         if (result.crashed) {
           boosting.current = false;
-          drawArena(canvas.current, arena.current);
+          drawArena(canvas.current, arena.current, false, motion.matches);
           setSummary(summarize(arena.current));
           play("lose");
           setPhase("ended");
           return;
         }
       }
-      drawArena(canvas.current, arena.current);
+      drawArena(
+        canvas.current,
+        arena.current,
+        boosting.current,
+        motion.matches,
+      );
       if (now - updateTime >= 170) {
         setSummary(summarize(arena.current));
         updateTime = now;
@@ -122,6 +170,7 @@ export function SnakeArena() {
     frame = requestAnimationFrame(tick);
     function pause() {
       boosting.current = false;
+      if (arena.current) setSummary(summarize(arena.current));
       setPhase("paused");
     }
     function visibility() {
@@ -180,6 +229,7 @@ export function SnakeArena() {
     if (key === "Escape") return;
     if (key === "p") {
       event.preventDefault();
+      if (event.repeat) return;
       if (phase === "playing") pause();
       else if (phase === "paused") start();
       return;
@@ -233,6 +283,10 @@ export function SnakeArena() {
       }
       details={
         <>
+          <div className="snake-best">
+            <span>Personal best</span>
+            <strong>{bestScores[difficulty]}</strong>
+          </div>
           <h2>Leaderboard</h2>
           <ol className="snake-rank">
             {summary.ranks.map((rank, index) => (
@@ -315,7 +369,7 @@ export function SnakeArena() {
                 </h2>
                 <p>
                   {phase === "ended"
-                    ? `You collected ${summary.score} food.`
+                    ? `You collected ${summary.score} food. ${summary.crashReason === "wall" ? "You hit the wall." : "You collided with a rival."}`
                     : phase === "paused"
                       ? "Your rivals can wait."
                       : "Grow bigger. Dodge rivals."}

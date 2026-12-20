@@ -68,12 +68,14 @@ test("a wall or another snake's body ends the player's run", () => {
   const wall = createArena("classic", random);
   wall.snakes[0].body[0].x = WIDTH - RADIUS - 0.1;
   assert.equal(stepArena(wall, 1 / 60, false, random).crashed, true);
+  assert.equal(wall.crashReason, "wall");
   const elapsed = wall.elapsed;
   stepArena(wall, 1 / 60, false, random);
   assert.equal(wall.elapsed, elapsed);
   const collision = createArena("classic", random);
   collision.snakes[1].body = [{ x: 490, y: 320 }];
   assert.equal(stepArena(collision, 1 / 60, false, random).crashed, true);
+  assert.equal(collision.crashReason, "rival");
 });
 
 test("a crashed rival leaves food and respawns without removing the player", () => {
@@ -91,4 +93,91 @@ test("a crashed rival leaves food and respawns without removing the player", () 
     rival,
   );
   assert.ok(arena.food.length >= 72);
+});
+
+test("a rival abandons a pellet inside its turning circle and pursues reachable food", () => {
+  const random = () => 0.8;
+  const arena = createArena("classic", random);
+  const rival = arena.snakes[1];
+  arena.snakes = [arena.snakes[0], rival];
+  const origin = { ...rival.body[0] };
+  arena.food = [
+    { x: origin.x, y: origin.y + 20 },
+    { x: origin.x + 120, y: origin.y },
+    ...Array.from({ length: 70 }, () => ({ x: 850, y: 500 })),
+  ];
+  for (let frame = 0; frame < 120; frame++) {
+    assert.equal(stepArena(arena, 1 / 60, false, random).crashed, false);
+  }
+  assert.equal(rival.score, 1);
+  assert.ok(rival.body[0].x > origin.x + 170);
+});
+
+test("a turning snake retains its segment spacing along the path it travelled", () => {
+  const random = () => 0.9;
+  const arena = createArena("classic", random);
+  arena.snakes = [arena.snakes[0]];
+  const player = arena.snakes[0];
+  for (let frame = 0; frame < 300; frame++) {
+    player.targetAngle = player.angle + Math.PI / 2;
+    stepArena(arena, 1 / 60, false, random);
+  }
+  for (let i = 1; i < player.body.length; i++) {
+    const previous = player.body[i - 1];
+    const current = player.body[i];
+    const gap = Math.hypot(previous.x - current.x, previous.y - current.y);
+    assert.ok(gap > 8 && gap < 10, `Segment spacing was ${gap}`);
+  }
+});
+
+test("rivals keep searching, collecting and respawning after a minute at every difficulty", () => {
+  for (const difficulty of ["relaxed", "classic", "expert"]) {
+    const source = randomGenerator();
+    let calls = 0;
+    const random = () => {
+      const value = source();
+      return calls++ % 2 === 0 ? 0.5 + value * 0.5 : value;
+    };
+    const arena = createArena(difficulty, random);
+    const player = arena.snakes[0];
+    // Keep the player moving in a quiet corner while rivals compete elsewhere.
+    for (const point of [...player.body, ...player.trail]) point.x -= 365;
+    const observations = new Map();
+    let collected = 0;
+    let respawns = 0;
+    for (let frame = 0; frame < 60 * 60; frame++) {
+      player.targetAngle = player.angle + Math.PI / 2;
+      const result = stepArena(arena, 1 / 60, false, random);
+      assert.equal(result.crashed, false);
+      respawns += result.opponentsCrashed;
+      if (frame % 120 !== 0) continue;
+
+      for (const snake of arena.snakes.slice(1)) {
+        const previous = observations.get(snake.id);
+        const head = snake.body[0];
+        const sameRival = previous?.snake === snake;
+        const movement = sameRival
+          ? Math.hypot(previous.x - head.x, previous.y - head.y)
+          : Infinity;
+        const stagnant =
+          sameRival && movement < 45 && snake.score === previous.score;
+        const stagnantSeconds = stagnant ? previous.stagnantSeconds + 2 : 0;
+        assert.ok(
+          stagnantSeconds < 4,
+          `${difficulty}: ${snake.name} stopped exploring`,
+        );
+        if (sameRival) collected += snake.score - previous.score;
+        observations.set(snake.id, {
+          snake,
+          x: head.x,
+          y: head.y,
+          score: snake.score,
+          stagnantSeconds,
+        });
+      }
+    }
+    assert.ok(arena.elapsed > 59);
+    assert.ok(collected > 100, `${difficulty}: only ${collected} pellets`);
+    assert.ok(respawns > 0);
+  }
 });
