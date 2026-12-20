@@ -25,6 +25,10 @@
   top: calc(9px + var(--row) * (var(--piece) + var(--piece-gap)));
   left: calc(9px + var(--column) * (var(--piece) + var(--piece-gap)));
   background-size: calc(var(--grid-size) * 100%) calc(var(--grid-size) * 100%);
+  /* Keep the image crop inside the border, without repeating edge pixels. */
+  background-origin: padding-box;
+  background-clip: padding-box;
+  background-repeat: no-repeat;
   border-radius: min(7px, calc(20px / var(--grid-size)));
   border: 1px solid #ffffff50;
   min-width: 0;
