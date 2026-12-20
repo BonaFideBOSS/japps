@@ -1,4 +1,4 @@
-export type GameCategory = "Puzzle" | "Strategy";
+export type GameCategory = "Puzzle" | "Strategy" | "Arcade";
 
 export interface Game {
   slug: string;
@@ -14,7 +14,7 @@ export interface Game {
   socialImage: string;
 }
 
-export const games: readonly Game[] = [
+const catalogEntries: readonly Game[] = [
   {
     slug: "2048",
     title: "2048",
@@ -60,6 +60,23 @@ export const games: readonly Game[] = [
     socialImage: "/social/image-puzzle.jpg",
   },
 ];
+
+const pingPong: Game = {
+  slug: "ping-pong",
+  title: "Ping Pong",
+  category: "Arcade",
+  description:
+    "Serve, rally and score in a fast-paced arcade table tennis match against the computer.",
+  instructions:
+    "Move your paddle with your mouse or by dragging on the table. On a keyboard, use the Up and Down arrow keys or W and S. Aim your returns with the edges of the paddle. First to seven points wins!",
+  players: [1],
+  artwork: { src: "/covers/ping-pong.webp" },
+  accent: "#94e8eb",
+  addedAt: "2026-12-20",
+  socialImage: "/social/ping-pong.jpg",
+};
+
+export const games: readonly Game[] = [...catalogEntries, pingPong];
 
 export function getGame(slug: string): Game {
   const game = games.find((entry) => entry.slug === slug);
