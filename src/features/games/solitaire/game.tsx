@@ -3,9 +3,11 @@
 import "./game.css";
 import { Layers, Lightbulb, RotateCcw, Trophy, Undo2 } from "lucide-react";
 import {
+  type CSSProperties,
   type PointerEvent,
   type ReactNode,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -44,6 +46,14 @@ import {
   suitIndex,
   suits,
 } from "./engine";
+import {
+  animateCardMoves,
+  type CardPositions,
+  captureCardPositions,
+  cardElements,
+  positionDraggedCards,
+  releaseDraggedCards,
+} from "./motion";
 
 const symbols = ["♣", "♦", "♥", "♠"];
 const ranks = [
@@ -103,12 +113,15 @@ export function Solitaire() {
     "Select a card, then choose where it goes.",
   );
   const [drawCount, setDrawCount] = useState<DrawCount>(1);
+  const board = useRef<HTMLElement>(null);
+  const pendingMotion = useRef<CardPositions | null>(null);
   const dragged = useRef<{
     source: Source;
     pointerId: number;
     x: number;
     y: number;
     moved: boolean;
+    elements: HTMLElement[];
   } | null>(null);
   const suppressClick = useRef(false);
   const sound = useGameSound();
@@ -118,21 +131,46 @@ export function Solitaire() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
+  useLayoutEffect(() => {
+    const previous = pendingMotion.current;
+    if (!state || !previous) return;
+    pendingMotion.current = null;
+    animateCardMoves(board.current, previous);
+  }, [state]);
+
   const won = state ? hasWon(state) : false;
 
+  function releaseDrag() {
+    const drag = dragged.current;
+    if (drag) releaseDraggedCards(drag.elements);
+    dragged.current = null;
+  }
+
+  function cancelDrag() {
+    if (!dragged.current?.moved) {
+      releaseDrag();
+      return;
+    }
+    const previous = captureCardPositions(board.current);
+    releaseDrag();
+    animateCardMoves(board.current, previous);
+  }
+
   function reset(nextDrawCount = drawCount) {
+    releaseDrag();
+    pendingMotion.current = null;
     setDrawCount(nextDrawCount);
     setState(deal(nextDrawCount));
     setHistory([]);
     setSelected(null);
     setSuggestion(undefined);
     setMessage("A fresh deal. Select a card or turn the stock.");
-    dragged.current = null;
     sound.play("reset");
   }
 
   function commit(next: GameState, notice: string, toFoundation = false) {
     if (!state || state === next) return;
+    releaseDrag();
     setHistory((previous) => [...previous.slice(-199), state]);
     setState(next);
     setSelected(null);
@@ -144,6 +182,8 @@ export function Solitaire() {
   function undo() {
     const previous = history.at(-1);
     if (!previous) return;
+    releaseDrag();
+    pendingMotion.current = captureCardPositions(board.current);
     setState(previous);
     setHistory((entries) => entries.slice(0, -1));
     setSelected(null);
@@ -155,6 +195,16 @@ export function Solitaire() {
   function drawCards() {
     if (!state || won) return;
     const next = draw(state);
+    if (next === state) return;
+    releaseDrag();
+    const previous = captureCardPositions(board.current);
+    const newWaste = next.waste.at(-1);
+    const stock = board.current?.querySelector<HTMLElement>(
+      "[data-solitaire-stock]",
+    );
+    if (newWaste !== undefined && stock)
+      previous.set(newWaste, stock.getBoundingClientRect());
+    pendingMotion.current = previous;
     commit(
       next,
       state.stock.length ? "Cards turned from the stock." : "Stock recycled.",
@@ -165,6 +215,7 @@ export function Solitaire() {
     if (!state || won) return false;
     const next = move(state, source, destination);
     if (next === state) return false;
+    pendingMotion.current = captureCardPositions(board.current);
     commit(
       next,
       `Moved to ${destinationName(destination)}.`,
@@ -221,38 +272,46 @@ export function Solitaire() {
 
   function beginDrag(event: PointerEvent<HTMLButtonElement>, source: Source) {
     suppressClick.current = false;
-    if (
-      won ||
-      !event.isPrimary ||
-      event.button !== 0 ||
-      event.pointerType === "touch"
-    )
-      return;
+    if (!state || won || !event.isPrimary || event.button !== 0) return;
+    releaseDrag();
+    const elements = cardElements(board.current, sourceCards(state, source));
+    if (!elements.length) return;
+    for (const element of elements) {
+      for (const animation of element.getAnimations()) animation.cancel();
+    }
     dragged.current = {
       source,
       pointerId: event.pointerId,
       x: event.clientX,
       y: event.clientY,
       moved: false,
+      elements,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
   function trackDrag(event: PointerEvent<HTMLButtonElement>) {
     const drag = dragged.current;
-    if (!drag || drag.pointerId !== event.pointerId || drag.moved) return;
-    if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 7) return;
-    drag.moved = true;
-    setSelected(drag.source);
-    setSuggestion(undefined);
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const x = event.clientX - drag.x;
+    const y = event.clientY - drag.y;
+    if (!drag.moved) {
+      if (Math.hypot(x, y) < 7) return;
+      drag.moved = true;
+      setSelected(drag.source);
+      setSuggestion(undefined);
+    }
+    positionDraggedCards(drag.elements, x, y);
   }
 
   function finishDrag(event: PointerEvent<HTMLButtonElement>) {
     const drag = dragged.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
     trackDrag(event);
-    dragged.current = null;
-    if (!drag.moved) return;
+    if (!drag.moved) {
+      releaseDrag();
+      return;
+    }
     suppressClick.current = true;
     const target = document
       .elementFromPoint(event.clientX, event.clientY)
@@ -267,6 +326,7 @@ export function Solitaire() {
           ? { kind: "foundation", suit: Number(solitaireFoundation) }
           : undefined;
     if (destination && makeMove(drag.source, destination)) return;
+    cancelDrag();
     setMessage("That destination is unavailable. Try another pile.");
   }
 
@@ -316,6 +376,7 @@ export function Solitaire() {
         )}
         aria-label={`${cardName(card)}, ${label}`}
         aria-pressed={isSelected}
+        data-solitaire-card={card}
         draggable={false}
         disabled={won}
         onClick={(event) => {
@@ -329,9 +390,8 @@ export function Solitaire() {
         onPointerDown={(event) => beginDrag(event, source)}
         onPointerMove={trackDrag}
         onPointerUp={finishDrag}
-        onPointerCancel={() => {
-          dragged.current = null;
-        }}
+        onPointerCancel={cancelDrag}
+        onLostPointerCapture={cancelDrag}
       >
         <CardFace card={card} />
       </button>
@@ -360,6 +420,7 @@ export function Solitaire() {
   }
 
   const wasteCard = state?.waste.at(-1);
+  const wastePeeks = drawCount === 3 ? (state?.waste.slice(-3, -1) ?? []) : [];
   const home = state ? cardsHome(state) : 0;
 
   return (
@@ -432,7 +493,11 @@ export function Solitaire() {
             ? `You won in ${state?.moves} moves!`
             : "Build all four foundations"}
         </div>
-        <section className="solitaire-board" aria-label="Solitaire board">
+        <section
+          ref={board}
+          className="solitaire-board"
+          aria-label="Solitaire board"
+        >
           <div className="solitaire-top">
             <div className="solitaire-pile">
               <span className="solitaire-pile-label">Stock</span>
@@ -445,6 +510,7 @@ export function Solitaire() {
                     : "solitaire-empty",
                   suggestion === "draw" && "solitaire-card-hinted",
                 )}
+                data-solitaire-stock
                 aria-label={
                   state?.stock.length
                     ? `Draw ${drawCount === 1 ? "card" : "cards"} (${state.stock.length} in stock)`
@@ -472,7 +538,27 @@ export function Solitaire() {
                   <span aria-hidden="true">—</span>
                 </span>
               ) : (
-                cardButton(wasteCard, { kind: "waste" }, "waste pile")
+                <div
+                  className="solitaire-waste-cards"
+                  style={{ "--fan-count": wastePeeks.length } as CSSProperties}
+                >
+                  {wastePeeks.length > 0 && (
+                    <span className="sr-only">
+                      Under the top card: {wastePeeks.map(cardName).join(", ")}
+                    </span>
+                  )}
+                  {wastePeeks.map((card, index) => (
+                    <span
+                      key={card}
+                      className="solitaire-card solitaire-waste-peek"
+                      style={{ "--fan-index": index } as CSSProperties}
+                      aria-hidden="true"
+                    >
+                      <CardFace card={card} />
+                    </span>
+                  ))}
+                  {cardButton(wasteCard, { kind: "waste" }, "waste pile")}
+                </div>
               )}
             </div>
             <div className="solitaire-spacer" />
@@ -511,6 +597,15 @@ export function Solitaire() {
                   key={column}
                   className="solitaire-column"
                   data-solitaire-column={column}
+                  style={
+                    {
+                      "--hidden-count": pile?.hidden ?? 0,
+                      "--face-count": Math.max(
+                        0,
+                        (pile?.cards.length ?? 0) - (pile?.hidden ?? 0) - 1,
+                      ),
+                    } as CSSProperties
+                  }
                 >
                   {!pile?.cards.length
                     ? emptySlot(

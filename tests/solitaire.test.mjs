@@ -142,3 +142,37 @@ test("hint recommends a legal move and a final king wins the game", () => {
   );
   assert.equal(hint(position({ stock: [1] })), "draw");
 });
+
+test("card motion settles at its new position and skips transitions for reduced motion", async () => {
+  const { animateCardMoves } = await import(
+    "../src/features/games/solitaire/motion.ts"
+  );
+  const transitions = [];
+  const element = {
+    dataset: { solitaireCard: "12" },
+    getAnimations: () => [],
+    getBoundingClientRect: () => ({ left: 100, top: 50 }),
+    animate: (frames, options) => transitions.push({ frames, options }),
+  };
+  const board = { querySelectorAll: () => [element] };
+  const previous = new Map([[12, { left: 20, top: 30 }]]);
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+  try {
+    globalThis.window = { matchMedia: () => ({ matches: false }) };
+    animateCardMoves(board, previous);
+    assert.equal(transitions.length, 1);
+    assert.equal(
+      transitions[0].frames[0].transform,
+      "translate3d(-80px, -20px, 0)",
+    );
+    assert.equal(transitions[0].frames[1].transform, "translate3d(0, 0, 0)");
+    assert.equal(transitions[0].options.duration, 210);
+    globalThis.window = { matchMedia: () => ({ matches: true }) };
+    animateCardMoves(board, previous);
+    assert.equal(transitions.length, 1);
+  } finally {
+    if (originalWindow)
+      Object.defineProperty(globalThis, "window", originalWindow);
+    else delete globalThis.window;
+  }
+});
