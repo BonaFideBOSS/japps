@@ -4,28 +4,30 @@ A colorful, free browser arcade built with Next.js, TypeScript, Tailwind CSS and
 
 ## Development
 
-Requires Node.js 22 or newer.
+Requires Node.js 22 or newer and the pnpm version pinned in package.json.
 
 ```sh
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 Open http://localhost:3000.
 
 ```sh
-npm run lint
-npm run typecheck
-npm run build
-npm start
+pnpm format
+pnpm check
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm start
 ```
 
 ## Add a game
 
-1. Add metadata to `src/lib/games.ts`. Use an optimized cover image via `artwork: { src: "/covers/my-game.webp" }` for new games.
+1. Add metadata to `src/lib/games.ts`, including player counts, the original release date (`addedAt`), a 1200 × 630 social preview image, and an optional `featured` flag. Use an optimized cover image via `artwork: { src: "/covers/my-game.webp" }` for new games.
 2. Build the game's browser-only logic and UI in `src/features/games/<slug>/`.
-3. Add `src/app/games/<slug>/page.tsx` with its metadata, shared GamePage layout and game component.
-4. Keep assets in `public/`, optimized for web delivery. Use the shared sound hook and shadcn components where appropriate.
+3. Add `src/app/games/<slug>/page.tsx` with `gameMetadata(game)`, the shared GamePage layout and game component. The sitemap updates from the catalog.
+4. Keep assets in `public/`, optimized for web delivery. Use the shared sound hook, fullscreen PlayPanel and shadcn components where appropriate.
 
 Each game is statically pre-rendered and its interactive code is loaded by its own route. Catalog links disable eager game-route prefetching. Games work with browser memory or local storage. There are no APIs, databases, accounts, or background services.
 

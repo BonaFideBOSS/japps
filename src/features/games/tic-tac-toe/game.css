@@ -1,21 +1,155 @@
-.turn-x { background: #c6ff791c; color: #c6ff79; border: 1px solid #c6ff7960; }
-.turn-o { background: #ff9adb1c; color: #ffa9de; border: 1px solid #ff9adb60; }
-.won-banner { background: #f9c85b26; color: #ffe091; border: 1px solid #f9c85b80; animation: banner-pop .35s ease-out; }
-.ttt-board { width: min(100%, 400px); aspect-ratio: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; background: #130e20; border: 1px solid #4b3867; border-radius: 23px; box-shadow: 0 8px 0 #110c1d, 0 16px 35px #140d2550; }
-.ttt-cell { min-width: 0; aspect-ratio: 1; border: 1px solid #53416e; border-radius: 15px; background: #33254f; box-shadow: inset 0 -5px #241939; display: grid; place-items: center; transition: background .18s, transform .18s; }
-.ttt-cell:not(:disabled):hover { background: #49356e; transform: translateY(-2px); }
-.ttt-cell:not(:disabled):active { transform: translateY(2px); }
-.cell-x { background: #36482e; border-color: #7eb14c; color: #c9f977; box-shadow: inset 0 -5px #283624; }
-.cell-o { background: #542f55; border-color: #a76699; color: #ff9bd8; box-shadow: inset 0 -5px #3c2341; }
-.ttt-mark { width: 57%; height: 57%; filter: drop-shadow(0 4px 0 #00000025); animation: mark-pop .27s cubic-bezier(.14,.7,.3,1.4) both; }
-.winning-cell { border-color: #ffe077; box-shadow: 0 0 0 2px #ffe077, 0 0 24px #ffe0773d; animation: victory-pulse 1.25s ease-in-out 2; }
-.ttt-score { display: flex; justify-content: space-between; align-items: center; gap: 9px; padding: 15px; border: 1px solid #483b61; border-radius: 13px; background: #302442; }
-.ttt-score span { display: flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 650; }
-.ttt-score span svg { width: 20px; height: 20px; }
-.ttt-score strong { font-size: 27px; font-weight: 850; line-height: 1; }
-.score-x { color: #c9f977; background: #35412d; border-color: #637c43; }
-.score-o { color: #ff9bd8; background: #4d2d4b; border-color: #8d5688; }
-.score-draw { color: #d4c5e9; }
-@keyframes mark-pop { from { opacity: 0; transform: scale(.45) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
-@keyframes victory-pulse { 50% { box-shadow: 0 0 0 2px #ffe077, 0 0 30px #ffe077a0; } }
-@keyframes banner-pop { from { transform: scale(.92); } to { transform: scale(1); } }
+.turn-x {
+  background: #c6ff791c;
+  color: #c6ff79;
+  border: 1px solid #c6ff7960;
+}
+.turn-o {
+  background: #ff9adb1c;
+  color: #ffa9de;
+  border: 1px solid #ff9adb60;
+}
+.won-banner {
+  background: #f9c85b26;
+  color: #ffe091;
+  border: 1px solid #f9c85b80;
+  animation: banner-pop 0.35s ease-out;
+}
+.ttt-board {
+  width: min(100%, 400px);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  background: #130e20;
+  border: 1px solid #4b3867;
+  border-radius: 23px;
+  box-shadow:
+    0 8px 0 #110c1d,
+    0 16px 35px #140d2550;
+}
+.ttt-cell {
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 1px solid #53416e;
+  border-radius: 15px;
+  background: #33254f;
+  box-shadow: inset 0 -5px #241939;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.ttt-cell:not(:disabled):hover {
+  background: #49356e;
+  transform: translateY(-2px);
+}
+.ttt-cell:not(:disabled):active {
+  transform: translateY(2px);
+}
+.cell-x {
+  background: #36482e;
+  border-color: #7eb14c;
+  color: #c9f977;
+  box-shadow: inset 0 -5px #283624;
+}
+.cell-o {
+  background: #542f55;
+  border-color: #a76699;
+  color: #ff9bd8;
+  box-shadow: inset 0 -5px #3c2341;
+}
+.ttt-mark {
+  width: 57%;
+  height: 57%;
+  filter: drop-shadow(0 4px 0 #00000025);
+  animation: mark-pop 0.27s cubic-bezier(0.14, 0.7, 0.3, 1.4) both;
+}
+.winning-cell {
+  border-color: #ffe077;
+  box-shadow:
+    0 0 0 2px #ffe077,
+    0 0 24px #ffe0773d;
+  animation: victory-pulse 1.25s ease-in-out 2;
+}
+.ttt-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  padding: 15px;
+  border: 1px solid #483b61;
+  border-radius: 13px;
+  background: #302442;
+}
+.ttt-score span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 650;
+}
+.ttt-score span svg {
+  width: 20px;
+  height: 20px;
+}
+.ttt-score strong {
+  font-size: 27px;
+  font-weight: 850;
+  line-height: 1;
+}
+.score-x {
+  color: #c9f977;
+  background: #35412d;
+  border-color: #637c43;
+}
+.score-o {
+  color: #ff9bd8;
+  background: #4d2d4b;
+  border-color: #8d5688;
+}
+.score-draw {
+  color: #d4c5e9;
+}
+@keyframes mark-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.45) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes victory-pulse {
+  50% {
+    box-shadow:
+      0 0 0 2px #ffe077,
+      0 0 30px #ffe077a0;
+  }
+}
+@keyframes banner-pop {
+  from {
+    transform: scale(0.92);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.ttt-mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.ttt-mode button {
+  min-width: 0;
+  height: 40px;
+  padding-inline: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ttt-mode button[aria-pressed="true"] {
+  background: #b4a3ff;
+  color: #251b32;
+}

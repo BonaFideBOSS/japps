@@ -11,11 +11,19 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/library.html", destination: "/", permanent: true },
-      { source: "/library", destination: "/", permanent: true },
+      { source: "/library.html", destination: "/games", permanent: true },
+      { source: "/library", destination: "/games", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
-      { source: "/game/:slug(2048|tic-tac-toe|image-puzzle).html", destination: "/games/:slug", permanent: true },
-      { source: "/game/:slug(2048|tic-tac-toe|image-puzzle)", destination: "/games/:slug", permanent: true },
+      {
+        source: "/game/:slug(2048|tic-tac-toe|image-puzzle).html",
+        destination: "/games/:slug",
+        permanent: true,
+      },
+      {
+        source: "/game/:slug(2048|tic-tac-toe|image-puzzle)",
+        destination: "/games/:slug",
+        permanent: true,
+      },
     ];
   },
 };
