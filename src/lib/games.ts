@@ -27,6 +27,7 @@ const catalogEntries: readonly Game[] = [
     artwork: { src: "/covers/chess.webp" },
     accent: "#c8e99b",
     addedAt: "2026-12-20",
+    featured: true,
     socialImage: "/social/chess.jpg",
   },
   {
@@ -70,7 +71,6 @@ const catalogEntries: readonly Game[] = [
     artwork: "marks",
     accent: "#b4a3ff",
     addedAt: "2021-11-09",
-    featured: true,
     socialImage: "/social/tic-tac-toe.jpg",
   },
   {
@@ -85,6 +85,7 @@ const catalogEntries: readonly Game[] = [
     artwork: { src: "/social/ludo.jpg" },
     accent: "#ffa4b8",
     addedAt: "2026-12-20",
+    featured: true,
     socialImage: "/social/ludo.jpg",
   },
   {
