@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Game } from "@/lib/games";
 import "./animated-game-artwork.css";
 
@@ -163,7 +164,6 @@ const snakeSegments = Array.from({ length: segmentCount }, (_, index) => {
   return {
     x: (index / (segmentCount - 1)) * 100,
     y,
-    delay: index * -28,
     head: index === segmentCount - 1,
   };
 });
@@ -188,28 +188,28 @@ function SnakeArtwork() {
   return (
     <div className="cover-scene">
       <div className="art-snake-field">
-        {snakePellets.map(([x, y], index) => (
+        {snakePellets.map(([x, y]) => (
           <span
             key={`${x}-${y}`}
             className="art-snake-pellet"
             style={{
               left: `${x}%`,
               top: `${y}%`,
-              animationDelay: `${-index * 80}ms`,
             }}
           />
         ))}
         {["pink", "green", "blue"].map((color) => (
           <div key={color} className={`art-snake art-snake-${color}`}>
-            {snakeSegments.map(({ x, y, delay, head }) => (
+            {snakeSegments.map(({ x, y, head }) => (
               <span
                 key={x}
                 className={head ? "art-snake-head" : undefined}
-                style={{
-                  left: `${x}%`,
-                  top: `${y}%`,
-                  animationDelay: `${delay}ms`,
-                }}
+                style={
+                  {
+                    left: `${x}%`,
+                    "--snake-y": `${y}%`,
+                  } as CSSProperties
+                }
               />
             ))}
           </div>

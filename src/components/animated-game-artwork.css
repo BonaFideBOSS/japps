@@ -392,15 +392,18 @@
 .art-snake {
   position: absolute;
   transform: scaleX(var(--snake-direction, 1));
+  transition: transform 420ms ease-out;
 }
 
 .art-snake span {
   position: absolute;
+  top: var(--snake-y);
   width: var(--snake-segment-size);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--snake-color);
   transform: translate(-50%, -50%);
+  transition: top 420ms ease-out;
 }
 
 .art-snake .art-snake-head {
@@ -428,7 +431,6 @@
   --snake-segment-size: 11%;
   --snake-direction: -1;
   --snake-drift: -11%;
-  --snake-glide-duration: 1.9s;
   top: 3%;
   left: 42%;
   width: 40%;
@@ -438,7 +440,6 @@
   --snake-color: #c5fc84;
   --snake-segment-size: 9.5%;
   --snake-drift: 12%;
-  --snake-glide-duration: 1.5s;
   top: 26%;
   left: 10%;
   width: 53%;
@@ -448,7 +449,6 @@
   --snake-color: #8bd7f7;
   --snake-segment-size: 12%;
   --snake-drift: 10%;
-  --snake-glide-duration: 1.7s;
   top: 63%;
   left: 58%;
   width: 31%;
@@ -493,6 +493,7 @@
   transform: translateY(-50%);
   border-radius: 10px;
   box-shadow: 0 0 2cqb #c7eedc40;
+  transition: top 350ms ease-out;
 }
 .art-pong-left {
   left: 7%;
@@ -516,15 +517,18 @@
   border-radius: 50%;
   transform: translate(-50%, -50%);
   box-shadow: 0 0 3cqb #fff4ac66;
+  transition:
+    top 420ms ease-out,
+    left 420ms ease-out;
 }
 .art-pong-trail-near {
-  top: 44%;
+  top: 35%;
   left: 57%;
   opacity: 0.45;
   width: 4.5cqb;
 }
 .art-pong-trail-far {
-  top: 50%;
+  top: 32%;
   left: 53%;
   opacity: 0.2;
   width: 3cqb;
@@ -559,35 +563,28 @@
       rotateY(-180deg);
   }
   .game-card-link:is(:hover, :focus-visible) .art-snake {
-    animation: cover-snake-glide var(--snake-glide-duration) ease-in-out
-      infinite alternate;
+    transform: translateX(var(--snake-drift)) scaleX(var(--snake-direction, 1));
   }
   .game-card-link:is(:hover, :focus-visible) .art-snake span {
-    animation-name: cover-snake-wave;
-    animation-duration: 1.1s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-  }
-  .game-card-link:is(:hover, :focus-visible) .art-snake-pellet {
-    animation-name: cover-pellet-glow;
-    animation-duration: 1.3s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
+    top: calc(100% - var(--snake-y));
   }
   .game-card-link:is(:hover, :focus-visible) .art-pong-ball {
-    animation: cover-pong-rally 2.6s linear infinite;
+    top: 65%;
+    left: calc(93% - 8cqb);
   }
   .game-card-link:is(:hover, :focus-visible) .art-pong-trail-near {
-    animation-delay: 55ms;
+    top: 59%;
+    left: calc(93% - 12cqb);
   }
   .game-card-link:is(:hover, :focus-visible) .art-pong-trail-far {
-    animation-delay: 110ms;
+    top: 53%;
+    left: calc(93% - 16cqb);
   }
   .game-card-link:is(:hover, :focus-visible) .art-pong-left {
-    animation: cover-pong-left 2.6s ease-in-out infinite;
+    top: 40%;
   }
   .game-card-link:is(:hover, :focus-visible) .art-pong-right {
-    animation: cover-pong-right 2.6s ease-in-out infinite;
+    top: 65%;
   }
 }
 
@@ -599,80 +596,5 @@
   45% {
     scale: 1.4;
     filter: drop-shadow(0 3cqb 1cqb #2b1c4960);
-  }
-}
-
-@keyframes cover-snake-glide {
-  0% {
-    transform: translateX(0) scaleX(var(--snake-direction, 1));
-  }
-  100% {
-    transform: translateX(var(--snake-drift)) scaleX(var(--snake-direction, 1));
-  }
-}
-
-@keyframes cover-snake-wave {
-  0%,
-  100% {
-    transform: translate(-50%, -50%);
-  }
-  25% {
-    transform: translate(-50%, -95%);
-  }
-  75% {
-    transform: translate(-50%, -5%);
-  }
-}
-
-@keyframes cover-pellet-glow {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.3);
-  }
-}
-
-@keyframes cover-pong-rally {
-  0%,
-  100% {
-    left: 61%;
-    top: 38%;
-  }
-  17% {
-    left: calc(93% - 8cqb);
-    top: 23%;
-  }
-  64% {
-    left: calc(7% + 8cqb);
-    top: 68%;
-  }
-}
-
-@keyframes cover-pong-left {
-  0%,
-  100% {
-    top: 65%;
-  }
-  17% {
-    top: 30%;
-  }
-  64% {
-    top: 68%;
-  }
-}
-
-@keyframes cover-pong-right {
-  0%,
-  100% {
-    top: 30%;
-  }
-  17% {
-    top: 23%;
-  }
-  64% {
-    top: 70%;
   }
 }
