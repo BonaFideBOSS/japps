@@ -7,10 +7,12 @@ export function GameControls({
   sound,
   onReset,
   resetLabel = "New game",
+  resetDisabled = false,
 }: {
   sound: { enabled: boolean; toggle: () => void };
   onReset: () => void;
   resetLabel?: string;
+  resetDisabled?: boolean;
 }) {
   return (
     <div className="game-controls">
@@ -24,7 +26,7 @@ export function GameControls({
       >
         {sound.enabled ? <Volume2 /> : <VolumeX />}
       </Button>
-      <Button onClick={onReset} className="game-reset">
+      <Button onClick={onReset} className="game-reset" disabled={resetDisabled}>
         <RotateCcw /> {resetLabel}
       </Button>
     </div>

@@ -33,6 +33,12 @@ Each game is statically pre-rendered and its interactive code is loaded by its o
 
 Deploy on Vercel's free plan using the Next.js preset. Follow the deployment constraints in [AGENTS.md](AGENTS.md).
 
+## Multiplayer
+
+Chess and Ludo support computer opponents, same-device multiplayer, local network play and internet play. Ludo supports two to four players. Network games use browser-native WebRTC data channels. The host shares an invitation and enters each guest's response. The lobby starts only after every selected seat is connected, and the same roster plays the entire match.
+
+Local network connections use local ICE candidates. Internet play uses a public STUN service to discover routes between browsers. Networks that require a TURN relay may fail to connect. Matches are private, temporary and intended for casual play with friends. Keep the host's tab open throughout the match. Game rules and match state remain in the browser.
+
 ## Design inspiration
 
 The original Japps visual system combines the bright game art and dark arcade atmosphere explored in [Retro Dark Themed Classic Gaming Website](https://dribbble.com/shots/25982508-Retro-Dark-Themed-Classic-Gaming-Website), [Pixel Picnic](https://dribbble.com/designsucks/shots), and [Vanta](https://dribbble.com/shots/27728322-Gaming-Brand-Dashboard-Design-Vanta).

@@ -82,6 +82,10 @@
     color-mix(in srgb, var(--ludo-shade) 60%, #21182e)
   );
 }
+.ludo-yard-unused {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
 .ludo-yard-active {
   border-color: var(--ludo-color);
   box-shadow:

@@ -6,7 +6,10 @@ import {
   settledRotation,
 } from "../src/features/games/ludo/die.ts";
 import {
+  activePlayersForCount,
+  applyMultiplayerAction,
   computerMove,
+  createMultiplayerGame,
   homeLanes,
   legalMoves,
   move,
@@ -14,6 +17,7 @@ import {
   newGame,
   pass,
   players,
+  prepareMultiplayerAction,
   roll,
   rollDie,
   safeSquares,
@@ -23,6 +27,96 @@ import {
   tokenYard,
   track,
 } from "../src/features/games/ludo/engine.ts";
+
+test("two- and three-player games rotate through only their active colors", () => {
+  for (const count of [2, 3, 4]) {
+    let game = newGame(count);
+    const active = activePlayersForCount(count);
+    assert.equal(active.length, count);
+    for (const expected of [...active, ...active]) {
+      assert.equal(game.turn, expected);
+      game = pass(roll(game, 1));
+    }
+    assert.equal(game.turn, 0);
+  }
+  assert.deepEqual(newGame(2).activePlayers, [0, 2]);
+});
+
+test("inactive colors cannot block or capture tokens", () => {
+  const initial = newGame(2);
+  const game = {
+    ...initial,
+    tokens: [[10, -1, -1, -1], [1, 1, -1, -1], ...initial.tokens.slice(2)],
+  };
+  const moved = move(roll(game, 4), 0);
+  assert.equal(moved.tokens[0][0], 14);
+  assert.deepEqual(moved.tokens[1], game.tokens[1]);
+});
+
+test("multiplayer authorizes seats and commits only legal dice actions", () => {
+  const initial = createMultiplayerGame(2);
+  assert.equal(prepareMultiplayerAction(initial, 1, { type: "roll" }), null);
+  assert.equal(
+    prepareMultiplayerAction(initial, 0, { type: "roll", die: 6 }),
+    null,
+  );
+  const request = prepareMultiplayerAction(initial, 0, { type: "roll" });
+  assert.equal(request.type, "roll");
+  assert.ok(
+    Number.isInteger(request.die) && request.die >= 1 && request.die <= 6,
+  );
+  assert.equal(
+    applyMultiplayerAction(initial, 0, { type: "roll", die: 7 }),
+    null,
+  );
+  assert.equal(
+    applyMultiplayerAction(initial, 1, { type: "roll", die: 6 }),
+    null,
+  );
+  const entered = applyMultiplayerAction(initial, 0, { type: "roll", die: 6 });
+  assert.equal(
+    applyMultiplayerAction(entered, 0, { type: "roll", die: 6 }),
+    null,
+  );
+  assert.equal(
+    applyMultiplayerAction(entered, 0, { type: "move", token: 7 }),
+    null,
+  );
+  assert.equal(
+    applyMultiplayerAction(entered, 1, { type: "move", token: 2 }),
+    null,
+  );
+  assert.equal(applyMultiplayerAction(entered, 0, { type: "pass" }), null);
+  const moved = applyMultiplayerAction(entered, 0, { type: "move", token: 2 });
+  assert.equal(moved.tokens[0][2], 0);
+  const nextTurn = applyMultiplayerAction(
+    applyMultiplayerAction(initial, 0, { type: "roll", die: 3 }),
+    0,
+    { type: "pass" },
+  );
+  assert.equal(nextTurn.turn, 2);
+  assert.ok(applyMultiplayerAction(nextTurn, 1, { type: "roll", die: 6 }));
+  assert.equal(
+    applyMultiplayerAction(nextTurn, 2, { type: "roll", die: 6 }),
+    null,
+  );
+});
+
+test("a finished multiplayer match restarts after every player accepts", () => {
+  const initial = createMultiplayerGame(3);
+  const finished = { ...initial, phase: "finished", winner: 1 };
+  assert.equal(applyMultiplayerAction(initial, 0, { type: "rematch" }), null);
+  const first = applyMultiplayerAction(finished, 0, { type: "rematch" });
+  assert.deepEqual(first.rematchVotes, [0]);
+  assert.equal(first.phase, "finished");
+  assert.equal(applyMultiplayerAction(first, 0, { type: "rematch" }), null);
+  const second = applyMultiplayerAction(first, 2, { type: "rematch" });
+  assert.deepEqual(second.rematchVotes, [0, 2]);
+  assert.deepEqual(
+    applyMultiplayerAction(second, 1, { type: "rematch" }),
+    initial,
+  );
+});
 
 test("the four clockwise routes each connect the start, shared track and private lane", () => {
   assert.equal(track.length, 52);
@@ -209,6 +303,41 @@ test("multiple complete seeded matches preserve legal positions and determine a 
     }
     assert.equal(game.phase, "finished");
     assert.ok(game.tokens[game.winner].every((piece) => piece === tokenHome));
+  }
+});
+
+test("all multiplayer seat counts can replay every committed action to a common winner", () => {
+  for (const count of [2, 3, 4]) {
+    let randomState = 1952;
+    const random = () => {
+      randomState = (Math.imul(1664525, randomState) + 1013904223) >>> 0;
+      return randomState / 2 ** 32;
+    };
+    let host = createMultiplayerGame(count);
+    let guest = createMultiplayerGame(count);
+    for (let step = 0; step < 8000 && host.phase !== "finished"; step++) {
+      const seat = host.activePlayers.indexOf(host.turn);
+      const action =
+        host.phase === "roll"
+          ? { type: "roll", die: rollDie(random) }
+          : host.phase === "pass"
+            ? { type: "pass" }
+            : { type: "move", token: computerMove(host) };
+      host = applyMultiplayerAction(host, seat, action);
+      guest = applyMultiplayerAction(
+        guest,
+        seat,
+        JSON.parse(JSON.stringify(action)),
+      );
+      assert.ok(host);
+      assert.deepEqual(guest, host);
+      for (const inactive of players.filter(
+        (player) => !host.activePlayers.includes(player),
+      ))
+        assert.ok(host.tokens[inactive].every((token) => token === tokenYard));
+    }
+    assert.equal(host.phase, "finished");
+    assert.ok(host.activePlayers.includes(host.winner));
   }
 });
 

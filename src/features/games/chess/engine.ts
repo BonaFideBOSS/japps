@@ -19,6 +19,25 @@ export interface Move {
   promotion?: Promotion;
 }
 
+export interface Entry {
+  ply: number;
+  previous: Position;
+  move: Move;
+  label: string;
+  captured: Piece | null;
+}
+
+export interface Match {
+  position: Position;
+  entries: readonly Entry[];
+  keys: readonly string[];
+  resigned: Color | null;
+  rematchVotes: readonly Color[];
+}
+
+export type ChessAction =
+  { type: "move"; move: Move } | { type: "resign" } | { type: "rematch" };
+
 export type Result =
   { type: "checkmate"; winner: Color } | { type: "draw"; reason: string };
 
@@ -320,6 +339,71 @@ export function moveLabel(
     return `${move.to > move.from ? "O-O" : "O-O-O"}${suffix}`;
   }
   return `${squareName(move.from)}${capturedPiece(position, move) ? "×" : "–"}${squareName(move.to)}${move.promotion ? `=${move.promotion.toUpperCase()}` : ""}${suffix}`;
+}
+
+export function freshMatch(): Match {
+  const position = initialPosition();
+  return {
+    position,
+    entries: [],
+    keys: [positionKey(position)],
+    resigned: null,
+    rematchVotes: [],
+  };
+}
+
+export const seatColor = (seat: number): Color => (seat === 1 ? "b" : "w");
+export const colorSeat = (color: Color): number => (color === "b" ? 1 : 0);
+
+// Every client replays the same action against its own match. The seat comes
+// from the connection, and only a move returned by the engine can be applied.
+export function applyChessAction(
+  match: Match,
+  seat: number,
+  action: unknown,
+): Match | null {
+  if (seat !== 0 && seat !== 1) return null;
+  if (!action || typeof action !== "object" || !("type" in action)) return null;
+  const color = seatColor(seat);
+  const { position, entries, keys } = match;
+  const moves = legalMoves(position);
+  const finished = Boolean(match.resigned || gameResult(position, keys, moves));
+  if (action.type === "rematch") {
+    if (!finished || match.rematchVotes.includes(color)) return null;
+    return match.rematchVotes.length
+      ? freshMatch()
+      : { ...match, rematchVotes: [color] };
+  }
+  if (finished) return null;
+  if (action.type === "resign") return { ...match, resigned: color };
+  if (action.type !== "move" || position.turn !== color || !("move" in action))
+    return null;
+  if (!action.move || typeof action.move !== "object") return null;
+  const proposed = action.move as Partial<Move>;
+  const move = moves.find(
+    (candidate) =>
+      candidate.from === proposed.from &&
+      candidate.to === proposed.to &&
+      candidate.promotion === proposed.promotion,
+  );
+  if (!move) return null;
+
+  const next = applyMove(position, move);
+  return {
+    ...match,
+    position: next,
+    keys: [...keys, positionKey(next)],
+    entries: [
+      ...entries,
+      {
+        ply: entries.length + 1,
+        previous: position,
+        move,
+        label: moveLabel(position, move, next),
+        captured: capturedPiece(position, move),
+      },
+    ],
+  };
 }
 
 const values: Record<Kind, number> = {

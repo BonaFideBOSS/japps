@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  applyChessAction,
   applyMove,
   computerMove,
+  freshMatch,
   gameResult,
   inCheck,
   initialPosition,
@@ -198,4 +200,135 @@ test("the computer finds a mate in one and chooses only legal moves", () => {
     });
     assert.equal(computerMove(applyMove(current, move), difficulty), null);
   }
+});
+
+function matchMove(from, to, promotion) {
+  return {
+    type: "move",
+    move: { from: square(from), to: square(to), promotion },
+  };
+}
+
+test("match actions reject invalid remote input and enforce seat ownership", () => {
+  const initial = freshMatch();
+  const move = matchMove("e2", "e4");
+  assert.equal(applyChessAction(initial, 1, move), null);
+  assert.equal(applyChessAction(initial, 2, move), null);
+  assert.equal(applyChessAction(initial, 0, matchMove("e2", "e5")), null);
+  assert.equal(applyChessAction(initial, 0, matchMove("e2", "e4", "q")), null);
+  assert.equal(
+    applyChessAction(initial, 0, { type: "move", move: null }),
+    null,
+  );
+  assert.equal(
+    applyChessAction(initial, 0, { type: "move", move: { from: -1, to: 100 } }),
+    null,
+  );
+  assert.equal(applyChessAction(initial, 0, { type: "reset" }), null);
+  assert.equal(applyChessAction(initial, 0, null), null);
+
+  const first = applyChessAction(initial, 0, move);
+  assert.ok(first);
+  assert.equal(first.position.turn, "b");
+  assert.equal(first.position.board[square("e4")], "wp");
+  assert.equal(first.entries.length, 1);
+  assert.deepEqual(first.entries[0].previous, initial.position);
+  assert.equal(initial.position.board[square("e2")], "wp");
+  assert.equal(applyChessAction(first, 0, matchMove("d2", "d4")), null);
+
+  const black = matchMove("e7", "e5");
+  const next = applyChessAction(first, 1, black);
+  assert.ok(next);
+  assert.deepEqual(
+    next,
+    applyChessAction(applyChessAction(freshMatch(), 0, move), 1, black),
+  );
+});
+
+test("a network rematch requires both players and never diverges after checkmate", () => {
+  let match = freshMatch();
+  assert.equal(applyChessAction(match, 0, { type: "rematch" }), null);
+  for (const [seat, from, to] of [
+    [0, "f2", "f3"],
+    [1, "e7", "e5"],
+    [0, "g2", "g4"],
+    [1, "d8", "h4"],
+  ]) {
+    match = applyChessAction(match, seat, matchMove(from, to));
+    assert.ok(match);
+  }
+  assert.deepEqual(gameResult(match.position, match.keys), {
+    type: "checkmate",
+    winner: "b",
+  });
+  assert.equal(applyChessAction(match, 0, { type: "resign" }), null);
+  assert.equal(applyChessAction(match, 0, matchMove("e2", "e4")), null);
+  const voted = applyChessAction(match, 0, { type: "rematch" });
+  assert.ok(voted);
+  assert.deepEqual(voted.rematchVotes, ["w"]);
+  assert.equal(applyChessAction(voted, 0, { type: "rematch" }), null);
+  assert.deepEqual(
+    applyChessAction(voted, 1, { type: "rematch" }),
+    freshMatch(),
+  );
+});
+
+test("resignation attributes the result to the connection seat even out of turn", () => {
+  const resigned = applyChessAction(freshMatch(), 1, {
+    type: "resign",
+    seat: 0,
+  });
+  assert.ok(resigned);
+  assert.equal(resigned.resigned, "b");
+  assert.equal(applyChessAction(resigned, 0, matchMove("e2", "e4")), null);
+  assert.equal(applyChessAction(resigned, 0, { type: "resign" }), null);
+  assert.deepEqual(
+    applyChessAction(applyChessAction(resigned, 1, { type: "rematch" }), 0, {
+      type: "rematch",
+    }),
+    freshMatch(),
+  );
+});
+
+test("network move validation requires the chosen promotion and rejects post-draw moves", () => {
+  const promotionPosition = position("1r5k/P7/8/8/8/8/8/7K w - - 0");
+  const beforePromotion = {
+    ...freshMatch(),
+    position: promotionPosition,
+    keys: [positionKey(promotionPosition)],
+  };
+  assert.equal(
+    applyChessAction(beforePromotion, 0, matchMove("a7", "b8")),
+    null,
+  );
+  assert.equal(
+    applyChessAction(beforePromotion, 0, matchMove("a7", "b8", "k")),
+    null,
+  );
+  const promoted = applyChessAction(
+    beforePromotion,
+    0,
+    matchMove("a7", "b8", "n"),
+  );
+  assert.ok(promoted);
+  assert.equal(promoted.position.board[square("b8")], "wn");
+  assert.equal(promoted.entries[0].captured, "br");
+
+  let match = freshMatch();
+  for (let cycle = 0; cycle < 2; cycle++) {
+    for (const [seat, from, to] of [
+      [0, "g1", "f3"],
+      [1, "g8", "f6"],
+      [0, "f3", "g1"],
+      [1, "f6", "g8"],
+    ]) {
+      match = applyChessAction(match, seat, matchMove(from, to));
+      assert.ok(match);
+    }
+  }
+  assert.deepEqual(gameResult(match.position, match.keys), {
+    type: "draw",
+    reason: "Threefold repetition",
+  });
+  assert.equal(applyChessAction(match, 0, matchMove("e2", "e4")), null);
 });

@@ -25,6 +25,9 @@
   color: #ffe091;
   border-color: #f9c85b80;
 }
+.chess-network-error {
+  color: #ffc3d0;
+}
 .chess-board {
   position: relative;
   display: grid;
@@ -274,6 +277,8 @@
     gap: 8px;
   }
   .play-panel:has(.chess-area) .game-controls,
+  .play-panel:has(.chess-area) .game-setting:has(#chess-mode),
+  .play-panel:has(.chess-area) .game-toolbar > .sidebar-hint,
   .chess-actions {
     grid-column: 1 / -1;
   }
