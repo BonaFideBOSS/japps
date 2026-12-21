@@ -16,6 +16,20 @@ export interface Game {
 
 export const games: readonly Game[] = [
   {
+    slug: "chess",
+    title: "Chess",
+    category: "Strategy",
+    description:
+      "Challenge the computer to a free online game of chess, with three difficulty levels and full classic rules.",
+    instructions:
+      "Choose White or Black and a computer difficulty. Tap a piece and a highlighted destination, or use arrow keys and Enter. Protect your king, capture opposing pieces, and deliver checkmate. Castling, en passant, pawn promotion and draws are supported.",
+    players: [1],
+    artwork: { src: "/covers/chess.webp" },
+    accent: "#c8e99b",
+    addedAt: "2026-12-20",
+    socialImage: "/social/chess.jpg",
+  },
+  {
     slug: "2048",
     title: "2048",
     category: "Puzzle",
