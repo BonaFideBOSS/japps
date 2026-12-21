@@ -1,0 +1,316 @@
+.solitaire-area {
+  color: #e2f5ed;
+  min-width: 0;
+}
+.solitaire-banner {
+  color: #a3f0cb;
+  border: 1px solid #75dcb665;
+  background: #75dcb612;
+  text-align: center;
+}
+.solitaire-board {
+  --card-gap: clamp(3px, 1.05cqw, 9px);
+  container-type: inline-size;
+  isolation: isolate;
+  width: min(100%, 690px);
+  min-height: 300px;
+  padding: clamp(8px, 1.6vw, 20px);
+  border: 1px solid #579e8d;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 40% 35%, #235e55, #163d3b 80%);
+  box-shadow:
+    inset 0 0 0 3px #ffffff0b,
+    0 6px 0 #100e1a;
+  user-select: none;
+}
+.solitaire-top,
+.solitaire-tableau {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--card-gap);
+  align-items: start;
+}
+.solitaire-top {
+  margin-bottom: clamp(13px, 4cqw, 25px);
+}
+.solitaire-pile-label {
+  display: block;
+  color: #b4ded4;
+  font-size: clamp(9px, 2cqw, 15px);
+  text-transform: capitalize;
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.solitaire-waste-cards {
+  position: relative;
+  --fan-step: 40%;
+}
+.solitaire-waste-cards > button {
+  margin-inline-start: calc(var(--fan-count) * var(--fan-step));
+}
+.solitaire-waste-cards .solitaire-waste-peek {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--fan-index) * var(--fan-step));
+  pointer-events: none;
+}
+.solitaire-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.solitaire-card {
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: clamp(4px, 1cqw, 8px);
+  border: 1px solid #ece0c8;
+  background: #fff9ed;
+  color: #28273d;
+  font-weight: 850;
+  box-shadow: 0 2px 4px #0a201950;
+}
+button.solitaire-card {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+button.solitaire-card[data-solitaire-card] {
+  cursor: grab;
+  touch-action: none;
+}
+.solitaire-card[data-solitaire-dragging] {
+  pointer-events: none;
+  cursor: grabbing;
+  box-shadow:
+    0 12px 22px #102a25b0,
+    inset 0 0 0 2px #ffd875;
+  will-change: translate;
+}
+button.solitaire-card:disabled {
+  cursor: default;
+}
+button.solitaire-card:focus-visible {
+  outline: 2px solid #ffe176;
+  outline-offset: 1px;
+}
+.solitaire-card-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: solitaire-reveal 0.18s ease-out;
+}
+.solitaire-card-red {
+  color: #bc234c;
+}
+.solitaire-corner {
+  position: absolute;
+  top: 4%;
+  left: 8%;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  font-size: clamp(10px, 2.6cqw, 23px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.solitaire-corner-bottom {
+  top: auto;
+  left: auto;
+  right: 8%;
+  bottom: 4%;
+  transform: rotate(180deg);
+}
+.solitaire-pip {
+  font-size: clamp(15px, 5.5cqw, 49px);
+  line-height: 1;
+}
+.solitaire-card-back {
+  background:
+    repeating-linear-gradient(45deg, #b7c6fc29 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, #b7c6fc29 0 1px, transparent 1px 6px),
+    #554588;
+  border: 1px solid #cabaeb;
+  box-shadow:
+    inset 0 0 0 clamp(2px, 0.6cqw, 5px) #6957a5,
+    0 2px 4px #0a201950;
+}
+.solitaire-stock-count {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #362659;
+  font-size: clamp(10px, 2.5cqw, 21px);
+  color: #f6eaff;
+  box-shadow: 0 2px 4px #25123b80;
+}
+.solitaire-empty {
+  background: #0c2c2342;
+  border: 1px dashed #94d2bc80;
+  box-shadow: inset 0 2px 3px #0b281b35;
+  color: #92b9ad;
+  font-size: clamp(16px, 5cqw, 31px);
+}
+.solitaire-empty svg {
+  width: 48%;
+  height: auto;
+}
+.solitaire-tableau .solitaire-card + .solitaire-card {
+  margin-top: -89%;
+}
+.solitaire-tableau .solitaire-card-back + .solitaire-card {
+  margin-top: -118%;
+}
+.solitaire-card-selected,
+.solitaire-card-target {
+  border-color: #ffd875;
+  box-shadow:
+    inset 0 0 0 2px #ffd875,
+    0 0 9px #ffd87575;
+}
+.solitaire-card-target {
+  border-color: #9ef3c4;
+  box-shadow:
+    inset 0 0 0 2px #9ef3c4,
+    0 0 8px #9ef3c460;
+}
+.solitaire-card-hinted {
+  border-color: #ffe176;
+  box-shadow: inset 0 0 0 2px #ffe176;
+  animation: solitaire-hint 0.7s ease-in-out 3 alternate;
+}
+.solitaire-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.solitaire-message {
+  color: #b5ebd4;
+  min-height: 2.5em;
+  font-weight: 650;
+  display: grid;
+  align-items: center;
+}
+.play-panel-fullscreen .solitaire-area {
+  justify-content: center;
+  min-height: max-content;
+  gap: 12px;
+  padding: 16px;
+}
+.play-panel-fullscreen .solitaire-board {
+  width: min(100%, max(360px, calc((100dvh - 104px) * 1.65)));
+  min-height: max(270px, calc(100dvh - 170px));
+}
+.play-panel-fullscreen .solitaire-column {
+  --card-width: calc((100cqw - 6 * var(--card-gap)) / 7);
+  --card-height: calc(var(--card-width) * 1.4);
+  --hidden-step: clamp(6px, calc(var(--card-width) * 0.14), 20px);
+  --available-spread: calc(
+    100dvh -
+    180px -
+    2 *
+    var(--card-height) -
+    var(--hidden-count) *
+    var(--hidden-step)
+  );
+  --face-step: clamp(
+    clamp(15px, 3cqw, 29px),
+    calc(var(--available-spread) / max(1, var(--face-count))),
+    clamp(15px, calc(var(--card-width) * 0.48), 54px)
+  );
+}
+.play-panel-fullscreen .solitaire-tableau .solitaire-card + .solitaire-card {
+  margin-top: calc(-140% + var(--face-step));
+}
+.play-panel-fullscreen
+  .solitaire-tableau
+  .solitaire-card-back
+  + .solitaire-card {
+  margin-top: calc(-140% + var(--hidden-step));
+}
+.play-panel-fullscreen .solitaire-message {
+  min-height: 1.5em;
+}
+@keyframes solitaire-reveal {
+  from {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes solitaire-hint {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.2);
+  }
+}
+@media (max-width: 760px) {
+  .solitaire-board {
+    min-height: 230px;
+    border-radius: 12px;
+  }
+  .solitaire-corner-bottom {
+    display: none;
+  }
+  .solitaire-waste-peek .solitaire-corner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .solitaire-area {
+    padding-inline: 8px;
+  }
+  .play-panel-fullscreen .solitaire-area {
+    gap: 9px;
+    padding: 12px 8px;
+  }
+  .play-panel-fullscreen .solitaire-board {
+    width: 100%;
+    min-height: clamp(240px, calc(100dvh - 420px), 385px);
+  }
+  .play-panel-fullscreen .solitaire-column {
+    --available-spread: calc(
+      100dvh -
+      380px -
+      2 *
+      var(--card-height) -
+      var(--hidden-count) *
+      var(--hidden-step)
+    );
+  }
+  .play-panel-fullscreen .solitaire-banner {
+    padding: 7px 12px;
+    min-height: 36px;
+    font-size: 15px;
+  }
+}
+@media (min-width: 380px) and (max-width: 760px) {
+  .play-panel-fullscreen:has(.solitaire-area) .game-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: end;
+    padding: 8px 12px;
+  }
+  .play-panel-fullscreen:has(.solitaire-area) .game-toolbar .stat-pair {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solitaire-card,
+  .solitaire-card-face {
+    animation: none;
+    transition: none;
+  }
+}

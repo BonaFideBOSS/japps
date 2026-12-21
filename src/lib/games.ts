@@ -45,6 +45,20 @@ const catalogEntries: readonly Game[] = [
     socialImage: "/social/2048.jpg",
   },
   {
+    slug: "solitaire",
+    title: "Solitaire",
+    category: "Puzzle",
+    description:
+      "Relax with classic Klondike Solitaire. Stack all 52 cards by suit and enjoy draw-one or draw-three play in your browser.",
+    instructions:
+      "Arrange face-up cards in descending order with alternating colors. Only kings can fill empty columns. Draw cards from the stock, then build the four suit foundations from ace to king. Tap a card and a destination, drag cards, or double-click to send a card to its foundation. Use hints and undo when you need them.",
+    players: [1],
+    artwork: { src: "/covers/solitaire.webp" },
+    accent: "#83e6bd",
+    addedAt: "2026-12-20",
+    socialImage: "/social/solitaire.jpg",
+  },
+  {
     slug: "tic-tac-toe",
     title: "Tic-Tac-Toe",
     category: "Strategy",
