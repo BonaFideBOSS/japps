@@ -420,10 +420,6 @@ button.ludo-token:focus-visible {
   font-size: 13px;
   font-weight: 750;
 }
-.ludo-player-info small {
-  font-size: 10px;
-  font-weight: 650;
-}
 .ludo-player-progress {
   display: block;
   font-size: 10px;
@@ -465,9 +461,6 @@ button.ludo-token:focus-visible {
   }
   .ludo-player-info {
     gap: 5px;
-  }
-  .ludo-player-info small {
-    display: none;
   }
   .play-panel-fullscreen .ludo-area {
     --ludo-board-size: clamp(210px, calc(100dvh - 280px), 700px);

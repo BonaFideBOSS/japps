@@ -4,6 +4,7 @@
 - Target Vercel's free plan. Never run background jobs on the server or add APIs that take longer than 10 seconds. Keep gameplay, timers, audio, and persistence entirely in the browser.
 - Use the Next.js App Router with TypeScript, React Server Components by default, and official shadcn/ui components with Tailwind. Use client components only where browser interaction requires them.
 - Use the themed shadcn Select for dropdowns across the app, including fullscreen game controls. Keep the styling consistent across desktop and mobile.
+- Keep interfaces simple, uncluttered, and easy to understand at a glance. Prioritize gameplay and essential controls. Use clear visual cues and avoid redundant labels, duplicate controls, decorative clutter, and unnecessary explanatory text. Preserve accessible labels and meaningful feedback.
 - Keep each game in its own feature directory and route. The catalog contains metadata only. Avoid eagerly importing game engines or large game assets into shared layouts or the homepage.
 - Keep game logic independent of presentation where practical. Support mobile and keyboard input, reduced-motion preferences, and optional sound. Validate any data read from local storage.
 - Use pnpm exclusively for dependency installation and scripts. Commit only the pnpm lockfile. Use Biome for formatting and linting.

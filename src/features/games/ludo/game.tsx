@@ -498,7 +498,8 @@ export function Ludo() {
                     <span className="ludo-player-dot" />
                     <div>
                       <strong>
-                        {labels[player]} <small>({colors[player]})</small>
+                        {labels[player]}
+                        <span className="sr-only">, {colors[player]}</span>
                       </strong>
                       <span className="ludo-player-progress">
                         {racing} racing · {4 - racing - home} in yard
