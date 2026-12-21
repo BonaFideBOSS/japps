@@ -236,12 +236,33 @@
   color: #a89cba;
   font-weight: 500;
 }
-.play-panel-fullscreen .chess-board {
-  width: min(100%, var(--fullscreen-board-size));
+.play-panel-fullscreen .chess-area {
+  /* Reserve room for the turn banner, hint, gaps, and vertical padding. */
+  --chess-fullscreen-board-size: max(200px, calc(100dvh - 128px));
+  min-height: max-content;
+  padding-block: 16px;
+  gap: 12px;
+}
+.play-panel-fullscreen .chess-board,
+.play-panel-fullscreen .chess-status {
+  width: min(100%, var(--chess-fullscreen-board-size));
   flex-shrink: 0;
 }
-.play-panel-fullscreen .chess-area {
-  min-height: 0;
+.play-panel-fullscreen .chess-status {
+  min-height: 44px;
+  padding-block: 8px;
+}
+.play-panel-fullscreen .chess-coordinate {
+  font-size: clamp(8px, 1.6cqi, 14px);
+}
+@media (min-width: 761px) {
+  .play-panel-fullscreen .chess-area {
+    /* Keep the full board in view even if the move history grows taller. */
+    height: 100dvh;
+    align-self: start;
+    position: sticky;
+    top: 0;
+  }
 }
 @media (max-width: 760px) {
   .play-panel:has(.chess-area) .game-toolbar {
@@ -260,6 +281,7 @@
     min-height: 0;
   }
   .play-panel-fullscreen .chess-area {
+    --chess-fullscreen-board-size: max(250px, calc(100dvh - 128px));
     padding-block: 12px;
     gap: 10px;
   }
