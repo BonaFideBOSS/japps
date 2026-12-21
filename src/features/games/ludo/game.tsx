@@ -2,18 +2,14 @@
 
 import "./game.css";
 import { Star, Trophy } from "lucide-react";
-import {
-  type CSSProperties,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GameControls } from "@/components/game-controls";
 import { PlayPanel } from "@/components/play-panel";
 import { Button } from "@/components/ui/button";
 import { useGameSound } from "@/lib/use-game-sound";
 import { cn } from "@/lib/utils";
+import { dieRollDuration } from "./die";
+import { DieVisual } from "./die-visual";
 import {
   colors,
   computerMove,
@@ -44,50 +40,6 @@ const yardCorners = [
   [10, 1],
 ];
 const tokenNumbers = [0, 1, 2, 3];
-const pipPositions = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-const dicePips = [
-  [4],
-  [0, 8],
-  [0, 4, 8],
-  [0, 2, 6, 8],
-  [0, 2, 4, 6, 8],
-  [0, 2, 3, 5, 6, 8],
-];
-
-const dieFaces = [
-  { value: 1, transform: "translateZ(var(--die-depth))", x: 0, y: 0 },
-  {
-    value: 2,
-    transform: "rotateX(90deg) translateZ(var(--die-depth))",
-    x: -90,
-    y: 0,
-  },
-  {
-    value: 3,
-    transform: "rotateY(90deg) translateZ(var(--die-depth))",
-    x: 0,
-    y: -90,
-  },
-  {
-    value: 4,
-    transform: "rotateY(-90deg) translateZ(var(--die-depth))",
-    x: 0,
-    y: 90,
-  },
-  {
-    value: 5,
-    transform: "rotateX(-90deg) translateZ(var(--die-depth))",
-    x: 90,
-    y: 0,
-  },
-  {
-    value: 6,
-    transform: "rotateX(180deg) translateZ(var(--die-depth))",
-    x: 180,
-    y: 0,
-  },
-];
-
 function Dice({
   value,
   rolling,
@@ -99,7 +51,6 @@ function Dice({
   canRoll: boolean;
   onRoll: () => void;
 }) {
-  const face = dieFaces[value - 1];
   return (
     <Button
       variant="ghost"
@@ -117,36 +68,7 @@ function Dice({
       <span className="ludo-die-scene" aria-hidden="true">
         <span className="ludo-die-shadow" />
         <span className="ludo-die-hop">
-          <span className="ludo-die-tilt">
-            <span
-              className="ludo-die-cube"
-              style={
-                {
-                  "--die-final-x": `${face.x}deg`,
-                  "--die-final-y": `${face.y}deg`,
-                } as CSSProperties
-              }
-            >
-              {dieFaces.map((side) => (
-                <span
-                  key={side.value}
-                  className="ludo-die-face"
-                  style={{ transform: side.transform }}
-                >
-                  {pipPositions.map((index) => (
-                    <span
-                      key={index}
-                      className={
-                        dicePips[side.value - 1].includes(index)
-                          ? "ludo-pip"
-                          : undefined
-                      }
-                    />
-                  ))}
-                </span>
-              ))}
-            </span>
-          </span>
+          <DieVisual value={value} rolling={rolling} />
         </span>
       </span>
       <span className="ludo-die-label">
@@ -495,7 +417,7 @@ export function Ludo() {
 
     const delay =
       animation?.type === "roll"
-        ? 780
+        ? dieRollDuration
         : animation?.type === "move"
           ? 132
           : game.phase === "pass"

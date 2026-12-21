@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  facingValue,
+  rollRotation,
+  settledRotation,
+} from "../src/features/games/ludo/die.ts";
+import {
   computerMove,
   homeLanes,
   legalMoves,
@@ -204,5 +209,16 @@ test("multiple complete seeded matches preserve legal positions and determine a 
     }
     assert.equal(game.phase, "finished");
     assert.ok(game.tokens[game.winner].every((piece) => piece === tokenHome));
+  }
+});
+
+test("a rounded die displays the selected face after every possible roll", () => {
+  for (let value = 1; value <= 6; value++) {
+    assert.equal(facingValue(settledRotation(value)), value);
+    for (let previous = 1; previous <= 6; previous++) {
+      const start = settledRotation(previous);
+      assert.deepEqual(rollRotation(start, value, 0), start);
+      assert.equal(facingValue(rollRotation(start, value, 1)), value);
+    }
   }
 });
