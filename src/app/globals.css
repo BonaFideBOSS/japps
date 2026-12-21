@@ -413,6 +413,14 @@ button:focus-visible,
 .game-cover-image {
   object-fit: cover;
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .game-cover-image {
+    transition: transform 0.25s;
+  }
+  .game-card-link:is(:hover, :focus-visible) .game-cover-image {
+    transform: scale(1.08);
+  }
+}
 .art-cover {
   background: #35274c;
 }
