@@ -38,6 +38,7 @@ type Summary = {
   boost: number;
   seconds: number;
   crashReason: Arena["crashReason"];
+  knockout: string | null;
   ranks: { id: number; name: string; score: number; color: string }[];
 };
 
@@ -49,10 +50,23 @@ function summarize(arena: Arena): Summary {
     boost: Math.round(player.boost),
     seconds: Math.floor(arena.elapsed),
     crashReason: arena.crashReason,
+    knockout:
+      arena.lastKnockout && arena.elapsed - arena.lastKnockout.at < 2.5
+        ? arena.lastKnockout.name
+        : null,
     ranks: arena.snakes
       .map(({ id, name, score, color }) => ({ id, name, score, color }))
       .sort((a, b) => b.score - a.score),
   };
+}
+
+function describeCrash(reason: Arena["crashReason"]) {
+  if (!reason) return "Your run ended.";
+  if (reason.type === "wall") return "You hit the wall.";
+  if (reason.type === "head-on")
+    return `Head-on collision with ${reason.rival}. Both snakes crashed.`;
+  if (reason.type === "body") return `Your head hit ${reason.rival}’s body.`;
+  return `Your head hit ${reason.rival}.`;
 }
 
 type BestScores = Record<Difficulty, number>;
@@ -142,10 +156,9 @@ export function SnakeArena() {
       while (elapsed >= 1 / 60) {
         const result = stepArena(arena.current, 1 / 60, boosting.current);
         elapsed -= 1 / 60;
-        if (result.eaten) {
-          play("merge");
-          updateBest(arena.current);
-        }
+        if (result.eaten) updateBest(arena.current);
+        if (result.knockedOut > 0) play("win");
+        else if (result.eaten) play("merge");
         if (result.crashed) {
           boosting.current = false;
           drawArena(canvas.current, arena.current, false, motion.matches);
@@ -306,7 +319,9 @@ export function SnakeArena() {
           </ol>
           <p className="sidebar-hint">
             Mouse, touch, or arrow keys / WASD to steer. Hold Space or Boost to
-            sprint. Press P to pause or resume.
+            sprint. Cut off rivals so their heads hit your snake, then collect
+            the dropped food. Head-on collisions eliminate both snakes. Press P
+            to pause or resume.
           </p>
         </>
       }
@@ -319,7 +334,9 @@ export function SnakeArena() {
               {phase === "ended"
                 ? "Run ended"
                 : phase === "playing"
-                  ? "In the arena"
+                  ? summary.knockout
+                    ? `${summary.knockout} crashed into you!`
+                    : "In the arena"
                   : phase === "paused"
                     ? "Paused"
                     : "Ready to play"}
@@ -369,7 +386,7 @@ export function SnakeArena() {
                 </h2>
                 <p>
                   {phase === "ended"
-                    ? `You collected ${summary.score} food. ${summary.crashReason === "wall" ? "You hit the wall." : "You collided with a rival."}`
+                    ? `You collected ${summary.score} food. ${describeCrash(summary.crashReason)}`
                     : phase === "paused"
                       ? "Your rivals can wait."
                       : "Grow bigger. Dodge rivals."}

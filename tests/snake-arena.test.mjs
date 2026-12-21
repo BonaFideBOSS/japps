@@ -63,19 +63,15 @@ test("steering gradually changes direction; boosting consumes and recovers energ
   assert.ok(player.boost > energy);
 });
 
-test("a wall or another snake's body ends the player's run", () => {
+test("hitting a wall ends the player’s run", () => {
   const random = randomGenerator();
   const wall = createArena("classic", random);
   wall.snakes[0].body[0].x = WIDTH - RADIUS - 0.1;
   assert.equal(stepArena(wall, 1 / 60, false, random).crashed, true);
-  assert.equal(wall.crashReason, "wall");
+  assert.deepEqual(wall.crashReason, { type: "wall" });
   const elapsed = wall.elapsed;
   stepArena(wall, 1 / 60, false, random);
   assert.equal(wall.elapsed, elapsed);
-  const collision = createArena("classic", random);
-  collision.snakes[1].body = [{ x: 490, y: 320 }];
-  assert.equal(stepArena(collision, 1 / 60, false, random).crashed, true);
-  assert.equal(collision.crashReason, "rival");
 });
 
 test("a crashed rival leaves food and respawns without removing the player", () => {
@@ -180,4 +176,101 @@ test("rivals keep searching, collecting and respawning after a minute at every d
     assert.ok(collected > 100, `${difficulty}: only ${collected} pellets`);
     assert.ok(respawns > 0);
   }
+});
+
+function collisionScenario(playerPose, rivalPose) {
+  const random = () => 0.7;
+  const arena = createArena("classic", random);
+  arena.snakes = arena.snakes.slice(0, 2);
+  const [player, rival] = arena.snakes;
+  for (const [snake, [x, y, angle]] of [
+    [player, playerPose],
+    [rival, rivalPose],
+  ]) {
+    snake.angle = angle;
+    snake.targetAngle = angle;
+    snake.body = Array.from({ length: 10 }, (_, i) => ({
+      x: x - i * 9 * Math.cos(angle),
+      y: y - i * 9 * Math.sin(angle),
+    }));
+    snake.trail = snake.body.map((part) => ({ ...part }));
+    snake.trailOffset = 0;
+    snake.rethink = 1;
+  }
+  return { arena, player, rival, random };
+}
+
+test("a rival clipping the back of the player's head dies while the player continues", () => {
+  // The reported screenshot: the player turns southeast while a rival
+  // approaches from behind and to the right. Their head circles overlap,
+  // but the player's nose is moving clear of the collision.
+  const { arena, player, rival, random } = collisionScenario(
+    [480, 320, Math.PI / 4],
+    [486, 304, Math.PI / 2 + 0.3],
+  );
+  const result = stepArena(arena, 1 / 60, false, random);
+  assert.equal(result.crashed, false);
+  assert.equal(result.opponentsCrashed, 1);
+  assert.equal(result.knockedOut, 1);
+  assert.equal(arena.ended, false);
+  assert.equal(arena.crashReason, null);
+  assert.equal(arena.snakes[0], player);
+  assert.notEqual(arena.snakes[1], rival);
+  assert.equal(arena.lastKnockout.name, rival.name);
+  assert.ok(arena.food.length > 72);
+  assert.ok(
+    arena.food.some(
+      (food) =>
+        Math.hypot(food.x - rival.body[0].x, food.y - rival.body[0].y) < 1,
+    ),
+  );
+});
+
+test("cutting across a rival's path defeats only the snake whose head strikes the body", () => {
+  const { arena, player, rival, random } = collisionScenario(
+    [480, 320, 0],
+    [435, 301, Math.PI / 2],
+  );
+  const result = stepArena(arena, 1 / 60, false, random);
+  assert.equal(result.crashed, false);
+  assert.equal(result.knockedOut, 1);
+  assert.equal(arena.snakes[0], player);
+  assert.equal(arena.lastKnockout.name, rival.name);
+});
+
+test("the player dies when their own head hits a rival's body", () => {
+  const { arena, rival, random } = collisionScenario(
+    [480, 320, 0],
+    [499, 365, Math.PI / 2],
+  );
+  const result = stepArena(arena, 1 / 60, false, random);
+  assert.equal(result.crashed, true);
+  assert.equal(result.opponentsCrashed, 0);
+  assert.deepEqual(arena.crashReason, { type: "body", rival: rival.name });
+  assert.equal(arena.snakes[1], rival);
+});
+
+test("a genuine head-on collision eliminates both snakes and reports the mutual crash", () => {
+  const { arena, rival, random } = collisionScenario(
+    [480, 320, 0],
+    [500, 320, Math.PI],
+  );
+  const result = stepArena(arena, 1 / 60, false, random);
+  assert.equal(result.crashed, true);
+  assert.equal(result.opponentsCrashed, 1);
+  assert.equal(result.knockedOut, 0);
+  assert.deepEqual(arena.crashReason, { type: "head-on", rival: rival.name });
+  assert.equal(arena.snakes.includes(rival), false);
+  assert.ok(arena.food.length > 72);
+});
+
+test("a side-by-side head graze does not count as a head-on collision", () => {
+  const { arena, rival, random } = collisionScenario(
+    [480, 320, 0],
+    [480, 337, 0],
+  );
+  const result = stepArena(arena, 1 / 60, false, random);
+  assert.equal(result.crashed, false);
+  assert.equal(result.opponentsCrashed, 0);
+  assert.equal(arena.snakes[1], rival);
 });

@@ -66,7 +66,7 @@ export const games: readonly Game[] = [
     description:
       "Slither, collect glowing food and outmaneuver computer-controlled rivals in a colorful snake survival arena.",
     instructions:
-      "Steer with your mouse, drag on the arena, or use arrow keys or WASD. Collect food to grow, hold Space or Boost to sprint, and avoid the walls and other snakes. Opponents respawn after a crash. Survive as long as you can!",
+      "Steer with your mouse, drag on the arena, or use arrow keys or WASD. Collect food to grow and hold Space or Boost to sprint. Keep your head clear of rivals and walls. Cut across a rival’s path so their head hits your snake, then eat the dropped food. Head-on collisions eliminate both snakes. Opponents respawn after a crash.",
     players: [1],
     artwork: { src: "/covers/snake-arena.webp" },
     accent: "#c4fb78",

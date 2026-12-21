@@ -5,7 +5,9 @@ const SPACING = 9;
 const FOOD_GOAL = 72;
 const MAX_LENGTH = 115;
 const TURN_RATE = 5.8;
-const COLLISION_DISTANCE = RADIUS * 1.7;
+const AI_CLEARANCE = RADIUS * 1.7;
+const NOSE_RADIUS = RADIUS * 0.55;
+const NOSE_OFFSET = RADIUS - NOSE_RADIUS;
 const PICKUP_DISTANCE = RADIUS + 6;
 const THINK_INTERVAL = 0.16;
 const PROGRESS_INTERVAL = 1.5;
@@ -34,12 +36,16 @@ export type Snake = {
   trailOffset: number;
   lastPickup: number;
 };
+export type CrashReason =
+  { type: "wall" } | { type: "head" | "body" | "head-on"; rival: string };
+
 export type Arena = {
   snakes: Snake[];
   food: Point[];
   elapsed: number;
   ended: boolean;
-  crashReason: "wall" | "rival" | null;
+  crashReason: CrashReason | null;
+  lastKnockout: { name: string; at: number } | null;
   difficulty: Difficulty;
 };
 
@@ -69,6 +75,40 @@ const starts = [
 
 function distance(a: Point, b: Point) {
   return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+export function segmentRadius(snake: Snake, index: number) {
+  return RADIUS - Math.min(3.5, (index / snake.body.length) * 3.5);
+}
+
+type Impact = { part: "wall" } | { part: "head" | "body"; target: Snake };
+
+function findImpact(snake: Snake, snakes: Snake[]): Impact | null {
+  const head = snake.body[0];
+  if (edgeDistance(head) < RADIUS) return { part: "wall" };
+
+  // Only the leading part of a snake's head causes a fatal collision.
+  // Its sides, back, and trailing segments can be used to cut rivals off.
+  // Testing the entire head circle against another head was symmetric even
+  // when one snake was moving away from the point of contact.
+  const nose = {
+    x: head.x + Math.cos(snake.angle) * NOSE_OFFSET,
+    y: head.y + Math.sin(snake.angle) * NOSE_OFFSET,
+  };
+  let impact: Impact | null = null;
+  let closest = 0;
+  for (const other of snakes) {
+    if (other.id === snake.id) continue;
+    for (let i = 0; i < other.body.length; i++) {
+      const gap =
+        distance(nose, other.body[i]) - NOSE_RADIUS - segmentRadius(other, i);
+      if (gap < closest) {
+        closest = gap;
+        impact = { part: i === 0 ? "head" : "body", target: other };
+      }
+    }
+  }
+  return impact;
 }
 
 function edgeDistance(p: Point) {
@@ -132,6 +172,7 @@ export function createArena(
     elapsed: 0,
     ended: false,
     crashReason: null,
+    lastKnockout: null,
     difficulty,
   };
   fillFood(arena, random);
@@ -260,7 +301,7 @@ function chooseDirection(snake: Snake, arena: Arena, speed: number) {
       clearance = Math.min(clearance, clearanceAt(projected, rivals));
       if (goal) closestGoal = Math.min(closestGoal, distance(projected, goal));
     }
-    const safe = clearance >= COLLISION_DISTANCE + 5;
+    const safe = clearance >= AI_CLEARANCE + 5;
     const progress = goal ? distance(head, goal) - closestGoal : 0;
     const remaining = goal ? distance(projected, goal) : 0;
     const safetyPenalty = Math.max(0, 42 - clearance) * 2;
@@ -352,7 +393,9 @@ export function stepArena(
   boost: boolean,
   random = Math.random,
 ) {
-  if (arena.ended) return { eaten: 0, crashed: false, opponentsCrashed: 0 };
+  if (arena.ended) {
+    return { eaten: 0, crashed: false, opponentsCrashed: 0, knockedOut: 0 };
+  }
   const dt = Math.min(1 / 30, Math.max(0, seconds));
   arena.elapsed += dt;
   const player = arena.snakes[0];
@@ -392,34 +435,68 @@ export function stepArena(
     }
     fillFood(arena, random);
   }
-  const dead = arena.snakes.filter((snake) => {
-    const head = snake.body[0];
-    return (
-      edgeDistance(head) < RADIUS ||
-      arena.snakes.some(
-        (other) =>
-          other.id !== snake.id &&
-          other.body.some((part) => distance(head, part) < COLLISION_DISTANCE),
-      )
-    );
-  });
-  if (dead.some((snake) => snake.id === 0)) {
-    arena.ended = true;
-    arena.crashReason =
-      edgeDistance(player.body[0]) < RADIUS ? "wall" : "rival";
-    return { eaten, crashed: true, opponentsCrashed: 0 };
+  // Classify every impact against the same frame before removing snakes.
+  // A rival striking the player's body must never remove the player.
+  const impacts = new Map<Snake, Impact>();
+  for (const snake of arena.snakes) {
+    const impact = findImpact(snake, arena.snakes);
+    if (impact) impacts.set(snake, impact);
   }
+  if (impacts.size === 0) {
+    return { eaten, crashed: false, opponentsCrashed: 0, knockedOut: 0 };
+  }
+
+  const playerImpact = impacts.get(player);
+  if (playerImpact) {
+    arena.ended = true;
+    if (playerImpact.part === "wall") {
+      arena.crashReason = { type: "wall" };
+    } else {
+      const rivalImpact = impacts.get(playerImpact.target);
+      const headOn =
+        playerImpact.part === "head" &&
+        rivalImpact?.part === "head" &&
+        rivalImpact.target === player;
+      arena.crashReason = {
+        type: headOn ? "head-on" : playerImpact.part,
+        rival: playerImpact.target.name,
+      };
+    }
+  }
+
+  const dead = [...impacts.keys()].filter((snake) => snake.id !== 0);
+  let knockedOut = 0;
   for (const snake of dead) {
-    // A defeated rival leaves a trail of extra food before re-entering.
+    const impact = impacts.get(snake);
+    if (
+      !playerImpact &&
+      impact &&
+      impact.part !== "wall" &&
+      impact.target === player
+    ) {
+      knockedOut++;
+      arena.lastKnockout = { name: snake.name, at: arena.elapsed };
+    }
+    // Retain the newly dropped food even when many previous pellets remain.
     arena.food.push(
       ...snake.body
-        .filter((_, index) => index % 3 === 0)
+        .filter((_, index) => index % 2 === 0)
         .filter((part) => edgeDistance(part) > RADIUS)
         .map((part) => ({ ...part })),
     );
   }
-  arena.food = arena.food.slice(0, FOOD_GOAL + 60);
-  arena.snakes = arena.snakes.filter((snake) => !dead.includes(snake));
-  for (const snake of dead) arena.snakes.push(respawn(snake.id, arena, random));
-  return { eaten, crashed: false, opponentsCrashed: dead.length };
+  arena.food = arena.food.slice(-(FOOD_GOAL + 60));
+  arena.snakes = arena.snakes.filter(
+    (snake) => snake.id === 0 || !impacts.has(snake),
+  );
+  if (!arena.ended) {
+    for (const snake of dead)
+      arena.snakes.push(respawn(snake.id, arena, random));
+  }
+  return {
+    eaten,
+    crashed: Boolean(playerImpact),
+    opponentsCrashed: dead.length,
+    knockedOut,
+  };
 }

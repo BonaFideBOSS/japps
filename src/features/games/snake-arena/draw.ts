@@ -1,4 +1,4 @@
-import { type Arena, HEIGHT, RADIUS, WIDTH } from "./engine";
+import { type Arena, HEIGHT, RADIUS, segmentRadius, WIDTH } from "./engine";
 
 const foodColors = ["#ffcc85", "#75e7f3", "#ff93c7", "#b4fb80"];
 
@@ -56,7 +56,7 @@ export function drawArena(
       context.arc(
         segment.x,
         segment.y,
-        RADIUS - Math.min(3.5, (i / snake.body.length) * 3.5),
+        segmentRadius(snake, i),
         0,
         Math.PI * 2,
       );
