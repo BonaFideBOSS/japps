@@ -1,0 +1,69 @@
+name: Pull request conventions
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: pr-naming-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  naming:
+    name: Branch and PR naming
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate branch and title
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["pull_request"]
+          branch = pr["head"]["ref"]
+          title = pr["title"]
+
+          # Preserve the existing PRs while transitioning to the new naming convention.
+          legacy_games = {
+              3: "ludo",
+              4: "chess",
+              5: "snake-arena",
+              6: "ping-pong",
+              7: "solitaire",
+          }
+          legacy_game = legacy_games.get(pr["number"])
+          if (
+              legacy_game
+              and branch == f"codex/{legacy_game}"
+              and pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"]
+          ):
+              branch = f"new-game/{legacy_game}"
+
+          branch_pattern = (
+              r"(new-game|feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)"
+              r"/([a-z0-9]+(?:-[a-z0-9]+)*)"
+          )
+          match = re.fullmatch(branch_pattern, branch)
+          if not match:
+              raise SystemExit(
+                  "Use new-game/<game-name> or <type>/<kebab-case-description>. "
+                  "See AGENTS.md for supported types."
+              )
+
+          change_type, slug = match.groups()
+          prefix = "new game: " if change_type == "new-game" else f"{change_type}: "
+          summary = title.removeprefix(prefix)
+          if not title.startswith(prefix) or not summary.strip() or summary != summary.strip():
+              raise SystemExit(f"PR title must start with '{prefix}' followed by a short summary.")
+
+          if change_type == "new-game":
+              game_slug = re.sub(r"[^a-z0-9]+", "-", summary.lower()).strip("-")
+              if game_slug != slug:
+                  raise SystemExit("The new game title and branch must use the same game name.")
+
+          print("Branch and pull request title follow the repository conventions.")
+          PY
