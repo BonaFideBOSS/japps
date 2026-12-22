@@ -239,7 +239,7 @@ for k, r in enumerate(rows):
             pr["class"] = r["class"]
             raw = part_top(pr, h)
             top = fit(raw)
-            base = min(fit(pr["min_height"] or 0), top - 0.5)
+            base = max(min(fit(pr["min_height"] or 0), top - 0.5), 0)
             # Only the highest part carries the crown and the sign.
             piece = look if raw > peak - 1 else (*look[:2], look[2] // 16 * 16, look[3])
             s = 12 if r["id"].startswith("33aef9c5") else 2 if top > 200 else style_of(pr, top, pg[q].area, use)
@@ -609,7 +609,13 @@ for f in OUT.glob("*.bin"):
 
 
 def arr(d, key, dtype):
-    return np.array(d[key]).astype(dtype).ravel() if key in d else np.zeros(0, dtype)
+    if key not in d:
+        return np.zeros(0, dtype)
+    out, room = np.array(d[key]), np.iinfo(dtype)
+    if out.size and (out.min() < room.min or out.max() > room.max):
+        # A number too large for its slot would wrap round, as in a tower 6.5 km tall.
+        raise ValueError(f"{key} holds {out.min()}..{out.max()}, more than {dtype} can")
+    return out.astype(dtype).ravel()
 
 
 def write(item):

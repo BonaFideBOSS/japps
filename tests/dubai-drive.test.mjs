@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { test } from "node:test";
 import { gunzipSync } from "node:zlib";
@@ -86,6 +86,17 @@ test("the full building stock is packed", () => {
   assert.ok(count > 370000, `${count} buildings`);
   assert.ok(map.counts.roads > 220000);
   assert.ok(map.counts.places > 100000);
+});
+
+test("no building is taller than the Burj Khalifa or floats above it", () => {
+  for (const name of readdirSync(
+    new URL("../public/dubai/tiles", import.meta.url),
+  )) {
+    const { b_z } = unpack(file(`tiles/${name}`)).arrays;
+    if (!b_z) continue;
+    const peak = b_z.reduce((a, b) => Math.max(a, b), 0) / 10;
+    assert.ok(peak <= 830, `${name} reaches ${peak} m`);
+  }
 });
 
 test("the Burj Khalifa stands at the origin and is 828 m tall", () => {
