@@ -117,6 +117,27 @@ export const bow = (
     ];
   });
 
+/** Value at y of a line through [y, value] knots, listed upwards. */
+export function knots(list: Point[], y: number) {
+  let i = 1;
+  while (i < list.length - 1 && y > list[i][0]) i++;
+  const [a, b] = [list[i - 1], list[i]];
+  const t = Math.min(Math.max((y - a[0]) / (b[0] - a[0]), 0), 1);
+  return a[1] + (b[1] - a[1]) * t;
+}
+
+/** An upright plate: corners x, y anticlockwise from the front, z0 to z1. */
+export function plank(f: Faces, corners: Point[], z0: number, z1: number) {
+  const [a, b, c, d] = corners.map(([x, y]): Vec => [x, y, z1]);
+  f.quad(a, b, c, d);
+  corners.forEach(([x, y], i) => {
+    const [u, v] = corners[(i + 1) % corners.length];
+    if (Math.hypot(u - x, v - y) > 1e-3)
+      f.quad([x, y, z1], [x, y, z0], [u, v, z0], [u, v, z1]);
+  });
+  return f;
+}
+
 /** Front of a box-shaped balcony, from wall to wall. */
 export const boxy = (x0: number, x1: number, out: number, z = 0): Point[] => [
   [x0, z],
