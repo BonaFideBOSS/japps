@@ -78,7 +78,7 @@ if (code > 29.5 && code < 30.5) {
   float worn = smoothstep(.4, .75, broad.r * .6 + mid.b * .4);
   gRough = .78;
   if (kind < 1.5) { // Naif and Deira: grey-mauve brown, polished by feet
-    c = mix(vec3(.265, .185, .172), vec3(.32, .25, .238), worn * .7 + .3 * odd * show);
+    c = mix(vec3(.305, .213, .198), vec3(.368, .288, .274), worn * .7 + .3 * odd * show);
     gRough = .58;
   } else if (kind < 2.5) { // Bur Dubai: red-brown with repairs in grey
     vec2 cell = floor(q / vec2(3.4, 1.8));
