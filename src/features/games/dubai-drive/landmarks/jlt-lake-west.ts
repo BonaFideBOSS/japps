@@ -40,7 +40,7 @@ const block = (x0: number, x1: number, y0: number, y1: number): Point[] => [
 /** Al Shera Tower: a stone frame round teal glass, bowed balconies, a visor. */
 export function alShera(ring: Point[]) {
   const { turn, w, d } = facing(ring, LAKE);
-  const m = new Model(1000);
+  const m = new Model(450);
   const beige = paint("#cbb8a0", 0.16);
   const light = paint("#d9cab3", 0.18);
   const edge = paint("#b3a28c", 0.12);
@@ -205,14 +205,16 @@ export function alShera(ring: Point[]) {
   return finish(
     m,
     turn,
-    name("AL SHERA TOWER", 8.8, "#5e5344", [[[0, 7, -d / 2 - 0.68], Math.PI]]),
+    name("AL SHERA TOWER", 8.8, "#5e5344", [[[0, 7, -d / 2 - 0.68], Math.PI]], {
+      reach: 400,
+    }),
   );
 }
 
 /** Global Lake View: pale tiles round one deep column of balconies. */
 export function globalLakeView(ring: Point[]) {
   const { turn, w, d } = facing(ring, LAKE);
-  const m = new Model(1000);
+  const m = new Model(450);
   const tiles = tile("#cfccc4", 0.12);
   const slate = paint("#4b4e52");
   const pale = paint("#c3c8ca", 0.1);
@@ -330,8 +332,12 @@ export function globalLakeView(ring: Point[]) {
   return finish(
     m,
     turn,
-    name("GLOBAL LAKE VIEW", 8.4, "#454b4f", [
-      [[half + 0.38, 7, 0], Math.PI / 2],
-    ]),
+    name(
+      "GLOBAL LAKE VIEW",
+      8.4,
+      "#454b4f",
+      [[[half + 0.38, 7, 0], Math.PI / 2]],
+      { reach: 400 },
+    ),
   );
 }

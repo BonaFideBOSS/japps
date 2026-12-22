@@ -56,7 +56,7 @@ const smooth = (points: Point[], n: number) =>
  * above a podium of ribbed stone and pointed glass halls.
  */
 export function almasTower(ring: Point[]) {
-  const m = new Model(1500);
+  const m = new Model(800);
   const silver = facade("#c9d0d4", "#5f7f88", {
     pane: 1.6,
     storey: 4.1,
