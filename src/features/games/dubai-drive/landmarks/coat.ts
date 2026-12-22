@@ -172,7 +172,7 @@ if (kind == 0.) {
   base = mix(wall, inside, open);
   float pane = open * (1. - side) * (1. - mull);
   vec3 n2 = normalize(N + (T * (h1 - .5) + vec3(0., h2 - .5, 0.)) * .014 * near);
-  float fr = .16 + .84 * pow(1. + min(dot(V, n2), 0.), 5.);
+  float fr = .16 + .84 * pow(1. + clamp(dot(V, n2), -1., 0.), 5.);
   vec3 coat_ = mix(vec3(1.), tint / max(max(tint.r, tint.g), max(tint.b, .02)), .5);
   vec3 R = reflect(V, n2);
   gGlow += pane * fr * coat_ * cityMirror(R, vWorldP) * mix(.55, 1., lit);

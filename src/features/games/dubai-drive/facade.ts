@@ -120,7 +120,7 @@ if (style > 39.) {
     float rib = max(stripe(p.x / 6., .12, fw.x / 6.), stripe(p.y / 3.2, .1, fw.y / 3.2));
     float skin = step(.38, hash12(vec2(seed, floor(p.x / 24.))));
     base = mix(vec3(.05, .065, .07), vec3(.58, .57, .54), max(rib, skin * .85));
-    glint = (1. - max(rib, skin)) * (.1 + .9 * pow(1. - abs(dot(V, N)), 5.)) * skyColor(reflect(V, N) * vec3(1., sign(N.y), 1.));
+    glint = (1. - max(rib, skin)) * (.1 + .9 * pow(1. - min(abs(dot(V, N)), 1.), 5.)) * skyColor(reflect(V, N) * vec3(1., sign(N.y), 1.));
     glint += (1. - max(rib, skin)) * vec3(1., .74, .46) * uNight * .5;
     gRough = .5;
   } else if (style == 46.) {
@@ -607,7 +607,7 @@ if (style > 39.) {
   base = face;
 }
 if (gm > .01) {
-  float fr = f0 + (1. - f0) * pow(1. + min(dot(V, Ng), 0.), 5.);
+  float fr = f0 + (1. - f0) * pow(1. + clamp(dot(V, Ng), -1., 0.), 5.);
   vec3 seen = cityMirror(reflect(V, Ng), vWorldP);
   glint += gm * fr * coat * mix(vec3(dot(seen, vec3(.3, .5, .2))), seen, .7);
 }
@@ -662,7 +662,7 @@ vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
       color: /* glsl */ `
 vec3 V = normalize(vWorldP - cameraPosition), N = normalize(vNormalW);
 if (dot(V, N) > 0.) N = -N;
-float fr = .07 + .93 * pow(1. + min(dot(V, N), 0.), 5.);
+float fr = .07 + .93 * pow(1. + clamp(dot(V, N), -1., 0.), 5.);
 gRough = .4;
 vec2 fw = fwidth(vRail.xy);
 if (vRail.z > .5) {

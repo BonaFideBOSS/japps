@@ -147,6 +147,8 @@ vec3 grade(vec3 c) {
 #endif
 `;
 export const graded = /* glsl */ `
+  // One broken pixel would spread over a whole block of the water's mirror.
+  if (!(dot(gl_FragColor.rgb, vec3(1.)) < 3000.)) gl_FragColor.rgb = vec3(0.);
 #ifdef TONE_MAPPING
   gl_FragColor.rgb = grade(gl_FragColor.rgb);
 #endif

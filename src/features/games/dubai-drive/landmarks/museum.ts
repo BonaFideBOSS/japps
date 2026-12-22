@@ -72,13 +72,13 @@ vec3 T = normalize(vec3(-N.z, 0., N.x) + 1e-4);
 vec3 n2 = normalize(N + (T * (hash12(id) - .5) + vec3(0., hash12(id + 5.) - .5, 0.)) * .03 * near);
 float grain = noise4(vec2(sheet.x * .6, sheet.y * 17.)).r;
 vec3 steel = vec3(.8, .82, .84) * (.94 + .1 * grain * near) * (1. - .35 * seam);
-float fr = .62 + .38 * pow(1. + min(dot(V, n2), 0.), 5.);
+float fr = .62 + .38 * pow(1. + clamp(dot(V, n2), -1., 0.), 5.);
 gGlow = steel * brushed(reflect(V, n2), vWorldP) * fr * .72 * (1. - cut);
 diffuseColor.rgb = steel * .42;
 // Windows sit behind the steel: a bright lip, then dark glass.
 float lip = smoothstep(.0, .05, edge) * smoothstep(.2, .1, edge) * near;
 vec3 glass_ = vec3(.012, .017, .022);
-float gf = .06 + .94 * pow(1. + min(dot(V, N), 0.), 5.);
+float gf = .06 + .94 * pow(1. + clamp(dot(V, N), -1., 0.), 5.);
 diffuseColor.rgb = mix(diffuseColor.rgb, glass_ + lip * vec3(.12), cut);
 gGlow += cut * gf * cityMirror(reflect(V, N), vWorldP) * (1. - uNight);
 // After dark the strokes glow from edge to edge.

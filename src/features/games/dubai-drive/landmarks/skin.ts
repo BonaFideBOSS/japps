@@ -67,7 +67,7 @@ if (kind < .5) {
   vec3 n2 = normalize(N + (T * (hash12(cell) - .5) + B * (hash12(cell + 7.) - .5)) * .02 * near);
   vec3 R = reflect(V, n2);
   vec3 env = (cityMirror(R, vWorldP) + cityMirror(normalize(R + T * .09 + vec3(0., .05, 0.)), vWorldP) + cityMirror(normalize(R - T * .09 - vec3(0., .05, 0.)), vWorldP)) / 3.;
-  float fr = .5 + .5 * pow(1. + min(dot(V, N), 0.), 5.);
+  float fr = .5 + .5 * pow(1. + clamp(dot(V, N), -1., 0.), 5.);
   base *= (.62 + .1 * n0.r) * (1. - .5 * seam);
   gGlow += colA * env * fr * .62 * (1. - .5 * seam);
   gGlow += colA * vec3(1., .88, .7) * uNight * .06;
@@ -79,7 +79,7 @@ if (kind < .5) {
   float joint = stripe(p.x / s.x, .05 / s.x, fw.x / s.x) * (1. - frame);
   vec3 n2 = normalize(N + (T * (hash12(cell + 3.) - .5) + B * (hash12(cell + 9.) - .5)) * .014 * near + T * (n0.g - .5) * .02);
   vec3 R = reflect(V, n2);
-  float fr = .22 + .78 * pow(1. + min(dot(V, n2), 0.), 5.);
+  float fr = .22 + .78 * pow(1. + clamp(dot(V, n2), -1., 0.), 5.);
   vec3 coat = mix(vec3(1.), colA / max(max(colA.r, colA.g), max(colA.b, .02)), .5);
   float blind = step(.84, hash12(cell * 1.9)) * near + .16 * (1. - near);
   vec3 pane = mix(colA * (.2 + .16 * mix(.5, hash12(cell), near)), vec3(.2, .185, .16), blind * .45);
@@ -117,7 +117,7 @@ if (kind < .5) {
   vec3 wall = colB * (.84 + .16 * n0.r + .1 * n1.g);
   float mull = stripe((q.x - lo.x) / 1.3, .05, fw.x / 1.3) * near;
   vec3 R = reflect(V, N);
-  float fr = .1 + .9 * pow(1. + min(dot(V, N), 0.), 5.);
+  float fr = .1 + .9 * pow(1. + clamp(dot(V, N), -1., 0.), 5.);
   float curtain = step(.55, hash12(cell * 1.3)) * near + .4 * (1. - near);
   vec3 pane = mix(colA * .35, vec3(.3, .275, .23), curtain * .4) * mix(.45, 1., lit);
   pane = mix(pane, vec3(.08), mull);

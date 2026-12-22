@@ -297,7 +297,7 @@ if (shore > -3.) {
   if (mirror * wet > 0.) {
     // Still water between towers mirrors them, not the open sky.
     vec3 R = reflect(V, normalize(vec3(waveN.x * .6, 1., waveN.z * .6)));
-    float fres = .02 + .8 * pow(1. - max(-V.y, 0.), 5.);
+    float fres = .02 + .8 * pow(1. - clamp(-V.y, 0., 1.), 5.);
     vec4 seen_ = uMirrorOn > 0. ? towers(vWorldP, V, waveN) : vec4(0.);
     vec3 calm = sea * (.4 + .5 * max(uSun.y, 0.)) * uDay + fres * mix(cityMirror(vec3(R.x, abs(R.y) + .01, R.z), vWorldP), seen_.rgb, seen_.a);
     calm += sea * uNight * .12;
