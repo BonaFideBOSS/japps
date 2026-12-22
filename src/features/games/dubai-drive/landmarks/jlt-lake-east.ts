@@ -75,7 +75,7 @@ export function blackBoxes(ring: Point[]) {
     coal,
     coal,
   );
-  m.solid(span(-w / 2 + 2, w / 2, back, front - 0.6), DEEP, 9, skin, coal);
+  m.solid(span(-w / 2 + 2, w / 2, back, front - 0.6), DEEP, 9, gloss, coal);
   m.solid(span(left + 0.4, 14.6, back, front - 1), 9, 26.4, lattice, coal);
   const boxes = [
     [26, 75, 15],

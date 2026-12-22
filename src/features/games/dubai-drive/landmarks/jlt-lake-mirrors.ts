@@ -86,7 +86,13 @@ function joints(
 /** Gold Tower: gold mirror glass on one long wave, dark slot at the end. */
 export function goldTower(ring: Point[]) {
   const m = new Model(450);
-  const gold = metal("#d2a64a", 0.06);
+  const gold = facade("#7d6738", "#b99a58", {
+    pane: 1.6,
+    storey: 4.4,
+    band: 0.04,
+    pier: 0.04,
+    depth: 0.03,
+  });
   const dim = paint("#3a3222");
   const roofing = paint("#a89b7c");
   const storey = 4.4;
