@@ -87,8 +87,8 @@ if (code > 29.5 && code < 30.5) {
     gRough = .66;
   } else if (kind < 3.5) { // Sheikh Zayed Road service roads
     c = mix(vec3(.262, .193, .194), vec3(.3, .275, .252), worn);
-  } else if (kind < 4.5) { // Karama and Satwa: wide bands of grey and dull brick
-    float band = stripe(q.y / 3.6 + .1, .42, dq.y / 3.6) * step(.3, hash12(floor(q.xx / 23.) + 3.));
+  } else if (kind < 4.5) { // Karama and Satwa: worn grey, with whole stretches in dull brick
+    float band = step(.62, hash12(floor(q / vec2(19., 11.)) + 3.));
     c = mix(mix(vec3(.3, .275, .24), vec3(.37, .345, .31), worn), vec3(.315, .165, .135) * (.85 + .3 * worn), band);
     gRough = .64;
   } else if (kind < 5.5) { // The Walk: stone setts with near-black bands
