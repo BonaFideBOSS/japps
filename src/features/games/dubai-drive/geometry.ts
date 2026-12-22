@@ -3,10 +3,10 @@
 import { buildings } from "./buildings";
 import { yardWalls } from "./fitout";
 import type { Packed } from "./format";
-import { type Ground, hash, Mesh, type MeshData } from "./mesh";
+import { type Ground, hash, Mesh, type MeshData, split } from "./mesh";
 import { occupied, plant } from "./planting";
 import { lines, roads, splitRoad } from "./roads";
-import { ROAD } from "./solid";
+import { ROAD, Solid } from "./solid";
 
 export { loft, type Ring } from "./buildings";
 export { type Fitout, fitout, PLOT } from "./fitout";
@@ -22,7 +22,10 @@ export interface TileData {
   signs: Float32Array;
   signNames: string[];
   roads: MeshData | null;
-  structures: MeshData | null;
+  /** Bridges, walls and railings in pieces that can be left out of view. */
+  structures: MeshData[];
+  /** Posts and benches that only show from nearby. */
+  trims: MeshData[];
   /** Garden walls. */
   walls: MeshData | null;
   lids: MeshData | null;
@@ -49,7 +52,8 @@ export function buildTile(data: Packed, ground: Ground): TileData {
   // Streets run beneath raised decks, houses and people stand on them.
   const street = ground.bare ?? ground;
   const { surface, solid, lid, streets } = roads(data, street);
-  lines(data, street, solid);
+  const trim = new Solid();
+  lines(data, street, solid, trim);
 
   const points: Record<number, number[]> = {};
   const add = (k: number, x: number, z: number, turn: number, size: number) => {
@@ -136,7 +140,8 @@ export function buildTile(data: Packed, ground: Ground): TileData {
     signs: new Float32Array(shells.signs),
     signNames: shells.names,
     roads: splitRoad(surface.build("aRoad", 5, "aCode")),
-    structures: solid.build(),
+    structures: split(solid.build(), 40000),
+    trims: split(trim.build(), 9000),
     walls: walls.build("aWall", 4, "aColor"),
     lids: lid.build("aNone", 1),
     points: instances,

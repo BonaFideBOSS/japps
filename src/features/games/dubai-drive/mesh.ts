@@ -13,6 +13,86 @@ export interface MeshData {
   >;
 }
 
+/**
+ * Halve a mesh across its longer side until no piece has more than `most`
+ * triangles, so that what lies out of view need not be drawn.
+ */
+export function split(mesh: MeshData | null, most: number): MeshData[] {
+  if (!mesh) return [];
+  const { position, index } = mesh;
+  const pieces: MeshData[] = [];
+  const middle = (t: number, axis: number) =>
+    position[index[t] * 3 + axis] +
+    position[index[t + 1] * 3 + axis] +
+    position[index[t + 2] * 3 + axis];
+  const halve = (faces: number[]) => {
+    if (faces.length <= most) {
+      pieces.push(cut(mesh, faces));
+      return;
+    }
+    const spread = [0, 2].map((axis) => {
+      // A sample is enough to find the middle.
+      const at = faces
+        .filter((_, k) => k % 16 === 0)
+        .map((t) => middle(t, axis))
+        .sort((a, b) => a - b);
+      return {
+        axis,
+        size: at[at.length - 1] - at[0],
+        half: at[at.length >> 1],
+      };
+    });
+    const { axis, half } = spread[spread[0].size > spread[1].size ? 0 : 1];
+    const low = faces.filter((t) => middle(t, axis) < half);
+    if (!low.length) {
+      pieces.push(cut(mesh, faces));
+      return;
+    }
+    halve(low);
+    halve(faces.filter((t) => middle(t, axis) >= half));
+  };
+  halve(Array.from({ length: index.length / 3 }, (_, t) => t * 3));
+  return pieces;
+}
+
+/** The part of a mesh that the given faces need. */
+function cut({ position, index, extra }: MeshData, faces: number[]): MeshData {
+  const place = new Map<number, number>();
+  const part = new Uint32Array(faces.length * 3);
+  faces.forEach((t, k) => {
+    for (let c = 0; c < 3; c++) {
+      const from = index[t + c];
+      let to = place.get(from);
+      if (to === undefined) {
+        to = place.size;
+        place.set(from, to);
+      }
+      part[k * 3 + c] = to;
+    }
+  });
+  const take = <T extends Float32Array | Uint8Array | Int8Array | Uint16Array>(
+    data: T,
+    size: number,
+  ) => {
+    const out = new (data.constructor as new (n: number) => T)(
+      place.size * size,
+    );
+    for (const [from, to] of place)
+      for (let c = 0; c < size; c++) out[to * size + c] = data[from * size + c];
+    return out;
+  };
+  return {
+    position: take(position, 3),
+    index: part,
+    extra: Object.fromEntries(
+      Object.entries(extra).map(([name, [data, size]]) => [
+        name,
+        [take(data, size), size],
+      ]),
+    ),
+  };
+}
+
 export class Mesh {
   position: number[] = [];
   index: number[] = [];

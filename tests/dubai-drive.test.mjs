@@ -206,7 +206,12 @@ test("barriers stand on the edge of their own road deck", () => {
 test("every fifth tile decodes into finite geometry", () => {
   for (let k = 0; k < map.tiles.length; k += 5) {
     const { packed, built } = tile(...map.tiles[k]);
-    for (const mesh of [built.buildings, built.roads, built.structures])
+    for (const mesh of [
+      built.buildings,
+      built.roads,
+      ...built.structures,
+      ...built.trims,
+    ])
       if (mesh) {
         const count = mesh.position.length / 3;
         assert.ok(mesh.position.every(Number.isFinite));
@@ -505,11 +510,12 @@ test("walls face outwards and plants keep off roads and buildings", () => {
 });
 
 test("no two faces share the same place, which would flicker", () => {
-  for (const [name, mesh] of [
-    ["structures", tile(...cell(-14849, 14066)).built.structures],
-    ["structures", downtown.built.structures],
-  ]) {
-    const { position, index } = mesh;
+  const { built } = tile(...cell(-14849, 14066));
+  for (const [name, { position, index }] of [
+    ...built.structures,
+    ...built.trims,
+    ...downtown.built.structures,
+  ].entries()) {
     const seen = new Set();
     let twice = 0;
     for (let i = 0; i < index.length; i += 3) {
@@ -521,7 +527,7 @@ test("no two faces share the same place, which would flicker", () => {
       if (seen.has(key)) twice++;
       seen.add(key);
     }
-    assert.ok(twice < 6, `${twice} doubled faces in ${name}`);
+    assert.ok(twice < 6, `${twice} doubled faces in piece ${name}`);
   }
 });
 

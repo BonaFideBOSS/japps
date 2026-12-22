@@ -223,7 +223,8 @@ interface Tile {
   groves: Grove[];
   near: THREE.Object3D[];
   /** Small things on roofs. */
-  close: THREE.Mesh[];
+  /** Small parts, shown up to `reach` metres, further from high up. */
+  close: { mesh: THREE.Mesh; reach: number; rise: number }[];
   data: TileData;
   paint: THREE.Texture | null;
   surface: THREE.Texture | null;
@@ -880,7 +881,7 @@ export class World {
     const group = new THREE.Group();
     group.position.set(x, 0, z);
     const near: THREE.Object3D[] = [];
-    const close: THREE.Mesh[] = [];
+    const close: Tile["close"] = [];
     const add = (
       data: MeshData | null,
       material: THREE.Material,
@@ -894,11 +895,16 @@ export class World {
       return mesh;
     };
     add(tile.buildings, this.materials.building);
-    add(tile.structures, this.materials.street);
+    for (const data of tile.structures) add(data, this.materials.street);
+    for (const data of tile.trims) {
+      const mesh = add(data, this.materials.street);
+      mesh?.geometry.computeBoundingSphere();
+      if (mesh) close.push({ mesh, reach: 260, rise: 0 });
+    }
     for (const data of tile.tops) {
       const tops = add(data, this.materials.building, false);
       tops?.geometry.computeBoundingSphere();
-      if (tops) close.push(tops);
+      if (tops) close.push({ mesh: tops, reach: 150, rise: 5 });
     }
     this.signs.add(key, x, z, tile);
     add(tile.walls, this.materials.structure);
@@ -1281,12 +1287,12 @@ export class World {
         if (d > this.quality.tileRadius * 1.35) this.removeTile(key, state);
         else {
           for (const o of state.near) o.visible = d < 1700;
-          for (const o of state.close) {
-            const { center, radius } = o.geometry.boundingSphere ?? NOWHERE;
+          for (const { mesh, reach, rise } of state.close) {
+            const { center, radius } = mesh.geometry.boundingSphere ?? NOWHERE;
             const [cx, cz] = this.tileCentre(i, j);
-            o.visible =
+            mesh.visible =
               Math.hypot(center.x + cx - pose.x, center.z + cz - pose.z) <
-              radius + 150 + pose.altitude * 5;
+              radius + reach + pose.altitude * rise;
           }
           for (const grove of state.groves)
             this.settleGrove(grove, state.group);

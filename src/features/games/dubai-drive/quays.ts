@@ -149,6 +149,8 @@ export function quay(
   path: number[][],
   kind: number,
   ground: Ground,
+  /** Takes the posts and benches, which only show from nearby. */
+  trim = solid,
 ) {
   const { bands, rail, hand, tall, bow, row } = WALKS[kind];
   const wide = bands.reduce((s, [w]) => s + w, 0);
@@ -214,15 +216,16 @@ export function quay(
     hand,
   );
   along(line, 1.8, (x, y, z, turn) => {
-    solid.place(x, y, z, turn);
-    fin(solid, post, rail);
+    trim.place(x, y, z, turn);
+    fin(trim, post, rail);
   });
   if (!row) return;
   let n = 0;
   along(line, 13, (x, y, z, turn) => {
     // Local z looks at the water.
-    solid.place(x - Math.sin(turn) * row, y, z - Math.cos(turn) * row, turn);
-    if (n++ % 2) bench(solid, kind > 15);
+    const out = n % 2 ? trim : solid;
+    out.place(x - Math.sin(turn) * row, y, z - Math.cos(turn) * row, turn);
+    if (n++ % 2) bench(out, kind > 15);
     else if (kind < 10) coneLamp(solid);
     else if (kind < 13 || kind > 15) discLamp(solid);
     else drumLamp(solid);

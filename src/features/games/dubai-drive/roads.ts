@@ -731,7 +731,12 @@ function frames(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
 }
 
 /** Walls, fences, hedges, piers and power lines. */
-export function lines({ arrays }: Packed, ground: Ground, solid: Solid) {
+export function lines(
+  { arrays }: Packed,
+  ground: Ground,
+  solid: Solid,
+  trim: Solid,
+) {
   if (!arrays.l_n) return;
   const { l_n, l_k } = arrays;
   const xy = decodeLines(arrays.l_xy, l_n, 0.1);
@@ -752,7 +757,7 @@ export function lines({ arrays }: Packed, ground: Ground, solid: Solid) {
     for (let i = 0; i < l_n[k]; i++, at++)
       line.push([xy[at * 2], 0, xy[at * 2 + 1], 0]);
     if (isQuay(kind)) {
-      quay(solid, line, kind, ground);
+      quay(solid, line, kind, ground, trim);
       continue;
     }
     const [height, half, look] = looks[kind];
