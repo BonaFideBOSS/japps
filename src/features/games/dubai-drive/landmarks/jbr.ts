@@ -15,6 +15,7 @@ import {
   stone,
   type Vec,
 } from "./coat";
+import { grille } from "./grille";
 import { name, panel } from "./jlt-kit";
 import type { Point } from "./kit";
 
@@ -42,15 +43,13 @@ const slab = (
     [x1 - x0, y1 - y0, z1 - z0],
     finish,
   );
-/** Pierced screen: small square holes set back into a plate. */
-const lattice = (hex: string, dark: string, size = 0.55) =>
-  facade(hex, dark, {
-    pane: size,
-    storey: size,
-    band: 0.36,
-    pier: 0.36,
-    depth: 0.12,
-  });
+const sofitelScreen = {
+  step: 0.6,
+  bar: 0.27,
+  finish: paint("#d9b495", 0.6),
+  back: "#6b4936",
+};
+
 /** Row of short posts under a rail along x. */
 function balustrade(
   m: Model,
@@ -232,7 +231,6 @@ export function alFattan() {
       depth: 0.1,
     }),
   );
-  face(R + 1.42, 0.13, 0.87, 0, 14, lamp("#e8f2dc", 0.16));
   // Glass canopy on steel arms, with a row of lamps under its edge.
   m.sheet(
     10,
@@ -307,7 +305,7 @@ export function sofitelPortal() {
       slab(m, [l, r], [lift, 7.3], [-0.4, 0.9], wall);
       slab(m, [l, r], [10.9, 13.6], [-0.4, 0.9], wall);
       slab(m, [l - 4.3, r + 4.3], [13.6, 14], [-0.6, 1.2], cream);
-      panel(m, l, r, 7.3, 10.9, 0.12, lattice("#d8b394", "#7a563f", 0.7));
+      grille(m, [l, r], [7.3, 10.9], 0.12, sofitelScreen);
       for (const [x0, x1] of [
         [0.8, l - 4.8],
         [r + 4.8, W - 0.8],
@@ -332,15 +330,7 @@ export function sofitelPortal() {
             [0, 0.22],
             cream,
           );
-          panel(
-            m,
-            x - half,
-            x + half,
-            5.25,
-            9.4,
-            0.06,
-            lattice("#dcb797", "#8a6248", 0.6),
-          );
+          grille(m, [x - half, x + half], [5.25, 9.4], 0.06, sofitelScreen);
         }
         slab(m, [x0 - 0.8, x1 + 0.8], [-1, 0.9], [0, 0.15], stone("#a97f63"));
         balustrade(m, x0, x1, 11.6, -0.3, cream);
@@ -403,19 +393,26 @@ export function movenpickBridge() {
   const sand = paint("#cdb291", 0.4);
   const soffit = paint("#cfc6b8", 0.85);
   const cream = stone("#dccba9", 0.6);
-  m.solid(
-    ring,
-    6.3,
-    10.6,
-    facade("#cdb291", "#b89b78", {
-      pane: 4.2,
-      storey: 2.15,
-      band: 0.03,
-      pier: 0.015,
-      depth: 0.05,
-    }),
-    sand,
-  );
+  m.solid(ring, 6.3, 10.6, sand, sand);
+  // Joints between the large panels.
+  ring.forEach((p, i) => {
+    const q = ring[(i + 1) % ring.length];
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const n = Math.max(Math.round(l / 4.2), 1);
+    for (let k = 1; k < n; k++)
+      m.box(
+        [p[0] + ((q[0] - p[0]) * k) / n, 6.5, p[1] + ((q[1] - p[1]) * k) / n],
+        [0.05, 4, 0.05],
+        paint("#9c8468", 0.4),
+        heading(p, q),
+      );
+    m.box(
+      [(p[0] + q[0]) / 2, 8.45, (p[1] + q[1]) / 2],
+      [l, 0.05, 0.05],
+      paint("#9c8468", 0.4),
+      heading(p, q),
+    );
+  });
   m.plate({ y: 6.3, p: ring }, soffit);
   m.solid(grow(ring, 0.35), 10.5, 11.2, sand, sand);
   m.solid(grow(ring, 0.25), 6.05, 6.5, sand, sand);
@@ -591,7 +588,7 @@ export const SCREEN_BRIDGE: Point = [-14521.8, 13602.4];
 export function screenBridge() {
   const m = new Model(700);
   const sand = paint("#d8cdb8", 0.45);
-  const white = lattice("#f1eee6", "#8f9497", 0.62);
+  const white = paint("#e6e2d8", 0.5);
   const floor = stone("#c9bca4", 0.3);
   const D = 29;
   slab(m, [-0.2, 25.2], [6, 6.9], [0, D], sand);
@@ -652,13 +649,11 @@ export function screenBridge() {
       const n = Math.max(Math.round((x1 - x0) / 2.6), 1);
       for (let i = 0; i < n; i++) {
         const w = (x1 - x0) / n;
-        slab(
-          m,
-          [x0 + i * w + 0.06, x0 + (i + 1) * w - 0.06],
-          [7.05, 9.6],
-          [z - 0.08, z + 0.08],
-          white,
-        );
+        grille(m, [x0 + i * w, x0 + (i + 1) * w], [7.1, 9.55], z - 0.06, {
+          step: 0.6,
+          bar: 0.22,
+          finish: white,
+        });
         slab(
           m,
           [x0 + i * w - 0.06, x0 + i * w + 0.06],
