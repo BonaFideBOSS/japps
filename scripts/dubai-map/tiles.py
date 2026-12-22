@@ -426,7 +426,8 @@ for r2, g2 in [*aland, (irow, ig)]:
         elif r["class"] in ("runway", "taxiway") and y == 1:
             apoly.append(q.buffer(28 if r["class"] == "runway" else 11, cap_style="flat"))
             akind.append(17 if r["class"] == "runway" else 12)
-for kd, q in json.loads((CACHE / "deck_grounds.json").read_text()):
+GROUNDS = [v for f in ("deck_grounds.json", "quays.json") for v in json.loads((CACHE / f).read_text())]
+for kd, q in GROUNDS:
     if kd < 0:  # lines, see below
         continue
     apoly += [v for v in shapely.get_parts(shapely.from_wkt(q)) if v.geom_type == "Polygon"]
@@ -470,7 +471,7 @@ LINE = {"wall": 0, "fence": 1, "hedge": 2, "power_line": 3, "city_wall": 0, "ret
         "guard_rail": 4, "pier": 5, "boardwalk": 5}
 cutter = shapely.STRtree(cells)
 drawn = [(LINE[icls[k]], ig[k]) for k in np.flatnonzero(np.isin(icls, list(LINE)))]
-drawn += [(-kd, shapely.from_wkt(q)) for kd, q in json.loads((CACHE / "deck_grounds.json").read_text()) if kd < 0]
+drawn += [(-kd, shapely.from_wkt(q)) for kd, q in GROUNDS if kd < 0]
 for kd, q in drawn:
     if q.geom_type.endswith("Polygon"):
         if kd == 5:
@@ -512,7 +513,7 @@ gp = shapely.points(px, py)
 bad = np.zeros(len(gp), bool)
 orchard = [q for r, q in zip(*aland[0]) if r["class"] == "orchard"]
 bad[shapely.STRtree(orchard).query(gp, predicate="within")[0]] = True
-lawn = np.isin(akind, [4, 5, 6, 7, 11, 12, 14, 15, 16, 17])
+lawn = np.isin(akind, [4, 5, 6, 7, 11, 12, 14, 15, 16, 17, 20])
 bad[shapely.STRtree(apoly[lawn]).query(gp, predicate="within")[0]] = True
 bad[btree.query(gp, predicate="dwithin", distance=1.5)[0]] = True
 rl = shapely.linestrings(pts[:, :2], indices=np.repeat(np.arange(len(start) - 1), np.diff(start)))
@@ -549,7 +550,7 @@ for kd, c in P.items():
         for s in np.split(o, cut):
             t = (int(tx[s[0]]), int(ty[s[0]]))
             tiles[t]["p"].append(np.column_stack([rel(c[s], t), np.full(len(s), kd)]))
-deck_plants = np.load(CACHE / "deck_plants.npy")
+deck_plants = np.vstack([np.load(CACHE / "deck_plants.npy"), np.load(CACHE / "quay_plants.npy")])
 near = shapely.points(deck_plants[:, :2])
 i, j = rt.query(near, predicate="dwithin", distance=11)
 bad = np.zeros(len(near), bool)

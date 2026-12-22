@@ -94,6 +94,22 @@ else if (code < 3.5) {
   float rail = max(joint(abs(q.y - .1), .025, dq.y), joint(abs(q.y - 1.1), .03, dq.y));
   alpha = max(max(bar, rail), post);
   gRough = .45; gMetal = .5;
+} else if (code < 8.5) {
+  // Promenade railings: thin bars, the posts are solid. Cool steel glows violet.
+  float bar = stripe((q.y + .02) / .148, .17, dq.y / .148);
+  bar = mix(bar, .2, smoothstep(.25, .6, dq.y / .148));
+  alpha = bar;
+  gRough = .4; gMetal = .5;
+  gGlow = vec3(.07, .03, 1.) * step(c.r * 1.12, c.b) * uNight * .8;
+} else if (code < 9.5) {
+  float small = step(c.b * 1.9, c.r);
+  vec3 h = small > .5 ? bond(q, vec2(.2, .1)) : bond(q, vec2(.6, .3));
+  float show = smoothstep(.05, .012, px);
+  gGlow = vec3(.07, .03, 1.) * step(c.r * 1.1, c.b) * uNight * .16 * smoothstep(1.1, .0, abs(q.y - 1.));
+  c *= .86 + .24 * mix(.5, hash12(h.yz + 5.), show);
+  c *= 1. - .5 * joint(h.x, .004, px) * smoothstep(.04, .01, px);
+  c *= (.86 + .24 * broad.g) * (1. + (fine.g - .5) * .16 * fineOn);
+  gRough = .75;
 } else if (code < 19.5) {
   float style = code - 10.;
   float show = smoothstep(.035, .01, px);

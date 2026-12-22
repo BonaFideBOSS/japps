@@ -14,6 +14,7 @@ import { etihadMuseum } from "./etihad-museum";
 import { hyattRegency } from "./hyatt-regency";
 import { infinityBridge } from "./infinity-bridge";
 import { dubaiGate, lagunaTower, meDoRe, preatoniTower } from "./jlt-north";
+import { jltPark } from "./jlt-park";
 import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
 import { hdsCentre, iconTower } from "./jlt-towers";
 import { jumeirahMosque } from "./jumeirah-mosque";
@@ -76,6 +77,7 @@ export function coastLandmarks(
   put("Atlantis The Royal", atlantisRoyal, -14781, 6516);
   put("Infinity Bridge", infinityBridge, 2053, -8650);
   put("Ski Dubai", skiDubai, -7600, 8853);
+  put("JLT Park gym", jltPark, -12861, 13406);
   add("Princess Tower", "3717d805", princessTower);
   add("Elite Residence", "84090dac", eliteResidence);
   add("The Torch", "4674530c", theTorch);

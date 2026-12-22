@@ -124,7 +124,7 @@ def guess(known, style, h, area, zone, name, key, kind, use):
             look = pick(rs[5], [("panels", 2), ("strips", 1), ("ribbon", 1), ("grid", 1)])
         podium = 0 if h < 32 or area < 500 else int(1 + rs[3] * 3) if h < 70 else int(2 + rs[3] * 4)
     elif style == 2:
-        look = pick(rs[0], [("curtain", 5), ("fins", 2), ("panels", 1.3), ("ribbon", 1), ("grid", 1), ("mesh", .25)])
+        look = pick(rs[0], [("curtain", 5), ("fins", 2), ("panels", 1.3), ("ribbon", 1), ("grid", 1)])
         glass = pick(rs[1], [("blue", 6), ("green", 2), ("silver", 2), ("teal", 1), ("bronze", .5), ("black", 1), ("clear", 1)])
         walls = "glass" if look in ("curtain", "fins") else "tower"
         trim = [3, 4, 1, 15, 5][int(rs[2] * 5)]

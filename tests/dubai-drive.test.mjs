@@ -28,6 +28,12 @@ const { DECK, decks, deckHeight, onDeck, PIT_DEPTH } = await import(
 const { deckBays, streetBays } = await import(
   "../src/features/games/dubai-drive/parking.ts"
 );
+const { isQuay, quay } = await import(
+  "../src/features/games/dubai-drive/quays.ts"
+);
+const { Solid, SLABS, RAIL_BARS } = await import(
+  "../src/features/games/dubai-drive/solid.ts"
+);
 const { landmarks, parseView, viewOf } = await import(
   "../src/features/games/dubai-drive/places.ts"
 );
@@ -247,6 +253,53 @@ test("kerbs, signs and furniture are lit as their faces lie", () => {
   }
   assert.ok(faces > 20000 && signs > 5, `${faces} faces, ${signs} signs`);
   assert.ok(wrong / faces < 0.003, `${wrong} of ${faces}`);
+});
+
+test("promenades lie flat on the land side with a railing at the water", () => {
+  for (let kind = 7; kind <= 17; kind++) {
+    assert.ok(isQuay(kind));
+    const solid = new Solid();
+    // Walking east, the water lies to the left, which is north: z < 0.
+    quay(
+      solid,
+      [
+        [0, 0, 0, 0],
+        [30, 0, 0, 0],
+        [60, 0, 0, 0],
+      ],
+      kind,
+      () => 2,
+    );
+    const { position: p, normal: n, mat, index } = solid;
+    let paved = 0;
+    let bars = 0;
+    for (let v = 0; v < p.length / 3; v++) {
+      const [x, y, z] = p.slice(v * 3, v * 3 + 3);
+      assert.ok([x, y, z].every(Number.isFinite));
+      if (mat[v * 4 + 3] === SLABS && n[v * 4 + 1] > 120) {
+        paved++;
+        assert.ok(z > -0.01 && z < 12 && Math.abs(y - 2.09) < 0.01);
+      }
+      if (mat[v * 4 + 3] === RAIL_BARS) {
+        bars++;
+        assert.ok(z > -0.1 && z < 0.6, `rail at ${z}`);
+      }
+    }
+    assert.ok(paved > 3 && bars > 3, `kind ${kind}: ${paved}, ${bars}`);
+    let wrong = 0;
+    for (let t = 0; t < index.length; t += 3) {
+      const [a, b, c] = index.slice(t, t + 3);
+      const e = (q, k) => p[q * 3 + k] - p[a * 3 + k];
+      const lit =
+        (e(b, 1) * e(c, 2) - e(b, 2) * e(c, 1)) * n[a * 4] +
+        (e(b, 2) * e(c, 0) - e(b, 0) * e(c, 2)) * n[a * 4 + 1] +
+        (e(b, 0) * e(c, 1) - e(b, 1) * e(c, 0)) * n[a * 4 + 2];
+      if (lit < -1e-3) wrong++;
+    }
+    assert.equal(wrong, 0, `kind ${kind}: ${wrong} faces lit from behind`);
+    assert.ok(index.length / 3 < 6000, "light enough for a long shore");
+  }
+  assert.ok(!isQuay(6) && !isQuay(18));
 });
 
 test("shared views are validated", () => {

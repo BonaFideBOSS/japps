@@ -3,6 +3,7 @@ import earcut from "earcut";
 import { decodeLines, type Packed } from "./format";
 import { BLOCK, heightAt } from "./grid";
 import { drape, type Ground, Mesh, type MeshData, offsets } from "./mesh";
+import { isQuay, quay } from "./quays";
 import {
   CONCRETE,
   crease,
@@ -723,15 +724,19 @@ export function lines({ arrays }: Packed, ground: Ground, solid: Solid) {
     3: [0.05, 0, [60, 60, 62, PLAIN]],
     4: [0.95, 0.25, [196, 192, 184, CONCRETE]],
     5: [1.1, 1.6, [172, 148, 118, PLAIN]],
-    6: [0.22, 0.3, [206, 196, 178, CONCRETE]], // lakeside kerb with a railing
+    18: [0.55, 0.19, [206, 196, 181, CONCRETE]], // planter with a slate top
   };
   let at = 0;
   for (let k = 0; k < l_n.length; k++) {
     const kind = l_k[k];
-    const [height, half, look] = looks[kind];
     let line: number[][] = [];
     for (let i = 0; i < l_n[k]; i++, at++)
       line.push([xy[at * 2], 0, xy[at * 2 + 1], 0]);
+    if (isQuay(kind)) {
+      quay(solid, line, kind, ground);
+      continue;
+    }
+    const [height, half, look] = looks[kind];
     if (kind === 3) {
       // Conductors sag between pylons.
       const sag: number[][] = [];
@@ -767,20 +772,7 @@ export function lines({ arrays }: Packed, ground: Ground, solid: Solid) {
     line = drape(line, ground);
     for (const p of line) p[1] = ground(p[0], p[2]);
     const n = offsets(line);
-    if (kind === 6)
-      for (const sign of [1, -1])
-        sweep(
-          solid,
-          line,
-          n,
-          [
-            [0.03, height],
-            [0.03, 1.3],
-          ],
-          [198, 200, 198, RAILING],
-          sign,
-        );
-    const foot = kind === 1 ? 0.05 : kind === 6 ? -2.2 : -0.35;
+    const foot = kind === 1 ? 0.05 : -0.35;
     const section: [number, number][] =
       kind === 1
         ? [
@@ -792,7 +784,9 @@ export function lines({ arrays }: Packed, ground: Ground, solid: Solid) {
             [half, height],
             [0, height],
           ];
-    for (const sign of [1, -1]) sweep(solid, line, n, section, look, sign);
+    const cap = (k: number): Look => (k === 2 ? [98, 107, 119, PLAIN] : look);
+    for (const sign of [1, -1])
+      sweep(solid, line, n, section, kind === 18 ? cap : look, sign);
   }
 }
 

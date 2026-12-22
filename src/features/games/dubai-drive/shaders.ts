@@ -15,6 +15,10 @@ export const shared = {
   uDay: { value: 1 },
   uNoise: { value: null as THREE.Texture | null },
   uWaves: { value: null as THREE.Texture | null },
+  /** The city as still water shows it, see still-water.ts. */
+  uMirror: { value: null as THREE.Texture | null },
+  uMirrorView: { value: new THREE.Matrix4() },
+  uMirrorOn: { value: 0 },
   /** Close-up surface textures, see detail.ts. */
   uDetail: { value: null as THREE.Texture | null },
 };

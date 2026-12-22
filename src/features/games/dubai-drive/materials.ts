@@ -12,6 +12,7 @@ import {
   sky,
   uniformsHead,
 } from "./shaders";
+import { stillWater } from "./still-water";
 
 export {
   buildingMaterial,
@@ -24,6 +25,7 @@ export { shared } from "./shaders";
 
 const water = /* glsl */ `
 uniform highp sampler2D uWaves;
+${stillWater}
 vec2 slopeOf(vec2 p) { return texture2D(uWaves, p).rg - .502; }
 // Swell, wind waves and ripples, each turned and scaled so that no pattern
 // ever lines up. Mip-maps flatten each before it could shimmer.
@@ -223,6 +225,8 @@ if (wet < 1.) {
     float painted = paint.a * (1. - green) * (1. - pool);
     base = mix(base, tint * .92, smoothstep(.2, .7, painted));
     float smooth_ = smoothstep(.12, .09, tint.r - tint.b) * step(.8, painted) * step(tint.r, .5);
+    // Pale painted ground is a promenade of large slabs.
+    pick = max(pick, step(.5, painted) * step(.4, tint.b));
     vec2 slabs = pick < .5 ? pavers(gp, vec2(.2, .1), .006) : pavers(gp, vec2(.6, .4), .008);
     float block_ = 1. - smooth_;
     base *= mix(1., (.62 + .38 * slabs.x) * (.86 + .28 * slabs.y), block_);
@@ -262,8 +266,11 @@ if (shore > -3.) {
   sea = min(sea, vec3(.16, .3, .32));
   // The lake below the Burj Khalifa has a painted turquoise floor.
   sea = mix(sea, mix(vec3(.035, .27, .3), vec3(.02, .2, .255), g0.r), lagoon);
+  vec2 calmer = inland(gp);
+  sea = mix(sea, mix(vec3(.026, .085, .078), vec3(.016, .055, .046), calmer.y), min(calmer.x * 1.3, 1.) * (1. - lagoon));
   if (dist < 9000.) waveN = mix(waves(gp, t, dist), waveN, 1. - smoothstep(-.5, 1.5, shore));
-  sea *= mix(.86 + .28 * noise4(gp * .0043 + 3.).g, 1., lagoon);
+  waveN = normalize(vec3(waveN.xz * (1. - .72 * calmer.x), waveN.y).xzy);
+  sea *= mix(.86 + .28 * noise4(gp * .0043 + 3.).g, 1., max(lagoon, calmer.x));
   // The Dubai Fountain: five rings and two long arcs of nozzles under the water.
   if (lagoon > .9 && wet > .5) {
     vec2 f = mat2(.94, .34, -.34, .94) * (gp - vec2(178., 180.));
@@ -285,12 +292,16 @@ if (shore > -3.) {
   float foam = max(smoothstep(1.7, .1, swash) * (.35 + .65 * lace), crest * (.3 + .7 * lace)) * beach;
   sea = mix(sea, vec3(.68), foam * .8 * (1. - lagoon));
   vec3 surface_ = seaLight(sea, V, waveN, dist);
-  if (lagoon * wet > 0.) {
+  float mirror = max(lagoon, calmer.x);
+  if (mirror * wet > 0.) {
     // Still water between towers mirrors them, not the open sky.
     vec3 R = reflect(V, normalize(vec3(waveN.x * .6, 1., waveN.z * .6)));
     float fres = .02 + .8 * pow(1. - max(-V.y, 0.), 5.);
-    vec3 calm = sea * (.4 + .5 * max(uSun.y, 0.)) * uDay + fres * cityMirror(vec3(R.x, abs(R.y) + .01, R.z), vWorldP);
-    surface_ = mix(surface_, calm + sea * uNight * .12, lagoon);
+    vec4 seen_ = uMirrorOn > 0. ? towers(vWorldP, V, waveN) : vec4(0.);
+    vec3 calm = sea * (.4 + .5 * max(uSun.y, 0.)) * uDay + fres * mix(cityMirror(vec3(R.x, abs(R.y) + .01, R.z), vWorldP), seen_.rgb, seen_.a);
+    calm += sea * uNight * .12;
+    if (uNight > .05) calm += streaks(V, abs(R.y), waveN, gp) * uNight * .5 * smoothstep(1., .55, abs(V.y) * 2.2);
+    surface_ = mix(surface_, calm, mirror);
   }
   float sheet = smoothstep(-.5, .5, swash / max(fwidth(swash), .15));
   gGlow = mix(gGlow, surface_, sheet);
