@@ -80,7 +80,7 @@ function pickQuality(): Quality {
         tileRadius: 2700,
         paint: 2048,
         shadow: 2048,
-        pixelRatio: Math.min(devicePixelRatio, 2),
+        pixelRatio: Math.min(devicePixelRatio, 1.5),
         trees: 1,
         leaves: 170,
       };
@@ -118,7 +118,7 @@ const suns: Record<
     power: 3.4,
     sky: "#3f5f92",
     horizon: "#eab088",
-    ambient: 0.8,
+    ambient: 1.08,
     night: 0.3,
     exposure: 0.95,
   },
@@ -298,7 +298,8 @@ export class World {
       skyMaterial(),
     );
     this.sky.frustumCulled = false;
-    this.sky.renderOrder = -100;
+    // Last of the solid things, so hidden sky costs nothing.
+    this.sky.renderOrder = 100;
     this.scene.add(this.sky, this.sun, this.sun.target);
     this.scene.add(this.wide, this.wide.target, this.fill);
     for (const light of [this.sun, this.wide]) {

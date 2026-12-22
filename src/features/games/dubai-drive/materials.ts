@@ -103,7 +103,7 @@ vec3 seaColor(vec3 photo, float deep) {
   // The satellite sees sun glint and haze; keep its patterns, restore the hue.
   float l = dot(photo, vec3(.3, .5, .2));
   vec3 shallow = vec3(.045, .235, .25) + photo * .35;
-  vec3 open = vec3(.009, .075, .118) * (.7 + l * 3.6);
+  vec3 open = vec3(.007, .092, .15) * (.7 + l * 3.6);
   return mix(shallow, open, deep);
 }
 vec3 seaLight(vec3 sea, vec3 V, vec3 n, float dist) {
@@ -204,6 +204,20 @@ if ((wet > 0. || pool > 0.) && dist < 9000.) waveN = waves(gp * (1. + pool), t, 
 // Thin lapping edges, not blobs.
 float lap = sin(shore * 1.7 - t * .9 + g0.r * 9.);
 sea *= mix(.86 + .28 * noise4(gp * .0043 + 3.).g, 1., lagoon);
+// The Dubai Fountain: five rings and two long arcs of nozzles under the water.
+if (lagoon > .9 && wet > .5) {
+  vec2 f = mat2(.94, .34, -.34, .94) * (gp - vec2(178., 180.));
+  float ring = abs(length(f) - 17.);
+  ring = min(ring, abs(length(f) - 9.));
+  ring = min(ring, abs(length(f - vec2(39., -7.)) - 10.));
+  ring = min(ring, abs(length(f - vec2(-39., -7.)) - 10.));
+  ring = min(ring, abs(length(f - vec2(62., -17.)) - 6.));
+  ring = min(ring, abs(length(f - vec2(-62., -17.)) - 6.));
+  vec2 bow = f - vec2(0., -96.);
+  if (bow.y > abs(bow.x) * .62) ring = min(ring, min(abs(length(bow) - 88.), abs(length(bow) - 118.)));
+  float soft = .5 + fwidth(gp.x);
+  sea = mix(sea, vec3(.012, .07, .085), (1. - smoothstep(.8, .8 + soft, ring)) * .85);
+}
 float foam = smoothstep(2.6, .2, shore) * smoothstep(.35, .95, lap) * smoothstep(.35, .6, g2.r * .6 + g1.b * .4) * near;
 sea = mix(sea, vec3(.55), foam * .45 * (1. - lagoon));
 vec3 V = normalize(vWorldP - cameraPosition);
@@ -249,7 +263,6 @@ export function skyMaterial() {
   return new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
-    depthTest: false,
     uniforms: shared,
     vertexShader: `varying vec3 vDir;
 void main() { vDir = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }`,

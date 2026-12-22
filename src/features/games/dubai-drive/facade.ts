@@ -87,7 +87,7 @@ if (style > 39.) {
     float rails = max(stripe((vWall.y - .12) / 1.72, .03, fw.y / 1.72), step(1.93, vWall.y));
     float post = stripe(vWall.x / 2.4, .035, fw.x / 2.4);
     float mask = max(max(bars, rails), post);
-    if (mask < mix(.35, hash12(floor(gl_FragCoord.xy)), smoothstep(.02, .06, fw.x))) discard;
+    if (mask < mix(.35, .12 + .88 * fract(52.98 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711, .00584)))), smoothstep(.02, .05, fw.x))) discard;
     base = vec3(.075, .078, .08);
   }
 } else if (isRoof) {
@@ -220,7 +220,7 @@ if (style > 39.) {
       inner = mix(inner, vec3(.45), handrail * .7 * near);
       face = mix(wall, inner, open);
       float fr = .05 + .95 * pow(1. + min(dot(V, N), 0.), 5.);
-      glint += open * (glassRail ? rail * .8 : 0.) * fr * cityMirror(R, vWorldP);
+      if (glassRail && open * rail > .01) glint += open * rail * .8 * fr * cityMirror(R, vWorldP);
       glassMask = open * d * (1. - rail) * (1. - h.y) * .6;
       cell += 40.;
     } else {
@@ -246,7 +246,7 @@ if (style > 39.) {
     vec3 n2 = normalize(N + (T * (hash12(cell + 3.) - .5) + vec3(0., hash12(cell + 9.) - .5, 0.)) * .03 * near);
     vec3 R = reflect(V, n2);
     float fr = shine + (1. - shine) * pow(1. + min(dot(V, n2), 0.), 5.);
-    glint += glassMask * fr * cityMirror(R, vWorldP);
+    if (glassMask > .01) glint += glassMask * fr * cityMirror(R, vWorldP);
     gRough = mix(gRough, .5, glassMask);
     // Lights come on after sunset, room by room.
     float on = step(.76, hash12(cell * 1.3 + seed * 3.7));

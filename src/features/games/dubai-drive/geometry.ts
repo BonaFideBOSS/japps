@@ -1417,7 +1417,7 @@ function verges({ arrays }: Packed, busy: (x: number, z: number) => number) {
     at += r_n[k];
     if (kind < 2 || kind > 5 || r_z[from] || r_z[at - 1]) continue;
     const w = r_a[k * 6 + 2] / 16 + 2.6;
-    const gap = kind === 5 ? 19 : 11;
+    const gap = kind === 5 ? 15 : 9;
     const street = hash(kind, k);
     const palms = street < 0.45;
     let next = gap * 0.6;
@@ -1449,7 +1449,7 @@ function verges({ arrays }: Packed, busy: (x: number, z: number) => number) {
               break;
             }
           const roll = hash(x, z);
-          if (!town || roll > (kind === 5 ? 0.4 : 0.8)) continue;
+          if (!town || roll > (kind === 5 ? 0.55 : 0.88)) continue;
           out.push(x * 10, z * 10, palms ? 1 : 0);
           if (roll < 0.35) out.push(x * 10 + 21, z * 10 - 13, 13);
         }
