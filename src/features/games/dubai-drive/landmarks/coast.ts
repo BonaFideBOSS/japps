@@ -10,6 +10,7 @@ import { beachHotel } from "./beach-hotel";
 import { burjAlArab } from "./burj-al-arab";
 import { cayanTower } from "./cayan";
 import { bankOnTheCreek, creekClubhouse } from "./creek";
+import { hisnTower, roundTower, squareTower } from "./creek-towers";
 import { etihadMuseum } from "./etihad-museum";
 import { hyattRegency } from "./hyatt-regency";
 import { infinityBridge } from "./infinity-bridge";
@@ -122,6 +123,9 @@ export function coastLandmarks(
   put("Tolerance Bridge", toleranceBridge, -3022, 872);
   put("Madinat Jumeirah", madinatTowers, -8940, 6980);
   put("Al Fahidi", fahidiTowers, 2560, -7390);
+  put("Al Shindagha watchtower", squareTower, 1600, -7543.2);
+  put("Watchtower at the abra station", roundTower, 1906.7, -7472.7);
+  put("Wind tower on Al Hisn Street", hisnTower, 2130.8, -7251.6);
   for (const [name, build, at] of souks) put(name, build, ...at);
   return list;
 }
