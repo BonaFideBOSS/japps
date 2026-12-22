@@ -1,7 +1,7 @@
 // Shop boards and building names near the camera, drawn into one shared atlas.
 // Names are real businesses; the boards are plain typography, never logos.
 import * as THREE from "three";
-import { BLADE, boardColor, textHash } from "./boards";
+import { BLADE, boardColor, painted, textHash } from "./boards";
 import type { TileData } from "./geometry";
 import { patch } from "./shaders";
 
@@ -191,7 +191,8 @@ export class SignLayer {
   private draw(sign: Sign) {
     const { pen } = this;
     if (!pen) return;
-    const { at, k, name, slot } = sign;
+    const { at, k, slot } = sign;
+    const { name, letters: known } = painted(sign.name);
     const [y, turn, w, h, code] = [
       at[k + 1],
       at[k + 3],
@@ -223,22 +224,24 @@ export class SignLayer {
       pen.fillText(name, used / 2, HIGH / 2 + 2);
     } else {
       const arabic = SAME.find(([, e]) => e.test(name))?.[0];
-      const back = boardColor(name, trade);
+      const back = boardColor(sign.name, trade);
       const c = Number.parseInt(back.slice(1), 16);
       const light = (c >> 16) + ((c >> 8) & 255) + (c & 255) > 520;
-      const ink = light
-        ? ["#1c1c1c", "#a01d1a", "#14532d", "#143d73"][(seed >>> 3) % 4]
-        : ["#ffffff", "#ffffff", "#ffe9a8", "#f7f3e8"][(seed >>> 3) % 4];
+      const ink =
+        known ??
+        (light
+          ? ["#1c1c1c", "#a01d1a", "#14532d", "#143d73"][(seed >>> 3) % 4]
+          : ["#ffffff", "#ffffff", "#ffe9a8", "#f7f3e8"][(seed >>> 3) % 4]);
       pen.fillStyle = back;
       pen.fillRect(0, 0, WIDE, HIGH);
-      if ((seed >>> 5) % 3 === 0) {
+      if (!known && (seed >>> 5) % 3 === 0) {
         pen.fillStyle = ink;
         pen.fillRect(0, HIGH - 7, used, 3);
       }
       pen.fillStyle = ink;
       const native = /[\u0600-\u06ff]/.test(name);
       const text =
-        (seed >>> 7) % 3 === 0 && !native ? name.toUpperCase() : name;
+        (seed >>> 7) % 3 === 0 && !native && !known ? name.toUpperCase() : name;
       const both = !native && arabic && used > 260 && (seed >>> 9) % 4 > 0;
       const room = used - 24 - (both ? 118 : 0);
       fit(text, room, 40);
