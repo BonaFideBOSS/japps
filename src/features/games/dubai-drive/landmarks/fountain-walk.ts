@@ -289,6 +289,43 @@ function promenade(
   }
 }
 
+/** Black iron railing of the Souk quay, its bars joined in pointed arches. */
+function iron(solid: Solid, a: Point, b: Point, inland: Point) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const at = (s: number, y: number) => {
+    const x = a[0] + ((b[0] - a[0]) * s) / l + inland[0] * 0.3;
+    const z = a[1] + ((b[1] - a[1]) * s) / l + inland[1] * 0.3;
+    return new THREE.Vector3(x, ground(x, z) + y, z);
+  };
+  const bar = (s0: number, y0: number, s1: number, y1: number) =>
+    solid.polygon([
+      at(s0 - 0.011, y0),
+      at(s0 + 0.011, y0),
+      at(s1 + 0.011, y1),
+      at(s1 - 0.011, y1),
+    ]);
+  solid.finish(IRON);
+  const count = Math.round(l / 2.5);
+  const turn = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  for (let i = 0; i <= count; i++) {
+    const s = (l * i) / count;
+    const p = at(s, 0);
+    solid.box(0.14, 1.35, 0.14, p.x, p.y - 0.1, p.z, turn);
+    if (i === count) break;
+    const e = s + l / count;
+    solid.beam(at(s, 1.14), at(e, 1.14), 0.035, 4);
+    solid.beam(at(s, 0.16), at(e, 0.16), 0.022, 4);
+    const n = 16;
+    const step = (e - s) / n;
+    for (let k = 0; k < n; k++) {
+      const u = s + step * (k + 0.5);
+      bar(u, 0.16, u, 0.92);
+      bar(u, 0.92, u + step / 2, 1.12);
+      bar(u, 0.92, u - step / 2, 1.12);
+    }
+  }
+}
+
 /** Black iron lamp posts with two scrolled arms and yellow lanterns. */
 function lanterns(solid: Solid, a: Point, b: Point, inland: Point) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -359,7 +396,10 @@ export function fountainWalk(skin: THREE.Material) {
   const solid = new Solid();
   promenade(solid, MALL, [0.03, 0.76]);
   promenade(solid, PLAZA, [0.24, 0.97]);
-  for (const [a, b, inland] of SOUK) lanterns(solid, a, b, inland);
+  for (const [a, b, inland] of SOUK) {
+    lanterns(solid, a, b, inland);
+    iron(solid, a, b, inland);
+  }
   const mesh = solid.build(skin);
   // Points above are counted from the tower; the model stands by the lake.
   mesh.geometry.translate(-WALK[0], -ground(...WALK), -WALK[1]);
