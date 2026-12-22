@@ -7,6 +7,7 @@ import { almasTower } from "./almas";
 import { atlantis } from "./atlantis";
 import { atlantisRoyal } from "./atlantis-royal";
 import { beachHotel } from "./beach-hotel";
+import { beachPavilions, THE_BEACH } from "./beach-pavilions";
 import { BLUEWATERS, bluewatersFunnels } from "./bluewaters";
 import { burjAlArab } from "./burj-al-arab";
 import { cayanTower } from "./cayan";
@@ -94,6 +95,7 @@ export function coastLandmarks(
   put("Mövenpick bridge", movenpickBridge, ...MOVENPICK);
   put("The Bridge", theBridge, ...THE_BRIDGE);
   put("Screen footbridge", screenBridge, ...SCREEN_BRIDGE);
+  put("The Beach", beachPavilions, ...THE_BEACH);
   put("Marina Gate frames", marinaGate, ...GATE);
   put("Pier 7", pierSeven, ...PIER_7);
   put("Dubai Marina Mall", marinaMall, ...MARINA_MALL);
