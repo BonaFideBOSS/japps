@@ -52,9 +52,9 @@ const FOOT = 27;
  */
 export function marinaGate() {
   const m = new Model(1500);
-  const copper = metal("#8a4b32", 0.25);
+  const copper = metal("#85503b", 0.25);
   // Orange lines on the front of the copper; plain copper by day.
-  const lines = new Solid().finish(lit("#ff7a24", "#8f5237"));
+  const lines = new Solid().finish(lit("#ff7a24", "#7a4a37"));
   const glass = facade("#8fa6b4", "#3f76a6", {
     pane: 1.5,
     storey: FLOOR,

@@ -46,7 +46,7 @@ const slab = (
 const sofitelScreen = {
   step: 0.6,
   bar: 0.27,
-  finish: paint("#d9b495", 0.6),
+  finish: paint("#d0ae92", 0.6),
   back: "#6b4936",
 };
 
@@ -494,8 +494,8 @@ export const THE_BRIDGE: Point = [-14225.8, 13298.4];
 /** White restaurant across the street, with a shop on the ground at the sea. */
 export function theBridge() {
   const m = new Model(700);
-  const white = paint("#ebe5d8", 0.5);
-  const trim = paint("#f4f0e6", 0.6);
+  const white = paint("#dcd6c9", 0.5);
+  const trim = paint("#e4dfd3", 0.6);
   const [W, D, shop] = [57, 16.4, 36.5];
   slab(m, [0, W], [6.7, 11], [0, D], white);
   slab(m, [0, shop], [6.62, 6.7], [0, D], paint("#d9cba6", 0.9));
