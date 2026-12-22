@@ -47,6 +47,8 @@ export function blackBoxes(ring: Point[]) {
     pier: 0.02,
     depth: 0.02,
   });
+  // The boxes are one smooth dark sheet; hardly a window shows, even lit.
+  const gloss = metal("#3f4952");
   const inner = facade("#15171a", "#4a3a2c", {
     pane: 3.6,
     storey: 5,
@@ -82,7 +84,7 @@ export function blackBoxes(ring: Point[]) {
     [141.4, roof, 13.4],
   ];
   boxes.forEach(([y0, y1, right], i) => {
-    m.solid(span(left, right, back, front), y0, y1, skin, coal);
+    m.solid(span(left, right, back, front), y0, y1, gloss, coal);
     m.plate({ y: y0, p: span(left, right, back, front) }, coal);
     if (i === 3) return;
     // Two storeys left open to the lake: a deep terrace between square piers.
@@ -100,7 +102,7 @@ export function blackBoxes(ring: Point[]) {
     m.box([left + 0.8, y1, front - 6], [0.7, next - y1, 0.9], black);
   });
   // Lower slab on the right, and glazed bays that step down on the left.
-  m.solid(span(14, w / 2, back + 3, front - 1.4), 28, 71, skin, coal);
+  m.solid(span(14, w / 2, back + 3, front - 1.4), 28, 71, gloss, coal);
   m.solid(span(13, w / 2 - 1, back + 3, front - 2.4), 9, 28, lattice, coal);
   for (const [z0, z1, out, top] of [
     [back, back + 10.7, 0, 160],
@@ -108,10 +110,37 @@ export function blackBoxes(ring: Point[]) {
     [back + 20.4, back + 27.2, 5.6, 125],
   ]) {
     const p = span(-w / 2 + out, left + 0.2, z0, z1);
-    m.solid(p, 9, top, skin, coal);
+    m.solid(p, 9, top, gloss, coal);
     // Matt end towards the lake.
     panel(m, -w / 2 + out, left, 9, top, z1 + 0.06, coal);
   }
+  const seams = new Faces();
+  m.fine = true;
+  for (const [y0, y1, right] of boxes) {
+    for (const y of every(y0 + 3.6, y1 - 1, 3.6)) {
+      seams.quad(
+        [left, y, front + 0.04],
+        [right, y, front + 0.04],
+        [right, y + 0.06, front + 0.04],
+        [left, y + 0.06, front + 0.04],
+      );
+      seams.quad(
+        [left - 0.04, y, back],
+        [left - 0.04, y, front],
+        [left - 0.04, y + 0.06, front],
+        [left - 0.04, y + 0.06, back],
+      );
+    }
+    for (const x of every(left + 1.5, right - 0.5, 1.5))
+      seams.quad(
+        [x, y0, front + 0.04],
+        [x + 0.05, y0, front + 0.04],
+        [x + 0.05, y1, front + 0.04],
+        [x, y1, front + 0.04],
+      );
+  }
+  seams.into(m, coal);
+  m.fine = false;
   const slabs = new Faces();
   side(m, Math.PI, -back, () => {
     for (const y of every(12.6, 156, 3.6))
