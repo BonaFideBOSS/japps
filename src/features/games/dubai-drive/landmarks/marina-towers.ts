@@ -493,9 +493,9 @@ export function damacHeights(ring: Point[]) {
 export function grosvenorHouse(ring: Point[], shaft: Point[], wing: number) {
   const m = new Model(1100);
   const lines = new Solid();
-  const stone_ = paint("#b8a284", 0.16);
-  const trim = paint("#a28c70", 0.12);
-  const wall = facade("#b8a284", "#4b453c", {
+  const stone_ = paint("#ab9679", 0.16);
+  const trim = paint("#957f64", 0.12);
+  const wall = facade("#ab9679", "#4b453c", {
     pane: 3.4,
     storey: 3.9,
     band: 0.3,
@@ -509,7 +509,7 @@ export function grosvenorHouse(ring: Point[], shaft: Point[], wing: number) {
     pier: 0.06,
     depth: 0.1,
   });
-  const base = facade("#b8a284", "#4b453c", {
+  const base = facade("#ab9679", "#4b453c", {
     pane: 5.2,
     storey: 5.6,
     band: 0.3,
@@ -524,7 +524,7 @@ export function grosvenorHouse(ring: Point[], shaft: Point[], wing: number) {
   // Local x runs from one twin towards the other, along the first side.
   const [a, b] = shaft;
   const turn = Math.atan2(a[1] - b[1], b[0] - a[0]);
-  lines.finish(lit("#1fb2ff", "#a8937a"));
+  lines.finish(lit("#1fb2ff", "#9c876c"));
   lines.place.makeRotationY(turn).setPosition(cx, 0, cz);
   const H = 176;
   const F = 3.9;

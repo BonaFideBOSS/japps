@@ -32,8 +32,8 @@ const F = 3.25;
 
 export function jwMarriott() {
   const m = new Model(900);
-  const tan = paint("#cfab82", 0.3);
-  const wall = facade("#cfab82", "#4c6474", {
+  const tan = paint("#c4a582", 0.3);
+  const wall = facade("#c4a582", "#4c6474", {
     pane: 4.1,
     storey: F,
     band: 0.42,
@@ -152,7 +152,7 @@ export function jwMarriott() {
     lobby,
     -1,
     7,
-    facade("#cfab82", "#6d8288", {
+    facade("#c4a582", "#6d8288", {
       pane: 2.6,
       storey: 6.6,
       band: 0.08,

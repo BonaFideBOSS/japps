@@ -232,7 +232,7 @@ export function ainDubai(ring: Point[]) {
   m.box([south * 47.6, 1.1, 0], [0.5, 1, 31], white);
   const group = m.build();
   group.add(
-    name("AIN DUBAI", 26, "#ffffff", [
+    name("AIN DUBAI", 26, "#9fabb3", [
       [[south * 47.9, 3.3, 0], (south * Math.PI) / 2],
     ]),
   );

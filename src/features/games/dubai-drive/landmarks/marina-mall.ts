@@ -1,5 +1,6 @@
 // Pier 7 and Dubai Marina Mall. Places are
 // world metres; heights and sizes are read off the storeys, so estimates.
+import * as THREE from "three";
 import {
   type Finish,
   facade,
@@ -11,9 +12,11 @@ import {
   paint,
   stone,
 } from "./coat";
+import { glowSkin, lit } from "./glow";
 import { grille } from "./grille";
 import { name, panel } from "./jlt-kit";
 import type { Point } from "./kit";
+import { Solid } from "./solid";
 
 export const PIER_7: Point = [-13675.4, 13388.6];
 
@@ -155,6 +158,23 @@ export function pierSeven() {
       m.box([x, 6.05, 0], [0.35, 0.06, 0.35], lamp("#ffe9c6", 1));
   });
   const group = m.build();
+  // Restaurants behind the fins and the terrace glass glow after dark.
+  const glow = new Solid().finish(lit("#c98d4c", "#3c3d3e"));
+  for (const [r, y0, y1, gap] of [
+    [15.72, 8.2, 12.6, 5],
+    [14.28, 15.4, 17.9, 4],
+    [14.52, 19.9, 21.8, 3],
+    [11.08, 23.4, 25.2, 4],
+  ])
+    for (let i = 0; i < 60; i++) {
+      // Every few metres a dark bay, so the rooms can be told apart.
+      if (i % gap === 0) continue;
+      const [a, b] = [i, i + 0.92].map((k) => (k / 60) * Math.PI * 2);
+      const at = (t: number, y: number) =>
+        new THREE.Vector3(Math.cos(t) * r, y, Math.sin(t) * r);
+      glow.polygon([at(b, y0), at(a, y0), at(a, y1), at(b, y1)]);
+    }
+  group.add(glow.build(glowSkin()));
   // Name on the fins above the lowest deck, towards the promenade.
   for (const [a, w] of [[Math.atan2(dz, dx) + 0.95, 7]])
     group.add(
@@ -238,8 +258,8 @@ const COLUMNS: Point[] = [
 /** Sand walls with pierced screens and a glazed corner, 25 m high. */
 export function marinaMall() {
   const m = new Model(700);
-  const sand = paint("#dcc199", 0.35);
-  const edge = paint("#c9a97c", 0.35);
+  const sand = paint("#cdb797", 0.35);
+  const edge = paint("#bfa27c", 0.35);
   const joint = paint("#b3946a", 0.3);
   const local = (ring: Point[]) =>
     ring.map(([x, z]): Point => [x - MARINA_MALL[0], z - MARINA_MALL[1]]);
@@ -247,7 +267,7 @@ export function marinaMall() {
   // The car park lies on the roof, so the lid stays just below its lanes.
   m.solid(all, 7.2, 25.3, sand, paint("#8f8c86", 0.2));
   m.solid(local(GROUND), -1, 7.2, sand, sand);
-  m.plate({ y: 7.2, p: all }, paint("#c79f6a", 0.9));
+  m.plate({ y: 7.2, p: all }, paint("#bd9d72", 0.9));
   // Shop glass along the drive.
   m.tower(
     [0.3, 5.2].map((y) => ({ y, p: grow(local(GROUND.slice(12, 21)), 0.12) })),
@@ -261,20 +281,20 @@ export function marinaMall() {
     null,
   );
   for (const [x, z] of local(COLUMNS)) {
-    m.box([x, -1, z], [1.5, 8.3, 1.5], paint("#c9a271", 0.7), 0.4);
+    m.box([x, -1, z], [1.5, 8.3, 1.5], paint("#bf9f78", 0.7), 0.4);
     m.box([x, 7, z], [0.4, 0.15, 0.4], lamp("#ffe2b0", 1));
   }
   const screen = (step: number) => ({
     step,
     bar: step * 0.42,
-    finish: paint("#c9a87c", 0.45),
+    finish: paint("#bfa27e", 0.45),
     back: "#5b452d",
   });
   const louvre = (x0: number, x1: number, y0: number, y1: number) =>
     grille(m, [x0, x1], [y0, y1], 0.12, {
       step: 0.3,
       bar: 0.14,
-      finish: paint("#c9ad82", 0.3),
+      finish: paint("#bfa685", 0.3),
       back: "#6e573a",
       level: true,
     });
@@ -379,7 +399,7 @@ export function marinaMall() {
         metal("#a7a9a8", 0.2),
       );
     m.box([0, 25.2, 0.4], [l + 0.5, 0.5, 1.1], metal("#8d9090", 0.2));
-    m.box([0, 7.1, 1.4], [l + 1.6, 1.3, 3.6], paint("#cfb48c", 0.4));
+    m.box([0, 7.1, 1.4], [l + 1.6, 1.3, 3.6], paint("#c4ae8f", 0.4));
     // Thin lines of light under it.
     for (let x = -l / 2 + 2; x < l / 2 - 1.5; x += 3.4)
       for (const z of [-3.4, 0.4, 2.4])
