@@ -346,6 +346,7 @@ bt = np.column_stack(tile_of(bx, by))
 far = collections.defaultdict(list)
 box = shapely.oriented_envelope(BG)
 front, yard = plots.fronts(BG, box, np.array([b[3] for b in B]), np.array([b[2] for b in B]), irow, ig)
+yard[shapely.contains_xy(shapely.union_all(g[[r["id"][:8] in OPEN_PLOT for r in rows]]), bx, by)] = 0
 for k, (_, base, h, st, col, look) in enumerate(B):
     t = tuple(bt[k])
     d = tiles[t]
