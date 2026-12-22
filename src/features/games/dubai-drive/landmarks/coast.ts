@@ -31,6 +31,7 @@ import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
 import { hdsCentre, iconTower } from "./jlt-towers";
 import { jumeirahMosque } from "./jumeirah-mosque";
 import { centre, later, outline, type Point } from "./kit";
+import { GATE, marinaGate } from "./marina-gate";
 import {
   damacHeights,
   eliteResidence,
@@ -91,6 +92,7 @@ export function coastLandmarks(
   put("Mövenpick bridge", movenpickBridge, ...MOVENPICK);
   put("The Bridge", theBridge, ...THE_BRIDGE);
   put("Screen footbridge", screenBridge, ...SCREEN_BRIDGE);
+  put("Marina Gate frames", marinaGate, ...GATE);
   add("Etihad Museum", "dca58bd8", etihadMuseum);
   put("Atlantis The Royal", atlantisRoyal, -14781, 6516);
   put("Infinity Bridge", infinityBridge, 2053, -8650);
