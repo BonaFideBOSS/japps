@@ -559,7 +559,7 @@ def tile(t):
     side = shapely.intersection(A.boundary, walk.buffer(0.07)) if not walk.is_empty and not A.is_empty else shapely.LineString()
     # Black and white blocks only at corners, on medians and along main roads without shops.
     paint = [shapely.Point(nat[k]).buffer(max(wide(a[0], a[1]) for a in nodes[k]) / 2 + r) for k in knots for v in [sorted(rank[a[0]] for a in nodes[k])]
-             for r in [15 if nbox[k] else 11 if v[2] < 5 else 7 if v[2] < 6.6 and v[0] < 5 else 0] if r]
+             for r in [15 if nbox[k] else 11 if v[2] < 5 else 6 if v[2] <= 6 else 0] if r]
     paint += [shapely.buffer(q, 1) for q, *_ in median] + [shapely.buffer(q, 2) for q in drop]
     paint += [shapely.difference(shapely.buffer(shapely.union_all([q for i in road if kind[i] <= 3 for q in ground[i]]), 2), shapely.buffer(solid, 16, quad_segs=2))]
     paint = shapely.intersection(shapely.union_all(paint), town.buffer(60) if not town.is_empty else room)
@@ -925,7 +925,7 @@ def tile(t):
             if not rims:
                 continue
             for q, u, r, bend in beside(shapely.difference(shapely.union_all(rims), free), gap, off):
-                if not mine(q) or bend > (1 if code == BOLLARD else 0.12) or not shapely.contains_xy(walk, *(q + r * 0.5)):
+                if not mine(q) or bend > (1 if code == BOLLARD else 0.12) or not shapely.contains_xy(walk, *(q + r * (0.5 if code == BOLLARD else 2.2))):
                     continue
                 if len(htree.query(shapely.points(q), predicate="dwithin", distance=0.5)) or (not void.is_empty and shapely.distance(void, shapely.points(q)) < 0.3):
                     continue
