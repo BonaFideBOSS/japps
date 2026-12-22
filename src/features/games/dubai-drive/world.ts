@@ -50,7 +50,12 @@ import {
 } from "./relief";
 import { haze, noiseTexture, patch, shared, waveTexture } from "./shaders";
 import { SignLayer } from "./signs";
-import { mirrored, nearestInland, StillWater } from "./still-water";
+import {
+  mirrored,
+  nearestInland,
+  StillWater,
+  waterInView,
+} from "./still-water";
 import { CHUNK, lampCold, lampHeads, lampPools } from "./street";
 import { letteringMaterial, streetMaterial } from "./street-material";
 import type {
@@ -1822,7 +1827,13 @@ export class World {
   private reflect(pose: Pose, key: string) {
     const { d, x, z } = nearestInland(pose.x, pose.z);
     const level = this.terrain(x, z);
-    if (d > 450 || pose.altitude > 260 || this.eased || level === null) {
+    if (
+      d > 450 ||
+      pose.altitude > 260 ||
+      this.eased ||
+      level === null ||
+      !waterInView(this.camera, 700)
+    ) {
       shared.uMirrorOn.value = 0;
       this.reflected = "";
       return;

@@ -77,7 +77,33 @@ vec3 streaks(vec3 V, float up, vec3 n, vec2 p) {
 /** Objects that show in the water carry this layer besides the usual one. */
 const MIRRORED = 1;
 export function mirrored(object: THREE.Object3D) {
-  object.traverse((o) => o.layers.enable(MIRRORED));
+  // Parts that only show from nearby are lost in the ripples.
+  if (object instanceof THREE.LOD) return;
+  object.layers.enable(MIRRORED);
+  for (const child of object.children) mirrored(child);
+}
+
+const frustum = new THREE.Frustum();
+const seen = new THREE.Matrix4();
+const pond = new THREE.Sphere();
+/** Whether sheltered water within `reach` metres can be in the picture. */
+export function waterInView(eye: THREE.PerspectiveCamera, reach: number) {
+  frustum.setFromProjectionMatrix(
+    seen.multiplyMatrices(eye.projectionMatrix, eye.matrixWorldInverse),
+  );
+  const { x, y, z } = eye.position;
+  for (const [ax, az, bx, bz, half] of INLAND) {
+    const steps = Math.ceil(Math.hypot(bx - ax, bz - az) / half);
+    for (let i = 0; i <= steps; i++) {
+      const t = i / Math.max(steps, 1);
+      const [px, pz] = [ax + (bx - ax) * t, az + (bz - az) * t];
+      if (Math.hypot(px - x, pz - z) > reach + half) continue;
+      pond.center.set(px, Math.min(y, 5), pz);
+      pond.radius = half * 1.1;
+      if (frustum.intersectsSphere(pond)) return true;
+    }
+  }
+  return false;
 }
 
 /** Distance from a point to the nearest sheltered water, and where that is. */
