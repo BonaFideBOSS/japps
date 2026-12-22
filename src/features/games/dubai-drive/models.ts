@@ -2,6 +2,8 @@
 // landmarks whose shape cannot be described by extruding a footprint.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { loft, type Ring } from "./geometry";
+import { patch } from "./shaders";
 
 type Part = [THREE.BufferGeometry, string];
 
@@ -33,38 +35,6 @@ const cylinder = (
 ) => new THREE.CylinderGeometry(r1, r0, h, sides).translate(x, y + h / 2, z);
 const block = (w: number, h: number, d: number, x = 0, y = 0, z = 0) =>
   new THREE.BoxGeometry(w, h, d).translate(x, y + h / 2, z);
-
-function palm() {
-  const parts: Part[] = [[cylinder(0.26, 0.17, 6.6, 0, 0, 0, 5), "#8a6c49"]];
-  for (let i = 0; i < 9; i++) {
-    const frond = new THREE.PlaneGeometry(0.85, 3.5, 1, 3);
-    const p = frond.getAttribute("position");
-    for (let k = 0; k < p.count; k++) {
-      const t = (p.getY(k) + 1.75) / 3.5;
-      p.setXYZ(
-        k,
-        p.getX(k) * (1 - t * 0.75),
-        6.5 + Math.sin(t * 2.3) * 1.15 - t * t * 1.7,
-        t * 3.1,
-      );
-    }
-    frond.computeVertexNormals();
-    frond.rotateY((i / 9) * Math.PI * 2 + (i % 2) * 0.2);
-    parts.push([frond, i % 2 ? "#5f7a3a" : "#6d8843"]);
-  }
-  return merge(parts);
-}
-
-function tree() {
-  const crown = (r: number, x: number, y: number, z: number) =>
-    new THREE.IcosahedronGeometry(r, 0).scale(1, 0.72, 1).translate(x, y, z);
-  return merge([
-    [cylinder(0.2, 0.13, 2.2, 0, 0, 0, 4), "#6f5a40"],
-    [crown(1.9, 0, 3.4, 0), "#5c7040"],
-    [crown(1.4, 1.1, 2.9, 0.5), "#68804a"],
-    [crown(1.3, -0.9, 3.1, -0.7), "#526639"],
-  ]);
-}
 
 function pylon() {
   const parts: Part[] = [];
@@ -98,8 +68,6 @@ function pylon() {
 /** One geometry per point kind used by the map tiles. */
 export function propGeometries(): Record<number, THREE.BufferGeometry> {
   return {
-    0: tree(),
-    1: palm(),
     2: merge([
       [cylinder(0.12, 0.07, 10.5), "#a5a8aa"],
       [block(0.12, 0.12, 2.6, 0, 10.4, 1.2), "#a5a8aa"],
@@ -171,17 +139,18 @@ export function mosqueGeometries() {
   };
 }
 
-const white = () =>
-  new THREE.MeshStandardMaterial({ color: "#f1f0ea", roughness: 0.5 });
+const standard = (options: THREE.MeshStandardMaterialParameters) =>
+  patch(new THREE.MeshStandardMaterial(options), "dubai-landmark");
+const white = () => standard({ color: "#f1f0ea", roughness: 0.5 });
 const steel = () =>
-  new THREE.MeshStandardMaterial({
+  standard({
     color: "#d5d8d8",
     roughness: 0.35,
     metalness: 0.5,
   });
 /** Self-lit glass: glows once `setLandmarkNight` raises the intensity. */
 const glass = (color = "#3f6577", glow = "#ffca7a") =>
-  new THREE.MeshStandardMaterial({
+  standard({
     color,
     roughness: 0.12,
     metalness: 0.35,
@@ -271,7 +240,7 @@ function burjAlArab() {
       const belly = Math.sin(u * Math.PI) * (13 * reach(v) + ribs);
       return p.addScaledVector(inward, belly);
     }),
-    new THREE.MeshStandardMaterial({
+    standard({
       color: "#f7f5ee",
       roughness: 0.7,
       side: THREE.DoubleSide,
@@ -299,7 +268,7 @@ function burjAlArab() {
   group.add(bar);
   const pad = new THREE.Mesh(
     new THREE.CylinderGeometry(12, 9, 2, 32),
-    new THREE.MeshStandardMaterial({ color: "#5f8b66", roughness: 0.8 }),
+    standard({ color: "#5f8b66", roughness: 0.8 }),
   );
   pad.position.copy(mast).addScaledVector(inward, 42).setY(212);
   group.add(pad);
@@ -353,33 +322,17 @@ function museumOfTheFuture() {
     color: "#c5ccd0",
     metalness: 0.85,
     roughness: 0.22,
-    emissive: "#ffe7b8",
-    emissiveIntensity: 0,
   });
   const script = calligraphy();
-  material.onBeforeCompile = (shader) => {
-    shader.uniforms.uScript = { value: script };
-    shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec2 vRing;")
-      .replace(
-        "#include <begin_vertex>",
-        "#include <begin_vertex>\nvRing = uv;",
-      );
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        "#include <common>",
-        "#include <common>\nvarying vec2 vRing; uniform sampler2D uScript;",
-      )
-      .replace(
-        "#include <color_fragment>",
-        `float cut = texture2D(uScript, vec2(vRing.x * 2., vRing.y * 2.)).r;
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.035, .05, .065), cut);`,
-      )
-      .replace(
-        "#include <emissivemap_fragment>",
-        "totalEmissiveRadiance *= cut;",
-      );
-  };
+  patch(material, "dubai-museum", {
+    uniforms: { uScript: { value: script } },
+    vertexHead: "varying vec2 vRing;",
+    vertexMain: "vRing = uv;",
+    fragmentHead: "varying vec2 vRing; uniform sampler2D uScript;",
+    color: `float cut = texture2D(uScript, vRing * 2.).r;
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.035, .05, .065), cut);
+gGlow = cut * vec3(1., .9, .72) * uNight * .7;`,
+  });
   // Elliptical ring, thicker at the base, with its void off centre.
   const ring = surface(96, 28, (u, v) => {
     const a = u * Math.PI * 2;
@@ -397,7 +350,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.035, .05, .065), cut);`,
   group.add(new THREE.Mesh(ring, material));
   const hill = new THREE.Mesh(
     new THREE.SphereGeometry(1, 40, 10, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.MeshStandardMaterial({ color: "#6f8f4a", roughness: 1 }),
+    standard({ color: "#6f8f4a", roughness: 1 }),
   );
   hill.scale.set(68, 15, 40);
   group.add(hill);
@@ -509,7 +462,7 @@ function alWaslDome() {
   group.add(new THREE.Mesh(mergeGeometries(parts), material));
   const screen = new THREE.Mesh(
     new THREE.SphereGeometry(63.5, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.MeshStandardMaterial({
+    standard({
       color: "#f4efe2",
       transparent: true,
       opacity: 0.22,
@@ -579,8 +532,186 @@ const centre = (ring: [number, number][]): [number, number] => {
   return [x, z];
 };
 
+type Point = [number, number];
+
+/** Footprint around its own centre, wound the way walls expect. */
+function outline(footprint: Point[], cx: number, cz: number): Point[] {
+  const ring = footprint.slice(0, -1).map(([x, z]): Point => [x - cx, z - cz]);
+  let area = 0;
+  ring.forEach(([x, z], i) => {
+    const [u, v] = ring[(i + 1) % ring.length];
+    area += x * v - u * z;
+  });
+  return area < 0 ? ring : ring.reverse();
+}
+
+function skinned(
+  rings: Ring[],
+  color: number[],
+  roof: number[],
+  seed: number,
+  skin: THREE.Material,
+) {
+  const data = loft(rings, color, roof, seed);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(data.position, 3));
+  for (const [name, [array, size]] of Object.entries(data.extra))
+    g.setAttribute(
+      name,
+      new THREE.BufferAttribute(array, size, !(array instanceof Float32Array)),
+    );
+  g.setIndex(new THREE.BufferAttribute(data.index, 1));
+  return new THREE.Mesh(g, skin);
+}
+
+const scaled = (ring: Point[], s: number, dx = 0, dz = 0) =>
+  ring.map(([x, z]): Point => [x * s + dx, z * s + dz]);
+
+/** Unit vector along the longest diagonal of a ring. */
+function longAxis(ring: Point[]): Point {
+  let best = [1, 0, 0];
+  for (const a of ring)
+    for (const b of ring) {
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (d > best[2]) best = [(a[0] - b[0]) / d, (a[1] - b[1]) / d, d];
+    }
+  return [best[0], best[1]];
+}
+
+/** Address Downtown: a stepped shaft leaning into a curved crown and masts. */
+function addressDowntown(ring: Point[], skin: THREE.Material) {
+  const group = new THREE.Group();
+  const [ax, az] = longAxis(ring);
+  const steps = [
+    [0, 1],
+    [22, 1],
+    [22.1, 0.94],
+    [44, 0.93],
+    [44.1, 0.88],
+    [104, 0.85],
+    [104.1, 0.81],
+    [160, 0.77],
+    [160.1, 0.72],
+    [205, 0.66],
+    [205.1, 0.6],
+    [236, 0.53],
+    [236.1, 0.46],
+    [262, 0.36],
+  ];
+  const lean = (y: number) => 13 * (y / 262) ** 2.4;
+  group.add(
+    skinned(
+      steps.map(([y, s]) => ({
+        y,
+        p: scaled(ring, s, ax * lean(y), az * lean(y)),
+      })),
+      [196, 199, 198, 14],
+      [170, 168, 162, 129],
+      90,
+      skin,
+    ),
+  );
+  // Two blades follow the curve and close over the top.
+  const parts: THREE.BufferGeometry[] = [];
+  for (const side of [-1, 1]) {
+    const at = (t: number) => {
+      const y = 60 + t * 226;
+      const reach = 27 * (1 - t ** 2.2 * 0.92) + lean(Math.min(y, 262));
+      return new THREE.Vector3(
+        ax * reach - az * side * (7 - t * 4.6),
+        y,
+        az * reach + ax * side * (7 - t * 4.6),
+      );
+    };
+    for (let i = 0; i < 22; i++)
+      parts.push(beam(at(i / 22), at((i + 1) / 22), 1.5 - (i / 22) * 0.6, 5));
+    const tip = at(1);
+    parts.push(
+      beam(tip.clone().setY(250), tip.clone().setY(302 + side * 3), 0.55, 6),
+    );
+  }
+  group.add(new THREE.Mesh(mergeGeometries(parts), white()));
+  return group;
+}
+
+/** Emirates Towers: triangular prisms sliced at a slope, each with a mast. */
+function emiratesTower(
+  ring: Point[],
+  towards: Point,
+  low: number,
+  high: number,
+  tip: number,
+  skin: THREE.Material,
+) {
+  const group = new THREE.Group();
+  const l = Math.hypot(...towards);
+  const [dx, dz] = [towards[0] / l, towards[1] / l];
+  const spread = ring.map(([x, z]) => x * dx + z * dz);
+  const [near, far] = [Math.min(...spread), Math.max(...spread)];
+  const slope = (x: number, z: number) =>
+    low + ((x * dx + z * dz - near) / (far - near)) * (high - low);
+  group.add(
+    skinned(
+      [
+        { y: 0, p: ring },
+        { y: 57, p: ring },
+        { y: slope, p: ring },
+      ],
+      [172, 182, 188, 2],
+      [150, 156, 160, 137],
+      28,
+      skin,
+    ),
+  );
+  const peak = new THREE.Vector3(dx * far * 0.72, 0, dz * far * 0.72);
+  group.add(
+    new THREE.Mesh(
+      mergeGeometries([
+        beam(peak.clone().setY(high - 40), peak.clone().setY(high + 12), 3, 12),
+        beam(peak.clone().setY(high + 12), peak.clone().setY(tip), 0.8, 8),
+      ]),
+      steel(),
+    ),
+  );
+  return group;
+}
+
+/** Dubai Opera: a glass dhow, bow and stern rising from the lakeside. */
+function dubaiOpera(ring: Point[], skin: THREE.Material) {
+  const group = new THREE.Group();
+  const [ax, az] = longAxis(ring);
+  const reach = Math.max(...ring.map(([x, z]) => Math.abs(x * ax + z * az)));
+  const sheer = (base: number, rise: number) => (x: number, z: number) =>
+    base + rise * (Math.abs(x * ax + z * az) / reach) ** 2;
+  group.add(
+    skinned(
+      [
+        { y: 0, p: scaled(ring, 0.86) },
+        { y: sheer(14, 3), p: scaled(ring, 0.93) },
+        { y: sheer(29, 12), p: ring },
+      ],
+      [120, 116, 106, 2],
+      [176, 168, 152, 143],
+      201,
+      skin,
+    ),
+    skinned(
+      [
+        { y: sheer(29, 12), p: scaled(ring, 1.035) },
+        { y: sheer(30.6, 12.6), p: scaled(ring, 1.045) },
+      ],
+      [226, 222, 212, 40],
+      [206, 200, 186, 129],
+      9,
+      skin,
+    ),
+  );
+  return group;
+}
+
 export function buildLandmarks(
   footprints: Record<string, [number, number][]>,
+  skin: THREE.Material,
 ): THREE.Group[] {
   const wheel = footprints["1951ad83"];
   const cayan = footprints["3a897338"];
@@ -594,6 +725,16 @@ export function buildLandmarks(
     const [x, z] = centre(cayan);
     list.push([cayanTower(cayan, x, z), x, z]);
   }
+  const add = (id: string, build: (ring: Point[]) => THREE.Group) => {
+    const footprint = footprints[id];
+    if (!footprint) return;
+    const [x, z] = centre(footprint);
+    list.push([build(outline(footprint, x, z)), x, z]);
+  };
+  add("80107933", (ring) => addressDowntown(ring, skin));
+  add("8af10775", (ring) => dubaiOpera(ring, skin));
+  add("c770cbb0", (ring) => emiratesTower(ring, [1, 0], 230, 292, 355, skin));
+  add("35ce9f81", (ring) => emiratesTower(ring, [-1, 0], 200, 250, 309, skin));
   return list.map(([group, x, z]) => {
     group.position.set(x, 3, z);
     group.traverse((o) => {

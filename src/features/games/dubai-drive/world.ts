@@ -1,6 +1,7 @@
 // Streams the city around the camera and draws it.
 import * as THREE from "three";
 import { FreeCamera } from "./controls";
+import { buildFoliage, type Foliage, type Plant } from "./foliage";
 import { fetchPacked } from "./format";
 import type { MeshData, TileData } from "./geometry";
 import {
@@ -20,7 +21,6 @@ import {
   horizonMaterial,
   lidMaterial,
   roadMaterial,
-  shared,
   skylineMaterial,
   skyMaterial,
 } from "./materials";
@@ -31,6 +31,7 @@ import {
   setLandmarkNight,
 } from "./models";
 import { landmarks, type Pose } from "./places";
+import { haze, noiseTexture, patch, shared, waveTexture } from "./shaders";
 import type { BlockResult, Request, Response, TileResult } from "./worker";
 
 export type TimeOfDay = "day" | "sunset" | "night";
@@ -47,6 +48,7 @@ export interface Status {
 }
 
 const BASE = "/dubai";
+const GROVE = 250;
 
 interface Quality {
   blockRadius: number;
@@ -55,6 +57,8 @@ interface Quality {
   shadow: number;
   pixelRatio: number;
   trees: number;
+  /** Distance up to which plants show every leaf. */
+  leaves: number;
 }
 
 function pickQuality(): Quality {
@@ -69,6 +73,7 @@ function pickQuality(): Quality {
         shadow: 1024,
         pixelRatio: Math.min(devicePixelRatio, 1.5),
         trees: 0.5,
+        leaves: 90,
       }
     : {
         blockRadius: 21000,
@@ -77,6 +82,7 @@ function pickQuality(): Quality {
         shadow: 2048,
         pixelRatio: Math.min(devicePixelRatio, 2),
         trees: 1,
+        leaves: 170,
       };
 }
 
@@ -95,23 +101,23 @@ const suns: Record<
   }
 > = {
   day: {
-    elevation: 47,
-    azimuth: 205,
-    sun: "#fff1dc",
-    power: 3.5,
-    sky: "#3f7fc4",
-    horizon: "#cfd3d0",
-    ambient: 1.25,
+    elevation: 41,
+    azimuth: 222,
+    sun: "#fff2de",
+    power: 4.4,
+    sky: "#3a78bd",
+    horizon: "#c3d3de",
+    ambient: 1.3,
     night: 0,
-    exposure: 0.92,
+    exposure: 0.98,
   },
   sunset: {
     elevation: 7,
-    azimuth: 262,
-    sun: "#ffb06a",
-    power: 2.7,
-    sky: "#4a6590",
-    horizon: "#eeb184",
+    azimuth: 248,
+    sun: "#ffa65c",
+    power: 3.4,
+    sky: "#3f5f92",
+    horizon: "#eab088",
     ambient: 0.8,
     night: 0.3,
     exposure: 0.95,
@@ -123,7 +129,7 @@ const suns: Record<
     power: 0.32,
     sky: "#0a1226",
     horizon: "#3a3440",
-    ambient: 1.5,
+    ambient: 0.9,
     night: 1,
     exposure: 1.2,
   },
@@ -141,8 +147,16 @@ interface Block {
   tiles: Map<string, GroundTile>;
   textures: THREE.Texture[];
 }
+/** Plants of one kind in a 250 m square, drawn in detail only close by. */
+interface Grove {
+  mesh: THREE.InstancedMesh;
+  plant: Plant;
+  x: number;
+  z: number;
+}
 interface Tile {
   group: THREE.Group;
+  groves: Grove[];
   near: THREE.Object3D[];
   data: TileData;
   paint: THREE.Texture | null;
@@ -156,6 +170,8 @@ export class World {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private sun = new THREE.DirectionalLight();
+  /** Casts the wide shadow cascade; adds no light of its own. */
+  private wide = new THREE.DirectionalLight("#fff", 0);
   private fill = new THREE.HemisphereLight();
   private sky: THREE.Mesh;
   private environment: THREE.WebGLRenderTarget | null = null;
@@ -182,22 +198,28 @@ export class World {
   private roadKeys = new Set<string>();
   private materials = {
     building: buildingMaterial(),
-    structure: buildingMaterial(),
+    structure: buildingMaterial(THREE.DoubleSide),
     skyline: skylineMaterial(),
     road: roadMaterial(),
     lid: lidMaterial(),
-    prop: new THREE.MeshStandardMaterial({
-      vertexColors: true,
-      flatShading: true,
-      roughness: 0.9,
-      side: THREE.DoubleSide,
-    }),
-    solar: new THREE.MeshStandardMaterial({
-      color: "#1c2c49",
-      roughness: 0.18,
-      metalness: 0.4,
-      side: THREE.DoubleSide,
-    }),
+    prop: patch(
+      new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        flatShading: true,
+        roughness: 0.9,
+        side: THREE.DoubleSide,
+      }),
+      "dubai-prop",
+    ),
+    solar: patch(
+      new THREE.MeshStandardMaterial({
+        color: "#1c2c49",
+        roughness: 0.18,
+        metalness: 0.4,
+        side: THREE.DoubleSide,
+      }),
+      "dubai-solar",
+    ),
     lamp: new THREE.PointsMaterial({
       color: "#ffc98a",
       size: 7,
@@ -207,6 +229,7 @@ export class World {
       map: glowTexture(),
     }),
   };
+  private foliage: Foliage;
   private props = propGeometries();
   private mosque = mosqueGeometries();
   private panel = new THREE.BoxGeometry(1, 0.06, 1);
@@ -222,6 +245,10 @@ export class World {
   private observer: ResizeObserver;
   private farLabels: Label[];
   private night = 0;
+  private mirrors: THREE.MeshStandardMaterial[] = [];
+  /** Shadow cascades that no longer match the city. */
+  private shadowsStale = [true, true];
+  private shadowKeys = ["", ""];
   private sunDirection = new THREE.Vector3(0, 1, 0);
 
   static async create(
@@ -241,12 +268,15 @@ export class World {
     pose: Pose,
     private onStatus: (status: Status) => void,
   ) {
+    shared.uNoise.value = noiseTexture();
+    shared.uWaves.value = waveTexture();
     this.renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
       stencil: true,
       powerPreference: "high-performance",
     });
+    this.foliage = buildFoliage(this.renderer);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -254,8 +284,6 @@ export class World {
     this.controls = new FreeCamera(canvas, pose);
     this.labelLayer = new LabelLayer(overlay);
     this.scene.fog = this.fog;
-    this.materials.structure.side = THREE.DoubleSide;
-    this.materials.structure.customProgramCacheKey = () => "dubai-building";
 
     this.sky = new THREE.Mesh(
       new THREE.SphereGeometry(10, 48, 24),
@@ -263,18 +291,27 @@ export class World {
     );
     this.sky.frustumCulled = false;
     this.sky.renderOrder = -100;
-    this.scene.add(this.sky, this.sun, this.sun.target, this.fill);
-    this.sun.castShadow = true;
-    this.sun.shadow.mapSize.setScalar(this.quality.shadow);
-    this.sun.shadow.bias = -0.0004;
-    this.sun.shadow.normalBias = 0.6;
+    this.scene.add(this.sky, this.sun, this.sun.target);
+    this.scene.add(this.wide, this.wide.target, this.fill);
+    for (const light of [this.sun, this.wide]) {
+      light.castShadow = true;
+      light.shadow.mapSize.setScalar(this.quality.shadow);
+      light.shadow.bias = -0.0003;
+      // The city stands still, so shadows are only redrawn after moving.
+      light.shadow.autoUpdate = false;
+    }
 
     for (const [i, j, kind] of index.blocks)
       this.blockKinds.set(`${i}_${j}`, kind);
     for (const [i, j] of index.tiles) this.tileKeys.add(`${i}_${j}`);
     for (const [i, j] of index.roads) this.roadKeys.add(`${i}_${j}`);
-    this.landmarks = buildLandmarks(index.footprints);
+    this.landmarks = buildLandmarks(index.footprints, this.materials.structure);
     this.scene.add(...this.landmarks);
+    for (const mark of this.landmarks)
+      mark.traverse((o) => {
+        if (o instanceof THREE.Mesh && o.material !== this.materials.structure)
+          this.mirrors.push(o.material);
+      });
     const known = new Set(landmarks.map((l) => l.name));
     this.farLabels = [
       ...landmarks.slice(0, -1).map((l) => ({
@@ -603,14 +640,52 @@ export class World {
       group.add(mesh);
       return mesh;
     };
+    const groves: Grove[] = [];
+    for (const [kind, plant] of [
+      [0, "tree"],
+      [1, "palm"],
+      [13, "shrub"],
+    ] as const) {
+      const p = tile.points[kind];
+      if (!p) continue;
+      const cells = new Map<number, number[]>();
+      for (let k = 0; k < (p.length / 5) * this.quality.trees; k++) {
+        // Thin evenly rather than by district.
+        const q = Math.floor(k / this.quality.trees) * 5;
+        const u = Math.floor((p[q] + TILE / 2) / GROVE);
+        const v = Math.floor((p[q + 2] + TILE / 2) / GROVE);
+        const cell = cells.get(v * 16 + u);
+        if (cell) cell.push(q);
+        else cells.set(v * 16 + u, [q]);
+      }
+      for (const [cell, list] of cells) {
+        const mesh = instance(
+          this.foliage.far[plant],
+          this.foliage.farMaterial,
+          list.length,
+          (k) => {
+            at.fromArray(p, list[k]);
+            turn.setFromAxisAngle(up, p[list[k] + 3]);
+            size.setScalar(p[list[k] + 4]);
+          },
+        );
+        if (!mesh) continue;
+        mesh.receiveShadow = true;
+        groves.push({
+          mesh,
+          plant,
+          x: x - TILE / 2 + ((cell % 16) + 0.5) * GROVE,
+          z: z - TILE / 2 + (Math.floor(cell / 16) + 0.5) * GROVE,
+        });
+      }
+    }
     for (const [kind, p] of Object.entries(tile.points)) {
       const geometry = this.props[Number(kind)];
       if (!geometry) continue;
-      const share = Number(kind) < 2 ? this.quality.trees : 1;
       const mesh = instance(
         geometry,
         this.materials.prop,
-        Math.floor((p.length / 5) * share),
+        p.length / 5,
         (k) => {
           at.fromArray(p, k * 5);
           turn.setFromAxisAngle(up, p[k * 5 + 3]);
@@ -684,10 +759,18 @@ export class World {
     }));
     const labels = all.filter((_, k) => l[k * 5 + 4] >= 50);
     const texture = paint && this.texture(paint, true);
-    this.tiles.set(key, { group, near, data: tile, paint: texture, labels });
+    this.tiles.set(key, {
+      group,
+      groves,
+      near,
+      data: tile,
+      paint: texture,
+      labels,
+    });
     this.applyPaint(key, texture);
     const far = this.skyline.get(key);
     if (far) far.mesh.visible = false;
+    this.shadowsStale = [true, true];
   }
 
   private applyPaint(key: string, texture: THREE.Texture | null) {
@@ -704,6 +787,8 @@ export class World {
     this.scene.remove(tile.group);
     const sharedGeometry = new Set<THREE.BufferGeometry>([
       ...Object.values(this.props),
+      ...Object.values(this.foliage.near),
+      ...Object.values(this.foliage.far),
       ...Object.values(this.mosque),
       this.panel,
     ]);
@@ -768,7 +853,10 @@ export class World {
       if (typeof state === "object") {
         ready++;
         if (d > this.quality.tileRadius * 1.35) this.removeTile(key, state);
-        else for (const o of state.near) o.visible = d < 1700;
+        else {
+          for (const o of state.near) o.visible = d < 1700;
+          for (const grove of state.groves) this.settleGrove(grove);
+        }
       } else if (d < this.quality.tileRadius) {
         pending++;
         if (
@@ -802,6 +890,18 @@ export class World {
     }
   }
   private progress = 0;
+
+  private settleGrove({ mesh, plant, x, z }: Grove) {
+    const { pose } = this.controls;
+    const dx = Math.max(Math.abs(pose.x - x) - GROVE / 2, 0);
+    const dz = Math.max(Math.abs(pose.z - z) - GROVE / 2, 0);
+    const d = Math.hypot(dx, dz, pose.altitude);
+    mesh.visible = plant !== "shrub" || d < 900;
+    const close = d < this.quality.leaves;
+    const form = close ? "near" : "far";
+    mesh.geometry = this.foliage[form][plant];
+    mesh.material = this.foliage[`${form}Material`];
+  }
 
   private requestBlock(
     key: string,
@@ -889,8 +989,13 @@ export class World {
     shared.uHorizon.value.set(s.horizon);
     this.sun.color.set(s.sun);
     this.sun.intensity = s.power;
-    this.fill.color.set(s.sky).lerp(new THREE.Color("#ffffff"), 0.35);
-    this.fill.groundColor.set(s.horizon).multiplyScalar(0.6);
+    this.fill.color.set(s.sky).lerp(new THREE.Color("#ffffff"), 0.42);
+    shared.uSunColor.value.set(s.sun);
+    shared.uDay.value = time === "day" ? 1 : time === "sunset" ? 0.5 : 0.03;
+    haze.uHazeDir.value.copy(shared.uSun.value);
+    haze.uHazeSun.value.set(s.sun).multiplyScalar(0.16 * (1 - s.night));
+    haze.uHazeSky.value.set(s.sky).lerp(new THREE.Color(s.horizon), 0.55);
+    this.fill.groundColor.set("#8f7a5e").lerp(this.fill.color, 0.2);
     this.fill.intensity = s.ambient;
     this.fog.color.set(s.horizon);
     this.scene.background = this.fog.color;
@@ -905,8 +1010,12 @@ export class World {
     room.add(dome);
     this.environment?.dispose();
     this.environment = pmrem.fromScene(room, 0, 1, 100);
-    this.scene.environment = this.environment.texture;
-    this.scene.environmentIntensity = time === "night" ? 0.4 : 0.55;
+    // Only the hand-made landmarks need a mirror of the sky.
+    for (const m of this.mirrors) {
+      m.envMap = this.environment.texture;
+      m.envMapIntensity = time === "night" ? 0.4 : 0.6;
+    }
+    this.shadowsStale = [true, true];
     pmrem.dispose();
   }
 
@@ -928,6 +1037,7 @@ export class World {
     this.timer += dt;
     this.sincePlan += dt;
     this.sinceStatus += dt;
+    this.sinceShadow += dt;
     this.controls.update(dt);
     const { pose } = this.controls;
     const terrain = this.terrain(pose.x, pose.z);
@@ -946,7 +1056,7 @@ export class World {
     camera.near = THREE.MathUtils.clamp(pose.altitude * 0.04, 0.4, 60);
     camera.far = 140000 + pose.altitude * 4;
     camera.updateProjectionMatrix();
-    this.fog.density = 3.6e-5 / (1 + pose.altitude / 5000);
+    this.fog.density = 3.4e-5 / (1 + pose.altitude / 3500);
     shared.uTime.value = this.timer;
     this.placeSun(pose, y);
     if (this.sincePlan > 0.25) {
@@ -962,34 +1072,51 @@ export class World {
     }
   };
 
+  /**
+   * Aim both cascades at the view. A map is redrawn only once the view has
+   * moved a good way or the city around it has changed, one map per frame.
+   */
   private placeSun(pose: Pose, y: number) {
-    const on = pose.altitude < 1500;
-    this.sun.castShadow = on;
-    const half = THREE.MathUtils.clamp(140 + pose.altitude * 1.7, 160, 1500);
+    const near = THREE.MathUtils.clamp(110 + pose.altitude * 0.85, 130, 1300);
+    const halves = [near, THREE.MathUtils.clamp(near * 5, 1300, 3400)];
     const h = (pose.heading * Math.PI) / 180;
-    const ahead = half * 0.62;
-    const texel = (half * 2) / this.quality.shadow;
-    const snap = (v: number) => Math.round(v / (texel * 8)) * texel * 8;
-    const target = this.sun.target;
-    target.position.set(
-      snap(pose.x + Math.sin(h) * ahead),
-      y - pose.altitude,
-      snap(pose.z - Math.cos(h) * ahead),
-    );
-    this.sun.position
-      .copy(target.position)
-      .addScaledVector(this.sunDirection, 3000);
-    target.updateMatrixWorld();
-    if (!on) return;
-    const cam = this.sun.shadow.camera;
-    if (cam.right !== half) {
+    // Look down and the shadows are needed below, not ahead.
+    const flat = Math.cos((Math.min(pose.pitch, 0) * Math.PI) / 180);
+    const lights = [this.sun, this.wide];
+    for (let k = 0; k < 2; k++) {
+      const light = lights[k];
+      // Sizes step up so small altitude changes do not redraw the map.
+      const half = 1.25 ** Math.ceil(Math.log(halves[k]) / Math.log(1.25));
+      const step = half * 0.12;
+      const x = Math.round((pose.x + Math.sin(h) * half * 0.78 * flat) / step);
+      const z = Math.round((pose.z - Math.cos(h) * half * 0.78 * flat) / step);
+      const key = `${x},${z},${half.toFixed()}`;
+      if (
+        key === this.shadowKeys[k] &&
+        !(this.shadowsStale[k] && this.sinceShadow > 0.3)
+      )
+        continue;
+      this.shadowKeys[k] = key;
+      this.shadowsStale[k] = false;
+      this.sinceShadow = 0;
+      light.target.position.set(x * step, y - pose.altitude, z * step);
+      light.position
+        .copy(light.target.position)
+        .addScaledVector(this.sunDirection, 4200);
+      light.target.updateMatrixWorld();
+      light.updateMatrixWorld();
+      const cam = light.shadow.camera;
       cam.left = cam.bottom = -half;
       cam.right = cam.top = half;
-      cam.near = 200;
-      cam.far = 5000;
+      cam.near = 300;
+      cam.far = 8200;
       cam.updateProjectionMatrix();
+      light.shadow.normalBias = (half / this.quality.shadow) * 2.6;
+      light.shadow.needsUpdate = true;
+      return;
     }
   }
+  private sinceShadow = 1;
 
   private drawLabels(pose: Pose) {
     if (!this.labelLayer.visible) {
@@ -1060,6 +1187,9 @@ export class World {
     for (const m of Object.values(this.materials)) m.dispose();
     for (const g of Object.values(this.props)) g.dispose();
     this.environment?.dispose();
+    this.foliage.dispose();
+    shared.uNoise.value?.dispose();
+    shared.uWaves.value?.dispose();
     this.renderer.dispose();
   }
 }
@@ -1070,7 +1200,7 @@ function toGeometry(data: MeshData) {
   for (const [name, [array, size]] of Object.entries(data.extra))
     g.setAttribute(
       name,
-      new THREE.BufferAttribute(array, size, array instanceof Uint8Array),
+      new THREE.BufferAttribute(array, size, !(array instanceof Float32Array)),
     );
   g.setIndex(new THREE.BufferAttribute(data.index, 1));
   if (data.extra.aRoad) {

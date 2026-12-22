@@ -8,7 +8,7 @@ export interface MeshData {
   position: Float32Array;
   index: Uint32Array;
   /** Named extra attributes: [array, item size]. */
-  extra: Record<string, [Float32Array | Uint8Array, number]>;
+  extra: Record<string, [Float32Array | Uint8Array | Int8Array, number]>;
 }
 
 export interface TileData {
@@ -33,6 +33,8 @@ class Mesh {
   index: number[] = [];
   a: number[] = [];
   b: number[] = [];
+  /** Hand-set normals (x, y, z in -127..127) where faces should look round. */
+  smooth = new Map<number, [number, number, number]>();
 
   get count() {
     return this.position.length / 3;
@@ -62,11 +64,37 @@ class Mesh {
         bytes ? new Uint8Array(this.b) : new Float32Array(this.b),
         sizeB,
       ];
+    if (nameA === "aWall") extra.normal = [this.normals(), 4];
     return {
       position: new Float32Array(this.position),
       index: new Uint32Array(this.index),
       extra,
     };
+  }
+  /** One normal per vertex, from the first triangle that uses it. */
+  private normals() {
+    const { position: p, index } = this;
+    const out = new Int8Array(this.count * 4);
+    for (let i = 0; i < index.length; i += 3) {
+      const [a, b, c] = [index[i], index[i + 1], index[i + 2]];
+      if (out[a * 4 + 3] && out[b * 4 + 3] && out[c * 4 + 3]) continue;
+      const ux = p[b * 3] - p[a * 3];
+      const uy = p[b * 3 + 1] - p[a * 3 + 1];
+      const uz = p[b * 3 + 2] - p[a * 3 + 2];
+      const vx = p[c * 3] - p[a * 3];
+      const vy = p[c * 3 + 1] - p[a * 3 + 1];
+      const vz = p[c * 3 + 2] - p[a * 3 + 2];
+      const x = uy * vz - uz * vy;
+      const y = uz * vx - ux * vz;
+      const z = ux * vy - uy * vx;
+      const l = Math.hypot(x, y, z);
+      if (!l) continue;
+      for (const k of [a, b, c])
+        if (!out[k * 4 + 3])
+          out.set([(x / l) * 127, (y / l) * 127, (z / l) * 127, 1], k * 4);
+    }
+    for (const [k, n] of this.smooth) out.set(n, k * 4);
+    return out;
   }
 }
 
@@ -124,6 +152,40 @@ export function hash(x: number, z: number) {
 }
 
 const CANOPY = 6;
+/** Colour codes for things on roofs, see facade.ts. */
+const PLANT = 42;
+const TANK = 43;
+const CONCRETE = 40;
+const VAULT = 45;
+
+/** Corner points moved inwards by `d`, mitred but never far. */
+function inset(p: number[], d: number) {
+  const n = p.length / 2;
+  const out: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const [a, c] = [(i + n - 1) % n, (i + 1) % n];
+    const [x, z] = [p[i * 2], p[i * 2 + 1]];
+    let ax = x - p[a * 2];
+    let az = z - p[a * 2 + 1];
+    let bx = p[c * 2] - x;
+    let bz = p[c * 2 + 1] - z;
+    const la = Math.hypot(ax, az) || 1;
+    const lb = Math.hypot(bx, bz) || 1;
+    ax /= la;
+    az /= la;
+    bx /= lb;
+    bz /= lb;
+    // Outward is (-az, ax) for the winding used by walls below.
+    let mx = -(az + bz);
+    let mz = ax + bx;
+    const l = Math.hypot(mx, mz) || 1;
+    mx /= l;
+    mz /= l;
+    const k = Math.min(1 / Math.max(-mx * bz + mz * bx, 0.45), 2.2);
+    out.push(x - mx * d * k, z - mz * d * k);
+  }
+  return out;
+}
 
 function buildings({ arrays }: Packed, ground: Ground) {
   const mesh = new Mesh();
@@ -158,44 +220,135 @@ function buildings({ arrays }: Packed, ground: Ground) {
     const roof = [b_r[k * 3], b_r[k * 3 + 1], b_r[k * 3 + 2], style + 128];
     const flat = xy.subarray(first * 2, (first + total) * 2);
     const canopy = style === CANOPY;
+    const area = Math.abs(ringArea(xy, first, outer));
+    const solid = !canopy && height - base > 2.6 && area > 45;
+    // Flat roofs hide behind a parapet; towers end in a taller screen.
+    const parapet =
+      !solid || style === 4 || style === 8 || style === 11
+        ? 0
+        : height > 70
+          ? 2.4 + hash(seed, 5) * 4.2
+          : height > 14
+            ? 1.4
+            : style === 3
+              ? 0.7
+              : 1;
 
     // Walls. Canopies only show the edge of their roof.
     let start = first;
     for (let r = 0; r < b_rings[k]; r++) {
       const n = b_n[ring + r];
       const forward = ringArea(xy, start, n) < 0 === (r === 0);
-      let u = seed * 3.7;
-      const from = canopy ? top - 0.6 : bottom;
+      const loop: number[] = [];
       for (let i = 0; i < n; i++) {
         const a = start + (forward ? i : n - 1 - i);
-        const b = start + (forward ? (i + 1) % n : (n * 2 - 2 - i) % n);
-        const ax = xy[a * 2];
-        const az = xy[a * 2 + 1];
-        const bx = xy[b * 2];
-        const bz = xy[b * 2 + 1];
-        const len = Math.hypot(bx - ax, bz - az);
-        const v0 = from - low;
-        const v1 = top - low;
-        const p = mesh.vertex(ax, from, az, [u, v0, height, seed], wall);
-        mesh.vertex(bx, from, bz, [u + len, v0, height, seed], wall);
-        mesh.vertex(bx, top, bz, [u + len, v1, height, seed], wall);
-        mesh.vertex(ax, top, az, [u, v1, height, seed], wall);
-        mesh.quad(p, p + 1, p + 2, p + 3);
-        u += len;
+        const c = loop.length;
+        // Doubled points would give zero-length walls.
+        if (
+          c &&
+          Math.hypot(xy[a * 2] - loop[c - 2], xy[a * 2 + 1] - loop[c - 1]) <
+            0.05
+        )
+          continue;
+        loop.push(xy[a * 2], xy[a * 2 + 1]);
       }
       start += n;
+      const m = loop.length / 2;
+      if (m < 3) continue;
+      const from = canopy ? top - 0.6 : bottom;
+      const v0 = from - low;
+      const v1 = top + parapet - low;
+      const nx: number[] = [];
+      const nz: number[] = [];
+      const len: number[] = [];
+      for (let i = 0; i < m; i++) {
+        const j = (i + 1) % m;
+        const dx = loop[j * 2] - loop[i * 2];
+        const dz = loop[j * 2 + 1] - loop[i * 2 + 1];
+        const l = Math.hypot(dx, dz) || 1;
+        nx.push(-dz / l);
+        nz.push(dx / l);
+        len.push(l);
+      }
+      // Neighbouring short walls on a curve share their normal.
+      const round = (i: number, j: number): [number, number, number] => {
+        const bend = nx[i] * nx[j] + nz[i] * nz[j];
+        if (bend < 0.86 || len[i] > 16 || len[j] > 16)
+          return [nx[i] * 127, 0, nz[i] * 127];
+        const x = nx[i] + nx[j];
+        const z = nz[i] + nz[j];
+        const l = Math.hypot(x, z) || 1;
+        return [(x / l) * 127, 0, (z / l) * 127];
+      };
+      const lip = parapet
+        ? inset(
+            loop,
+            height > 14 ? Math.min(0.45, Math.sqrt(area) * 0.02) : 0.22,
+          )
+        : loop;
+      let u = seed * 3.7;
+      for (let i = 0; i < m; i++) {
+        const j = (i + 1) % m;
+        const [ax, az] = [loop[i * 2], loop[i * 2 + 1]];
+        const [bx, bz] = [loop[j * 2], loop[j * 2 + 1]];
+        const y = top + parapet;
+        const p = mesh.vertex(ax, from, az, [u, v0, height, seed], wall);
+        mesh.vertex(bx, from, bz, [u + len[i], v0, height, seed], wall);
+        mesh.vertex(bx, y, bz, [u + len[i], v1, height, seed], wall);
+        mesh.vertex(ax, y, az, [u, v1, height, seed], wall);
+        mesh.quad(p, p + 1, p + 2, p + 3);
+        const na = round(i, (i + m - 1) % m);
+        const nb = round(i, j);
+        mesh.smooth.set(p, na);
+        mesh.smooth.set(p + 1, nb);
+        mesh.smooth.set(p + 2, nb);
+        mesh.smooth.set(p + 3, na);
+        u += len[i];
+        if (!parapet) continue;
+        // Coping and the inside face of the parapet.
+        const tone = [wall[0], wall[1], wall[2], CONCRETE];
+        const [cx, cz] = [lip[i * 2], lip[i * 2 + 1]];
+        const [dx, dz] = [lip[j * 2], lip[j * 2 + 1]];
+        const q = mesh.vertex(ax, y, az, [0, 9, 1, seed], tone);
+        mesh.vertex(bx, y, bz, [0, 9, 1, seed], tone);
+        mesh.vertex(dx, y, dz, [0, 9, 1, seed], tone);
+        mesh.vertex(cx, y, cz, [0, 9, 1, seed], tone);
+        mesh.quad(q, q + 1, q + 2, q + 3);
+        const s = mesh.vertex(dx, top, dz, [0, 9, 1, seed], tone);
+        mesh.vertex(cx, top, cz, [0, 9, 1, seed], tone);
+        mesh.vertex(cx, y, cz, [0, 9, 1, seed], tone);
+        mesh.vertex(dx, y, dz, [0, 9, 1, seed], tone);
+        mesh.quad(s, s + 1, s + 2, s + 3);
+      }
     }
 
+    // Roof coordinates follow the longest wall, so panels line up with it.
+    let longest = 0;
+    let turn = 0;
+    for (let i = 0; i < outer; i++) {
+      const j = (i + 1) % outer;
+      const dx = flat[j * 2] - flat[i * 2];
+      const dz = flat[j * 2 + 1] - flat[i * 2 + 1];
+      const l = Math.hypot(dx, dz);
+      if (l > longest) {
+        longest = l;
+        turn = Math.atan2(dz, dx);
+      }
+    }
+    const ca = Math.cos(turn);
+    const sa = Math.sin(turn);
     const triangles = earcut(flat, holes.length ? holes : null);
     const p = mesh.count;
-    for (let i = 0; i < total; i++)
+    for (let i = 0; i < total; i++) {
+      const [x, z] = [flat[i * 2], flat[i * 2 + 1]];
       mesh.vertex(
-        flat[i * 2],
+        x,
         top,
-        flat[i * 2 + 1],
-        [flat[i * 2], flat[i * 2 + 1], height, seed],
+        z,
+        [x * ca + z * sa, z * ca - x * sa, height, seed],
         roof,
       );
+    }
     for (let i = 0; i < triangles.length; i += 3) {
       const [a, b, c] = [triangles[i], triangles[i + 1], triangles[i + 2]];
       const cross =
@@ -219,39 +372,435 @@ function buildings({ arrays }: Packed, ground: Ground) {
         else mesh.index.push(q, q + 2, q + 1);
       }
     }
-
-    // Rooftop plant: the air conditioning boxes on every Dubai roof.
-    const area = Math.abs(ringArea(xy, first, outer));
-    if (!canopy && style < 6 && style !== 4 && area > 130 && height > 3) {
-      const boxes = Math.min(6, 1 + Math.floor(area / 320));
-      let cx = 0;
-      let cz = 0;
-      for (let i = 0; i < outer; i++) {
-        cx += flat[i * 2] / outer;
-        cz += flat[i * 2 + 1] / outer;
-      }
-      for (let i = 0; i < boxes; i++) {
-        const v = Math.floor(hash(k, i) * outer);
-        const s = 0.15 + hash(i, k) * 0.45;
-        const x = cx + (flat[v * 2] - cx) * s;
-        const z = cz + (flat[v * 2 + 1] - cz) * s;
-        const w = 1.1 + hash(k + i, seed) * 1.5;
-        const d = 1 + hash(seed, k - i) * 1.4;
-        if (
-          inside(flat, outer, x - w, z - d) &&
-          inside(flat, outer, x + w, z + d) &&
-          inside(flat, outer, x + w, z - d) &&
-          inside(flat, outer, x - w, z + d)
-        )
-          box(mesh, x, top, z, w, d, height > 40 ? 3.4 : 1.5, roof, seed);
-      }
-    }
+    if (solid && style !== 4 && style !== 8 && style !== 11 && style !== 12)
+      roofscape(mesh, flat, outer, area, turn, top, height, style, seed, wall);
     ring += b_rings[k];
     point += total;
   }
   return mesh;
 }
 
+/** Plant rooms, lift shafts, chillers, tanks and ducts. */
+function roofscape(
+  mesh: Mesh,
+  flat: ArrayLike<number>,
+  outer: number,
+  area: number,
+  turn: number,
+  top: number,
+  height: number,
+  style: number,
+  seed: number,
+  wall: number[],
+) {
+  if (area < 60) return;
+  const ca = Math.cos(turn);
+  const sa = Math.sin(turn);
+  const taken: number[][] = [];
+  let x0 = Infinity;
+  let x1 = -Infinity;
+  let z0 = Infinity;
+  let z1 = -Infinity;
+  for (let i = 0; i < outer; i++) {
+    const u = flat[i * 2] * ca + flat[i * 2 + 1] * sa;
+    const v = flat[i * 2 + 1] * ca - flat[i * 2] * sa;
+    x0 = Math.min(x0, u);
+    x1 = Math.max(x1, u);
+    z0 = Math.min(z0, v);
+    z1 = Math.max(z1, v);
+  }
+  /** Place a box at roof coordinates if it stands fully on the roof. */
+  const place = (
+    u: number,
+    v: number,
+    w: number,
+    d: number,
+    h: number,
+    color: number[],
+    lift = 0,
+    margin = 0.7,
+    draw?: (x: number, z: number) => void,
+  ) => {
+    for (const [a, b] of [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+      [0, 0],
+    ]) {
+      const s = u + a * (w + margin);
+      const t = v + b * (d + margin);
+      if (!inside(flat, outer, s * ca - t * sa, t * ca + s * sa)) return false;
+    }
+    if (!lift)
+      for (const [a, b, c, e] of taken)
+        if (Math.abs(a - u) < c + w + 0.3 && Math.abs(b - v) < e + d + 0.3)
+          return false;
+    taken.push([u, v, w, d]);
+    if (draw) {
+      draw(u * ca - v * sa, v * ca + u * sa);
+      return true;
+    }
+    box(
+      mesh,
+      u * ca - v * sa,
+      top + lift,
+      v * ca + u * sa,
+      w,
+      d,
+      h,
+      color,
+      seed,
+      ca,
+      sa,
+    );
+    return true;
+  };
+  const r = (n: number) => hash(seed + n * 3.1, area + n);
+  const cu = (x0 + x1) / 2;
+  const cv = (z0 + z1) / 2;
+  const [lu, lv] = [(x1 - x0) / 2, (z1 - z0) / 2];
+  const stone = [wall[0], wall[1], wall[2], CONCRETE];
+  const plant = [178, 176, 170, PLANT];
+  const steel = [150, 152, 152, PLANT];
+
+  if (style === 15) {
+    mallRoof(
+      mesh,
+      (u, v, w, d, h, color, draw) => place(u, v, w, d, h, color, 0, 4, draw),
+      (n) => [x0 + lu * 2 * r(n), z0 + lv * 2 * r(n + 0.5)],
+      r,
+      area,
+      top,
+      seed,
+      [ca, sa],
+      stone,
+      steel,
+    );
+    return;
+  }
+  if (height > 45 && area > 250) {
+    // Towers: a plant room set back from the edge, often in two steps.
+    const w = lu * (0.4 + r(1) * 0.2);
+    const d = lv * (0.4 + r(2) * 0.2);
+    const h = 4.5 + r(3) * 5;
+    const skin = r(4) < 0.5 ? stone : steel;
+    if (
+      place(cu, cv, w, d, h, skin) ||
+      place(cu, cv, w * 0.6, d * 0.6, h, skin)
+    ) {
+      if (r(5) < 0.6)
+        place(cu, cv, w * 0.42, d * 0.5, h + 3 + r(6) * 3, steel, 0.01);
+      if (height > 150 && r(7) < 0.35) {
+        const [px, pz] = [cu * ca - cv * sa, cv * ca + cu * sa];
+        box(mesh, px, top + h, pz, 0.28, 0.28, 14 + r(8) * 16, steel, seed);
+      }
+    }
+  } else if (style !== 3 && height > 5.5) {
+    // The stair up to every flat roof.
+    for (let i = 0; i < 6; i++) {
+      const u = cu + (r(i + 10) - 0.5) * lu * 1.3;
+      const v = cv + (r(i + 20) - 0.5) * lv * 1.3;
+      if (place(u, v, 1.7, 2.2, 2.7, stone)) break;
+    }
+  }
+  if (style === 3 && r(9) < 0.5) return;
+  // Chillers stand in rows; one row for about every 400 m² of roof.
+  const big = height > 25 || area > 1500;
+  const rows = Math.min(16, Math.ceil(area / (big ? 420 : 220)));
+  for (let i = 0; i < rows; i++) {
+    const u = x0 + lu * 2 * r(i + 30);
+    const v = z0 + lv * 2 * r(i + 60);
+    const [w, d, h] = big
+      ? [1.3 + r(i + 90) * 1.6, 1.1, 1.7 + r(i + 95) * 0.7]
+      : [0.55, 0.42, 0.95];
+    const units = 1 + Math.floor(r(i + 120) * (big ? 5 : 4));
+    const along = r(i + 150) < 0.5;
+    for (let n = 0; n < units; n++)
+      place(
+        u + (along ? n * (w * 2 + 0.5) : 0),
+        v + (along ? 0 : n * (d * 2 + 0.5)),
+        w,
+        d,
+        h,
+        plant,
+      );
+    if (big && r(i + 170) < 0.5)
+      place(u, v + d + 2.2, 4 + r(i + 180) * 6, 0.45, 0.8, steel);
+  }
+  // Water tanks on villas and low blocks.
+  if (height < 25 && style < 2)
+    for (let i = 0; i < 3; i++)
+      if (
+        place(
+          x0 + lu * 2 * r(i + 200),
+          z0 + lv * 2 * r(i + 210),
+          0.8,
+          0.8,
+          1.7,
+          [214, 208, 194, TANK],
+        )
+      )
+        break;
+}
+
+/**
+ * Roofs the size of a district: glazed vaults over the main galleries, round
+ * atrium drums and ranks of plant, all kept inside the walls.
+ */
+function mallRoof(
+  mesh: Mesh,
+  place: (
+    u: number,
+    v: number,
+    w: number,
+    d: number,
+    h: number,
+    color: number[],
+    draw?: (x: number, z: number) => void,
+  ) => boolean,
+  spot: (n: number) => [number, number],
+  r: (n: number) => number,
+  area: number,
+  top: number,
+  seed: number,
+  [ca, sa]: [number, number],
+  stone: number[],
+  steel: number[],
+) {
+  const scale = Math.min(area / 250000, 1);
+  const cream = [226, 218, 202, CONCRETE];
+  for (let i = 0; i < 60 * scale + 3; i++) {
+    const radius = i % 5 ? 11 + r(i + 300) * 5 : 26;
+    place(...spot(i + 310), radius, radius, 6, stone, (x, z) => {
+      drum(mesh, x, top, z, radius, 5.5, cream, seed);
+      drum(mesh, x, top + 5.5, z, radius * 0.72, 2, steel, seed, true);
+    });
+    if (i > 4) i += 4;
+  }
+  for (let i = 0; i < 90 * scale + 4; i++) {
+    const long = 28 + r(i + 400) * 46;
+    const half = 6 + r(i + 500) * 6;
+    const across = r(i + 600) < 0.4;
+    place(
+      ...spot(i + 700),
+      across ? half : long,
+      across ? long : half,
+      6,
+      stone,
+      (x, z) =>
+        vault(mesh, x, top, z, long, half, across ? [-sa, ca] : [ca, sa], seed),
+    );
+  }
+  for (let i = 0; i < 700 * scale + 12; i++)
+    place(
+      ...spot(i + 1000),
+      2 + r(i + 1800) * 9,
+      1.6 + r(i + 2600) * 3.5,
+      1.8 + r(i + 3400) * 2.6,
+      r(i + 4200) < 0.3 ? stone : steel,
+    );
+}
+
+/** A round upstand; `glazed` closes it with a shallow glass cone. */
+function drum(
+  mesh: Mesh,
+  x: number,
+  y: number,
+  z: number,
+  radius: number,
+  h: number,
+  color: number[],
+  seed: number,
+  glazed = false,
+) {
+  const n = 28;
+  const cap = [170, 182, 188, glazed ? VAULT : CONCRETE];
+  const tip = mesh.vertex(
+    x,
+    y + h + (glazed ? 2.5 : 0),
+    z,
+    [0, 0, h, seed],
+    cap,
+  );
+  for (let i = 0; i < n; i++) {
+    const [a, b] = [(-i / n) * Math.PI * 2, (-(i + 1) / n) * Math.PI * 2];
+    const [ax, az] = [Math.cos(a), Math.sin(a)];
+    const [bx, bz] = [Math.cos(b), Math.sin(b)];
+    const u = (i / n) * Math.PI * 2 * radius;
+    const l = ((Math.PI * 2) / n) * radius;
+    const p = mesh.vertex(
+      x + ax * radius,
+      y,
+      z + az * radius,
+      [u, 0, h, seed],
+      color,
+    );
+    mesh.vertex(
+      x + bx * radius,
+      y,
+      z + bz * radius,
+      [u + l, 0, h, seed],
+      color,
+    );
+    mesh.vertex(
+      x + bx * radius,
+      y + h,
+      z + bz * radius,
+      [u + l, h, h, seed],
+      color,
+    );
+    mesh.vertex(
+      x + ax * radius,
+      y + h,
+      z + az * radius,
+      [u, h, h, seed],
+      color,
+    );
+    mesh.quad(p, p + 1, p + 2, p + 3);
+    mesh.smooth.set(p, [ax * 127, 0, az * 127]);
+    mesh.smooth.set(p + 1, [bx * 127, 0, bz * 127]);
+    mesh.smooth.set(p + 2, [bx * 127, 0, bz * 127]);
+    mesh.smooth.set(p + 3, [ax * 127, 0, az * 127]);
+    const q = mesh.vertex(
+      x + ax * radius,
+      y + h,
+      z + az * radius,
+      [u, radius, h, seed],
+      cap,
+    );
+    mesh.vertex(
+      x + bx * radius,
+      y + h,
+      z + bz * radius,
+      [u + l, radius, h, seed],
+      cap,
+    );
+    mesh.index.push(q, q + 1, tip);
+  }
+}
+
+/** Barrel vault along `axis`; half length `long`, half width `half`. */
+function vault(
+  mesh: Mesh,
+  x: number,
+  y: number,
+  z: number,
+  long: number,
+  half: number,
+  axis: number[],
+  seed: number,
+) {
+  const n = 8;
+  const color = [206, 210, 210, VAULT];
+  const [ax, az] = axis;
+  const rise = half * 0.62;
+  const ends: number[][] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = (i / n) * Math.PI;
+    ends.push([-Math.cos(t) * half, Math.sin(t) * rise]);
+  }
+  const at = (s: number, [o, h]: number[]) => [
+    x + ax * s - az * o,
+    y + h,
+    z + az * s + ax * o,
+  ];
+  for (let i = 0; i < n; i++) {
+    const v0 = (i / n) * half * 2.4;
+    const v1 = ((i + 1) / n) * half * 2.4;
+    const put = (s: number, k: number, v: number) => {
+      const [px, py, pz] = at(s, ends[k]);
+      const p = mesh.vertex(px, py, pz, [s + long, v, 9, seed], color);
+      const t = (k / n) * Math.PI;
+      const side = -Math.cos(t) * 100;
+      mesh.smooth.set(p, [-az * side, Math.sin(t) * 120, ax * side]);
+      return p;
+    };
+    const p = put(long, i, v0);
+    put(-long, i, v0);
+    put(-long, i + 1, v1);
+    put(long, i + 1, v1);
+    mesh.index.push(p, p + 2, p + 1, p, p + 3, p + 2);
+    for (const s of [long, -long]) {
+      const [a, b, c] = [at(s, ends[i]), at(s, ends[i + 1]), at(s, [0, 0])];
+      const q = mesh.count;
+      for (const e of [a, b, c])
+        mesh.vertex(e[0], e[1], e[2], [0, e[1] - y, 9, seed], color);
+      if (s > 0) mesh.index.push(q, q + 1, q + 2);
+      else mesh.index.push(q, q + 2, q + 1);
+    }
+  }
+}
+
+/** One storey-high ring of a hand-made tower: height and corner points. */
+export interface Ring {
+  y: number | ((x: number, z: number) => number);
+  p: [number, number][];
+}
+
+/** Skin a stack of rings with the shared building shader, in local metres. */
+export function loft(
+  rings: Ring[],
+  color: number[],
+  roof: number[],
+  seed: number,
+): MeshData {
+  const mesh = new Mesh();
+  const height = (r: Ring, [x, z]: [number, number]) =>
+    typeof r.y === "number" ? r.y : r.y(x, z);
+  const H = Math.max(...rings.flatMap((r) => r.p.map((q) => height(r, q))));
+  for (let k = 1; k < rings.length; k++) {
+    const [low, high] = [rings[k - 1], rings[k]];
+    const n = low.p.length;
+    let u = 0;
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const l = Math.hypot(
+        rings[0].p[j][0] - rings[0].p[i][0],
+        rings[0].p[j][1] - rings[0].p[i][1],
+      );
+      const p = mesh.count;
+      for (const [r, q, s] of [
+        [low, i, u],
+        [low, j, u + l],
+        [high, j, u + l],
+        [high, i, u],
+      ] as [Ring, number, number][]) {
+        const y = height(r, r.p[q]);
+        const v = mesh.vertex(r.p[q][0], y, r.p[q][1], [s, y, H, seed], color);
+        const [a, c] = [r.p[(q + n - 1) % n], r.p[(q + 1) % n]];
+        const b = r.p[q];
+        const e = [b[0] - a[0], b[1] - a[1], c[0] - b[0], c[1] - b[1]];
+        const la = Math.hypot(e[0], e[1]) || 1;
+        const lb = Math.hypot(e[2], e[3]) || 1;
+        if ((e[0] * e[2] + e[1] * e[3]) / la / lb < 0.8) continue;
+        const x = -(e[1] / la + e[3] / lb);
+        const z = e[0] / la + e[2] / lb;
+        const m = Math.hypot(x, z) || 1;
+        mesh.smooth.set(v, [(x / m) * 127, 0, (z / m) * 127]);
+      }
+      mesh.quad(p, p + 1, p + 2, p + 3);
+      u += l;
+    }
+  }
+  const last = rings[rings.length - 1];
+  const flat = last.p.flat();
+  const p = mesh.count;
+  for (const q of last.p)
+    mesh.vertex(q[0], height(last, q) - 0.4, q[1], [q[0], q[1], H, seed], roof);
+  const t = earcut(flat);
+  for (let i = 0; i < t.length; i += 3) {
+    const [a, b, c] = [t[i], t[i + 1], t[i + 2]];
+    const cross =
+      (flat[b * 2] - flat[a * 2]) * (flat[c * 2 + 1] - flat[a * 2 + 1]) -
+      (flat[b * 2 + 1] - flat[a * 2 + 1]) * (flat[c * 2] - flat[a * 2]);
+    if (cross > 0) mesh.index.push(p + a, p + c, p + b);
+    else mesh.index.push(p + a, p + b, p + c);
+  }
+  return mesh.build("aWall", 4, "aColor") as MeshData;
+}
+
+/** A box; `ca` and `sa` turn it. Half sizes w and d, full height h. */
 function box(
   mesh: Mesh,
   x: number,
@@ -262,25 +811,34 @@ function box(
   h: number,
   color: number[],
   seed: number,
+  ca = 1,
+  sa = 0,
 ) {
-  const corners = [
-    [x - w, z - d],
-    [x - w, z + d],
-    [x + w, z + d],
-    [x + w, z - d],
+  const at = (u: number, v: number) => [
+    x + u * ca - v * sa,
+    z + v * ca + u * sa,
   ];
-  const data = [0, 0, h, seed];
+  const corners = [at(-w, -d), at(-w, d), at(w, d), at(w, -d)];
   for (let i = 0; i < 4; i++) {
     const [ax, az] = corners[i];
     const [bx, bz] = corners[(i + 1) % 4];
-    const p = mesh.vertex(ax, y, az, data, color);
-    mesh.vertex(bx, y, bz, data, color);
-    mesh.vertex(bx, y + h, bz, data, color);
-    mesh.vertex(ax, y + h, az, data, color);
+    const l = i % 2 ? w * 2 : d * 2;
+    const p = mesh.vertex(ax, y, az, [0, 0, h, seed], color);
+    mesh.vertex(bx, y, bz, [l, 0, h, seed], color);
+    mesh.vertex(bx, y + h, bz, [l, h, h, seed], color);
+    mesh.vertex(ax, y + h, az, [0, h, h, seed], color);
     mesh.quad(p, p + 1, p + 2, p + 3);
   }
   const p = mesh.count;
-  for (const [ax, az] of corners) mesh.vertex(ax, y + h, az, data, color);
+  const uv = [
+    [0, 0],
+    [0, d * 2],
+    [w * 2, d * 2],
+    [w * 2, 0],
+  ];
+  corners.forEach(([ax, az], i) => {
+    mesh.vertex(ax, y + h, az, [...uv[i], h, seed], color);
+  });
   mesh.quad(p, p + 1, p + 2, p + 3);
 }
 
@@ -772,22 +1330,159 @@ function lines({ arrays }: Packed, ground: Ground, solid: Mesh) {
   }
 }
 
+const CELL = 4;
+const CELLS = TILE / CELL;
+
+/** Marks which 4 m squares of a tile are built on or paved. */
+function occupied({ arrays }: Packed) {
+  const map = new Uint8Array(CELLS * CELLS);
+  const mark = (x: number, z: number, value: number) => {
+    const i = Math.floor((x + TILE / 2) / CELL);
+    const j = Math.floor((z + TILE / 2) / CELL);
+    if (i >= 0 && j >= 0 && i < CELLS && j < CELLS) map[j * CELLS + i] |= value;
+  };
+  const { b_n, r_n, r_a } = arrays;
+  if (b_n) {
+    const xy = decodeLines(arrays.b_xy, b_n, 0.1);
+    let at = 0;
+    for (const n of b_n) {
+      let [z0, z1] = [Infinity, -Infinity];
+      for (let i = at; i < at + n; i++) {
+        z0 = Math.min(z0, xy[i * 2 + 1]);
+        z1 = Math.max(z1, xy[i * 2 + 1]);
+        mark(xy[i * 2], xy[i * 2 + 1], 1);
+      }
+      for (let z = (Math.floor(z0 / CELL) + 0.5) * CELL; z < z1; z += CELL) {
+        const cuts: number[] = [];
+        for (let i = 0, j = n - 1; i < n; j = i++) {
+          const [ax, az] = [xy[(at + i) * 2], xy[(at + i) * 2 + 1]];
+          const [bx, bz] = [xy[(at + j) * 2], xy[(at + j) * 2 + 1]];
+          if (az > z !== bz > z)
+            cuts.push(ax + ((z - az) / (bz - az)) * (bx - ax));
+        }
+        cuts.sort((a, b) => a - b);
+        for (let c = 0; c + 1 < cuts.length; c += 2)
+          for (let x = cuts[c]; x < cuts[c + 1] + CELL; x += CELL)
+            mark(Math.min(x, cuts[c + 1]), z, 1);
+      }
+      at += n;
+    }
+  }
+  if (r_n) {
+    const xy = decodeLines(arrays.r_xy, r_n, 0.1);
+    let at = 0;
+    for (let k = 0; k < r_n.length; k++) {
+      const w = r_a[k * 6 + 2] / 16 + 0.5;
+      for (let i = at + 1; i < at + r_n[k]; i++) {
+        const [ax, az, bx, bz] = xy.subarray(i * 2 - 2, i * 2 + 2);
+        const l = Math.hypot(bx - ax, bz - az) || 1;
+        const [nx, nz] = [-(bz - az) / l, (bx - ax) / l];
+        for (let s = 0; s <= l; s += 3)
+          for (let o = -w; o <= w; o += Math.min(3, w))
+            mark(
+              ax + ((bx - ax) * s) / l + nx * o,
+              az + ((bz - az) * s) / l + nz * o,
+              2,
+            );
+      }
+      at += r_n[k];
+    }
+  }
+  return (x: number, z: number) => {
+    const i = Math.floor((x + TILE / 2) / CELL);
+    const j = Math.floor((z + TILE / 2) / CELL);
+    return i < 0 || j < 0 || i >= CELLS || j >= CELLS ? 2 : map[j * CELLS + i];
+  };
+}
+
+/**
+ * The map lists few of the palms and ghaf trees along the city's avenues, so
+ * built-up streets get the usual planted verge wherever there is room.
+ */
+function verges({ arrays }: Packed, busy: (x: number, z: number) => number) {
+  const out: number[] = [];
+  const { r_n, r_a, r_z } = arrays;
+  if (!r_n) return out;
+  const xy = decodeLines(arrays.r_xy, r_n, 0.1);
+  let at = 0;
+  for (let k = 0; k < r_n.length; k++) {
+    const kind = r_a[k * 6];
+    const from = at;
+    at += r_n[k];
+    if (kind < 2 || kind > 5 || r_z[from] || r_z[at - 1]) continue;
+    const w = r_a[k * 6 + 2] / 16 + 2.6;
+    const gap = kind === 5 ? 19 : 11;
+    const street = hash(kind, k);
+    const palms = street < 0.45;
+    let next = gap * 0.6;
+    let walked = 0;
+    for (let i = from + 1; i < at && out.length < 15000; i++) {
+      const [ax, az, bx, bz] = xy.subarray(i * 2 - 2, i * 2 + 2);
+      const l = Math.hypot(bx - ax, bz - az) || 1;
+      const [nx, nz] = [-(bz - az) / l, (bx - ax) / l];
+      for (; next < walked + l; next += gap) {
+        const s = (next - walked) / l;
+        for (const side of [-1, 1]) {
+          const x = ax + (bx - ax) * s + nx * w * side;
+          const z = az + (bz - az) * s + nz * w * side;
+          if (busy(x, z)) continue;
+          // Only where there are buildings nearby.
+          let town = false;
+          for (const [u, v] of [
+            [32, 0],
+            [-32, 0],
+            [0, 32],
+            [0, -32],
+            [22, 22],
+            [-22, -22],
+            [22, -22],
+            [-22, 22],
+          ])
+            if (busy(x + u, z + v) & 1) {
+              town = true;
+              break;
+            }
+          const roll = hash(x, z);
+          if (!town || roll > (kind === 5 ? 0.4 : 0.8)) continue;
+          out.push(x * 10, z * 10, palms ? 1 : 0);
+          if (roll < 0.35) out.push(x * 10 + 21, z * 10 - 13, 13);
+        }
+      }
+      walked += l;
+    }
+  }
+  return out;
+}
+
 export function buildTile(data: Packed, ground: Ground): TileData {
   const { arrays, meta } = data;
   const { surface, solid, lid, lamps, streets } = roads(data, ground);
   lines(data, ground, solid);
 
   const points: Record<number, number[]> = {};
-  const p = arrays.p ?? [];
+  const busy = occupied(data);
+  const p = [...(arrays.p ?? []), ...verges(data, busy)];
   for (let i = 0; i < p.length; i += 3) {
     const x = p[i] / 10;
     const z = p[i + 1] / 10;
     let kind = p[i + 2];
     const r = hash(x, z);
     // Mapped trees and rows are mostly date palms; wild cover is mostly ghaf.
-    if (kind === 0 || kind === 1) kind = r < 0.6 ? 1 : 0;
-    else if (kind === 12) kind = r < 0.22 ? 1 : 0;
-    const scale = kind < 2 ? 0.75 + hash(z, x) * 0.6 : 1;
+    const mapped = i < (arrays.p?.length ?? 0);
+    if (mapped && kind < 2) kind = r < 0.6 ? 1 : 0;
+    else if (kind === 12) {
+      kind = r < 0.22 ? 1 : 0;
+      // Undergrowth between the trees of parks and gardens.
+      for (let s = 0; s < 2; s++) {
+        const a = (r + s * 0.37) * 6.28;
+        const [u, v] = [x + Math.cos(a) * 3.4, z + Math.sin(a) * 3.4];
+        if (busy(u, v)) continue;
+        points[13] ??= [];
+        points[13].push(u, ground(u, v), v, a, 0.8 + hash(u, v) * 0.8);
+      }
+    }
+    if (kind < 2 && busy(x, z) & 1) continue;
+    const scale = kind < 2 || kind === 13 ? 0.75 + hash(z, x) * 0.6 : 1;
     const list = points[kind] ?? [];
     points[kind] = list;
     list.push(x, ground(x, z), z, r * Math.PI * 2, scale);

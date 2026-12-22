@@ -25,17 +25,22 @@ def log(*a):
 
 
 # Buildings that extrusion cannot describe are modelled in landmarks.ts.
-SKIP = {"aac5be58", "f3414b26", "ac3089e7", "1951ad83", "f81e9382", "35ce9f81", "3a897338"}
+SKIP = {"aac5be58", "f3414b26", "ac3089e7", "1951ad83", "f81e9382", "35ce9f81", "3a897338", "c770cbb0", "8af10775"}
+ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
+MALL, KHALIFA = "6616dedf", "289645fe"
+# Low glass pavilions with silver louvres around the foot of the Burj Khalifa.
+PAVILIONS = {"df711e1a", "c2773c31", "41f9e4a2"}
 FIX_HEIGHT = {"70745246": 4.0}  # Dubai Creek Tower: only the foundation exists
 ATLANTIS, THE_LINK = "f5dd550a", "247d4d94"
 STYLE = dict(villa=0, apartment=1, glass=2, industrial=3, mosque=4, commercial=5, canopy=6, deck=7, rock=8,
-             metal=9, civic=10, greenhouse=11, gold=12)
+             metal=9, civic=10, greenhouse=11, gold=12, khalifa=13, louvre=14, mall=15)
 PALETTE = {0: ["e4d6bd", "efe6d6", "d9c4a3", "e8dcc8", "cdb796", "f1ebe0"],
            1: ["e2d5c2", "d3c1a7", "efe9df", "c9b8a4", "dccbb4", "b8a48d"],
-           2: ["7f98a8", "8ea6b3", "6f8797", "9ab0ba", "5f7685", "a7b3b5"],
+           2: ["5f8c93", "7296a4", "567c88", "86a0a6", "4c6f7c", "7f8f98", "6c8a80", "8a8782"],
            3: ["d8d6cf", "c9c8c2", "e3dfd4", "b9c0c4", "d4cbb8"], 4: ["f3eee2", "e9dfca"],
            5: ["dcd3c4", "cfc7bb", "e6e1d8", "bfb9b0"], 6: ["e9e7e1", "d8d4ca"], 7: ["b9ad9a"], 8: ["8d867b"],
-           9: ["dfe0de"], 10: ["e2d2b6", "d9c9ae", "ece4d4"], 11: ["e7efe8"], 12: ["d8ab4e"]}
+           9: ["dfe0de"], 10: ["e2d2b6", "d9c9ae", "ece4d4"], 11: ["e7efe8"], 12: ["d8ab4e"],
+           13: ["aab4bc"], 14: ["c4c6c6"], 15: ["dcc6a0", "d8cbb2", "e2d6c0"]}
 PALETTE = {k: np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in v]) for k, v in PALETTE.items()}
 
 
@@ -113,6 +118,10 @@ GLASSY = re.compile("tower|office|plaza|business|gate|bay|world trade", re.I)
 
 def style_of(r, h, area, use):
     c, s = r.get("class") or "", r.get("subtype") or ""
+    if r["id"][:8] in PAVILIONS:
+        return 14
+    if (c in ("retail", "supermarket", "commercial") and area > 9000 and h < 45) or r["id"][:8] == MALL:
+        return 15
     if c == "mosque" or (s == "religious" and c in ("", "mosque")):
         return 4
     if c == "train_station":
@@ -169,19 +178,24 @@ for k, r in enumerate(rows):
     if ps:
         cover = shapely.area(shapely.union_all(pg[ps])) / max(H["area"][k], 1)
         for q in ps:
+            if r["id"][:8] == ADDRESS:
+                footprints[ADDRESS] = [[round(x, 1), round(-y, 1)] for x, y in shapely.get_coordinates(shapely.simplify(pg[q], 0.3))]
+                continue
             pr = dict(prow[q], id=r["id"], subtype=r["subtype"])
             pr["class"] = r["class"]
             fl = pr["num_floors"]
             top = pr["height"] or (fl * 3.35 + 1.2 if fl else h)
             base = min(pr["min_height"] or 0, top - 0.5)
             s = 12 if r["id"].startswith("33aef9c5") else 2 if top > 200 else style_of(pr, top, pg[q].area, use)
+            if r["id"][:8] == KHALIFA:
+                s = 13 if top > 20 else 14
             B.append((pg[q], base, top, s, color_of(dict(pr, facade_color=pr["facade_color"] or r["facade_color"]), s, k)))
             stat["part"] += 1
         if cover > 0.7:
             stat["replaced by parts"] += 1
             continue
         h = min(h, 14.0, max([prow[q]["height"] or 14 for q in ps]))
-        st = 5
+        st = 15 if r["id"][:8] == MALL else 5
     if st == 4:
         mosques.append((H["x"][k], H["y"][k], H["area"][k], h))
     base = min(r["min_height"] or 0, h - 0.5)

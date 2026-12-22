@@ -4,13 +4,13 @@ import { decodeLines, type Packed } from "./format";
 import { TILE } from "./grid";
 
 const fills: Record<number, string> = {
-  1: "rgba(98,124,62,.82)", // grass
-  2: "rgba(104,126,70,.62)", // park and garden
+  1: "rgba(104,118,66,.86)", // grass
+  2: "rgba(104,116,70,.7)", // park and garden
   3: "rgba(132,140,82,.6)", // golf rough
-  4: "rgba(96,138,60,.92)", // fairway
-  5: "rgba(112,160,74,.96)", // green
+  4: "rgba(100,126,62,.92)", // fairway
+  5: "rgba(112,142,74,.96)", // green
   6: "rgba(232,214,176,.9)", // beach and bunkers
-  7: "rgba(76,128,66,.92)", // pitch
+  7: "rgba(84,116,62,.92)", // pitch
   8: "rgba(190,120,84,.8)", // playground
   9: "rgba(108,120,66,.45)", // trees and farmland
   10: "rgba(140,136,90,.3)", // scrub
@@ -81,8 +81,12 @@ export function paintGround(
   if (b_n) {
     // Soft contact shadow where buildings meet the ground.
     const xy = decodeLines(arrays.b_xy, b_n, 0.1);
-    ctx.strokeStyle = "rgba(40,32,24,.2)";
-    for (const width of [6, 2.6]) {
+    for (const [width, shade] of [
+      [15, 0.09],
+      [8, 0.12],
+      [3, 0.2],
+    ]) {
+      ctx.strokeStyle = `rgba(40,34,30,${shade})`;
       ctx.lineWidth = width;
       ctx.beginPath();
       let at = 0;
