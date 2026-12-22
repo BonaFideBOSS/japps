@@ -53,8 +53,11 @@ export function buildTile(data: Packed, ground: Ground): TileData {
 
   const points: Record<number, number[]> = {};
   const add = (k: number, x: number, z: number, turn: number, size: number) => {
+    const y = ground(x, z);
+    // Raised decks bring their own planters: nothing sprouts from the asphalt.
+    if (Math.abs(y - street(x, z)) > 0.02) return;
     points[k] ??= [];
-    points[k].push(x, ground(x, z), z, turn, size);
+    points[k].push(x, y, z, turn, size);
   };
   const busy = occupied(data);
   const p = arrays.p ?? [];

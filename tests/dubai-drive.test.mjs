@@ -624,3 +624,20 @@ test("parking on the decks stays clear of ramps, edges and roundabouts", () => {
         }
     }
 });
+
+test("no plant or post placed by rule stands on a raised deck", () => {
+  for (const [i, j] of [
+    [25, 17],
+    [25, 18],
+  ]) {
+    const { built, ground } = tile(i, j);
+    let count = 0;
+    for (const list of Object.values(built.points))
+      for (let k = 0; k < list.length; k += 5) {
+        const [x, z] = [list[k], list[k + 2]];
+        assert.ok(Math.abs(ground(x, z) - ground.bare(x, z)) < 0.05);
+        count++;
+      }
+    assert.ok(count > 1000, `${count} plants in ${i}_${j}`);
+  }
+});
