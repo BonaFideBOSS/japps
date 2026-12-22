@@ -410,12 +410,6 @@ button:focus-visible,
 .art-marks {
   background: radial-gradient(circle at 52% 40%, #af86ff, #6842be);
 }
-.game-cover-image {
-  object-fit: cover;
-}
-.art-cover {
-  background: #35274c;
-}
 .art-image {
   background: radial-gradient(circle at 52% 40%, #91edce, #39b4a5);
 }

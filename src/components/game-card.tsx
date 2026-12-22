@@ -1,13 +1,11 @@
 import { ArrowUpRight, Circle, Users, X } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { AnimatedGameArtwork } from "@/components/animated-game-artwork";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { type Game, playerLabel } from "@/lib/games";
 
 export function GameCard({ game }: { game: Game }) {
-  const artworkClass =
-    typeof game.artwork === "string" ? game.artwork : "cover";
   return (
     <Link
       href={`/games/${game.slug}`}
@@ -15,7 +13,7 @@ export function GameCard({ game }: { game: Game }) {
       className="game-card-link"
     >
       <Card className="catalog-card">
-        <div className={`game-art art-${artworkClass}`} aria-hidden="true">
+        <div className={`game-art art-${game.artwork}`} aria-hidden="true">
           {game.artwork === "numbers" && (
             <div className="cover-numbers">
               {[2, 4, 16, 8, 128, 64, 32, 256, 2048].map((value, index) => (
@@ -64,16 +62,7 @@ export function GameCard({ game }: { game: Game }) {
               ))}
             </div>
           )}
-          {typeof game.artwork === "object" && (
-            <Image
-              src={game.artwork.src}
-              alt=""
-              fill
-              sizes="(max-width: 760px) 100vw, 33vw"
-              className="game-cover-image"
-              unoptimized
-            />
-          )}
+          <AnimatedGameArtwork artwork={game.artwork} />
           <span className="art-sparkle sparkle-one">✦</span>
           <span className="art-sparkle sparkle-two">✧</span>
           <Badge className="art-badge">{game.category}</Badge>

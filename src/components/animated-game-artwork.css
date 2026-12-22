@@ -1,0 +1,600 @@
+/* Each illustration fits the available cover space, including compact cards. */
+.cover-scene {
+  position: relative;
+  width: min(80%, 285px);
+  height: 84%;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.art-chess {
+  background: radial-gradient(ellipse at 48% 45%, #a58bd9, #593b91);
+}
+
+.art-chess-board,
+.art-ludo-board {
+  position: relative;
+  height: 92%;
+  aspect-ratio: 1;
+  border-radius: 7cqb;
+  background: #3b2858;
+  box-shadow:
+    2cqb 4cqb #26183e,
+    0 7cqb 10cqb #25143e60;
+  transform: rotate(-9deg);
+  transition: transform 400ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.art-chess-squares {
+  position: absolute;
+  inset: 5%;
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+  background:
+    conic-gradient(#8d75ad 25%, #d4c1e4 0 50%, #8d75ad 0 75%, #d4c1e4 0) 0 0 /
+    25% 25%;
+  border-radius: 2cqb;
+  border: 1px solid #cab4e899;
+}
+
+.art-chess-piece {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-family: "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif;
+  font-variant-emoji: text;
+  font-size: 10.4cqb;
+  line-height: 1;
+  text-shadow: 0 0.8cqb #2b1c4940;
+  -webkit-text-stroke: 0.025em;
+}
+
+.art-chess-white {
+  color: #fff5dc;
+  -webkit-text-stroke-color: #67537b;
+}
+
+.art-chess-black {
+  color: #31243f;
+  -webkit-text-stroke-color: #c6b2dc;
+}
+
+.art-chess-target {
+  grid-row: 6;
+  grid-column: 3;
+  background: #d4fb89;
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+.art-chess-knight {
+  z-index: 1;
+  transition: transform 480ms cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+.art-solitaire {
+  background: radial-gradient(ellipse at 50% 45%, #579e82, #205047);
+}
+
+.art-playing-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: min(76%, 46cqi);
+  aspect-ratio: 0.71;
+  background: #fff9e9;
+  color: #33283f;
+  font-variant-emoji: text;
+  border: 1px solid #e5d8bd;
+  border-radius: 4cqb;
+  box-shadow:
+    0 2cqb #b3a991,
+    0 4cqb 5cqb #17382e64;
+  transform: translate(var(--card-x), var(--card-y)) rotate(var(--card-angle));
+  transform-origin: 50% 85%;
+  transition: transform 440ms cubic-bezier(0.18, 0.8, 0.24, 1);
+}
+
+.art-playing-card-K {
+  --card-x: -126%;
+  --card-y: -48%;
+  --card-angle: -16deg;
+  --fan-x: -151%;
+  --fan-y: -42%;
+  --fan-angle: -24deg;
+}
+
+.art-playing-card-Q {
+  --card-x: -80%;
+  --card-y: -56%;
+  --card-angle: -6deg;
+  --fan-x: -89%;
+  --fan-y: -59%;
+  --fan-angle: -9deg;
+  color: #bb3f63;
+}
+
+.art-playing-card-J {
+  --card-x: -35%;
+  --card-y: -56%;
+  --card-angle: 6deg;
+  --fan-x: -24%;
+  --fan-y: -59%;
+  --fan-angle: 9deg;
+}
+
+.art-playing-card-A {
+  --card-x: 10%;
+  --card-y: -48%;
+  --card-angle: 16deg;
+  --fan-x: 38%;
+  --fan-y: -42%;
+  --fan-angle: 24deg;
+  color: #bb3f63;
+}
+
+.art-card-corner {
+  position: absolute;
+  top: 7%;
+  left: 10%;
+  display: grid;
+  justify-items: center;
+  font-family: Georgia, serif;
+  font-size: 12cqb;
+  font-weight: 700;
+  line-height: 0.85;
+}
+
+.art-card-corner span {
+  font-size: 0.67em;
+}
+
+.art-card-corner-bottom {
+  inset: auto 10% 7% auto;
+  transform: rotate(180deg);
+}
+
+.art-card-suit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: Georgia, serif;
+  font-size: 34cqb;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.art-ludo {
+  background: radial-gradient(ellipse at 50% 45%, #8160a7, #432758);
+}
+
+.art-ludo-board {
+  background: #613c79;
+  transform: rotate(9deg);
+}
+
+.art-ludo-track {
+  position: absolute;
+  inset: 5%;
+  background: #f7e8ee;
+  border-radius: 2cqb;
+  overflow: hidden;
+}
+
+.art-ludo-red {
+  --ludo-color: #d85b83;
+}
+.art-ludo-green {
+  --ludo-color: #86c99e;
+}
+.art-ludo-yellow {
+  --ludo-color: #edc76a;
+}
+.art-ludo-blue {
+  --ludo-color: #79a4ed;
+}
+
+.art-ludo-lane {
+  position: absolute;
+  background: var(--ludo-color);
+}
+.art-ludo-lane.art-ludo-red {
+  inset: 46.667% auto auto 6.667%;
+  width: 33.333%;
+  height: 6.667%;
+}
+.art-ludo-lane.art-ludo-green {
+  inset: 6.667% auto auto 46.667%;
+  width: 6.667%;
+  height: 33.333%;
+}
+.art-ludo-lane.art-ludo-yellow {
+  inset: 46.667% 6.667% auto auto;
+  width: 33.333%;
+  height: 6.667%;
+}
+.art-ludo-lane.art-ludo-blue {
+  inset: auto auto 6.667% 46.667%;
+  width: 6.667%;
+  height: 33.333%;
+}
+
+.art-ludo-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, #675b7b70 1px, transparent 1px) 0 0 / 6.667% 100%,
+    linear-gradient(to bottom, #675b7b70 1px, transparent 1px) 0 0 / 100% 6.667%;
+}
+
+.art-ludo-home {
+  position: absolute;
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(2, 1fr);
+  place-items: center;
+  width: 40%;
+  height: 40%;
+  padding: 3%;
+  border: 4cqb solid var(--ludo-color);
+  background: #4e355f;
+  border-radius: 2cqb;
+}
+.art-ludo-home.art-ludo-red {
+  inset: 0 auto auto 0;
+}
+.art-ludo-home.art-ludo-green {
+  inset: 0 0 auto auto;
+}
+.art-ludo-home.art-ludo-yellow {
+  inset: auto 0 0 auto;
+}
+.art-ludo-home.art-ludo-blue {
+  inset: auto auto 0 0;
+}
+
+.art-ludo-home span,
+.art-ludo-runner {
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ludo-color);
+  box-shadow:
+    inset 0 1cqb #ffffff60,
+    0 1cqb #251a3580;
+}
+
+.art-ludo-finish {
+  position: absolute;
+  inset: 40%;
+  background: conic-gradient(
+    from 45deg,
+    #edc76a 25%,
+    #79a4ed 0 50%,
+    #d85b83 0 75%,
+    #86c99e 0
+  );
+}
+
+.art-ludo-runner {
+  --ludo-color: #e85a83;
+  position: absolute;
+  top: 40.1%;
+  left: 6.8%;
+  width: 6.2%;
+  outline: 1px solid #983c68;
+  transition: transform 600ms cubic-bezier(0.24, 0.7, 0.27, 1);
+}
+
+.art-ludo-die {
+  position: absolute;
+  width: 20cqb;
+  aspect-ratio: 1;
+  transform: perspective(200px) translate(0, 0) rotate(var(--die-angle))
+    rotateY(0deg);
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.22, 0.86, 0.34, 1.15);
+}
+.art-ludo-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  place-items: center;
+  padding: 2.2cqb;
+  background: #fff9ec;
+  border-radius: 3cqb;
+  box-shadow:
+    0 2cqb #c8b2d8,
+    0 4cqb 5cqb #36224670;
+  backface-visibility: hidden;
+}
+.art-ludo-face-back {
+  transform: rotateY(180deg);
+}
+.art-ludo-die span {
+  width: 69%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #614278;
+}
+.art-ludo-die-left {
+  --die-angle: -19deg;
+  top: 55%;
+  left: 1%;
+}
+.art-ludo-die-right {
+  --die-angle: 18deg;
+  top: 24%;
+  right: 1%;
+}
+
+.art-ludo .sparkle-one,
+.art-snake-arena .sparkle-one,
+.art-ping-pong .sparkle-one {
+  right: 8%;
+  top: 11%;
+}
+.art-ludo .sparkle-two,
+.art-snake-arena .sparkle-two,
+.art-ping-pong .sparkle-two {
+  left: 8%;
+  bottom: 9%;
+}
+
+.art-snake-arena,
+.art-ping-pong {
+  background: radial-gradient(ellipse at 50% 45%, #4c506d, #29233d);
+}
+
+.art-snake-arena > .cover-scene,
+.art-ping-pong > .cover-scene {
+  width: min(82%, 310px);
+}
+
+.art-snake-field,
+.art-pong-table {
+  width: 100%;
+  height: 82%;
+  position: relative;
+  border: 2px solid #9b8eb5;
+  border-radius: 8cqb;
+  box-shadow:
+    0 3cqb #201a32,
+    0 6cqb 10cqb #140e2b65,
+    inset 0 0 0 3px #232235;
+  overflow: hidden;
+}
+
+.art-snake-field {
+  background:
+    radial-gradient(circle, #423953 1px, transparent 1px) 0 0 / 8cqb 8cqb,
+    #211b30;
+}
+
+.art-snake-pellet {
+  position: absolute;
+  width: 2.8cqb;
+  aspect-ratio: 1;
+  background: #f9b5cc;
+  border-radius: 50%;
+  box-shadow: 0 0 3cqb #f9b5cc9c;
+}
+.art-snake-pellet:nth-child(3n) {
+  background: #f8db89;
+  box-shadow: 0 0 2cqb #f8db899c;
+}
+.art-snake-pellet:nth-child(3n + 1) {
+  background: #b4f2a4;
+  box-shadow: 0 0 2cqb #b4f2a49c;
+}
+
+.art-snake {
+  position: absolute;
+  transform: scaleX(var(--snake-direction, 1));
+  transition: transform 420ms ease-out;
+}
+
+.art-snake span {
+  position: absolute;
+  top: var(--snake-y);
+  width: var(--snake-segment-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--snake-color);
+  transform: translate(-50%, -50%);
+  transition: top 420ms ease-out;
+}
+
+.art-snake .art-snake-head {
+  width: calc(var(--snake-segment-size) * 1.1);
+  z-index: 1;
+}
+.art-snake-head::before,
+.art-snake-head::after {
+  content: "";
+  position: absolute;
+  right: 17%;
+  top: 23%;
+  width: 20%;
+  aspect-ratio: 1;
+  background: #35263e;
+  border-radius: 50%;
+}
+.art-snake-head::after {
+  top: auto;
+  bottom: 23%;
+}
+
+.art-snake-pink {
+  --snake-color: #f58aaf;
+  --snake-segment-size: 11%;
+  --snake-direction: -1;
+  --snake-drift: -11%;
+  top: 3%;
+  left: 42%;
+  width: 40%;
+  height: 42%;
+}
+.art-snake-green {
+  --snake-color: #c5fc84;
+  --snake-segment-size: 9.5%;
+  --snake-drift: 12%;
+  top: 26%;
+  left: 10%;
+  width: 53%;
+  height: 60%;
+}
+.art-snake-blue {
+  --snake-color: #8bd7f7;
+  --snake-segment-size: 12%;
+  --snake-drift: 10%;
+  top: 63%;
+  left: 58%;
+  width: 31%;
+  height: 30%;
+}
+
+.art-pong-table {
+  border-color: #85aeb4;
+  background: #2c4551;
+  box-shadow:
+    0 3cqb #1e3041,
+    0 6cqb 10cqb #18192970,
+    inset 0 0 0 3px #46606b;
+}
+
+.art-pong-table::before,
+.art-pong-table::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.art-pong-table::before {
+  inset-block: 4%;
+  border-left: 2px dashed #9eb8c280;
+}
+.art-pong-table::after {
+  top: 50%;
+  height: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #9bb6bf80;
+  transform: translate(-50%, -50%);
+}
+
+.art-pong-paddle {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  width: 5cqb;
+  height: 28%;
+  transform: translateY(-50%);
+  border-radius: 10px;
+  box-shadow: 0 0 2cqb #c7eedc40;
+  transition: top 350ms ease-out;
+}
+.art-pong-left {
+  left: 7%;
+  background: #c8fc87;
+  top: 65%;
+}
+.art-pong-right {
+  right: 7%;
+  background: #f4a5c3;
+  top: 30%;
+}
+
+.art-pong-ball {
+  position: absolute;
+  z-index: 2;
+  width: 6cqb;
+  aspect-ratio: 1;
+  top: 38%;
+  left: 61%;
+  background: #fff5bb;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 3cqb #fff4ac66;
+  transition:
+    top 420ms ease-out,
+    left 420ms ease-out;
+}
+.art-pong-trail-near {
+  top: 35%;
+  left: 57%;
+  opacity: 0.45;
+  width: 4.5cqb;
+}
+.art-pong-trail-far {
+  top: 32%;
+  left: 53%;
+  opacity: 0.2;
+  width: 3cqb;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .game-card-link:is(:hover, :focus-visible) .art-chess-board {
+    transform: rotate(-3deg) scale(1.04);
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-chess-target {
+    opacity: 1;
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-chess-knight {
+    transform: translate(100%, -200%);
+    animation: cover-knight-hop 480ms ease-in-out;
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-playing-card {
+    transform: translate(var(--fan-x), var(--fan-y)) rotate(var(--fan-angle));
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-ludo-board {
+    transform: rotate(3deg);
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-ludo-runner {
+    transform: translateX(420%);
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-ludo-die-left {
+    transform: perspective(200px) translate(6%, -38%) rotate(92deg)
+      rotateY(180deg);
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-ludo-die-right {
+    transform: perspective(200px) translate(-6%, 35%) rotate(-110deg)
+      rotateY(-180deg);
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-snake {
+    transform: translateX(var(--snake-drift)) scaleX(var(--snake-direction, 1));
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-snake span {
+    top: calc(100% - var(--snake-y));
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-pong-ball {
+    top: 65%;
+    left: calc(93% - 8cqb);
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-pong-trail-near {
+    top: 59%;
+    left: calc(93% - 12cqb);
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-pong-trail-far {
+    top: 53%;
+    left: calc(93% - 16cqb);
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-pong-left {
+    top: 40%;
+  }
+  .game-card-link:is(:hover, :focus-visible) .art-pong-right {
+    top: 65%;
+  }
+}
+
+@keyframes cover-knight-hop {
+  0%,
+  100% {
+    scale: 1;
+  }
+  45% {
+    scale: 1.4;
+    filter: drop-shadow(0 3cqb 1cqb #2b1c4960);
+  }
+}

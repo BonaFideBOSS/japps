@@ -7,7 +7,15 @@ export interface Game {
   description: string;
   instructions: string;
   players: readonly number[];
-  artwork: "numbers" | "marks" | "image" | { src: string };
+  artwork:
+    | "numbers"
+    | "marks"
+    | "image"
+    | "chess"
+    | "solitaire"
+    | "ludo"
+    | "snake-arena"
+    | "ping-pong";
   accent: string;
   addedAt: string;
   featured?: boolean;
@@ -24,7 +32,7 @@ const catalogEntries: readonly Game[] = [
     instructions:
       "Choose White or Black and a computer difficulty. Tap a piece and a highlighted destination, or use arrow keys and Enter. Protect your king, capture opposing pieces, and deliver checkmate. Castling, en passant, pawn promotion and draws are supported.",
     players: [1],
-    artwork: { src: "/covers/chess.webp" },
+    artwork: "chess",
     accent: "#c8e99b",
     addedAt: "2026-12-20",
     featured: true,
@@ -54,7 +62,7 @@ const catalogEntries: readonly Game[] = [
     instructions:
       "Arrange face-up cards in descending order with alternating colors. Only kings can fill empty columns. Draw cards from the stock, then build the four suit foundations from ace to king. Tap a card and a destination, drag cards, or double-click to send a card to its foundation. Use hints and undo when you need them.",
     players: [1],
-    artwork: { src: "/covers/solitaire.webp" },
+    artwork: "solitaire",
     accent: "#83e6bd",
     addedAt: "2026-12-20",
     socialImage: "/social/solitaire.jpg",
@@ -82,7 +90,7 @@ const catalogEntries: readonly Game[] = [
     instructions:
       "You control red. Roll a six to leave the yard, then move one token by the number rolled. A six gives you another roll, but three consecutive sixes forfeit the third roll. Capture opponents on unprotected squares to send them back to the yard, avoid opposing blockades, and roll the exact number to reach home. The first player to bring all four tokens home wins.",
     players: [1],
-    artwork: { src: "/social/ludo.jpg" },
+    artwork: "ludo",
     accent: "#ffa4b8",
     addedAt: "2026-12-20",
     featured: true,
@@ -111,7 +119,7 @@ const catalogEntries: readonly Game[] = [
     instructions:
       "Steer with your mouse, drag on the arena, or use arrow keys or WASD. Collect food to grow and hold Space or Boost to sprint. Keep your head clear of rivals and walls. Cut across a rival’s path so their head hits your snake, then eat the dropped food. Head-on collisions eliminate both snakes. Opponents respawn after a crash.",
     players: [1],
-    artwork: { src: "/covers/snake-arena.webp" },
+    artwork: "snake-arena",
     accent: "#c4fb78",
     addedAt: "2026-12-20",
     socialImage: "/social/snake-arena.jpg",
@@ -127,7 +135,7 @@ const pingPong: Game = {
   instructions:
     "Move your paddle with your mouse or by dragging on the table. On a keyboard, use the Up and Down arrow keys or W and S. Aim your returns with the edges of the paddle. First to seven points wins!",
   players: [1],
-  artwork: { src: "/covers/ping-pong.webp" },
+  artwork: "ping-pong",
   accent: "#94e8eb",
   addedAt: "2026-12-20",
   socialImage: "/social/ping-pong.jpg",
