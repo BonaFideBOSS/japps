@@ -158,7 +158,7 @@ function funnel(R: number, H: number, spirals: number) {
   // Mast with the magenta lamps in the middle of the bowl.
   s.finish({ kind: METAL, a: "#e7e6e9" });
   s.wall(circle(0.2, 6), neck - 3.4, neck + deep * 0.75, 0.4);
-  s.finish(lit("#ff4be6", "#e46fd6"));
+  s.finish(lit("#ff4be6", "#cbb9cd"));
   for (const k of [0.05, 0.25, 0.45, 0.65])
     s.wall(circle(0.42, 6), neck + deep * k, neck + deep * k + 0.5, 0.4);
   return s.build(new THREE.MeshBasicMaterial()).geometry;
