@@ -228,7 +228,15 @@ if (kind == 0.) {
     ? (1. - smoothstep(.04, .1, abs(length(g * vec2(1.25, 1.)) - .27))) * step(g.y, .12) + 1. - smoothstep(.05, .09, length(g + vec2(0., .31)))
     : 1. - smoothstep(.03, .08, min(abs(length(g - vec2(.16, -.18)) - .17), abs(length(g + vec2(.17, .16)) - .17)));
   float fold = (.8 + .2 * sin(f.x * 25. + h2 * 6.)) * step(.05, f.x) * step(.06, f.y);
-  float loose = step(.3, mixed);
+  float loose = step(.3, mixed), jar = loose * step(mixed, .5);
+  if (jar > .5) {
+    // Glass jars of spice: turmeric, chilli, cumin, hibiscus and cardamom.
+    item = h1 < .3 ? vec3(.5, .27, .04) : h1 < .5 ? vec3(.36, .06, .02) : h1 < .7 ? vec3(.26, .15, .06) : h1 < .85 ? vec3(.2, .03, .05) : vec3(.22, .24, .09);
+    item *= .7 + .6 * h2 + .25 * (hash12(floor(vAt * 90.)) - .5);
+    float lid = step(.72, f.y);
+    item = mix(item + .16 * (1. - smoothstep(.02, .06, abs(f.x - .3))), vec3(.42, .32, .18), lid);
+    fold = (1. - smoothstep(.34, .39, abs(f.x - .5) + .09 * lid)) * smoothstep(.02, .06, f.y) * (1. - smoothstep(.84, .88, f.y));
+  }
   float mask = mix(mix(.3, .85, loose), mix(clamp(jewel, 0., 1.) * (.7 + .6 * hash12(floor(vAt * 60.))), fold, loose), near);
   base = mix(base * (.75 + .25 * f.y) * (1. - .25 * bust * near * (1. - loose)), item, mask);
   float shelf = stripe(q.y, .05, fw.y / size.y) * step(mixed, .3);
