@@ -1,0 +1,957 @@
+{
+  "area": "Business Bay and the Dubai Water Canal",
+  "buildings": [
+    {
+      "id": "dddd94e9",
+      "name": "Executive Tower B",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcd2c0",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "residential towers in pale stone and glass (dar.ae, bayut.com); colour from general knowledge"
+    },
+    {
+      "id": "6c29db35",
+      "name": "Executive Tower C",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcd2c0",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "residential towers in pale stone and glass (dar.ae, bayut.com); colour from general knowledge"
+    },
+    {
+      "id": "bde74741",
+      "name": "Executive Tower E",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcd2c0",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "residential towers in pale stone and glass (dar.ae, bayut.com); colour from general knowledge"
+    },
+    {
+      "id": "3b06c17c",
+      "name": "Executive Tower F",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcd2c0",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "residential towers in pale stone and glass (dar.ae, bayut.com); colour from general knowledge"
+    },
+    {
+      "id": "6d6c5fcd",
+      "name": "Executive Tower G",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcd2c0",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "residential towers in pale stone and glass (dar.ae, bayut.com); colour from general knowledge"
+    },
+    {
+      "id": "f9766fec",
+      "name": "Executive Tower H",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcd2c0",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "residential towers in pale stone and glass (dar.ae, bayut.com); colour from general knowledge"
+    },
+    {
+      "id": "327eff25",
+      "name": "Executive Tower J",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcd2c0",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "residential towers in pale stone and glass (dar.ae, bayut.com); colour from general knowledge"
+    },
+    {
+      "id": "d4ef2280",
+      "name": "Executive Tower K",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcd2c0",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "residential towers in pale stone and glass (dar.ae, bayut.com); colour from general knowledge"
+    },
+    {
+      "id": "cdde2af2",
+      "name": "Executive Tower L",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcd2c0",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "residential towers in pale stone and glass (dar.ae, bayut.com); colour from general knowledge"
+    },
+    {
+      "id": "e1e6113c",
+      "name": "Executive Tower M",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcd2c0",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "residential towers in pale stone and glass (dar.ae, bayut.com); colour from general knowledge"
+    },
+    {
+      "id": "3fe909bc",
+      "name": "Aspect Tower",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "the office tower of the Executive Towers group (Wikipedia); appearance from general knowledge of the building"
+    },
+    {
+      "id": "f36034cd",
+      "name": "Taj Dubai",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "sign": "TAJ",
+      "source": "the hotel tower of the Executive Towers group (Wikipedia); appearance from general knowledge of the building"
+    },
+    {
+      "id": "bd4f9bc1",
+      "name": "Executive Towers podium villas",
+      "height": 15,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dcd2c0",
+      "source": "podium villas and shops; same height as the four mapped rows on the same podium"
+    },
+    {
+      "id": "6644e66f",
+      "name": "Executive Towers podium villas",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dcd2c0",
+      "source": "podium villas (bayut.com)"
+    },
+    {
+      "id": "7084d077",
+      "name": "Executive Towers podium villas",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dcd2c0",
+      "source": "podium villas (bayut.com)"
+    },
+    {
+      "id": "53556594",
+      "name": "Executive Towers podium villas",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dcd2c0",
+      "source": "podium villas (bayut.com)"
+    },
+    {
+      "id": "cd595d75",
+      "name": "Executive Towers podium villas",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dcd2c0",
+      "source": "podium villas (bayut.com)"
+    },
+    {
+      "id": "8909a602",
+      "name": "The Opus",
+      "floors": 20,
+      "height": 93,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#87939c",
+      "glass": "silver",
+      "crown": "flat",
+      "source": "zaha-hadid.com and skyscrapercenter.com (93 m, 20 floors, glass cube with an eight storey void)"
+    },
+    {
+      "id": "544f5927",
+      "name": "O-14",
+      "floors": 24,
+      "height": 106,
+      "style": "apartment",
+      "look": "mesh",
+      "wall": "#f0eee9",
+      "glass": "black",
+      "crown": "flat",
+      "source": "white concrete shell full of round holes, appearance from general knowledge of the building"
+    },
+    {
+      "id": "3039a5fa",
+      "name": "Iris Bay",
+      "floors": 35,
+      "height": 170,
+      "style": "glass",
+      "look": "panels",
+      "wall": "#6f7a82",
+      "glass": "blue",
+      "source": "Wikipedia (170 m, two double curved pixelated shells)"
+    },
+    {
+      "id": "0c6c2e6c",
+      "name": "JW Marriott Marquis",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#b7c2ca",
+      "glass": "blue",
+      "sign": "JW MARRIOTT",
+      "source": "Wikipedia and multiplex.global (355 m, glass and aluminium, shape of a date palm trunk)"
+    },
+    {
+      "id": "ebe8f96d",
+      "name": "JW Marriott Marquis Tower 1",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#b7c2ca",
+      "glass": "blue",
+      "source": "Wikipedia and multiplex.global (355 m)"
+    },
+    {
+      "id": "aaa9eb4e",
+      "name": "JW Marriott Marquis Tower 2",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#b7c2ca",
+      "glass": "blue",
+      "source": "Wikipedia and multiplex.global (355 m)"
+    },
+    {
+      "id": "6cc38ef0",
+      "name": "Al Habtoor City: Noora, Amna and Meera towers",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "Wikipedia (75, 75 and 52 floors); appearance from general knowledge of the building"
+    },
+    {
+      "id": "25ad5b33",
+      "name": "Al Habtoor Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "Wikipedia (Al Habtoor City)"
+    },
+    {
+      "id": "f3a50720",
+      "name": "The Pad",
+      "floors": 26,
+      "height": 103,
+      "style": "apartment",
+      "look": "panels",
+      "wall": "#d5d9db",
+      "crown": "flat",
+      "source": "skyscrapercenter.com (103 m); newatlas.com (leans 6.5 degrees like a music player in its dock)"
+    },
+    {
+      "id": "dae386f0",
+      "name": "Vision Tower",
+      "floors": 60,
+      "height": 260,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "skyscrapercenter.com and Wikipedia (260 m, 60 floors); cushwake.ae (glass, curved)"
+    },
+    {
+      "id": "5857a3a9",
+      "name": "U-Bora Towers",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "skyscrapercenter.com (263 m, 58 floors, and 83 m, 22 floors)"
+    },
+    {
+      "id": "fb2363e5",
+      "name": "Churchill Towers",
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#dcc8ac",
+      "glass": "green",
+      "source": "sand coloured pair with a rounded glass top (colours as mapped in OpenStreetMap); appearance from general knowledge of the building"
+    },
+    {
+      "id": "6541c2e2",
+      "name": "DAMAC Towers by Paramount",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d8cdbb",
+      "glass": "bronze",
+      "sign": "PARAMOUNT",
+      "source": "skyscrapercenter.com (268 m, 69 floors); appearance from general knowledge of the building"
+    },
+    {
+      "id": "18082ed4",
+      "name": "SLS Dubai",
+      "floors": 75,
+      "height": 335,
+      "style": "glass",
+      "look": "mesh",
+      "sign": "SLS",
+      "source": "skyscrapercenter.com (335 m, 75 floors); architectureprize.com (honeycomb facade)"
+    },
+    {
+      "id": "1c8f65e9",
+      "name": "Vela Viento",
+      "style": "glass",
+      "look": "balcony_bands",
+      "source": "parametric-architecture.com (180 m planned, wraparound terraces); under construction, so height left as mapped"
+    },
+    {
+      "id": "433f7ea9",
+      "name": "Vela",
+      "style": "glass",
+      "look": "balcony_bands",
+      "source": "parametric-architecture.com (150 m planned, wraparound terraces); under construction, so height left as mapped"
+    },
+    {
+      "id": "ce85a00e",
+      "name": "The Lana and The Residences, Dorchester Collection",
+      "style": "glass",
+      "look": "balcony_bands",
+      "wall": "#d9d6cd",
+      "source": "ribaj.com (The Lana, Foster + Partners); appearance from general knowledge of the building"
+    },
+    {
+      "id": "875bd658",
+      "name": "J One",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e6e5e1",
+      "glass": "blue",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "8cc2b777",
+      "name": "The Prime Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "f58c3eaa",
+      "name": "The Prism",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "5618410c",
+      "name": "The Regal Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "92b11070",
+      "name": "The Exchange Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "4d17b1f4",
+      "name": "Ontario Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "c0cb794b",
+      "name": "The Court Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "86e325ed",
+      "name": "Bayswater Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "c4419afe",
+      "name": "Silver Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "86a7f596",
+      "name": "The Burlington Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "49984742",
+      "name": "The Citadel Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "f4951d20",
+      "name": "The Binary Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "d2c8c8ac",
+      "name": "Grosvenor Business Bay Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "4ad0a926",
+      "name": "Clover Bay Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "e9cc0da9",
+      "name": "Blue Bay Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "3e02a2ea",
+      "name": "Bay's Edge",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "a65670a9",
+      "name": "Lake Central Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "1290b45e",
+      "name": "The 9 Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "b83d5f97",
+      "name": "Opal Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "14f74610",
+      "name": "Westburry Office Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "e012dea1",
+      "name": "The Metropolis Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "f19547bd",
+      "name": "XL Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "bdbdc19e",
+      "name": "DAMAC Business Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "da6c8c03",
+      "name": "Bay View Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "254f435b",
+      "name": "B2B Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "f787f81e",
+      "name": "Fifty One Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "290563e5",
+      "name": "Tamani Arts Offices",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "3ce96760",
+      "name": "International Business Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "f8e90108",
+      "name": "DAMAC Executive Bay",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "85ec93d8",
+      "name": "Single Business Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "95047eb2",
+      "name": "Sobha Ivory Tower 2",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "1f41d37a",
+      "name": "Sobha Ivory Tower 1",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "4ea0d8eb",
+      "name": "Symphony Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped or from the businesses inside; glass front from general knowledge"
+    },
+    {
+      "id": "473d0df4",
+      "name": "Anantara Downtown Dubai",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "sign": "ANANTARA",
+      "source": "formerly The Oberoi; appearance from general knowledge of the building"
+    },
+    {
+      "id": "e27eed7d",
+      "name": "Tiara United Tower 1",
+      "style": "glass",
+      "look": "curtain",
+      "source": "twin towers on Sheikh Zayed Road, appearance from general knowledge of the building"
+    },
+    {
+      "id": "7beff7b1",
+      "name": "Tiara United Tower 2",
+      "style": "glass",
+      "look": "curtain",
+      "source": "twin towers on Sheikh Zayed Road, appearance from general knowledge of the building"
+    },
+    {
+      "id": "35e88f80",
+      "name": "The Bay Gate",
+      "style": "glass",
+      "look": "curtain",
+      "source": "name from the businesses inside; appearance from general knowledge of the building"
+    },
+    {
+      "id": "e2d3a303",
+      "name": "The Prime Tower (podium)",
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "source": "podium of the tower; four to five storeys like the mapped podiums of the neighbouring plots"
+    },
+    {
+      "id": "8ea7ec87",
+      "name": "Blue Bay Tower (podium)",
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "source": "podium of the tower; four to five storeys like the mapped podiums of the neighbouring plots"
+    },
+    {
+      "id": "2b6da5fe",
+      "name": "Lake Central Tower (podium)",
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "source": "podium of the tower; four to five storeys like the mapped podiums of the neighbouring plots"
+    },
+    {
+      "id": "be20ce0d",
+      "name": "plot 25.18524, 55.27414 (podium)",
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "source": "podium of the tower; four to five storeys like the mapped podiums of the neighbouring plots"
+    },
+    {
+      "id": "b76d5dc8",
+      "name": "The 9 Tower (podium)",
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "source": "podium of the tower; four to five storeys like the mapped podiums of the neighbouring plots"
+    },
+    {
+      "id": "b0e7561d",
+      "name": "Bay's Edge (podium)",
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "source": "podium of the tower; four to five storeys like the mapped podiums of the neighbouring plots"
+    },
+    {
+      "id": "6dadcd0e",
+      "name": "Tamani Arts Offices (podium)",
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "source": "podium of the tower; four to five storeys like the mapped podiums of the neighbouring plots"
+    },
+    {
+      "id": "3045c666",
+      "name": "The First Collection Business Bay (podium)",
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "source": "podium of the tower; four to five storeys like the mapped podiums of the neighbouring plots"
+    },
+    {
+      "id": "f279059c",
+      "name": "West Wharf Tower (podium)",
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "source": "podium of the tower; four to five storeys like the mapped podiums of the neighbouring plots"
+    },
+    {
+      "id": "4132a85c",
+      "name": "The Oval Tower (podium)",
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "source": "podium of the tower; four to five storeys like the mapped podiums of the neighbouring plots"
+    },
+    {
+      "id": "7d6b3300",
+      "name": "DAMAC Business Tower (second outline)",
+      "remove": true,
+      "source": "second outline drawn over bdbdc19e, which already holds the tower with its mapped height"
+    },
+    {
+      "id": "2e646dbd",
+      "name": "Waves Tower",
+      "floors": 23,
+      "height": 80,
+      "style": "apartment",
+      "source": "bayut.com and propertyfinder.ae (23 storeys)"
+    },
+    {
+      "id": "56fe45bb",
+      "name": "Millennium Binghatti Residences",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#ebe6da",
+      "glass": "blue",
+      "source": "interlocking white balconies, the usual Binghatti style; appearance from general knowledge of the building"
+    },
+    {
+      "id": "d1847f5f",
+      "name": "Binghatti Canal",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#ebe6da",
+      "glass": "blue",
+      "source": "interlocking white balconies, the usual Binghatti style; appearance from general knowledge of the building"
+    },
+    {
+      "id": "d6b09317",
+      "name": "Millennium Atria Business Bay",
+      "style": "apartment",
+      "sign": "MILLENNIUM",
+      "source": "name as mapped"
+    },
+    {
+      "id": "25995128",
+      "name": "Volante Tower",
+      "floors": 35,
+      "height": 149,
+      "style": "apartment",
+      "source": "bayut.com (35 storeys, 149 m)"
+    },
+    {
+      "id": "342a7f78",
+      "name": "Peninsula One",
+      "style": "apartment",
+      "source": "bayut.com (36 residential floors)"
+    },
+    {
+      "id": "ab1695d9",
+      "name": "Peninsula Two",
+      "style": "apartment",
+      "source": "gulfnews.com (36 storeys)"
+    },
+    {
+      "id": "461862b4",
+      "name": "Peninsula Three",
+      "style": "apartment",
+      "source": "propertyfinder.ae (49 storeys)"
+    },
+    {
+      "id": "0621a588",
+      "name": "Peninsula Four, west tower",
+      "floors": 52,
+      "height": 208,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (east tower 208.1 m, 52 floors; both mapped with 52 floors)"
+    },
+    {
+      "id": "14c9c7b2",
+      "name": "Peninsula Four, east tower",
+      "floors": 52,
+      "height": 208,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (208.1 m, 52 floors)"
+    },
+    {
+      "id": "9458ed67",
+      "name": "Peninsula Five",
+      "style": "apartment",
+      "source": "bayut.com (36 storeys)"
+    },
+    {
+      "id": "6713ced3",
+      "name": "Renaissance Business Bay Hotel",
+      "style": "apartment",
+      "sign": "RENAISSANCE",
+      "source": "hotel, name as mapped and from the businesses inside"
+    },
+    {
+      "id": "764a0cc7",
+      "name": "Pullman Dubai Downtown (formerly Steigenberger)",
+      "style": "apartment",
+      "sign": "PULLMAN",
+      "source": "hotel, name as mapped and from the businesses inside"
+    },
+    {
+      "id": "6ac0cf88",
+      "name": "Barcelo Business Bay",
+      "style": "apartment",
+      "sign": "BARCELO",
+      "source": "hotel, name as mapped and from the businesses inside"
+    },
+    {
+      "id": "9978802b",
+      "name": "Pullman Dubai Downtown (tower drawn by 764a0cc7)",
+      "remove": true,
+      "source": "second outline of the same tower, which another outline already draws at the same height; two equal walls would flicker"
+    },
+    {
+      "id": "39ba7a0a",
+      "name": "Grand Mercure Business Bay",
+      "style": "apartment",
+      "sign": "GRAND MERCURE",
+      "source": "hotel, name as mapped and from the businesses inside"
+    },
+    {
+      "id": "afcdf934",
+      "name": "Hyde Hotel Dubai",
+      "style": "apartment",
+      "sign": "HYDE",
+      "source": "hotel, name as mapped and from the businesses inside"
+    },
+    {
+      "id": "7fd9bba4",
+      "name": "Radisson Blu Dubai Canal View",
+      "style": "apartment",
+      "sign": "RADISSON BLU",
+      "source": "hotel, name as mapped and from the businesses inside"
+    },
+    {
+      "id": "e4291485",
+      "name": "Hotel Indigo Dubai Downtown",
+      "style": "apartment",
+      "sign": "INDIGO",
+      "source": "hotel, name as mapped and from the businesses inside"
+    },
+    {
+      "id": "689734d9",
+      "name": "Citymax Hotel Business Bay",
+      "style": "apartment",
+      "sign": "CITYMAX",
+      "source": "hotel, name as mapped and from the businesses inside"
+    },
+    {
+      "id": "df6ef9d9",
+      "name": "DoubleTree by Hilton Business Bay",
+      "style": "apartment",
+      "sign": "DOUBLETREE",
+      "source": "hotel, name as mapped and from the businesses inside"
+    },
+    {
+      "id": "d433957d",
+      "name": "One Residence",
+      "floors": 30,
+      "height": 104,
+      "style": "apartment",
+      "source": "arabianbusiness.com and bayut.com (30 floors, due early 2027)"
+    },
+    {
+      "id": "a08b02c8",
+      "name": "Bay Square Building 3",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d5cbba",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com (Bay Square, Khatib & Alami, mid-rise blocks around a square); building number from the businesses inside; colour from general knowledge"
+    },
+    {
+      "id": "c0646430",
+      "name": "Bay Square Building 2",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d5cbba",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com (Bay Square, Khatib & Alami, mid-rise blocks around a square); building number from the businesses inside; colour from general knowledge"
+    },
+    {
+      "id": "0e02e72f",
+      "name": "Bay Square Building 8",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d5cbba",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com (Bay Square, Khatib & Alami, mid-rise blocks around a square); building number from the businesses inside; colour from general knowledge"
+    },
+    {
+      "id": "b999f6f4",
+      "name": "Bay Square Building 7",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d5cbba",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com (Bay Square, Khatib & Alami, mid-rise blocks around a square); building number from the businesses inside; colour from general knowledge"
+    },
+    {
+      "id": "969ba64f",
+      "name": "Bay Square block",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d5cbba",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com (Bay Square, Khatib & Alami, mid-rise blocks around a square); building number from the businesses inside; colour from general knowledge"
+    },
+    {
+      "id": "accc2ee4",
+      "name": "Bay Square Building 4",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d5cbba",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com (Bay Square, Khatib & Alami, mid-rise blocks around a square); building number from the businesses inside; colour from general knowledge"
+    },
+    {
+      "id": "1685a230",
+      "name": "Bay Square block",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d5cbba",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com (Bay Square, Khatib & Alami, mid-rise blocks around a square); building number from the businesses inside; colour from general knowledge"
+    },
+    {
+      "id": "938dc1ac",
+      "name": "Bay Square Building 13",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d5cbba",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com (Bay Square, Khatib & Alami, mid-rise blocks around a square); building number from the businesses inside; colour from general knowledge"
+    },
+    {
+      "id": "504544a5",
+      "name": "Bay Square Building 12",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d5cbba",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com (Bay Square, Khatib & Alami, mid-rise blocks around a square); building number from the businesses inside; colour from general knowledge"
+    },
+    {
+      "id": "968e99f5",
+      "name": "Bay Square Building 11",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d5cbba",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com (Bay Square, Khatib & Alami, mid-rise blocks around a square); building number from the businesses inside; colour from general knowledge"
+    },
+    {
+      "id": "7fb894a5",
+      "name": "Bay Square Building 10",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d5cbba",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com (Bay Square, Khatib & Alami, mid-rise blocks around a square); building number from the businesses inside; colour from general knowledge"
+    },
+    {
+      "id": "14290374",
+      "name": "The St. Regis Downtown (tower drawn by eb64c01a)",
+      "remove": true,
+      "source": "second outline of the same tower, which another outline already draws at the same height; two equal walls would flicker"
+    },
+    {
+      "id": "9464f2ae",
+      "name": "Eywa (tower drawn by 21c9a495)",
+      "remove": true,
+      "source": "second outline of the same tower, which another outline already draws at the same height; two equal walls would flicker"
+    },
+    {
+      "id": "eb64c01a",
+      "name": "The St. Regis Downtown (formerly Renaissance Downtown)",
+      "style": "apartment",
+      "sign": "ST REGIS",
+      "source": "name as mapped and from the businesses inside"
+    }
+  ]
+}

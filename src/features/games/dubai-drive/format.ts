@@ -2,7 +2,7 @@
 
 export type Arrays = Record<
   string,
-  Int16Array | Uint16Array | Uint8Array | Int32Array
+  Int16Array | Uint16Array | Uint8Array | Int8Array | Int32Array
 >;
 
 export interface Packed {
@@ -14,6 +14,7 @@ const types = {
   i2: Int16Array,
   u2: Uint16Array,
   u1: Uint8Array,
+  i1: Int8Array,
   i4: Int32Array,
 } as const;
 

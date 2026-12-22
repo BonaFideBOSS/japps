@@ -1,0 +1,423 @@
+// What grows along streets, in gardens and in the desert, and a map of where
+// nothing may grow. Kinds are listed in foliage.ts.
+import { decodeLines, type Packed } from "./format";
+import { TILE } from "./grid";
+import type { Beds } from "./ground-paint";
+import { hash } from "./mesh";
+
+const CELL = 2;
+const CELLS = TILE / CELL;
+const BUILT = 1;
+const ROAD = 2;
+/** Parking, pitches, pools and other ground that is in use. */
+const USED = 4;
+const PLANTED = 8;
+
+/** Bits for what stands on a 2 m square; 0 where plants may grow. */
+export type Busy = ((x: number, z: number) => number) & {
+  mark: (x: number, z: number, value: number) => void;
+};
+
+/** Marks which 2 m squares of a tile are built on, paved or in use. */
+export function occupied({ arrays }: Packed): Busy {
+  const map = new Uint8Array(CELLS * CELLS);
+  const mark = (x: number, z: number, value: number) => {
+    const i = Math.floor((x + TILE / 2) / CELL);
+    const j = Math.floor((z + TILE / 2) / CELL);
+    if (i >= 0 && j >= 0 && i < CELLS && j < CELLS) map[j * CELLS + i] |= value;
+  };
+  /** Scanline fill of several rings, holes included. */
+  const fill = (
+    xy: Float32Array,
+    from: number,
+    counts: ArrayLike<number>,
+    value: number,
+  ) => {
+    let [z0, z1] = [Infinity, -Infinity];
+    let end = from;
+    for (let r = 0; r < counts.length; r++) end += counts[r];
+    for (let i = from; i < end; i++) {
+      z0 = Math.min(z0, xy[i * 2 + 1]);
+      z1 = Math.max(z1, xy[i * 2 + 1]);
+      if (value === BUILT) mark(xy[i * 2], xy[i * 2 + 1], value);
+    }
+    z0 = Math.max(z0, -TILE / 2);
+    z1 = Math.min(z1, TILE / 2);
+    for (let z = (Math.floor(z0 / CELL) + 0.5) * CELL; z < z1; z += CELL) {
+      const cuts: number[] = [];
+      let at = from;
+      for (let r = 0; r < counts.length; r++) {
+        const n = counts[r];
+        for (let i = 0, j = n - 1; i < n; j = i++) {
+          const [ax, az] = [xy[(at + i) * 2], xy[(at + i) * 2 + 1]];
+          const [bx, bz] = [xy[(at + j) * 2], xy[(at + j) * 2 + 1]];
+          if (az > z !== bz > z)
+            cuts.push(ax + ((z - az) / (bz - az)) * (bx - ax));
+        }
+        at += n;
+      }
+      cuts.sort((a, b) => a - b);
+      for (let c = 0; c + 1 < cuts.length; c += 2)
+        for (
+          let x = Math.max(cuts[c], -TILE / 2);
+          x < Math.min(cuts[c + 1] + CELL, TILE / 2);
+          x += CELL
+        )
+          mark(Math.min(x, cuts[c + 1]), z, value);
+    }
+  };
+  const { b_n, b_rings, r_n, r_a, a_n, a_k, a_rings } = arrays;
+  if (b_n) {
+    const xy = decodeLines(arrays.b_xy, b_n, 0.1);
+    let at = 0;
+    let ring = 0;
+    for (const rings of b_rings) {
+      const counts = b_n.subarray(ring, ring + rings);
+      fill(xy, at, counts, BUILT);
+      for (const n of counts) at += n;
+      ring += rings;
+    }
+  }
+  if (a_n) {
+    const xy = decodeLines(arrays.a_xy, a_n, 0.1);
+    let at = 0;
+    let ring = 0;
+    for (let k = 0; k < a_k.length; k++) {
+      const counts = a_n.subarray(ring, ring + a_rings[k]);
+      if ([4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18].includes(a_k[k]))
+        fill(xy, at, counts, USED);
+      for (const n of counts) at += n;
+      ring += a_rings[k];
+    }
+  }
+  if (r_n) {
+    const xy = decodeLines(arrays.r_xy, r_n, 0.1);
+    let at = 0;
+    for (let k = 0; k < r_n.length; k++) {
+      const w = r_a[k * 6 + 2] / 16 + 0.4;
+      const lanes = Math.max(Math.ceil((w * 2) / 1.6), 1);
+      for (let i = at + 1; i < at + r_n[k]; i++) {
+        const ax = xy[i * 2 - 2];
+        const az = xy[i * 2 - 1];
+        const [dx, dz] = [xy[i * 2] - ax, xy[i * 2 + 1] - az];
+        const l = Math.hypot(dx, dz) || 1;
+        const steps = Math.ceil(l / 1.6);
+        for (let s = 0; s <= steps; s++)
+          for (let q = 0; q <= lanes; q++) {
+            const o = ((q / lanes) * 2 - 1) * w;
+            mark(
+              ax + (dx * s) / steps - (dz / l) * o,
+              az + (dz * s) / steps + (dx / l) * o,
+              ROAD,
+            );
+          }
+      }
+      at += r_n[k];
+    }
+  }
+  const busy = (x: number, z: number) => {
+    const i = Math.floor((x + TILE / 2) / CELL);
+    const j = Math.floor((z + TILE / 2) / CELL);
+    return i < 0 || j < 0 || i >= CELLS || j >= CELLS
+      ? ROAD
+      : map[j * CELLS + i];
+  };
+  return Object.assign(busy, { mark });
+}
+
+/** Plants by kind: x, z, rotation and scale for each. */
+export type Planted = Record<number, number[]>;
+
+const TREE = 0;
+const PALM = 1;
+const SHRUB = 13;
+const GHAF = 40;
+const FLAME = 41;
+const WASHINGTONIA = 42;
+const ROYAL = 43;
+const BALL = 44;
+const HEDGE = 45;
+const BOUGAINVILLEA = 46;
+const FLOWERS = 47;
+const SCRUB = 48;
+
+const pick = <T>(roll: number, choices: [number, T][]) => {
+  for (const [share, value] of choices) {
+    if (roll < share) return value;
+    roll -= share;
+  }
+  return choices[choices.length - 1][1];
+};
+
+/** The same street keeps the same planting from tile to tile. */
+function character(name: string, x: number, z: number) {
+  if (!name) return hash(Math.floor(x / 700), Math.floor(z / 700));
+  let h = 7;
+  for (let i = 0; i < name.length; i++)
+    h = (h * 31 + name.charCodeAt(i)) % 65521;
+  return hash(h, 3);
+}
+
+/**
+ * The map lists few of the palms and hedges along the city's avenues, so
+ * built-up streets get the usual planted median and verge wherever there is
+ * room and the satellite sees green.
+ */
+export function plant(
+  { arrays, meta }: Packed,
+  busy: Busy,
+  origin: [number, number],
+): { plants: Planted; beds: Beds } {
+  const plants: Planted = {};
+  const beds: Beds = [];
+  const put = (kind: number, x: number, z: number, turn = 0, scale = 0) => {
+    plants[kind] ??= [];
+    const r = hash(x * 1.7, z);
+    plants[kind].push(x, z, turn || r * 6.283, scale || 0.82 + r * 0.4);
+  };
+  streets(arrays, meta.streets as string[], busy, put, beds);
+  gardens(arrays, busy, put);
+  desert(busy, put, origin);
+  return { plants, beds };
+}
+
+type Put = (
+  kind: number,
+  x: number,
+  z: number,
+  turn?: number,
+  scale?: number,
+) => void;
+
+function streets(
+  arrays: Packed["arrays"],
+  names: string[],
+  busy: Busy,
+  put: Put,
+  beds: Beds,
+) {
+  const { r_n, r_a, r_z, r_name, r_v } = arrays;
+  if (!r_n) return;
+  const xy = decodeLines(arrays.r_xy, r_n, 0.1);
+  const near = (x: number, z: number) => {
+    for (const [u, v] of [
+      [30, 0],
+      [-30, 0],
+      [0, 30],
+      [0, -30],
+      [46, 46],
+      [-46, -46],
+      [46, -46],
+      [-46, 46],
+    ])
+      if (busy(x + u, z + v) & BUILT) return true;
+    return false;
+  };
+  let at = 0;
+  let budget = 14000;
+  for (let k = 0; k < r_n.length && budget > 0; k++) {
+    const kind = r_a[k * 6];
+    const flag = r_a[k * 6 + 1];
+    const from = at;
+    at += r_n[k];
+    // Links, building sites, motorway carriageways and decks stay bare.
+    if (kind < 1 || kind > 5 || flag & 6 || r_z[from] || r_z[at - 1]) continue;
+    const half = r_a[k * 6 + 2] / 16;
+    const oneway = (flag & 1) === 1;
+    const green = r_v ? r_v[k] / 255 : 0.4;
+    const nature = character(
+      names[r_name[k]] ?? "",
+      xy[from * 2],
+      xy[from * 2 + 1],
+    );
+    const tall = pick(nature, [
+      [0.44, PALM],
+      [0.14, WASHINGTONIA],
+      [0.1, ROYAL],
+      [0.14, FLAME],
+      [0.18, TREE],
+    ]);
+    const shade = pick((nature * 7.31) % 1, [
+      [0.36, TREE],
+      [0.24, GHAF],
+      [0.26, PALM],
+      [0.14, FLAME],
+    ]);
+    const lush = green > 0.42;
+    let walked = 0;
+    // Clipped rows are laid only where 8 m or more run through, so a hedge
+    // never ends up as a lone block. One queue per side and row.
+    const runs: number[][][] = [];
+    const row = (
+      slot: number,
+      kind: number,
+      step: number,
+      [x, z]: [number, number],
+      turn: number,
+      scale: number,
+    ) => {
+      runs[slot] ??= [];
+      const run = runs[slot];
+      const last = run[run.length - 1];
+      if (last && (step - last[0] > 1 || last[1] !== kind)) run.length = 0;
+      run.push([step, kind, x, z]);
+      if (run.length === 4)
+        for (const [, k, u, v] of run) put(k, u, v, turn, scale);
+      else if (run.length > 4) put(kind, x, z, turn, scale);
+    };
+    for (let i = from + 1; i < at; i++) {
+      const [ax, az] = [xy[i * 2 - 2], xy[i * 2 - 1]];
+      const l = Math.hypot(xy[i * 2] - ax, xy[i * 2 + 1] - az);
+      if (l < 0.5) continue;
+      const [dx, dz] = [(xy[i * 2] - ax) / l, (xy[i * 2 + 1] - az) / l];
+      const turn = Math.atan2(-dz, dx) || 1e-6;
+      const start = Math.ceil(walked / 2);
+      const end = Math.floor((walked + l) / 2);
+      walked += l;
+      for (let step = start; step <= end; step++) {
+        const s = step * 2 - (walked - l);
+        const [px, pz] = [ax + dx * s, az + dz * s];
+        for (const side of [-1, 1]) {
+          const [nx, nz] = [dz * side, -dx * side];
+          // Free width beside the road, up to 16 m.
+          let free = 0;
+          let stop = 0;
+          for (; free < 16; free += 1) {
+            const o = half + 0.9 + free;
+            stop = busy(px + nx * o, pz + nz * o);
+            if (stop) break;
+          }
+          if (stop & PLANTED || free < 1) continue;
+          const spot = (o: number): [number, number] => [
+            px + nx * o,
+            pz + nz * o,
+          ];
+          if (oneway && stop & ROAD && free < 15) {
+            // The strip between two carriageways.
+            const c = half + 0.4 + free / 2 + 0.3;
+            const [x, z] = spot(c);
+            if (!near(x, z) && !lush) continue;
+            for (let o = 0.9; o < free + 0.9; o += 1.5)
+              busy.mark(...spot(half + o), PLANTED);
+            const bed = Math.min(free + 0.4, 9);
+            beds.push(
+              x - dx * 1.05,
+              z - dz * 1.05,
+              x + dx * 1.05,
+              z + dz * 1.05,
+              bed,
+              lush && free > 2.4 ? 0 : 1,
+            );
+            budget--;
+            if (step % (tall === FLAME || tall === TREE ? 6 : 5) === 0)
+              put(tall, x, z);
+            // Whole stretches alternate between hedge, flowers and lawn.
+            const stretch = hash(Math.floor(step / 22), nature);
+            if (free < 3.2) {
+              if (stretch < 0.55)
+                row(side + 1, HEDGE, step, [x, z], turn, 0.72);
+              else if (lush) row(side + 1, FLOWERS, step, [x, z], turn, 1);
+            } else if (lush) {
+              for (const q of [-1, 1]) {
+                const p = spot(c + q * (Math.min(free, 8) / 2 - 0.5));
+                const slot = 4 + side + (q + 1) * 2;
+                if (stretch < 0.42) row(slot, HEDGE, step, p, turn, 0.62);
+                else if (stretch < 0.8) row(slot, FLOWERS, step, p, turn, 1);
+              }
+              if (stretch > 0.8 && step % 3 === 0)
+                put(step % 2 ? BOUGAINVILLEA : BALL, ...spot(c + 1.2));
+            } else if (step % 4 === 0 && stretch < 0.7)
+              put(stretch < 0.35 ? BOUGAINVILLEA : SHRUB, ...spot(c + 0.8));
+            continue;
+          }
+          // Verges lie beyond the pavement.
+          if (free < 5) continue;
+          const [x, z] = spot(half + 4.9);
+          if (!near(x, z)) continue;
+          const gap = kind === 5 ? 8 : 5;
+          if (step % gap === 0) {
+            const roll = hash(x, z);
+            if (roll < (kind === 5 ? 0.18 : 0.34) + green * 0.65) {
+              put(shade, x, z);
+              busy.mark(x, z, PLANTED);
+              budget--;
+            }
+          }
+          // Clipped hedges behind the footpath, broken by entrances.
+          if (
+            kind > 1 &&
+            green > 0.34 &&
+            (nature * 3.7) % 1 < 0.62 &&
+            (step + Math.floor(nature * 50)) % 31 > 4
+          ) {
+            const o = half + (free > 6 ? 6.1 : 4.3);
+            const [u, v] = spot(o);
+            if (busy(u, v) & ~PLANTED) continue;
+            row(12 + side, HEDGE, step, [u, v], turn, 0.86);
+            budget -= 0.5;
+            if (lush && free > 6 && (nature * 5.3) % 1 < 0.35)
+              row(15 + side, FLOWERS, step, spot(half + 5.1), turn, 0.8);
+          }
+        }
+      }
+    }
+  }
+}
+
+/** Villa gardens: palms, shade trees and bougainvillea against the walls. */
+function gardens(arrays: Packed["arrays"], busy: Busy, put: Put) {
+  const { b_n, b_rings, b_s } = arrays;
+  if (!b_n) return;
+  const xy = decodeLines(arrays.b_xy, b_n, 0.1);
+  let at = 0;
+  let ring = 0;
+  for (let k = 0; k < b_rings.length; k++) {
+    const n = b_n[ring];
+    const from = at;
+    for (let r = 0; r < b_rings[k]; r++) at += b_n[ring++];
+    const seed = hash(xy[from * 2], xy[from * 2 + 1]);
+    if (b_s[k] !== 0 || n < 4 || seed > 0.72) continue;
+    for (let t = 0; t < 2; t++) {
+      const roll = hash(seed * 91, t);
+      const i = Math.floor(roll * n);
+      const j = (i + 1) % n;
+      const [ax, az] = [xy[(from + i) * 2], xy[(from + i) * 2 + 1]];
+      const [bx, bz] = [xy[(from + j) * 2], xy[(from + j) * 2 + 1]];
+      const l = Math.hypot(bx - ax, bz - az);
+      if (l < 3) continue;
+      const s = 0.2 + 0.6 * hash(t, seed * 17);
+      const kind = pick(hash(roll, seed), [
+        [0.28, BOUGAINVILLEA],
+        [0.24, PALM],
+        [0.2, TREE],
+        [0.2, SHRUB],
+        [0.08, FLAME],
+      ]);
+      const off = kind === SHRUB || kind === BOUGAINVILLEA ? 2.2 : 4.2;
+      for (const side of [1, -1]) {
+        const x = ax + (bx - ax) * s - ((bz - az) / l) * off * side;
+        const z = az + (bz - az) * s + ((bx - ax) / l) * off * side;
+        if (busy(x, z)) continue;
+        busy.mark(x, z, PLANTED);
+        put(kind, x, z, 0, 0.6 + seed * 0.45);
+        break;
+      }
+    }
+  }
+}
+
+/** Dry bushes in loose groups on open ground. */
+function desert(busy: Busy, put: Put, [ox, oz]: [number, number]) {
+  for (let i = 0; i < 2600; i++) {
+    const x = (hash(i, ox + oz) - 0.5) * TILE;
+    const z = (hash(ox - oz, i) - 0.5) * TILE;
+    const [u, v] = [x + ox, z + oz];
+    const group =
+      Math.sin(u * 0.013 + Math.sin(v * 0.009) * 2) *
+      Math.sin(v * 0.017 + Math.sin(u * 0.011) * 2);
+    if (group < 0.12 || busy(x, z) || busy(x + 9, z) || busy(x - 9, z))
+      continue;
+    if (busy(x, z + 9) || busy(x, z - 9)) continue;
+    put(SCRUB, x, z, 0, 0.55 + hash(x, z) * 0.9);
+  }
+}

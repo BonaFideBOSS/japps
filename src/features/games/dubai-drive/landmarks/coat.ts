@@ -1,0 +1,580 @@
+// One material for every hand-made model that needs more than a single paint.
+// Colour, finish and window pattern travel with the vertices, so a landmark is
+// one or two draw calls whatever it is made of.
+import * as THREE from "three";
+import { mirror } from "../facade";
+import { patch } from "../shaders";
+import type { Point } from "./kit";
+
+/** How a surface answers light; the number travels in the colour's alpha. */
+const KIND = {
+  paint: 0,
+  metal: 1,
+  facade: 2,
+  fabric: 3,
+  lamp: 4,
+  tile: 5,
+  stone: 6,
+  leaf: 7,
+} as const;
+
+export interface Finish {
+  color: number[];
+  tint: number[];
+  grid: number[];
+}
+
+const rgb = (hex: string) => {
+  const v = Number.parseInt(hex.slice(1), 16);
+  return [v >> 16, (v >> 8) & 255, v & 255];
+};
+const plain =
+  (kind: keyof typeof KIND) =>
+  (hex: string, glow = 0): Finish => ({
+    color: [...rgb(hex), KIND[kind]],
+    tint: [...rgb(hex), Math.round(glow * 255)],
+    grid: [0, 0, 0, 0],
+  });
+/** Matt paint, plaster or concrete; `glow` floods it with light at night. */
+export const paint = plain("paint");
+export const metal = plain("metal");
+/** Stretched fabric: lets a little light through and shines at night. */
+export const fabric = plain("fabric");
+/** Light fittings and signs. */
+export const lamp = plain("lamp");
+/** Glazed tiles and domes with fine seams. */
+export const tile = plain("tile");
+export const stone = plain("stone");
+export const leaf = plain("leaf");
+
+/**
+ * Windows between slabs and piers. `pane` and `storey` are metres, `band` and
+ * `pier` the solid shares of each, `depth` how far the glass sits back.
+ */
+export const facade = (
+  wall: string,
+  glass: string,
+  {
+    pane = 3.6,
+    storey = 3.4,
+    band = 0.25,
+    pier = 0.15,
+    depth = 0.3,
+  }: {
+    pane?: number;
+    storey?: number;
+    band?: number;
+    pier?: number;
+    depth?: number;
+  } = {},
+): Finish => ({
+  color: [...rgb(wall), KIND.facade],
+  tint: [...rgb(glass), Math.round(depth * 80)],
+  grid: [pane * 20, storey * 20, band * 255, pier * 255].map(Math.round),
+});
+
+const varyings = /* glsl */ `
+varying vec4 vCoat; varying vec4 vTint; varying vec4 vGrid; varying vec2 vAt; varying vec3 vWorldP; varying vec3 vNormalW; varying float vUp;`;
+
+let shared: THREE.MeshStandardMaterial | null = null;
+export function coat() {
+  shared ??= patch(
+    new THREE.MeshStandardMaterial({ side: THREE.DoubleSide }),
+    "dubai-coat",
+    {
+      vertexHead: `attribute vec4 aCoat; attribute vec4 aTint; attribute vec4 aGrid; attribute vec2 aAt;${varyings}`,
+      vertexMain: `vCoat = aCoat; vTint = aTint; vGrid = aGrid; vAt = aAt; vUp = position.y;
+vNormalW = mat3(modelMatrix) * objectNormal;
+vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
+      fragmentHead: `${varyings}${mirror}`,
+      color: /* glsl */ `
+float kind = floor(vCoat.a * 255. + .5);
+vec3 base = pow(vCoat.rgb, vec3(2.2)), tint = pow(vTint.rgb, vec3(2.2));
+vec3 V = normalize(vWorldP - cameraPosition);
+vec3 N = normalize(vNormalW) * (gl_FrontFacing ? 1. : -1.);
+vec2 fw = max(fwidth(vAt) * .75, vec2(1e-4));
+float px = max(fw.x, fw.y);
+vec4 g1 = noise4(vWorldP.xz * .13 + vWorldP.y * .09), g2 = noise4(vec2(vWorldP.x + vWorldP.z, vWorldP.y * .35) * 1.7);
+gRough = .75;
+// Floodlights stand at the foot, to one side, and fade with height.
+vec3 flood = vec3(1., .94, .85) * uNight * (.2 + .5 * max(dot(N, vec3(.62, -.37, .69)), 0.) + .35 * max(-N.y, 0.))
+  * mix(1., .5, smoothstep(5., 190., vUp)) * (.85 + .3 * g1.r);
+if (kind == 0.) {
+  base *= .86 + .14 * g1.r + .08 * g2.g;
+  gGlow += base * vTint.a * flood;
+} else if (kind == 1.) {
+  base *= .9 + .12 * g1.r;
+  gRough = .38; gMetal = .55;
+  gGlow += base * cityMirror(reflect(V, N), vWorldP) * .4 + base * vTint.a * flood;
+} else if (kind == 2.) {
+  vec2 size = vGrid.xy * 12.75; float band = vGrid.z, pier = vGrid.w, depth = vTint.a * 3.1875;
+  vec2 lo = vec2(pier * .5, band) * size, hi = vec2(1. - pier * .5, 1.) * size;
+  vec3 T = normalize(vec3(N.z, 0., -N.x) + vec3(1e-5, 0., 0.));
+  if (dot(dFdx(vWorldP), T) * dFdx(vAt.x) + dot(dFdy(vWorldP), T) * dFdy(vAt.x) < 0.) T = -T;
+  vec3 Vt = vec3(dot(V, T), V.y, min(dot(V, N), -.05));
+  vec3 Lt = vec3(dot(uSun, T), uSun.y, dot(uSun, N));
+  float near = 1. - smoothstep(.1, .5, px);
+  vec2 p = vAt, w = hi - lo, cell = floor(p / size);
+  float open = stripe((p.x - lo.x) / size.x, w.x / size.x, fw.x / size.x) * stripe((p.y - lo.y) / size.y, w.y / size.y, fw.y / size.y);
+  // Slide along the view ray to the glass at the back of the opening.
+  vec2 q = p - cell * size + Vt.xy * depth / -Vt.z * near;
+  vec2 aa = max(fw, vec2(.012));
+  vec2 in_ = smoothstep(lo - aa, lo + aa, q) * (1. - smoothstep(hi - aa, hi + aa, q));
+  float side = (1. - in_.x * in_.y) * near;
+  vec2 cast_ = Lt.xy * depth / max(Lt.z, .08), s = q + cast_;
+  vec2 sun = smoothstep(lo - .05, lo + .05, s) * (1. - smoothstep(hi - .05, hi + .05, s));
+  vec2 mean = clamp(1. - abs(cast_) / w, 0., 1.);
+  float lit = mix(mean.x * mean.y, sun.x * sun.y, near) * step(0., Lt.z);
+  float mull = stripe(q.x / max(size.x / ceil(size.x / 1.9), .5), .05, fw.x / 1.5) * near;
+  vec3 wall = base * (.86 + .14 * g1.r + .08 * g2.g) * (1. - .18 * smoothstep(1.5, 0., vUp));
+  float h1 = hash12(cell + 3.), h2 = hash12(cell * 1.3 + 9.);
+  vec3 inside = mix(tint * .5, vec3(.3, .275, .23) * .55, step(.68, h1) * near * step(size.y, 6.) * .5) * mix(.5, 1., lit);
+  inside = mix(inside, base * .3, mull);
+  inside = mix(inside, wall * .55, side);
+  base = mix(wall, inside, open);
+  float pane = open * (1. - side) * (1. - mull);
+  vec3 n2 = normalize(N + (T * (h1 - .5) + vec3(0., h2 - .5, 0.)) * .014 * near);
+  float fr = .16 + .84 * pow(1. + min(dot(V, n2), 0.), 5.);
+  vec3 coat_ = mix(vec3(1.), tint / max(max(tint.r, tint.g), max(tint.b, .02)), .5);
+  vec3 R = reflect(V, n2);
+  gGlow += pane * fr * coat_ * cityMirror(R, vWorldP) * mix(.55, 1., lit);
+  gGlow += pane * uSunColor * pow(max(dot(R, uSun), 0.), 700.) * 8. * (1. - uNight);
+  gRough = mix(.75, .35, pane);
+  float on = step(.68, hash12(cell * vec2(1.3, 1.7) + 21.));
+  gGlow += pane * mix(vec3(1., .66, .34), vec3(.9, .93, 1.), step(.8, h2)) * mix(.26, on, near * .7 + .3) * uNight * (.08 + .5 * h1);
+} else if (kind == 3.) {
+  base *= .93 + .07 * g1.r;
+  float seam = stripe(vAt.x / 6., .02, fw.x / 6.);
+  base *= 1. - .16 * seam;
+  gGlow += base * (.06 * uDay + vTint.a * flood);
+} else if (kind == 4.) {
+  gGlow += base * mix(.12 * uDay, 1.5, uNight) * vTint.a;
+} else if (kind == 5.) {
+  float seam = max(stripe(vAt.x / 1.2, .06, fw.x / 1.2), stripe(vAt.y / 1.2, .06, fw.y / 1.2));
+  base *= (.86 + .2 * g1.r) * (1. - .3 * seam);
+  gRough = .4;
+  gGlow += base * (.35 * cityMirror(reflect(V, N), vWorldP) + vTint.a * flood);
+} else if (kind == 6.) {
+  // Coursed stone with darker joints.
+  vec2 q = vAt / vec2(1.2, .6); q.x += .5 * step(.5, fract(q.y * .5));
+  float joint = max(stripe(q.x, .03, fw.x / 1.2), stripe(q.y, .05, fw.y / .6));
+  base *= (.8 + .2 * g1.r + .12 * (hash12(floor(q)) - .5) * smoothstep(.5, .1, px)) * (1. - .25 * joint);
+  base *= .92 + .14 * noise4(vAt * 6.).r;
+  gGlow += base * vTint.a * flood * smoothstep(26., 0., vUp);
+} else {
+  base *= .5 + .8 * noise4(vWorldP.xz * 5. + vWorldP.y * 3.).r;
+  gRough = 1.;
+}
+diffuseColor.rgb = base;`,
+    },
+  );
+  return shared;
+}
+
+interface Piece {
+  position: ArrayLike<number>;
+  normal: ArrayLike<number>;
+  at: ArrayLike<number>;
+  index: ArrayLike<number>;
+  finish: Finish;
+}
+
+export type Vec = [number, number, number];
+
+/** A ring of corners at one height, for `Model.tower`. */
+export interface Storey {
+  y: number;
+  p: Point[];
+}
+
+const area = (ring: Point[]) => {
+  let sum = 0;
+  ring.forEach(([x, z], i) => {
+    const [u, v] = ring[(i + 1) % ring.length];
+    sum += x * v - u * z;
+  });
+  return sum;
+};
+
+/** Collects shapes and bakes them into one mesh, plus one seen only up close. */
+export class Model {
+  private far: Piece[] = [];
+  private close: Piece[] = [];
+  /** Shapes added while this is true vanish beyond `reach` metres. */
+  fine = false;
+  constructor(private reach = 1100) {}
+
+  private push(piece: Piece) {
+    (this.fine ? this.close : this.far).push(piece);
+    return this;
+  }
+
+  /** Any three.js geometry; surface coordinates follow its faces. */
+  add(geometry: THREE.BufferGeometry, finish: Finish) {
+    const p = geometry.getAttribute("position").array;
+    const n = geometry.getAttribute("normal").array;
+    const count = p.length / 3;
+    const at = new Float32Array(count * 2);
+    for (let i = 0; i < count; i++) {
+      const nx = n[i * 3];
+      const nz = n[i * 3 + 2];
+      const x = p[i * 3];
+      const z = p[i * 3 + 2];
+      if (Math.abs(n[i * 3 + 1]) > 0.8) {
+        at[i * 2] = x;
+        at[i * 2 + 1] = z;
+      } else {
+        at[i * 2] = (x * nz - z * nx) / (Math.sqrt(nx * nx + nz * nz) || 1);
+        at[i * 2 + 1] = p[i * 3 + 1];
+      }
+    }
+    const index = geometry.index
+      ? geometry.index.array
+      : Array.from({ length: count }, (_, i) => i);
+    return this.push({ position: p, normal: n, at, index, finish });
+  }
+
+  box([x, y, z]: Vec, [w, h, d]: Vec, finish: Finish, turn = 0, tilt = 0) {
+    return this.add(
+      new THREE.BoxGeometry(w, h, d)
+        .translate(0, h / 2, 0)
+        .rotateX(tilt)
+        .rotateY(turn)
+        .translate(x, y, z),
+      finish,
+    );
+  }
+
+  /** Round bar through points, thinning from r0 to r1. */
+  bar(points: Vec[], r0: number, finish: Finish, sides = 6, r1 = r0) {
+    const up = new THREE.Vector3(0, 1, 0);
+    for (let i = 1; i < points.length; i++) {
+      const a = new THREE.Vector3(...points[i - 1]);
+      const b = new THREE.Vector3(...points[i]);
+      const d = b.clone().sub(a);
+      const t = (k: number) => r0 + ((r1 - r0) * k) / (points.length - 1);
+      const g = new THREE.CylinderGeometry(
+        t(i),
+        t(i - 1),
+        d.length() + (points.length > 2 ? r0 * 0.3 : 0),
+        sides,
+        1,
+      );
+      g.applyQuaternion(
+        new THREE.Quaternion().setFromUnitVectors(up, d.normalize()),
+      );
+      const m = a.add(b).multiplyScalar(0.5);
+      this.add(g.translate(m.x, m.y, m.z), finish);
+    }
+    return this;
+  }
+
+  /** A smooth sheet; `at` maps the unit square to space. `size` in metres. */
+  sheet(
+    cols: number,
+    rows: number,
+    at: (u: number, v: number) => Vec,
+    finish: Finish,
+    size?: [number, number],
+  ) {
+    const n = (cols + 1) * (rows + 1);
+    const position = new Float32Array(n * 3);
+    const uv = new Float32Array(n * 2);
+    const index: number[] = [];
+    for (let j = 0; j <= rows; j++)
+      for (let i = 0; i <= cols; i++) {
+        const k = j * (cols + 1) + i;
+        const q = at(i / cols, j / rows);
+        position.set(q, k * 3);
+        if (size) uv.set([(i / cols) * size[0], (j / rows) * size[1]], k * 2);
+        else {
+          const l = i ? (k - 1) * 3 : -1;
+          uv[k * 2] =
+            l < 0
+              ? 0
+              : uv[k * 2 - 2] +
+                Math.hypot(q[0] - position[l], q[2] - position[l + 2]);
+          uv[k * 2 + 1] = q[1];
+        }
+        if (i < cols && j < rows)
+          index.push(k, k + 1, k + cols + 2, k, k + cols + 2, k + cols + 1);
+      }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(position, 3));
+    g.setIndex(index);
+    g.computeVertexNormals();
+    return this.push({
+      position,
+      normal: g.getAttribute("normal").array,
+      at: uv,
+      index,
+      finish,
+    });
+  }
+
+  /** Walls through a stack of rings with equal corner counts, and a lid. */
+  tower(storeys: Storey[], wall: Finish, lid: Finish | null) {
+    const position: number[] = [];
+    const normal: number[] = [];
+    const at: number[] = [];
+    const index: number[] = [];
+    const turn = area(storeys[0].p) > 0 ? 1 : -1;
+    const n = storeys[0].p.length;
+    let along = 0;
+    const base = storeys[0].p;
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const l = Math.hypot(base[j][0] - base[i][0], base[j][1] - base[i][1]);
+      storeys.forEach((s, k) => {
+        const q = position.length / 3;
+        for (const [c, u] of [
+          [i, along],
+          [j, along + l],
+        ]) {
+          const [a, b, d] = [s.p[(c + n - 1) % n], s.p[c], s.p[(c + 1) % n]];
+          const e = [b[0] - a[0], b[1] - a[1], d[0] - b[0], d[1] - b[1]];
+          const la = Math.hypot(e[0], e[1]) || 1;
+          const lb = Math.hypot(e[2], e[3]) || 1;
+          const soft = (e[0] * e[2] + e[1] * e[3]) / la / lb > 0.85;
+          const f = c === i ? [e[2] / lb, e[3] / lb] : [e[0] / la, e[1] / la];
+          const x = soft ? e[1] / la + e[3] / lb : f[1];
+          const z = soft ? -(e[0] / la + e[2] / lb) : -f[0];
+          const m = (Math.hypot(x, z) || 1) * turn;
+          position.push(b[0], s.y, b[1]);
+          normal.push(x / m, 0, z / m);
+          at.push(u, s.y);
+        }
+        if (k && turn > 0) index.push(q - 2, q + 1, q - 1, q - 2, q, q + 1);
+        else if (k) index.push(q - 2, q - 1, q + 1, q - 2, q + 1, q);
+      });
+      along += l;
+    }
+    this.push({ position, normal, at, index, finish: wall });
+    if (lid) this.plate(storeys[storeys.length - 1], lid);
+    return this;
+  }
+
+  /** A flat lid over a ring. */
+  plate({ y, p }: Storey, finish: Finish) {
+    const t = THREE.ShapeUtils.triangulateShape(
+      p.map(([x, z]) => new THREE.Vector2(x, z)),
+      [],
+    ).map(([a, b, c]) =>
+      (p[b][0] - p[a][0]) * (p[c][1] - p[a][1]) >
+      (p[b][1] - p[a][1]) * (p[c][0] - p[a][0])
+        ? [a, c, b]
+        : [a, b, c],
+    );
+    return this.push({
+      position: p.flatMap(([x, z]) => [x, y, z]),
+      normal: p.flatMap(() => [0, 1, 0]),
+      at: p.flat(),
+      index: t.flat(),
+      finish,
+    });
+  }
+
+  /** Straight walls, a flat roof and a parapet. */
+  solid(p: Point[], y0: number, y1: number, wall: Finish, lid: Finish) {
+    return this.tower(
+      [
+        { y: y0, p },
+        { y: y1, p },
+      ],
+      wall,
+      lid,
+    );
+  }
+
+  /** Repeat everything `build` adds at another place, turned about y. */
+  at(x: number, y: number, z: number, turn: number, build: () => void) {
+    const from = [this.far.length, this.close.length];
+    build();
+    const [c, s] = [Math.cos(turn), Math.sin(turn)];
+    for (const piece of [
+      ...this.far.slice(from[0]),
+      ...this.close.slice(from[1]),
+    ]) {
+      const p = Float32Array.from(piece.position);
+      const n = Float32Array.from(piece.normal);
+      for (let i = 0; i < p.length; i += 3) {
+        const px = p[i];
+        const pz = p[i + 2];
+        const nx = n[i];
+        const nz = n[i + 2];
+        p[i] = x + px * c + pz * s;
+        p[i + 1] += y;
+        p[i + 2] = z - px * s + pz * c;
+        n[i] = nx * c + nz * s;
+        n[i + 2] = nz * c - nx * s;
+      }
+      piece.position = p;
+      piece.normal = n;
+    }
+    return this;
+  }
+
+  build() {
+    const group = new THREE.Group();
+    if (this.far.length) group.add(bake(this.far));
+    if (this.close.length) {
+      const lod = new THREE.LOD();
+      lod.addLevel(bake(this.close), 0);
+      lod.addLevel(new THREE.Object3D(), this.reach);
+      group.add(lod);
+    }
+    return group;
+  }
+}
+
+function bake(pieces: Piece[]) {
+  let [vertices, corners] = [0, 0];
+  for (const q of pieces) {
+    vertices += q.position.length / 3;
+    corners += q.index.length;
+  }
+  const position = new Float32Array(vertices * 3);
+  const normal = new Int8Array(vertices * 4);
+  const at = new Float32Array(vertices * 2);
+  const bytes = [0, 1, 2].map(() => new Uint8Array(vertices * 4));
+  const index = new Uint32Array(corners);
+  let [v, c] = [0, 0];
+  for (const { position: p, normal: n, at: a, index: t, finish } of pieces) {
+    const count = p.length / 3;
+    position.set(p, v * 3);
+    at.set(a, v * 2);
+    const { color, tint, grid } = finish;
+    // Written one by one: small arrays here cost half of the loading time.
+    for (let i = 0, o = v * 4; i < count; i++) {
+      normal[o] = n[i * 3] * 127;
+      normal[o + 1] = n[i * 3 + 1] * 127;
+      normal[o + 2] = n[i * 3 + 2] * 127;
+      for (let k = 0; k < 4; k++, o++) {
+        bytes[0][o] = color[k];
+        bytes[1][o] = tint[k];
+        bytes[2][o] = grid[k];
+      }
+    }
+    for (let i = 0; i < t.length; i++) index[c + i] = t[i] + v;
+    v += count;
+    c += t.length;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(position, 3));
+  g.setAttribute("normal", new THREE.BufferAttribute(normal, 4, true));
+  g.setAttribute("aAt", new THREE.BufferAttribute(at, 2));
+  g.setAttribute("aCoat", new THREE.BufferAttribute(bytes[0], 4, true));
+  g.setAttribute("aTint", new THREE.BufferAttribute(bytes[1], 4, true));
+  g.setAttribute("aGrid", new THREE.BufferAttribute(bytes[2], 4, true));
+  g.setIndex(new THREE.BufferAttribute(index, 1));
+  return new THREE.Mesh(g, coat());
+}
+
+/** Corner points of an oval, or of a rounder box as `power` grows past 2. */
+export function oval(a: number, b = a, n = 32, turn = 0, power = 2): Point[] {
+  const [c, s] = [Math.cos(turn), Math.sin(turn)];
+  return Array.from({ length: n }, (_, i) => {
+    const t = ((i + 0.5) / n) * Math.PI * 2;
+    const [u, v] = [Math.cos(t), Math.sin(t)];
+    const x = a * Math.sign(u) * Math.abs(u) ** (2 / power);
+    const z = b * Math.sign(v) * Math.abs(v) ** (2 / power);
+    return [x * c + z * s, z * c - x * s];
+  });
+}
+
+export function rect(w: number, d: number, turn = 0): Point[] {
+  const [c, s] = [Math.cos(turn), Math.sin(turn)];
+  return [
+    [-w / 2, -d / 2],
+    [w / 2, -d / 2],
+    [w / 2, d / 2],
+    [-w / 2, d / 2],
+  ].map(([x, z]): Point => [x * c + z * s, z * c - x * s]);
+}
+
+/** Move every side of a ring outwards by `d` metres. */
+export function grow(p: Point[], d: number): Point[] {
+  const side = area(p) > 0 ? 1 : -1;
+  return p.map((b, i) => {
+    const a = p[(i + p.length - 1) % p.length];
+    const c = p[(i + 1) % p.length];
+    const la = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const lb = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1;
+    const n = [(b[1] - a[1]) / la, (a[0] - b[0]) / la];
+    const m = [(c[1] - b[1]) / lb, (b[0] - c[0]) / lb];
+    const k = (d * side) / Math.max(1 + n[0] * m[0] + n[1] * m[1], 0.5);
+    return [b[0] + (n[0] + m[0]) * k, b[1] + (n[1] + m[1]) * k];
+  });
+}
+
+/** Projecting floor edges at the given heights. */
+export function ledges(
+  model: Model,
+  ringAt: (y: number) => Point[],
+  heights: number[],
+  out: number,
+  thick: number,
+  finish: Finish,
+) {
+  for (const y of heights) {
+    const inner = ringAt(y);
+    const outer = grow(inner, out);
+    model.tower(
+      [
+        { y: y, p: inner },
+        { y: y + 0.001, p: outer },
+        { y: y + thick, p: outer },
+        { y: y + thick + 0.001, p: inner },
+      ],
+      finish,
+      null,
+    );
+  }
+}
+
+/** Every `step` metres from `from` up to `to`. */
+export const every = (from: number, to: number, step: number) =>
+  Array.from(
+    { length: Math.max(Math.floor((to - from) / step) + 1, 0) },
+    (_, i) => from + i * step,
+  );
+
+/** A surface of revolution: [radius, height] pairs from bottom to top. */
+export function turned(
+  model: Model,
+  [x, y, z]: Vec,
+  profile: Point[],
+  finish: Finish,
+  sides = 24,
+) {
+  let along = 0;
+  const run = profile.map(([r, h], i) => {
+    if (i) along += Math.hypot(r - profile[i - 1][0], h - profile[i - 1][1]);
+    return along;
+  });
+  const wide = Math.max(...profile.map(([r]) => r));
+  model.sheet(
+    sides,
+    profile.length - 1,
+    (u, v) => {
+      const [r, h] = profile[Math.round(v * (profile.length - 1))];
+      const a = -u * Math.PI * 2;
+      return [x + Math.cos(a) * r, y + h, z + Math.sin(a) * r];
+    },
+    finish,
+    [wide * 6.283, run[run.length - 1]],
+  );
+}
+
+/** Profile of a dome of radius r: 0.5 is a hemisphere, more is onion-like. */
+export const dome = (r: number, h: number, steps = 8, bulge = 0): Point[] =>
+  Array.from({ length: steps + 1 }, (_, i) => {
+    const t = (i / steps) * (Math.PI / 2);
+    return [
+      Math.max(
+        r * (Math.cos(t) + bulge * Math.sin(t * 2) * (1 - i / steps)),
+        0,
+      ),
+      h * Math.sin(t) ** (1 + bulge),
+    ];
+  });

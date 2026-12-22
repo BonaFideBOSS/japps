@@ -1,0 +1,1958 @@
+{
+  "area": "Dubai Marina, JBR, Bluewaters, Dubai Harbour and JLT",
+  "buildings": [
+    {
+      "id": "bdebb008",
+      "name": "Marina First",
+      "floors": 9,
+      "height": 33,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfe1e2",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "seen from the street by a resident",
+      "front": {
+        "from": [25.0700833, 55.1270098],
+        "to": [25.0700248, 55.1272348],
+        "boards": [
+          [4.6, 5.6, 5, "Pink Pearl"],
+          [11.8, 4, 0, "MARINA 1"],
+          [16.6, 4.6, 5, "Hair Cut"],
+          [21.3, 4, 8, "Collinear"]
+        ]
+      }
+    },
+    {
+      "id": "d16f17f6",
+      "name": "Sadaf 1 & 2",
+      "floors": 46,
+      "height": 151,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "cea203ae",
+      "name": "Sadaf 4",
+      "floors": 54,
+      "height": 177,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "e40f5d06",
+      "name": "Sadaf 5",
+      "floors": 37,
+      "height": 123,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "932e317f",
+      "name": "Rimal 1",
+      "floors": 46,
+      "height": 151,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "e2c31ef8",
+      "name": "Rimal 5",
+      "floors": 39,
+      "height": 130,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "d0172493",
+      "name": "Bahar 1",
+      "floors": 52,
+      "height": 171,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "93e51a76",
+      "name": "Bahar 5",
+      "floors": 48,
+      "height": 158,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "aacbfb32",
+      "name": "Murjan 1",
+      "floors": 46,
+      "height": 151,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "9e702784",
+      "name": "Murjan 4",
+      "floors": 33,
+      "height": 111,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "06bd20d4",
+      "name": "Murjan 5",
+      "floors": 40,
+      "height": 133,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "92e6b628",
+      "name": "Murjan 6",
+      "floors": 40,
+      "height": 133,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "16a57d22",
+      "name": "Amwaj 4",
+      "floors": 41,
+      "height": 136,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "c951d585",
+      "name": "Shams 1",
+      "floors": 42,
+      "height": 139,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "ebc1dfcb",
+      "name": "Amwaj Rotana (Amwaj 2)",
+      "floors": 23,
+      "height": 88,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "5b4ac65a",
+      "name": "Sadaf 6 & 7",
+      "floors": 46,
+      "height": 152,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "d4677297",
+      "name": "Sadaf 8",
+      "floors": 46,
+      "height": 152,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "98a9ec33",
+      "name": "Rimal 2",
+      "floors": 38,
+      "height": 127,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "d2d3e44f",
+      "name": "Rimal 3",
+      "floors": 40,
+      "height": 133,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "4bcb5d65",
+      "name": "Rimal 4",
+      "floors": 36,
+      "height": 120,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "71bd1ef8",
+      "name": "Rimal 6",
+      "floors": 36,
+      "height": 120,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "322dca78",
+      "name": "Bahar 2",
+      "floors": 34,
+      "height": 114,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "56334c1e",
+      "name": "Bahar 4",
+      "floors": 31,
+      "height": 104,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "14d56406",
+      "name": "Murjan 2",
+      "floors": 27,
+      "height": 91,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "3c9be828",
+      "name": "Murjan 3",
+      "floors": 26,
+      "height": 88,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "38d300d8",
+      "name": "Amwaj 3",
+      "floors": 33,
+      "height": 111,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "eac94c9a",
+      "name": "Amwaj 5",
+      "floors": 22,
+      "height": 75,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "42f6a8b3",
+      "name": "Amwaj 1",
+      "floors": 24,
+      "height": 82,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs"
+    },
+    {
+      "id": "148e518f",
+      "name": "Sadaf 3 (Movenpick Hotel)",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "974f249c",
+      "name": "Bahar 6",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "c99837bd",
+      "name": "Shams 2",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "814441a4",
+      "name": "Hilton Dubai The Walk",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "165b521a",
+      "name": "Sheraton The Walk",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "c8d98180",
+      "name": "Ramada JBR (Shams)",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "88bf159e",
+      "name": "Shams 4",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "a6dbfbab",
+      "name": "JA Ocean View Hotel",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "ac85ae70",
+      "name": "Bahar podium, The Walk JBR",
+      "floors": 3,
+      "height": 13,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "shops at street level under a raised plaza (ULI case study); height estimated"
+    },
+    {
+      "id": "19a10199",
+      "name": "Sadaf podium, The Walk JBR",
+      "floors": 3,
+      "height": 13,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "shops at street level under a raised plaza (ULI case study); height estimated"
+    },
+    {
+      "id": "dfc4f470",
+      "name": "Rimal podium, The Walk JBR",
+      "floors": 3,
+      "height": 13,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "shops at street level under a raised plaza (ULI case study); height estimated"
+    },
+    {
+      "id": "f2b1bd8c",
+      "name": "Amwaj podium, The Walk JBR",
+      "floors": 3,
+      "height": 13,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "shops at street level under a raised plaza (ULI case study); height estimated"
+    },
+    {
+      "id": "a6be8f59",
+      "name": "Shams podium, The Walk JBR",
+      "floors": 3,
+      "height": 13,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "shops at street level under a raised plaza (ULI case study); height estimated"
+    },
+    {
+      "id": "1963aae7",
+      "name": "Murjan podium, The Walk JBR",
+      "floors": 3,
+      "height": 13,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "shops at street level under a raised plaza (ULI case study); height estimated"
+    },
+    {
+      "id": "e91fd81b",
+      "name": "Shams 3 and 4 podium, The Walk JBR",
+      "floors": 3,
+      "height": 13,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#d9c3a0",
+      "trim": "#f2f0ea",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "shops at street level under a raised plaza (ULI case study); height estimated"
+    },
+    {
+      "id": "2667b669",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "99c23554",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "d12098d9",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "f5cbfdfb",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "f46cd3e9",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "b5f8ecd5",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "97c12ca4",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "4dd03047",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "3f657f9a",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "ef49ae11",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "66f30a5f",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "1d27ea59",
+      "name": "The Beach, JBR",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "a148031a",
+      "name": "Bla Bla",
+      "height": 9,
+      "style": "commercial",
+      "source": "beach club; height estimated"
+    },
+    {
+      "id": "d55ef1f4",
+      "name": "The Ritz-Carlton Dubai",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d8b48a",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "d6b277e7",
+      "name": "1/JBR",
+      "floors": 53,
+      "height": 220,
+      "style": "glass",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "skyscrapercenter.com (CTBUH); glass curtain wall with balconies (architect's page, developer's brochure)"
+    },
+    {
+      "id": "2bbb9f6f",
+      "name": "FIVE Luxe JBR",
+      "floors": 56,
+      "height": 259,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "sign": "FIVE",
+      "source": "skyscrapercenter.com (CTBUH); glass and steel curtain wall (property portals)"
+    },
+    {
+      "id": "759b2734",
+      "name": "Al Fattan Marine Towers (Oasis Beach Tower)",
+      "floors": 51,
+      "height": 245,
+      "source": "structurae.net"
+    },
+    {
+      "id": "bf6a7d8c",
+      "name": "Al Fattan Crystal Tower A",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "2dc4d604",
+      "name": "Al Fattan Crystal Tower B",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "f2393ed5",
+      "name": "La Vie",
+      "floors": 36,
+      "source": "woodsbagot.com"
+    },
+    {
+      "id": "26769779",
+      "name": "Marina 101",
+      "floors": 101,
+      "height": 425,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "spire",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "3717d805",
+      "name": "Princess Tower",
+      "floors": 101,
+      "height": 413,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#cdbb9f",
+      "glass": "blue",
+      "crown": "dome",
+      "source": "Wikipedia list of tallest buildings in Dubai; appearance recalled from photographs"
+    },
+    {
+      "id": "78c98e6d",
+      "name": "23 Marina",
+      "floors": 89,
+      "height": 392,
+      "style": "apartment",
+      "look": "strips",
+      "wall": "#e6e8e8",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "spire",
+      "source": "392 m, white cladding with blue glass (skyscraper.org, Wikipedia); appearance recalled from photographs"
+    },
+    {
+      "id": "84090dac",
+      "name": "Elite Residence",
+      "floors": 87,
+      "height": 380,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d6c9b2",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "Property Finder, Gulf News; appearance recalled from photographs"
+    },
+    {
+      "id": "4674530c",
+      "name": "The Torch",
+      "style": "apartment",
+      "wall": "#c8ccce",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "a13b5a2e",
+      "name": "DAMAC Heights",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e8eaea",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "00a17979",
+      "name": "Ocean Heights",
+      "floors": 83,
+      "height": 310,
+      "style": "glass",
+      "look": "ribbon",
+      "wall": "#b9c4cb",
+      "glass": "blue",
+      "crown": "slope",
+      "source": "Wikipedia list of tallest buildings in Dubai; appearance recalled from photographs"
+    },
+    {
+      "id": "5d517af9",
+      "name": "Marina Pinnacle",
+      "floors": 73,
+      "height": 280,
+      "style": "apartment",
+      "source": "Wikipedia list of tallest buildings in Dubai"
+    },
+    {
+      "id": "e9888ba4",
+      "name": "Sulafa Tower",
+      "floors": 76,
+      "height": 288,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "2204e002",
+      "name": "Emirates Crown",
+      "style": "apartment",
+      "wall": "#d8ccb8",
+      "glass": "blue",
+      "crown": "spire",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "d330e59f",
+      "name": "Dubai Marriott Harbour Hotel & Suites",
+      "style": "apartment",
+      "wall": "#d2bf9f",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "635e4549",
+      "name": "Marina Heights",
+      "floors": 55,
+      "height": 208,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "e80ef47b",
+      "name": "Le Reve",
+      "floors": 50,
+      "height": 210,
+      "style": "apartment",
+      "glass": "blue",
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "ced6990c",
+      "name": "Ciel Dubai Marina",
+      "floors": 82,
+      "height": 377,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "frame",
+      "source": "mapped height and floors; appearance recalled from photographs"
+    },
+    {
+      "id": "f0c501a8",
+      "name": "Marina Gate 1",
+      "floors": 52,
+      "height": 206,
+      "style": "glass",
+      "look": "fins",
+      "glass": "blue",
+      "source": "skyscrapercenter.com (CTBUH); glass front with strong vertical lines (Aedas, luxhabitat.ae)"
+    },
+    {
+      "id": "9b9f32d6",
+      "name": "Marina Gate 2",
+      "floors": 64,
+      "height": 256,
+      "style": "glass",
+      "look": "fins",
+      "glass": "blue",
+      "source": "bhomes.com; glass front with strong vertical lines (luxhabitat.ae)"
+    },
+    {
+      "id": "8f157bee",
+      "name": "Jumeirah Living Marina Gate",
+      "floors": 56,
+      "height": 224,
+      "style": "glass",
+      "look": "fins",
+      "glass": "blue",
+      "source": "skyscrapercenter.com (CTBUH); glass front with strong vertical lines (luxhabitat.ae)"
+    },
+    {
+      "id": "b91768c1",
+      "name": "Grosvenor House",
+      "style": "glass",
+      "look": "grid",
+      "wall": "#d6dadd",
+      "glass": "blue",
+      "sign": "GROSVENOR HOUSE",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "dcff1f35",
+      "name": "Grosvenor House",
+      "style": "glass",
+      "look": "grid",
+      "wall": "#d6dadd",
+      "glass": "blue",
+      "sign": "GROSVENOR HOUSE",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "1884b036",
+      "name": "The Residences, Al Habtoor Grand",
+      "floors": 50,
+      "height": 253,
+      "source": "50 levels (Khaleej Times); 253 m (Property Finder); still being built, delivery early 2027"
+    },
+    {
+      "id": "a815bb3b",
+      "name": "Marina Shores",
+      "floors": 53,
+      "height": 182,
+      "style": "apartment",
+      "source": "53 floors, completion December 2026 (Emaar); metres from the floors"
+    },
+    {
+      "id": "31383d09",
+      "name": "LIV Lux",
+      "floors": 48,
+      "height": 164,
+      "source": "skyscrapercenter.com (CTBUH) estimate"
+    },
+    {
+      "id": "5b218c92",
+      "name": "Stella Maris",
+      "floors": 54,
+      "height": 209,
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "a6a8a2f6",
+      "name": "Vida Dubai Marina & Yacht Club",
+      "floors": 57,
+      "height": 230,
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "729d41f4",
+      "name": "No.9",
+      "floors": 36,
+      "height": 123,
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "b6c9356d",
+      "name": "52|42 Tower 1",
+      "floors": 52,
+      "height": 198,
+      "source": "listed as Fifty Two, Dubai Marina, in a copy of Wikipedia's list; the map has the same figures"
+    },
+    {
+      "id": "5dd70f2f",
+      "name": "Silverene Tower A",
+      "floors": 35,
+      "height": 153,
+      "style": "apartment",
+      "wall": "#dfe1e1",
+      "glass": "blue",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "f02652e8",
+      "name": "Silverene Tower B",
+      "floors": 26,
+      "height": 121,
+      "style": "apartment",
+      "wall": "#dfe1e1",
+      "glass": "blue",
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+    },
+    {
+      "id": "5ae7731f",
+      "name": "JW Marriott Hotel Marina (built as The Address Dubai Marina)",
+      "floors": 44,
+      "height": 123,
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "be1e6193",
+      "name": "InterContinental Dubai Marina",
+      "floors": 41,
+      "height": 163,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "skyscrapercenter.com (CTBUH) (Bay Central 3); appearance recalled from photographs"
+    },
+    {
+      "id": "5c0271d1",
+      "name": "Bay Central",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "8904a907",
+      "name": "Bay Central West",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "208809e4",
+      "name": "Marina Plaza",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "28 office floors, glass front (Bayut, Engel & Voelkers)"
+    },
+    {
+      "id": "31bafad6",
+      "name": "Marina Plaza podium",
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "source": "parking and shops under the office tower; height estimated"
+    },
+    {
+      "id": "e82cff37",
+      "name": "Pier 7",
+      "floors": 7,
+      "height": 27,
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "clear",
+      "crown": "flat",
+      "sign": "PIER 7",
+      "source": "seven storeys of restaurants; appearance recalled from photographs"
+    },
+    {
+      "id": "7e2278bc",
+      "name": "Dubai Marina Mall",
+      "style": "mall",
+      "wall": "#e2dccf",
+      "sign": "DUBAI MARINA MALL",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "6326b361",
+      "name": "Marina Quays West",
+      "floors": 41,
+      "height": 140,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (CTBUH) estimate"
+    },
+    {
+      "id": "bb728d49",
+      "name": "Marina Quays North",
+      "floors": 11,
+      "height": 40,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "00009dc9",
+      "name": "Marina Quays East",
+      "floors": 11,
+      "height": 40,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "5825400a",
+      "name": "The Attessa",
+      "floors": 35,
+      "height": 117,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "8d3d56fd",
+      "name": "The Paloma",
+      "floors": 39,
+      "height": 130,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "89462979",
+      "name": "The Shemara",
+      "floors": 36,
+      "height": 120,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "7ea4b5d6",
+      "name": "The Aurora",
+      "floors": 23,
+      "height": 79,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "11e5bc50",
+      "name": "The Beauport",
+      "floors": 24,
+      "height": 82,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "f8a5e04d",
+      "name": "The Delphine",
+      "floors": 28,
+      "height": 95,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "33d82a70",
+      "name": "Fairfield Tower, Park Island",
+      "floors": 35,
+      "height": 117,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "228fb0d7",
+      "name": "Bonaire Tower, Park Island",
+      "floors": 35,
+      "height": 117,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "70450b9e",
+      "name": "Sanibel Tower, Park Island",
+      "floors": 28,
+      "height": 95,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "f5c7c65e",
+      "name": "Blakely Tower, Park Island",
+      "floors": 28,
+      "height": 95,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "9debef33",
+      "name": "DEC Tower 1",
+      "floors": 26,
+      "height": 88,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "e58acc47",
+      "name": "DEC Tower 2",
+      "floors": 21,
+      "height": 72,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "a4639cfe",
+      "name": "Manchester Tower",
+      "floors": 30,
+      "height": 101,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "ff718dc6",
+      "name": "The Zen",
+      "floors": 19,
+      "height": 66,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "17059167",
+      "name": "Zumurud Tower",
+      "floors": 31,
+      "height": 104,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "a4c68b2f",
+      "name": "The Waves 1",
+      "floors": 27,
+      "height": 91,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "74086c20",
+      "name": "Marina Wharf 2",
+      "floors": 29,
+      "height": 98,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "c0a65801",
+      "name": "Marina Wharf 1",
+      "floors": 29,
+      "height": 98,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "40ebb6f7",
+      "name": "Sparkle Tower A",
+      "floors": 30,
+      "height": 101,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "8c68d45a",
+      "name": "Sparkle Tower B",
+      "floors": 15,
+      "height": 53,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "fc8d475b",
+      "name": "The Cascades",
+      "floors": 17,
+      "height": 59,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "5ca3eb1f",
+      "name": "Marina Residence",
+      "floors": 17,
+      "height": 59,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "aabac746",
+      "name": "Marina Diamond 2",
+      "floors": 15,
+      "height": 53,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "e0f74a44",
+      "name": "Marina Diamond 1",
+      "floors": 15,
+      "height": 53,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "e9198cab",
+      "name": "Marina Diamond 3",
+      "floors": 15,
+      "height": 53,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "c6d2a2e6",
+      "name": "Marina Diamond 4",
+      "floors": 20,
+      "height": 69,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "7d4eb2e4",
+      "name": "Marina Diamond 6",
+      "floors": 20,
+      "height": 69,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "01509dff",
+      "name": "Marina View Tower 1",
+      "floors": 24,
+      "height": 82,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "04e09c04",
+      "name": "Marina View Tower 2",
+      "floors": 12,
+      "height": 43,
+      "style": "apartment",
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+    },
+    {
+      "id": "0f18591a",
+      "name": "Al Mass Tower, Dubai Marina Towers",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd4c3",
+      "glass": "blue",
+      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs"
+    },
+    {
+      "id": "67dafea4",
+      "name": "Al Mesk Tower, Dubai Marina Towers",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd4c3",
+      "glass": "blue",
+      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs"
+    },
+    {
+      "id": "02d4266a",
+      "name": "Al Murjan Tower, Dubai Marina Towers",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd4c3",
+      "glass": "blue",
+      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs"
+    },
+    {
+      "id": "eeb27996",
+      "name": "Al Yass Tower, Dubai Marina Towers",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd4c3",
+      "glass": "blue",
+      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs"
+    },
+    {
+      "id": "d8306072",
+      "name": "Fairooz Tower, Dubai Marina Towers",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd4c3",
+      "glass": "blue",
+      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs"
+    },
+    {
+      "id": "36b18967",
+      "name": "Anbar Tower, Dubai Marina Towers",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd4c3",
+      "glass": "blue",
+      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs"
+    },
+    {
+      "id": "468407a5",
+      "name": "Marinascape Mall podium",
+      "height": 20,
+      "style": "commercial",
+      "source": "shops and parking under the Avant and Oceanic towers; height estimated"
+    },
+    {
+      "id": "abbd95aa",
+      "name": "Al Marsa Fire Station",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "source": "a low fire station; height estimated"
+    },
+    {
+      "id": "086f4c01",
+      "name": "Sheikh Rashid bin Mohammed Mosque",
+      "height": 16,
+      "style": "mosque",
+      "source": "a mosque; height estimated"
+    },
+    {
+      "id": "8d91803f",
+      "name": "The Westin Dubai Mina Seyahi",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2d3b6",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "2d08c9fb",
+      "name": "DAMAC Bay by Cavalli",
+      "floors": 42,
+      "height": 200,
+      "source": "three equal 200 m towers of 42 storeys (skyscrapercenter.com, Zawya)"
+    },
+    {
+      "id": "af9a48c0",
+      "name": "DAMAC Bay by Cavalli",
+      "floors": 42,
+      "height": 200,
+      "source": "three equal 200 m towers of 42 storeys (skyscrapercenter.com, Zawya)"
+    },
+    {
+      "id": "fce3c15f",
+      "name": "DAMAC Bay by Cavalli",
+      "floors": 42,
+      "height": 200,
+      "source": "three equal 200 m towers of 42 storeys (skyscrapercenter.com, Zawya)"
+    },
+    {
+      "id": "90382539",
+      "name": "Grand Bleu Tower 1",
+      "height": 198,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "56b68ed3",
+      "name": "Grand Bleu Tower 2",
+      "height": 138,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "06933c47",
+      "name": "Palace Beach Residence, tall tower",
+      "height": 164,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "82882ef8",
+      "name": "Palace Beach Residence, low tower",
+      "floors": 30,
+      "height": 118,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "fa11792f",
+      "name": "Beach Isle Tower 1",
+      "floors": 30,
+      "height": 112,
+      "style": "apartment",
+      "source": "floors as mapped; metres from the floors at 3.75 m each, about what CTBUH gives for Palace Beach Residence next door"
+    },
+    {
+      "id": "4fbc9800",
+      "name": "Beach Isle Tower 2",
+      "floors": 23,
+      "height": 86,
+      "style": "apartment",
+      "source": "floors as mapped; metres from the floors at 3.75 m each, about what CTBUH gives for Palace Beach Residence next door"
+    },
+    {
+      "id": "09011b43",
+      "name": "Beach Mansion Tower 2",
+      "floors": 44,
+      "height": 165,
+      "style": "apartment",
+      "source": "floors as mapped; metres from the floors at 3.75 m each, about what CTBUH gives for Palace Beach Residence next door"
+    },
+    {
+      "id": "f5aec93e",
+      "name": "Address The Bay",
+      "floors": 35,
+      "height": 131,
+      "style": "apartment",
+      "source": "floors as mapped; metres from the floors at 3.75 m each, about what CTBUH gives for Palace Beach Residence next door",
+      "base": 0
+    },
+    {
+      "id": "8b358104",
+      "name": "Marina Vista",
+      "style": "apartment",
+      "source": "apartments (Emaar)"
+    },
+    {
+      "id": "14933bda",
+      "name": "Beach Vista",
+      "style": "apartment",
+      "source": "apartments (Emaar)"
+    },
+    {
+      "id": "9c2e6729",
+      "name": "Sunrise Bay",
+      "style": "apartment",
+      "source": "apartments (Emaar)"
+    },
+    {
+      "id": "6bcb3c6c",
+      "name": "Bluewaters Residences 1",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e5e0d5",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "1cba399f",
+      "name": "Bluewaters Residences 2",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e5e0d5",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "5d37d6dd",
+      "name": "Bluewaters Residences 3",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e5e0d5",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "18536845",
+      "name": "Bluewaters Residences 4",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e5e0d5",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "91705457",
+      "name": "Bluewaters Residences 5",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e5e0d5",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "71f475e0",
+      "name": "Bluewaters Residences 6",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e5e0d5",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "20486b68",
+      "name": "Bluewaters Residences 7",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e5e0d5",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "b4b7aa43",
+      "name": "Bluewaters Residences 8",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e5e0d5",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "37dc753a",
+      "name": "Bluewaters Residences 9",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e5e0d5",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "d18f1095",
+      "name": "Bluewaters Residences 10",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e5e0d5",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "2a438540",
+      "name": "Caesars Palace Bluewaters",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e8e3d9",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "83d33ec8",
+      "name": "Caesars Resort Bluewaters",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e8e3d9",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "5ddac879",
+      "name": "Al Tasamuh Mosque",
+      "height": 14,
+      "style": "mosque",
+      "source": "a mosque, not a nine-storey block; height estimated"
+    },
+    {
+      "id": "c1421988",
+      "name": "Almas Tower",
+      "floors": 68,
+      "height": 360,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "spire",
+      "source": "Wikipedia list of tallest buildings in Dubai; appearance recalled from photographs"
+    },
+    {
+      "id": "da124449",
+      "name": "Mazaya Business Avenue AA1",
+      "floors": 45,
+      "height": 180,
+      "source": "Wikipedia; offices"
+    },
+    {
+      "id": "3149e347",
+      "name": "Mazaya Business Avenue BB1",
+      "floors": 45,
+      "height": 180,
+      "source": "Wikipedia; offices"
+    },
+    {
+      "id": "dbbf016e",
+      "name": "Mazaya Business Avenue BB2",
+      "floors": 45,
+      "height": 180,
+      "source": "Wikipedia; offices"
+    },
+    {
+      "id": "60db68af",
+      "name": "One JLT",
+      "floors": 14,
+      "height": 62,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "cube-shaped glass and steel office building, 14 storeys (DMCC)"
+    },
+    {
+      "id": "c6a0c59c",
+      "name": "Sweid One",
+      "floors": 16,
+      "height": 64,
+      "source": "G+15 offices (JLL, DMCC)"
+    },
+    {
+      "id": "4509903c",
+      "name": "Uptown Tower",
+      "floors": 81,
+      "height": 340,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "81 storeys, 340 m, faceted glass (web listing; CTBUH gives 77 and 333 m)"
+    },
+    {
+      "id": "82d3ee26",
+      "name": "Indigo Tower",
+      "floors": 35,
+      "height": 139,
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "6a5d01f6",
+      "name": "Indigo Icon",
+      "floors": 34,
+      "height": 123,
+      "source": "Bayut, Cushman & Wakefield"
+    },
+    {
+      "id": "190e7566",
+      "name": "Icon Tower 1",
+      "floors": 40,
+      "height": 151,
+      "source": "Bayut"
+    },
+    {
+      "id": "6f6b95e5",
+      "name": "Armada Tower 1",
+      "floors": 39,
+      "height": 167,
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "ce0b39c5",
+      "name": "Viewz by Danube 1",
+      "floors": 48,
+      "height": 165,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (CTBUH); metres from the floors"
+    },
+    {
+      "id": "7f240dab",
+      "name": "Viewz by Danube 2",
+      "floors": 48,
+      "height": 165,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (CTBUH); metres from the floors"
+    },
+    {
+      "id": "e09a4e2a",
+      "name": "Verde by Sobha",
+      "floors": 59,
+      "height": 230,
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "363f65d5",
+      "name": "Upper House East",
+      "floors": 40,
+      "height": 138,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (CTBUH); metres from the floors"
+    },
+    {
+      "id": "d220f9aa",
+      "name": "Upper House West",
+      "floors": 40,
+      "height": 138,
+      "style": "apartment",
+      "source": "skyscrapercenter.com (CTBUH); metres from the floors"
+    },
+    {
+      "id": "581ed3c2",
+      "name": "Gold Tower (AU Tower)",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "gold",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "4e199b93",
+      "name": "Silver Tower (AG Tower)",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "silver",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "5da91621",
+      "name": "Fortune Executive Tower podium",
+      "height": 15,
+      "style": "commercial",
+      "source": "base of the office tower inside it; height estimated"
+    },
+    {
+      "id": "213df699",
+      "name": "Banyan Tree Residences Hillside",
+      "floors": 31,
+      "height": 130,
+      "style": "apartment",
+      "source": "31 floors, 130 m (Bayut; other listings disagree)"
+    },
+    {
+      "id": "16e5e08f",
+      "name": "Jumeirah Heights East D",
+      "floors": 5,
+      "height": 19,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "one of six low-rise blocks; five storeys as given for the West Cluster (propertydigger.com); metres from the floors"
+    },
+    {
+      "id": "43ffbc12",
+      "name": "Jumeirah Heights East E",
+      "floors": 5,
+      "height": 19,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "one of six low-rise blocks; five storeys as given for the West Cluster (propertydigger.com); metres from the floors"
+    },
+    {
+      "id": "215e63f9",
+      "name": "Jumeirah Heights East F",
+      "floors": 5,
+      "height": 19,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "one of six low-rise blocks; five storeys as given for the West Cluster (propertydigger.com); metres from the floors"
+    },
+    {
+      "id": "aa28582b",
+      "name": "Jumeirah Heights West C",
+      "floors": 5,
+      "height": 19,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "five storeys above ground (propertydigger.com); metres from the floors"
+    },
+    {
+      "id": "b77c28dd",
+      "name": "Jumeirah Heights West A",
+      "floors": 5,
+      "height": 19,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "five storeys above ground (propertydigger.com); metres from the floors"
+    },
+    {
+      "id": "9c1765b4",
+      "name": "Jumeirah Heights West B",
+      "floors": 5,
+      "height": 19,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "five storeys above ground (propertydigger.com); metres from the floors"
+    },
+    {
+      "id": "49892b51",
+      "name": "DMCC metro station",
+      "height": 15,
+      "style": "gold",
+      "source": "elevated station with the golden shell of the Red Line; height estimated"
+    },
+    {
+      "id": "7e746941",
+      "name": "Marina View Towers podium",
+      "height": 16,
+      "source": "the base around the tower that is mapped inside it; height estimated"
+    },
+    {
+      "id": "47ad3c9a",
+      "name": "West Avenue Tower podium",
+      "height": 16,
+      "source": "the base around the tower that is mapped inside it; height estimated"
+    },
+    {
+      "id": "941d1361",
+      "name": "Marina Heights podium",
+      "height": 16,
+      "source": "the base around the tower that is mapped inside it; height estimated"
+    },
+    {
+      "id": "813cef1f",
+      "name": "Marina Wharf 1 podium",
+      "height": 16,
+      "source": "the base around the tower that is mapped inside it; height estimated"
+    },
+    {
+      "id": "316ecc17",
+      "name": "Marina Wharf 2 podium",
+      "height": 16,
+      "source": "the base around the tower that is mapped inside it; height estimated"
+    },
+    {
+      "id": "c1a427cb",
+      "name": "The Waves 2 podium",
+      "height": 16,
+      "source": "the base around the tower that is mapped inside it; height estimated"
+    },
+    {
+      "id": "6d6b3156",
+      "name": "Marina Hotel Apartments podium",
+      "height": 16,
+      "source": "the base around the tower that is mapped inside it; height estimated"
+    },
+    {
+      "id": "d8fed582",
+      "name": "Rove Dubai Marina podium",
+      "height": 16,
+      "source": "the base around the tower that is mapped inside it; height estimated"
+    },
+    {
+      "id": "0e758378",
+      "name": "Uptown Tower podium",
+      "height": 16,
+      "source": "the base around the tower that is mapped inside it; height estimated"
+    },
+    {
+      "id": "55e8de53",
+      "name": "Sheraton Jumeirah Beach Resort podium",
+      "height": 16,
+      "source": "the base around the tower that is mapped inside it; height estimated"
+    },
+    {
+      "id": "7ecafc2a",
+      "name": "Sofitel Dubai Jumeirah Beach podium",
+      "height": 16,
+      "source": "the base around the tower that is mapped inside it; height estimated"
+    },
+    {
+      "id": "aab4bfbc",
+      "name": "Cavalli Tower",
+      "height": 291,
+      "style": "glass",
+      "source": "height from web search summaries (291-300 m)"
+    }
+  ]
+}

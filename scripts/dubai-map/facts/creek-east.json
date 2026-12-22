@@ -1,0 +1,955 @@
+{
+  "area": "Creek Harbour, Al Jaddaf, Festival City, Al Nahda, Al Qusais, Mirdif",
+  "buildings": [
+    {
+      "id": "dad5f7ab",
+      "name": "Address Harbour Point Tower 1",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "bfc23a6f",
+      "name": "Address Harbour Point Tower 2",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "3b718a60",
+      "name": "The Grand",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "21eeb89c",
+      "name": "Harbour Views",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "9eeeadb0",
+      "name": "Creekside 18",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "e1a404f7",
+      "name": "Dubai Creek Residences South",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "ee5bc07b",
+      "name": "Dubai Creek Residences North",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "66081049",
+      "name": "Palace Residences",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "003e5917",
+      "name": "Harbour Gate",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "010386e0",
+      "name": "Creek Rise",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "d2ceab33",
+      "name": "17 Icon Bay",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "6a3e7c6d",
+      "name": "Creek Edge Tower 1",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "c74efa07",
+      "name": "Creek Edge Tower 2",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "e079606e",
+      "name": "Creek Horizon Tower 1",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "511fe885",
+      "name": "Creek Horizon Tower 2",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "9f170600",
+      "name": "Vida Residences Creek Beach",
+      "wall": "#e9e4da",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+    },
+    {
+      "id": "f4d67817",
+      "name": "Jameel Arts Centre",
+      "floors": 3,
+      "height": 16,
+      "style": "civic",
+      "look": "panels",
+      "wall": "#eef0f0",
+      "source": "Art Jameel fact sheet: three storeys, 130 x 60 m, white aluminium panels; height estimated from the storeys"
+    },
+    {
+      "id": "3d1d7dbc",
+      "name": "Al Sheraa, DEWA headquarters",
+      "floors": 20,
+      "height": 80,
+      "style": "glass",
+      "source": "Dubai Media Office 2026: 19 floors above the ground floor; height estimated from the storeys"
+    },
+    {
+      "id": "07cde457",
+      "name": "Mohammed bin Rashid Library",
+      "style": "civic",
+      "look": "mesh",
+      "wall": "#e4dccb",
+      "source": "seven floors, shaped like an open book on a stand; colours and facade from general knowledge"
+    },
+    {
+      "id": "9a469400",
+      "name": "Palazzo Versace Dubai",
+      "wall": "#e8d9b8",
+      "source": "neoclassical; colours and facade from general knowledge"
+    },
+    {
+      "id": "2e77514d",
+      "name": "D1 Tower",
+      "floors": 80,
+      "height": 284,
+      "wall": "#eceeee",
+      "glass": "blue",
+      "source": "80 floors, 284 m; colours and facade from general knowledge"
+    },
+    {
+      "id": "ddec4223",
+      "name": "InterContinental Dubai Festival City",
+      "wall": "#d9cbb4",
+      "glass": "blue",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "a058358a",
+      "name": "Crowne Plaza Dubai Festival City",
+      "wall": "#d9cbb4",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "f00e68a8",
+      "name": "Festival Tower",
+      "style": "glass",
+      "glass": "blue",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "5cc6f196",
+      "name": "Etihad Mall",
+      "floors": 2,
+      "height": 16,
+      "style": "mall",
+      "sign": "Etihad Mall",
+      "source": "Property Finder: basement, ground and first level; height estimated from the storeys"
+    },
+    {
+      "id": "351a6840",
+      "name": "City Centre Mirdif",
+      "style": "mall",
+      "sign": "City Centre Mirdif",
+      "source": "name on the map and its shops"
+    },
+    {
+      "id": "4cc2940c",
+      "name": "Dubai CommerCity offices",
+      "floors": 7,
+      "height": 29,
+      "source": "brokers: ground-floor retail and 6 office floors; height estimated from the storeys"
+    },
+    {
+      "id": "50478337",
+      "name": "Dubai CommerCity offices",
+      "floors": 7,
+      "height": 29,
+      "source": "brokers: ground-floor retail and 6 office floors; height estimated from the storeys"
+    },
+    {
+      "id": "79777fca",
+      "name": "Dubai CommerCity offices",
+      "floors": 7,
+      "height": 29,
+      "source": "brokers: ground-floor retail and 6 office floors; height estimated from the storeys"
+    },
+    {
+      "id": "1faa3129",
+      "name": "Al Nahda Views",
+      "floors": 13,
+      "height": 46,
+      "source": "Bayut: 13 floors; height estimated from the storeys"
+    },
+    {
+      "id": "87242a11",
+      "name": "Saeed Tower",
+      "floors": 13,
+      "height": 46,
+      "source": "Bayut: 13 floors; height estimated from the storeys"
+    },
+    {
+      "id": "cab3c0ab",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "6f6f47ad",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "d3cb6690",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "b3c14685",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "8c189a0b",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "bd5b1e3f",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "9face763",
+      "name": "Wasl Village C17",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "a128969b",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "f7da9d08",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "8e0b7d99",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "34047ef0",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "6eef2296",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "e596a2b7",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "6ffcb358",
+      "name": "Wasl Village C21",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "a36cbb81",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "3d07b55e",
+      "name": "Wasl Village C23",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "deb89556",
+      "name": "Wasl Village C20",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "a8fac5f3",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "28482b5a",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "74836fb6",
+      "name": "Wasl Village C18",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "63863637",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "0461a2ce",
+      "name": "Wasl Village C19",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "a02b5539",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "e2413a13",
+      "name": "Wasl Village C22",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "487ce64e",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "28f256e4",
+      "name": "Wasl Village C24",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "d0b20f71",
+      "name": "Wasl Village",
+      "floors": 6,
+      "height": 23,
+      "source": "Naresco Contracting: 27 residential buildings, six storeys above ground; this group on the map has exactly 27; height estimated from the storeys"
+    },
+    {
+      "id": "3e7b3c48",
+      "name": "Ghoroob Mirdif",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "3d50cd94",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "224e825e",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "65bdca96",
+      "name": "Ghoroob Mirdif",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "740129c9",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "23f39404",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "ccfcfa12",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "048c5bd6",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "f7f58efa",
+      "name": "Ghoroob Mirdif",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "4ba2d791",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "0f18054b",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "49221450",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "86c787c5",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "addae822",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "7d6d601a",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "5490c8e1",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "1168fe0d",
+      "name": "Ghoroob Mirdif",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "c2861b1e",
+      "name": "Ghoroob Mirdif 13-B",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "cfb79a95",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "ff098a5f",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "be85cbb1",
+      "name": "Ghoroob Mirdif",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "a82b2b61",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "7adc026a",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "7ddb6c6d",
+      "name": "Ghoroob Mirdif",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "db953224",
+      "name": "Ghoroob Mirdif",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "78cf90a0",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "f4728a59",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "50509d27",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "b6c6a0f6",
+      "name": "Ghoroob Mirdif",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "84c02a27",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "ae738da7",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "a8717e99",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "711851f9",
+      "name": "Ghoroob Mirdif 12-B",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "da31d523",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "db2ca727",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "d5bb662e",
+      "name": "Ghoroob Mirdif",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "cdbae429",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "99c181fe",
+      "name": "Ghoroob Mirdif",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "10ac2732",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "65c373c4",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "aa1c649b",
+      "name": "Ghoroob Mirdif 28A",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "46a44677",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "3660a38d",
+      "name": "Ghoroob Mirdif",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "14f8a72e",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "4e1bbcd7",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "8ae0f842",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "363295c1",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "cd8380ec",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "fa6ff0ce",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "053633fc",
+      "name": "Ghoroob Mirdif 32-A",
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; mapped floors kept"
+    },
+    {
+      "id": "284688f3",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "1581b774",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "44533a0d",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "7a749c7a",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "95ff5f77",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "d7642c5a",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "dabbeccf",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "c01a5516",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "9370a336",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "d510529b",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    },
+    {
+      "id": "56597ed8",
+      "name": "Ghoroob Mirdif",
+      "floors": 4,
+      "height": 16,
+      "look": "arabic",
+      "wall": "#d9bf98",
+      "source": "Ghoroob Mirdif: four storeys with Moorish architecture on several property guides; wall colour from general knowledge; height estimated from the storeys"
+    }
+  ]
+}

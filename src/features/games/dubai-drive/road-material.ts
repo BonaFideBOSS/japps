@@ -1,0 +1,180 @@
+// Asphalt, lane markings and footpaths.
+import * as THREE from "three";
+import { patch } from "./shaders";
+
+/** Asphalt at any distance: stones, wear, patches. Shared with car-park bays. */
+export const asphalt = /* glsl */ `
+// p is tile-local, so that fine grain keeps its precision far from the origin.
+vec3 asphalt(vec2 p, float px, out vec2 grainN) {
+  vec4 broad = noise4(p * .043), mid = noise4(p * .9), fine = noise4(p * 9.);
+  // Stones of 4 to 12 mm, only where a pixel can show them.
+  float n1 = smoothstep(.03, .008, px), n2 = smoothstep(.011, .003, px);
+  vec4 stone = noise4(p * 85.), dust = noise4(p * 210. + 9.);
+  float g = (stone.r - .5) * .5 * n1 + (dust.g - .5) * .42 * n2;
+  grainN = ((stone.gb - .5) * n1 + (dust.rb - .5) * .8 * n2) * .42;
+  vec3 c = vec3(.074, .0735, .073) * (.8 + .26 * broad.r + .12 * mid.r + .1 * (fine.r - .5));
+  c *= 1. + g;
+  // Pale chips polished free by traffic.
+  c += smoothstep(.8, .95, stone.a) * n1 * .042;
+  c = mix(c, vec3(.135, .12, .1), smoothstep(.55, .95, broad.g * .6 + mid.b * .4) * .3); // dust
+  return c;
+}
+`;
+
+/**
+ * `clear` marks the coarse roads of the far view: they are pulled out of the
+ * simplified ground, and left out within that distance of the camera.
+ */
+export function roadMaterial(clear?: THREE.IUniform<number>) {
+  return patch(
+    new THREE.MeshStandardMaterial({
+      polygonOffset: true,
+      polygonOffsetFactor: clear ? -1.5 : 0,
+      polygonOffsetUnits: clear ? -6 : -2,
+      side: THREE.DoubleSide,
+    }),
+    clear ? "dubai-road-far" : "dubai-road",
+    {
+      uniforms: clear ? { uClear: clear } : {},
+      vertexHead: `
+attribute vec3 aRoad; attribute vec2 aTrim; attribute vec4 aCode;
+varying vec3 vRoad; varying vec4 vEnds; varying vec4 vCode;`,
+      vertexMain: `vRoad = aRoad; vEnds = vec4(aTrim, position.xz); vCode = floor(aCode * 255. + .5);`,
+      fragmentHead: `varying vec3 vRoad; varying vec4 vEnds; varying vec4 vCode;
+vec2 grainN = vec2(0.);
+float bit(float f, float b) { return mod(floor(f / b + .001), 2.); }
+float line(float x, float half_, float w) { return clamp((half_ - abs(x)) / max(w, 1e-3) + .5, 0., 1.) * min(1., half_ * 2. / max(w, 1e-3)); }
+${asphalt}${clear ? "uniform float uClear;" : ""}`,
+      color: /* glsl */ `${clear ? "if (length((vViewPosition * mat3(viewMatrix)).xz) < uClear) discard;" : ""}
+float kind = floor(vCode.x + .5), flags = floor(vCode.y + .5), lanes = floor(vCode.z + .5), extra = floor(vCode.w + .5);
+float x = vRoad.x, s = vRoad.y, hw = vRoad.z;
+vec2 lp = vEnds.zw;
+float px = max(length(dFdx(lp)), length(dFdy(lp)));
+float wx = max(fwidth(x), 1e-4), ws = max(fwidth(s), 1e-4);
+vec3 c;
+gRough = .93;
+bool drive = kind < 8.5 && bit(flags, 4.) < .5;
+if (drive || kind > 13.5 && kind < 14.5) {
+  c = asphalt(lp, px, grainN);
+  if (kind < 8.5) {
+    float oneway = bit(flags, 1.), isLink = bit(flags, 2.);
+    float w = hw * 2.;
+    // The same split into shoulders and lanes as in street_tiles.py; -x is the right-hand side.
+    float count = max(lanes, 1.), spare = max(w - count * 3.5, .5);
+    float onRight = spare * (kind < 1.5 ? .64 : .5), onLeft = spare - onRight;
+    float laneW = (w - spare) / count;
+    if (lanes < .5) { count = max(2., floor(w / 6.6) * 2.); laneW = w / count; onRight = onLeft = 0.; }
+    float k = (x + hw - onRight) / laneW;
+    float inLane = fract(k), side = abs(inLane - .5);
+    float ends = min(vEnds.x, vEnds.y);
+    // Wear fades out towards junctions, where traffic turns every way.
+    float worn = smoothstep(0., 9., ends) * step(0., k) * step(k, count) * smoothstep(.9, .35, wx) * (kind < 6.5 ? 1. : .45);
+    vec4 along = noise4(vec2(floor(k) * 7.3 + 3., s * .05));
+    c *= 1. + (.07 * smoothstep(.15, .02, abs(side - .23)) - .03) * (.5 + along.b) * worn;
+    c *= 1. - (.04 + .26 * along.r * along.r * 1.6) * smoothstep(.13, .0, side) * worn; // oil line
+    // Trench repairs and overlays, sealed with bitumen.
+    vec2 patchId = vec2(floor(k), floor(s / 17.));
+    float roll = hash12(patchId + kind * 3.1 + floor(hw * 8.));
+    vec2 q = vec2(inLane, fract(s / 17.));
+    vec2 lo = vec2(.06 + .2 * fract(roll * 57.), .1 + .4 * fract(roll * 91.)), hi = lo + vec2(.35 + .35 * fract(roll * 23.), .08 + .4 * fract(roll * 131.));
+    vec2 in2 = min(q - lo, hi - q) * vec2(laneW, 17.);
+    float inside_ = min(in2.x, in2.y);
+    float fresh = step(roll, .07) * worn;
+    c *= 1. - fresh * smoothstep(-px, px, inside_) * .26;
+    c *= 1. - fresh * line(inside_, .035, px) * .45;
+    // Paving joints between lanes and across the carriageway.
+    float joint = line((inLane - (inLane > .5 ? 1. : 0.)) * laneW - .13, .008, wx) + line(mod(s + 31. * along.g, 74.) - 37., .012, ws) * .8;
+    c *= 1. - .4 * clamp(joint, 0., 1.) * worn * smoothstep(.05, .01, px);
+    // Hairline cracks sealed in black.
+    float web = abs(noise4(lp * .33 + noise4(lp * 1.7).rg * .5).b - .5);
+    c *= 1. - .5 * smoothstep(.012, .004, web) * smoothstep(.62, .75, noise4(lp * .021 + 5.).a) * smoothstep(.06, .015, px);
+
+    float plain = bit(extra, 1.);
+    float paint = 0.; vec3 tint = vec3(.62, .615, .59);
+    vec3 yellow = vec3(.66, .43, .055);
+    float zebra = bit(flags, 8.);
+    bool dual = lanes < .5;
+    if (zebra > .5) {
+      paint = stripe((x + hw) / 1.05 + .25, .5, wx / 1.05) * step(.12, ends) * step(abs(x), hw - .2);
+    } else if (plain < .5) {
+      float stopAhead = bit(flags, 16.) * step(vEnds.y, 32.) * (1. - bit(flags, 64.));
+      if (!dual) {
+        float dash = max(stripe((s + 1.5) / 9., .3334, ws / 9.), stopAhead);
+        float d = (k - floor(k + .5)) * laneW;
+        float inner = step(.5, k) * step(k, count - .5);
+        paint = line(d, .06, wx) * inner * dash;
+        if (kind < 4.5) {
+          float r = line(x + hw - max(onRight, .28), kind < 1.5 ? .1 : .07, wx) * (1. - bit(extra, 2.));
+          float l = line(x - hw + max(onLeft, .28), kind < 1.5 ? .1 : .07, wx) * (1. - bit(extra, 4.));
+          paint = max(paint, r);
+          tint = mix(tint, yellow, step(.001, l)); paint = max(paint, l);
+        }
+      } else if (kind < 6.5 && hw > 2.7) {
+        float dash = max(stripe((s + 1.5) / 9., .3334, ws / 9.), step(vEnds.y, 14.) * bit(flags, 16.));
+        float centre = kind < 3.5 ? line(abs(x) - .14, .055, wx) : line(x, .055, wx) * dash;
+        paint = centre; tint = yellow;
+        if (count > 2.5) {
+          float d = (k - floor(k + .5)) * laneW;
+          float inner = line(d, .055, wx) * step(.5, k) * step(k, count - .5) * step(laneW * .5, abs(x)) * dash;
+          tint = mix(tint, vec3(.62, .615, .59), step(.001, inner)); paint = max(paint, inner);
+        }
+        if (kind < 4.5) {
+          float e = line(hw - abs(x) - .28, .055, wx) * (1. - bit(extra, x < 0. ? 2. : 4.));
+          tint = mix(tint, vec3(.62, .615, .59), step(.001, e)); paint = max(paint, e);
+        }
+      }
+      // Stop and give-way lines reach across the arriving lanes only.
+      float dashed = bit(flags, 64.);
+      float cut = mix(1., stripe((x + hw) / .9, .62, wx / .9), dashed);
+      float thick = mix(.22, .15, dashed);
+      float half_ = dual ? step(.12, -x) : 1., back = dual ? step(.12, x) : 1.;
+      float bar = line(vEnds.y - .3, thick, ws) * bit(flags, 16.) * half_ + line(vEnds.x - .3, thick, ws) * bit(flags, 32.) * back;
+      bar *= cut * step(abs(x), hw - .25);
+      tint = mix(tint, vec3(.62, .615, .59), step(.001, bar)); paint = max(paint, bar);
+    }
+    // Paint thins where wheels cross it and never covers the stones fully.
+    float bare = noise4(lp * 3.1).g * .5 + noise4(lp * 23.).r * .35 + noise4(lp * 85.).r * .35 * smoothstep(.03, .01, px);
+    paint *= .93 - .5 * smoothstep(.62, .86, bare);
+    c = mix(c, tint * (.86 + .2 * noise4(lp * 1.7).b), paint);
+    gRough = mix(.93 - .1 * worn * smoothstep(.13, .03, abs(side - .23)), .7, paint);
+    grainN *= 1. - paint * .6;
+  }
+  gGlow = vec3(1., .74, .46) * c * uNight * .5;
+} else {
+  vec4 broad = noise4(lp * .06), fine = noise4(lp * 1.1), grit = noise4(lp * 17.);
+  float n = broad.r * .45 + fine.r * .35 + grit.r * .35;
+  if (kind < 9.5) { c = vec3(.4, .31, .205) * (.72 + .45 * n); c *= 1. - .12 * smoothstep(.3, .1, abs(abs(x) - .8)); }
+  else if (kind < 10.5) {
+    // Interlocking paths through parks.
+    vec2 b = vec2(s / .2, (x + 8.) / .1); b.x += .5 * mod(floor(b.y), 2.);
+    float near = smoothstep(.045, .012, max(wx, ws));
+    float gap = stripe(b.x, .94, ws / .2) * stripe(b.y, .9, wx / .1);
+    c = vec3(.37, .335, .285) * (.75 + .35 * n) * (1. + (hash12(floor(b)) - .5) * .28 * near) * mix(1., .72 + .28 * gap, near);
+    c = mix(c, vec3(.3, .285, .265), step(hw - .14, abs(x)));
+    if (bit(flags, 16.) > .5) c *= .7 + .3 * stripe(s / .34, .7, ws / .34);
+    gGlow = vec3(1., .74, .46) * c * uNight * .25;
+  } else if (kind < 11.5) {
+    // Cycle tracks: red asphalt, dashed centre line, white edges.
+    c = asphalt(lp, px, grainN) * vec3(4.2, 1.6, 1.15);
+    float m = max(line(x, .05, wx) * stripe((s + .5) / 3., .34, ws / 3.), line(hw - abs(x) - .12, .04, wx));
+    c = mix(c, vec3(.6), m * .85);
+  } else if (kind < 12.5) c = vec3(.46, .35, .22) * (.75 + .4 * n);
+  else if (kind > 20.5 && kind < 21.5) {
+    // Trams run in paved streets between grooved rails.
+    float gap = stripe(s / .4, .95, ws / .4) * stripe((x + 8.) / .2, .93, wx / .2);
+    c = vec3(.33, .315, .29) * (.8 + .3 * n) * mix(1., .8 + .2 * gap, smoothstep(.08, .02, max(wx, ws)));
+    float r = line(abs(x) - .72, .04, wx);
+    c = mix(c, vec3(.36, .37, .39), r); c *= 1. - .7 * line(abs(x) - .66, .025, wx); gRough = mix(.85, .3, r);
+  } else {
+    // Railway: steel rails clipped to a concrete slab.
+    c = vec3(.3, .29, .27) * (.75 + .4 * n);
+    c *= 1. - .3 * stripe(s / .7, .35, ws / .7) * step(abs(x), 1.25) * step(ws, .5);
+    float r = line(abs(x) - .72, .045, wx);
+    c = mix(c, vec3(.32, .33, .35), r); gRough = mix(.9, .35, r);
+  }
+}
+diffuseColor.rgb = c;`,
+      normal: `normal = normalize(normal + (viewMatrix * vec4(grainN.x, 0., grainN.y, 0.)).xyz);`,
+    },
+  );
+}
