@@ -49,6 +49,11 @@ SKIP |= {"463ded3d", "92b07fcf"}
 SKIP |= {"04ae3fe8", "07f22c2a", "bba22ab0", "24e95a05", "d742bf7c", "4ff3ab9d", "8d7699f1", "249d232a", "93848c57", "798a9767",
          "9f4ce0bf", "7123a981", "2654eae8", "dadeb511", "06b487ac", "8b424167", "aab9a21c", "97a9f003"}
 SKIP |= {"e4afaf84"}  # Naif Market, see landmarks/old-fronts.ts
+# Lattice funnels on Bluewaters, see landmarks/bluewaters.ts.
+SKIP |= {"6b777b0c", "064a7e82", "38b06745", "e7d0e205", "e74f46f2", "657483df", "b54acf2a", "2232cc3d", "2d0ca389", "446dbde2",
+         "eb8094a0", "b989e529", "a687e389", "ff837a5d", "9b270b92"}
+# Al Fattan towers, the Sofitel portal and three bridges over The Walk, see landmarks/jbr.ts.
+SKIP |= {"759b2734", "f46cd3e9", "e35bab26", "635e88c5", "76b5a222"}
 ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
 MALL, KHALIFA = "6616dedf", "289645fe"
 # Low glass pavilions with silver louvres around the foot of the Burj Khalifa.
@@ -56,7 +61,9 @@ PAVILIONS = {"df711e1a", "c2773c31", "41f9e4a2"}
 FIX_HEIGHT = {"70745246": 4.0,  # Dubai Creek Tower: only the foundation exists
               # Podiums of Jumeirah Beach Residence, guessed as tall as their towers.
               "ac85ae70": 21.0, "dfc4f470": 21.0, "19a10199": 21.0, "1963aae7": 21.0, "a6be8f59": 21.0, "f2b1bd8c": 21.0,
-              "fe76e4de": 13.0}  # low shopping arcade beside Atlantis, an estimate
+              "fe76e4de": 13.0,  # low shopping arcade beside Atlantis, an estimate
+              # Two-storey shops on Bluewaters, lower than the lattice funnels over them; heights by eye.
+              "389cbc3a": 10.5, "d395d603": 11.5, "d13ec0cd": 11.5, "fc148038": 11.0}
 ATLANTIS, THE_LINK = "f5dd550a", "247d4d94"
 STYLE = dict(villa=0, apartment=1, glass=2, industrial=3, mosque=4, commercial=5, canopy=6, deck=7, rock=8,
              metal=9, civic=10, greenhouse=11, gold=12, khalifa=13, louvre=14, mall=15)
