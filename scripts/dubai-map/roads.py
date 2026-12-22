@@ -48,14 +48,12 @@ for at_row, (r, line) in enumerate(zip(rows, g)):
     if r["subclass"] in MINOR:
         kind = 8
     levels = list(spans(r["level_rules"], "value"))
-    tunnels = [(a, b) for a, b, v in flags if v & {"is_tunnel"}]
+    # Without a mapped level it is a passage below a building, level with the street.
+    tunnels = [(a, b) for a, b, v in flags if v & {"is_tunnel"} and any(la < b and lb > a and lv for la, lb, lv in levels)]
     bridges = [(a, b) for a, b, v in flags if v & {"is_bridge"}]
     for a, b in bridges:  # a bridge without a mapped level is one level up
         if not any(la < b and lb > a and lv for la, lb, lv in levels):
             levels.append((a, b, 1))
-    for a, b in tunnels:
-        if not any(la < b and lb > a and lv for la, lb, lv in levels):
-            levels.append((a, b, -1))
     oneway = any(q["access_type"] == "denied" and (q.get("when") or {}).get("heading") == "backward"
                  and not (q.get("when") or {}).get("mode") for q in r["access_restrictions"] or [])
     link = "is_link" in every and kind <= 4
