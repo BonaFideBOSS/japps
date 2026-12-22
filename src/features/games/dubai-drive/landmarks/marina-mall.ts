@@ -159,7 +159,7 @@ export function pierSeven() {
   });
   const group = m.build();
   // Restaurants behind the fins and the terrace glass glow after dark.
-  const glow = new Solid().finish(lit("#c98d4c", "#3c3d3e"));
+  const glow = new Solid().finish(lit("#94602f", "#3c3d3e"));
   for (const [r, y0, y1, gap] of [
     [15.72, 8.2, 12.6, 5],
     [14.28, 15.4, 17.9, 4],
