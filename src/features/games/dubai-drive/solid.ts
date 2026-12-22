@@ -20,6 +20,16 @@ export const TACTILE = 25;
 export const PAINT = 26;
 export const TEXT = 27;
 export const SIGN_BACK = 28;
+/** District paving, see street_tiles.py; the red byte holds its number. */
+export const PAVERS = 30;
+/** Brushed sheet steel with a seam every metre along u. */
+export const BRUSHED = 31;
+/** Kerb painted white and left bare in turn; the colour is the bare stone. */
+export const KERB_WHITE = 32;
+/** Black railing of interlaced pointed arches, u along it in metres. */
+export const ARCHES = 33;
+/** Steel fence, 2 m high, in panels of 2.75 m with a curved top. */
+export const FENCE = 34;
 
 /** Height of the street surface above the terrain. */
 export const ROAD = 0.05;

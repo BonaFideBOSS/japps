@@ -101,7 +101,7 @@ export function buildTile(data: Packed, ground: Ground): TileData {
   for (let i = 0; i < q.length; i += 5)
     add(q[i + 2], q[i] / 10, q[i + 1] / 10, q[i + 3] / 100, q[i + 4] / 100);
 
-  const shells = buildings(data, ground);
+  const shells = buildings(data, ground, busy);
   const walls = new Mesh();
   yardWalls(data, ground, walls);
   const solar: number[] = [];

@@ -167,6 +167,9 @@ export const TILES = 46;
 export const METAL = 47;
 export const TIMBER = 48;
 export const PLASTER = 49;
+/** Sign band over a row of shops, and the lit ceiling of its canopy. */
+export const BAND = 50;
+export const SOFFIT = 51;
 
 /** A box; `ca` and `sa` turn it. Half sizes w and d, full height h. */
 export function box(

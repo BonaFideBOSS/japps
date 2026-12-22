@@ -4,16 +4,20 @@ import { decodeLines, type Packed } from "./format";
 import { drape, type Ground, hash, type MeshData, offsets } from "./mesh";
 import { flatten, signPanel } from "./roads";
 import {
+  ARCHES,
+  BRUSHED,
   CONCRETE,
   crease,
   DECAL,
   GLASS,
   KERB,
   KERB_BW,
+  KERB_WHITE,
   LAMP,
   type Look,
   METAL,
   PAINT,
+  PAVERS,
   PAVING,
   PLAIN,
   ROAD,
@@ -68,6 +72,7 @@ const CELL = {
   busSign: 16,
   parking: 17,
   poster: 18,
+  rta: 19,
   limit: 20,
   number: 36,
 };
@@ -88,11 +93,18 @@ const wood: Look = [128, 86, 52, PLAIN];
 const line: Look = [205, 204, 196, PAINT];
 const stone: Look = [186, 180, 168, CONCRETE];
 const glow: Look = [255, 236, 204, LAMP];
+const brushed: Look = [181, 179, 174, BRUSHED];
+const green: Look = [18, 168, 88, PLAIN];
 
 // ----- lamps, shared with the instanced far view -----
 
-/** Height and reach of the lit heads of each lamp type. */
-export const lampHeads: readonly (readonly (readonly [number, number])[])[] = [
+type Head = readonly [y: number, reach: number, side?: number];
+/**
+ * Lit heads of each lamp type: height, reach towards the road (behind the pole
+ * if negative) and along it. The first four stand all over the city, the others
+ * belong to one district each, see street_tiles.py.
+ */
+export const lampHeads: readonly (readonly Head[])[] = [
   [
     [13.9, 2.5],
     [13.9, -2.5],
@@ -102,16 +114,123 @@ export const lampHeads: readonly (readonly (readonly [number, number])[])[] = [
     [6.6, 0.75],
     [6.6, -0.75],
   ],
-  [[7.9, 1.5]],
+  [[8.4, 1.5]],
+  // Downtown boulevard: one long flat blade across a silver needle.
+  [
+    [9.05, 1.2],
+    [9.05, -0.8],
+  ],
+  // Median of Sheikh Zayed Road: a tall T.
+  [
+    [18.8, 1.9],
+    [18.8, -1.9],
+  ],
+  // Its service roads: two heads, one above the other.
+  [
+    [10.9, 1.9],
+    [9.8, 1.35],
+  ],
+  // Khalid Bin Waleed Road and Baniyas Square: a crown of four.
+  [
+    [14.2, 1.5],
+    [14.2, -1.5],
+    [14.2, 0, 1.5],
+    [14.2, 0, -1.5],
+  ],
+  // 2nd December Street: a big arm for the road, a small one for the walk.
+  [
+    [9.1, 2.7],
+    [6.5, -1.25],
+  ],
+  // The Walk: dark square post with one flat arm.
+  [[7.9, 1.05]],
+];
+/** White light instead of sodium amber. */
+export const lampCold = [4, 9];
+/** Width of the pool of light under each type, and how far out it lies. */
+export const lampPools: readonly (readonly [number, number])[] = [
+  [46, 0],
+  [34, 3.9],
+  [17, 0],
+  [24, 3],
+  [30, 0.4],
+  [58, 0],
+  [32, 3.2],
+  [46, 0],
+  [30, 3.4],
+  [22, 2.4],
 ];
 
 /** A street light. `far` gives a slim version that hides inside the full one. */
 export function lamp(s: Solid, type: number, far = false) {
   const heads = lampHeads[type];
   const [top] = heads[0];
-  const metal = type === 2 ? dark : grey;
+  const metal: Look =
+    type === 2 || type === 9
+      ? dark
+      : type === 4
+        ? [198, 201, 204, METAL]
+        : grey;
   const thin = far ? 0.45 : 1;
-  const r = (type === 0 ? 0.15 : type === 1 ? 0.12 : 0.09) * thin;
+  const r =
+    [0.15, 0.12, 0.09, 0.09, 0.13, 0.2, 0.11, 0.16, 0.12, 0.08][type] * thin;
+  if (type === 4) {
+    // The blade crosses at three fifths of the height, a little askew.
+    if (far) s.tube([0, 0, 0], [0, 15, 0], r, 0.02, 3, metal);
+    else
+      s.turned(
+        [
+          [0.24, -0.2],
+          [0.24, 0.05],
+          [r, 0.08],
+          [r * 0.8, 6],
+          [0.015, 15],
+        ],
+        8,
+        metal,
+      );
+    const slab: Look = [38, 38, 40, METAL];
+    const [a, b, w] = [-1.55, 2.45, far ? 0.14 : 0.2];
+    const y = (z: number) => 9 + z * 0.07;
+    for (const e of [0, 0.13]) {
+      const p: [number, number, number][] = [
+        [-w, y(a) + e, a],
+        [w, y(a) + e, a],
+        [w, y(b) + e, b],
+        [-w, y(b) + e, b],
+      ];
+      s.face(e ? p.reverse() : p, slab);
+    }
+    for (const e of [-w, w])
+      s.face(
+        [
+          [e, y(a), a],
+          [e, y(b), b],
+          [e, y(b) + 0.13, b],
+          [e, y(a) + 0.13, a],
+        ],
+        slab,
+      );
+    if (!far)
+      for (const [, z] of heads)
+        s.box(0.24, 0.02, 1.1, 0, y(z - 0.55) - 0.03, z, glow);
+    return;
+  }
+  if (type === 9) {
+    s.box(
+      0.2 * (far ? 0.6 : 1),
+      top + 0.1,
+      0.2 * (far ? 0.6 : 1),
+      0,
+      0,
+      0,
+      metal,
+    );
+    s.box(0.12, 0.07, 1.5, 0, top - 0.02, 0.7, metal);
+    if (!far) s.box(0.1, 0.02, 0.8, 0, top - 0.045, 1.0, glow);
+    return;
+  }
+  const tip = type === 7 ? 0.95 : 0.55;
   if (!far) {
     s.turned(
       [
@@ -120,13 +239,23 @@ export function lamp(s: Solid, type: number, far = false) {
         [r * 1.35, 0.16],
         [r * 1.3, 1.1],
         [r, 1.16],
-        [r * 0.55, top],
+        [r * tip, top],
       ],
       8,
       metal,
     );
-  } else s.tube([0, 0, 0], [0, top, 0], r, r * 0.55, 3, metal);
-  for (const [y, z] of heads) {
+    // The foot of old posts is painted black.
+    if (type === 3)
+      s.turned(
+        [
+          [r * 1.42, 0.12],
+          [r * 1.4, 0.8],
+        ],
+        8,
+        black,
+      );
+  } else s.tube([0, 0, 0], [0, top, 0], r, r * tip, 3, metal);
+  for (const [y, z, x = 0] of heads) {
     const d = Math.sign(z);
     const out = Math.abs(z);
     if (type === 2) {
@@ -162,6 +291,34 @@ export function lamp(s: Solid, type: number, far = false) {
         0,
         out * d,
       );
+      continue;
+    }
+    if (type === 7) {
+      // Flood heads on a ring around the mast.
+      const l = Math.hypot(x, z);
+      const [u, v] = [x / l, z / l];
+      s.tube(
+        [0, y, 0],
+        [u * (l - 0.2), y + 0.05, v * (l - 0.2)],
+        far ? 0.05 : 0.045,
+        0.04,
+        far ? 3 : 6,
+        metal,
+      );
+      if (far)
+        s.tube(
+          [u * (l - 0.3), y, v * (l - 0.3)],
+          [u * (l + 0.3), y, v * (l + 0.3)],
+          0.12,
+          0.12,
+          3,
+          metal,
+        );
+      else {
+        const [w, h] = [Math.abs(u) > 0.5 ? 0.7 : 0.42, x ? 0.42 : 0.7];
+        s.box(w, 0.14, h, x, y, z, metal);
+        s.box(w * 0.75, 0.025, h * 0.75, x, y - 0.026, z, glow);
+      }
       continue;
     }
     if (far) {
@@ -249,7 +406,11 @@ function pavements(
   for (let i = a; i < b; i++) {
     const turn = ((q_a[i] * 1) / 180) * Math.PI;
     const [ca, sa] = [Math.cos(turn), Math.sin(turn)];
-    const look: Look = [200, 200, 200, PAVING + q_s[i]];
+    // From ten upwards the paving belongs to one district.
+    const look: Look =
+      q_s[i] > 9
+        ? [q_s[i] - 9, 0, 0, PAVERS]
+        : [200, 200, 200, PAVING + q_s[i]];
     const holes: number[] = [];
     let count = 0;
     const first = ring;
@@ -339,12 +500,13 @@ function kerbs(arrays: Packed["arrays"], c: number, ground: Ground, s: Solid) {
       path.push([xy[at * 2], 0, xy[at * 2 + 1], 0]);
     path = drape(path, ground);
     for (const p of path) p[1] = ground(p[0], p[2]);
-    const code = k_k[k];
+    const code = k_k[k] & 7;
     const top = code === 1 ? ROAD + 0.018 : PATH + 0.006;
+    const side = offsets(path);
     sweep(
       s,
       path,
-      offsets(path),
+      side,
       code === 1
         ? [
             [0.15, top],
@@ -356,10 +518,40 @@ function kerbs(arrays: Packed["arrays"], c: number, ground: Ground, s: Solid) {
             [0, top - 0.03],
             [-0.008, ROAD - 0.03],
           ],
-      code === 3 ? [214, 212, 204, KERB_BW] : [182, 178, 168, KERB],
+      KERBS[code] ?? KERBS[2],
     );
+    // A strip of plain paving that follows the kerb.
+    const band = BANDS[k_k[k] >> 3];
+    if (band)
+      sweep(
+        s,
+        path,
+        side,
+        [
+          [0.15 + band[0], PATH + 0.004],
+          [0.15, PATH + 0.004],
+        ],
+        band[1],
+      );
   }
 }
+
+/** Kerbs by code: dropped, plain, black and white, white and bare, granite. */
+const KERBS: Record<number, Look> = {
+  1: [182, 178, 168, KERB],
+  2: [186, 183, 176, KERB],
+  3: [214, 212, 204, KERB_BW],
+  4: [128, 125, 120, KERB_WHITE],
+  5: [142, 143, 145, KERB],
+};
+/** Width and look of the strip behind the kerb, by its number. */
+const BANDS: Record<number, [number, Look]> = {
+  1: [0.9, [7, 0, 0, PAVERS]],
+  2: [0.4, [7, 0, 0, PAVERS]],
+  // Pale granite on The Walk, dark grey on the boulevard: byte 3 is brightness.
+  3: [1.1, [7, 255, 210, PAVERS]],
+  4: [0.42, [7, 255, 52, PAVERS]],
+};
 
 interface Hanging {
   text: string;
@@ -403,7 +595,7 @@ function furniture(
       continue;
     }
     s.place(x, stand, z, angle);
-    if (kind <= 3) lamp(s, kind);
+    if (kind <= 9) lamp(s, kind);
     else if (kind === 10) mast(s, m / 8, n, angle);
     else if (kind === 11) {
       s.tube([0, 0, 0], [0, 3.6, 0], 0.06, 0.055, 8, grey);
@@ -440,7 +632,7 @@ function furniture(
         depth: 0.115,
       });
     } else if (kind >= 20 && kind <= 26) sign(s, kind, m);
-    else thing(s, kind, seed);
+    else thing(s, kind, seed, m, n);
   }
 }
 
@@ -714,7 +906,7 @@ function sign(s: Solid, kind: number, m: number) {
   }
 }
 
-function thing(s: Solid, kind: number, seed: number) {
+function thing(s: Solid, kind: number, seed: number, m: number, n: number) {
   if (kind === 30) {
     const red: Look = [196, 34, 28, PLAIN];
     s.turned(
@@ -733,21 +925,36 @@ function thing(s: Solid, kind: number, seed: number) {
     s.tube([-0.2, 0.5, 0], [0.2, 0.5, 0], 0.055, 0.055, 8, red);
     s.tube([0, 0.5, 0], [0, 0.5, 0.19], 0.07, 0.07, 8, red);
   } else if (kind === 31) {
-    const body: Look =
-      seed < 0.5 ? [58, 104, 70, PLAIN] : [122, 126, 128, METAL];
+    // Dark brown drum with a slot under its lid and a pale label.
+    const body: Look = [75, 55, 46, PLAIN];
     s.turned(
       [
-        [0.2, 0.06],
-        [0.23, 0.12],
-        [0.25, 0.82],
-        [0.26, 0.84],
-        [0.22, 0.95],
-        [0.02, 1.02],
+        [0.21, 0.02],
+        [0.24, 0.06],
+        [0.24, 0.8],
       ],
-      10,
+      12,
       body,
     );
-    s.box(0.22, 0.1, 0.03, 0, 0.68, 0.235, black);
+    s.turned(
+      [
+        [0.21, 0.8],
+        [0.21, 0.94],
+      ],
+      12,
+      black,
+    );
+    s.turned(
+      [
+        [0.25, 0.94],
+        [0.25, 1.02],
+        [0.19, 1.09],
+        [0.02, 1.11],
+      ],
+      12,
+      body,
+    );
+    s.box(0.17, 0.2, 0.012, 0, 0.42, 0.236, [206, 200, 184, PLAIN]);
   } else if (kind === 32) {
     for (let i = 0; i < 4; i++)
       s.box(1.7, 0.035, 0.1, 0, 0.44, -0.18 + i * 0.12, wood);
@@ -758,6 +965,39 @@ function thing(s: Solid, kind: number, seed: number) {
       s.box(0.05, 0.5, 0.04, x, 0.44, -0.29, dark);
     }
   } else if (kind === 33) {
+    if (m) {
+      // Cream concrete with a groove in the old towns, domed on Al Rigga,
+      // slim and black Downtown.
+      const body: Look = m === 2 ? black : [214, 199, 160, CONCRETE];
+      s.turned(
+        m === 2
+          ? [
+              [0.1, 0],
+              [0.1, 0.88],
+              [0.01, 0.9],
+            ]
+          : [
+              [0.13, 0],
+              [0.13, 0.51],
+              [0.105, 0.525],
+              [0.105, 0.56],
+              [0.13, 0.575],
+              ...(m === 3
+                ? ([
+                    [0.12, 0.66],
+                    [0.075, 0.73],
+                    [0.01, 0.76],
+                  ] as [number, number][])
+                : ([
+                    [0.125, 0.66],
+                    [0.01, 0.68],
+                  ] as [number, number][])),
+            ],
+        10,
+        body,
+      );
+      return;
+    }
     s.turned(
       [
         [0.08, 0],
@@ -787,13 +1027,29 @@ function thing(s: Solid, kind: number, seed: number) {
       s.box(0.03, 0.14, 0.03, x, 0.75, 0.215, black);
     for (let i = 0; i < 5; i++)
       s.box(0.34, 0.015, 0.012, -0.32, 1.08 + i * 0.04, 0.212, black);
-  } else if (kind === 37) {
-    s.box(0.36, 1.5, 0.28, 0, 0, 0, [96, 100, 104, METAL]);
-    s.box(0.3, 0.42, 0.02, 0, 0.98, 0.145, [40, 78, 140, PLAIN]);
-    s.box(0.2, 0.1, 0.02, 0, 1.24, 0.156, black);
-    s.tube([0, 1.5, 0], [0, 2.25, 0], 0.025, 0.025, 6, grey);
-    plate(s, CELL.parking, 2.1, 0.42, 0.42, 0.04);
-  } else if (kind === 38) shelter(s);
+  } else if (kind === 37) meter(s, m);
+  else if (kind === 45) {
+    // Railing between the pavement and a junction, x along the kerb.
+    const w = m / 16;
+    for (const e of [1, -1])
+      s.face(
+        [
+          [-w * e, 0, 0.004 * e],
+          [w * e, 0, 0.004 * e],
+          [w * e, 1.13, 0.004 * e],
+          [-w * e, 1.13, 0.004 * e],
+        ],
+        [20, 20, 22, ARCHES],
+        [
+          [-w * e, 0],
+          [w * e, 0],
+          [w * e, 1.13],
+          [-w * e, 1.13],
+        ],
+      );
+    for (let x = -w; x < w + 0.1; x += 2)
+      s.box(0.06, 1.16, 0.06, x, 0, 0, black);
+  } else if (kind === 38) n ? openShelter(s) : shelter(s, m ? m / 8 : 10);
   else if (kind === 39) busStop(s, 0);
   else if (kind === 40) {
     s.box(0.7, 0.55, 0.45, 0, 0, 0, stone);
@@ -822,16 +1078,18 @@ function thing(s: Solid, kind: number, seed: number) {
   }
 }
 
-function busStop(s: Solid, x: number) {
-  s.tube([x, 0, 0.2], [x, 2.9, 0.2], 0.04, 0.04, 6, grey);
+function busStop(s: Solid, x: number, z = 0.2) {
+  if (z < 0.5) s.tube([x, 0, z], [x, 2.9, z], 0.04, 0.04, 6, grey);
+  // On a pillar the plates sit on its edges.
+  const side = z < 0.5 ? 0.02 : 0.26;
   const [u0, v0, u1, v1] = cell(CELL.busSign);
   for (const e of [1, -1]) {
     // Read from along the road, so the plate stands across it.
     const p: [number, number, number][] = [
-      [x + 0.02 * e, 2.2, 0.2 - 0.3 * -e],
-      [x + 0.02 * e, 2.2, 0.2 + 0.3 * -e],
-      [x + 0.02 * e, 2.8, 0.2 + 0.3 * -e],
-      [x + 0.02 * e, 2.8, 0.2 - 0.3 * -e],
+      [x + side * e, 2.2, z - 0.3 * -e],
+      [x + side * e, 2.2, z + 0.3 * -e],
+      [x + side * e, 2.8, z + 0.3 * -e],
+      [x + side * e, 2.8, z - 0.3 * -e],
     ];
     s.face(
       p,
@@ -846,91 +1104,121 @@ function busStop(s: Solid, x: number) {
   }
 }
 
-/** An air-conditioned shelter: a glass room under a white wing roof. */
-function shelter(s: Solid) {
-  const [w, d, h] = [2.9, 0.95, 2.55];
-  const glass: Look = [70, 100, 108, GLASS];
-  const steel: Look = [186, 189, 190, METAL];
-  s.box(w * 2 + 0.3, 0.08, d * 2 + 0.3, 0, 0, 0, stone);
-  for (const x of [-w, -w / 3, w / 3, w])
-    for (const z of [-d, d]) s.box(0.08, h, 0.08, x, 0.05, z, steel);
-  for (const z of [-d, d]) s.box(w * 2, 0.1, 0.08, 0, 0.08, z, steel);
-  const pane = (x0: number, z0: number, x1: number, z1: number) => {
-    for (const [a, b, c, e] of [
-      [x0, z0, x1, z1],
-      [x1, z1, x0, z0],
-    ])
-      s.face(
-        [
-          [a, 0.16, b],
-          [c, 0.16, e],
-          [c, h, e],
-          [a, h, b],
-        ],
-        glass,
-      );
-  };
-  pane(-w, -d, w, -d);
-  pane(-w, d, -w / 3, d);
-  pane(w / 3, d, w, d);
-  pane(-w, -d, -w, d);
-  pane(w, -d, w, d);
-  // The roof curves up towards the road.
-  const roof: [number, number][] = [
-    [-1.35, h],
-    [-0.7, h + 0.16],
-    [0.2, h + 0.27],
-    [1.1, h + 0.3],
-    [1.8, h + 0.26],
+type Corner = [number, number, number];
+/** A pane or plate across the road, facing up the street (e = 1) or down. */
+const across = (e: number, x: number, points: [number, number][]): Corner[] => {
+  const p = points.map(([z, y]): Corner => [x, y, z]);
+  return e > 0 ? p : p.reverse();
+};
+
+/** Parking machine under a tilted solar panel: green, on some roads blue. */
+function meter(s: Solid, blue: number) {
+  const body: Look = blue ? [38, 66, 150, PLAIN] : green;
+  s.box(0.4, 0.06, 0.34, 0, 0, 0, stone);
+  s.box(0.3, 1.78, 0.2, 0, 0.05, 0, body);
+  s.box(0.24, 0.34, 0.014, 0, 1.22, 0.1, [28, 30, 33, PLAIN]);
+  s.box(0.17, 0.1, 0.014, 0, 1.43, 0.107, [150, 196, 176, SIGN_BACK]);
+  s.box(0.24, 0.5, 0.012, 0, 0.62, 0.1, [214, 222, 208, PLAIN]);
+  s.box(0.08, 0.36, 0.08, 0, 1.83, -0.02, body);
+  // The panel leans south on its neck.
+  const top: Corner[] = [
+    [-0.3, 2.12, 0.24],
+    [0.3, 2.12, 0.24],
+    [0.3, 2.34, -0.26],
+    [-0.3, 2.34, -0.26],
   ];
-  const long = w + 0.45;
-  for (let i = 1; i < roof.length; i++) {
-    const [[a, ya], [b, yb]] = [roof[i - 1], roof[i]];
-    s.face(
-      [
-        [-long, ya + 0.09, a],
-        [-long, yb + 0.09, b],
-        [long, yb + 0.09, b],
-        [long, ya + 0.09, a],
-      ],
-      white,
-    );
-    s.face(
-      [
-        [-long, ya, a],
-        [long, ya, a],
-        [long, yb, b],
-        [-long, yb, b],
-      ],
-      white,
-    );
-    for (const e of [1, -1]) {
-      const p: [number, number, number][] = [
-        [long * e, ya, a],
-        [long * e, ya + 0.09, a],
-        [long * e, yb + 0.09, b],
-        [long * e, yb, b],
-      ];
-      s.face(e > 0 ? p : p.reverse(), white);
+  s.face(top, [22, 28, 52, METAL]);
+  s.face(top.map(([x, y, z]): Corner => [x, y - 0.03, z]).reverse(), body);
+  s.box(0.62, 0.045, 0.03, 0, 2.085, 0.25, body);
+}
+
+/** Air-conditioned shelter: half a steel tube with its open side to the road. */
+function shelter(s: Solid, long: number) {
+  const w = long / 2;
+  const [front, deep, high] = [1.05, 2.2, 2.75];
+  const glass: Look = [70, 100, 108, GLASS];
+  // Out from the kerb and up, on a quarter of an ellipse; 0 is the ridge.
+  const arc = (t: number, inner = 0): [number, number] => {
+    const a = (t * Math.PI) / 2;
+    return [
+      front - (deep - inner) * Math.sin(a),
+      0.06 + (high - inner * 1.12) * Math.cos(a),
+    ];
+  };
+  s.box(long + 0.5, 0.07, deep + 0.35, 0, 0, front - deep / 2, stone);
+  const steps = 12;
+  for (let i = 0; i < steps; i++) {
+    const [p, q] = [arc(i / steps), arc((i + 1) / steps)];
+    const first = s.count;
+    for (const [k, [z, y]] of [p, q].entries()) {
+      const t = ((i + k) / steps) * (Math.PI / 2);
+      const n = [0, Math.cos(t), -Math.sin(t)] as const;
+      const v = ((i + k) / steps) * 3.9;
+      s.vertex([-w, y, z], n, brushed, -w, v);
+      s.vertex([w, y, z], n, brushed, w, v);
     }
+    s.index.push(first, first + 1, first + 3, first, first + 3, first + 2);
   }
-  s.box(long * 2, 0.3, 0.05, 0, h + 0.08, 1.8, [196, 32, 42, PLAIN]);
-  s.box(long * 2, 0.09, 0.03, 0, h, -1.35, white);
-  s.box(1.3, 0.34, 0.8, -1.4, h + 0.28, -0.3, [206, 206, 202, METAL]);
-  s.box(3.6, 0.07, 0.42, 0, 0.46, -0.62, [92, 98, 102, METAL]);
-  for (const x of [-1.5, 0, 1.5]) s.box(0.07, 0.42, 0.3, x, 0.06, -0.62, dark);
-  s.box(w * 1.6, 0.04, 0.1, 0, h - 0.06, 0, glow);
-  // Poster case at the end.
-  s.box(0.14, 1.9, 1.3, -w - 0.3, 0.15, 0, steel);
-  const [u0, v0, u1, v1] = cell(CELL.poster);
+  // The end fins: a crescent with the badge and four shrinking portholes.
+  const sides = 14;
+  const wide = 0.86;
   for (const e of [1, -1]) {
-    const x = -w - 0.3 + 0.08 * e;
+    const x = (w + 0.1) * e;
+    for (let i = 0; i < sides; i++) {
+      const [a, b] = [i / sides, (i + 1) / sides];
+      const [p, q, m, n] = [arc(a), arc(b), arc(b, wide), arc(a, wide)];
+      s.face(across(e, x, [p, q, m, n]), brushed, [
+        [0.1, p[1]],
+        [0.1, q[1]],
+        [0.9, m[1]],
+        [0.9, n[1]],
+      ]);
+      // Rims: the outer one closes the gap to the shell.
+      for (const [c, d] of [
+        [p, q],
+        [m, n],
+      ])
+        s.face(
+          [
+            [x, c[1], c[0]],
+            [x - 0.16 * e, c[1], c[0]],
+            [x - 0.16 * e, d[1], d[0]],
+            [x, d[1], d[0]],
+          ],
+          brushed,
+        );
+    }
+    const pane: [number, number][] = [[front, 0.08]];
+    for (let i = sides; i >= 0; i -= 2) pane.push(arc(i / sides, wide));
+    s.face(across(e, x - 0.1 * e, pane.reverse()), glass);
+    s.box(0.12, high - 0.02, 0.1, x - 0.04 * e, 0.06, front, brushed);
+    const round = (t: number, r: number, look: Look, out: number) => {
+      const [z, y] = arc(t, wide / 2);
+      const ring: [number, number][] = [];
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * Math.PI * 2;
+        ring.push([z - Math.cos(a) * r, y + Math.sin(a) * r]);
+      }
+      s.face(across(e, x + out * e, ring), look);
+    };
+    for (const [t, r] of [
+      [0.34, 0.235],
+      [0.54, 0.185],
+      [0.71, 0.15],
+      [0.87, 0.125],
+    ]) {
+      round(t, r + 0.045, [214, 214, 210, METAL], 0.012);
+      round(t, r, [26, 34, 38, METAL], 0.02);
+    }
+    const [z, y] = arc(0.11, wide / 2);
+    const r = 0.36;
+    const [u0, v0, u1, v1] = cell(CELL.rta);
     s.face(
       [
-        [x, 0.27, 0.57 * e],
-        [x, 0.27, -0.57 * e],
-        [x, 1.95, -0.57 * e],
-        [x, 1.95, 0.57 * e],
+        [x + 0.02 * e, y - r, z + r * e],
+        [x + 0.02 * e, y - r, z - r * e],
+        [x + 0.02 * e, y + r, z - r * e],
+        [x + 0.02 * e, y + r, z + r * e],
       ],
       [255, 255, 255, SIGN],
       [
@@ -941,6 +1229,67 @@ function shelter(s: Solid) {
       ],
     );
   }
+  // Glass towards the road, with sliding doors in the middle.
+  const panes = Math.max(Math.round(long / 1.65), 3);
+  const gap = long / panes;
+  s.box(long, 0.34, 0.12, 0, 2.4, front, brushed);
+  s.box(long, 0.1, 0.1, 0, 0.06, front, brushed);
+  for (let i = 0; i <= panes; i++)
+    s.box(0.07, 2.3, 0.09, -w + i * gap, 0.1, front, brushed);
+  s.face(
+    [
+      [-w, 0.16, front],
+      [w, 0.16, front],
+      [w, 2.4, front],
+      [-w, 2.4, front],
+    ],
+    glass,
+  );
+  // Seats against the shell and a line of light under the ridge.
+  s.box(long * 0.78, 0.06, 0.42, 0, 0.48, -0.45, [96, 100, 103, METAL]);
+  for (const x of [-0.3, 0, 0.3])
+    s.box(0.07, 0.42, 0.3, x * long, 0.07, -0.45, dark);
+  s.box(long * 0.85, 0.03, 0.12, 0, 2.42, 0.62, glow);
+  // Two black cooling units on legs.
+  for (const e of long > 7 ? [-1, 1] : [0]) {
+    const x = e * long * 0.27;
+    s.box(1.15, 0.95, 0.85, x, 2.98, 0.42, black);
+    s.box(1.22, 0.05, 0.92, x, 3.93, 0.42, [52, 54, 56, METAL]);
+    for (const [a, b] of [
+      [-0.5, 0.05],
+      [0.5, 0.05],
+      [-0.5, 0.8],
+      [0.5, 0.8],
+    ])
+      s.box(0.05, 0.42, 0.05, x + a, 2.58, b, dark);
+  }
+  // The stop itself: a grey pillar with its timetable.
+  const x = w + 1.15;
+  s.box(0.5, 2.9, 0.14, x, 0, 0.55, [132, 136, 139, METAL]);
+  s.box(0.4, 0.9, 0.012, x, 1.05, 0.62, [226, 227, 220, PLAIN]);
+  busStop(s, x, 0.55);
+}
+
+/** Bus stations: a flat roof of dark steel over a glass back. */
+function openShelter(s: Solid) {
+  const [w, d] = [3.6, 1];
+  s.box(w * 2 + 0.7, 0.2, d * 2 + 0.7, 0, 2.7, 0, dark);
+  s.box(w * 2 + 0.5, 0.02, 0.14, 0, 2.68, 0, glow);
+  for (const x of [-w, 0, w])
+    for (const z of [-d, d - 0.2]) s.box(0.11, 2.72, 0.11, x, 0, z, dark);
+  s.face(
+    [
+      [-w, 0.25, -d],
+      [w, 0.25, -d],
+      [w, 2.35, -d],
+      [-w, 2.35, -d],
+    ],
+    [70, 100, 108, GLASS],
+  );
+  for (const y of [0.2, 2.35]) s.box(w * 2, 0.06, 0.06, 0, y, -d, dark);
+  s.box(w * 1.8, 0.07, 0.14, 0, 0.92, -d + 0.35, wood);
+  for (const x of [-w * 0.6, 0, w * 0.6])
+    s.box(0.05, 0.92, 0.05, x, 0, -d + 0.35, dark);
   busStop(s, w + 0.75);
 }
 
@@ -1428,6 +1777,13 @@ export function drawAtlas(canvas: HTMLCanvasElement, size = 256) {
     c.fillStyle = "#1b56a4";
     c.fillRect(0, 0, 100, 100);
     text("P", 50, 70, 60, "#f2f2ef");
+  });
+  on(CELL.rta, () => {
+    disc(50, 50, 49, "#8f9296");
+    disc(50, 50, 46, "#f6f6f4");
+    c.fillStyle = "#8a1c2b";
+    c.fillRect(22, 66, 56, 4);
+    text("RTA", 48, 27, 58, "#1d2126");
   });
   on(CELL.poster, () => {
     const g = c.createLinearGradient(0, 0, 60, 100);

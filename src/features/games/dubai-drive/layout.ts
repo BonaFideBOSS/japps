@@ -42,6 +42,28 @@ export const Base = {
   plinth: 5,
 } as const;
 
+/**
+ * Dense shopping districts, where nearly every ground floor is a row of shops:
+ * two ends and a width in metres, counted from the north-west map corner.
+ */
+const BAZAARS = [
+  [66027, 14761, 66682, 15536, 600], // Bur Dubai
+  [66984, 13985, 67688, 13265, 900], // Naif, Al Sabkha, Al Ras
+  [68192, 14317, 69301, 14815, 650], // Al Rigga, Al Muraqqabat
+  [70307, 13153, 70307, 13153, 1200], // Hor Al Anz
+  [66682, 16367, 67085, 17253, 600], // Karama
+  [64465, 17419, 63559, 18472, 600], // Satwa
+  [63659, 20853, 65070, 18859, 170], // Sheikh Zayed Road, front row
+  [55994, 31209, 55994, 31209, 900], // Al Barsha 1
+];
+export const bazaar = (x: number, z: number) =>
+  BAZAARS.some(([ax, az, bx, bz, r]) => {
+    const [dx, dz] = [bx - ax, bz - az];
+    const l = dx * dx + dz * dz || 1;
+    const t = Math.min(Math.max(((x - ax) * dx + (z - az) * dz) / l, 0), 1);
+    return Math.hypot(x - ax - dx * t, z - az - dz * t) < r;
+  });
+
 /** Accent colours; must match TRIMS in facts.py. */
 export const TRIMS = [
   "#dcd6ca",

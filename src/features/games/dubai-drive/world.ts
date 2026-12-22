@@ -50,7 +50,7 @@ import {
 } from "./relief";
 import { haze, noiseTexture, patch, shared, waveTexture } from "./shaders";
 import { SignLayer } from "./signs";
-import { CHUNK, lampHeads } from "./street";
+import { CHUNK, lampCold, lampHeads, lampPools } from "./street";
 import { letteringMaterial, streetMaterial } from "./street-material";
 import type {
   BlockResult,
@@ -269,7 +269,6 @@ export class World {
     farRoad: roadMaterial(this.clear),
     street: streetMaterial(),
     pool: new THREE.MeshBasicMaterial({
-      color: "#ffa245",
       map: glowTexture(),
       transparent: true,
       opacity: 0.2,
@@ -301,7 +300,7 @@ export class World {
       "dubai-solar",
     ),
     lamp: new THREE.PointsMaterial({
-      color: "#ffa94a",
+      vertexColors: true,
       size: 9,
       transparent: true,
       depthWrite: false,
@@ -1075,10 +1074,13 @@ export class World {
     size: THREE.Vector3,
   ) {
     const up = new THREE.Vector3(0, 1, 0);
-    const kinds: number[][] = [[], [], [], []];
+    const kinds: number[][] = lampHeads.map(() => []);
     for (let k = 0; k < lamps.length; k += 5) kinds[lamps[k + 4]].push(k);
     const glow: number[] = [];
     const pools: number[] = [];
+    const tint: number[] = [];
+    const amber = new THREE.Color("#ffa94a");
+    const white = new THREE.Color("#e4ecff");
     kinds.forEach((list, kind) => {
       const mesh = instance(
         this.lamps[kind],
@@ -1093,15 +1095,22 @@ export class World {
       if (mesh) near.push(mesh);
       for (const k of list) {
         const [s, c] = [Math.sin(lamps[k + 3]), Math.cos(lamps[k + 3])];
-        for (const [y, z] of lampHeads[kind])
-          glow.push(lamps[k] + s * z, lamps[k + 1] + y, lamps[k + 2] + c * z);
-        const [, z] = lampHeads[kind][0];
-        const reach = kind === 0 || kind === 2 ? 0 : z + 1.5;
+        const cold = lampCold.includes(kind);
+        for (const [y, z, x = 0] of lampHeads[kind]) {
+          glow.push(
+            lamps[k] + s * z + c * x,
+            lamps[k + 1] + y,
+            lamps[k + 2] + c * z - s * x,
+          );
+          tint.push(...(cold ? white : amber));
+        }
+        const [wide, reach] = lampPools[kind];
         pools.push(
           lamps[k] + s * reach,
           lamps[k + 1] + 0.12,
           lamps[k + 2] + c * reach,
-          [46, 34, 17, 24][kind],
+          wide,
+          cold ? 1 : 0,
         );
       }
     });
@@ -1111,18 +1120,25 @@ export class World {
       "position",
       new THREE.BufferAttribute(new Float32Array(glow), 3),
     );
+    geometry.setAttribute(
+      "color",
+      new THREE.BufferAttribute(new Float32Array(tint), 3),
+    );
     const points = new THREE.Points(geometry, this.materials.lamp);
     group.add(points);
     const pool = instance(
       this.pool,
       this.materials.pool,
-      pools.length / 4,
+      pools.length / 5,
       (n) => {
-        at.fromArray(pools, n * 4);
+        at.fromArray(pools, n * 5);
         turn.identity();
-        size.setScalar(pools[n * 4 + 3]);
+        size.setScalar(pools[n * 5 + 3]);
       },
     );
+    if (pool)
+      for (let n = 0; n < pools.length / 5; n++)
+        pool.setColorAt(n, pools[n * 5 + 4] ? white : amber);
     for (const o of [points, pool]) {
       if (!o) continue;
       o.castShadow = false;

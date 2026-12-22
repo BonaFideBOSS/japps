@@ -1,6 +1,7 @@
 // Shop boards and building names near the camera, drawn into one shared atlas.
 // Names are real businesses; the boards are plain typography, never logos.
 import * as THREE from "three";
+import { BLADE, boardColor, textHash } from "./boards";
 import type { TileData } from "./geometry";
 import { patch } from "./shaders";
 
@@ -35,25 +36,6 @@ const SAME: [string, RegExp][] = [
   ["مجوهرات", /jewell?ery/i],
   ["زهور", /flowers|florist/i],
 ];
-/** Usual board colours by trade number, see signs.py. */
-const TRADES: Record<number, string[]> = {
-  0: ["#1f3b57", "#6b2f22", "#24452f"],
-  1: ["#9c1f1a", "#7a3b12", "#1d4d33", "#c4660f", "#2a2422", "#8a1538"],
-  2: ["#3b2a20", "#24402f", "#1f1f1f", "#6b4a2c", "#efe8da"],
-  3: ["#0f7a43", "#f3f5f2", "#13603a"],
-  4: ["#c2201c", "#0f6b36", "#e8b714", "#1b4c94"],
-  5: ["#8a2a5c", "#1e1e20", "#5b2a6e", "#f2ecea", "#a37a2c"],
-  6: ["#123a6b", "#0e5a4a", "#7a1420", "#f1f1ee"],
-  7: ["#1c1f24", "#b3231b", "#0f3f78", "#e2a80f"],
-  8: ["#1767a6", "#f0f3f5", "#1a7d86", "#c24d16"],
-  9: ["#103b7a", "#d9480f", "#1b1c1f", "#f4f4f4"],
-  10: ["#1a1a1a", "#f3efe8", "#7b2036", "#a5803b"],
-  11: ["#f4f7f8", "#0d6f7e", "#1f5fa3"],
-  12: ["#b8210f", "#19407a", "#d98e04", "#2c3033"],
-  13: ["#161718", "#c1121f", "#1c4e80"],
-  14: ["#1f6f5c", "#a3324b", "#e6dfd1", "#24477a"],
-  15: ["#0f5d93", "#ec8a16", "#f3f4f4", "#8b1d2c"],
-};
 const FONTS = [
   "700 %px Arial, Helvetica, sans-serif",
   "700 %px 'Trebuchet MS', 'Segoe UI', sans-serif",
@@ -72,19 +54,12 @@ interface Sign {
   distance: number;
 }
 
-const hash = (text: string) => {
-  let h = 7;
-  for (let i = 0; i < text.length; i++)
-    h = (Math.imul(h, 31) + text.charCodeAt(i)) >>> 0;
-  return h;
-};
-
 /** Boards glow softly by day and brightly at night; letters have no board. */
 export function signMaterial(atlas: THREE.Texture) {
   return patch(new THREE.MeshStandardMaterial(), "dubai-sign", {
     uniforms: { uAtlas: { value: atlas } },
     vertexHead: `attribute vec4 aSlot; varying vec4 vSlot; varying vec3 vBox;`,
-    vertexMain: `vSlot = aSlot; vBox = vec3(uv, step(.5, normal.z));`,
+    vertexMain: `vSlot = aSlot; vBox = vec3(uv, step(.5, aSlot.w < -.5 ? abs(normal.z) : normal.z));`,
     fragmentHead: `uniform sampler2D uAtlas; varying vec4 vSlot; varying vec3 vBox;`,
     color: /* glsl */ `
 vec2 at = vSlot.xy + vec2(.004 + vBox.x * (vSlot.z - .008), 1. - vBox.y) * vec2(${WIDE / SIZE}, ${HIGH / SIZE});
@@ -217,16 +192,19 @@ export class SignLayer {
     const { pen } = this;
     if (!pen) return;
     const { at, k, name, slot } = sign;
-    const [y, turn, w, h, trade] = [
+    const [y, turn, w, h, code] = [
       at[k + 1],
       at[k + 3],
       at[k + 4],
       at[k + 5],
       at[k + 6],
     ];
-    const seed = hash(name);
+    const seed = textHash(name);
     const used = Math.min((w / h) * HIGH, WIDE);
-    const letters = trade >= LETTERS;
+    const letters = code >= LETTERS;
+    // Blades stand across the wall and read upwards on both faces.
+    const blade = !letters && code >= BLADE;
+    const trade = blade ? code - BLADE : code;
     pen.setTransform(1, 0, 0, 1, 0, 0);
     pen.clearRect(0, 0, WIDE, HIGH);
     pen.textBaseline = "middle";
@@ -244,9 +222,8 @@ export class SignLayer {
       pen.fillStyle = trade > LETTERS ? "#2b2f36" : "#f6f4ec";
       pen.fillText(name, used / 2, HIGH / 2 + 2);
     } else {
-      const colors = TRADES[trade] ?? TRADES[0];
       const arabic = SAME.find(([, e]) => e.test(name))?.[0];
-      const back = colors[seed % colors.length];
+      const back = boardColor(name, trade);
       const c = Number.parseInt(back.slice(1), 16);
       const light = (c >> 16) + ((c >> 8) & 255) + (c & 255) > 520;
       const ink = light
@@ -286,12 +263,14 @@ export class SignLayer {
       u / SIZE,
       v / SIZE,
       used / WIDE,
-      letters ? 1 + trade - LETTERS : 0,
+      letters ? 1 + trade - LETTERS : blade ? -1 : 0,
     );
     this.slot.needsUpdate = true;
     const matrix = new THREE.Matrix4().compose(
       new THREE.Vector3(sign.x, y, sign.z),
-      new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn),
+      new THREE.Quaternion().setFromEuler(
+        new THREE.Euler(0, turn, blade ? Math.PI / 2 : 0, "YXZ"),
+      ),
       new THREE.Vector3(w, h, letters ? 0.02 : 0.14),
     );
     this.mesh.setMatrixAt(slot, matrix);

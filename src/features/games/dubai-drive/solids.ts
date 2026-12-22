@@ -3,6 +3,7 @@
 import { decodeLines, type Packed } from "./format";
 import {
   Base,
+  bazaar,
   gridOf,
   Look,
   lookOf,
@@ -71,6 +72,8 @@ export interface Solid {
   /** Garden wall distance in metres, 0 for none. */
   yard: number;
   look: number[];
+  /** In a district where shops fill the ground floors. */
+  bazaar: boolean;
   volumes: Volume[];
   x: number;
   z: number;
@@ -344,6 +347,7 @@ function volume(
     else if (
       style === 5 ||
       kind === 9 ||
+      (s.bazaar && style === 1 && to > 3.3) ||
       (shops && runsOf(loops[0]).some(shops))
     )
       lift = to < 6.8 ? to : 4.2;
@@ -383,17 +387,25 @@ function volume(
       if (lift) {
         const sold = r === 0 && L > 3.5 && shops?.(run);
         const r4 = rand(seed, 1);
-        run.base = sold
-          ? Base.shops
-          : look === Look.arabic || look === Look.arcade
-            ? Base.arches
-            : !run.front || L < 5
-              ? L > 9 && !run.front && r4 < 0.3
-                ? Base.garage
-                : Base.plinth
-              : style === 5 || (style === 1 && kind !== 1 && r4 < 0.5)
-                ? Base.shops
-                : Base.lobby;
+        // In the shopping districts side streets are lined with shops as well.
+        const row =
+          s.bazaar &&
+          r === 0 &&
+          L > 4 &&
+          kind !== 3 &&
+          (run.front || hash(seed, L) < 0.8);
+        run.base =
+          sold || row
+            ? Base.shops
+            : look === Look.arabic || look === Look.arcade
+              ? Base.arches
+              : !run.front || L < 5
+                ? L > 9 && !run.front && r4 < 0.3
+                  ? Base.garage
+                  : Base.plinth
+                : style === 5 || (style === 1 && kind !== 1 && r4 < 0.5)
+                  ? Base.shops
+                  : Base.lobby;
       }
       if (n) run.fit = packFit(L, run.bay, storey, phase, run.base, run.odd);
       else if (lift) run.fit = packFit(L, 65, storey, phase, Base.plinth, 0);
@@ -502,6 +514,8 @@ export function* solids(
       street: front ? ((front - 1) / 254) * Math.PI * 2 : null,
       yard: b_f ? b_f[k * 2 + 1] / 4 : 0,
       look: [],
+      bazaar:
+        !!ground.origin && bazaar(x + ground.origin[0], z + ground.origin[1]),
       volumes: [],
       x,
       z,
