@@ -140,8 +140,8 @@ if (kind == 0.) {
   gGlow += pane * fr * coat_ * cityMirror(R, vWorldP) * mix(.55, 1., lit);
   gGlow += pane * uSunColor * pow(max(dot(R, uSun), 0.), 700.) * 8. * (1. - uNight);
   gRough = mix(.75, .35, pane);
-  float on = step(.68, hash12(cell * vec2(1.3, 1.7) + 21.));
-  gGlow += pane * mix(vec3(1., .66, .34), vec3(.9, .93, 1.), step(.8, h2)) * mix(.26, on, near * .7 + .3) * uNight * (.08 + .5 * h1);
+  float on = step(.84, hash12(cell * vec2(1.3, 1.7) + 21.));
+  gGlow += pane * mix(vec3(1., .66, .34), vec3(.9, .93, 1.), step(.6, h2)) * mix(.06, on, near * .6 + .4) * uNight * (.3 + 1.3 * h1);
 } else if (kind == 3.) {
   base *= .93 + .07 * g1.r;
   float seam = stripe(vAt.x / 6., .02, fw.x / 6.);

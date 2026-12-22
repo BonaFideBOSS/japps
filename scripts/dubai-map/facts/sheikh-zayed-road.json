@@ -738,9 +738,15 @@
     {
       "id": "bf4bb224",
       "name": "Novotel World Trade Centre",
-      "style": "apartment",
+      "style": "commercial",
       "sign": "NOVOTEL",
-      "source": "name as mapped"
+      "source": "name as mapped; seen in DubaiStreetsWalker lDUympL8S74-2 (sign readable; white panel slabs with one column of small windows, blue glass bays at the corners, thin dark roof plate far overhanging; 10 windows counted above a hidden base, +-1)",
+      "floors": 13,
+      "look": "punched",
+      "wall": "#e6e4de",
+      "trim": "#4b4e52",
+      "glass": "blue",
+      "crown": "flat"
     },
     {
       "id": "a3e7030c",
@@ -1252,6 +1258,56 @@
       "look": "parking",
       "crown": "flat",
       "source": "mapped as a car park"
+    },
+    {
+      "id": "7273bc6a",
+      "name": "The Dubai EDITION",
+      "floors": 23,
+      "height": 88,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#4a4648",
+      "trim": "#1f2224",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker uzz_3n9UxTQ-1, KtxvVOOLA3E-2, eswa96zDfTk-2 (sign readable; about 21 rows of rooms counted plus a hidden base, +-2; clearly lower than The 118 and Burj Royale beside it; height is floors x 3.8, not measured)"
+    },
+    {
+      "id": "dfdd7cf8",
+      "name": "Emaar Sales Centre",
+      "floors": 2,
+      "height": 11,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#e6e4de",
+      "trim": "#1f2224",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker RB2MW13WWzM-1, VY6S3lsZ4lQ-2 (sign readable; wavy two-storey glass front, tall dark mullions about 2 m apart, black fascia with white lit letters)"
+    },
+    {
+      "id": "946e0a7c",
+      "name": "Dubai Mall Chinatown Bridge",
+      "style": "metal",
+      "look": "panels",
+      "wall": "#858d92",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "base": 5.5,
+      "source": "seen in DubaiStreetsWalker ftH8eLUxdTs-1 (grey perforated metal in upright slanting strips 2-3 m wide, bronze mirror-like soffit over the roadway, a very large LED screen on the street face)"
+    },
+    {
+      "id": "55d2b9f6",
+      "name": "Canadian University Dubai",
+      "floors": 4,
+      "height": 18,
+      "style": "civic",
+      "look": "panels",
+      "wall": "#8d9496",
+      "trim": "#4b4e52",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker 4P7lBKHAO3c-1, svE2WsyXV3E-2 (sign readable; chequerboard of square panels about 0.9 m in white, two greys and charcoal, about one in seven lit at night; giant LED screen; ground floor glass. Place 355862e4 also has the name: which outline carries this front is unsure)"
     }
   ]
 }

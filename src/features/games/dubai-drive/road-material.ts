@@ -139,7 +139,11 @@ if (drive || kind > 13.5 && kind < 14.5) {
     gRough = mix(.93 - .1 * worn * smoothstep(.13, .03, abs(side - .23)), .7, paint);
     grainN *= 1. - paint * .6;
   }
-  gGlow = vec3(1., .74, .46) * c * uNight * .5;
+  // Sodium lamps: pools of amber, strongest over the main roads.
+  float busy = kind < 1.5 ? 4. : kind < 4.5 ? 2.8 : 1.8;
+  // From a distance only the lit surface is left to see.
+  busy *= mix(.42, 1., smoothstep(.02, .5, px));
+  gGlow = vec3(1., .5, .15) * c * uNight * busy;
 } else {
   vec4 broad = noise4(lp * .06), fine = noise4(lp * 1.1), grit = noise4(lp * 17.);
   float n = broad.r * .45 + fine.r * .35 + grit.r * .35;
@@ -152,7 +156,7 @@ if (drive || kind > 13.5 && kind < 14.5) {
     c = vec3(.37, .335, .285) * (.75 + .35 * n) * (1. + (hash12(floor(b)) - .5) * .28 * near) * mix(1., .72 + .28 * gap, near);
     c = mix(c, vec3(.3, .285, .265), step(hw - .14, abs(x)));
     if (bit(flags, 16.) > .5) c *= .7 + .3 * stripe(s / .34, .7, ws / .34);
-    gGlow = vec3(1., .74, .46) * c * uNight * .25;
+    gGlow = vec3(1., .66, .34) * c * uNight * .3;
   } else if (kind < 11.5) {
     // Cycle tracks: red asphalt, dashed centre line, white edges.
     c = asphalt(lp, px, grainN) * vec3(4.2, 1.6, 1.15);

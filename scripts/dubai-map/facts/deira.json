@@ -4,8 +4,10 @@
     {
       "id": "07271488",
       "name": "Deira Tower",
-      "wall": "#e6e1d6",
-      "source": "colours and facade from general knowledge"
+      "wall": "#c9c4b8",
+      "source": "colours and facade from general knowledge; seen in DubaiStreetsWalker jxVTOTPYNBk-3, WY_W5KNnlMs-1 (sign on the entrance canopy), rnS8u5M364E-1: grey-beige concrete, concave front of small arched openings between blank side walls; wide podium of 2 arcaded storeys and about 4 storeys of concrete screen with narrow vertical slots",
+      "look": "grid",
+      "podium": 6
     },
     {
       "id": "8db82058",
@@ -204,6 +206,139 @@
       "look": "curtain",
       "glass": "blue",
       "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "578a85dc",
+      "name": "Dubai Tower",
+      "look": "punched",
+      "wall": "#cbb9a6",
+      "podium": 7,
+      "source": "seen in DubaiStreetsWalker NWLONA9VOQ0-1, lOjsY8hzlAM-1, 4fvMppG_sVY-1: beside Choithrams, east of Deira Tower; beige tower over a grey egg-crate concrete screen of about 6 storeys, #8d9094"
+    },
+    {
+      "id": "f1bf3a30",
+      "name": "Tower with McDonald's west of Deira Tower",
+      "look": "punched",
+      "wall": "#cbb5a6",
+      "trim": "#2f7f6f",
+      "glass": "teal",
+      "source": "seen in DubaiStreetsWalker jxVTOTPYNBk-3: pink-beige panels, small arched windows, full-height teal glass strip, green steel cross-braced frame above the shops; matched by its place next to Deira Tower"
+    },
+    {
+      "id": "8bf22b5f",
+      "name": "Curved building on the east side of Baniyas Square",
+      "floors": 10,
+      "look": "punched",
+      "wall": "#c9a684",
+      "glass": "green",
+      "source": "seen in DubaiStreetsWalker UcouqOMyCnw-1, jxVTOTPYNBk-3, 71923aAVx58-2: 10 storeys in the middle, 8 in the curved wings (counted, plus or minus 1); small square windows, tall arched dark glass bays, 2-storey arched base; no name read, matched by the curved outline beside the metro entrance"
+    },
+    {
+      "id": "94f59569",
+      "name": "Emirates NBD",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#6b5a4a",
+      "glass": "gold",
+      "source": "seen in DubaiStreetsWalker 4lz-TTzG4lw-1, rYpGaNOGAsE-1: gold mirror glass in vertical bays over a brown colonnade of 2 storeys, purple band with the sign EMIRATES ISLAMIC; the adjoining outline 881fdeda may be part of it, unsure"
+    },
+    {
+      "id": "e4afaf84",
+      "name": "Naif Market",
+      "floors": 2,
+      "look": "arcade",
+      "wall": "#d8c09a",
+      "trim": "#f2f0ea",
+      "source": "seen in DubaiStreetsWalker wfL65h2GiCY-2, kUaZ7uxXc-c-2: sand render, shops behind an arcade of scalloped arches, blank recessed panels above, white pierced parapet; colour judged from dusk light. Its own sign was not read; matched by its place opposite the sign AL MANAL CENTRE"
+    },
+    {
+      "id": "f2a6a254",
+      "name": "Gift Land Centre",
+      "floors": 9,
+      "look": "balcony_bands",
+      "wall": "#ebeae6",
+      "trim": "#4b4e52",
+      "source": "seen in DubaiStreetsWalker fC42ObNMnxQ-2, 7ztjrT_zcEw-1, Hqh-Sf4gZmg-1, jxVTOTPYNBk-2: 2 shop storeys and about 7 of balconies (counted, plus or minus 1), white frame with dark rails; board of Al Fahim Clinic on the same corner"
+    },
+    {
+      "id": "16829bdb",
+      "name": "Giordano building",
+      "look": "balcony_stacks",
+      "wall": "#c9c7c2",
+      "source": "seen in DubaiStreetsWalker 7ztjrT_zcEw-1, jxVTOTPYNBk-2, Hqh-Sf4gZmg-1: light grey, stepped projecting balconies, cream shop band along the corner"
+    },
+    {
+      "id": "905892a9",
+      "name": "Jovial Centre",
+      "wall": "#d5d3cf",
+      "glass": "green",
+      "source": "seen in DubaiStreetsWalker S-dIXpOFLLw-2, rYpGaNOGAsE-2: dark green glass corner under a light grey curved band, light grey stepped balconies beside it"
+    },
+    {
+      "id": "bb1ef97f",
+      "name": "Boot House corner",
+      "floors": 7,
+      "look": "balcony_bands",
+      "wall": "#dddcd8",
+      "source": "seen in DubaiStreetsWalker GUNZRRzjJ_8-2, lOjsY8hzlAM-3, BYyBtq93A3E-2: shop, dark mezzanine and 5 storeys of wavy balconies with glass rails, light grey panels"
+    },
+    {
+      "id": "84fe38f2",
+      "name": "Vienna Hotel",
+      "floors": 6,
+      "look": "punched",
+      "wall": "#e9e8e6",
+      "source": "seen in DubaiStreetsWalker lOjsY8hzlAM-3, 4fvMppG_sVY-3: white, small square windows, blue vertical sign"
+    },
+    {
+      "id": "c6db66a7",
+      "name": "Block north of Al Sabkha bus station",
+      "floors": 6,
+      "look": "arabic",
+      "wall": "#d2ba97",
+      "source": "seen in DubaiStreetsWalker GUNZRRzjJ_8-2, T85kFgVOmKA-2, XwY9f-4v098-2: sand coloured, grouped arched openings, small oriels at the corner; matched by its place at the bus station"
+    },
+    {
+      "id": "0f413cb6",
+      "name": "Building over Kashkha, Naif Road",
+      "floors": 7,
+      "look": "punched",
+      "wall": "#ecebe8",
+      "source": "seen in DubaiStreetsWalker q28cSip6HqY-3, SXkvoqAwMTk-2: white classical front, tall arched windows on the first floor, small hoods over the windows above"
+    },
+    {
+      "id": "5396a7e5",
+      "name": "Pak Rose Restaurant building",
+      "floors": 3,
+      "look": "punched",
+      "wall": "#dcd3c4",
+      "source": "seen in DubaiStreetsWalker 5VBNfbqDclM-3: cream, white fins at the corner, orange and white board along the whole ground floor"
+    },
+    {
+      "id": "da1316e4",
+      "name": "Block next to Pak Rose, Hor Al Anz Street",
+      "floors": 3,
+      "look": "arabic",
+      "wall": "#e8e0d2",
+      "source": "seen in DubaiStreetsWalker 5VBNfbqDclM-3: cream, rows of arched balcony openings; matched as the next building along the street"
+    },
+    {
+      "id": "6fd240b5",
+      "name": "Talal Supermarket building",
+      "floors": 4,
+      "look": "balcony_bands",
+      "wall": "#9a9d90",
+      "source": "seen in DubaiStreetsWalker 6-QY0um4tpM-2: rounded corner, bands of grey-green metal panels with recessed balconies; sign TALAL MARKET. The mapped outline has no rounded corner, so the match is likely, not certain"
+    },
+    {
+      "id": "c030b9d7",
+      "name": "Building of Bustan Mandi, Deira Enrichment Project",
+      "floors": 5,
+      "look": "punched",
+      "wall": "#d0bda3",
+      "trim": "#4b4e52",
+      "podium": 2,
+      "source": "seen in DubaiStreetsWalker AzAbselQaBM-3, BFWJAA0yZPc-2, ji9ATkiNYG0-1: 2 tall shop storeys in stone piers and 3 storeys above, narrow paired windows, dark metal balconies, roof pergola. Matched to the nearest outline, 6 m from the mapped restaurant, so likely, not certain. 15 m in the map is low for 5 storeys with tall shops"
     }
   ]
 }

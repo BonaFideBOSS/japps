@@ -241,7 +241,7 @@ if (wet < 1.) {
   diffuseColor.rgb = land;
   // Street lamps light the paved ground around them; open plots stay dim.
   float lamps = uHasPaint * smoothstep(.0, .5, textureLod(uSurface, vGround.zw, 4.).g);
-  gGlow = land * vec3(1., .74, .48) * uNight * (.03 + .13 * lamps) * (1. - pool);
+  gGlow = land * vec3(1., .54, .2) * uNight * (.006 + .15 * lamps) * (1. - pool);
   if (pool > 0.) {
     waveN = waves(gp * 2., uTime, dist);
     vec2 tiles = pavers(gp + waveN.xz * .4, vec2(.3, .3), .03);
@@ -350,8 +350,9 @@ void main() {
   float veil = smoothstep(.56, .9, fbm(q * .8 + uTime * .0015)) * smoothstep(.03, .3, h) * smoothstep(.35, .65, noise4(q * .16 + 5.).r);
   vec3 cloud = mix(uHorizon, vec3(1.), .4) * (1. - uNight * .95) + uSunColor * pow(s, 5.) * .25 * up;
   c = mix(c, cloud, veil * .42);
+  // The city outshines all but the brightest stars.
   vec2 st = d.xz / (abs(d.y) + .3) * 190.;
-  c += step(.9975, hash12(floor(st))) * uNight * .55 * smoothstep(.08, .35, h) * smoothstep(.5, .1, length(fract(st) - .5));
+  c += step(.9996, hash12(floor(st))) * uNight * uNight * .1 * smoothstep(.08, .35, h) * smoothstep(.5, .1, length(fract(st) - .5));
   gl_FragColor = vec4(c, 1.);
   ${graded}
   #include <colorspace_fragment>

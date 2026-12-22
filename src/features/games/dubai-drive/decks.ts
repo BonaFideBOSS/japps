@@ -28,7 +28,15 @@ export interface Deck {
   halls: readonly Box[];
   /** Parking spaces, see parking.ts: x, z and turn in degrees. */
   bays: readonly number[];
-  loops: readonly Box[];
+  /** The two small car parks behind the ring, by the lake. */
+  lots: readonly Box[];
+  /** Walls with shops, and the name and trade of each bay's tenant. */
+  shops: readonly {
+    wall: readonly number[];
+    tenants: readonly (string | number)[];
+  }[];
+  /** Spaces of the car parks by the lake, listed like `bays`. */
+  rear: readonly number[];
   towers: readonly { name: string; box: Box }[];
 }
 export const decks: readonly Deck[] = deckData;

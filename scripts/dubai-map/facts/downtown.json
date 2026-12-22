@@ -570,19 +570,23 @@
       "id": "c5eb6255",
       "name": "Burj Royale",
       "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#e6e0d3",
-      "glass": "blue",
-      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+      "look": "grid",
+      "wall": "#b9ac90",
+      "glass": "black",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge; seen in DubaiStreetsWalker uzz_3n9UxTQ-1, eswa96zDfTk-2 (by its place right of the EDITION; beige frame in blocks of about 5 storeys, dark glazing, dark crown with white EMAAR letters at the roof edge, not over the door)",
+      "trim": "#4b4e52",
+      "crown": "flat"
     },
     {
       "id": "6d37ebec",
       "name": "Boulevard Point",
       "style": "apartment",
       "look": "balcony_stacks",
-      "wall": "#e2dac9",
-      "glass": "blue",
-      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+      "wall": "#c4bcb0",
+      "glass": "black",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge; seen in DubaiStreetsWalker uzz_3n9UxTQ-1, eswa96zDfTk-2, KtxvVOOLA3E-2, Wwm6tVwckHs-1 (known by the round screen podium with the CZN Burak sign at its foot; full-height pale piers between dark balcony stacks; piers and a few steps drawn in warm LED lines at night)",
+      "trim": "#4b4e52",
+      "crown": "flat"
     },
     {
       "id": "9723bbbe",
@@ -623,8 +627,11 @@
       "name": "The 118",
       "style": "apartment",
       "look": "balcony_bands",
-      "wall": "#e9e4d8",
-      "source": "appearance from general knowledge of the building"
+      "wall": "#cdb48c",
+      "source": "appearance from general knowledge of the building; seen in DubaiStreetsWalker uzz_3n9UxTQ-1, eswa96zDfTk-2, KtxvVOOLA3E-2 (by its place between Boulevard Point and the EDITION; plain ochre stone base about 6 storeys high)",
+      "trim": "#dcd0b4",
+      "glass": "blue",
+      "crown": "stepped"
     },
     {
       "id": "3cf1790f",
@@ -788,7 +795,8 @@
       "style": "apartment",
       "look": "arabic",
       "wall": "#dcc7a2",
-      "source": "low sand coloured hotel, appearance from general knowledge of the building"
+      "source": "low sand coloured hotel, appearance from general knowledge of the building; seen in DubaiStreetsWalker lDUympL8S74-1 (sign readable on the roof line; small green-tinted windows, round corner turrets with little domes)",
+      "glass": "green"
     },
     {
       "id": "b392a48e",
@@ -827,9 +835,9 @@
       "name": "Souk Al Bahar",
       "style": "commercial",
       "look": "arabic",
-      "wall": "#d2b185",
+      "wall": "#d9bf92",
       "trim": "#6d5a48",
-      "source": "sandstone Arabian market building, appearance from general knowledge of the building"
+      "source": "sandstone Arabian market building, appearance from general knowledge of the building; seen in DubaiStreetsWalker EODNmk62Nbg-3, YpuoJ4oYa0M-2 (sign readable, white lit letters 'Dubai Mall Souk Al Bahar'; large white EMAAR on the roof; every edge and arch strung with warm bulbs at night)"
     },
     {
       "id": "f51e33d0",
@@ -1132,11 +1140,13 @@
       "name": "The Heritage Hotel (Manzil Downtown)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d6b98f",
+      "wall": "#cbb597",
       "trim": "#6d5a48",
       "glass": "clear",
       "crown": "flat",
-      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides); seen in DubaiStreetsWalker VY6S3lsZ4lQ-2 (Manzil lettering on the wall; small domes on two corners, one stack of wooden balconies on the corner, two-storey black glass box with lattice screens at the street)",
+      "floors": 10,
+      "podium": 2
     },
     {
       "id": "dd3af78b",
@@ -1718,11 +1728,13 @@
       "id": "1a8e80cd",
       "name": "City Walk block",
       "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#d2cabd",
-      "trim": "#8a4b32",
+      "look": "fins",
+      "wall": "#dcd6c8",
+      "trim": "#1f2224",
       "crown": "flat",
-      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae); seen in DubaiStreetsWalker rhK5QTM5PWE-1, rhK5QTM5PWE-3 (Five Guys sign readable, place f63a0b36 13 m away; two storeys of black glass, above it pale stone bands with thin upright fins; no terracotta seen)",
+      "glass": "clear",
+      "podium": 2
     },
     {
       "id": "31f3c031",
@@ -1829,9 +1841,12 @@
       "name": "Coca-Cola Arena",
       "style": "metal",
       "look": "panels",
-      "wall": "#c9ced2",
+      "wall": "#b89a72",
       "crown": "flat",
-      "source": "rounded metal and glass arena, appearance from general knowledge of the building"
+      "source": "rounded metal and glass arena, appearance from general knowledge of the building; seen in DubaiStreetsWalker 4P7lBKHAO3c-3, rhK5QTM5PWE-1, rhK5QTM5PWE-3 (slanted diamond panels: sand, ochre, brown and grey-green over black glass, thin steel diagonals; height 40-50 m estimated from the picture and the 150 m footprint)",
+      "height": 45,
+      "trim": "#6d5a48",
+      "glass": "black"
     },
     {
       "id": "f7bd799c",
@@ -1926,8 +1941,9 @@
       "name": "Satwa shop-house",
       "style": "commercial",
       "look": "punched",
-      "wall": "#dccfb6",
-      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+      "wall": "#d2cabb",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district; seen in DubaiStreetsWalker CqEwqojkAGQ-2 (sign read, map place 5 m away; ground plus 3; pointed-arch window hoods, AC units below the windows)",
+      "floors": 4
     },
     {
       "id": "801898fd",

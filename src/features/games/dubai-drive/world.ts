@@ -166,12 +166,12 @@ const suns: Record<
   night: {
     elevation: 38,
     azimuth: 140,
-    sun: "#8ea6d6",
-    power: 0.3,
-    sky: "#0a1226",
-    horizon: "#241f28",
-    ambient: 0.75,
-    bounce: "#8a6a4a",
+    sun: "#9fb0d0",
+    power: 0.07,
+    sky: "#04070e",
+    horizon: "#0a0a0d",
+    ambient: 0.2,
+    bounce: "#a86a30",
     night: 1,
     exposure: 1.5,
   },
@@ -269,7 +269,7 @@ export class World {
     farRoad: roadMaterial(this.clear),
     street: streetMaterial(),
     pool: new THREE.MeshBasicMaterial({
-      color: "#ffb768",
+      color: "#ffa245",
       map: glowTexture(),
       transparent: true,
       opacity: 0.2,
@@ -301,8 +301,8 @@ export class World {
       "dubai-solar",
     ),
     lamp: new THREE.PointsMaterial({
-      color: "#ffc98a",
-      size: 7,
+      color: "#ffa94a",
+      size: 9,
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
@@ -555,7 +555,7 @@ export class World {
         return;
       if (!this.mirrors.includes(o.material)) this.mirrors.push(o.material);
       o.material.envMap = this.environment?.texture ?? null;
-      o.material.envMapIntensity = this.night === 1 ? 0.4 : 0.6;
+      o.material.envMapIntensity = this.night === 1 ? 0.3 : 0.6;
     });
     setLandmarkNight([mark], this.night);
     mark.visible = false;
@@ -1622,7 +1622,7 @@ export class World {
     // Only the hand-made landmarks need a mirror of the sky.
     for (const m of this.mirrors) {
       m.envMap = this.environment.texture;
-      m.envMapIntensity = time === "night" ? 0.4 : 0.6;
+      m.envMapIntensity = time === "night" ? 0.3 : 0.6;
     }
     this.shadowsStale = [true, true];
     pmrem.dispose();

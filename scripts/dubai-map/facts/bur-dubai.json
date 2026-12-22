@@ -152,6 +152,468 @@
       "height": 9,
       "style": "civic",
       "source": "low children's centre; height estimated"
+    },
+    {
+      "id": "8bf480cd",
+      "name": "Dolphin Hotel Apartments",
+      "look": "balcony_stacks",
+      "wall": "#cf9b70",
+      "trim": "#b98a55",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker HXhjRc6NMuA-3, yKbZXQncPmU-3, txePp8X6mmM-1, CYLiauBwHlk-1"
+    },
+    {
+      "id": "39e2216c",
+      "name": "White block beside Dolphin Hotel (Bareeze on the ground floor)",
+      "floors": 5,
+      "look": "punched",
+      "wall": "#ece9e2",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker HXhjRc6NMuA-3, XgX4rSR_QNM-1, nMpVSkDfm_c-3"
+    },
+    {
+      "id": "cf7a242a",
+      "name": "York International Hotel",
+      "floors": 9,
+      "look": "strips",
+      "wall": "#d3c9b6",
+      "glass": "teal",
+      "source": "seen in DubaiStreetsWalker NBkCoZjLxl4-1, NFXOSMVIsmg-1, 6Vu9SxnfiMg-1, oOAGz6ZH9vU-1"
+    },
+    {
+      "id": "a4f54a80",
+      "name": "Al Sharafi Centre",
+      "floors": 5,
+      "look": "ribbon",
+      "wall": "#e0d4bd",
+      "trim": "#1f2224",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker NFXOSMVIsmg-1, 6Vu9SxnfiMg-1, oOAGz6ZH9vU-1, Flh2apFA4aI-3 (its west corner is a separate light grey block with a curved teal glass bay)"
+    },
+    {
+      "id": "3d8a5aa0",
+      "name": "Al Raffa Tower, podium with Day To Day",
+      "floors": 3,
+      "height": 13,
+      "look": "arabic",
+      "wall": "#cdbfa6",
+      "trim": "#8f9296",
+      "source": "seen in DubaiStreetsWalker NBkCoZjLxl4-1, iqlQyoihT7E-1, 6Vu9SxnfiMg-1, Flh2apFA4aI-3"
+    },
+    {
+      "add": true,
+      "name": "Al Raffa Tower, tower part",
+      "lat": 25.25815,
+      "lon": 55.2965,
+      "width": 28,
+      "depth": 26,
+      "angle": 60,
+      "base": 13,
+      "height": 88,
+      "wall": "#cfc4b2",
+      "look": "balcony_stacks",
+      "glass": "black",
+      "crown": "stepped",
+      "source": "seen in DubaiStreetsWalker 6xxZFIS8Oao-2, Flh2apFA4aI-2, Flh2apFA4aI-3 (about 22 balcony rows counted above the podium; position on the podium, size and angle unsure)"
+    },
+    {
+      "id": "683d4f59",
+      "name": "Musalla Towers with Al Madina Hypermarket",
+      "look": "balcony_stacks",
+      "wall": "#d6c3a5",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "seen in DubaiStreetsWalker 4zvVV1id0QE-1, NFXOSMVIsmg-1, oOAGz6ZH9vU-1, 0-poFGGHY5M-3 (north-east flank steps down floor by floor; hypermarket is a grey low block at its foot)"
+    },
+    {
+      "id": "de5c5244",
+      "name": "Giordano corner, Al Hisn Street and Al Fahidi Street",
+      "floors": 6,
+      "height": 23,
+      "look": "balcony_stacks",
+      "wall": "#c9c6c1",
+      "trim": "#4b4e52",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker PjegI81O3Xg-3, txePp8X6mmM-2, DXtCwXGyV1A-2"
+    },
+    {
+      "id": "9c0a80f3",
+      "name": "Mabrook / Fabric World block, Al Hisn Street",
+      "floors": 6,
+      "height": 22,
+      "look": "balcony_bands",
+      "wall": "#d8d0c4",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker NBkCoZjLxl4-2, RScLv4DuxmI-3"
+    },
+    {
+      "id": "7d6bfcc1",
+      "name": "Bab Al Bait curved corner, Al Hisn Street and 25c Street",
+      "floors": 3,
+      "height": 12,
+      "look": "fins",
+      "wall": "#d9cbb8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker NBkCoZjLxl4-2, yBuqg1dHKmU-3, cs3GWDvcqe8-3, zBviOyZpals-2"
+    },
+    {
+      "id": "21face09",
+      "name": "Low building with a wind tower, north end of Al Hisn Street",
+      "floors": 3,
+      "height": 13,
+      "look": "arabic",
+      "wall": "#d2b78e",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker txePp8X6mmM-2, DXtCwXGyV1A-2, RScLv4DuxmI-3, NBkCoZjLxl4-2, XgX4rSR_QNM-2 (square wind tower about 4 m wide and 20 m high stands at its south-west corner; placed by sight line up Al Hisn Street)"
+    },
+    {
+      "id": "82e0930b",
+      "name": "Rivoli block (Rado) with Kalyan Jewellers on its corner",
+      "floors": 6,
+      "height": 23,
+      "look": "grid",
+      "wall": "#bdb5aa",
+      "trim": "#f2f0ea",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker DXtCwXGyV1A-3, 6Vu9SxnfiMg-3, qZckgTe0dr8-3, DXtCwXGyV1A-2 (upper floors behind tall white ovals; which part is Kalyan is unsure)"
+    },
+    {
+      "id": "d2c5df89",
+      "name": "Malabar Gold block",
+      "floors": 8,
+      "height": 29,
+      "look": "punched",
+      "wall": "#8f7a6b",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker qMcbxYufd5o-3, nqh_gEgwm-k-1, 6Vu9SxnfiMg-3, CYLiauBwHlk-3"
+    },
+    {
+      "id": "c14cdfd3",
+      "name": "Tanishq block",
+      "floors": 8,
+      "height": 29,
+      "look": "punched",
+      "wall": "#8f7a6b",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker nqh_gEgwm-k-1, 6Vu9SxnfiMg-3 (reads as one brown front with Malabar)"
+    },
+    {
+      "id": "f5b78d99",
+      "name": "Economic Exchange block, Al Fahidi Street",
+      "floors": 6,
+      "height": 22,
+      "look": "balcony_bands",
+      "wall": "#d3bd8e",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker XgX4rSR_QNM-3, WCKi84ps2Kg-2, qMcbxYufd5o-3 (blank white east end wall)"
+    },
+    {
+      "id": "cb3c8de2",
+      "name": "Concorde Inn Hotel",
+      "floors": 7,
+      "look": "punched",
+      "wall": "#8c8178",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker ZeLNWl0XMvM-2, gUEXwmzOoXs-2"
+    },
+    {
+      "id": "8b7a67b7",
+      "name": "Long sand-coloured arcade block with car park, opposite RALS Clinic",
+      "floors": 5,
+      "look": "arabic",
+      "wall": "#d6a66a",
+      "trim": "#f2f0ea",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker qMcbxYufd5o-1, 1SXgRyqxfQ4-1, PjegI81O3Xg-1, 5zV69Js1UTM-1"
+    },
+    {
+      "id": "17416e55",
+      "name": "Golden Stone Electronics corner, Al Raffa Street and 21a Street",
+      "look": "balcony_bands",
+      "wall": "#c2bbb0",
+      "glass": "green",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker P1BCobv7yRI-1"
+    },
+    {
+      "id": "d274b092",
+      "name": "Oasis Mountain Trading corner, Al Raffa Street and 21a Street",
+      "floors": 6,
+      "look": "ribbon",
+      "wall": "#b48e69",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker P1BCobv7yRI-1"
+    },
+    {
+      "id": "0680ec5c",
+      "name": "Concorde Creek View Hotel",
+      "look": "arabic",
+      "wall": "#b0835f",
+      "trim": "#d8b15a",
+      "glass": "black",
+      "crown": "stepped",
+      "source": "seen in DubaiStreetsWalker CD2TmmsGAPc-2, 9hpmpFZ70E0-3 (gold light lines around the tall pointed windows)"
+    },
+    {
+      "id": "893f886b",
+      "name": "Ministry of Finance",
+      "look": "strips",
+      "wall": "#d9cbaa",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker CD2TmmsGAPc-2"
+    },
+    {
+      "id": "64c683c3",
+      "name": "Creek front office beside Concorde Creek View",
+      "floors": 7,
+      "height": 25,
+      "look": "punched",
+      "wall": "#dcd3c4",
+      "trim": "#8a4b32",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker SAcOOJ6lPl0-1, 9hpmpFZ70E0-3"
+    },
+    {
+      "id": "3f28a12f",
+      "name": "Creek front hotel block",
+      "look": "arabic",
+      "wall": "#cdb796",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker SAcOOJ6lPl0-1, 9hpmpFZ70E0-3"
+    },
+    {
+      "id": "8bfcc537",
+      "name": "Bank of Baroda tower at the abra station",
+      "look": "balcony_bands",
+      "wall": "#c9a47c",
+      "trim": "#8a4b32",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker 9hpmpFZ70E0-3, PS605Ru8XMk-1 (overhanging tiled roof edge, yellow roof sign)"
+    },
+    {
+      "id": "463ded3d",
+      "name": "Al Shindagha Watch Tower",
+      "height": 12.5,
+      "look": "arabic",
+      "wall": "#b8996f",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker wqpILatE_O0-1, 9hpmpFZ70E0-1 (square, tapering, toothed top)"
+    },
+    {
+      "id": "92b07fcf",
+      "name": "Round watch tower at the Bur Dubai abra station",
+      "height": 11,
+      "look": "arabic",
+      "wall": "#c2a27c",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker CD2TmmsGAPc-3, PS605Ru8XMk-1, Lhpl56w7me4-2 (round, tapering, toothed top; place matched by its 5.5 m round outline and the tower block behind)"
+    },
+    {
+      "id": "322c7684",
+      "name": "Wescott Hotel",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dfd0ba",
+      "trim": "#4b4e52",
+      "glass": "black",
+      "source": "seen in DubaiStreetsWalker yPmTFwKWqXQ-1, RX-d8XWhF0Q-1, x03pDl2gPVQ-1; small square windows, one blank dark glass panel about 8 storeys high"
+    },
+    {
+      "id": "d4e27a48",
+      "name": "Silver Sands 3",
+      "floors": 8,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e6e1d8",
+      "trim": "#4b4e52",
+      "source": "seen in DubaiStreetsWalker r4rEQj5fTm4-2; name on the roof edge; balcony floors and small-window floors alternate"
+    },
+    {
+      "id": "78e437bb",
+      "name": "Four Points by Sheraton Bur Dubai",
+      "style": "commercial",
+      "wall": "#d3d3ce",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "source": "seen in DubaiStreetsWalker YlpjuZOiGEg-1; ground floor only: light frames, dark green glass, brown stone plinth, curved blue canopy"
+    },
+    {
+      "id": "4c21d0ec",
+      "name": "Al Fahidi Fort (Dubai Museum)",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c4aa83",
+      "source": "seen in DubaiStreetsWalker AD6BJtDd_WQ-1, EuH0ILs9ut4-3; plain coral stone wall about 5 m, round corner tower about 3 times as high with a flared foot, square tower at the other corner"
+    },
+    {
+      "id": "7560dc23",
+      "name": "Emarat fuel station canopy, Al Ghubaiba",
+      "style": "canopy",
+      "wall": "#3fa648",
+      "trim": "#3b6ea5",
+      "source": "seen in DubaiStreetsWalker adqbkmXpkwI-1, x03pDl2gPVQ-1; green edge with a blue end, white underside, green columns on dark bases"
+    },
+    {
+      "id": "3e64b508",
+      "name": "Lulu Shopping, Al Karama Street",
+      "floors": 5,
+      "style": "commercial",
+      "look": "balcony_stacks",
+      "wall": "#ddd9cf",
+      "trim": "#a7b3bb",
+      "glass": "teal",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker RIdg2Jy9Pu0-3 (sign read; ground plus 4 counted; pale stone panels, grey tile centre bay, teal windows)"
+    },
+    {
+      "id": "3a6f9004",
+      "name": "Wide Range Restaurant building, Karama",
+      "floors": 5,
+      "style": "commercial",
+      "look": "balcony_corners",
+      "wall": "#d6cab5",
+      "trim": "#6d5a48",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker hhFUe1hoCsI-2, RMhkWVqdD-U-1, nd28gGxmwPE-1 (sign read, map place 7 m from the wall; ground plus 4 counted; brown-grey glass corner bay, round balconies, blank cream side wall)"
+    },
+    {
+      "id": "4e798333",
+      "name": "City Mart building, Karama",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d3b78c",
+      "trim": "#d8b15a",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker DCOwTK04l9M-1 (sign read, map place inside the outline; tan plaster, arched loggias, frosted glass balcony fronts)"
+    },
+    {
+      "id": "96306cee",
+      "name": "Ascana (Chittilappilly Jewellers)",
+      "floors": 4,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8e5dd",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker fkvUguOWXZg-3 (signs read, map place 3 m away, Dubai Frame behind it as expected; ground plus 3; paired arched loggias, tall arched grey lattice panels)"
+    },
+    {
+      "id": "acfa8129",
+      "name": "Khalid Gaya Travels building, Karama",
+      "floors": 4,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d9d0c2",
+      "trim": "#c9c4b8",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker 7ewfD-paTyI-3 (sign read, map place inside the outline; ground plus 3; solid balcony fronts at the corner, boxed window AC units on the long side)"
+    },
+    {
+      "id": "e3152989",
+      "name": "Regal Fabrics building with domed corners, Kuwait Street",
+      "floors": 5,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#d9cdc3",
+      "trim": "#f2f0ea",
+      "glass": "green",
+      "crown": "dome",
+      "source": "seen in DubaiStreetsWalker J7byxjMpE_g-2 (REGAL sign read), H8M2o1_afA4-3, HnlUOtsRR7Y-3, RMhkWVqdD-U-3 (that the domed front is this same building is inferred from the two rounded corners of the outline on the street side; ground plus 4, pediment with green glass centre, blue-grey domes on both round corners)"
+    },
+    {
+      "id": "64dcdf67",
+      "name": "Lulu Hypermarket Karama",
+      "floors": 5,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e7e6e2",
+      "trim": "#c9c4b8",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker hhFUe1hoCsI-1 (sign read, map place inside the outline; ground plus 4; white panels, recessed balcony stacks between punched windows)"
+    },
+    {
+      "id": "06b487ac",
+      "name": "Karama Shopping Complex block",
+      "floors": 4,
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#dccfb4",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker Gbsy47Xp3Ck-1, fkvUguOWXZg-2, 9e0qqmPkg14-3 (shop arcade plus 3; deep square loggias between broad piers, blank end walls with full-height murals; the frames show identical blocks of the complex, map place inside this one)"
+    },
+    {
+      "id": "1575e906",
+      "name": "Classic City, Al Satwa Road",
+      "floors": 3,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#b9b8b3",
+      "trim": "#8f9296",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker CqEwqojkAGQ-2 (sign read, map place 3 m away, Al Noor Polyclinic beside it; ground plus 2: glass shop windows, wavy grey bay storey on top)"
+    },
+    {
+      "id": "39321917",
+      "name": "Al Satwa Bus Station",
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#a39b8c",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker hXiwDb5X188-2 (STATION lettering and RTA logo; windowless slab of stone strips over a drive-through portal and shops)"
+    },
+    {
+      "id": "d0339e19",
+      "name": "Al Satwa Mosque",
+      "style": "mosque",
+      "wall": "#dcc9a3",
+      "trim": "#dcd0b4",
+      "crown": "dome",
+      "source": "seen in DubaiStreetsWalker 56Crp7f6dEc-3 (sand stone block, one dome, two ringed minarets, palms; no sign read, matched as the only large mosque on Al Satwa Road)"
+    },
+    {
+      "id": "9beeb76b",
+      "name": "The Regent Palace Hotel",
+      "style": "commercial",
+      "look": "ribbon",
+      "wall": "#d5d6d2",
+      "trim": "#a7b3bb",
+      "glass": "green",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker PK_HZh6PGGM-3 (vertical sign and billboard read; pale panels, green ribbon windows)"
+    },
+    {
+      "id": "708f3469",
+      "name": "BurJuman Mall",
+      "style": "mall",
+      "look": "panels",
+      "wall": "#c6b795",
+      "trim": "#dcd0b4",
+      "glass": "green",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker PK_HZh6PGGM-2, PK_HZh6PGGM-3, 4SJ6uSoICBk-2, 7nYU1VdVoCU-1 (sand stone panels, pale green glass gables and a round green glass entrance canopy)"
     }
   ]
 }

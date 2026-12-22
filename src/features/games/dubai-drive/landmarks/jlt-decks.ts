@@ -24,6 +24,7 @@ import {
   turned,
 } from "./coat";
 import { DeckTop, GAP, TOP } from "./deck-paint";
+import { type Board, shopFront, shopNames } from "./jlt-shops";
 import type { Point } from "./kit";
 
 const CONCRETE = paint("#d8cebd", 0.12);
@@ -555,7 +556,14 @@ export function jltDeck(deck: Deck) {
     const across = (a: number, z0: number, b: number, z1: number) =>
       s > 0 ? clip(edge, a, z0, b, z1) : clip(edge, -b, z0, -a, z1);
     paved(across(kerb + 6.2, -16, wide + 1, 27.5));
-    paved(across(50, -99, wide + 1, -16.01));
+    // Brick corner between a tower's drop-off zone and the car park by the lake.
+    const lot = deck.lots.find((q) => (q[0] + q[2]) * s > 0);
+    const from = lot ? Math.min(Math.abs(lot[0]), Math.abs(lot[2])) + 11.6 : 50;
+    if (lot && lot[3] < -17) paved(across(from, lot[3] + 0.2, wide + 1, -16.2));
+    if (lot) {
+      const side = Math.max(Math.abs(lot[0]), Math.abs(lot[2])) + 0.6;
+      paved(across(side, -99, wide + 1, Math.min(lot[3], -16.2)));
+    }
     const box = deck.halls.find((q) => (q[0] + q[2]) * s > 0);
     if (!box) continue;
     const near = Math.min(Math.abs(box[0]), Math.abs(box[2]));
@@ -726,6 +734,7 @@ export function jltDeck(deck: Deck) {
       return sum + x * v - u * z;
     }, 0),
   );
+  const boards: Board[] = [];
   edge.forEach((a, i) => {
     const b = edge[(i + 1) % edge.length];
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -737,7 +746,12 @@ export function jltDeck(deck: Deck) {
       ((b[1] - a[1]) / l) * turnOf,
       ((a[0] - b[0]) / l) * turnOf,
     ];
-    if (mz > 33 && l > 3) openSide(m, a, b, out);
+    const shops = deck.shops.find(
+      ({ wall: [x, z, u, v] }) =>
+        Math.hypot(x - a[0], z - a[1]) + Math.hypot(u - b[0], v - b[1]) < 0.4,
+    );
+    if (shops) boards.push(...shopFront(m, a, b, out, shops.tenants));
+    else if (mz > 33 && l > 3) openSide(m, a, b, out);
     else closedSide(m, a, b, out, mz < -22);
   });
 
@@ -770,32 +784,24 @@ export function jltDeck(deck: Deck) {
   if (deck.name === "M") locker(m, -(half + 3.4), 30.6, 0.35);
   wayDown(m, top, pit);
   m.box([-PIT - 2.6, 0.12, -2], [1.1, 0.75, 5.5], CONCRETE);
-  for (const box of deck.loops) {
-    const [x, z] = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
-    const round = oval(4.1, 4.1, 24).map(([a, b]): Point => [a + x, b + z]);
-    if (!round.every(([a, b]) => onDeck(deck, a, b))) continue;
-    m.fine = false;
-    m.solid(round, -0.02, 0.55, stone("#c2ab8d"), leaf("#526630"));
-    m.fine = true;
-    m.add(
-      new THREE.IcosahedronGeometry(1.25, 2).translate(x, 1.5, z),
-      leaf("#46592a"),
-    );
-    for (const [a, b] of [
-      [2.3, 0.8],
-      [-1.7, 2],
-      [-0.9, -2.3],
-    ])
-      m.add(
-        new THREE.IcosahedronGeometry(0.7, 1).translate(x + a, 0.95, z + b),
-        leaf("#5f7236"),
-      );
-    bellLamp(m, x + Math.sign(x) * 9.4, z + 9, 0.4);
+  // By the lake: lamps and signs on the brick corners beside each way in.
+  for (const box of deck.lots) {
+    const s = Math.sign(box[0] + box[2]);
+    const near = Math.min(Math.abs(box[0]), Math.abs(box[2]));
+    const far = Math.max(Math.abs(box[0]), Math.abs(box[2]));
+    const corner: Point = [s * (near + 13.6), box[3] + 1.4];
+    if (onDeck(deck, corner[0], corner[1])) {
+      bellLamp(m, corner[0], corner[1], 0.4 * s, 0.1);
+      sign(m, corner[0] - s * 1.7, corner[1], 0, "#efece4", "#2d2c2a");
+    }
+    const back: Point = [s * (far - 1), box[1] + 1.4];
+    if (onDeck(deck, back[0], back[1])) mast(m, back[0], back[1], 0.8 * s, 1);
   }
   m.fine = false;
 
   const group = m.build();
   group.add(top.build(deck), totem(deck, slope(0, foot - 3) + 0.1));
+  if (boards.length) group.add(shopNames(boards));
   group.rotation.y = deck.turn;
   return group;
 }

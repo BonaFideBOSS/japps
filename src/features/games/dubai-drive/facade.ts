@@ -358,10 +358,10 @@ if (style > 39.) {
     glint += gm * uSunColor * pow(max(dot(reflect(V, Ng), uSun), 0.), 900.) * 14. * (1. - uNight);
     gRough = mix(.5, .3, gm);
     // Whole office floors go dark; a few stay lit.
-    float busy = step(.55, hash12(vec2(s, seed * 1.7)));
-    float on = step(mix(.93, .5, busy), hash12(floor(cell * vec2(.34, 1.)) + seed * 3.7));
+    float busy = step(.74, hash12(vec2(s, seed * 1.7)));
+    float on = step(mix(.95, .42, busy), hash12(floor(cell * vec2(.34, 1.)) + seed * 3.7));
     vec3 lamp = mix(vec3(1., .7, .42), vec3(.82, .9, 1.), step(.55, hd));
-    glint += lamp * gm * (1. - sp) * mix(.13, on, near * .7 + .3) * uNight * (.15 + .7 * hc) * mix(1., .5 + in_.r, near);
+    glint += lamp * gm * (1. - sp) * mix(.02 + .22 * busy, on, near * .7 + .3) * uNight * (.3 + 1.5 * hc) * mix(1., .5 + in_.r, near);
   } else if (look < 21.) {
     // --- windows and balconies ---------------------------------------------------
     vec2 q;
@@ -429,11 +429,12 @@ if (style > 39.) {
     Ng = normalize(N + (T * (hash12(cell + 3.) - .5) + vec3(0., hash12(cell + 9.) - .5, 0.)) * .03 * near);
     gRough = mix(gRough, .5, gm);
     // Lights come on after sunset, room by room.
-    float on = step(.72, hash12(cell * 1.3 + seed * 3.7)) * step(.5, curtain);
+    float home = mix(.74, .95, hash12(vec2(seed, 8.3)));
+    float on = step(home, hash12(cell * 1.3 + seed * 3.7)) * step(.35, curtain);
     if (look == 13.) { on = .3; }
-    vec3 lamp = mix(vec3(1., .62, .3), vec3(.86, .92, 1.), look == 13. ? .6 : step(.8, hash12(cell * 1.7 + seed)));
+    vec3 lamp = mix(vec3(1., .66, .34), vec3(.92, .96, .94), look == 13. ? .6 : step(.55, hash12(cell * 1.7 + seed)));
     float glow = look == 13. ? open * (1. - h.y) * .6 : gm;
-    glint += lamp * glow * mix(.13, on, near * .7 + .3) * uNight * (look == 13. ? .8 : .25 + .8 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
+    glint += lamp * glow * mix((1. - home) * .3, on, near * .6 + .4) * uNight * (look == 13. ? .8 : .4 + 1.5 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
     if (look == 18.) glint += gm * vec3(1., .74, .46) * uNight * .4;
   } else if (look == 26.) face *= .5 + .9 * g3.r;
   else if (look == 25.) { gRough = .42; gMetal = .35; face *= .8 + .3 * stripe(v / 2.4, .94, fw.y / 2.4); }
@@ -468,8 +469,8 @@ if (style > 39.) {
     glint += (gm + fin) * uSunColor * pow(max(dot(reflect(V, Ng), uSun), 0.), 260.) * 5. * (1. - uNight);
     gRough = .38; gMetal = fin * .5;
     float on = step(.8, hash12(cell * vec2(.37, 1.3) + seed * 3.7));
-    glint += vec3(1., .78, .5) * gm * (1. - solid) * mix(.16, on, near) * uNight * .5;
-    glint += vec3(.8, .88, 1.) * band * uNight * .07;
+    glint += vec3(1., .78, .5) * gm * (1. - solid) * mix(.12, on, near) * uNight * .6;
+    glint += vec3(.8, .88, 1.) * (band * .05 + fin * smoothstep(120., 640., w) * .1 + top * .35) * uNight;
   } else if (look == 23.) {
     // Glazed pavilions behind stacked silver louvres.
     float blade = stripe(v / .55, .42, fw.y / .55), edge = stripe(v / 4.4, .12, fw.y / 4.4), post = stripe(u / 4.5, .035, fw.x / 4.5);
@@ -570,6 +571,17 @@ if (style > 39.) {
     face = mix(face, vec3(.12), door * max(step(abs(abs(x) - 2.15), .06) * step(v, hh), step(abs(x), 2.2) * step(abs(v - hh), .08)));
     float man = (1. - door) * step(abs(x - 1.), .5) * step(v, 2.15);
     face = mix(face, vec3(.16, .2, .24), man);
+  }
+  if (uNight > 0.) {
+    // Street lamps reach the lowest floors; the rest of a tower stays dark.
+    glint += face * vec3(1., .6, .27) * uNight * uNight * (.22 * exp(-v * .13) + .008) * (1. - gm);
+    // Some towers wear a lit crown or lines of light down their corners.
+    float show = hash12(vec2(seed, 5.5)), hue = hash12(vec2(seed, 9.1));
+    vec3 neon = hue < .45 ? vec3(1., .74, .42) : hue < .75 ? vec3(.8, .9, 1.) : hue < .9 ? vec3(.2, .38, 1.) : vec3(.55, .22, 1.);
+    float tall = step(75., H) * step(8., L);
+    float crown_ = tall * step(show, .16) * smoothstep(H - 7., H - 6.6, v);
+    float line_ = tall * step(.16, show) * step(show, .23) * (1. - smoothstep(.16, .16 + fw.x, min(u, L - u)));
+    glint += neon * uNight * uNight * (crown_ * (.35 + .4 * smoothstep(H - 7., H, v)) + line_ * 1.3);
   }
   // Streaks below ledges, splash marks at the base, sky light fading in canyons.
   face *= 1. - .25 * smoothstep(1.6, 0., v) * (.3 + .7 * g2.b);

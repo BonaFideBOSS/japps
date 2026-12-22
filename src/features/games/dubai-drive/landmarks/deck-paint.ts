@@ -2,7 +2,7 @@
 // from above onto one picture that covers the deck and its ramp.
 import * as THREE from "three";
 import { type Deck, island, RAMP } from "../decks";
-import { deckBays } from "../parking";
+import { type Bay, deckBays, rearBays } from "../parking";
 import { patch } from "../shaders";
 
 /** The picture's corner and size in the deck's own metres. */
@@ -94,16 +94,16 @@ function words(
   ctx.restore();
 }
 
-/** Red spaces between pale lines, each where a car will stand. */
-function bays(ctx: Ctx, deck: Deck) {
+/** Spaces where cars will stand: red with yellow lines, or white on asphalt. */
+function bays(ctx: Ctx, list: Bay[], red: boolean) {
   ctx.lineWidth = 0.1;
-  for (const { x, z, turn, width: w, length: l } of deckBays(deck)) {
+  for (const { x, z, turn, width: w, length: l } of list) {
     ctx.save();
     ctx.translate(x, z);
     ctx.rotate(-turn);
-    ctx.fillStyle = RED;
+    ctx.fillStyle = red ? RED : "rgba(84,82,79,.55)";
     ctx.fillRect(-w / 2, -l / 2, w, l);
-    ctx.strokeStyle = YELLOW;
+    ctx.strokeStyle = red ? YELLOW : WHITE;
     ctx.beginPath();
     for (const e of [-w / 2, w / 2]) {
       ctx.moveTo(e, -l / 2);
@@ -188,22 +188,19 @@ function draw(canvas: HTMLCanvasElement, deck: Deck, scale: number) {
     const r = deck.ring;
     arrow(ctx, Math.cos(a) * r, Math.sin(a) * r, a);
   }
-  // Ways out to the small loops by the lake.
-  for (const box of deck.loops) {
+  // Ways in to the small car parks by the lake: give-way line and arrows.
+  for (const box of deck.lots) {
     const s = Math.sign(box[0] + box[2]);
-    const [x, z] = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
-    ctx.fillStyle = RED;
+    const near = Math.min(Math.abs(box[0]), Math.abs(box[2]));
+    const [x, z] = [s * (near + 7.8), box[3] - 1.5];
+    ctx.strokeStyle = WHITE;
+    ctx.lineWidth = 0.22;
     ctx.beginPath();
-    ctx.ellipse(x, z, 11.5, 11.5, 0, 0, 7);
-    ctx.fill();
-    ctx.fillStyle = ASPHALT;
-    ctx.beginPath();
-    ctx.ellipse(x, z, 8.7, 8.7, 0, 0, 7);
-    ctx.fill();
-    ctx.strokeStyle = YELLOW;
-    ctx.lineWidth = 0.18;
+    ctx.moveTo(x - 3.1, z);
+    ctx.lineTo(x + 3.1, z);
     ctx.stroke();
-    arrow(ctx, s * (deck.ring + 6), -(deck.ring + 1) * 0.72, s * 2.3);
+    arrow(ctx, x - s * 1.6, z - 3.6, 0);
+    arrow(ctx, x + s * 1.6, z - 4.6, Math.PI);
   }
   // Between the two halves of the ramp, where they meet the ring.
   hatch(
@@ -237,7 +234,9 @@ function draw(canvas: HTMLCanvasElement, deck: Deck, scale: number) {
     if (z < deck.foot - 3) arrow(ctx, x, z, s > 0 ? 0 : Math.PI);
   }
   // Car parks over the two halls.
-  bays(ctx, deck);
+  const rear = rearBays(deck);
+  bays(ctx, deckBays(deck).slice(0, -rear.length || undefined), true);
+  bays(ctx, rear, false);
   for (const box of deck.halls) {
     const s = Math.sign(box[0] + box[2]);
     const inner = Math.max(Math.min(Math.abs(box[0]), Math.abs(box[2])), 14);

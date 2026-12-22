@@ -2,18 +2,21 @@
 
 Its clusters follow one plan: three towers around a roundabout on a deck one
 storey above the street, a ramp up to it between two parking halls and two small
-drop-off loops by the lake. The map only knows this from above, so this module
+small car parks by the lake. The map only knows this from above, so this module
 finds where each deck ends and how it is turned. The map stages cut streets,
 kerbs, lamps and planting away beneath the decks, and the game models what
 stands there instead (deck-data.ts, written by running this file).
 """
 import json
+import re
 import sys
 
 import numpy as np
 import shapely
 from shapely.affinity import affine_transform
+from shapely.ops import substring
 
+import signs
 from common import *
 
 TOP = Y0 + NY * BLOCK
@@ -60,6 +63,55 @@ def stalls(hall, blocked, deck, half):
                 if len(row) > 2:  # a lone bay in a bend is not worth marking
                     taken = shapely.union_all([taken, *row])
                     out += found
+    return out
+
+
+BAY = 6.0  # metres from column to column of the shop arcades
+
+
+def tenants():
+    """Shops, restaurants and services with their place, best known first."""
+    global _tenants
+    if _tenants is None:
+        rows, at = load("place", ["names", "basic_category", "confidence", "operating_status", "taxonomy", "geometry"])
+        keep = [k for k, r in enumerate(rows) if signs.trade(r) and (r["confidence"] or 0) > 0.55 and r["operating_status"] not in ("permanently_closed", "closed")]
+        jlt = shapely.box(*PROJ(55.125, 25.055), *PROJ(55.16, 25.085))
+        keep = sorted((k for k in keep if jlt.contains(at[k])), key=lambda k: -rows[k]["confidence"])
+        _tenants = [(re.sub(r"\s*[-–(,|/].*$", "", english(rows[k]["names"])).strip(), signs.trade(rows[k])) for k in keep], at[keep]
+    return _tenants
+
+
+_tenants = None
+
+
+def arcade(ring, solid, world, mouth):
+    """Walls at the foot of a deck with shops behind a row of columns, and who trades in each bay."""
+    names, at = tenants()
+    out, used = [], set()
+    side = 1 if shapely.is_ccw(shapely.linearrings(ring)) else -1
+    for a, b in zip(ring[:-1], ring[1:]):
+        l = np.hypot(*(b - a))
+        middle = (a[1] + b[1]) / 2
+        if l < 11 or middle > 26:
+            continue
+        t = (b - a) / l
+        n = np.array([t[1], -t[0]]) * side
+        room = shapely.Polygon([a + n * 0.3, b + n * 0.3, b + n * 6, a + n * 6])
+        if shapely.intersection(room, solid).area > 4 or shapely.distance(room, mouth) < 6:
+            continue
+        wall = world(shapely.LineString([a, b]))
+        close = [int(k) for k in np.flatnonzero(shapely.dwithin(at, wall, 22)) if k not in used and re.fullmatch(r"[A-Z0-9À-ž][\w&'’. +!-]{2,21}", names[k][0])]
+        if middle > -22 and len(close) < 2:
+            continue
+        count = int((l - 0.8) // BAY)
+        row = [("", 0)] * count
+        for k in close:
+            i = int(np.clip(shapely.line_locate_point(wall, at[k]) / l * count, 0, count - 1))
+            free = [j for j in sorted(range(count), key=lambda j: abs(j - i)) if not row[j][0]]
+            if free and abs(free[0] - i) < 4 and names[k][0].lower() not in {r[0].lower() for r in row}:
+                row[free[0]] = names[k]
+                used.add(k)
+        out.append(dict(wall=[round(float(v), 1) for v in (*a, *b)], tenants=[v for r in row for v in r]))
     return out
 
 
@@ -145,11 +197,15 @@ def plan():
         region = world(shapely.union_all([shapely.Polygon(g.exterior), ramp]))
         blocked = shapely.union_all([local(bg[k]).buffer(0.6) for k in btree.query(near)])
         bays = [v for q in front for v in stalls(q, blocked, g, half)]
+        rear = [v for q in loops for v in lakeside(q, blocked, g, float(r))]
         rnd = lambda q: [round(float(v), 1) for v in q]
+        solid = shapely.union_all([*(local(bg[k]) for k in btree.query(near) if k not in towers), *(local(shapely.buffer(q, 5)) for q in wg[wtree.query(near)]),
+                                   *(local(lines[i].buffer(R["width"][i].max() / 2 + 0.6)) for i in ltree.query(near, predicate="intersects"))])
+        shops = arcade(np.array(g.exterior.coords), solid, world, shapely.LineString([(-half - 3, RAMP), (half + 3, RAMP)]))
         decks.append(dict(
             name=name, region=region, x=round(c[0] - X0, 1), z=round(TOP - c[1], 1), turn=round(float(turn), 4), ring=round(float(r), 1),
             half=round(half, 1), foot=round(foot, 1), edge=rnd(np.array(g.exterior.coords)[:-1].ravel()),
-            bays=[v for b in bays for v in b], halls=[rnd(q.bounds) for q in front], loops=[rnd(q.bounds) for q in loops],
+            bays=[v for b in bays for v in b], halls=[rnd(q.bounds) for q in front], lots=[rnd(q.bounds) for q in loops], shops=shops, rear=[v for b in rear for v in b],
             towers=[dict(name=english(br[k]["names"]) or "", box=rnd(q.bounds)) for k, q in zip(towers, body)]))
     return decks
 
@@ -178,6 +234,11 @@ def planting(found):
                 continue
             t /= l
             n = np.array([t[1], -t[0]]) * side
+            if any(np.hypot(*(a - w["wall"][:2])) < 0.3 and np.hypot(*(b - w["wall"][2:])) < 0.3 for w in d["shops"]):
+                # Tubs and trees in front of the shops, out of the way of their doors.
+                for k, m in enumerate(np.arange(4, l - 2, 6.0)):
+                    put(*(a + t * m + n * 7.2), (BALL, SHRUB, TREE, BALL, BLOSSOM)[k % 5], k, 0.8)
+                continue
             for m in np.arange(1.2, l - 1, 2.0):
                 walked += 1
                 if walked % 23 < 13:
@@ -194,6 +255,48 @@ def planting(found):
                        (20, 23.5, PALM), (-22, 23, TREE)):
         out.append((*(at + front * f + right * r), kind, r, 1.0))
     return np.array(out)
+
+
+def lakeside(lot, blocked, deck, ring):
+    """Bays of a car park behind the ring: a one-way loop with cars outside it and one row inside."""
+    x0, z0, x1, z1 = lot.bounds
+    s = np.sign(x0 + x1)
+    near, far = sorted((abs(x0), abs(x1)))
+    far = min(far, near + 32)
+    z0 = max(z0, z1 - 34)
+    way_in = shapely.LineString([(s * ring * 0.7, -ring * 0.7), (s * (near + 8), z1 - 2.5), (s * (near + 8), z1 - 8)]).buffer(3.3)
+    room = shapely.intersection(shapely.box(min(s * near, s * far) - 0.3, z0 - 0.3, max(s * near, s * far) + 0.3, z1 + 0.3), deck.buffer(-0.9))
+    taken = shapely.union_all([blocked, way_in, shapely.Point(0, 0).buffer(ring + 6)])
+    out = []
+
+    def row(a, b, n):
+        """Bays from a to b whose open ends lie on that line; n is where the noses point."""
+        nonlocal taken
+        a, b, n = np.array(a, float), np.array(b, float), np.array(n, float)
+        l = np.hypot(*(b - a))
+        if l < 5:
+            return
+        u, found = (b - a) / l, []
+        for m in np.arange((l % 2.5) / 2 + 1.25, l, 2.5):
+            p = a + u * m + n * 2.5
+            q = shapely.Polygon([p - u * 1.25 - n * 2.5, p + u * 1.25 - n * 2.5, p + u * 1.25 + n * 2.5, p - u * 1.25 + n * 2.5])
+            if room.contains(q) and not shapely.intersects(taken, q.buffer(-0.12, join_style="mitre")):
+                found.append((q, p))
+        if len(found) > 1:
+            taken = shapely.union_all([taken, *[q for q, _ in found]])
+            out.extend((round(float(p[0]), 2), round(float(p[1]), 2), int(round(np.degrees(np.arctan2(n[0], n[1])))) % 360) for _, p in found)
+
+    row((s * (near + 5.2), z0 + 5.2), (s * (far - 5.2), z0 + 5.2), (0, -1))  # along the railing by the water
+    row((s * (far - 5.2), z0 + 5.4), (s * (far - 5.2), z1), (s, 0))
+    row((s * (near + 5.2), z0 + 5.4), (s * (near + 5.2), z1), (-s, 0))
+    middle = (near + far) / 2
+    deep = far - near - 10.4 - 11
+    if deep >= 10:
+        row((s * middle, z0 + 11), (s * middle, z1 - 5.8), (s, 0))
+        row((s * middle, z0 + 11), (s * middle, z1 - 5.8), (-s, 0))
+    elif deep > 3.5:
+        row((s * (middle - 2.5), z0 + 11), (s * (middle - 2.5), z1 - 5.8), (s, 0))
+    return out
 
 
 def grounds(cover, shapes):
@@ -238,13 +341,30 @@ def grounds(cover, shapes):
         for k in np.flatnonzero(shapely.contains_xy(lawn, c)):
             plants.append((*c[k], (PALM, TREE, PALM, BLOSSOM, TREE, SHRUB)[k % 6], k * 1.7, 0.85 + k % 4 * 0.1))
     # The promenade round the lakes: a stone edge with a railing, and palms behind it.
-    edge = shapely.intersection(shapely.boundary(shapely.simplify(water, 1.2).buffer(1.5)), near)
+    edge = shapely.intersection(shapely.boundary(shapely.simplify(water, 1.2).buffer(0.5)), near)
     edge = shapely.line_merge(shapely.difference(edge, shapely.union(cover.buffer(1), drive.buffer(1))))
-    for ring in shapely.get_parts(shapely.boundary(water.buffer(5.5))):
-        c = shapely.get_coordinates(shapely.line_interpolate_point(ring, np.arange(3, ring.length, 12.0)))
-        blocked = shapely.union_all([cover.buffer(2), built.buffer(3)])
-        plants += [(*c[k], PALM, k * 1.3, 0.8 + k % 3 * 0.12) for k in np.flatnonzero(shapely.contains_xy(near, c) & ~shapely.contains_xy(blocked, c))]
-    shapes += [(19, paved), (1, lawn), (-6, edge)]
+    blocked = shapely.union_all([cover.buffer(9.5), built.buffer(4), drive.buffer(1.5)])
+    promenade = shapely.intersection(paved, shapely.union(water.buffer(24), cover.buffer(9)))
+    promenade = shapely.difference(promenade, shapely.union_all([drive.buffer(2.5), *lot])).buffer(-0.8).buffer(0.8)
+    # Beds between the shops and the water: hedges on both sides, trees and palms between them, gaps to walk through.
+    lines_ = [shapely.boundary(water.buffer(r)) for r in (6.4, 8.2, 10.0)]
+    beds = []
+    shapely.prepare([near, blocked])
+    for ring in shapely.get_parts(lines_[1]):
+        for start in np.arange(4, ring.length - 26, 34.0):
+            bed = substring(ring, start, start + 26).buffer(2.5)
+            if shapely.contains(near, bed) and not shapely.intersects(blocked, bed):
+                beds.append(bed)
+                for k, m in enumerate(np.arange(start + 2.5, start + 25, 4.6)):
+                    p = ring.interpolate(m)
+                    plants.append((p.x, p.y, (TREE, SHRUB, PALM, BLOSSOM, PALM)[k % 5], m * 1.3, 0.85 + k % 3 * 0.12))
+    beds = shapely.union_all(beds)
+    shapely.prepare(beds)
+    for ring in shapely.get_parts([lines_[0], lines_[2]]):
+        c = shapely.get_coordinates(shapely.line_interpolate_point(ring, np.arange(1, ring.length, 2.0)))
+        t = np.roll(c, -1, 0) - c
+        plants += [(*c[k], HEDGE, np.arctan2(t[k][1], t[k][0]), 0.7) for k in np.flatnonzero(shapely.contains_xy(beds, c)) if np.hypot(*t[k]) > 1.5]
+    shapes += [(19, paved), (20, promenade), (1, lawn), (1, beds), (-6, edge)]
     return plants
 
 
@@ -290,7 +410,7 @@ if __name__ == "__main__":
     target.write_text("// Written by scripts/dubai-map/decks.py from the map; metres.\n"
                       f"export const deckData = {json.dumps(found)} as const;\n")
     for d in found:
-        print(d["name"], len(d["bays"]) // 3, "bays, turn", round(np.degrees(d["turn"])), "ring", d["ring"], "half", d["half"], "foot", d["foot"], [t["name"] for t in d["towers"]])
+        print(d["name"], len(d["bays"]) // 3, "+", len(d["rear"]) // 3, "bays,", sum(len(w["tenants"]) // 2 for w in d["shops"]), "shops", [v for w in d["shops"] for v in w["tenants"][::2] if v], "turn", round(np.degrees(d["turn"])), "ring", d["ring"], "half", d["half"], "foot", d["foot"], [t["name"] for t in d["towers"]])
     if len(sys.argv) > 1:
         import matplotlib
         matplotlib.use("Agg")
@@ -299,9 +419,9 @@ if __name__ == "__main__":
         for a, d in zip(ax.ravel(), found):
             e = np.array(d["edge"]).reshape(-1, 2)
             a.fill(*e.T, fc="#eee", ec="k")
-            for q, col in [*((q, "b") for q in d["halls"]), *((q, "g") for q in d["loops"]), *((t["box"], "r") for t in d["towers"])]:
+            for q, col in [*((q, "b") for q in d["halls"]), *((q, "g") for q in d["lots"]), *((t["box"], "r") for t in d["towers"])]:
                 a.plot([q[0], q[2], q[2], q[0], q[0]], [q[1], q[1], q[3], q[3], q[1]], col)
-            for x, z, t in np.array(d["bays"]).reshape(-1, 3):
+            for x, z, t in np.array(d["bays"] + d["rear"]).reshape(-1, 3):
                 t = np.radians(t)
                 u, n = np.array([np.cos(t), -np.sin(t)]) * 1.25, np.array([np.sin(t), np.cos(t)]) * 2.5
                 a.add_patch(plt.Polygon([(x, z) - u - n, (x, z) + u - n, (x, z) + u + n, (x, z) - u + n], fc="#e99", ec="w", lw=0.4))

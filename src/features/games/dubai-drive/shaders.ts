@@ -123,7 +123,7 @@ vec3 skyColor(vec3 d) {
   float side = max(dot(normalize(d.xz + 1e-4), normalize(uSun.xz + 1e-4)), 0.);
   c += uSunColor * low * up * side * side * exp(-h * 7.) * .34 * (1. - step(.99, uNight));
   // City light caught by the dust at night.
-  return c + (vec3(.075, .05, .034) * exp(-h * 11.) + vec3(.018, .015, .02) * exp(-h * 3.)) * step(.99, uNight);
+  return c + (vec3(.017, .012, .008) * exp(-h * 14.) + vec3(.006, .006, .007) * exp(-h * 2.5)) * step(.99, uNight);
 }
 `;
 

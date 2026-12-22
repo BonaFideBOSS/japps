@@ -55,17 +55,21 @@ export function streetBays({ arrays }: Packed, square?: number): Bay[] {
   return bays;
 }
 
+const listed = (list: readonly number[], lift: number): Bay[] =>
+  Array.from({ length: list.length / 3 }, (_, i) => ({
+    x: list[i * 3],
+    z: list[i * 3 + 1],
+    turn: (list[i * 3 + 2] * Math.PI) / 180,
+    length: 5,
+    width: 2.5,
+    lift,
+  }));
+
+/** Spaces by the lake at the back of a deck, in its own axes. */
+export const rearBays = (deck: Deck) => listed(deck.rear, DECK);
+
 /** Spaces on a raised deck, in its own axes; `under` gives the storey below. */
-export function deckBays(deck: Deck, under = false): Bay[] {
-  const bays: Bay[] = [];
-  for (let i = 0; i < deck.bays.length; i += 3)
-    bays.push({
-      x: deck.bays[i],
-      z: deck.bays[i + 1],
-      turn: (deck.bays[i + 2] * Math.PI) / 180,
-      length: 5,
-      width: 2.5,
-      lift: under ? 0.06 : DECK,
-    });
-  return bays;
-}
+export const deckBays = (deck: Deck, under = false) =>
+  under
+    ? listed(deck.bays, 0.06)
+    : [...listed(deck.bays, DECK), ...rearBays(deck)];

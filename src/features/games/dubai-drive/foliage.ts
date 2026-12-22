@@ -883,7 +883,7 @@ diffuseColor.rgb *= mix(vec3(.86, .92, 1.), vec3(1.1, 1.04, .9), vTone) * mix(.8
   vec3 toSun = (viewMatrix * vec4(uSun, 0.)).xyz;
   float behind = pow(max(dot(normalize(-vViewPosition), toSun), 0.), 3.);
   gGlow = diffuseColor.rgb * uSunColor * uDay * (.07 + .5 * behind) * vec3(1.1, 1.15, .6);
-  gGlow += diffuseColor.rgb * vec3(1., .72, .45) * uNight * .1;
+  gGlow += diffuseColor.rgb * vec3(1., .66, .34) * uNight * .09;
 }`;
 
 function material(
