@@ -234,7 +234,7 @@ export function almasTower(ring: Point[]) {
     m.fine = true;
     const curve = top > 280 ? back : round;
     for (const y of every(15.9, top - 2, 4.1))
-      lines.band(grow(curve, 0.05).reverse(), y, y + 0.16);
+      lines.band(grow(curve, 0.05), y, y + 0.16);
     lines.into(m, seam);
     m.fine = false;
   }
