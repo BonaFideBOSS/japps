@@ -16,6 +16,7 @@ import {
   type Vec,
   weave,
 } from "./coat";
+import { GOLD_RISE, GRAND_RISE, SPICE_RISE, settle } from "./ground-rise";
 import type { Point } from "./kit";
 import {
   type Board,
@@ -692,20 +693,19 @@ function stall(m: Model, w: number, cloth: boolean, roll: () => number) {
         [
           [0.17, 0],
           [0.19, 0.24],
-          [0.16, 0.25],
         ],
         paint("#d9c7a2", 0.4),
-        8,
+        7,
       );
       turned(
         m,
         [at[0], at[1] + 0.24, at[2]],
         [
-          [0.16, 0],
-          [0, 0.14],
+          [0.19, 0],
+          [0, 0.16],
         ],
         paint(SPICES[Math.floor(roll() * 8)], 0.8),
-        8,
+        7,
       );
     }
   } else if (roll() < 0.6) {
@@ -804,7 +804,7 @@ function shops(m: Model, { walls, origin }: Lanes, trade: Trade): Board[] {
   return boards;
 }
 
-function market(data: Lanes, trade: Trade) {
+function market(data: Lanes, trade: Trade, rise: typeof GOLD_RISE) {
   const m = new Model(420);
   const slabs = paved(trade === "gold" ? "#737275" : "#6a6764", 0.4, 0.2, 0.8);
   const boards = shops(m, data, trade);
@@ -836,12 +836,20 @@ function market(data: Lanes, trade: Trade) {
   });
   const group = m.build();
   group.add(boardMesh(boards));
-  return group;
+  return settle(group, data.origin, rise);
 }
 
 /** Name, model and place of every market. */
 export const souks: [string, () => THREE.Group, readonly [number, number]][] = [
-  ["Gold Souk", () => market(goldSouk, "gold"), goldSouk.origin],
-  ["Grand Souq Bur Dubai", () => market(grandSouk, "cloth"), grandSouk.origin],
-  ["Spice Souk", () => market(spiceSouk, "spice"), spiceSouk.origin],
+  ["Gold Souk", () => market(goldSouk, "gold", GOLD_RISE), goldSouk.origin],
+  [
+    "Grand Souq Bur Dubai",
+    () => market(grandSouk, "cloth", GRAND_RISE),
+    grandSouk.origin,
+  ],
+  [
+    "Spice Souk",
+    () => market(spiceSouk, "spice", SPICE_RISE),
+    spiceSouk.origin,
+  ],
 ];

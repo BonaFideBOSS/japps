@@ -60,6 +60,8 @@ SKIP |= {"6a5d01f6", "0cdaf599", "545334c9", "cb81398e", "81aeb4de", "49c58592",
          "dbbf016e", "da124449"}
 # Pier 7, Dubai Marina Mall and the two blocks of the JW Marriott beside it, see landmarks/marina-mall.ts and jw-marriott.ts.
 SKIP |= {"e82cff37", "7e2278bc", "5ae7731f", "1b311487"}
+# Houses on the lanes of the Gold Souk (first two) and of Al Seef: a garden wall round them would block the shops.
+OPEN_PLOT = {"e0866902", "16c01032", "c6400805", "3c420999", "d18d59ae"}
 ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
 MALL, KHALIFA = "6616dedf", "289645fe"
 # Low glass pavilions with silver louvres around the foot of the Burj Khalifa.
