@@ -31,6 +31,7 @@ import {
 } from "./marina-towers";
 import { mcDonalds } from "./mcdonalds";
 import { meydanGrandstand } from "./meydan";
+import { NAIF_AT, naifMarket, OVALS_AT, ovalScreen } from "./old-fronts";
 import { clocktower, fahidiFort } from "./old-town";
 import { palmTower } from "./palm-tower";
 import { skiDubai } from "./ski-dubai";
@@ -127,6 +128,8 @@ export function coastLandmarks(
   put("Al Shindagha watchtower", squareTower, 1600, -7543.2);
   put("Watchtower at the abra station", roundTower, 1906.7, -7472.7);
   put("Wind tower on Al Hisn Street", hisnTower, 2130.8, -7251.6);
+  put("Naif Market", naifMarket, ...NAIF_AT);
+  put("Oval screen on Al Fahidi Street", ovalScreen, ...OVALS_AT);
   for (const row of karamaRows)
     put("Karama Shopping Complex", () => karamaBlocks(row), ...row.at);
   for (const [name, build, at] of souks) put(name, build, ...at);
