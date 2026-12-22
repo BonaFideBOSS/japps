@@ -77,8 +77,16 @@ export const textHash = (text: string) => {
     h = (Math.imul(h, 31) + text.charCodeAt(i)) >>> 0;
   return h;
 };
+/** Name, board and letters of a sign; the colours are known where frames show it. */
+export const painted = (text: string) => {
+  const [name, tones = ""] = text.split("\t");
+  const [, board, letters] = /^(#\w{6})(#\w{6})$/.exec(tones) ?? [];
+  return { name, board, letters };
+};
 /** Background of a board. */
 export const boardColor = (name: string, trade: number) => {
+  const { board } = painted(name);
+  if (board) return board;
   const colors = TRADES[trade] ?? TRADES[0];
   return colors[textHash(name) % colors.length];
 };
@@ -228,7 +236,8 @@ export class Boards {
       names.push(unit.name);
       // A narrow sign across the pavement at about every other shop.
       if (!plain || top < 8.5 || hash(s.seed + u, 63) > 0.45) continue;
-      const long = Math.min(1.5 + unit.name.length * 0.11, 3.2);
+      const { length } = painted(unit.name).name;
+      const long = Math.min(1.5 + length * 0.11, 3.2);
       const [bx, bz] = along(run, unit.b - 0.35, 0.62);
       place.push(
         bx,
