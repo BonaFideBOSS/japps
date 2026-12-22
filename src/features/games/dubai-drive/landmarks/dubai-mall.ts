@@ -223,18 +223,18 @@ export function dubaiMallFront(skin: THREE.Material) {
   }
   const group = new THREE.Group();
   group.add(solid.build(skin));
-  // The name in metal letters over the widest stretch of the lakeside.
+  // The name in bronze letters on the wall of the widest lakeside stretch.
   const [a, b] = [new THREE.Vector2(285, 81), new THREE.Vector2(301, 114)];
   const t = b.clone().sub(a).normalize();
-  const sign = lettering("THE DUBAI MALL", 30, "#fff3d8");
+  const sign = lettering("THE DUBAI MALL", 22, "#5a432c");
   const m = a.clone().add(b).multiplyScalar(0.5);
-  sign.position.set(m.x - t.y * 3.4, top + 1.9, m.y + t.x * 3.4);
+  sign.position.set(m.x - t.y * 3.85, top - 1.8, m.y + t.x * 3.85);
   sign.rotation.y = Math.atan2(-t.y, t.x);
   group.add(sign);
   return group;
 }
 
-/** Free-standing words `width` metres long, lit after dark; faces +z. */
+/** Flat words `width` metres long, lit after dark; faces +z. */
 export function lettering(text: string, width: number, color: string) {
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
@@ -257,7 +257,7 @@ export function lettering(text: string, width: number, color: string) {
       color,
       alphaMap: map,
       alphaTest: 0.4,
-      emissive: color,
+      emissive: "#ffe6b8",
       emissiveIntensity: 0,
       roughness: 0.5,
       side: THREE.DoubleSide,

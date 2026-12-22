@@ -1,4 +1,4 @@
-// Shop boards and tower letters near the camera, drawn into one shared atlas.
+// Shop boards and building names near the camera, drawn into one shared atlas.
 // Names are real businesses; the boards are plain typography, never logos.
 import * as THREE from "three";
 import type { TileData } from "./geometry";
@@ -8,10 +8,10 @@ const SIZE = 2048;
 const [WIDE, HIGH] = [512, 64];
 const COLUMNS = SIZE / WIDE;
 const SLOTS = COLUMNS * (SIZE / HIGH);
-/** Slots kept for large letters, which show from far away. */
+/** Slots kept for the names of buildings, which show from further away. */
 const LARGE = 20;
 const REACH = 170;
-const FAR_REACH = 1600;
+const FAR_REACH = 450;
 /** Numbers per sign and the trade of free letters, as in boards.ts. */
 const SIGN = 7;
 const LETTERS = 100;
@@ -93,7 +93,9 @@ if (vSlot.w > .5 && (vBox.z < .5 || ink.a < .5)) discard;
 vec3 tone = vBox.z > .5 ? ink.rgb / max(ink.a, .01) : vec3(.08);
 diffuseColor.rgb = tone * .9;
 gRough = .45;
-gGlow = tone * (vBox.z * uNight * (vSlot.w > .5 ? 1.5 : .95) + .04);`,
+gGlow = tone * (vBox.z * uNight * (vSlot.w > .5 ? 1.5 : .95) + .04);
+// Dark letters are lit from behind at night.
+if (vSlot.w > 1.5) gGlow = mix(tone * .04, vec3(1.1, .85, .55), uNight);`,
   });
 }
 
@@ -239,7 +241,7 @@ export class SignLayer {
     };
     if (letters) {
       fit(name, used - 8, 58);
-      pen.fillStyle = "#f6f4ec";
+      pen.fillStyle = trade > LETTERS ? "#2b2f36" : "#f6f4ec";
       pen.fillText(name, used / 2, HIGH / 2 + 2);
     } else {
       const colors = TRADES[trade] ?? TRADES[0];
@@ -279,7 +281,13 @@ export class SignLayer {
       null,
       this.spot.set(u, v),
     );
-    this.slot.setXYZW(slot, u / SIZE, v / SIZE, used / WIDE, letters ? 1 : 0);
+    this.slot.setXYZW(
+      slot,
+      u / SIZE,
+      v / SIZE,
+      used / WIDE,
+      letters ? 1 + trade - LETTERS : 0,
+    );
     this.slot.needsUpdate = true;
     const matrix = new THREE.Matrix4().compose(
       new THREE.Vector3(sign.x, y, sign.z),

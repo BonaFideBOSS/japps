@@ -227,6 +227,7 @@ for k, r in enumerate(rows):
         true = known.get("height") or peak
         foot = min(25.0, peak / 2, true / 2)
         held_up = 0
+        door = 0, None  # the largest part at street level carries the name
         fit = lambda v: v if v <= foot else foot + (v - foot) * (true - foot) / (peak - foot)
         if abs(true - peak) > 2:
             stat["parts rescaled"] += 1
@@ -256,11 +257,13 @@ for k, r in enumerate(rows):
                     print(f'  {r["id"][:8]} {english(r["names"])}: body raised to {base:.0f} m')
             (a, b, _, d), paint = dress(look, s, h)
             piece = (a, b, piece[2], d)  # parts already describe the shape
-            if raw > peak - 1 and known.get("sign") and pg[q].area > 100:
-                big[len(B)] = known["sign"]
+            if known.get("sign") and base < 0.5 and top > 3 and pg[q].area > door[0]:
+                door = pg[q].area, len(B)
             B.append((pg[q], base, top, s, color_of(dict(pr, facade_color=pr["facade_color"] or r["facade_color"]), s, k, paint), piece))
             stat["part"] += 1
         if cover > 0.7:
+            if door[1] is not None:
+                big[door[1]] = known["sign"]
             stat["replaced by parts"] += 1
             continue
         if held_up > 14:
@@ -271,7 +274,7 @@ for k, r in enumerate(rows):
     look, paint = dress(look, st, h)
     if st == 4:
         mosques.append((H["x"][k], H["y"][k], H["area"][k], h))
-    base = min(known.get("base", r["min_height"] or 0), h - 0.5)
+    base = max(min(known.get("base", r["min_height"] or 0), h - 0.5), 0)
     if r["id"][:8] == THE_LINK:
         base = 100.0
     if r["id"][:8] == ATLANTIS:  # cut the famous archway through the middle

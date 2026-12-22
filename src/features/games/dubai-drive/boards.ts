@@ -1,12 +1,13 @@
-// Finds the exact spot on the walls for every shop board and for the large
-// letters on towers. Runs in the worker; signs.ts draws the result.
+// Finds the exact spot on the walls for every shop board and for the
+// names of buildings. Runs in the worker; signs.ts draws the result.
 import type { Packed } from "./format";
-import { Base } from "./layout";
+import { Base, Look } from "./layout";
+import type { Ground } from "./mesh";
 import { along, type Run, type Solid, stepAt } from "./solids";
 
 /** Numbers per sign: x, y, z, facing, width, height, trade. */
 export const SIGN = 7;
-/** Trade number of large letters that stand free, without a board. */
+/** Trade number of single letters on a wall, without a board; one more for dark ones. */
 export const LETTERS = 100;
 
 const cell = (x: number, z: number) =>
@@ -19,8 +20,10 @@ export class Boards {
   private words = new Map<number, string>();
   private q: ArrayLike<number>;
   private text: string[];
+  private ground: Ground | null;
 
-  constructor({ arrays, meta }: Packed) {
+  constructor({ arrays, meta }: Packed, ground: Ground | null = null) {
+    this.ground = ground;
     this.q = arrays.sg ?? [];
     this.text = (meta.signs as string[]) ?? [];
     for (let i = 0; i < this.q.length; i += 5) {
@@ -97,33 +100,45 @@ export class Boards {
       }
     const word = this.words.get(s.index);
     if (!word) return;
-    // Letters on the wall that faces the street, or simply the longest one.
-    const last = s.volumes[s.volumes.length - 1];
-    const wall = [...last.runs[0]].sort(
-      (a, b) => b.length * (b.front ? 2.2 : 1) - a.length * (a.front ? 2.2 : 1),
-    )[0];
-    const roof = last.to < 42;
-    let h = Math.min(Math.max(last.to * 0.05, 2), 6);
+    this.name(s, word);
+  }
+
+  /** The name of a building: flat on the wall, over the main entrance. */
+  private name(s: Solid, word: string) {
+    const v = s.volumes[0];
+    const reach = (r: Run) => r.length * (r.front ? 2.2 : 1);
+    const wall = [...v.runs[0]].sort((a, b) => reach(b) - reach(a))[0];
+    const mall = v.look === Look.mall;
     const long = word.length * 0.78 + 0.6;
-    h = Math.min(h, (wall.length * 0.86) / long);
-    if (h < 0.5) return;
-    const [x, z, k] = along(
-      wall,
-      wall.length / 2,
-      roof ? -0.35 : 0.35 + Math.max(stepAt(wall, wall.length / 2), 0),
-    );
-    const y = roof
-      ? s.low + last.to + 2.4 + h * 0.62
-      : s.low + last.to - h * 0.9;
-    place.push(
+    const h = Math.min(mall ? 1.9 : 1, (wall.length * 0.8) / long, v.to * 0.2);
+    if (h < 0.3) return;
+    // Lobbies have their canopy in the middle bay, see fitout.ts.
+    const doors = Math.max(Math.floor(wall.length / 5.6 + 0.5), 1);
+    const w = long * h;
+    const u =
+      wall.base === Base.lobby
+        ? ((Math.floor(doors / 2) + 0.5) * wall.length) / doors
+        : wall.length / 2;
+    const at = Math.min(Math.max(u, w / 2 + 0.2), wall.length - w / 2 - 0.2);
+    let step = 0;
+    for (let k = -2; k <= 2; k++)
+      step = Math.max(step, stepAt(wall, at + (k * w) / 4));
+    const [x, z, k] = along(wall, at, 0.35 + step);
+    const over = v.lift ? v.lift + 0.35 : mall ? 7.4 : 4.6;
+    const glass = [Look.curtain, Look.fins, Look.ribbon] as number[];
+    const [r, g, b] = s.wall;
+    const pale = r + g + b > 480 && !glass.includes(v.look);
+    // On a slope the entrance side may lie well above the lowest corner.
+    const y = Math.max(s.low + v.from + over, (this.ground?.(x, z) ?? 0) + 3.6);
+    this.place.push(
       x,
-      y,
+      Math.min(y, s.low + v.to - h * 0.7),
       z,
       Math.atan2(wall.nx[k], wall.nz[k]),
-      long * h,
+      w,
       h * 1.25,
-      LETTERS,
+      LETTERS + (pale ? 1 : 0),
     );
-    names.push(word);
+    this.names.push(word);
   }
 }

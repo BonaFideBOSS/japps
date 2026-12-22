@@ -372,7 +372,7 @@ export function buildings(data: Packed, ground: Ground): Shells {
   const minarets: number[] = [];
   mesh.look = PLAIN;
   mesh.fit = PLAIN;
-  const boards = new Boards(data);
+  const boards = new Boards(data, ground);
   const sold = (run: Run) => boards.on(run).length > 0;
   for (const s of solids(data, ground, undefined, sold)) {
     boards.hang(s);

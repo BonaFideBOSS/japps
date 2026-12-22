@@ -12,7 +12,7 @@ leave out what is not known rather than guessing:
   base             metres above ground where the outline starts, for raised volumes
   crown            top of the building, one of CROWNS
   podium           storeys of a wider or different base that belongs to it
-  sign             words in large letters near the top
+  sign             the name of the building, on the wall over its entrance
   front            the shops along one wall: {"from": [lat, lon], "to": [lat, lon],
                    "boards": [[metres from the start, width, trade of signs.py, words]]}
   remove           true for outlines that do not exist

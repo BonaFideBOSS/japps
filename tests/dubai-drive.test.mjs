@@ -447,6 +447,26 @@ test("no two faces share the same place, which would flicker", () => {
   }
 });
 
+test("names of buildings hang low on a wall, never on a roof", () => {
+  let names = 0;
+  for (const name of readdirSync(
+    new URL("../public/dubai/tiles", import.meta.url),
+  )) {
+    if (!unpack(file(`tiles/${name}`)).meta.big?.length) continue;
+    const { built, ground } = tile(...name.split(/[_.]/).map(Number));
+    const { signs, signNames } = built;
+    signNames.forEach((word, k) => {
+      const [x, y, z, , , h, trade] = signs.slice(k * 7, k * 7 + 7);
+      if (trade < 100) return;
+      names++;
+      const top = y + h / 2 - ground(x, z);
+      assert.ok(top > 2, `${word} is buried in ${name}`);
+      assert.ok(top < 11, `${word} reaches ${top.toFixed(1)} m in ${name}`);
+    });
+  }
+  assert.ok(names > 100, `only ${names} names`);
+});
+
 test("balconies and shop fronts belong to the square they are built for", () => {
   const { packed, ground } = downtown;
   const busy = occupied(packed);
