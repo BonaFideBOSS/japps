@@ -32,6 +32,7 @@ import { meydanGrandstand } from "./meydan";
 import { clocktower, fahidiFort } from "./old-town";
 import { palmTower } from "./palm-tower";
 import { skiDubai } from "./ski-dubai";
+import { souks } from "./souks";
 import { toleranceBridge } from "./tolerance-bridge";
 import { uptownTower } from "./uptown-tower";
 import { fahidiTowers, madinatTowers } from "./wind-towers";
@@ -121,5 +122,6 @@ export function coastLandmarks(
   put("Tolerance Bridge", toleranceBridge, -3022, 872);
   put("Madinat Jumeirah", madinatTowers, -8940, 6980);
   put("Al Fahidi", fahidiTowers, 2560, -7390);
+  for (const [name, build, at] of souks) put(name, build, ...at);
   return list;
 }
