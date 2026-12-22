@@ -17,6 +17,7 @@ import { jltDeck } from "./jlt-decks";
 import { centre, later, outline, type Point } from "./kit";
 import { museumOfTheFuture } from "./museum";
 import { dubaiOpera } from "./opera";
+import { loveHeart, wingsOfMexico } from "./sculptures";
 import { landmarkSkin } from "./skin";
 import { addressSkyView, oneZaabeel } from "./sky-bridges";
 import { soukBridge } from "./souk-bridge";
@@ -48,6 +49,8 @@ export function buildLandmarks(
     [later(() => dubaiFountain()), 178, 180],
     [later(() => soukBridge(own)), 296, 196],
     [later(() => fountainWalk(own)), ...WALK],
+    [later(() => loveHeart(own)), 406, 209],
+    [later(() => wingsOfMexico(own)), 114, 659],
     [later(() => cityWalkCanopy(own)), -1182, -1127],
     [later(() => arena(own)), -862.8, -720.5],
   ];
