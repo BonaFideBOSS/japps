@@ -245,14 +245,19 @@ export class Faces {
 
 /**
  * A name on a tower, repeated at every place with its turn, as one mesh.
- * `bend` gives the depth of a curved wall along x; `down` runs it downwards.
+ * `bend` gives the depth of a curved wall along x; `down` runs it downwards;
+ * beyond `reach` metres it is left out.
  */
 export function name(
   text: string,
   width: number,
   color: string,
   places: [Vec, number][],
-  { bend, down }: { bend?: (x: number) => number; down?: boolean } = {},
+  {
+    bend,
+    down,
+    reach = 1200,
+  }: { bend?: (x: number) => number; down?: boolean; reach?: number } = {},
 ) {
   const mesh = lettering(text, width, color);
   const { height } = mesh.geometry.parameters;
@@ -269,7 +274,7 @@ export function name(
   );
   const lod = new THREE.LOD();
   lod.addLevel(new THREE.Mesh(words, mesh.material), 0);
-  lod.addLevel(new THREE.Object3D(), 1200);
+  lod.addLevel(new THREE.Object3D(), reach);
   return lod;
 }
 

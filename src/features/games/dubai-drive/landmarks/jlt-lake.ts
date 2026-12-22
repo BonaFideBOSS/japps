@@ -49,7 +49,7 @@ const LEGS: Point[] = [
 /** Indigo Icon: a white braced A before dark glass, mirrors on both sides. */
 export function indigoIcon(ring: Point[]) {
   const { turn, w, d } = facing(ring, LAKE);
-  const m = new Model(1000);
+  const m = new Model(450);
   const white = paint("#e9e8e3", 0.22);
   const grey = paint("#c6cbcd", 0.1);
   const roofing = paint("#a9aaa6");
@@ -329,17 +329,23 @@ export function indigoIcon(ring: Point[]) {
   return finish(
     m,
     turn,
-    name("INDIGO ICON", 9, "#4d565b", [
-      [[0, 23.8, front + 0.42], 0],
-      [[-door - 0.68, 7.2, 0], -Math.PI / 2],
-    ]),
+    name(
+      "INDIGO ICON",
+      9,
+      "#4d565b",
+      [
+        [[0, 23.8, front + 0.42], 0],
+        [[-door - 0.68, 7.2, 0], -Math.PI / 2],
+      ],
+      { reach: 400 },
+    ),
   );
 }
 
 /** Dubai Arch Tower: cream floors crossed by one arc, a horn on the corner. */
 export function dubaiArch(ring: Point[]) {
   const { turn, w, d } = facing(ring, LAKE);
-  const m = new Model(1000);
+  const m = new Model(450);
   const cream = paint("#ece4d3", 0.2);
   const shade = paint("#8d877b", 0.05);
   const roofing = paint("#b5afa3");
@@ -630,5 +636,9 @@ export function dubaiArch(ring: Point[]) {
   );
   const door: [Vec, number] = [[wide / 2 + 0.68, 7.05, mid], Math.PI / 2];
   side(m, Math.PI / 2, wide / 2, () => entrance(m, 10, 6.2, cream), -mid);
-  return finish(m, turn, name("DUBAI ARCH TOWER", 9.4, "#6b6252", [door]));
+  return finish(
+    m,
+    turn,
+    name("DUBAI ARCH TOWER", 9.4, "#6b6252", [door], { reach: 400 }),
+  );
 }

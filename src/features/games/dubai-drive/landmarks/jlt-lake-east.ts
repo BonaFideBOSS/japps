@@ -36,7 +36,7 @@ const span = (x0: number, x1: number, z0: number, z1: number): Point[] => [
 /** Jumeirah Business Centre 1: four black boxes with open floors between. */
 export function blackBoxes(ring: Point[]) {
   const { turn, w, d } = facing(ring, 220);
-  const m = new Model(1000);
+  const m = new Model(450);
   const black = paint("#141618");
   const coal = paint("#0c0d0f");
   const steel = metal("#2a2e32");
@@ -170,16 +170,20 @@ export function blackBoxes(ring: Point[]) {
   return finish(
     m,
     turn,
-    name("JUMEIRAH BUSINESS CENTRE 1", 11.6, "#e8ebec", [
-      [[0, 7.2, back - 0.68], Math.PI],
-    ]),
+    name(
+      "JUMEIRAH BUSINESS CENTRE 1",
+      11.6,
+      "#e8ebec",
+      [[[0, 7.2, back - 0.68], Math.PI]],
+      { reach: 400 },
+    ),
   );
 }
 
 /** Concorde Tower: a tall glass blade between two lower wings of balconies. */
 export function concorde(ring: Point[]) {
   const { turn, d } = facing(ring, 309);
-  const m = new Model(1000);
+  const m = new Model(450);
   const white = paint("#d9dcdc", 0.14);
   const under = paint("#7e868b");
   const silver = metal("#c8d0d5", 0.08);
@@ -357,6 +361,8 @@ export function concorde(ring: Point[]) {
   return finish(
     m,
     turn,
-    name("CONCORDE TOWER", 8.6, "#4b5a64", [[[0, 7, back - 0.68], Math.PI]]),
+    name("CONCORDE TOWER", 8.6, "#4b5a64", [[[0, 7, back - 0.68], Math.PI]], {
+      reach: 400,
+    }),
   );
 }

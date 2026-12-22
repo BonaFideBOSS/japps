@@ -85,7 +85,7 @@ function joints(
 
 /** Gold Tower: gold mirror glass on one long wave, dark slot at the end. */
 export function goldTower(ring: Point[]) {
-  const m = new Model(900);
+  const m = new Model(450);
   const gold = metal("#d2a64a", 0.06);
   const dim = paint("#3a3222");
   const roofing = paint("#a89b7c");
@@ -150,7 +150,7 @@ export function goldTower(ring: Point[]) {
 
 /** Silver Tower: mirror glass with two black bands on the rounded side. */
 export function silverTower(ring: Point[]) {
-  const m = new Model(900);
+  const m = new Model(450);
   const silver = metal("#d9dee1", 0.05);
   const roofing = paint("#a5a8a8");
   const storey = 4.25;
@@ -206,7 +206,7 @@ export function silverTower(ring: Point[]) {
 
 /** One of the three Mazaya towers: white floors, one tall plain storey. */
 export function mazaya(ring: Point[]) {
-  const m = new Model(900);
+  const m = new Model(450);
   const white = paint("#e6e6e2", 0.14);
   const under = paint("#8d9091");
   const roofing = paint("#b3b3ae");
