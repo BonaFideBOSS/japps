@@ -14,6 +14,18 @@ import { bankOnTheCreek, creekClubhouse } from "./creek";
 import { etihadMuseum } from "./etihad-museum";
 import { hyattRegency } from "./hyatt-regency";
 import { infinityBridge } from "./infinity-bridge";
+import {
+  alFattan,
+  FATTAN,
+  MOVENPICK,
+  movenpickBridge,
+  SCREEN_BRIDGE,
+  SOFITEL,
+  screenBridge,
+  sofitelPortal,
+  THE_BRIDGE,
+  theBridge,
+} from "./jbr";
 import { dubaiGate, lagunaTower, meDoRe, preatoniTower } from "./jlt-north";
 import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
 import { hdsCentre, iconTower } from "./jlt-towers";
@@ -74,6 +86,11 @@ export function coastLandmarks(
   add("Cayan Tower", "3a897338", cayanTower);
   add("Ain Dubai", "1951ad83", ainDubai);
   put("Bluewaters funnels", bluewatersFunnels, ...BLUEWATERS);
+  put("Al Fattan Marine Towers", alFattan, ...FATTAN);
+  put("Sofitel portal", sofitelPortal, ...SOFITEL);
+  put("Mövenpick bridge", movenpickBridge, ...MOVENPICK);
+  put("The Bridge", theBridge, ...THE_BRIDGE);
+  put("Screen footbridge", screenBridge, ...SCREEN_BRIDGE);
   add("Etihad Museum", "dca58bd8", etihadMuseum);
   put("Atlantis The Royal", atlantisRoyal, -14781, 6516);
   put("Infinity Bridge", infinityBridge, 2053, -8650);

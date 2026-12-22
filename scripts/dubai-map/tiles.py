@@ -46,6 +46,8 @@ SKIP |= {"2f39e2ce", "190e7566", "fca8ea71", "46b8c21a", "56ebe2f4", "13b66e3c",
 # Lattice funnels on Bluewaters, see landmarks/bluewaters.ts.
 SKIP |= {"6b777b0c", "064a7e82", "38b06745", "e7d0e205", "e74f46f2", "657483df", "b54acf2a", "2232cc3d", "2d0ca389", "446dbde2",
          "eb8094a0", "b989e529", "a687e389", "ff837a5d", "9b270b92"}
+# Al Fattan towers, the Sofitel portal and three bridges over The Walk, see landmarks/jbr.ts.
+SKIP |= {"759b2734", "f46cd3e9", "e35bab26", "635e88c5", "76b5a222"}
 ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
 MALL, KHALIFA = "6616dedf", "289645fe"
 # Low glass pavilions with silver louvres around the foot of the Burj Khalifa.
