@@ -150,8 +150,13 @@ rows, g = load("building", ["id", "names", "height", "min_height", "num_floors",
 prow, pg = load("building_part", ["names", "height", "min_height", "num_floors", "facade_color", "roof_shape",
                                   "facade_material", "building_id", "is_underground", "geometry"])
 part_of = collections.defaultdict(list)
+# Parts of a neighbour that stand where a hand-made model does would show through it.
+modelled = shapely.union_all(g[[r["id"][:8] in SKIP for r in rows]])
+shapely.prepare(modelled)
+hidden = {k for k in np.flatnonzero(shapely.intersects(modelled, pg))
+          if prow[k]["building_id"][:8] not in SKIP and shapely.area(shapely.intersection(modelled, pg[k])) > 0.7 * pg[k].area}
 for k, r in enumerate(prow):
-    if not r["is_underground"]:
+    if not r["is_underground"] and k not in hidden:
         part_of[r["building_id"]].append(k)
 
 GLASSY = re.compile("tower|office|plaza|business|gate|bay|world trade", re.I)
