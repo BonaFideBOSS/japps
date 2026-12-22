@@ -22,6 +22,12 @@ const { buildTile, fitout, occupied, PLOT, tileGround } = await import(
 const { buildStreet } = await import(
   "../src/features/games/dubai-drive/street.ts"
 );
+const { DECK, decks, deckHeight, onDeck, PIT_DEPTH } = await import(
+  "../src/features/games/dubai-drive/decks.ts"
+);
+const { deckBays, streetBays } = await import(
+  "../src/features/games/dubai-drive/parking.ts"
+);
 const { landmarks, parseView, viewOf } = await import(
   "../src/features/games/dubai-drive/places.ts"
 );
@@ -467,6 +473,69 @@ test("names of buildings hang low on a wall, never on a roof", () => {
   assert.ok(names > 100, `only ${names} names`);
 });
 
+test("the decks of Jumeirah Lakes Towers rise from their ramps", () => {
+  assert.equal(decks.length, 24);
+  for (const d of decks) {
+    const [c, s] = [Math.cos(d.turn), Math.sin(d.turn)];
+    const at = (u, v) =>
+      deckHeight(decks, d.x + u * c + v * s, d.z - u * s + v * c, () => 2);
+    assert.ok(Math.abs(at(0, d.foot - 0.1) - 2) < 0.05, `${d.name} ramp foot`);
+    assert.ok(Math.abs(at(3, 28.1) - 2 - DECK) < 0.05, `${d.name} ramp top`);
+    let last = at(3, d.foot - 0.1);
+    for (let v = d.foot - 1; v > 24; v--) {
+      assert.ok(at(3, v) - last < 0.2, `${d.name} has a step at ${v}`);
+      last = at(3, v);
+    }
+    assert.equal(at(d.ring, 0), 2 + DECK);
+    assert.ok(at(0, d.ring - 6) < 2 + DECK - PIT_DEPTH * 0.8);
+    assert.equal(at(0, 125), 2);
+    // Each tower stands on the deck.
+    for (const { box, name } of d.towers)
+      assert.equal(
+        at((box[0] + box[2]) / 2, (box[1] + box[3]) / 2),
+        2 + DECK,
+        `${name} beside the deck`,
+      );
+  }
+});
+
+test("no street or planting is left beneath a raised deck", () => {
+  const near = new Set(
+    decks.map(
+      (d) => `${Math.floor(d.x / grid.TILE)}_${Math.floor(d.z / grid.TILE)}`,
+    ),
+  );
+  for (const name of near) {
+    const [i, j] = name.split("_").map(Number);
+    const packed = unpack(file(`tiles/${name}.bin`));
+    const lift = (x, z) =>
+      deckHeight(
+        decks,
+        x + (i + 0.5) * grid.TILE,
+        z + (j + 0.5) * grid.TILE,
+        () => 0,
+      );
+    const { p } = packed.arrays;
+    let trees = 0;
+    for (let k = 0; k < p.length; k += 3) {
+      trees++;
+      assert.ok(lift(p[k] / 10, p[k + 1] / 10) < 0.1, `plant in ${name}`);
+    }
+    assert.ok(trees > 100);
+  }
+});
+
+test("mosques without a surveyed height stay low", () => {
+  let tall = 0;
+  for (const name of readdirSync(
+    new URL("../public/dubai/tiles", import.meta.url),
+  )) {
+    const { m } = unpack(file(`tiles/${name}`)).arrays;
+    if (m) for (let k = 3; k < m.length; k += 4) if (m[k] > 200) tall++;
+  }
+  assert.ok(tall < 6, `${tall} prayer halls above 20 m`);
+});
+
 test("balconies and shop fronts belong to the square they are built for", () => {
   const { packed, ground } = downtown;
   const busy = occupied(packed);
@@ -490,4 +559,68 @@ test("balconies and shop fronts belong to the square they are built for", () => 
     }
   }
   assert.ok(faces > 1000, `${faces} faces`);
+});
+
+/** The four corners of a car standing on a bay. */
+const parked = ({ x, z, turn }, long = 4.4, wide = 1.8) => {
+  const [s, c] = [Math.sin(turn), Math.cos(turn)];
+  return [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ].map(([a, b]) => [
+    x + ((a * wide) / 2) * c + ((b * long) / 2) * s,
+    z - ((a * wide) / 2) * s + ((b * long) / 2) * c,
+  ]);
+};
+const inside = ([x, z], ring) => {
+  let odd = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [[a, b], [c, d]] = [ring[i], ring[j]];
+    if (b > z !== d > z && x < ((c - a) * (z - b)) / (d - b) + a) odd = !odd;
+  }
+  return odd;
+};
+/** Pairs of cars that would touch, compared only with their neighbours. */
+function touching(bays) {
+  const cells = new Map();
+  const cars = bays.map((b) => parked(b));
+  let hits = 0;
+  bays.forEach((b, i) => {
+    const [u, v] = [Math.floor(b.x / 8), Math.floor(b.z / 8)];
+    for (let p = u - 1; p <= u + 1; p++)
+      for (let q = v - 1; q <= v + 1; q++)
+        for (const j of cells.get(`${p},${q}`) ?? [])
+          if (
+            cars[i].some((c) => inside(c, cars[j])) ||
+            cars[j].some((c) => inside(c, cars[i]))
+          )
+            hits++;
+    const key = `${u},${v}`;
+    cells.set(key, [...(cells.get(key) ?? []), i]);
+  });
+  return hits;
+}
+
+test("a car fits on every parking bay without touching the next one", () => {
+  for (const name of ["25_17", "25_18", "34_7", "34_8"]) {
+    const bays = streetBays(unpack(file(`street/${name}.bin`)));
+    assert.ok(bays.length > 200, `${name} has ${bays.length} bays`);
+    assert.equal(touching(bays), 0, name);
+  }
+});
+
+test("parking on the decks stays clear of ramps, edges and roundabouts", () => {
+  for (const deck of decks)
+    for (const under of [false, true]) {
+      const bays = deckBays(deck, under);
+      assert.ok(bays.length > 60, `${deck.name}: ${bays.length} bays`);
+      assert.equal(touching(bays), 0, deck.name);
+      for (const bay of bays)
+        for (const [x, z] of parked(bay)) {
+          assert.ok(onDeck(deck, x, z), `${deck.name}: over the edge`);
+          assert.ok(Math.hypot(x, z) > deck.ring + 4, `${deck.name}: on ring`);
+        }
+    }
 });

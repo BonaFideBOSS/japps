@@ -723,6 +723,7 @@ export function lines({ arrays }: Packed, ground: Ground, solid: Solid) {
     3: [0.05, 0, [60, 60, 62, PLAIN]],
     4: [0.95, 0.25, [196, 192, 184, CONCRETE]],
     5: [1.1, 1.6, [172, 148, 118, PLAIN]],
+    6: [0.22, 0.3, [206, 196, 178, CONCRETE]], // lakeside kerb with a railing
   };
   let at = 0;
   for (let k = 0; k < l_n.length; k++) {
@@ -766,7 +767,20 @@ export function lines({ arrays }: Packed, ground: Ground, solid: Solid) {
     line = drape(line, ground);
     for (const p of line) p[1] = ground(p[0], p[2]);
     const n = offsets(line);
-    const foot = kind === 1 ? 0.05 : -0.35;
+    if (kind === 6)
+      for (const sign of [1, -1])
+        sweep(
+          solid,
+          line,
+          n,
+          [
+            [0.03, height],
+            [0.03, 1.3],
+          ],
+          [198, 200, 198, RAILING],
+          sign,
+        );
+    const foot = kind === 1 ? 0.05 : kind === 6 ? -2.2 : -0.35;
     const section: [number, number][] =
       kind === 1
         ? [

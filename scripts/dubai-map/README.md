@@ -6,7 +6,7 @@ Builds the static files in `public/dubai` that Dubai Drive streams in the browse
 python3 -m venv .venv && .venv/bin/pip install -r scripts/dubai-map/requirements.txt
 export DUBAI_WORK=/path/with/8GB/free
 cd scripts/dubai-map
-for step in download water terrain "imagery B02" "imagery B03" "imagery B04" "imagery B08" places heights roads signs blocks relief street street_tiles tiles; do
+for step in download water terrain "imagery B02" "imagery B03" "imagery B04" "imagery B08" places heights roads signs blocks relief street decks street_tiles tiles; do
   set -- $step; ../../.venv/bin/python $1.py $2 || break
 done
 ```
@@ -20,6 +20,8 @@ done
 | `roads.py`                              | Widths, lanes, curves, bridges and tunnels                     |
 | `street.py`                             | Junctions, signals, crossings, stop lines and lane markings    |
 | `street_tiles.py`                       | Kerbs, pavements, signs and furniture near the camera          |
+| `decks.py`                              | Raised parking decks of Jumeirah Lakes Towers                  |
+| `carparks.py`                           | Parking bays where a car park has no mapped lanes              |
 | `signs.py`                              | Street-level businesses, placed on the wall facing a street    |
 | `looks.py`, `plots.py`                  | Used by `tiles.py`: facades, podiums, garden walls, streets    |
 | `blocks.py`, `tiles.py`, `roadtiles.py` | The packed files in `public/dubai`                             |
@@ -35,6 +37,8 @@ done
 - Beach parasols, goals, playgrounds, date-farm rows, graves and car-park shades are placed by rule inside the mapped areas; the real ones differ in number and position. The same holds for the shape of single dunes and rocks: the elevation model only says where and how high they are.
 - Shop boards carry the names of real businesses, but which wall and which shop window each one belongs to is estimated from its map point.
 - Bridges, crossings, signals, speed limits, bus stops, hydrants and the texts on direction signs are mapped. Lane counts are mapped on bridges only and carried along the same road; kerbs, pavements, paving patterns, lay-bys, lamp spacing, stop lines, turn arrows and sign positions follow rules.
+- Parking bays follow the mapped car parks and their lanes; car parks without mapped lanes are filled with rows by rule. Numbers and positions of single bays are not mapped. `parking.ts` hands out every bay as a position, direction and size, so parked cars can be placed without touching the map.
+- The decks of 24 clusters of Jumeirah Lakes Towers, ten of its towers and the McDonald's in front of Cluster M are modelled from street photos. Only Cluster M was seen up close: the others share its plan, fitted to their own mapped roundabout, car parks and towers.
 - The Burj Al Arab, Museum of the Future, Ain Dubai, Al Wasl dome, Cayan Tower, Emirates Towers, Address Downtown and Dubai Opera are modelled by hand on their mapped positions. The Dubai Fountain's rings are drawn by eye.
 
 ## Sources and licences

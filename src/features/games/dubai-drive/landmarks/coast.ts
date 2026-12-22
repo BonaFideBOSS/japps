@@ -13,6 +13,9 @@ import { bankOnTheCreek, creekClubhouse } from "./creek";
 import { etihadMuseum } from "./etihad-museum";
 import { hyattRegency } from "./hyatt-regency";
 import { infinityBridge } from "./infinity-bridge";
+import { dubaiGate, lagunaTower, meDoRe, preatoniTower } from "./jlt-north";
+import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
+import { hdsCentre, iconTower } from "./jlt-towers";
 import { jumeirahMosque } from "./jumeirah-mosque";
 import { centre, later, outline, type Point } from "./kit";
 import {
@@ -24,6 +27,7 @@ import {
   princessTower,
   theTorch,
 } from "./marina-towers";
+import { mcDonalds } from "./mcdonalds";
 import { meydanGrandstand } from "./meydan";
 import { clocktower, fahidiFort } from "./old-town";
 import { palmTower } from "./palm-tower";
@@ -95,7 +99,18 @@ export function coastLandmarks(
     ]),
   );
   add("Almas Tower", "c1421988", almasTower);
+  add("McDonald's JLT", "d78f2b6d", mcDonalds);
   add("Uptown Tower", "4509903c", uptownTower);
+  add("HDS Business Centre", "2f39e2ce", hdsCentre);
+  add("Icon Tower 1", "190e7566", (ring) => iconTower(ring, "ICON-1"));
+  add("Icon Tower 2", "fca8ea71", (ring) => iconTower(ring, "ICON-2"));
+  add("Dubai Gate 2", "46b8c21a", dubaiGate);
+  add("Laguna Tower", "56ebe2f4", lagunaTower);
+  add("Me Do Re 1", "13b66e3c", meDoRe);
+  add("Lake Point Tower", "0643a32e", lakePoint);
+  add("The Dome Tower", "b241a863", domeTower);
+  add("Jumeirah Business Centre 4", "54ba7181", jumeirahCentre);
+  add("Preatoni Tower", "e14d28ec", preatoniTower);
   add("National Bank of Dubai", "d0f42180", bankOnTheCreek);
   add("Creek Golf clubhouse", "0afe245c", creekClubhouse);
   add("Al Fahidi Fort", "4c21d0ec", fahidiFort);

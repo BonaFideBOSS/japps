@@ -46,8 +46,10 @@ export interface TileData {
 
 export function buildTile(data: Packed, ground: Ground): TileData {
   const { arrays, meta } = data;
-  const { surface, solid, lid, streets } = roads(data, ground);
-  lines(data, ground, solid);
+  // Streets run beneath raised decks, houses and people stand on them.
+  const street = ground.bare ?? ground;
+  const { surface, solid, lid, streets } = roads(data, street);
+  lines(data, street, solid);
 
   const points: Record<number, number[]> = {};
   const add = (k: number, x: number, z: number, turn: number, size: number) => {

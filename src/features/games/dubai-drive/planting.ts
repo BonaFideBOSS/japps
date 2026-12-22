@@ -84,7 +84,7 @@ export function occupied({ arrays }: Packed): Busy {
     let ring = 0;
     for (let k = 0; k < a_k.length; k++) {
       const counts = a_n.subarray(ring, ring + a_rings[k]);
-      if ([4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18].includes(a_k[k]))
+      if ([4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19].includes(a_k[k]))
         fill(xy, at, counts, USED);
       for (const n of counts) at += n;
       ring += a_rings[k];

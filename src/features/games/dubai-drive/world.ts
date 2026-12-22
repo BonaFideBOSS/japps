@@ -1,6 +1,7 @@
 // Streams the city around the camera and draws it.
 import * as THREE from "three";
 import { FreeCamera } from "./controls";
+import { deckHeight, decks } from "./decks";
 import { bakeDetail } from "./detail";
 import {
   buildFoliage,
@@ -409,7 +410,11 @@ export class World {
     for (const [i, j] of index.tiles) this.tileKeys.add(`${i}_${j}`);
     for (const [i, j] of index.roads) this.roadKeys.add(`${i}_${j}`);
     this.streetKeys = new Set(index.streets);
-    this.landmarks = buildLandmarks(index.footprints, this.materials.structure);
+    this.landmarks = buildLandmarks(
+      index.footprints,
+      this.materials.structure,
+      [index.x0, index.z0],
+    );
     this.scene.add(...this.landmarks);
     this.mirrors.push(coat());
     const known = new Set(landmarks.map((l) => l.name));
@@ -818,8 +823,10 @@ export class World {
       for (let ti = 0; ti < 4; ti++)
         this.settleSkyline(bi * 4 + ti, bj * 4 + tj, heights);
     for (const mark of this.landmarks) {
-      const y = this.terrain(mark.position.x, mark.position.z);
-      if (y !== null) mark.position.y = y;
+      const { lift } = mark.userData;
+      const { x, z } = mark.position;
+      const y = lift ? this.bareTerrain(x, z) : this.terrain(x, z);
+      if (y !== null) mark.position.y = y + (lift ?? 0);
     }
   }
 
@@ -1544,7 +1551,20 @@ export class World {
 
   // ----- public controls -----
 
+  /** Height of whatever can be stood on: the ground or a raised deck. */
   terrain(x: number, z: number): number | null {
+    const bare = this.bareTerrain(x, z);
+    if (bare === null) return bare;
+    const { x0, z0 } = this.index;
+    return deckHeight(
+      decks,
+      x - x0,
+      z - z0,
+      (u, v) => this.bareTerrain(u + x0, v + z0) ?? bare,
+    );
+  }
+
+  private bareTerrain(x: number, z: number): number | null {
     const i = Math.floor((x - this.index.x0) / BLOCK);
     const j = Math.floor((z - this.index.z0) / BLOCK);
     const block = this.blocks.get(`${i}_${j}`);

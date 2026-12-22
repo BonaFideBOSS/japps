@@ -1678,21 +1678,24 @@
       "name": "Mazaya Business Avenue AA1",
       "floors": 45,
       "height": 180,
-      "source": "Wikipedia; offices"
+      "style": "glass",
+      "source": "Wikipedia; offices; glass and steel facade (aigentsrealty, Cushman & Wakefield), colour unknown"
     },
     {
       "id": "3149e347",
       "name": "Mazaya Business Avenue BB1",
       "floors": 45,
       "height": 180,
-      "source": "Wikipedia; offices"
+      "style": "glass",
+      "source": "Wikipedia; offices; glass and steel facade (aigentsrealty, Cushman & Wakefield), colour unknown"
     },
     {
       "id": "dbbf016e",
       "name": "Mazaya Business Avenue BB2",
       "floors": 45,
       "height": 180,
-      "source": "Wikipedia; offices"
+      "style": "glass",
+      "source": "Wikipedia; offices; glass and steel facade (aigentsrealty, Cushman & Wakefield), colour unknown"
     },
     {
       "id": "60db68af",
@@ -1727,14 +1730,22 @@
       "name": "Indigo Tower",
       "floors": 35,
       "height": 139,
-      "source": "skyscrapercenter.com (CTBUH)"
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "trim": "#a7b3bb",
+      "source": "skyscrapercenter.com (CTBUH); indigo glass in a silver-grey A-shaped frame by Atkins (Bayut, SkyscraperCity)"
     },
     {
       "id": "6a5d01f6",
       "name": "Indigo Icon",
       "floors": 34,
       "height": 123,
-      "source": "Bayut, Cushman & Wakefield"
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "trim": "#a7b3bb",
+      "source": "Bayut, Cushman & Wakefield; indigo glass in a silver-grey A-shaped frame by Atkins (Bayut, SkyscraperCity)"
     },
     {
       "id": "190e7566",
@@ -1748,7 +1759,10 @@
       "name": "Armada Tower 1",
       "floors": 39,
       "height": 167,
-      "source": "skyscrapercenter.com (CTBUH)"
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "skyscrapercenter.com (CTBUH); curved glass like a sail, Pilkington Eclipse Advantage Arctic Blue (projects.pilkington.com, Wikipedia)"
     },
     {
       "id": "ce0b39c5",
@@ -1811,6 +1825,360 @@
       "height": 15,
       "style": "commercial",
       "source": "base of the office tower inside it; height estimated"
+    },
+    {
+      "id": "9da331b2",
+      "name": "Lakeside Residence",
+      "style": "apartment",
+      "glass": "blue",
+      "source": "blue-tinted glass, concrete with light metal cladding, a balcony to every flat (aigentsrealty)"
+    },
+    {
+      "id": "84c6fe07",
+      "name": "Wind Tower 1",
+      "style": "apartment",
+      "source": "flats (unit counts in listings); look unknown"
+    },
+    {
+      "id": "35d48075",
+      "name": "Wind Tower 2",
+      "style": "apartment",
+      "source": "flats (unit counts in listings); look unknown"
+    },
+    {
+      "id": "063896a7",
+      "name": "Lake View Tower",
+      "style": "apartment",
+      "source": "residential (DAMAC); look unknown"
+    },
+    {
+      "id": "4da2c6d3",
+      "name": "Fortune Tower",
+      "style": "glass",
+      "source": "offices, aluminium cladding (CTBUH); glass colour unknown"
+    },
+    {
+      "id": "00137a41",
+      "name": "The Palladium",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "source": "flats with large balconies beside central glazing above ten glazed office floors (dar.ae, architect); colours unknown"
+    },
+    {
+      "id": "53b854f2",
+      "name": "Lake Terrace",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#f2f0ea",
+      "trim": "#f2f0ea",
+      "glass": "teal",
+      "source": "turquoise and white facade, disc-shaped balconies on the lake side (Bayut, propertydigger); hex colours chosen to match"
+    },
+    {
+      "id": "55b82c04",
+      "name": "Lake City Tower",
+      "style": "apartment",
+      "source": "residential (Tiger); look unknown"
+    },
+    {
+      "id": "49c58592",
+      "name": "Global Lake View",
+      "style": "apartment",
+      "look": "fins",
+      "source": "residential, vertically expressed glass facade (dxboffplan); colours unknown"
+    },
+    {
+      "id": "81aeb4de",
+      "name": "Al Shera Tower",
+      "style": "apartment",
+      "look": "grid",
+      "source": "residential, structured grid of full-height windows (aigentsrealty); colours unknown"
+    },
+    {
+      "id": "d4b53689",
+      "name": "Saba Tower 1",
+      "style": "glass",
+      "source": "offices (Bayut); look unknown"
+    },
+    {
+      "id": "11405feb",
+      "name": "Hilton Residences JLT",
+      "style": "apartment",
+      "source": "residential, still off-plan (Gulf Today); look not set"
+    },
+    {
+      "id": "a4cbc81c",
+      "name": "HDS Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "offices, glass front with solar-reflective glazing (aigentsrealty, skyloov); glass colour unknown"
+    },
+    {
+      "id": "545334c9",
+      "name": "Jumeirah Business Centre 1",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "black",
+      "source": "a Jumeirah Business Centre tower beside Indigo Icon is described as one of the few black glass skyscrapers in Dubai (worldtravelimages.net); taken to be number 1, the tallest and nearest"
+    },
+    {
+      "id": "cb81398e",
+      "name": "Concorde Tower",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "curved glass envelope, crystal-blue exterior (aigentsrealty, metropolitan.realestate)"
+    },
+    {
+      "id": "eb49dd36",
+      "name": "Platinum Tower",
+      "style": "glass",
+      "source": "offices (Cushman & Wakefield); look unknown"
+    },
+    {
+      "id": "7af00cf9",
+      "name": "Goldcrest Views 2",
+      "style": "apartment",
+      "source": "residential (Bayut); look unknown"
+    },
+    {
+      "id": "2943d912",
+      "name": "Mohammed Ibrahim Tower",
+      "style": "apartment",
+      "source": "residential (Bayut); look unknown"
+    },
+    {
+      "id": "b9c76c0e",
+      "name": "Bonnington Tower",
+      "style": "apartment",
+      "source": "hotel and serviced apartments; look unknown"
+    },
+    {
+      "id": "bb28c838",
+      "name": "Vue de Lac K1",
+      "style": "apartment",
+      "source": "residential (map data); look unknown"
+    },
+    {
+      "id": "de5d80da",
+      "name": "Vue de Lac K2",
+      "style": "apartment",
+      "source": "residential (map data); look unknown"
+    },
+    {
+      "id": "97c7f8c9",
+      "name": "Reef Tower",
+      "style": "glass",
+      "trim": "#a7b3bb",
+      "glass": "blue",
+      "source": "offices, large blue-tinted glass areas and metallic cladding (aigentsrealty)"
+    },
+    {
+      "id": "122cdfce",
+      "name": "O2 Residence",
+      "style": "apartment",
+      "glass": "blue",
+      "source": "residential, light blue double glazing (Bayut listings)"
+    },
+    {
+      "id": "ce992aab",
+      "name": "Madina Tower",
+      "style": "glass",
+      "trim": "#a7b3bb",
+      "glass": "green",
+      "source": "green glass core within a reflective metal-clad frame, flats inside (Bayut)"
+    },
+    {
+      "id": "e5b0ccce",
+      "name": "Armada Tower 2",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "curved glass like a sail, Pilkington Eclipse Advantage Arctic Blue (projects.pilkington.com, Wikipedia)"
+    },
+    {
+      "id": "8f2d5e3c",
+      "name": "Armada Tower 3",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "curved glass like a sail, Pilkington Eclipse Advantage Arctic Blue (projects.pilkington.com, Wikipedia)"
+    },
+    {
+      "id": "b728804f",
+      "name": "Saba Tower 3",
+      "style": "apartment",
+      "source": "residential (Bayut, CTBUH); look unknown"
+    },
+    {
+      "id": "6c25f0b6",
+      "name": "Saba Tower 2",
+      "style": "apartment",
+      "source": "residential (Bayut); look unknown"
+    },
+    {
+      "id": "3caab1c1",
+      "name": "Dubai Gate 1",
+      "style": "apartment",
+      "source": "residential (Bayut); look unknown"
+    },
+    {
+      "id": "3c9e0422",
+      "name": "Al Waleed Paradise",
+      "style": "apartment",
+      "source": "residential (Bayut); look unknown"
+    },
+    {
+      "id": "761d64bf",
+      "name": "MAG 214",
+      "style": "apartment",
+      "glass": "silver",
+      "source": "residential, floor-to-ceiling windows in Pilkington Eclipse Advantage Grey, a reflective grey glass (projects.pilkington.com)"
+    },
+    {
+      "id": "94243710",
+      "name": "Green Lakes 1",
+      "style": "apartment",
+      "source": "residential (Bayut); look unknown"
+    },
+    {
+      "id": "f7a29a54",
+      "name": "Green Lakes 2",
+      "style": "apartment",
+      "source": "residential (Bayut); look unknown"
+    },
+    {
+      "id": "68438f57",
+      "name": "Green Lakes 3",
+      "style": "apartment",
+      "source": "residential (Bayut); look unknown"
+    },
+    {
+      "id": "8f877822",
+      "name": "Fortune Executive Tower",
+      "style": "glass",
+      "source": "offices (Bayut); look unknown"
+    },
+    {
+      "id": "499429e3",
+      "name": "One Lake Plaza",
+      "style": "glass",
+      "source": "offices (CTBUH, listings); look unknown"
+    },
+    {
+      "id": "7c38fcf1",
+      "name": "Al Seef Tower 2",
+      "style": "apartment",
+      "wall": "#ece5d6",
+      "source": "warm off-white cladding (dar.ae, architect); hex colour chosen to match"
+    },
+    {
+      "id": "ebf0dd17",
+      "name": "Al Seef Tower 3",
+      "style": "apartment",
+      "wall": "#ece5d6",
+      "source": "warm off-white cladding (dar.ae, architect); hex colour chosen to match"
+    },
+    {
+      "id": "599fd660",
+      "name": "Tamweel Tower",
+      "floors": 35,
+      "height": 160,
+      "style": "apartment",
+      "wall": "#ece5d6",
+      "source": "35 floors, 160 m (CTBUH, Wikipedia); warm off-white cladding (dar.ae, architect), hex colour chosen to match"
+    },
+    {
+      "id": "03a02d9d",
+      "name": "Jumeirah Business Centre 2",
+      "style": "glass",
+      "source": "offices, aluminium and glass cladding (Zawya); colour unknown"
+    },
+    {
+      "id": "36c1159c",
+      "name": "Goldcrest Views 1",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "source": "residential, long horizontal balconies as its landmark feature (Bayut); colours unknown"
+    },
+    {
+      "id": "5d9eb199",
+      "name": "V3 Tower",
+      "style": "apartment",
+      "glass": "blue",
+      "source": "residential, light blue double glazing (Bayut listings)"
+    },
+    {
+      "id": "2cd5db75",
+      "name": "Jumeirah Business Centre 5",
+      "style": "glass",
+      "source": "offices, aluminium and glass cladding (Zawya); colour unknown"
+    },
+    {
+      "id": "b26731f4",
+      "name": "Tiffany Tower",
+      "style": "glass",
+      "look": "curtain",
+      "trim": "#f2f0ea",
+      "glass": "teal",
+      "source": "offices, reflective blue-green glass with white framing (Property Finder)"
+    },
+    {
+      "id": "285ca231",
+      "name": "LIWA Heights",
+      "style": "glass",
+      "glass": "blue",
+      "source": "offices and hotel apartments, blue-tinted glass (Bayut)"
+    },
+    {
+      "id": "050817e0",
+      "name": "Jumeirah Bay Tower X1",
+      "style": "apartment",
+      "source": "residential (CTBUH); look unknown"
+    },
+    {
+      "id": "e1bcc7be",
+      "name": "Jumeirah Bay Tower X2",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "offices, blue-tinted glass facade (skyloov)"
+    },
+    {
+      "id": "c5971e21",
+      "name": "Jumeirah Bay Tower X3",
+      "style": "glass",
+      "source": "offices (CTBUH); look unknown"
+    },
+    {
+      "id": "5c062423",
+      "name": "Jumeirah Business Centre 3",
+      "style": "glass",
+      "source": "offices, aluminium and glass cladding (Zawya); colour unknown"
+    },
+    {
+      "id": "253f3114",
+      "name": "Lake Shore Tower",
+      "floors": 46,
+      "height": 164.5,
+      "style": "apartment",
+      "source": "46 floors, 164.5 m, residential (Bayut, Wikipedia, FAM Properties); look unknown"
+    },
+    {
+      "id": "63256e93",
+      "name": "Swiss Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "offices, glass facade (Cushman & Wakefield, Zawya); glass colour unknown"
+    },
+    {
+      "id": "1f2c02ca",
+      "name": "Taj Jumeirah Lakes Towers",
+      "floors": 46,
+      "height": 158,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "source": "46 storeys (trade press; Bayut says 49), metres from the floors; glass pods and balconies jutting from the facade (Architect and Interiors India, Gulf News)"
     },
     {
       "id": "213df699",

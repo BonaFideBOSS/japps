@@ -4,6 +4,7 @@ import pickle
 
 import numpy as np
 
+import decks
 from common import *
 
 TOP = Y0 + NY * BLOCK
@@ -144,7 +145,7 @@ def collect(want=None, green=None):
             if want is None or t in want:
                 rail = kind[i] >= 20
                 ramp = 10 <= kind[i] <= 12 and np.abs(p[:, 2]).max() > 0.02
-                for v in streets.clear(q) if ramp else [q]:
+                for v in streets.clear(q) if ramp else decks.outside(q) if 4 <= kind[i] <= 12 else [q]:
                     emit(t, v, kind[i], flag[i], *w, phase[i] if rail else phase[i] + at, lanes[i] + extra[i] * 16, name[i], road[i])
     for t, v in far.items():
         if want is not None and t not in want:

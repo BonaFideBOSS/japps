@@ -1,5 +1,6 @@
 // Every building whose shape cannot be described by extruding a footprint.
 import * as THREE from "three";
+import { DECK, decks } from "../decks";
 import { addressDowntown } from "./address-downtown";
 import { alWaslDome } from "./al-wasl";
 import { burjKhalifaTrim } from "./burj-khalifa";
@@ -9,6 +10,7 @@ import { dubaiFrame } from "./dubai-frame";
 import { dubaiMallFront } from "./dubai-mall";
 import { emiratesTower } from "./emirates-towers";
 import { dubaiFountain } from "./fountain";
+import { jltDeck } from "./jlt-decks";
 import { centre, later, outline, type Point } from "./kit";
 import { museumOfTheFuture } from "./museum";
 import { dubaiOpera } from "./opera";
@@ -29,6 +31,8 @@ import {
 export function buildLandmarks(
   footprints: Record<string, [number, number][]>,
   skin: THREE.Material,
+  /** World position of the map's north-west corner. */
+  corner: Point,
 ): THREE.Group[] {
   const own = landmarkSkin();
   const list: [THREE.Group, number, number][] = [
@@ -89,6 +93,12 @@ export function buildLandmarks(
   );
   list.push([later(() => etisalatBall(185, own)), 1712, -3759]);
   list.push(...coastLandmarks(footprints, skin));
+  for (const deck of decks) {
+    const group = later(() => jltDeck(deck));
+    group.name = `JLT Cluster ${deck.name}`;
+    group.userData.lift = DECK;
+    list.push([group, corner[0] + deck.x, corner[1] + deck.z]);
+  }
   return list.map(([group, x, z]) => {
     group.position.set(x, 3, z);
     return group;

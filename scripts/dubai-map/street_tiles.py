@@ -16,6 +16,8 @@ import time
 import numpy as np
 import shapely
 
+import carparks
+import decks
 from common import *
 
 T0 = time.time()
@@ -24,6 +26,8 @@ TX, TY = NX * 4, NY * 4
 CELL, CHUNK, PER = 50, 250, 8  # terrain square, near-detail square, squares per tile side
 UNIT = 0.04  # metres per packed step
 OUT = PUBLIC / "street"
+SPOTS = CACHE / "spots"  # every parking bay, for tiles.py to keep trees off
+SPOTS.mkdir(exist_ok=True)
 
 
 def log(*a):
@@ -120,6 +124,18 @@ PAVING = [circle(25.1965, 55.2755, 1300, 3), circle(25.212, 55.281, 700, 3), cir
           circle(25.207, 55.262, 600, 3), circle(25.123, 55.417, 2600, 1), circle(25.122, 55.378, 2200, 1), circle(25.166, 55.408, 1600, 1),
           circle(25.205, 55.243, 3200, 2), circle(25.119, 55.133, 3200, 2)]
 FANCY = [circle(25.1965, 55.2755, 1000, 1), circle(25.080, 55.139, 1700, 1), circle(25.207, 55.262, 500, 1), circle(25.079, 55.121, 500, 1)]
+
+
+# Bays of car parks without mapped lanes: open end and the way noses point.
+_lane = (kind <= 8) & (np.abs(top) < 0.02) & (np.abs(low) < 0.02)
+_around = LN[_lane], width[_lane].mean(1)
+_other = ((kind <= 6) | (kind >= 20)) & ~link  # streets and railways
+_true = carparks.real(lots, LN[_other], np.maximum(width[_other].mean(1), 8), blds)
+np.save(CACHE / "not_parking.npy", np.array([shapely.to_wkb(q) for q in lots[~_true]], dtype=object), allow_pickle=True)
+lots = lots[_true]
+ltree = shapely.STRtree(lots)
+SPARE = carparks.leftover(lots, *_around, kind[_lane] >= 6, blds[shapely.area(blds) > 8])
+log("spare bays", len(SPARE))
 
 
 def zone(table, x, y, other):
@@ -803,6 +819,13 @@ def tile(t):
                     if not ground_park.contains(box) or any(owners[k] != i for k in busy.query(box, predicate="intersects")):
                         continue
                     taken.append((box, p + r * w, turn(r), i, sd, s))
+        # On open ground between them, rows that need no lane.
+        for q in SPARE[(np.abs(SPARE[:, 0] - cx) <= TILE / 2 + 9) & (np.abs(SPARE[:, 1] - cy) <= TILE / 2 + 9)]:
+            p, r = q[:2], q[2:]
+            if mine(p):
+                box = carparks.boxes(p[None], np.array([-r[1], r[0]]), r)[0]
+                if not len(busy.query(shapely.buffer(box, -0.05), predicate="intersects")):
+                    taken.append((box, p, turn(r), -1, 1, 0))
         if taken:
             tree = shapely.STRtree([q[0] for q in taken])
             used = np.zeros(len(taken), bool)
@@ -812,6 +835,8 @@ def tile(t):
                     continue
                 used[n] = True
                 add(STALLS, p, a)
+    props = carparks.apart(props, STALLS, BAYS)
+    np.save(SPOTS / f"{t[0]}_{t[1]}.npy", np.array([q[:5] for q in props if q[0] in (STALLS, BAYS)]).reshape(-1, 5))
 
     # --- decks: barriers, piers and signs over the road -----------------------------------------------------------
     rails, piers, frames = [], [], []
@@ -958,6 +983,18 @@ def tile(t):
             for q in polygons_of_lines(shapely.union_all(rest[n == m])):
                 feet.append((paths[m], shapely.get_coordinates(q)))
 
+    # --- raised decks bring their own surfaces and furniture ---------------------------------------------------------
+    roof = shapely.intersection(decks.region(), room)
+    if not roof.is_empty:
+        A, P, M, red = (shapely.difference(q, roof) for q in (A, P, M, red))
+        under = lambda x, y: shapely.contains_xy(roof, x, y)
+        rails = [(k, q[:, :2], q[:, 2]) for k, c, z in rails for q in decks.outside(np.column_stack([c, z]))]
+        cut = [(k, q, h) for k, c, h in zip(kc, kxy, kchunk) for q in decks.outside(np.asarray(c))]
+        kc, kxy, kchunk = ([v[n] for v in cut] for n in range(3))
+        kn = [len(q) for q in kxy]
+        feet = [(k, q) for k, c in feet for q in decks.outside(c)]
+        props = [v for v in props if not under(v[1], v[2])]
+        piers, frames = ([v for v in q if not under(v[0], v[1])] for q in (piers, frames))
     # --- cut to squares and pack ----------------------------------------------------------------------------------------
     cells = shapely.box(*np.array([(x0 + a * CELL, y1 - (c + 1) * CELL, x0 + (a + 1) * CELL, y1 - c * CELL) for c in range(40) for a in range(40)]).T)
     ctree = shapely.STRtree(cells)

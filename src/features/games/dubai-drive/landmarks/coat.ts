@@ -162,7 +162,10 @@ if (kind == 0.) {
   base *= .92 + .14 * noise4(vAt * 6.).r;
   gGlow += base * vTint.a * flood * smoothstep(26., 0., vUp);
 } else {
-  base *= .5 + .8 * noise4(vWorldP.xz * 5. + vWorldP.y * 3.).r;
+  // Leaves: clumps, twigs and the light between them.
+  vec2 q = vWorldP.xz + vWorldP.y * vec2(.62, -.41);
+  float twigs = mix(.5, noise4(q * 31.).g, smoothstep(.09, .02, px)), spots = mix(.5, noise4(q * 74. + 7.).b, smoothstep(.04, .008, px));
+  base *= .34 + .4 * noise4(q * 4.).r + .75 * twigs * (.55 + .9 * spots);
   gRough = 1.;
 }
 diffuseColor.rgb = base;`,

@@ -1,4 +1,5 @@
 // Triangle buffers and small shape helpers shared by the tile builders.
+import { deckHeight, decksNear } from "./decks";
 import { heightAt, STEP, TILE } from "./grid";
 import { reliefAt } from "./relief";
 
@@ -97,6 +98,8 @@ export class Mesh {
 export type Ground = ((x: number, z: number) => number) & {
   /** Centre of the tile on the map, which keeps patterns seamless. */
   origin?: [number, number];
+  /** The street below any raised deck. */
+  bare?: (x: number, z: number) => number;
 };
 
 export function tileGround(
@@ -108,17 +111,19 @@ export function tileGround(
   const ox = (i % 4) * TILE + TILE / 2;
   const oz = (j % 4) * TILE + TILE / 2;
   const origin: [number, number] = [(i + 0.5) * TILE, (j + 0.5) * TILE];
-  if (!relief)
-    return Object.assign(
-      (x: number, z: number) => heightAt(heights, x + ox, z + oz),
-      { origin },
-    );
   const [bx, bz] = [(i >> 2) * 4 * TILE, (j >> 2) * 4 * TILE];
+  const bare = relief
+    ? (x: number, z: number) =>
+        heightAt(heights, x + ox, z + oz) +
+        reliefAt(relief, x + ox, z + oz, bx, bz)
+    : (x: number, z: number) => heightAt(heights, x + ox, z + oz);
+  const near = decksNear(origin[0], origin[1], TILE);
+  if (!near.length) return Object.assign(bare, { origin });
+  const [cx, cz] = origin;
+  const level = (x: number, z: number) => bare(x - cx, z - cz);
   return Object.assign(
-    (x: number, z: number) =>
-      heightAt(heights, x + ox, z + oz) +
-      reliefAt(relief, x + ox, z + oz, bx, bz),
-    { origin },
+    (x: number, z: number) => deckHeight(near, x + cx, z + cz, level),
+    { origin, bare },
   );
 }
 

@@ -173,26 +173,30 @@ def furnish(land_use, land, buildings, ndvi, sdf, rings, roads):
     return out
 
 
-def canopies(parking, buildings):
-    """Fabric shades over the outer rows of open car parks."""
+def canopies(parking, buildings, spots):
+    """Fabric shades over two bays at a time along the outer rows of open car parks."""
+    a = spots[:, 4]
+    nose = np.column_stack([np.sin(a), -np.cos(a)])
+    middle = spots[:, 1:3] + nose * 2.4
     out = []
+    near = shapely.STRtree(shapely.points(middle))
     tree = shapely.STRtree(buildings)
     for k, q in enumerate(parking):
         if not 700 < q.area < 14000 or (k * 7919) % 100 > 45:
             continue
-        m, l, w, t = frame(q)
-        if q.area / (4 * l * w) < 0.72 or w < 8:
-            continue
-        u = np.arange(-l + 4, l - 4, 5.0)
-        for s in (1, -1):
-            v = s * (w - 3.1)
-            p = m + np.column_stack([u * np.cos(t) - v * np.sin(t), u * np.sin(t) + v * np.cos(t)])
-            pt = shapely.points(p)
-            bad = np.zeros(len(p), bool)
-            bad[tree.query(pt, predicate="dwithin", distance=4)[0]] = True
-            p = p[~bad & shapely.contains_xy(shapely.buffer(q, -1.5), p[:, 0], p[:, 1])]
-            if len(p):
-                n = len(p)
-                # Posts stand on the outside, the fabric reaches inwards.
-                out.append(np.column_stack([p, np.full(n, SHADE), np.full(n, t if s > 0 else t + np.pi), np.ones(n)]))
-    return np.vstack(out) if out else np.zeros((0, 5))
+        i = np.sort(near.query(q, predicate="contains"))
+        i = i[shapely.distance(shapely.boundary(q), shapely.points(middle[i] + nose[i] * 2.4)) < 2.5]
+        n = 0
+        while n + 1 < len(i):
+            x, y = i[n], i[n + 1]
+            if abs(np.hypot(*(middle[x] - middle[y])) - 2.5) > 0.2 or nose[x] @ nose[y] < 0.995:
+                n += 1
+                continue
+            # The post stands between the noses of two cars.
+            out.append((*(middle[x] + middle[y]) / 2, SHADE, a[x] + np.pi, 1))
+            n += 2
+    out = np.array(out).reshape(-1, 5)
+    bad = np.zeros(len(out), bool)
+    bad[tree.query(shapely.points(out[:, :2]), predicate="dwithin", distance=3.2)[0]] = True
+    return out[~bad]
+

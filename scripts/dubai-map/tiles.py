@@ -12,6 +12,7 @@ import shapely
 from scipy import ndimage as ndi
 
 import facts
+import decks
 import roadtiles
 import nature
 import looks
@@ -39,6 +40,9 @@ SKIP = {"f88658ed", "aac5be58", "f3414b26", "ac3089e7", "1951ad83", "f81e9382", 
 SKIP |= {"f5dd550a", "a25771d1", "c9537f4d", "d0f03cfd", "61287b48", "dca58bd8", "3717d805", "78c98e6d", "4674530c",
          "84090dac", "00a17979", "c1421988", "b91768c1", "dcff1f35", "a13b5a2e", "4509903c", "d0f42180", "0afe245c",
          "4c21d0ec", "938ca467", "789ea7f3", "5a859542", "90f7d55b", "48d8a053", "5cbb3096", "26362a5e", "38f7b6b3"}
+# Towers of Jumeirah Lakes Towers, see landmarks/jlt-towers.ts.
+SKIP |= {"2f39e2ce", "190e7566", "fca8ea71", "46b8c21a", "56ebe2f4", "13b66e3c", "0643a32e", "b241a863", "54ba7181", "e14d28ec",
+         "d78f2b6d"}  # and the McDonald's in front of Cluster M
 ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
 MALL, KHALIFA = "6616dedf", "289645fe"
 # Low glass pavilions with silver louvres around the foot of the Burj Khalifa.
@@ -199,6 +203,8 @@ B = []  # (polygon, base, height, style, colour, look)
 big = {}  # large letters: row of B -> words
 stat = collections.Counter()
 mosques = []
+# Small unnamed blocks on a raised deck are stairs and plant rooms.
+kiosk = set(np.flatnonzero((shapely.area(g) < 400) & shapely.dwithin(decks.region(), g, 1)).tolist())
 town = looks.Town(H["x"], H["y"])
 doubled, podium = plots.stacked(rows, g, H["height"], H["known"])
 for k, r in enumerate(rows):
@@ -220,6 +226,10 @@ for k, r in enumerate(rows):
     dress = lambda look, st, h: looks.complete(look, known, st, h, H["area"][k], town.zone[k], town.name[k], hash_id(r), use)
     ps = part_of.get(r["id"], [])
     st = style_of(r, h, H["area"][k], use)
+    if st == 4 and not known.get("height"):  # prayer halls are low, however tall the towers around them
+        h = min(h, 8 + H["area"][k] ** 0.5 / 6)
+    if k in kiosk and not known.get("height"):
+        h = min(h, 4.2)
     if ps:
         cover = shapely.area(shapely.union_all(pg[ps])) / max(H["area"][k], 1)
         # A corrected height stretches the tower above its podium.
@@ -416,12 +426,27 @@ for r2, g2 in [*aland, (irow, ig)]:
         elif r["class"] in ("runway", "taxiway") and y == 1:
             apoly.append(q.buffer(28 if r["class"] == "runway" else 11, cap_style="flat"))
             akind.append(17 if r["class"] == "runway" else 12)
+for kd, q in json.loads((CACHE / "deck_grounds.json").read_text()):
+    if kd < 0:  # lines, see below
+        continue
+    apoly += [v for v in shapely.get_parts(shapely.from_wkt(q)) if v.geom_type == "Polygon"]
+    akind += [kd] * (len(apoly) - len(akind))
 rings = nature.roundabouts(pts, start, R["kind"], R["flag"], R["width"][:, 0])
 apoly += list(rings)
 akind += [1] * len(rings)
 apoly, akind = np.array(apoly), np.array(akind)
+# Areas wrongly tagged as parking, see carparks.py.
+wrong = shapely.from_wkb(list(np.load(CACHE / "not_parking.npy", allow_pickle=True)))
+wrong = shapely.STRtree(shapely.point_on_surface(wrong)), shapely.area(wrong)
+for k in np.flatnonzero(akind == 11):
+    if any(abs(wrong[1][v] / apoly[k].area - 1) < 0.02 for v in wrong[0].query(apoly[k], predicate="intersects")):
+        akind[k] = 0
+apoly, akind = apoly[akind > 0], akind[akind > 0]
+spots = np.vstack([np.load(f) for f in sorted((CACHE / "spots").glob("*.npy"))])
 grid = [(i, j) for j in range(TY) for i in range(TX)]
 cells = shapely.box(*np.array([(X0 + i * TILE, TOP - (j + 1) * TILE, X0 + (i + 1) * TILE, TOP - j * TILE) for i, j in grid]).T)
+under = shapely.intersects(decks.region(), apoly)  # nothing painted on the street shows on a raised deck
+apoly[under] = shapely.difference(shapely.make_valid(apoly[under]), decks.region())
 rank = np.argsort(-shapely.area(apoly))  # large areas first so details stay on top
 apoly, akind = shapely.simplify(apoly[rank], 0.4), akind[rank]
 hit = shapely.intersects(emirate, apoly)
@@ -444,9 +469,9 @@ log("areas", len(apoly))
 LINE = {"wall": 0, "fence": 1, "hedge": 2, "power_line": 3, "city_wall": 0, "retaining_wall": 0, "jersey_barrier": 4,
         "guard_rail": 4, "pier": 5, "boardwalk": 5}
 cutter = shapely.STRtree(cells)
-for k in np.flatnonzero(np.isin(icls, list(LINE))):
-    q = ig[k]
-    kd = LINE[icls[k]]
+drawn = [(LINE[icls[k]], ig[k]) for k in np.flatnonzero(np.isin(icls, list(LINE)))]
+drawn += [(-kd, shapely.from_wkt(q)) for kd, q in json.loads((CACHE / "deck_grounds.json").read_text()) if kd < 0]
+for kd, q in drawn:
     if q.geom_type.endswith("Polygon"):
         if kd == 5:
             continue
@@ -455,7 +480,7 @@ for k in np.flatnonzero(np.isin(icls, list(LINE))):
         if ln.geom_type != "LineString":
             continue
         c = shapely.get_coordinates(shapely.simplify(ln, 0.25))
-        for piece in split(np.column_stack([c, np.zeros((len(c), 2))]), TILE):
+        for piece in (v for w in split(np.column_stack([c, np.zeros((len(c), 2))]), TILE) for v in (decks.outside(w) if kd != 3 else [w])):
             m = piece.mean(0)
             if not shapely.contains_xy(border, m[0], m[1]):
                 continue
@@ -499,11 +524,19 @@ bad[i[dist < R["width"][ok].max(1)[j] / 2 + 1]] = True
 sd = np.load(CACHE / "sdf.npy", mmap_mode="r")
 bad |= sd[((TOP - py) / 5).astype(int), ((px - X0) / 5).astype(int)] > 124
 bad |= ~shapely.contains(emirate, gp)
+# No trunk stands in a parking bay or right in front of a car's nose.
+stall = shapely.points(spots[:, 1:3] + np.column_stack([np.sin(spots[:, 4]), -np.cos(spots[:, 4])]) * 2.4)
+stall = shapely.STRtree(stall)
+bad[stall.query(gp, predicate="dwithin", distance=2.9)[0]] = True
 P[12] = np.column_stack([px[~bad], py[~bad]]).tolist()
 log("mapped trees", mapped_trees, "vegetation trees", (~bad).sum())
 for kd, c in P.items():
     c = np.array(c)
-    c = c[shapely.contains_xy(border, c[:, 0], c[:, 1])]
+    if kd < 2:
+        in_bay = np.zeros(len(c), bool)
+        in_bay[stall.query(shapely.points(c), predicate="dwithin", distance=2.2)[0]] = True
+        c = c[~in_bay]
+    c = c[shapely.contains_xy(border, c[:, 0], c[:, 1]) & ~shapely.contains_xy(decks.region(), c[:, 0], c[:, 1])]
     tx, ty = tile_of(c[:, 0], c[:, 1])
     for t in set(zip(tx.tolist(), ty.tolist())):
         m = (tx == t[0]) & (ty == t[1]) if len(c) < 60000 else None
@@ -516,10 +549,21 @@ for kd, c in P.items():
         for s in np.split(o, cut):
             t = (int(tx[s[0]]), int(ty[s[0]]))
             tiles[t]["p"].append(np.column_stack([rel(c[s], t), np.full(len(s), kd)]))
+deck_plants = np.load(CACHE / "deck_plants.npy")
+near = shapely.points(deck_plants[:, :2])
+i, j = rt.query(near, predicate="dwithin", distance=11)
+bad = np.zeros(len(near), bool)
+bad[i[shapely.distance(near[i], rl[ok][j]) < R["width"][ok].max(1)[j] / 2 + 1.2]] = True
+bad[btree.query(near, predicate="dwithin", distance=1.0)[0]] = True
+bad |= sd[((TOP - deck_plants[:, 1]) / 5).astype(int), ((deck_plants[:, 0] - X0) / 5).astype(int)] > 124
+deck_plants = deck_plants[~bad]
 placed = np.vstack([nature.furnish(aland[0], aland[1], g, ndvi, sd, rings, rl[ok]),
-                    nature.canopies([q for r, q in zip(irow, ig) if r["class"] == "parking" and q.geom_type == "Polygon"], g)])
+                    nature.canopies([q for r, q in zip(irow, ig) if r["class"] == "parking" and q.geom_type == "Polygon"], g, spots), deck_plants])
 del ndvi
-placed = placed[shapely.contains_xy(border, placed[:, 0], placed[:, 1])]
+in_bay = np.zeros(len(placed), bool)
+in_bay[stall.query(shapely.points(placed[:, :2]), predicate="dwithin", distance=2.2)[0]] = True
+placed = placed[~in_bay | (placed[:, 2] == nature.SHADE)]
+placed = placed[shapely.contains_xy(border, placed[:, 0], placed[:, 1]) & ~shapely.contains_xy(decks.region(), placed[:, 0], placed[:, 1])]
 tx, ty = tile_of(placed[:, 0], placed[:, 1])
 o = np.lexsort((ty, tx))
 for s in np.split(o, np.flatnonzero(np.diff(tx[o] * 1000 + ty[o])) + 1):

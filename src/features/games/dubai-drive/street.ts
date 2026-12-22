@@ -185,8 +185,9 @@ export function lamp(s: Solid, type: number, far = false) {
 export function buildStreet(
   { arrays, meta }: Packed,
   c: number,
-  ground: Ground,
+  land: Ground,
 ): StreetData {
+  const ground = land.bare ?? land;
   const s = new Solid();
   pavements(arrays, c, ground, s);
   kerbs(arrays, c, ground, s);
