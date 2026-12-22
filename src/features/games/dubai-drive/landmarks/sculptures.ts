@@ -39,7 +39,7 @@ export function loveHeart(skin: THREE.Material) {
   const chrome = new THREE.Mesh(
     mergeGeometries([ring, dish]),
     standard({
-      color: "#e4e9ec",
+      color: "#abb1b6",
       metalness: 1,
       roughness: 0.07,
       side: THREE.DoubleSide,

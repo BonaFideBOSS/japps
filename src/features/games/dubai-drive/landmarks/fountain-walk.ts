@@ -5,6 +5,49 @@ import { circle, rect, Solid } from "./solid";
 
 // Pairs of points at the water and at the fronts behind; metres from the
 // Burj Khalifa, taken from the mapped shore with its small steps smoothed out.
+/** From the lawns below the Burj Khalifa to the decks of the mall. */
+const BANK: [Point, Point][] = [
+  [
+    [-97, 169],
+    [-90, 152],
+  ],
+  [
+    [-57, 184.2],
+    [-58, 169],
+  ],
+  [
+    [-23, 187],
+    [-27, 173],
+  ],
+  [
+    [12.4, 180.8],
+    [4, 171.5],
+  ],
+  [
+    [44.2, 166.9],
+    [34, 161],
+  ],
+  [
+    [76.3, 143.7],
+    [70, 135.5],
+  ],
+  [
+    [92.5, 127.5],
+    [91, 115],
+  ],
+  [
+    [115.7, 113.8],
+    [109, 93],
+  ],
+  [
+    [128.2, 104.6],
+    [118, 66],
+  ],
+  [
+    [142, 93.5],
+    [138, 55],
+  ],
+];
 const MALL: [Point, Point][] = [
   [
     [142, 93.5],
@@ -130,20 +173,20 @@ const LANTERN: Finish = { kind: LAMP, a: "#d9a83e", b: "#ffb43a" };
 const TOP = 0.16;
 const HEAD = 7.5;
 
-/** Map heights every 50 m from (100, 0), so the paving hugs the slopes. */
+/** Map heights every 50 m from (-100, 0), so the paving hugs the slopes. */
 const HEIGHTS = [
-  [2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.3, 2.4, 2.5],
-  [1.9, 1.9, 1.9, 2, 2, 2.1, 2.2, 2.3, 2.4],
-  [1.6, 0.4, 0, 0.5, 1.9, 2, 2.2, 2.3, 2.4],
-  [0, 0, 0, 0, 1, 2, 2.2, 2.3, 2.4],
-  [0, 0, 0.4, 0.5, 0, 0, 1.7, 2.4, 2.5],
-  [0, 0.8, 1.8, 2, 1.1, 1.7, 2.4, 2.5, 2.6],
-  [0.8, 1.3, 2, 1.7, 2.4, 2.5, 2.6, 2.7, 2.7],
+  [2.2, 2.3, 2.3, 2.3, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.3, 2.4, 2.5],
+  [1.8, 1.8, 1.8, 1.9, 1.9, 1.9, 1.9, 2, 2, 2.1, 2.2, 2.3, 2.4],
+  [1.6, 1.6, 1.6, 1.6, 1.6, 0.4, 0, 0.5, 1.9, 2, 2.2, 2.3, 2.4],
+  [1.2, 1.6, 1.6, 1.2, 0, 0, 0, 0, 1, 2, 2.2, 2.3, 2.4],
+  [1.2, 0.8, 0, 0, 0, 0, 0.4, 0.5, 0, 0, 1.7, 2.4, 2.5],
+  [1.6, 0.8, 0, 0, 0, 0.8, 1.8, 2, 1.1, 1.7, 2.4, 2.5, 2.6],
+  [1.6, 1.6, 0.4, 0.4, 0.8, 1.3, 2, 1.7, 2.4, 2.5, 2.6, 2.7, 2.7],
 ];
 function ground(x: number, z: number) {
-  const [u, v] = [(x - 100) / 50, z / 50];
+  const [u, v] = [(x + 100) / 50, z / 50];
   const [i, j] = [
-    Math.min(Math.max(Math.floor(u), 0), 7),
+    Math.min(Math.max(Math.floor(u), 0), 11),
     Math.min(Math.max(Math.floor(v), 0), 5),
   ];
   const [s, t] = [u - i, v - j];
@@ -400,13 +443,25 @@ export function fountainWalk(skin: THREE.Material) {
     lanterns(solid, a, b, inland);
     iron(solid, a, b, inland);
   }
+  return stand(solid, skin, WALK);
+}
+
+/** The same promenade further west, below the Burj Khalifa. */
+export function fountainBank(skin: THREE.Material) {
+  const solid = new Solid();
+  promenade(solid, BANK, [0.04, 0.96]);
+  return stand(solid, skin, BANKS);
+}
+
+/** Points above are counted from the tower; the model stands by the lake. */
+function stand(solid: Solid, skin: THREE.Material, [x, z]: Point) {
   const mesh = solid.build(skin);
-  // Points above are counted from the tower; the model stands by the lake.
-  mesh.geometry.translate(-WALK[0], -ground(...WALK), -WALK[1]);
+  mesh.geometry.translate(-x, -ground(x, z), -z);
   const group = new THREE.Group();
   group.add(mesh);
   return group;
 }
 
-/** Where the model is placed. */
+/** Where the two models are placed. */
 export const WALK: Point = [250, 70];
+export const BANKS: Point = [30, 172];

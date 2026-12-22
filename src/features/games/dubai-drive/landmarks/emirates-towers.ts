@@ -5,7 +5,7 @@ import { circle, grow, Solid } from "./solid";
 
 const SILVER: Finish = { kind: METAL, a: "#bcc1c3", w: 3, h: 4.2 };
 /** Copper-coloured drums in the openings near the top. */
-const COPPER: Finish = { kind: METAL, a: "#a8705a", w: 1.5, h: 3 };
+const COPPER: Finish = { kind: METAL, a: "#a27866", w: 1.5, h: 3 };
 const BANDS: Finish = {
   kind: GLASS,
   a: "#2c5878",

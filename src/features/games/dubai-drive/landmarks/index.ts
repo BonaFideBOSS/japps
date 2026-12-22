@@ -12,7 +12,7 @@ import { dubaiFrame } from "./dubai-frame";
 import { dubaiMallFront } from "./dubai-mall";
 import { emiratesTower } from "./emirates-towers";
 import { dubaiFountain } from "./fountain";
-import { fountainWalk, WALK } from "./fountain-walk";
+import { BANKS, fountainBank, fountainWalk, WALK } from "./fountain-walk";
 import { jltDeck } from "./jlt-decks";
 import { centre, later, outline, type Point } from "./kit";
 import { museumOfTheFuture } from "./museum";
@@ -49,6 +49,7 @@ export function buildLandmarks(
     [later(() => dubaiFountain()), 178, 180],
     [later(() => soukBridge(own)), 296, 196],
     [later(() => fountainWalk(own)), ...WALK],
+    [later(() => fountainBank(own)), ...BANKS],
     [later(() => loveHeart(own)), 406, 209],
     [later(() => wingsOfMexico(own)), 114, 659],
     [later(() => cityWalkCanopy(own)), -1182, -1127],
