@@ -8,6 +8,7 @@ import collections
 import gzip
 import json
 import multiprocessing as mp
+import os
 import pickle
 import re
 import sys
@@ -1315,7 +1316,7 @@ if __name__ == "__main__":
         want = [t for t in want if (t[0] >> 2, t[1] >> 2) in KEEP]
     log("tiles", len(want))
     total, stat = 0, collections.Counter()
-    with mp.get_context("fork").Pool(min(2, len(want)), maxtasksperchild=40) as pool:
+    with mp.get_context("fork").Pool(min(int(os.environ.get("JOBS", 2)), len(want)), maxtasksperchild=40) as pool:
         for n, (t, far, size, st) in enumerate(pool.imap_unordered(safe, want, 1)):
             if far is None:
                 log("FAILED", t, size)
