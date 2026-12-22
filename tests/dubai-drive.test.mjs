@@ -422,6 +422,25 @@ test("every building left out of the tiles has a hand-made model", () => {
     "5a859542": "meydanGrandstand,",
     "90f7d55b": "meydanGrandstand,", // its lower tiers
   };
+  for (const [model, ids] of Object.entries({
+    "arena(own)": "21bf12b4",
+    "bluewatersFunnels,":
+      "6b777b0c 064a7e82 38b06745 e7d0e205 e74f46f2 657483df b54acf2a 2232cc3d 2d0ca389 446dbde2 eb8094a0 b989e529 a687e389 ff837a5d 9b270b92",
+    "alFattan,": "759b2734",
+    "sofitelPortal,": "f46cd3e9",
+    "movenpickBridge,": "e35bab26",
+    "theBridge,": "635e88c5",
+    "screenBridge,": "76b5a222",
+    "pierSeven,": "e82cff37",
+    "marinaMall,": "7e2278bc",
+    "jwMarriott,": "5ae7731f 1b311487",
+    "karamaBlocks(row)":
+      "04ae3fe8 07f22c2a bba22ab0 24e95a05 d742bf7c 4ff3ab9d 8d7699f1 249d232a 93848c57 798a9767 9f4ce0bf 7123a981 2654eae8 dadeb511 06b487ac 8b424167 aab9a21c 97a9f003",
+    "naifMarket,": "e4afaf84",
+    "squareTower,": "463ded3d",
+    "roundTower,": "92b07fcf",
+  }))
+    for (const id of ids.split(" ")) placed[id] = model;
   for (const id of Object.keys(map.footprints))
     assert.ok(models.includes(placed[id] ?? `"${id}"`), `${id} is missing`);
 });

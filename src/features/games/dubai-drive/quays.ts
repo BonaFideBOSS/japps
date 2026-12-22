@@ -203,14 +203,6 @@ export function quay(
     solid,
     line,
     sides,
-    veil.map(([d, y]) => [-d, y] as [number, number]),
-    rail,
-    -1,
-  );
-  sweep(
-    solid,
-    line,
-    sides,
     [
       [0.35, tall - 0.05],
       [0.36, tall + 0.02],
