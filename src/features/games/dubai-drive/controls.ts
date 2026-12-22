@@ -1,0 +1,215 @@
+// Free camera: fly anywhere with keyboard, mouse, wheel or touch.
+import type { Pose } from "./places";
+
+const keys: Record<string, [axis: "x" | "y" | "z", sign: number]> = {
+  KeyW: ["z", 1],
+  ArrowUp: ["z", 1],
+  KeyS: ["z", -1],
+  ArrowDown: ["z", -1],
+  KeyA: ["x", -1],
+  ArrowLeft: ["x", -1],
+  KeyD: ["x", 1],
+  ArrowRight: ["x", 1],
+  KeyE: ["y", 1],
+  Space: ["y", 1],
+  KeyQ: ["y", -1],
+  KeyC: ["y", -1],
+};
+
+export const MIN_ALTITUDE = 1.7;
+export const MAX_ALTITUDE = 90000;
+
+/** Metres per second: gentle at street level, fast high above the city. */
+export function flySpeed(altitude: number, boost: boolean) {
+  return Math.min(14 + altitude * 0.9, 9000) * (boost ? 4 : 1);
+}
+
+export class FreeCamera {
+  pose: Pose;
+  /** Touch joystick and buttons, each from -1 to 1. */
+  stick = { x: 0, y: 0, z: 0 };
+  moved = false;
+  private held = new Set<string>();
+  private boost = false;
+  private velocity = { x: 0, y: 0, z: 0 };
+  private pointers = new Map<number, { x: number; y: number }>();
+  private pinch = 0;
+  private flight: { from: Pose; to: Pose; t: number; time: number } | null =
+    null;
+  private stop = new AbortController();
+
+  constructor(
+    private element: HTMLElement,
+    pose: Pose,
+  ) {
+    this.pose = { ...pose };
+    const on = { signal: this.stop.signal };
+    element.addEventListener("keydown", this.keyDown, on);
+    element.addEventListener("keyup", this.keyUp, on);
+    element.addEventListener("blur", this.release, on);
+    element.addEventListener("pointerdown", this.pointerDown, on);
+    element.addEventListener("pointermove", this.pointerMove, on);
+    for (const type of ["pointerup", "pointercancel"] as const)
+      element.addEventListener(type, this.pointerUp, on);
+    element.addEventListener("wheel", this.wheel, { ...on, passive: false });
+    element.addEventListener("contextmenu", (e) => e.preventDefault(), on);
+  }
+
+  dispose() {
+    this.stop.abort();
+  }
+
+  /** Glide to a view, or jump when it is far away or motion is reduced. */
+  goTo(to: Pose, instant: boolean) {
+    const far = Math.hypot(to.x - this.pose.x, to.z - this.pose.z) > 9000;
+    this.velocity = { x: 0, y: 0, z: 0 };
+    this.moved = true;
+    if (instant || far) {
+      this.pose = { ...to };
+      this.flight = null;
+    } else this.flight = { from: { ...this.pose }, to, t: 0, time: 1.8 };
+  }
+
+  release = () => {
+    this.held.clear();
+    this.boost = false;
+  };
+
+  private keyDown = (event: KeyboardEvent) => {
+    this.boost = event.shiftKey;
+    if (!keys[event.code] || event.ctrlKey || event.metaKey || event.altKey)
+      return;
+    event.preventDefault();
+    this.held.add(event.code);
+    this.flight = null;
+  };
+
+  private keyUp = (event: KeyboardEvent) => {
+    this.boost = event.shiftKey;
+    this.held.delete(event.code);
+  };
+
+  private pointerDown = (event: PointerEvent) => {
+    this.element.focus({ preventScroll: true });
+    this.element.setPointerCapture(event.pointerId);
+    this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    this.pinch = 0;
+    this.flight = null;
+  };
+
+  private pointerMove = (event: PointerEvent) => {
+    const last = this.pointers.get(event.pointerId);
+    if (!last) return;
+    const dx = event.clientX - last.x;
+    const dy = event.clientY - last.y;
+    this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (this.pointers.size === 1) {
+      if (event.buttons & 2) this.pan(dx, dy);
+      else {
+        const turn = event.pointerType === "touch" ? 0.22 : 0.16;
+        this.pose.heading = (this.pose.heading - dx * turn + 360) % 360;
+        this.pose.pitch = clamp(this.pose.pitch + dy * turn, -89, 89);
+      }
+    } else if (this.pointers.size === 2) {
+      const [a, b] = [...this.pointers.values()];
+      const spread = Math.hypot(a.x - b.x, a.y - b.y);
+      if (this.pinch) this.dolly((spread - this.pinch) / 220);
+      this.pinch = spread;
+      this.pan(dx / 2, dy / 2);
+    }
+    this.moved = true;
+  };
+
+  private pointerUp = (event: PointerEvent) => {
+    this.pointers.delete(event.pointerId);
+    this.pinch = 0;
+  };
+
+  private wheel = (event: WheelEvent) => {
+    // Let the page scroll until the player has clicked into the map.
+    if (document.activeElement !== this.element) return;
+    event.preventDefault();
+    this.flight = null;
+    const unit = event.deltaMode === 1 ? 30 : 1;
+    this.dolly(-clamp(event.deltaY * unit, -240, 240) / 700);
+    this.moved = true;
+  };
+
+  private direction() {
+    const h = (this.pose.heading * Math.PI) / 180;
+    const p = (this.pose.pitch * Math.PI) / 180;
+    return {
+      x: Math.sin(h) * Math.cos(p),
+      y: Math.sin(p),
+      z: -Math.cos(h) * Math.cos(p),
+    };
+  }
+
+  private dolly(amount: number) {
+    const d = this.direction();
+    const step = Math.max(this.pose.altitude, 12) * amount * 1.4;
+    this.pose.x += d.x * step;
+    this.pose.z += d.z * step;
+    this.pose.altitude = clamp(
+      this.pose.altitude + d.y * step,
+      MIN_ALTITUDE,
+      MAX_ALTITUDE,
+    );
+  }
+
+  private pan(dx: number, dy: number) {
+    const h = (this.pose.heading * Math.PI) / 180;
+    const k = Math.max(this.pose.altitude, 12) * 0.0022;
+    this.pose.x += (-dx * Math.cos(h) + dy * Math.sin(h)) * k;
+    this.pose.z += (-dx * Math.sin(h) - dy * Math.cos(h)) * k;
+  }
+
+  update(dt: number) {
+    if (this.flight) {
+      const f = this.flight;
+      f.t = Math.min(f.t + dt / f.time, 1);
+      const e = f.t * f.t * (3 - 2 * f.t);
+      const turn = ((f.to.heading - f.from.heading + 540) % 360) - 180;
+      const rise = Math.hypot(f.to.x - f.from.x, f.to.z - f.from.z) * 0.12;
+      this.pose = {
+        x: f.from.x + (f.to.x - f.from.x) * e,
+        z: f.from.z + (f.to.z - f.from.z) * e,
+        altitude:
+          f.from.altitude +
+          (f.to.altitude - f.from.altitude) * e +
+          Math.sin(e * Math.PI) * rise,
+        heading: (f.from.heading + turn * e + 360) % 360,
+        pitch: f.from.pitch + (f.to.pitch - f.from.pitch) * e,
+      };
+      this.moved = true;
+      if (f.t >= 1) this.flight = null;
+      return;
+    }
+    const want = { ...this.stick };
+    for (const code of this.held) {
+      const [axis, sign] = keys[code];
+      want[axis] += sign;
+    }
+    const speed = flySpeed(this.pose.altitude, this.boost);
+    const ease = 1 - Math.exp(-dt * 7);
+    for (const axis of ["x", "y", "z"] as const)
+      this.velocity[axis] +=
+        (clamp(want[axis], -1, 1) * speed - this.velocity[axis]) * ease;
+    const v = this.velocity;
+    if (Math.abs(v.x) + Math.abs(v.y) + Math.abs(v.z) < 0.02) return;
+    this.moved = true;
+    const d = this.direction();
+    const h = (this.pose.heading * Math.PI) / 180;
+    this.pose.x += (d.x * v.z + Math.cos(h) * v.x) * dt;
+    this.pose.z += (d.z * v.z + Math.sin(h) * v.x) * dt;
+    this.pose.altitude = clamp(
+      this.pose.altitude + (d.y * v.z + v.y * 0.7) * dt,
+      MIN_ALTITUDE,
+      MAX_ALTITUDE,
+    );
+  }
+}
+
+function clamp(value: number, low: number, high: number) {
+  return Math.min(Math.max(value, low), high);
+}

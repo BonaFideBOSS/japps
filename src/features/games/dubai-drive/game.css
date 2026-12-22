@@ -1,0 +1,264 @@
+.dubai-play-area {
+  padding: 0;
+  background: #1c162a;
+}
+.dubai-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: clamp(420px, 66vh, 760px);
+  overflow: hidden;
+}
+.dubai-canvas,
+.dubai-labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dubai-canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.dubai-canvas:active {
+  cursor: grabbing;
+}
+.dubai-canvas:focus-visible {
+  outline: 3px solid var(--game-accent);
+  outline-offset: -3px;
+}
+.dubai-labels {
+  pointer-events: none;
+}
+.dubai-hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  max-width: calc(100% - 84px);
+  display: grid;
+  gap: 1px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #211a30db;
+  color: #fff;
+  pointer-events: none;
+}
+.dubai-hud strong {
+  font-size: 15px;
+  font-weight: 750;
+}
+.dubai-hud span {
+  font-size: 12.5px;
+  color: #d9cde8;
+  font-variant-numeric: tabular-nums;
+}
+.dubai-compass {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  justify-items: center;
+  padding-top: 5px;
+  border-radius: 50%;
+  border: 2px solid #ffffff52;
+  background: #211a30db;
+  color: var(--game-accent);
+  font-size: 13px;
+  font-weight: 850;
+  line-height: 1;
+  pointer-events: none;
+}
+.dubai-credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 100%;
+  padding: 2px 7px;
+  background: #211a30b8;
+  color: #e6ddf1;
+  font-size: 10.5px;
+}
+.dubai-credit a {
+  text-decoration: underline;
+}
+.dubai-search {
+  position: relative;
+}
+.dubai-search > svg {
+  position: absolute;
+  left: 11px;
+  top: 13px;
+  color: #b9aecc;
+  pointer-events: none;
+}
+.dubai-search input {
+  height: 42px;
+  padding-left: 34px;
+}
+.dubai-search [role="listbox"] {
+  position: absolute;
+  z-index: 20;
+  inset-inline: 0;
+  top: 47px;
+  padding: 5px;
+  border: 1px solid #58486e;
+  border-radius: 11px;
+  background: #2c2340;
+  box-shadow: 0 12px 30px #100d1dc0;
+}
+.dubai-search [role="option"] {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 9px;
+  border-radius: 7px;
+  text-align: left;
+  font-size: 13.5px;
+  color: #f3edfb;
+}
+.dubai-search [role="option"][aria-selected="true"] {
+  background: #44365f;
+}
+.dubai-search small {
+  flex-shrink: 0;
+  color: #b9aecc;
+  font-size: 11.5px;
+}
+.dubai-search [role="listbox"] p {
+  padding: 8px 9px;
+  color: #cbbfdc;
+  font-size: 13px;
+}
+.dubai-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ddd0ee;
+  font-size: 13px;
+  font-weight: 650;
+}
+.dubai-overview {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 13px;
+  border: 1px solid #58486e;
+  background: #16343d;
+  cursor: crosshair;
+}
+.dubai-overview:focus-visible {
+  outline: 3px solid var(--game-accent);
+  outline-offset: 2px;
+}
+.dubai-overview img {
+  position: absolute;
+  max-width: none;
+}
+.dubai-marker {
+  position: absolute;
+  width: 0;
+  height: 0;
+  margin: -9px 0 0 -7px;
+  border-inline: 7px solid transparent;
+  border-bottom: 18px solid #ff4d5e;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 1px 2px #000);
+}
+.dubai-compare {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--game-accent);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.dubai-compare:hover {
+  text-decoration: underline;
+}
+.dubai-touch {
+  display: none;
+}
+.play-panel-fullscreen .dubai-surface {
+  min-height: 100dvh;
+}
+@media (pointer: coarse) {
+  .dubai-touch {
+    position: absolute;
+    inset: auto 14px 34px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .dubai-stick,
+  .dubai-lift {
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .dubai-stick {
+    width: 112px;
+    height: 112px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid #ffffff5c;
+    background: #211a3080;
+  }
+  .dubai-stick span {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #ffffffd9;
+  }
+  .dubai-lift {
+    display: grid;
+    gap: 10px;
+  }
+  .dubai-lift button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #211a30c7;
+    color: #fff;
+  }
+}
+@media (max-width: 760px) {
+  .dubai-surface {
+    height: 68dvh;
+    min-height: 380px;
+  }
+  /* Fullscreen phones keep the map and its joystick on one screen. */
+  .play-panel-fullscreen .dubai-surface {
+    height: calc(100dvh - 180px);
+    min-height: 260px;
+  }
+  .play-panel-fullscreen .game-toolbar:has(.dubai-search) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .play-panel-fullscreen .dubai-search {
+    grid-column: 1 / -1;
+  }
+  .play-panel-fullscreen .game-toolbar:has(.dubai-search) .game-setting {
+    display: block;
+    min-width: 0;
+  }
+  .play-panel-fullscreen .game-toolbar:has(.dubai-search) .game-setting label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .play-panel-fullscreen .dubai-toggle {
+    display: none;
+  }
+}

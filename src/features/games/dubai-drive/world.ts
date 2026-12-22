@@ -1,0 +1,1182 @@
+// Streams the city around the camera and draws it.
+import * as THREE from "three";
+import { FreeCamera } from "./controls";
+import { fetchPacked } from "./format";
+import type { MeshData, TileData } from "./geometry";
+import {
+  BLOCK,
+  heightAt,
+  type MapIndex,
+  NODES,
+  STEP,
+  TILE,
+  toLatLon,
+} from "./grid";
+import { type Label, LabelLayer } from "./labels";
+import {
+  buildingMaterial,
+  type GroundUniforms,
+  groundMaterial,
+  horizonMaterial,
+  lidMaterial,
+  roadMaterial,
+  shared,
+  skylineMaterial,
+  skyMaterial,
+} from "./materials";
+import {
+  buildLandmarks,
+  mosqueGeometries,
+  propGeometries,
+  setLandmarkNight,
+} from "./models";
+import { landmarks, type Pose } from "./places";
+import type { BlockResult, Request, Response, TileResult } from "./worker";
+
+export type TimeOfDay = "day" | "sunset" | "night";
+
+export interface Status {
+  /** 0 to 1 while the surroundings load. */
+  loaded: number;
+  street: string;
+  district: string;
+  lat: number;
+  lon: number;
+  pose: Pose;
+  error: string | null;
+}
+
+const BASE = "/dubai";
+
+interface Quality {
+  blockRadius: number;
+  tileRadius: number;
+  paint: number;
+  shadow: number;
+  pixelRatio: number;
+  trees: number;
+}
+
+function pickQuality(): Quality {
+  const small =
+    window.matchMedia("(pointer: coarse)").matches ||
+    (navigator.hardwareConcurrency ?? 8) <= 4;
+  return small
+    ? {
+        blockRadius: 12000,
+        tileRadius: 1500,
+        paint: 1024,
+        shadow: 1024,
+        pixelRatio: Math.min(devicePixelRatio, 1.5),
+        trees: 0.5,
+      }
+    : {
+        blockRadius: 21000,
+        tileRadius: 2700,
+        paint: 2048,
+        shadow: 2048,
+        pixelRatio: Math.min(devicePixelRatio, 2),
+        trees: 1,
+      };
+}
+
+const suns: Record<
+  TimeOfDay,
+  {
+    elevation: number;
+    azimuth: number;
+    sun: string;
+    power: number;
+    sky: string;
+    horizon: string;
+    ambient: number;
+    night: number;
+    exposure: number;
+  }
+> = {
+  day: {
+    elevation: 47,
+    azimuth: 205,
+    sun: "#fff1dc",
+    power: 3.5,
+    sky: "#3f7fc4",
+    horizon: "#cfd3d0",
+    ambient: 1.25,
+    night: 0,
+    exposure: 0.92,
+  },
+  sunset: {
+    elevation: 7,
+    azimuth: 262,
+    sun: "#ffb06a",
+    power: 2.7,
+    sky: "#4a6590",
+    horizon: "#eeb184",
+    ambient: 0.8,
+    night: 0.3,
+    exposure: 0.95,
+  },
+  night: {
+    elevation: 38,
+    azimuth: 140,
+    sun: "#8ea6d6",
+    power: 0.32,
+    sky: "#0a1226",
+    horizon: "#3a3440",
+    ambient: 1.5,
+    night: 1,
+    exposure: 1.2,
+  },
+};
+
+interface GroundTile {
+  mesh: THREE.Mesh;
+  fine: THREE.BufferGeometry;
+  coarse: THREE.BufferGeometry;
+  uniforms: GroundUniforms;
+}
+interface Block {
+  heights: Float32Array;
+  group: THREE.Group;
+  tiles: Map<string, GroundTile>;
+  textures: THREE.Texture[];
+}
+interface Tile {
+  group: THREE.Group;
+  near: THREE.Object3D[];
+  data: TileData;
+  paint: THREE.Texture | null;
+  labels: Label[];
+}
+
+export class World {
+  camera = new THREE.PerspectiveCamera(58, 1, 0.5, 90000);
+  controls: FreeCamera;
+  quality = pickQuality();
+  private renderer: THREE.WebGLRenderer;
+  private scene = new THREE.Scene();
+  private sun = new THREE.DirectionalLight();
+  private fill = new THREE.HemisphereLight();
+  private sky: THREE.Mesh;
+  private environment: THREE.WebGLRenderTarget | null = null;
+  private fog = new THREE.FogExp2("#dcd6c8", 4e-5);
+  private workers: Worker[] = [];
+  private jobs = new Map<
+    number,
+    { done: (r: BlockResult | TileResult) => void; fail: (e: Error) => void }
+  >();
+  private jobId = 0;
+  private busy = 0;
+  private blocks = new Map<string, Block | "loading" | "failed">();
+  private tiles = new Map<string, Tile | "loading" | "failed">();
+  private skyline = new Map<
+    string,
+    {
+      mesh: THREE.Mesh;
+      tops: Uint16Array;
+      geometry: THREE.InstancedBufferGeometry;
+    }
+  >();
+  private blockKinds = new Map<string, "land" | "sea" | "mixed">();
+  private tileKeys = new Set<string>();
+  private roadKeys = new Set<string>();
+  private materials = {
+    building: buildingMaterial(),
+    structure: buildingMaterial(),
+    skyline: skylineMaterial(),
+    road: roadMaterial(),
+    lid: lidMaterial(),
+    prop: new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      flatShading: true,
+      roughness: 0.9,
+      side: THREE.DoubleSide,
+    }),
+    solar: new THREE.MeshStandardMaterial({
+      color: "#1c2c49",
+      roughness: 0.18,
+      metalness: 0.4,
+      side: THREE.DoubleSide,
+    }),
+    lamp: new THREE.PointsMaterial({
+      color: "#ffc98a",
+      size: 7,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      map: glowTexture(),
+    }),
+  };
+  private props = propGeometries();
+  private mosque = mosqueGeometries();
+  private panel = new THREE.BoxGeometry(1, 0.06, 1);
+  private landmarks: THREE.Group[];
+  private labelLayer: LabelLayer;
+  private timer = 0;
+  private lastFrame = 0;
+  private sincePlan = 1;
+  private sinceStatus = 1;
+  private groundY = 0;
+  private disposed = false;
+  private error: string | null = null;
+  private observer: ResizeObserver;
+  private farLabels: Label[];
+  private night = 0;
+  private sunDirection = new THREE.Vector3(0, 1, 0);
+
+  static async create(
+    canvas: HTMLCanvasElement,
+    overlay: HTMLCanvasElement,
+    index: MapIndex,
+    pose: Pose,
+    onStatus: (status: Status) => void,
+  ) {
+    return new World(canvas, overlay, index, pose, onStatus);
+  }
+
+  private constructor(
+    private canvas: HTMLCanvasElement,
+    overlay: HTMLCanvasElement,
+    private index: MapIndex,
+    pose: Pose,
+    private onStatus: (status: Status) => void,
+  ) {
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      stencil: true,
+      powerPreference: "high-performance",
+    });
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.setPixelRatio(this.quality.pixelRatio);
+    this.controls = new FreeCamera(canvas, pose);
+    this.labelLayer = new LabelLayer(overlay);
+    this.scene.fog = this.fog;
+    this.materials.structure.side = THREE.DoubleSide;
+    this.materials.structure.customProgramCacheKey = () => "dubai-building";
+
+    this.sky = new THREE.Mesh(
+      new THREE.SphereGeometry(10, 48, 24),
+      skyMaterial(),
+    );
+    this.sky.frustumCulled = false;
+    this.sky.renderOrder = -100;
+    this.scene.add(this.sky, this.sun, this.sun.target, this.fill);
+    this.sun.castShadow = true;
+    this.sun.shadow.mapSize.setScalar(this.quality.shadow);
+    this.sun.shadow.bias = -0.0004;
+    this.sun.shadow.normalBias = 0.6;
+
+    for (const [i, j, kind] of index.blocks)
+      this.blockKinds.set(`${i}_${j}`, kind);
+    for (const [i, j] of index.tiles) this.tileKeys.add(`${i}_${j}`);
+    for (const [i, j] of index.roads) this.roadKeys.add(`${i}_${j}`);
+    this.landmarks = buildLandmarks(index.footprints);
+    this.scene.add(...this.landmarks);
+    const known = new Set(landmarks.map((l) => l.name));
+    this.farLabels = [
+      ...landmarks.slice(0, -1).map((l) => ({
+        x: l.x,
+        y: l.height + 12,
+        z: l.z,
+        text: l.name,
+        kind: "landmark" as const,
+        weight: 5,
+      })),
+      ...[...index.districts]
+        .sort((a, b) => b[3] - a[3])
+        .filter(([name]) => !known.has(name) && known.add(name))
+        .map(([text, x, y, size]) => ({
+          x,
+          y: 20,
+          z: -y,
+          text,
+          kind: "district" as const,
+          weight: size,
+        })),
+    ];
+    this.addHorizon();
+    for (let i = 0; i < 2; i++) {
+      const worker = new Worker(new URL("./worker.ts", import.meta.url), {
+        type: "module",
+      });
+      worker.onmessage = this.receive;
+      worker.onerror = () => this.fail("The map could not be prepared.");
+      this.workers.push(worker);
+    }
+    void this.loadSkyline();
+    this.setTime("day");
+    this.observer = new ResizeObserver(() => this.resize());
+    this.observer.observe(canvas);
+    canvas.addEventListener("webglcontextlost", this.contextLost);
+    this.resize();
+    this.renderer.setAnimationLoop(this.frame);
+  }
+
+  private contextLost = (event: Event) => {
+    event.preventDefault();
+    this.fail("The graphics context was lost. Reload the page to continue.");
+  };
+
+  private fail(message: string) {
+    this.error = message;
+    this.sinceStatus = 1;
+  }
+
+  private receive = ({ data }: MessageEvent<Response>) => {
+    const job = this.jobs.get(data.id);
+    this.jobs.delete(data.id);
+    this.busy--;
+    if (data.ok) job?.done(data.result);
+    else job?.fail(new Error(data.error));
+    this.sincePlan = 1;
+  };
+
+  private ask(request: Omit<Request, "id" | "base">, worker: number) {
+    const id = ++this.jobId;
+    this.busy++;
+    return new Promise<BlockResult | TileResult>((done, fail) => {
+      this.jobs.set(id, { done, fail });
+      this.workers[worker % this.workers.length].postMessage({
+        ...request,
+        id,
+        base: location.origin + BASE,
+      } satisfies Request);
+    });
+  }
+
+  // ----- scenery that is always present -----
+
+  private addHorizon() {
+    const { nx, ny, x0, z0 } = this.index;
+    const texture = new THREE.TextureLoader().load(`${BASE}/overview.webp`);
+    texture.anisotropy = 4;
+    // The picture's edge pixels stretch outwards to meet the horizon.
+    const reach = 5;
+    const geometry = new THREE.PlaneGeometry(nx * BLOCK, ny * BLOCK);
+    const uv = geometry.getAttribute("uv");
+    for (let k = 0; k < uv.count; k++)
+      uv.setXY(
+        k,
+        (uv.getX(k) - 0.5) * reach + 0.5,
+        (uv.getY(k) - 0.5) * reach + 0.5,
+      );
+    geometry.scale(reach, reach, 1).rotateX(-Math.PI / 2);
+    const plane = new THREE.Mesh(geometry, horizonMaterial(texture));
+    plane.position.set(x0 + (nx * BLOCK) / 2, -14, z0 + (ny * BLOCK) / 2);
+    this.scene.add(plane);
+  }
+
+  private async loadSkyline() {
+    try {
+      const { meta, arrays } = await fetchPacked(`${BASE}/city.bin`);
+      if (this.disposed) return;
+      const { xy, wd, zh, r, s, c } = arrays;
+      const total = r.length;
+      // A box without its bottom, one unit tall.
+      const unit = new THREE.BoxGeometry(2, 1, 2).translate(0, 0.5, 0);
+      unit.setIndex(
+        Array.from(unit.index?.array ?? []).filter((_, i) => i < 18 || i >= 24),
+      );
+      let from = 0;
+      for (const [i, j, count] of meta.tiles as number[][]) {
+        const box = new Float32Array(count * 4);
+        const lift = new Float32Array(count * 4);
+        const color = new Uint8Array(count * 4);
+        const tops = new Uint16Array(count);
+        let high = 0;
+        for (let k = 0; k < count; k++) {
+          const q = from + k;
+          box.set(
+            [xy[q] / 10, xy[total + q] / 10, wd[q] / 10, wd[total + q] / 10],
+            k * 4,
+          );
+          lift.set(
+            [zh[q] / 10, zh[total + q] / 10, (r[q] / 255) * Math.PI, 3],
+            k * 4,
+          );
+          color.set([c[q], c[total + q], c[total * 2 + q], s[q]], k * 4);
+          tops[k] = zh[total + q] / 10;
+          high = Math.max(high, tops[k]);
+        }
+        from += count;
+        const geometry = new THREE.InstancedBufferGeometry();
+        geometry.setAttribute("position", unit.getAttribute("position"));
+        geometry.setAttribute("normal", unit.getAttribute("normal"));
+        geometry.setIndex(unit.index);
+        geometry.setAttribute(
+          "aBox",
+          new THREE.InstancedBufferAttribute(box, 4),
+        );
+        geometry.setAttribute(
+          "aLift",
+          new THREE.InstancedBufferAttribute(lift, 4),
+        );
+        geometry.setAttribute(
+          "aColor",
+          new THREE.InstancedBufferAttribute(color, 4, true),
+        );
+        geometry.instanceCount = count;
+        geometry.boundingSphere = new THREE.Sphere(
+          new THREE.Vector3(0, high / 2, 0),
+          1700 + high,
+        );
+        const mesh = new THREE.Mesh(geometry, this.materials.skyline);
+        const [x, z] = this.tileCentre(i, j);
+        mesh.position.set(x, 0, z);
+        mesh.matrixAutoUpdate = false;
+        mesh.updateMatrix();
+        this.scene.add(mesh);
+        this.skyline.set(`${i}_${j}`, { mesh, tops, geometry });
+        const block = this.blocks.get(`${i >> 2}_${j >> 2}`);
+        if (typeof block === "object") this.settleSkyline(i, j, block.heights);
+      }
+      this.sincePlan = 1;
+    } catch {
+      this.fail("Part of the map did not load. Check your connection.");
+    }
+  }
+
+  /** Put the simple buildings of a tile on the real terrain. */
+  private settleSkyline(i: number, j: number, heights: Float32Array) {
+    const entry = this.skyline.get(`${i}_${j}`);
+    if (!entry) return;
+    const box = entry.geometry.getAttribute("aBox");
+    const lift = entry.geometry.getAttribute("aLift");
+    let low = Infinity;
+    let high = 0;
+    for (let k = 0; k < box.count; k++) {
+      const y = heightAt(
+        heights,
+        box.getX(k) + (i % 4) * TILE + TILE / 2,
+        box.getY(k) + (j % 4) * TILE + TILE / 2,
+      );
+      lift.setW(k, y);
+      low = Math.min(low, y);
+      high = Math.max(high, y + entry.tops[k]);
+    }
+    lift.needsUpdate = true;
+    entry.geometry.boundingSphere?.center.setY((low + high) / 2);
+  }
+
+  private tileCentre(i: number, j: number): [number, number] {
+    return [this.index.x0 + (i + 0.5) * TILE, this.index.z0 + (j + 0.5) * TILE];
+  }
+
+  // ----- streaming -----
+
+  private texture(image: ImageBitmap, color: boolean) {
+    const texture = new THREE.Texture(image);
+    // The ground shader decodes sRGB itself, so blending stays predictable.
+    texture.colorSpace = THREE.NoColorSpace;
+    texture.flipY = false;
+    texture.anisotropy = color ? 8 : 2;
+    if (!color) {
+      texture.format = THREE.RedFormat;
+      texture.generateMipmaps = false;
+      texture.minFilter = THREE.LinearFilter;
+    }
+    texture.needsUpdate = true;
+    texture.onUpdate = () => image.close();
+    return texture;
+  }
+
+  private addBlock(key: string, result: BlockResult) {
+    const [bi, bj] = key.split("_").map(Number);
+    const { heights } = result;
+    const photo = this.texture(result.photo, true);
+    const water = result.water && this.texture(result.water, false);
+    const kind = this.blockKinds.get(key);
+    const group = new THREE.Group();
+    group.position.set(
+      this.index.x0 + bi * BLOCK,
+      0,
+      this.index.z0 + bj * BLOCK,
+    );
+    const tiles = new Map<string, GroundTile>();
+    const n = TILE / STEP;
+    for (let tj = 0; tj < 4; tj++)
+      for (let ti = 0; ti < 4; ti++) {
+        const { fine, coarse } = groundGeometry(heights, ti, tj, n);
+        const uniforms: GroundUniforms = {
+          uPhoto: { value: photo },
+          uShore: { value: water },
+          uPaint: { value: null },
+          uWet: { value: kind === "mixed" ? 2 : kind === "sea" ? 1 : 0 },
+          uHasPaint: { value: 0 },
+        };
+        const mesh = new THREE.Mesh(coarse, groundMaterial(uniforms));
+        mesh.receiveShadow = true;
+        group.add(mesh);
+        tiles.set(`${bi * 4 + ti}_${bj * 4 + tj}`, {
+          mesh,
+          fine,
+          coarse,
+          uniforms,
+        });
+      }
+    if (result.roads) {
+      const roads = new THREE.Mesh(
+        toGeometry(result.roads),
+        this.materials.road,
+      );
+      roads.position.set(BLOCK / 2, 0, BLOCK / 2);
+      group.add(roads);
+    }
+    this.scene.add(group);
+    this.blocks.set(key, {
+      heights,
+      group,
+      tiles,
+      textures: water ? [photo, water] : [photo],
+    });
+    for (let tj = 0; tj < 4; tj++)
+      for (let ti = 0; ti < 4; ti++)
+        this.settleSkyline(bi * 4 + ti, bj * 4 + tj, heights);
+    for (const mark of this.landmarks) {
+      const y = this.terrain(mark.position.x, mark.position.z);
+      if (y !== null) mark.position.y = y;
+    }
+  }
+
+  private removeBlock(key: string, block: Block) {
+    this.scene.remove(block.group);
+    for (const t of block.tiles.values()) {
+      t.fine.dispose();
+      t.coarse.dispose();
+      (t.mesh.material as THREE.Material).dispose();
+    }
+    for (const child of block.group.children)
+      if (child instanceof THREE.Mesh && child.material === this.materials.road)
+        child.geometry.dispose();
+    for (const t of block.textures) t.dispose();
+    this.blocks.delete(key);
+  }
+
+  private addTile(key: string, { tile, paint }: TileResult) {
+    const [i, j] = key.split("_").map(Number);
+    const [x, z] = this.tileCentre(i, j);
+    const group = new THREE.Group();
+    group.position.set(x, 0, z);
+    const near: THREE.Object3D[] = [];
+    const add = (
+      data: MeshData | null,
+      material: THREE.Material,
+      cast = true,
+    ) => {
+      if (!data) return null;
+      const mesh = new THREE.Mesh(toGeometry(data), material);
+      mesh.castShadow = cast;
+      mesh.receiveShadow = true;
+      group.add(mesh);
+      return mesh;
+    };
+    add(tile.buildings, this.materials.building);
+    add(tile.structures, this.materials.structure);
+    add(tile.roads, this.materials.road, false);
+    const lids = add(tile.lids, this.materials.lid, false);
+    if (lids) {
+      lids.renderOrder = -50;
+      lids.receiveShadow = false;
+    }
+    const matrix = new THREE.Matrix4();
+    const turn = new THREE.Quaternion();
+    const up = new THREE.Vector3(0, 1, 0);
+    const at = new THREE.Vector3();
+    const size = new THREE.Vector3();
+    const instance = (
+      geometry: THREE.BufferGeometry,
+      material: THREE.Material,
+      count: number,
+      place: (k: number) => void,
+    ) => {
+      if (!count) return null;
+      const mesh = new THREE.InstancedMesh(geometry, material, count);
+      for (let k = 0; k < count; k++) {
+        place(k);
+        mesh.setMatrixAt(k, matrix.compose(at, turn, size));
+      }
+      mesh.computeBoundingSphere();
+      mesh.castShadow = true;
+      group.add(mesh);
+      return mesh;
+    };
+    for (const [kind, p] of Object.entries(tile.points)) {
+      const geometry = this.props[Number(kind)];
+      if (!geometry) continue;
+      const share = Number(kind) < 2 ? this.quality.trees : 1;
+      const mesh = instance(
+        geometry,
+        this.materials.prop,
+        Math.floor((p.length / 5) * share),
+        (k) => {
+          at.fromArray(p, k * 5);
+          turn.setFromAxisAngle(up, p[k * 5 + 3]);
+          size.setScalar(p[k * 5 + 4]);
+        },
+      );
+      if (mesh && Number(kind) !== 4 && Number(kind) !== 6) near.push(mesh);
+    }
+    const lamps = tile.points[2];
+    if (lamps) {
+      const glow = new Float32Array((lamps.length / 5) * 3);
+      for (let k = 0; k < lamps.length / 5; k++)
+        glow.set(
+          [
+            lamps[k * 5] + Math.sin(lamps[k * 5 + 3]) * 2.4,
+            lamps[k * 5 + 1] + 10.2,
+            lamps[k * 5 + 2] + Math.cos(lamps[k * 5 + 3]) * 2.4,
+          ],
+          k * 3,
+        );
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(glow, 3));
+      const points = new THREE.Points(geometry, this.materials.lamp);
+      points.userData.lamp = true;
+      points.visible = this.night > 0;
+      group.add(points);
+    }
+    const m = tile.mosques;
+    instance(this.mosque.dome, this.materials.prop, m.length / 5, (k) => {
+      const r = Math.min(Math.max(Math.sqrt(m[k * 5 + 3]) * 0.2, 2.2), 11);
+      at.set(m[k * 5], m[k * 5 + 1] + Math.min(m[k * 5 + 4], 24), m[k * 5 + 2]);
+      turn.identity();
+      size.setScalar(r);
+    });
+    instance(this.mosque.minaret, this.materials.prop, m.length / 5, (k) => {
+      const w = Math.sqrt(m[k * 5 + 3]);
+      at.set(m[k * 5] + w * 0.42, m[k * 5 + 1], m[k * 5 + 2] + w * 0.42);
+      turn.identity();
+      size.setScalar(Math.min(Math.max(w / 26, 0.62), 1.7));
+    });
+    const s = tile.solar;
+    const tilt = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(1, 0, 0),
+      0.38,
+    );
+    const lay = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 0, 1),
+      -0.38,
+    );
+    instance(this.panel, this.materials.solar, s.length / 6, (k) => {
+      at.set(s[k * 6], s[k * 6 + 1] + 1.5, s[k * 6 + 2]);
+      const [w, d] = [s[k * 6 + 3], s[k * 6 + 4]];
+      turn.setFromAxisAngle(up, s[k * 6 + 5]).multiply(w > d ? tilt : lay);
+      size.set(w, 1, d);
+    });
+    group.traverse((o) => {
+      o.matrixAutoUpdate = false;
+      o.updateMatrix();
+    });
+    this.scene.add(group);
+
+    const l = tile.labels;
+    // Doubtful listings stay searchable but are not drawn over the city.
+    const all: Label[] = tile.names.map((text, k) => ({
+      x: x + l[k * 5],
+      y: l[k * 5 + 1] + 7,
+      z: z + l[k * 5 + 2],
+      text,
+      kind: "place",
+      weight: l[k * 5 + 4] / 100 + (l[k * 5 + 3] === 9 ? 0.6 : 0),
+    }));
+    const labels = all.filter((_, k) => l[k * 5 + 4] >= 50);
+    const texture = paint && this.texture(paint, true);
+    this.tiles.set(key, { group, near, data: tile, paint: texture, labels });
+    this.applyPaint(key, texture);
+    const far = this.skyline.get(key);
+    if (far) far.mesh.visible = false;
+  }
+
+  private applyPaint(key: string, texture: THREE.Texture | null) {
+    const [i, j] = key.split("_").map(Number);
+    const block = this.blocks.get(`${i >> 2}_${j >> 2}`);
+    if (typeof block !== "object") return;
+    const ground = block.tiles.get(key);
+    if (!ground) return;
+    ground.uniforms.uPaint.value = texture;
+    ground.uniforms.uHasPaint.value = texture ? 1 : 0;
+  }
+
+  private removeTile(key: string, tile: Tile) {
+    this.scene.remove(tile.group);
+    const sharedGeometry = new Set<THREE.BufferGeometry>([
+      ...Object.values(this.props),
+      ...Object.values(this.mosque),
+      this.panel,
+    ]);
+    tile.group.traverse((o) => {
+      if (o instanceof THREE.InstancedMesh) o.dispose();
+      if (
+        (o instanceof THREE.Mesh || o instanceof THREE.Points) &&
+        !sharedGeometry.has(o.geometry)
+      )
+        o.geometry.dispose();
+    });
+    this.applyPaint(key, null);
+    tile.paint?.dispose();
+    this.tiles.delete(key);
+    const far = this.skyline.get(key);
+    if (far) far.mesh.visible = true;
+  }
+
+  /** Distance from the camera to the nearest point of a square cell. */
+  private reach(i: number, j: number, size: number) {
+    const x = this.index.x0 + i * size;
+    const z = this.index.z0 + j * size;
+    const { pose } = this.controls;
+    const dx = Math.max(x - pose.x, 0, pose.x - x - size);
+    const dz = Math.max(z - pose.z, 0, pose.z - z - size);
+    return Math.hypot(dx, dz, pose.altitude * 0.8);
+  }
+
+  private plan() {
+    const { pose } = this.controls;
+    const radius = this.quality.blockRadius + Math.min(pose.altitude, 9000);
+    const wanted: { score: number; run: () => void }[] = [];
+    let pending = 0;
+    let ready = 0;
+    for (const [key, kind] of this.blockKinds) {
+      const [i, j] = key.split("_").map(Number);
+      const d = this.reach(i, j, BLOCK) - pose.altitude * 0.8;
+      const state = this.blocks.get(key);
+      const flat = Math.max(d, 0);
+      if (typeof state === "object") {
+        ready++;
+        if (flat > radius * 1.25) this.removeBlock(key, state);
+        else
+          for (const [tk, t] of state.tiles) {
+            const [ti, tj] = tk.split("_").map(Number);
+            const near = this.reach(ti, tj, TILE) < 5200;
+            t.mesh.geometry = near ? t.fine : t.coarse;
+          }
+      } else if (flat < radius && pose.altitude < 40000) {
+        if (flat < 4000) pending += 1;
+        if (!state)
+          wanted.push({
+            score: flat,
+            run: () => this.requestBlock(key, i, j, kind),
+          });
+      }
+    }
+    for (const key of this.tileKeys) {
+      const [i, j] = key.split("_").map(Number);
+      const d = this.reach(i, j, TILE);
+      const state = this.tiles.get(key);
+      if (typeof state === "object") {
+        ready++;
+        if (d > this.quality.tileRadius * 1.35) this.removeTile(key, state);
+        else for (const o of state.near) o.visible = d < 1700;
+      } else if (d < this.quality.tileRadius) {
+        pending++;
+        if (
+          !state &&
+          typeof this.blocks.get(`${i >> 2}_${j >> 2}`) === "object"
+        )
+          wanted.push({
+            score: d * 0.8 - 500,
+            run: () => this.requestTile(key, i, j),
+          });
+      }
+    }
+    wanted.sort((a, b) => a.score - b.score);
+    for (const w of wanted.slice(0, Math.max(0, 5 - this.busy))) w.run();
+    this.progress = ready + pending ? ready / (ready + pending) : 1;
+
+    // Far away, only buildings tall enough to see are worth drawing.
+    const cam = this.camera.position;
+    for (const entry of this.skyline.values()) {
+      if (!entry.mesh.visible) continue;
+      const d = Math.max(entry.mesh.position.distanceTo(cam) - 1400, 0);
+      const least = d * (this.quality.trees < 1 ? 0.0016 : 0.0009);
+      let lo = 0;
+      let hi = entry.tops.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (entry.tops[mid] >= least) lo = mid + 1;
+        else hi = mid;
+      }
+      entry.geometry.instanceCount = lo;
+    }
+  }
+  private progress = 0;
+
+  private requestBlock(
+    key: string,
+    i: number,
+    j: number,
+    kind: "land" | "sea" | "mixed",
+  ) {
+    this.blocks.set(key, "loading");
+    this.ask(
+      {
+        type: "block",
+        i,
+        j,
+        water: kind === "mixed",
+        roads: this.roadKeys.has(key),
+      },
+      i + j,
+    ).then(
+      (result) => {
+        if (this.disposed) return;
+        this.addBlock(key, result as BlockResult);
+        for (const [tk, t] of this.tiles)
+          if (typeof t === "object") this.applyPaint(tk, t.paint);
+      },
+      () => this.retry(this.blocks, key),
+    );
+  }
+
+  private requestTile(key: string, i: number, j: number) {
+    this.tiles.set(key, "loading");
+    this.ask(
+      { type: "tile", i, j, size: this.quality.paint },
+      (i >> 2) + (j >> 2),
+    ).then(
+      (result) => {
+        if (!this.disposed) this.addTile(key, result as TileResult);
+      },
+      () => this.retry(this.tiles, key),
+    );
+  }
+
+  private retry(store: Map<string, unknown>, key: string) {
+    if (this.disposed) return;
+    store.set(key, "failed");
+    this.fail("Part of the map did not load. Retrying…");
+    window.setTimeout(() => {
+      store.delete(key);
+      this.error = null;
+    }, 4000);
+  }
+
+  // ----- public controls -----
+
+  terrain(x: number, z: number): number | null {
+    const i = Math.floor((x - this.index.x0) / BLOCK);
+    const j = Math.floor((z - this.index.z0) / BLOCK);
+    const block = this.blocks.get(`${i}_${j}`);
+    if (typeof block !== "object") return null;
+    return heightAt(
+      block.heights,
+      x - this.index.x0 - i * BLOCK,
+      z - this.index.z0 - j * BLOCK,
+    );
+  }
+
+  setLabels(visible: boolean) {
+    this.labelLayer.visible = visible;
+  }
+
+  setTime(time: TimeOfDay) {
+    const s = suns[time];
+    const e = (s.elevation * Math.PI) / 180;
+    const a = (s.azimuth * Math.PI) / 180;
+    this.sunDirection.set(
+      Math.sin(a) * Math.cos(e),
+      Math.sin(e),
+      -Math.cos(a) * Math.cos(e),
+    );
+    this.night = s.night;
+    shared.uNight.value = s.night;
+    // The moon lights the night scene but should not be drawn as a sun.
+    shared.uSun.value.copy(this.sunDirection);
+    if (time === "night") shared.uSun.value.set(0, -1, 0);
+    shared.uSky.value.set(s.sky);
+    shared.uHorizon.value.set(s.horizon);
+    this.sun.color.set(s.sun);
+    this.sun.intensity = s.power;
+    this.fill.color.set(s.sky).lerp(new THREE.Color("#ffffff"), 0.35);
+    this.fill.groundColor.set(s.horizon).multiplyScalar(0.6);
+    this.fill.intensity = s.ambient;
+    this.fog.color.set(s.horizon);
+    this.scene.background = this.fog.color;
+    this.renderer.toneMappingExposure = s.exposure;
+    setLandmarkNight(this.landmarks, s.night);
+    this.scene.traverse((o) => {
+      if (o.userData.lamp) o.visible = s.night > 0;
+    });
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const room = new THREE.Scene();
+    const dome = new THREE.Mesh(this.sky.geometry, this.sky.material);
+    room.add(dome);
+    this.environment?.dispose();
+    this.environment = pmrem.fromScene(room, 0, 1, 100);
+    this.scene.environment = this.environment.texture;
+    this.scene.environmentIntensity = time === "night" ? 0.4 : 0.55;
+    pmrem.dispose();
+  }
+
+  private resize() {
+    const width = Math.max(this.canvas.clientWidth, 1);
+    const height = Math.max(this.canvas.clientHeight, 1);
+    this.renderer.setSize(width, height, false);
+    this.camera.aspect = width / height;
+    this.labelLayer.resize(width, height, this.quality.pixelRatio);
+  }
+
+  // ----- frame loop -----
+
+  private frame = (now: number) => {
+    const dt = this.lastFrame
+      ? Math.min((now - this.lastFrame) / 1000, 0.1)
+      : 0;
+    this.lastFrame = now;
+    this.timer += dt;
+    this.sincePlan += dt;
+    this.sinceStatus += dt;
+    this.controls.update(dt);
+    const { pose } = this.controls;
+    const terrain = this.terrain(pose.x, pose.z);
+    // Follow the ground smoothly so flying low over dunes feels steady.
+    if (terrain !== null)
+      this.groundY += (terrain - this.groundY) * (1 - Math.exp(-dt * 9 - 0.02));
+    const y = Math.max(this.groundY + pose.altitude, (terrain ?? 0) + 1.2);
+    const camera = this.camera;
+    camera.position.set(pose.x, y, pose.z);
+    camera.rotation.set(
+      (pose.pitch * Math.PI) / 180,
+      (-pose.heading * Math.PI) / 180,
+      0,
+      "YXZ",
+    );
+    camera.near = THREE.MathUtils.clamp(pose.altitude * 0.04, 0.4, 60);
+    camera.far = 140000 + pose.altitude * 4;
+    camera.updateProjectionMatrix();
+    this.fog.density = 3.6e-5 / (1 + pose.altitude / 5000);
+    shared.uTime.value = this.timer;
+    this.placeSun(pose, y);
+    if (this.sincePlan > 0.25) {
+      this.sincePlan = 0;
+      camera.updateMatrixWorld();
+      this.plan();
+    }
+    this.renderer.render(this.scene, camera);
+    this.drawLabels(pose);
+    if (this.sinceStatus > 0.3) {
+      this.sinceStatus = 0;
+      this.report(pose);
+    }
+  };
+
+  private placeSun(pose: Pose, y: number) {
+    const on = pose.altitude < 1500;
+    this.sun.castShadow = on;
+    const half = THREE.MathUtils.clamp(140 + pose.altitude * 1.7, 160, 1500);
+    const h = (pose.heading * Math.PI) / 180;
+    const ahead = half * 0.62;
+    const texel = (half * 2) / this.quality.shadow;
+    const snap = (v: number) => Math.round(v / (texel * 8)) * texel * 8;
+    const target = this.sun.target;
+    target.position.set(
+      snap(pose.x + Math.sin(h) * ahead),
+      y - pose.altitude,
+      snap(pose.z - Math.cos(h) * ahead),
+    );
+    this.sun.position
+      .copy(target.position)
+      .addScaledVector(this.sunDirection, 3000);
+    target.updateMatrixWorld();
+    if (!on) return;
+    const cam = this.sun.shadow.camera;
+    if (cam.right !== half) {
+      cam.left = cam.bottom = -half;
+      cam.right = cam.top = half;
+      cam.near = 200;
+      cam.far = 5000;
+      cam.updateProjectionMatrix();
+    }
+  }
+
+  private drawLabels(pose: Pose) {
+    if (!this.labelLayer.visible) {
+      this.labelLayer.draw(this.camera, [], pose);
+      return;
+    }
+    const lists: Label[][] = [this.farLabels];
+    if (pose.altitude < 420)
+      for (const t of this.tiles.values())
+        if (typeof t === "object") lists.push(t.labels);
+    this.labelLayer.draw(this.camera, lists, pose);
+  }
+
+  private report(pose: Pose) {
+    let street = "";
+    let best = 45;
+    if (pose.altitude < 400)
+      for (const [key, tile] of this.tiles) {
+        if (typeof tile !== "object") continue;
+        const [i, j] = key.split("_").map(Number);
+        if (this.reach(i, j, TILE) - pose.altitude * 0.8 > 50) continue;
+        const [x, z] = this.tileCentre(i, j);
+        const p = tile.data.streetPoints;
+        for (let k = 0; k < p.length; k += 4) {
+          const d =
+            Math.hypot(p[k] + x - pose.x, p[k + 1] + z - pose.z) + p[k + 2] * 2;
+          if (d < best) {
+            best = d;
+            street = tile.data.streets[p[k + 3]];
+          }
+        }
+      }
+    let district = "";
+    let close = 9000;
+    for (const [name, x, y, size] of this.index.districts) {
+      // A small quarter only wins when the camera is really inside it.
+      const d = Math.hypot(x - pose.x, -y - pose.z) + [1100, 450, 0, 500][size];
+      if (d < close) {
+        close = d;
+        district = name;
+      }
+    }
+    this.onStatus({
+      loaded: this.progress,
+      street,
+      district,
+      ...toLatLon(pose.x, pose.z, this.index.origin),
+      pose: { ...pose },
+      error: this.error,
+    });
+  }
+
+  dispose() {
+    this.disposed = true;
+    this.renderer.setAnimationLoop(null);
+    this.observer.disconnect();
+    this.controls.dispose();
+    this.canvas.removeEventListener("webglcontextlost", this.contextLost);
+    for (const w of this.workers) w.terminate();
+    for (const [key, t] of this.tiles)
+      if (typeof t === "object") this.removeTile(key, t);
+    for (const [key, b] of this.blocks)
+      if (typeof b === "object") this.removeBlock(key, b);
+    for (const { geometry } of this.skyline.values()) geometry.dispose();
+    this.scene.traverse((o) => {
+      if (o instanceof THREE.Mesh) o.geometry.dispose();
+    });
+    for (const m of Object.values(this.materials)) m.dispose();
+    for (const g of Object.values(this.props)) g.dispose();
+    this.environment?.dispose();
+    this.renderer.dispose();
+  }
+}
+
+function toGeometry(data: MeshData) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(data.position, 3));
+  for (const [name, [array, size]] of Object.entries(data.extra))
+    g.setAttribute(
+      name,
+      new THREE.BufferAttribute(array, size, array instanceof Uint8Array),
+    );
+  g.setIndex(new THREE.BufferAttribute(data.index, 1));
+  if (data.extra.aRoad) {
+    // Roads are lit as level ground.
+    const normal = new Int8Array(data.position.length);
+    for (let i = 1; i < normal.length; i += 3) normal[i] = 127;
+    g.setAttribute("normal", new THREE.BufferAttribute(normal, 3, true));
+  }
+  g.computeBoundingSphere();
+  return g;
+}
+
+function groundGeometry(
+  heights: Float32Array,
+  ti: number,
+  tj: number,
+  n: number,
+) {
+  const side = n + 1;
+  const rim = side * 4;
+  const count = side * side + rim;
+  const position = new Float32Array(count * 3);
+  const normal = new Float32Array(count * 3);
+  const uv = new Float32Array(count * 4);
+  const at = (i: number, j: number) =>
+    heights[
+      Math.min(Math.max(tj * n + j, 0), NODES - 1) * NODES +
+        Math.min(Math.max(ti * n + i, 0), NODES - 1)
+    ];
+  const put = (k: number, i: number, j: number, drop: number) => {
+    position.set(
+      [ti * TILE + i * STEP, at(i, j) - drop, tj * TILE + j * STEP],
+      k * 3,
+    );
+    const nx = at(i - 1, j) - at(i + 1, j);
+    const nz = at(i, j - 1) - at(i, j + 1);
+    const l = Math.hypot(nx, STEP * 2, nz);
+    normal.set([nx / l, (STEP * 2) / l, nz / l], k * 3);
+    uv.set(
+      [(ti * n + i) / (NODES - 1), (tj * n + j) / (NODES - 1), i / n, j / n],
+      k * 4,
+    );
+  };
+  for (let j = 0; j < side; j++)
+    for (let i = 0; i < side; i++) put(j * side + i, i, j, 0);
+  // A short skirt hides cracks between levels of detail.
+  const edges = [
+    (s: number) => [s, 0],
+    (s: number) => [n, s],
+    (s: number) => [n - s, n],
+    (s: number) => [0, n - s],
+  ];
+  edges.forEach((edge, e) => {
+    for (let s = 0; s < side; s++) {
+      const [i, j] = edge(s);
+      put(side * side + e * side + s, i, j, 12);
+    }
+  });
+  const make = (step: number) => {
+    const index: number[] = [];
+    for (let j = 0; j < n; j += step)
+      for (let i = 0; i < n; i += step) {
+        const a = j * side + i;
+        const b = a + step;
+        const c = a + step * side + step;
+        const d = a + step * side;
+        index.push(a, c, b, a, d, c);
+      }
+    edges.forEach((edge, e) => {
+      for (let s = 0; s < n; s += step) {
+        const [i0, j0] = edge(s);
+        const [i1, j1] = edge(s + step);
+        const a = j0 * side + i0;
+        const b = j1 * side + i1;
+        const c = side * side + e * side + s;
+        const d = c + step;
+        index.push(a, b, c, b, d, c);
+      }
+    });
+    return index;
+  };
+  const fine = new THREE.BufferGeometry();
+  fine.setAttribute("position", new THREE.BufferAttribute(position, 3));
+  fine.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
+  fine.setAttribute("aGround", new THREE.BufferAttribute(uv, 4));
+  const coarse = fine.clone();
+  fine.setIndex(make(1));
+  coarse.setIndex(make(4));
+  fine.computeBoundingSphere();
+  coarse.computeBoundingSphere();
+  return { fine, coarse };
+}
+
+function glowTexture() {
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, "rgba(255,255,255,1)");
+    g.addColorStop(0.18, "rgba(255,255,255,.75)");
+    g.addColorStop(0.45, "rgba(255,255,255,.16)");
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+  }
+  return new THREE.CanvasTexture(canvas);
+}

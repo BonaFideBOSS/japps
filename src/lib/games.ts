@@ -15,7 +15,8 @@ export interface Game {
     | "solitaire"
     | "ludo"
     | "snake-arena"
-    | "ping-pong";
+    | "ping-pong"
+    | "dubai";
   accent: string;
   addedAt: string;
   featured?: boolean;
@@ -141,7 +142,22 @@ const pingPong: Game = {
   socialImage: "/social/ping-pong.jpg",
 };
 
-export const games: readonly Game[] = [...catalogEntries, pingPong];
+const dubaiDrive: Game = {
+  slug: "dubai-drive",
+  title: "Dubai Drive",
+  category: "Arcade",
+  description:
+    "Fly free over a true-to-scale 3D Dubai, built from real map data with every mapped road and building in the emirate.",
+  instructions:
+    "Drag to look around and use WASD or the arrow keys to fly. Press E to climb, Q to descend and hold Shift to go faster. On a phone, use the joystick and height buttons. Search for any place or street, jump to a landmark, or tap the overview map. Driving comes next.",
+  players: [1],
+  artwork: "dubai",
+  accent: "#ffc56b",
+  addedAt: "2026-12-22",
+  socialImage: "/social/dubai-drive.jpg",
+};
+
+export const games: readonly Game[] = [...catalogEntries, pingPong, dubaiDrive];
 
 export function getGame(slug: string): Game {
   const game = games.find((entry) => entry.slug === slug);
