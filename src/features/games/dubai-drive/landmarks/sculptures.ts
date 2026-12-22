@@ -1,9 +1,9 @@
 // Two well-known photo spots of Downtown, shaped by eye from street level.
 import * as THREE from "three";
+import { mergeGeometries, standard, surface } from "./kit";
 import { type Finish, METAL, STONE } from "./skin";
 import { rect, Solid } from "./solid";
 
-const CHROME: Finish = { kind: METAL, a: "#f6f8f9" };
 const BRONZE: Finish = { kind: METAL, a: "#57493c" };
 const DARK: Finish = { kind: METAL, a: "#33302d" };
 
@@ -24,32 +24,31 @@ export function loveHeart(skin: THREE.Material) {
         s,
     ];
   };
-  // A fat ring whose section follows the outline of the heart.
-  solid.finish(CHROME).sheet(
-    64,
-    16,
-    (u, v) => {
-      const b = v * Math.PI * 2;
-      const [x, y] = heart(u, 0.72 + 0.28 * Math.cos(b));
-      return new THREE.Vector3(x, middle + y, 0.95 * Math.sin(b));
-    },
-    (u, v) => [u * 14, v * 3],
-    true,
-  );
+  // A fat ring whose section follows the outline of the heart; its seam lies
+  // on the inner edge.
+  const ring = surface(96, 24, (u, v) => {
+    const b = v * Math.PI * 2 + Math.PI;
+    const [x, y] = heart(u, 0.72 + 0.28 * Math.cos(b));
+    return new THREE.Vector3(x, middle + y, 0.95 * Math.sin(b));
+  });
   // Dished mirror that closes the opening.
-  solid.sheet(
-    48,
-    5,
-    (u, v) => {
-      const [x, y] = heart(u, 0.5 * v + 0.001);
-      return new THREE.Vector3(x, middle + y, -0.55 + 0.45 * v * v);
-    },
-    (u, v) => [u * 6, v],
+  const dish = surface(64, 6, (u, v) => {
+    const [x, y] = heart(u, 0.5 * v + 0.001);
+    return new THREE.Vector3(x, middle + y, -0.55 + 0.45 * v * v);
+  });
+  const chrome = new THREE.Mesh(
+    mergeGeometries([ring, dish]),
+    standard({
+      color: "#e4e9ec",
+      metalness: 1,
+      roughness: 0.07,
+      side: THREE.DoubleSide,
+    }),
   );
   solid.finish(DARK);
   solid.prism(rect(1.5, 1.1), -0.2, 0.75).prism(rect(2.2, 1.7), -0.2, 0.36);
   const group = new THREE.Group();
-  group.add(solid.build(skin));
+  group.add(chrome, solid.build(skin));
   // Turned to the promenade, its back to the Burj Khalifa.
   group.rotation.y = 1.09;
   return group;
