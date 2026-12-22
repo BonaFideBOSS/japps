@@ -71,7 +71,6 @@ function niche(solid: Solid, at: (d: number) => Place, wide: number) {
   const half = wide / 2;
   const outer = pointed(half * 0.72, 6.5, 9.4, y0);
   const inner = pointed(half * 0.54, 6.4, 8.8, y0);
-  const turned = (d: number): Place => at(d);
   const diamond = (list: Point[], d: number) =>
     solid.polygon(
       list.map(([u, v]) => at(d)(u, v)),
@@ -111,7 +110,7 @@ function niche(solid: Solid, at: (d: number) => Place, wide: number) {
         [u - w / 2, v + h],
       ],
       [],
-      turned(0.14),
+      at(0.14),
     );
   solid
     .finish(PLASTER)
