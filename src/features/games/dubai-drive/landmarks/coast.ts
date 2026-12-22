@@ -27,6 +27,9 @@ import {
   THE_BRIDGE,
   theBridge,
 } from "./jbr";
+import { dubaiArch, indigoIcon } from "./jlt-lake";
+import { blackBoxes, concorde } from "./jlt-lake-east";
+import { alShera, globalLakeView } from "./jlt-lake-west";
 import { dubaiGate, lagunaTower, meDoRe, preatoniTower } from "./jlt-north";
 import { jltPark } from "./jlt-park";
 import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
@@ -138,6 +141,12 @@ export function coastLandmarks(
   add("The Dome Tower", "b241a863", domeTower);
   add("Jumeirah Business Centre 4", "54ba7181", jumeirahCentre);
   add("Preatoni Tower", "e14d28ec", preatoniTower);
+  add("Indigo Icon", "6a5d01f6", indigoIcon);
+  add("Dubai Arch Tower", "0cdaf599", dubaiArch);
+  add("Jumeirah Business Centre 1", "545334c9", blackBoxes);
+  add("Concorde Tower", "cb81398e", concorde);
+  add("Al Shera Tower", "81aeb4de", alShera);
+  add("Global Lake View", "49c58592", globalLakeView);
   add("National Bank of Dubai", "d0f42180", bankOnTheCreek);
   add("Creek Golf clubhouse", "0afe245c", creekClubhouse);
   add("Al Fahidi Fort", "4c21d0ec", fahidiFort);
