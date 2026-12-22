@@ -119,7 +119,7 @@ export function coastLandmarks(
   add("Hyatt Regency", "938ca467", hyattRegency);
   add("Alif", "789ea7f3", alifPavilion);
   put("Meydan grandstand", meydanGrandstand, 2840, 4310);
-  put("Clocktower", clocktower, 4867, -6643);
+  put("Clocktower", clocktower, 4862, -6646);
   put("Tolerance Bridge", toleranceBridge, -3022, 872);
   put("Madinat Jumeirah", madinatTowers, -8940, 6980);
   put("Al Fahidi", fahidiTowers, 2560, -7390);
