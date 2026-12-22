@@ -4,7 +4,7 @@ import type { Game } from "@/lib/games";
 export const siteUrl = "https://japps.almir.info";
 export const siteTitle = "Japps — Free browser games | Your pocket arcade";
 export const siteDescription =
-  "Play free browser games instantly on Japps. Discover colorful puzzles, strategy games, and casual games for one or two players.";
+  "Play free browser games instantly on Japps. Discover colorful puzzles, strategy games, and casual games for one to four players.";
 
 interface PageDetails {
   title: string;

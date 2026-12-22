@@ -11,6 +11,10 @@ import {
   useState,
 } from "react";
 import { GameControls } from "@/components/game-controls";
+import {
+  GameModeSelect,
+  MultiplayerLobby,
+} from "@/components/multiplayer-lobby";
 import { PlayPanel } from "@/components/play-panel";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,53 +24,42 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  type GameMode,
+  isNetworkMode,
+  useInvitationMode,
+  useMultiplayer,
+} from "@/lib/multiplayer/use-multiplayer";
 import { useGameSound } from "@/lib/use-game-sound";
 import { cn } from "@/lib/utils";
 import {
-  applyMove,
+  applyChessAction,
+  type ChessAction,
   type Color,
-  capturedPiece,
   colorOf,
+  colorSeat,
   computerMove,
   type Difficulty,
+  freshMatch,
   gameResult,
   inCheck,
-  initialPosition,
   kindOf,
   legalMoves,
+  type Match,
   type Move,
   makePiece,
-  moveLabel,
+  opposite,
   type Piece,
-  type Position,
   pieceNames,
-  positionKey,
+  seatColor,
   squareName,
 } from "./engine";
-
-interface Entry {
-  ply: number;
-  previous: Position;
-  move: Move;
-  label: string;
-  captured: Piece | null;
-}
-
-interface Match {
-  position: Position;
-  entries: readonly Entry[];
-  keys: readonly string[];
-}
 
 const glyphs = { p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚" };
 const whiteSquares = Array.from({ length: 64 }, (_, square) => square);
 const blackSquares = [...whiteSquares].reverse();
 const colorName = (color: Color) => (color === "w" ? "White" : "Black");
-
-function freshMatch(): Match {
-  const position = initialPosition();
-  return { position, entries: [], keys: [positionKey(position)] };
-}
+const allowedPlayerCounts = [2];
 
 function pieceDescription(piece: Piece) {
   return `${colorName(colorOf(piece))} ${pieceNames[kindOf(piece)]}`;
@@ -94,29 +87,47 @@ function ChessPiece({
 }
 
 export function ChessGame() {
-  const [match, setMatch] = useState(freshMatch);
-  const [player, setPlayer] = useState<Color>("w");
+  const [mode, setMode] = useState<GameMode>("computer");
+  const [localMatch, setLocalMatch] = useState(freshMatch);
+  const localMatchRef = useRef(localMatch);
+  const [chosenSide, setChosenSide] = useState<Color>("w");
   const [difficulty, setDifficulty] = useState<Difficulty>("standard");
   const [selected, setSelected] = useState<number | null>(null);
   const [focused, setFocused] = useState(52);
   const [promotion, setPromotion] = useState<readonly Move[]>([]);
-  const [resigned, setResigned] = useState(false);
   const boardRef = useRef<HTMLElement>(null);
   const promotionRef = useRef<HTMLButtonElement>(null);
   const revision = useRef(0);
   const sound = useGameSound();
   const { play } = sound;
-  const { position, entries, keys } = match;
+  const session = useMultiplayer<Match>({
+    game: "chess",
+    mode,
+    playerCount: 2,
+    allowedPlayerCounts,
+    createState: freshMatch,
+    applyAction: applyChessAction,
+  });
+  const networked = isNetworkMode(mode);
+  const lobby = networked && session.status !== "playing";
+  const match = (networked && session.state) || localMatch;
+  const { position, entries, keys, resigned, rematchVotes } = match;
+  const player = networked ? seatColor(session.seat ?? 0) : chosenSide;
+  const boardSide = mode === "local" ? "w" : player;
+  const activeColor = mode === "local" ? position.turn : player;
   const moves = useMemo(() => legalMoves(position), [position]);
   const result = gameResult(position, keys, moves);
   const check = inCheck(position);
   const finished = Boolean(result || resigned);
-  const thinking = position.turn !== player && !finished;
+  const thinking = mode === "computer" && position.turn !== player && !finished;
+  const waitingForOpponent = networked && position.turn !== player && !finished;
+  const canMove =
+    !finished && !lobby && !thinking && !waitingForOpponent && !session.pending;
   const latest = entries.at(-1);
   const targets = new Set(
     moves.filter((move) => selected === move.from).map((move) => move.to),
   );
-  const squares = player === "w" ? whiteSquares : blackSquares;
+  const squares = boardSide === "w" ? whiteSquares : blackSquares;
   const visibleMoves = Array.from(
     { length: Math.ceil(entries.length / 2) },
     (_, index) => ({
@@ -126,35 +137,38 @@ export function ChessGame() {
     }),
   ).reverse();
 
-  const place = useCallback(
-    (move: Move) => {
-      const next = applyMove(position, move);
-      const captured = capturedPiece(position, move);
-      const nextKeys = [...keys, positionKey(next)];
-      const nextResult = gameResult(next, nextKeys);
-      setMatch({
-        position: next,
-        keys: nextKeys,
-        entries: [
-          ...entries,
-          {
-            ply: entries.length + 1,
-            previous: position,
-            move,
-            label: moveLabel(position, move, next),
-            captured,
-          },
-        ],
-      });
-      setSelected(null);
-      setPromotion([]);
-      if (nextResult?.type === "checkmate")
-        play(nextResult.winner === player ? "win" : "lose");
-      else if (nextResult || captured || inCheck(next)) play("merge");
-      else play("move");
+  useInvitationMode("chess", setMode);
+
+  useEffect(() => {
+    setFocused(boardSide === "w" ? 52 : 12);
+  }, [boardSide]);
+
+  const publishLocal = useCallback((next: Match) => {
+    localMatchRef.current = next;
+    setLocalMatch(next);
+  }, []);
+
+  const actLocally = useCallback(
+    (seat: number, action: ChessAction) => {
+      const next = applyChessAction(localMatchRef.current, seat, action);
+      if (!next) return false;
+      publishLocal(next);
+      return true;
     },
-    [position, keys, entries, player, play],
+    [publishLocal],
   );
+
+  function act(action: ChessAction) {
+    return networked
+      ? session.sendAction(action)
+      : actLocally(colorSeat(activeColor), action);
+  }
+
+  function place(move: Move) {
+    if (!canMove || !act({ type: "move", move })) return;
+    setSelected(null);
+    setPromotion([]);
+  }
 
   useEffect(() => {
     if (!thinking) return;
@@ -162,55 +176,99 @@ export function ChessGame() {
     const timer = window.setTimeout(() => {
       if (revision.current !== currentRevision) return;
       const move = computerMove(position, difficulty);
-      if (move) place(move);
+      if (move) actLocally(colorSeat(position.turn), { type: "move", move });
     }, 320);
     return () => window.clearTimeout(timer);
-  }, [thinking, difficulty, position, place]);
+  }, [thinking, difficulty, position, actLocally]);
+
+  const previousMatch = useRef(match);
+  useEffect(() => {
+    const previous = previousMatch.current;
+    previousMatch.current = match;
+    if (previous === match) return;
+    if (
+      previous.position !== match.position ||
+      previous.resigned !== resigned
+    ) {
+      setSelected(null);
+      setPromotion([]);
+    }
+    if (resigned && resigned !== previous.resigned) {
+      play(mode === "local" || resigned !== player ? "win" : "lose");
+    } else if (entries.length > previous.entries.length) {
+      if (result?.type === "checkmate")
+        play(mode === "local" || result.winner === player ? "win" : "lose");
+      else if (result || latest?.captured || check) play("merge");
+      else play("move");
+    } else if (networked && !resigned && !entries.length) {
+      play("reset");
+    }
+  }, [
+    match,
+    resigned,
+    entries.length,
+    player,
+    mode,
+    result,
+    latest,
+    check,
+    networked,
+    play,
+  ]);
 
   useEffect(() => {
     if (promotion.length) promotionRef.current?.focus();
   }, [promotion]);
 
-  function reset(side = player) {
+  function reset(side = chosenSide) {
     revision.current++;
-    setMatch(freshMatch());
+    publishLocal(freshMatch());
     setSelected(null);
     setFocused(side === "w" ? 52 : 12);
     setPromotion([]);
-    setResigned(false);
     play("reset");
   }
 
+  function changeMode(next: GameMode) {
+    if (next === mode) return;
+    session.leave();
+    reset(next === "computer" ? chosenSide : "w");
+    setMode(next);
+  }
+
   function undo() {
-    // Restore the last position where the human could choose a move, even
-    // when the computer has not answered yet.
-    const index = entries.findLastIndex(
-      (entry) => entry.previous.turn === player,
-    );
+    if (networked) return;
+    // Against the computer, go back to the human's last decision; on a shared
+    // device, take back just the preceding move.
+    const index =
+      mode === "local"
+        ? entries.length - 1
+        : entries.findLastIndex((entry) => entry.previous.turn === player);
     if (index < 0) return;
     revision.current++;
     const previous = entries[index].previous;
-    setMatch({
+    publishLocal({
       position: previous,
       entries: entries.slice(0, index),
       keys: keys.slice(0, index + 1),
+      resigned: null,
+      rematchVotes: [],
     });
     setSelected(null);
     setFocused(entries[index].move.from);
     setPromotion([]);
-    setResigned(false);
     play("reset");
   }
 
   function activate(square: number) {
     setFocused(square);
-    if (thinking || finished || promotion.length) return;
+    if (!canMove || promotion.length) return;
     if (selected === square) {
       setSelected(null);
       return;
     }
     const piece = position.board[square];
-    if (piece && colorOf(piece) === player) {
+    if (piece && colorOf(piece) === activeColor) {
       setSelected(square);
       return;
     }
@@ -262,77 +320,152 @@ export function ChessGame() {
     focusSquare(squares[next]);
   }
 
-  let status = thinking
-    ? "Computer is thinking…"
-    : check
-      ? "Your king is in check!"
-      : "Your move";
-  if (result?.type === "checkmate")
+  const opponentName = networked ? "Opponent" : "Computer";
+  const playerLabel = (color: Color) =>
+    mode === "local"
+      ? colorName(color)
+      : color === player
+        ? "You"
+        : opponentName;
+  const winnerLabel = (color: Color) =>
+    mode !== "local" && color === player
+      ? "You win!"
+      : `${playerLabel(color)} wins!`;
+  let status =
+    mode === "local" ? `${colorName(position.turn)}’s turn` : "Your move";
+  if (check)
     status =
-      result.winner === player
-        ? "Checkmate! You win!"
-        : "Checkmate! Computer wins.";
+      mode === "local"
+        ? `${colorName(position.turn)} is in check!`
+        : "Your king is in check!";
+  if (thinking)
+    status = check ? "Computer is in check…" : "Computer is thinking…";
+  if (waitingForOpponent)
+    status = check ? "Opponent is in check…" : "Opponent’s move";
+  if (result?.type === "checkmate")
+    status = `Checkmate! ${winnerLabel(result.winner)}`;
   else if (result?.type === "draw") status = `Draw · ${result.reason}`;
-  else if (resigned) status = "You resigned. Computer wins.";
+  else if (resigned)
+    status = `${playerLabel(resigned)} resigned. ${winnerLabel(opposite(resigned))}`;
   else if (promotion.length) status = "Choose a promotion";
-  else if (thinking && check) status = "Computer is in check…";
+  else if (session.pending) status = "Sending move…";
 
-  const userMoves = entries.some((entry) => entry.previous.turn === player);
+  const userMoves =
+    mode === "local"
+      ? entries.length > 0
+      : entries.some((entry) => entry.previous.turn === player);
+  const votedForRematch = rematchVotes.includes(player);
+
+  if (lobby) {
+    return (
+      <PlayPanel
+        toolbar={
+          <GameModeSelect
+            id="chess-mode"
+            value={mode}
+            onValueChange={changeMode}
+          />
+        }
+        details={
+          <p className="sidebar-hint">
+            White and Black are assigned when players connect.
+          </p>
+        }
+      >
+        <MultiplayerLobby session={session} />
+      </PlayPanel>
+    );
+  }
 
   return (
     <PlayPanel
       toolbar={
         <>
-          <div className="game-setting">
-            <label htmlFor="chess-color">Play as</label>
-            <Select
-              value={player}
-              onValueChange={(value) => {
-                const side = value as Color;
-                if (side === player) return;
-                setPlayer(side);
-                reset(side);
-              }}
-            >
-              <SelectTrigger id="chess-color">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="w">White</SelectItem>
-                <SelectItem value="b">Black</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="game-setting">
-            <label htmlFor="chess-difficulty">Computer difficulty</label>
-            <Select
-              value={difficulty}
-              onValueChange={(value) => setDifficulty(value as Difficulty)}
-            >
-              <SelectTrigger id="chess-difficulty">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="casual">Casual</SelectItem>
-                <SelectItem value="standard">Standard</SelectItem>
-                <SelectItem value="expert">Expert</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <GameControls sound={sound} onReset={() => reset()} />
+          <GameModeSelect
+            id="chess-mode"
+            value={mode}
+            onValueChange={changeMode}
+          />
+          {mode === "computer" && (
+            <>
+              <div className="game-setting">
+                <label htmlFor="chess-color">Play as</label>
+                <Select
+                  value={chosenSide}
+                  onValueChange={(value) => {
+                    const side = value as Color;
+                    if (side === chosenSide) return;
+                    setChosenSide(side);
+                    reset(side);
+                  }}
+                >
+                  <SelectTrigger id="chess-color">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="w">White</SelectItem>
+                    <SelectItem value="b">Black</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="game-setting">
+                <label htmlFor="chess-difficulty">Computer difficulty</label>
+                <Select
+                  value={difficulty}
+                  onValueChange={(value) => setDifficulty(value as Difficulty)}
+                >
+                  <SelectTrigger id="chess-difficulty">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="casual">Casual</SelectItem>
+                    <SelectItem value="standard">Standard</SelectItem>
+                    <SelectItem value="expert">Expert</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </>
+          )}
+          {networked && (
+            <span className="sidebar-hint">Playing as {colorName(player)}</span>
+          )}
+          <GameControls
+            sound={sound}
+            onReset={() =>
+              networked ? act({ type: "rematch" }) : reset(boardSide)
+            }
+            resetLabel={
+              networked
+                ? votedForRematch
+                  ? "Rematch requested"
+                  : rematchVotes.length
+                    ? "Accept rematch"
+                    : "Rematch"
+                : undefined
+            }
+            resetDisabled={
+              networked && (!finished || votedForRematch || session.pending)
+            }
+          />
           <div className="chess-actions">
-            <Button variant="outline" disabled={!userMoves} onClick={undo}>
-              <Undo2 /> Undo
-            </Button>
+            {networked ? (
+              <Button variant="outline" onClick={() => session.leave()}>
+                Leave match
+              </Button>
+            ) : (
+              <Button variant="outline" disabled={!userMoves} onClick={undo}>
+                <Undo2 /> Undo
+              </Button>
+            )}
             <Button
               variant="outline"
-              disabled={finished}
+              disabled={finished || session.pending}
               onClick={() => {
                 revision.current++;
-                setResigned(true);
-                setSelected(null);
-                setPromotion([]);
-                play("lose");
+                if (act({ type: "resign" })) {
+                  setSelected(null);
+                  setPromotion([]);
+                }
               }}
             >
               <Flag /> Resign
@@ -343,14 +476,16 @@ export function ChessGame() {
       details={
         <>
           <h2>Captured pieces</h2>
-          {([player, player === "w" ? "b" : "w"] as const).map((color) => {
+          {([boardSide, opposite(boardSide)] as const).map((color) => {
             const captures = entries.filter(
               (entry) => entry.previous.turn === color && entry.captured,
             );
             return (
               <div key={color} className="chess-captures">
                 <span>
-                  {color === player ? "You" : "Computer"} · {colorName(color)}
+                  {mode === "local"
+                    ? colorName(color)
+                    : `${playerLabel(color)} · ${colorName(color)}`}
                 </span>
                 <div
                   className="chess-capture-pieces"
@@ -433,7 +568,7 @@ export function ChessGame() {
             const piece = position.board[square];
             const row = Math.floor(square / 8);
             const col = square % 8;
-            const target = !finished && !thinking && targets.has(square);
+            const target = canMove && targets.has(square);
             const isChecked = check && piece === makePiece(position.turn, "k");
             const isLast =
               latest?.move.from === square || latest?.move.to === square;
@@ -445,9 +580,7 @@ export function ChessGame() {
                 tabIndex={focused === square ? 0 : -1}
                 aria-label={`${squareName(square)}, ${piece ? pieceDescription(piece) : "empty"}${target ? ", legal move" : ""}`}
                 aria-pressed={selected === square}
-                aria-disabled={
-                  finished || thinking || Boolean(promotion.length)
-                }
+                aria-disabled={!canMove || Boolean(promotion.length)}
                 className={cn(
                   "chess-square",
                   (row + col) % 2 === 0 ? "chess-light" : "chess-dark",
@@ -502,8 +635,11 @@ export function ChessGame() {
                           place(move);
                           focusSquare(move.to);
                         }}
+                        disabled={!canMove}
                       >
-                        <ChessPiece piece={makePiece(player, move.promotion)} />
+                        <ChessPiece
+                          piece={makePiece(activeColor, move.promotion)}
+                        />
                       </Button>
                     ),
                 )}
@@ -520,13 +656,21 @@ export function ChessGame() {
             </section>
           )}
         </section>
-        <p className="board-hint">
-          {finished
-            ? "Start a new game or undo your last move."
-            : thinking
-              ? "Your opponent is choosing a move."
-              : "Select a piece, then a highlighted square. Use arrow keys and Enter to play."}
-        </p>
+        {networked && session.error ? (
+          <p className="board-hint chess-network-error" role="alert">
+            {session.error}
+          </p>
+        ) : (
+          <p className="board-hint">
+            {finished
+              ? networked
+                ? "Request a rematch to play again."
+                : "Start a new game or undo your last move."
+              : thinking || waitingForOpponent
+                ? "Your opponent is choosing a move."
+                : "Select a piece, then a highlighted square. Use arrow keys and Enter to play."}
+          </p>
+        )}
       </div>
     </PlayPanel>
   );

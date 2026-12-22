@@ -28,10 +28,10 @@ const catalogEntries: readonly Game[] = [
     title: "Chess",
     category: "Strategy",
     description:
-      "Challenge the computer to a free online game of chess, with three difficulty levels and full classic rules.",
+      "Play free chess against the computer or a friend on the same device, local network or over the internet, with full classic rules.",
     instructions:
-      "Choose White or Black and a computer difficulty. Tap a piece and a highlighted destination, or use arrow keys and Enter. Protect your king, capture opposing pieces, and deliver checkmate. Castling, en passant, pawn promotion and draws are supported.",
-    players: [1],
+      "Choose a game mode to challenge the computer, share a board or invite a friend. Tap a piece and a highlighted destination, or use arrow keys and Enter. Protect your king, capture opposing pieces, and deliver checkmate. Castling, en passant, pawn promotion and draws are supported.",
+    players: [1, 2],
     artwork: "chess",
     accent: "#c8e99b",
     addedAt: "2026-12-20",
@@ -86,10 +86,10 @@ const catalogEntries: readonly Game[] = [
     title: "Ludo",
     category: "Strategy",
     description:
-      "Roll, race and capture tokens in a colorful four-way board game against three computer opponents.",
+      "Roll, race and capture tokens in a colorful board game for two to four players. Challenge computer opponents or invite friends to play together.",
     instructions:
-      "You control red. Roll a six to leave the yard, then move one token by the number rolled. A six gives you another roll, but three consecutive sixes forfeit the third roll. Capture opponents on unprotected squares to send them back to the yard, avoid opposing blockades, and roll the exact number to reach home. The first player to bring all four tokens home wins.",
-    players: [1],
+      "Choose a game mode and two to four players. On your turn, roll a six to leave the yard, then move one token by the number rolled. A six gives you another roll, but three consecutive sixes forfeit the third roll. Capture opponents on unprotected squares to send them back to the yard, avoid opposing blockades, and roll the exact number to reach home. The first player to bring all four tokens home wins.",
+    players: [1, 2, 3, 4],
     artwork: "ludo",
     accent: "#ffa4b8",
     addedAt: "2026-12-20",
@@ -150,6 +150,12 @@ export function getGame(slug: string): Game {
 }
 
 export function playerLabel(players: readonly number[]) {
+  if (
+    players.length > 2 &&
+    players.every((count, index) => count === players[0] + index)
+  ) {
+    return `${players[0]}–${players.at(-1)} players`;
+  }
   return `${players.join(" / ")} ${players.length === 1 && players[0] === 1 ? "player" : "players"}`;
 }
 

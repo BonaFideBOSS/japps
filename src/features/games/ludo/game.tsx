@@ -4,15 +4,34 @@ import "./game.css";
 import { Star, Trophy } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GameControls } from "@/components/game-controls";
+import {
+  GameModeSelect,
+  MultiplayerLobby,
+} from "@/components/multiplayer-lobby";
 import { PlayPanel } from "@/components/play-panel";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  type GameMode,
+  isNetworkMode,
+  useInvitationMode,
+  useMultiplayer,
+} from "@/lib/multiplayer/use-multiplayer";
 import { useGameSound } from "@/lib/use-game-sound";
 import { cn } from "@/lib/utils";
 import { dieRollDuration } from "./die";
 import { DieVisual } from "./die-visual";
 import {
+  applyMultiplayerAction,
   colors,
   computerMove,
+  createMultiplayerGame,
   type GameState,
   homeLanes,
   labels,
@@ -23,6 +42,7 @@ import {
   type Player,
   pass,
   players,
+  prepareMultiplayerAction,
   roll,
   rollDie,
   safeSquares,
@@ -79,7 +99,7 @@ function Dice({
 }
 
 type Animation =
-  | { type: "roll"; value: number }
+  | { type: "roll"; value: number; next: GameState }
   | {
       type: "move";
       player: Player;
@@ -92,6 +112,7 @@ type Animation =
 interface RoundView {
   game: GameState;
   animation: Animation | null;
+  revision: number | null;
 }
 
 interface MoveFeedback {
@@ -99,8 +120,12 @@ interface MoveFeedback {
   message: string;
 }
 
-function freshRound(): RoundView {
-  return { game: newGame(), animation: null };
+function freshRound(count = 4, mode: GameMode = "computer"): RoundView {
+  return {
+    game: newGame(count, mode === "computer" ? labels : colors),
+    animation: null,
+    revision: null,
+  };
 }
 
 function prefersReducedMotion() {
@@ -109,16 +134,18 @@ function prefersReducedMotion() {
 
 function invalidMoveMessage(
   game: GameState,
+  player: Player,
   token: number,
   animation: Animation | null,
 ) {
   if (animation?.type === "roll") return "Wait for the die to land.";
   if (animation?.type === "move") return "Wait for the token to land.";
   if (game.phase === "finished") return "Start a new game for another match.";
-  if (game.turn !== 0) return `It’s ${labels[game.turn]}’s turn.`;
+  if (game.turn !== player)
+    return `It’s ${game.playerNames[game.turn]}’s turn.`;
   if (game.phase === "roll") return "Roll the dice before choosing a token.";
   if (game.phase === "pass") return "No tokens can move on this roll.";
-  const progress = game.tokens[0][token];
+  const progress = game.tokens[player][token];
   if (progress === tokenHome) return `Token ${token + 1} is already home.`;
   if (progress === tokenYard) return "Roll a six to leave the yard.";
   if (game.die !== null && progress + game.die > tokenHome)
@@ -136,19 +163,21 @@ interface BoardPiece {
 
 function Board({
   game,
+  controlledPlayer,
   legal,
   animation,
   feedback,
   onMove,
 }: {
   game: GameState;
+  controlledPlayer: Player | null;
   legal: number[];
   animation: Animation | null;
   feedback: MoveFeedback | null;
   onMove: (token: number) => void;
 }) {
   const positions = new Map<string, BoardPiece[]>();
-  for (const player of players) {
+  for (const player of game.activePlayers) {
     for (const token of tokenNumbers) {
       const moving =
         animation?.type === "move" &&
@@ -178,7 +207,8 @@ function Board({
       // separate keyboard controls and are layered above the expanded target.
       const leadingLegal = group.find(
         (candidate) =>
-          candidate.player === 0 && legal.includes(candidate.token),
+          candidate.player === controlledPlayer &&
+          legal.includes(candidate.token),
       );
       return {
         ...piece,
@@ -206,21 +236,26 @@ function Board({
               "ludo-yard",
               colorClasses[player],
               game.turn === player ? "ludo-yard-active" : "ludo-yard-idle",
+              !game.activePlayers.includes(player) && "ludo-yard-unused",
             )}
             style={{
               gridRow: `${yardCorners[player][0]} / span 6`,
               gridColumn: `${yardCorners[player][1]} / span 6`,
             }}
           >
-            <span>
-              {labels[player]}{" "}
-              {game.turn === player && <i className="ludo-active-dot" />}
-            </span>
-            <div className="ludo-yard-pads">
-              {tokenNumbers.map((token) => (
-                <i key={token} />
-              ))}
-            </div>
+            {game.activePlayers.includes(player) && (
+              <>
+                <span>
+                  {game.playerNames[player]}{" "}
+                  {game.turn === player && <i className="ludo-active-dot" />}
+                </span>
+                <div className="ludo-yard-pads">
+                  {tokenNumbers.map((token) => (
+                    <i key={token} />
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         ))}
         {track.map(([row, column], index) => {
@@ -264,7 +299,7 @@ function Board({
         </div>
       </div>
       {pieces.map(({ player, token, style, moving, expanded, stacked }) => {
-        const canMove = player === 0 && legal.includes(token);
+        const canMove = player === controlledPlayer && legal.includes(token);
         const className = cn(
           "ludo-token",
           colorClasses[player],
@@ -272,15 +307,17 @@ function Board({
           expanded && "ludo-token-expanded",
           stacked && "ludo-token-stacked",
           moving && "ludo-token-moving",
-          player === 0 && feedback?.token === token && "ludo-token-invalid",
+          player === controlledPlayer &&
+            feedback?.token === token &&
+            "ludo-token-invalid",
         );
-        return player === 0 ? (
+        return player === controlledPlayer ? (
           <button
             key={`${player}-${token}`}
             className={className}
             style={style}
             type="button"
-            aria-label={`Move red token ${token + 1}`}
+            aria-label={`Move ${colors[player].toLowerCase()} token ${token + 1}`}
             aria-disabled={!canMove}
             onClick={() => onMove(token)}
           >
@@ -305,8 +342,13 @@ function countHome(tokens: readonly number[]) {
   return tokens.filter((progress) => progress === tokenHome).length;
 }
 
-function moveSound(previous: GameState, next: GameState) {
-  if (next.winner !== null) return next.winner === 0 ? "win" : "lose";
+function moveSound(
+  previous: GameState,
+  next: GameState,
+  player: Player | null,
+) {
+  if (next.winner !== null)
+    return player === null || next.winner === player ? "win" : "lose";
   if (
     countHome(next.tokens[previous.turn]) >
       countHome(previous.tokens[previous.turn]) ||
@@ -324,197 +366,382 @@ function moveSound(previous: GameState, next: GameState) {
   return "move";
 }
 
+function transitionAnimation(
+  previous: GameState,
+  next: GameState,
+): Animation | null {
+  if (next.rollCount > previous.rollCount)
+    return { type: "roll", value: next.lastDie, next };
+  const player = previous.turn;
+  const token = next.tokens[player].findIndex(
+    (progress, index) => progress > previous.tokens[player][index],
+  );
+  if (token < 0) return null;
+  const destination = next.tokens[player][token];
+  return {
+    type: "move",
+    player,
+    token,
+    steps: prefersReducedMotion()
+      ? [destination]
+      : movementSteps(previous.tokens[player][token], destination),
+    stepIndex: 0,
+    next,
+  };
+}
+
 export function Ludo() {
+  const [mode, setMode] = useState<GameMode>("computer");
+  const [playerCount, setPlayerCount] = useState(4);
   const [view, setView] = useState(freshRound);
   const latestView = useRef(view);
   const [feedback, setFeedback] = useState<MoveFeedback | null>(null);
   const { game, animation } = view;
   const sound = useGameSound();
   const { play } = sound;
-  const canRoll = !animation && game.turn === 0 && game.phase === "roll";
-  const legal = !animation && game.turn === 0 ? legalMoves(game) : [];
+  const session = useMultiplayer({
+    game: "ludo",
+    mode,
+    playerCount,
+    createState: createMultiplayerGame,
+    applyAction: applyMultiplayerAction,
+    prepareAction: prepareMultiplayerAction,
+  });
+  const {
+    status: connectionStatus,
+    state: remoteGame,
+    revision: remoteRevision,
+    pending,
+    sendAction,
+  } = session;
+  const network = isNetworkMode(mode);
+  const playing = !network || connectionStatus === "playing";
+  const synchronized = !network || view.revision === remoteRevision;
+  const perspective =
+    mode === "local"
+      ? null
+      : network
+        ? (remoteGame?.activePlayers[session.seat ?? -1] ?? null)
+        : 0;
+  const controlledPlayer = mode === "local" ? game.turn : perspective;
+  const canAct =
+    playing &&
+    synchronized &&
+    (!network || !pending) &&
+    !animation &&
+    controlledPlayer === game.turn;
+  const canRoll = canAct && game.phase === "roll";
+  const legal = canAct ? legalMoves(game) : [];
   const activePlayer = game.winner ?? game.turn;
+  const votedForRematch =
+    perspective !== null && game.rematchVotes.includes(perspective);
+  const canRequestRematch =
+    playing &&
+    synchronized &&
+    !pending &&
+    !animation &&
+    remoteGame !== null &&
+    game.phase === "finished" &&
+    !votedForRematch;
 
-  // Update the authoritative view synchronously before React renders so fast
-  // clicks, keyboard repeats and delayed bot callbacks cannot start a second
-  // roll or move while an earlier animation is in flight.
+  // Update the authoritative presentation view synchronously so fast clicks,
+  // keyboard repeats and delayed bot callbacks cannot repeat a local action.
   const publish = useCallback((next: RoundView) => {
     latestView.current = next;
     setView(next);
     setFeedback(null);
   }, []);
 
-  const startRoll = useCallback(
-    (current: RoundView) => {
-      if (current.animation || current.game.phase !== "roll") return;
-      publish({
-        game: current.game,
-        animation: { type: "roll", value: rollDie() },
-      });
-      play("dice");
-    },
-    [play, publish],
-  );
+  useInvitationMode("ludo", setMode);
 
-  const startMove = useCallback(
-    (current: RoundView, token: number) => {
-      if (current.animation || !legalMoves(current.game).includes(token))
-        return;
-      const game = current.game;
-      const next = move(game, token);
-      const destination = next.tokens[game.turn][token];
-      const steps = prefersReducedMotion()
-        ? [destination]
-        : movementSteps(game.tokens[game.turn][token], destination);
-      publish({
-        game,
-        animation: {
-          type: "move",
-          player: game.turn,
-          token,
-          steps,
-          stepIndex: 0,
-          next,
-        },
-      });
-      play("step");
+  // Reconcile committed network actions with the presentation. If another
+  // action arrives before an animation finishes, snap to the committed state.
+  // This keeps slow/backgrounded browsers in sync without a timing protocol.
+  useEffect(() => {
+    if (!network) return;
+    const current = latestView.current;
+    if (connectionStatus !== "playing" || !remoteGame) {
+      if (current.revision !== null) publish(freshRound(playerCount, mode));
+      return;
+    }
+    if (current.revision === remoteRevision) return;
+    const nextAnimation =
+      !current.animation &&
+      current.revision !== null &&
+      current.revision + 1 === remoteRevision
+        ? transitionAnimation(current.game, remoteGame)
+        : null;
+    publish({
+      game: nextAnimation ? current.game : remoteGame,
+      animation: nextAnimation,
+      revision: remoteRevision,
+    });
+    if (nextAnimation) play(nextAnimation.type === "roll" ? "dice" : "step");
+  }, [
+    network,
+    connectionStatus,
+    remoteGame,
+    remoteRevision,
+    play,
+    publish,
+    mode,
+    playerCount,
+  ]);
+
+  const startTransition = useCallback(
+    (current: RoundView, next: GameState) => {
+      if (current.animation || next === current.game) return;
+      const nextAnimation = transitionAnimation(current.game, next);
+      if (!nextAnimation) return;
+      publish({ ...current, animation: nextAnimation });
+      play(nextAnimation.type === "roll" ? "dice" : "step");
     },
     [play, publish],
   );
 
   function reset() {
-    publish(freshRound());
+    if (network) {
+      if (canRequestRematch) sendAction({ type: "rematch" });
+      return;
+    }
+    publish(freshRound(playerCount, mode));
     play("reset");
+  }
+
+  function changeMode(next: GameMode) {
+    if (next === mode) return;
+    session.leave();
+    setMode(next);
+    publish(freshRound(playerCount, next));
+  }
+
+  function changePlayerCount(value: string) {
+    const count = Number(value);
+    if (network && connectionStatus !== "idle") return;
+    setPlayerCount(count);
+    publish(freshRound(count, mode));
   }
 
   function rollForPlayer() {
     const current = latestView.current;
-    if (current.game.turn === 0) startRoll(current);
+    if (!canRoll || current !== view || current.animation) return;
+    if (network) sendAction({ type: "roll" });
+    else startTransition(current, roll(current.game, rollDie()));
   }
 
   function moveForPlayer(token: number) {
     const current = latestView.current;
     if (
-      current.animation ||
-      current.game.turn !== 0 ||
-      !legalMoves(current.game).includes(token)
-    ) {
+      controlledPlayer === null ||
+      current !== view ||
+      (network && (!synchronized || pending))
+    )
+      return;
+    if (!canAct || !legalMoves(current.game).includes(token)) {
       setFeedback({
         token,
-        message: invalidMoveMessage(current.game, token, current.animation),
+        message: invalidMoveMessage(
+          current.game,
+          controlledPlayer,
+          token,
+          current.animation,
+        ),
       });
       return;
     }
-    startMove(current, token);
+    if (network) sendAction({ type: "move", token });
+    else startTransition(current, move(current.game, token));
   }
 
   useEffect(() => {
-    if (
-      game.phase === "finished" ||
-      (!animation && game.turn === 0 && game.phase !== "pass")
-    )
-      return;
+    if (!playing || !synchronized || (network && pending)) return;
+    if (game.phase === "finished") return;
+
+    const shouldPass =
+      game.phase === "pass" && (!network || controlledPlayer === game.turn);
+    const botTurn = mode === "computer" && game.turn !== 0;
+    if (!animation && !shouldPass && !botTurn) return;
 
     const delay =
       animation?.type === "roll"
         ? dieRollDuration
         : animation?.type === "move"
           ? 132
-          : game.phase === "pass"
+          : shouldPass
             ? 540
             : 360;
     const timer = window.setTimeout(() => {
       if (latestView.current !== view) return;
       if (animation?.type === "roll") {
-        publish({ game: roll(game, animation.value), animation: null });
+        publish({ ...view, game: animation.next, animation: null });
       } else if (animation?.type === "move") {
         if (animation.stepIndex + 1 < animation.steps.length) {
           publish({
-            game,
+            ...view,
             animation: { ...animation, stepIndex: animation.stepIndex + 1 },
           });
           play("step");
         } else {
-          publish({ game: animation.next, animation: null });
-          const outcome = moveSound(game, animation.next);
+          publish({ ...view, game: animation.next, animation: null });
+          const outcome = moveSound(game, animation.next, perspective);
           if (outcome !== "move") play(outcome);
         }
-      } else if (game.phase === "pass") {
-        publish({ game: pass(game), animation: null });
+      } else if (shouldPass) {
+        if (network) sendAction({ type: "pass" });
+        else publish({ ...view, game: pass(game), animation: null });
       } else if (game.phase === "roll") {
-        startRoll(view);
+        startTransition(view, roll(game, rollDie()));
       } else {
         const token = computerMove(game);
-        if (token !== null) startMove(view, token);
+        if (token !== null) startTransition(view, move(game, token));
       }
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [game, animation, play, publish, startMove, startRoll, view]);
+  }, [
+    game,
+    animation,
+    play,
+    publish,
+    startTransition,
+    view,
+    mode,
+    network,
+    playing,
+    synchronized,
+    pending,
+    controlledPlayer,
+    perspective,
+    sendAction,
+  ]);
 
-  const playerName =
-    game.turn === 0 ? "Your turn" : `${labels[game.turn]}’s turn`;
-  let status = playerName;
+  const yourTurn = mode !== "local" && game.turn === perspective;
+  let status = yourTurn ? "Your turn" : `${game.playerNames[game.turn]}’s turn`;
   let instruction = "";
   if (game.phase === "finished") {
-    status = game.winner === 0 ? "You win!" : `${labels[activePlayer]} wins!`;
-    instruction = "Start a new game for another match.";
+    status =
+      mode !== "local" && game.winner === perspective
+        ? "You win!"
+        : `${game.playerNames[activePlayer]} wins!`;
+    instruction = network
+      ? game.rematchVotes.length
+        ? `Rematch votes: ${game.rematchVotes.length}/${game.activePlayers.length}.`
+        : "Request a rematch to play again."
+      : "Start a new game for another match.";
   } else if (animation?.type === "roll") {
     instruction = "Rolling the dice…";
   } else if (animation?.type === "move") {
     instruction = `Moving token ${animation.token + 1}…`;
+  } else if (network && pending) {
+    instruction = "Waiting for the move to be confirmed…";
   } else if (game.phase === "roll") {
-    instruction = game.turn === 0 ? "Roll the dice." : "Get ready…";
+    instruction = canRoll ? "Roll the dice." : "Waiting for a roll…";
   } else if (game.phase === "move") {
-    instruction =
-      game.turn === 0 ? "Choose a glowing red token." : "Choosing a token…";
+    instruction = canAct
+      ? `Choose a glowing ${colors[game.turn].toLowerCase()} token.`
+      : "Choosing a token…";
   } else {
     instruction = "No legal moves. Passing…";
   }
 
+  const count =
+    network && connectionStatus !== "idle" ? session.playerCount : playerCount;
+  const showLobby = network && !playing;
+
   return (
     <PlayPanel
-      toolbar={<GameControls sound={sound} onReset={reset} />}
+      toolbar={
+        <>
+          <GameModeSelect
+            id="ludo-mode"
+            value={mode}
+            onValueChange={changeMode}
+          />
+          <div className="game-setting">
+            <label htmlFor="ludo-player-count">Players</label>
+            <Select
+              value={String(count)}
+              onValueChange={changePlayerCount}
+              disabled={network && connectionStatus !== "idle"}
+            >
+              <SelectTrigger id="ludo-player-count">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="2">2 players</SelectItem>
+                <SelectItem value="3">3 players</SelectItem>
+                <SelectItem value="4">4 players</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          {!showLobby && (
+            <GameControls
+              sound={sound}
+              onReset={reset}
+              resetLabel={
+                network
+                  ? votedForRematch
+                    ? "Rematch requested"
+                    : game.rematchVotes.length
+                      ? "Accept rematch"
+                      : "Rematch"
+                  : "New game"
+              }
+              resetDisabled={network && !canRequestRematch}
+            />
+          )}
+          {network && playing && (
+            <Button variant="outline" onClick={session.leave}>
+              Leave match
+            </Button>
+          )}
+        </>
+      }
       details={
         <>
-          <h2>Players</h2>
-          <div className="ludo-players">
-            {players.map((player) => {
-              const home = countHome(game.tokens[player]);
-              const racing = game.tokens[player].filter(
-                (progress) => progress >= 0 && progress < tokenHome,
-              ).length;
-              return (
-                <div
-                  key={player}
-                  className={cn(
-                    "ludo-player",
-                    colorClasses[player],
-                    game.turn === player &&
-                      game.phase !== "finished" &&
-                      "ludo-player-active",
-                  )}
-                >
-                  <div className="ludo-player-info">
-                    <span className="ludo-player-dot" />
-                    <div>
-                      <strong>
-                        {labels[player]}
-                        <span className="sr-only">, {colors[player]}</span>
-                      </strong>
-                      <span className="ludo-player-progress">
-                        {racing} racing · {4 - racing - home} in yard
-                      </span>
+          {!showLobby && (
+            <>
+              <h2>Players</h2>
+              <div className="ludo-players">
+                {game.activePlayers.map((player) => {
+                  const home = countHome(game.tokens[player]);
+                  const racing = game.tokens[player].filter(
+                    (progress) => progress >= 0 && progress < tokenHome,
+                  ).length;
+                  return (
+                    <div
+                      key={player}
+                      className={cn(
+                        "ludo-player",
+                        colorClasses[player],
+                        game.turn === player &&
+                          game.phase !== "finished" &&
+                          "ludo-player-active",
+                      )}
+                    >
+                      <div className="ludo-player-info">
+                        <span className="ludo-player-dot" />
+                        <div>
+                          <strong>
+                            {game.playerNames[player]}
+                            {network && player === perspective && " (You)"}
+                            <span className="sr-only">, {colors[player]}</span>
+                          </strong>
+                          <span className="ludo-player-progress">
+                            {racing} racing · {4 - racing - home} in yard
+                          </span>
+                        </div>
+                      </div>
+                      <div className="ludo-player-home">
+                        <strong aria-hidden="true">{home}/4</strong>
+                        <span aria-hidden="true">Home</span>
+                        <span className="sr-only">{home} of 4 tokens home</span>
+                      </div>
                     </div>
-                  </div>
-                  <div className="ludo-player-home">
-                    <strong aria-hidden="true">{home}/4</strong>
-                    <span aria-hidden="true">Home</span>
-                    <span className="sr-only">{home} of 4 tokens home</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
           <p className="sidebar-hint">
             Star squares are safe. Two or more matching tokens on an unprotected
             square form a blockade that opponents can’t pass or capture.
@@ -522,31 +749,43 @@ export function Ludo() {
         </>
       }
     >
-      <div className="play-area ludo-area">
-        <Board
-          game={game}
-          legal={legal}
-          animation={animation}
-          feedback={feedback}
-          onMove={moveForPlayer}
-        />
-        <div className="ludo-action-bar">
-          <Dice
-            value={animation?.type === "roll" ? animation.value : game.lastDie}
-            rolling={animation?.type === "roll"}
-            canRoll={canRoll}
-            onRoll={rollForPlayer}
+      {showLobby ? (
+        <MultiplayerLobby session={session} />
+      ) : (
+        <div className="play-area ludo-area">
+          <Board
+            game={game}
+            controlledPlayer={controlledPlayer}
+            legal={legal}
+            animation={animation}
+            feedback={feedback}
+            onMove={moveForPlayer}
           />
-          <div
-            className={cn("ludo-status", colorClasses[activePlayer])}
-            role="status"
-          >
-            <strong>{status}</strong>
-            <span>{feedback?.message ?? instruction}</span>
-            {!animation && !feedback && <small>{game.message}</small>}
+          <div className="ludo-action-bar">
+            <Dice
+              value={
+                animation?.type === "roll" ? animation.value : game.lastDie
+              }
+              rolling={animation?.type === "roll"}
+              canRoll={canRoll}
+              onRoll={rollForPlayer}
+            />
+            <div
+              className={cn("ludo-status", colorClasses[activePlayer])}
+              role="status"
+            >
+              <strong>{status}</strong>
+              <span>{feedback?.message ?? instruction}</span>
+              {!animation && !feedback && <small>{game.message}</small>}
+            </div>
           </div>
+          {network && session.error && (
+            <p role="alert" className="text-sm text-red-300">
+              {session.error}
+            </p>
+          )}
         </div>
-      </div>
+      )}
     </PlayPanel>
   );
 }

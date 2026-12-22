@@ -9,6 +9,19 @@ export const labels = ["You", "Clover", "Sunny", "Sky"] as const;
 export const tokenYard = -1;
 export const tokenHome = 56;
 
+export function activePlayersForCount(count: number): readonly Player[] {
+  switch (count) {
+    case 2:
+      return [0, 2];
+    case 3:
+      return [0, 1, 2];
+    case 4:
+      return players;
+    default:
+      throw new RangeError("Ludo requires two to four players.");
+  }
+}
+
 // The common track has 52 squares. Each player starts 13 squares clockwise
 // from the previous one and turns into their own lane before completing a lap.
 export const track: readonly Position[] = [
@@ -103,6 +116,8 @@ export const homeLanes: readonly (readonly Position[])[] = [
 ];
 
 export interface GameState {
+  readonly activePlayers: readonly Player[];
+  readonly playerNames: readonly string[];
   readonly tokens: readonly PlayerTokens[];
   readonly turn: Player;
   readonly phase: Phase;
@@ -111,11 +126,17 @@ export interface GameState {
   readonly rollCount: number;
   readonly sixes: number;
   readonly winner: Player | null;
+  readonly rematchVotes: readonly Player[];
   readonly message: string;
 }
 
-export function newGame(): GameState {
+export function newGame(
+  count = 4,
+  playerNames: readonly string[] = labels,
+): GameState {
   return {
+    activePlayers: activePlayersForCount(count),
+    playerNames,
     tokens: players.map(() => Array<number>(4).fill(tokenYard)),
     turn: 0,
     phase: "roll",
@@ -124,6 +145,7 @@ export function newGame(): GameState {
     rollCount: 0,
     sixes: 0,
     winner: null,
+    rematchVotes: [],
     message: "Roll a six to bring your first token onto the board.",
   };
 }
@@ -156,7 +178,7 @@ export function tokenPosition(
 }
 
 function opponentsAt(state: GameState, player: Player, index: number) {
-  return players.flatMap((opponent) =>
+  return state.activePlayers.flatMap((opponent) =>
     opponent === player
       ? []
       : state.tokens[opponent].flatMap((progress, token) =>
@@ -170,7 +192,7 @@ function opponentsAt(state: GameState, player: Player, index: number) {
 function blocked(state: GameState, player: Player, index: number) {
   if (safeSquares.has(index)) return false;
   const occupants = opponentsAt(state, player, index);
-  return players.some(
+  return state.activePlayers.some(
     (opponent) =>
       occupants.filter((piece) => piece.player === opponent).length >= 2,
   );
@@ -206,7 +228,7 @@ export function roll(state: GameState, die: number): GameState {
   }
 
   const sixes = die === 6 ? state.sixes + 1 : 0;
-  const player = labels[state.turn];
+  const player = state.playerNames[state.turn];
   const rolled = {
     ...state,
     die,
@@ -228,7 +250,7 @@ export function roll(state: GameState, die: number): GameState {
     return {
       ...rolled,
       phase: "pass",
-      message: `${player} rolled a ${die} but ${state.turn === 0 ? "have" : "has"} no legal moves.`,
+      message: `${player} rolled a ${die} but ${player === "You" ? "have" : "has"} no legal moves.`,
     };
   }
   return rolled;
@@ -236,11 +258,15 @@ export function roll(state: GameState, die: number): GameState {
 
 function completeTurn(state: GameState, message: string): GameState {
   const extraRoll = state.die === 6 && state.sixes < 3;
+  const nextPlayer =
+    state.activePlayers[
+      (state.activePlayers.indexOf(state.turn) + 1) % state.activePlayers.length
+    ];
   return {
     ...state,
     die: null,
     phase: "roll",
-    turn: extraRoll ? state.turn : (((state.turn + 1) % 4) as Player),
+    turn: extraRoll ? state.turn : nextPlayer,
     sixes: extraRoll ? state.sixes : 0,
     message: extraRoll ? `${message} Roll again!` : message,
   };
@@ -267,7 +293,7 @@ export function move(state: GameState, token: number): GameState {
   tokens[state.turn][token] = progress;
   const captured = captures(state, progress);
   for (const piece of captured) tokens[piece.player][piece.token] = tokenYard;
-  const player = labels[state.turn];
+  const player = state.playerNames[state.turn];
   const next = { ...state, tokens };
 
   if (tokens[state.turn].every((piece) => piece === tokenHome)) {
@@ -276,7 +302,7 @@ export function move(state: GameState, token: number): GameState {
       phase: "finished",
       winner: state.turn,
       message:
-        state.turn === 0
+        player === "You"
           ? "All four tokens are home!"
           : `${player} brought all four tokens home.`,
     };
@@ -322,7 +348,7 @@ export function computerMove(state: GameState): number | null {
     else if (progress >= 51) score += 13;
     else if (onSafeSquare) score += 8;
     else if (index !== null) {
-      for (const opponent of players) {
+      for (const opponent of state.activePlayers) {
         if (opponent === state.turn) continue;
         for (const piece of state.tokens[opponent]) {
           const opponentIndex = sharedIndex(opponent, piece);
@@ -339,4 +365,100 @@ export function computerMove(state: GameState): number | null {
     }
   }
   return bestToken;
+}
+
+type MultiplayerAction =
+  | { type: "roll"; die: number }
+  | { type: "move"; token: number }
+  | { type: "pass" }
+  | { type: "rematch" };
+
+export function createMultiplayerGame(count: number): GameState {
+  return newGame(count, colors);
+}
+
+function actionObject(action: unknown): action is Record<string, unknown> {
+  return (
+    typeof action === "object" && action !== null && !Array.isArray(action)
+  );
+}
+
+// The session assigns a seat to each connection. Ludo maps that ordinal to
+// an active board color (two-player games use the opposite corners).
+export function applyMultiplayerAction(
+  state: GameState,
+  seat: number,
+  action: unknown,
+): GameState | null {
+  if (!actionObject(action)) return null;
+  const player = state.activePlayers[seat];
+  if (!Number.isInteger(seat) || player === undefined) return null;
+  if (action.type === "rematch") {
+    if (state.phase !== "finished" || state.rematchVotes.includes(player))
+      return null;
+    const rematchVotes = [...state.rematchVotes, player];
+    return rematchVotes.length === state.activePlayers.length
+      ? createMultiplayerGame(state.activePlayers.length)
+      : { ...state, rematchVotes };
+  }
+  if (player !== state.turn) return null;
+
+  let next: GameState;
+  switch (action.type) {
+    case "roll":
+      if (typeof action.die !== "number") return null;
+      next = roll(state, action.die);
+      break;
+    case "move":
+      if (typeof action.token !== "number") return null;
+      next = move(state, action.token);
+      break;
+    case "pass":
+      next = pass(state);
+      break;
+    default:
+      return null;
+  }
+  return next === state ? null : next;
+}
+
+function secureRoll(): number {
+  const bytes = new Uint8Array(1);
+  // The accepted 252 values divide evenly between the six possible faces.
+  do {
+    crypto.getRandomValues(bytes);
+  } while (bytes[0] >= 252);
+  return (bytes[0] % 6) + 1;
+}
+
+export function prepareMultiplayerAction(
+  state: GameState,
+  seat: number,
+  request: unknown,
+): MultiplayerAction | null {
+  if (!actionObject(request)) return null;
+  let action: MultiplayerAction;
+  switch (request.type) {
+    case "roll":
+      if (
+        state.activePlayers[seat] !== state.turn ||
+        state.phase !== "roll" ||
+        "die" in request
+      ) {
+        return null;
+      }
+      action = { type: "roll", die: secureRoll() };
+      break;
+    case "move":
+      if (typeof request.token !== "number") return null;
+      action = { type: "move", token: request.token };
+      break;
+    case "pass":
+    case "rematch":
+      action = { type: request.type };
+      break;
+    default:
+      return null;
+  }
+  return applyMultiplayerAction(state, seat, action) ? action : null;
 }
