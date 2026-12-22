@@ -5,6 +5,15 @@ import { every, facade, grow, Model, metal, paint } from "./coat";
 import { DEEP, Faces, wall } from "./jlt-kit";
 import type { Point } from "./kit";
 
+/** Tall dark shop glass round the foot of the two mirror towers. */
+const FOOT = facade("#2e3133", "#4d5a5e", {
+  pane: 2.4,
+  storey: 5.2,
+  band: 0.12,
+  pier: 0.06,
+  depth: 0.2,
+});
+
 /** Closed line round a tower that `Faces.band` can follow from outside. */
 const loop = (ring: Point[], out: number): Point[] => {
   const p = grow(ring, out);
@@ -83,7 +92,7 @@ export function goldTower(ring: Point[]) {
   const storey = 4.4;
   const top = 151;
   m.solid(ring, 5, top, gold, roofing);
-  m.solid(grow(ring, 0.4), DEEP, 5.2, paint("#2c2a26"), dim);
+  m.solid(grow(ring, 0.4), DEEP, 5.2, FOOT, dim);
   joints(m, ring, 5 + storey, top, storey, "#7a5f28");
   // The long wall to the lake rises as a screen over the roof.
   const screen = stretch(ring, [5.7, -21.9], [-21.4, 3.9], 0.02);
@@ -147,7 +156,7 @@ export function silverTower(ring: Point[]) {
   const storey = 4.25;
   const top = 154;
   m.solid(ring, 5, top, silver, roofing);
-  m.solid(grow(ring, 0.4), DEEP, 5.2, paint("#33383b"), roofing);
+  m.solid(grow(ring, 0.4), DEEP, 5.2, FOOT, roofing);
   joints(m, ring, 5 + storey, top, storey, "#7f888d");
   const black = facade("#20262b", "#1f3240", {
     pane: 1.6,

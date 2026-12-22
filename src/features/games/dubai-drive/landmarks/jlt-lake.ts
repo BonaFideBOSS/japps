@@ -16,6 +16,7 @@ import {
   bow,
   boxy,
   DEEP,
+  entrance,
   Faces,
   facing,
   finish,
@@ -87,7 +88,8 @@ export function indigoIcon(ring: Point[]) {
   m.solid(plan, DEEP, roof, blue, roofing);
   for (const s of [1, -1])
     side(m, (s * Math.PI) / 2, half, () => {
-      const path = bow(-front, front, 1.3, 8, 0.05).map(
+      const ends = s > 0 ? [-back, front] : [-front, back];
+      const path = bow(ends[0], ends[1], 1.25, 8, 0.05).map(
         ([x, z]): Point => [x, z],
       );
       const lines = new Faces();
@@ -321,11 +323,16 @@ export function indigoIcon(ring: Point[]) {
       metal("#dfe3e4", 0.1),
       12,
     );
+  const door = half + 1.15;
+  side(m, -Math.PI / 2, door, () => entrance(m, 11, 6.4, white));
   m.box([0, roof, -6], [12, 6, 8], grey);
   return finish(
     m,
     turn,
-    name("INDIGO ICON", 9, "#4d565b", [[[0, 23.8, front + 0.42], 0]]),
+    name("INDIGO ICON", 9, "#4d565b", [
+      [[0, 23.8, front + 0.42], 0],
+      [[-door - 0.68, 7.2, 0], -Math.PI / 2],
+    ]),
   );
 }
 
@@ -463,7 +470,7 @@ export function dubaiArch(ring: Point[]) {
     bones,
     [
       [-half + 0.5, eaves + 0.8],
-      [e, eaves + 0.8],
+      [inside(eaves + 0.8) + 0.1, eaves + 0.8],
       [e, top],
       [-half + 0.5, top],
     ],
@@ -621,5 +628,7 @@ export function dubaiArch(ring: Point[]) {
     cream,
     5,
   );
-  return finish(m, turn);
+  const door: [Vec, number] = [[wide / 2 + 0.68, 7.05, mid], Math.PI / 2];
+  side(m, Math.PI / 2, wide / 2, () => entrance(m, 10, 6.2, cream), -mid);
+  return finish(m, turn, name("DUBAI ARCH TOWER", 9.4, "#6b6252", [door]));
 }

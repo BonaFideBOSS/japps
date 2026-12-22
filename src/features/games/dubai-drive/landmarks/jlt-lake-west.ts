@@ -16,9 +16,11 @@ import {
   bow,
   boxy,
   DEEP,
+  entrance,
   Faces,
   facing,
   finish,
+  name,
   panel,
   plank,
   side,
@@ -199,7 +201,12 @@ export function alShera(ring: Point[]) {
     under,
     roofing,
   );
-  return finish(m, turn);
+  side(m, Math.PI, d / 2, () => entrance(m, 10, 6.2, light));
+  return finish(
+    m,
+    turn,
+    name("AL SHERA TOWER", 8.8, "#5e5344", [[[0, 7, -d / 2 - 0.68], Math.PI]]),
+  );
 }
 
 /** Global Lake View: pale tiles round one deep column of balconies. */
@@ -319,5 +326,12 @@ export function globalLakeView(ring: Point[]) {
     });
   m.solid(rect(w - 2.8, d - 6), top - 4, top - 0.4, slate, roofing);
   m.box([-9, top - 0.5, 0], [8, 3.4, 7], pale);
-  return finish(m, turn);
+  side(m, Math.PI / 2, half - 0.3, () => entrance(m, 9, 6.2, pale));
+  return finish(
+    m,
+    turn,
+    name("GLOBAL LAKE VIEW", 8.4, "#454b4f", [
+      [[half + 0.38, 7, 0], Math.PI / 2],
+    ]),
+  );
 }
