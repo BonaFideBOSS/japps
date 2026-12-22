@@ -1,7 +1,7 @@
 // The shaded gym and playground in the park of Jumeirah Lakes Towers. The
 // outline is mapped; roof, masts and floor follow what walkers' videos show.
 import * as THREE from "three";
-import { fabric, Model, metal, oval, paint, tile } from "./coat";
+import { fabric, Model, metal, oval, paint } from "./coat";
 import type { Point } from "./kit";
 
 const FLOOR: Point[] = [
@@ -25,8 +25,8 @@ const LOBES = [
   [-7, 17, 1.3],
 ] as const;
 
-const RED = tile("#a8433f");
-const GREEN = tile("#2b8f73");
+const RED = paint("#96332d");
+const GREEN = paint("#1f7f63");
 const LINE = paint("#e9e7e1");
 const ORANGE = metal("#cf4a24");
 const MAST = metal("#8d949e");
@@ -54,15 +54,15 @@ function tent(m: Model, r: number, low: number, high: number) {
 /** Lattice mast of two leaning tubes with braces, foot at the origin. */
 function mast(m: Model, tall: number, lean: number) {
   const top = (s: number, k: number): [number, number, number] => [
-    s * (1.3 - 0.9 * k),
+    s * (1.75 - 1.25 * k),
     tall * k,
     -lean * k,
   ];
-  for (const s of [-1, 1]) m.bar([top(s, 0), top(s, 1)], 0.28, MAST, 10, 0.2);
+  for (const s of [-1, 1]) m.bar([top(s, 0), top(s, 1)], 0.36, MAST, 12, 0.24);
   for (let i = 0; i < 5; i++) {
     const [k, q] = [0.05 + i * 0.18, 0.05 + (i + 1) * 0.18];
-    m.bar([top(-1, k), top(1, k)], 0.13, MAST, 6);
-    m.bar([top(i % 2 ? 1 : -1, k), top(i % 2 ? -1 : 1, q)], 0.13, MAST, 6);
+    m.bar([top(-1, k), top(1, k)], 0.16, MAST, 8);
+    m.bar([top(i % 2 ? 1 : -1, k), top(i % 2 ? -1 : 1, q)], 0.16, MAST, 8);
   }
 }
 
