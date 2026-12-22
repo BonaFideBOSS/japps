@@ -169,7 +169,7 @@ export function blackBoxes(ring: Point[]) {
 
 /** Concorde Tower: a tall glass blade between two lower wings of balconies. */
 export function concorde(ring: Point[]) {
-  const { turn, w, d } = facing(ring, 309);
+  const { turn, d } = facing(ring, 309);
   const m = new Model(1000);
   const white = paint("#d9dcdc", 0.14);
   const under = paint("#7e868b");
