@@ -2,6 +2,7 @@
 import type * as THREE from "three";
 import { addressBeach } from "./address-beach";
 import { ainDubai } from "./ain-dubai";
+import { SEEF_LANE, SEEF_SHORE, seefLane, seefShore } from "./al-seef";
 import { alifPavilion } from "./alif";
 import { almasTower } from "./almas";
 import { atlantis } from "./atlantis";
@@ -177,6 +178,8 @@ export function coastLandmarks(
   put("Wind tower on Al Hisn Street", hisnTower, 2130.8, -7251.6);
   put("Naif Market", naifMarket, ...NAIF_AT);
   put("Oval screen on Al Fahidi Street", ovalScreen, ...OVALS_AT);
+  put("Al Seef heritage lane", seefLane, ...SEEF_LANE);
+  put("Al Seef promenade", seefShore, ...SEEF_SHORE);
   for (const row of karamaRows)
     put("Karama Shopping Complex", () => karamaBlocks(row), ...row.at);
   for (const [name, build, at] of souks) put(name, build, ...at);
