@@ -1253,13 +1253,13 @@ function shelter(s: Solid, long: number) {
   // Two black cooling units on legs.
   for (const e of long > 7 ? [-1, 1] : [0]) {
     const x = e * long * 0.27;
-    s.box(1.15, 0.95, 0.85, x, 2.98, 0.42, black);
-    s.box(1.22, 0.05, 0.92, x, 3.93, 0.42, [52, 54, 56, METAL]);
+    s.box(1.15, 0.95, 0.85, x, 2.76, 0.52, black);
+    s.box(1.22, 0.05, 0.92, x, 3.71, 0.52, [52, 54, 56, METAL]);
     for (const [a, b] of [
-      [-0.5, 0.05],
-      [0.5, 0.05],
-      [-0.5, 0.8],
-      [0.5, 0.8],
+      [-0.5, 0.15],
+      [0.5, 0.15],
+      [-0.5, 0.9],
+      [0.5, 0.9],
     ])
       s.box(0.05, 0.42, 0.05, x + a, 2.58, b, dark);
   }
