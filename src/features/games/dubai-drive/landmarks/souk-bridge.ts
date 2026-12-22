@@ -13,10 +13,10 @@ const ROUGH: Finish = { kind: STONE, a: "#8b8b87" };
 const TIMBER: Finish = { kind: STONE, a: "#7c4a30" };
 
 /** Top of the paving: high enough to hide the two mapped paths it carries. */
-const DECK = 7.6;
+const DECK = 8.1;
 const FLAT = 29;
 /** The last metres run down to the paths at both ends. */
-const top = (x: number) => DECK - Math.max(Math.abs(x) - FLAT, 0) * 0.18;
+const top = (x: number) => DECK - Math.max(Math.abs(x) - FLAT, 0) * 0.114;
 // Outline as mapped, x along the bridge towards the mall, z to the south-east.
 const PLAN: Point[] = [
   [-35.2, -9],

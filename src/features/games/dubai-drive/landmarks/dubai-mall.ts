@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import type { Point } from "./kit";
-import { type Finish, LAMP, METAL, SHOP, STONE } from "./skin";
+import { type Finish, GLASS, LAMP, METAL, SHOP, STONE } from "./skin";
 import { circle, Solid } from "./solid";
 
 // Lakeside walls of the mall from the Burj Khalifa to the Address, as mapped;
@@ -65,7 +65,16 @@ const GLASSY: Finish = {
   fw: 0.06,
   fh: 0.04,
 };
-const RAIL: Finish = { ...GLASSY, a: "#a9c0c2", b: "#e8e8e4", w: 1.5, h: 9 };
+/** Upper windows: rooms lit here and there, not all evening. */
+const ROOMS: Finish = { ...GLASSY, kind: GLASS };
+const RAIL: Finish = {
+  ...GLASSY,
+  kind: GLASS,
+  a: "#a9c0c2",
+  b: "#e8e8e4",
+  w: 1.5,
+  h: 9,
+};
 /** Yellow lines of light round every opening, and the stone they wash. */
 const LINE: Finish = { kind: LAMP, a: "#e8d9a8", b: "#ffbe3c" };
 const WASH: Finish = { kind: LAMP, a: "#a8977a", b: "#4a3009" };
@@ -204,7 +213,8 @@ function terraces(solid: Solid) {
     const y = 4.7 + k * 4.6;
     const edge = (d: number) => beside((s) => 0.5 + (r - 0.5 + d) * swell(s));
     const plate = [...edge(0), ...back];
-    solid.finish(GLASSY).strip(beside(0.4), k ? y - 4 : -1, y);
+    solid.finish(k % 2 ? ROOMS : GLASSY);
+    solid.strip(beside(0.4), k ? y - 4 : -1, y);
     solid
       .finish(WHITE)
       .strip(edge(0), y, y + 0.55)
@@ -296,6 +306,7 @@ function front(solid: Solid, posters: Posters, path: Point[], first: number) {
       );
       posters.add(bay.corners(a, b, c, d, 3.7), 2 + ((k >> 2) % 3));
     } else {
+      solid.finish(ROOMS);
       bay.pane(shop[0], shop[1], 5.4, shop[3], 2.9);
       solid.finish(PANEL);
       bay.pane(shop[0], shop[1], 4.2, 5.4, 2.95);
@@ -334,7 +345,7 @@ function front(solid: Solid, posters: Posters, path: Point[], first: number) {
         SAND,
       );
       posters.add(bay.corners(a, b, y0 + 2.4, y1, 0.3), k % 2);
-      solid.finish(GLASSY);
+      solid.finish(ROOMS);
       bay.pane(a, b, y0, y0 + 2.4, 0.3);
       solid.finish(DARK);
       bay.slab(a, b, y0 + 2.3, y0 + 2.42, 0.3, 1.7);
@@ -401,7 +412,7 @@ function drum(solid: Solid) {
         list.map(([u, y]) => at(u, y)),
         list,
       );
-    solid.finish(GLASSY);
+    solid.finish(ROOMS);
     shape([
       [-0.62, -1],
       [0.62, -1],

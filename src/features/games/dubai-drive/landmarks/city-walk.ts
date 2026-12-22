@@ -6,7 +6,7 @@ import { circle, Solid } from "./solid";
 const STEEL: Finish = { kind: METAL, a: "#2c3335" };
 const THIN: Finish = { kind: METAL, a: "#8d9496" };
 const WHITE: Finish = { kind: METAL, a: "#eeeeea" };
-const PINK: Finish = { kind: LAMP, a: "#c81f62", b: "#ff2f78" };
+const PINK: Finish = { kind: LAMP, a: "#c81f62", b: "#f5305c" };
 const GREY: Finish = { kind: LAMP, a: "#6d7476", b: "#2a1218" };
 
 /** Side of one hexagon of the net, metres. */
@@ -100,10 +100,18 @@ export function cityWalkCanopy(skin: THREE.Material) {
   cells.forEach(([x, z], i) => {
     const c = p3(x, z, -0.12);
     solid.finish(THIN);
+    // Flat bars are enough for the thin spokes that carry the lamp.
     for (const k of [0, 1, 2]) {
       const a = ((k + 0.5) * Math.PI) / 3;
-      const [u, v] = [Math.cos(a) * SIDE, Math.sin(a) * SIDE];
-      solid.beam(p3(x - u, z - v), p3(x + u, z + v), 0.022, 3);
+      const [u, v] = [Math.cos(a), Math.sin(a)];
+      const end = (s: number, d: number) =>
+        p3(x + u * SIDE * s - v * d, z + v * SIDE * s + u * d);
+      solid.polygon([
+        end(-1, 0.03),
+        end(1, 0.03),
+        end(1, -0.03),
+        end(-1, -0.03),
+      ]);
     }
     // Pink lamps gather in clouds, grey ones lie between.
     const cloud = Math.sin(x * 0.11 + 1) + Math.cos(z * 0.13 - x * 0.05);
@@ -112,8 +120,7 @@ export function cityWalkCanopy(skin: THREE.Material) {
     solid
       .finish(pink ? PINK : GREY)
       .wall(disc, c.y - 0.12, c.y, 0.2)
-      .cap(disc, c.y - 0.12, true)
-      .cap(disc, c.y);
+      .cap(disc, c.y - 0.12, true);
   });
 
   /** Two slanting legs from one foot, each forking into five branches. */
