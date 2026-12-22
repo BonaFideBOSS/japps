@@ -14,6 +14,16 @@ vec3 herringbone(vec2 p) {
   vec2 e = vec2(min(fract(x), 1. - fract(x)) * .2, min(fract(p.y / .1), 1. - fract(p.y / .1)) * .1);
   return vec3(min(e.x, e.y), floor(x), row);
 }
+/** True herringbone of 20 x 10 cm blocks: joint distance and block number. */
+vec3 zigzag(vec2 p) {
+  p /= .1;
+  vec2 i = floor(p), f = p - i, size = vec2(2., 1.);
+  float m = mod(i.x - i.y, 4.);
+  if (m < 1.5) { f.x += m; i.x -= m; }
+  else { m = 3. - m; f.y += m; i.y -= m; size = size.yx; }
+  vec2 e = min(f, size - f) * .1;
+  return vec3(min(e.x, e.y), i);
+}
 vec3 bond(vec2 p, vec2 size) {
   float row = floor(p.y / size.y);
   float x = p.x / size.x + .5 * mod(row, 2.);
@@ -57,13 +67,88 @@ gRough = .85;
 vec4 broad = noise4(lp * .11 + vSpot.y * .13), mid = noise4(lp * 1.3 + vSpot.yy * vec2(1.1, .7));
 float fineOn = smoothstep(.02, .004, px);
 vec4 fine = noise4(lp * 60. + vSpot.yy * 47.);
-if (code < .5) { c *= .92 + .12 * mid.r; gRough = .55; }
+if (code > 29.5 && code < 30.5) {
+  // District paving; colours as judged from street frames in daylight.
+  float kind = floor(vMat.r * 255. + .5);
+  float show = smoothstep(.035, .01, px), lines_ = smoothstep(.03, .008, px), gap = .004;
+  vec2 d45 = vec2(q.x + q.y, q.y - q.x) * .7071;
+  vec3 h = kind < 1.5 ? zigzag(d45) : kind < 3.5 ? zigzag(q) : kind < 4.5 ? bond(q, vec2(.2, .1))
+    : kind < 5.5 ? bond(q, vec2(.18)) : kind < 6.5 ? bond(q, vec2(.9, .45)) : bond(q, vec2(.2, .1));
+  float tone = mix(.5, hash12(h.yz + 17.), show), odd = hash12(h.yz + 71.);
+  float worn = smoothstep(.4, .75, broad.r * .6 + mid.b * .4);
+  gRough = .78;
+  if (kind < 1.5) { // Naif and Deira: grey-mauve brown, polished by feet
+    c = mix(vec3(.265, .185, .172), vec3(.32, .25, .238), worn * .7 + .3 * odd * show);
+    gRough = .58;
+  } else if (kind < 2.5) { // Bur Dubai: red-brown with repairs in grey
+    vec2 cell = floor(q / vec2(3.4, 1.8));
+    float fix_ = step(.86, hash12(cell + 5.)) + step(.9, odd) * show;
+    c = mix(mix(vec3(.225, .115, .1), vec3(.3, .18, .158), worn), vec3(.27, .25, .225), clamp(fix_, 0., 1.));
+    gRough = .66;
+  } else if (kind < 3.5) { // Sheikh Zayed Road service roads
+    c = mix(vec3(.262, .193, .194), vec3(.3, .275, .252), worn);
+  } else if (kind < 4.5) { // Karama and Satwa: wide bands of grey and dull brick
+    float band = stripe(q.y / 3.6 + .1, .42, dq.y / 3.6) * step(.3, hash12(floor(q.xx / 23.) + 3.));
+    c = mix(mix(vec3(.3, .275, .24), vec3(.37, .345, .31), worn), vec3(.315, .165, .135) * (.85 + .3 * worn), band);
+    gRough = .64;
+  } else if (kind < 5.5) { // The Walk: stone setts with near-black bands
+    float band = max(stripe(q.x / 6.4, .15, dq.x / 6.4), 0.);
+    c = mix(vec3(.3, .282, .246), vec3(.36, .34, .3), odd * show);
+    c = mix(c, vec3(.064, .067, .073), band);
+    gap = .009; gRough = .72;
+  } else if (kind < 6.5) { // Downtown: beige-pink stone slabs, dark bands
+    float band = stripe(q.x / 5.4, .074, dq.x / 5.4);
+    c = mix(vec3(.37, .315, .28), vec3(.43, .37, .328), odd * show);
+    c = mix(c, vec3(.105, .105, .108), band);
+    gap = .0035; gRough = .55;
+  } else if (kind > 7.5) { // Barsha Heights: dusty red-mauve
+    c = mix(vec3(.245, .14, .15), vec3(.32, .215, .222), worn);
+  } else c = mix(vec3(.235, .23, .23), vec3(.29, .286, .28), worn); // the band behind the kerb
+  if (kind < 7.5 && vMat.g > .5) c *= vMat.b * 2.;
+  c *= .84 + .32 * tone;
+  c *= 1. - .55 * joint(h.x, gap, px) * lines_;
+  c *= 1. - .1 * (1. - show);
+  c *= .84 + .26 * broad.g;
+  // Trodden gum, oil and blown sand.
+  c *= 1. - .22 * smoothstep(.68, .86, mid.g * .6 + broad.a * .4);
+  c = mix(c, vec3(.4, .33, .24), .16 * smoothstep(.55, .9, broad.b * .6 + mid.a * .4));
+  c *= 1. + (fine.g - .5) * .2 * fineOn;
+} else if (code > 30.5 && code < 31.5) {
+  // Brushed steel sheets, seam by seam.
+  float e = min(fract(q.x), 1. - fract(q.x));
+  float brush = noise4(vec2(q.x * 1.3, q.y * 46.)).r;
+  c *= (.9 + .1 * hash12(vec2(floor(q.x), 3.))) * (.9 + .2 * mix(.5, brush, smoothstep(.03, .008, px)));
+  c *= 1. - .45 * joint(e, .008, dq.x);
+  gRough = .34; gMetal = .5;
+} else if (code > 33.5 && code < 34.5) {
+  // Upright bars between square posts; the top rail bows over every panel.
+  float s = fract(q.x / 2.75 - .5) * 2.75, w = max(dq.x, dq.y);
+  float rise = 1.62 + .3 * sin(s / 2.75 * 3.1416);
+  float bar = mix(stripe(q.x / .115, .16, dq.x / .115), .2, smoothstep(.25, .6, dq.x / .115)) * step(.12, q.y) * step(q.y, rise);
+  float rails = max(joint(abs(q.y - .16), .022, dq.y), max(joint(abs(q.y - rise), .024, dq.y), joint(abs(q.y - 1.4), .016, dq.y)));
+  float post = joint(min(s, 2.75 - s), .035, dq.x) * step(q.y, 1.98);
+  alpha = max(max(bar, rails), post);
+  gRough = .45; gMetal = .5;
+} else if (code > 32.5 && code < 33.5) {
+  // Two rows of pointed arches that cross between a pair of rails.
+  float w = max(dq.x, dq.y), veil = smoothstep(.02, .07, w);
+  float x1 = abs(fract(q.x / .32) - .5) * .32, x2 = abs(fract(q.x / .32 + .5) - .5) * .32;
+  float top = .88, spring = .55;
+  float t = clamp((q.y - spring) / (top - spring), 0., 1.), lean = .16 * sqrt(1. - t * t * .94);
+  float arcs = max(joint(abs(x1 - lean), .011, w), joint(abs(x2 - lean), .011, w)) * step(.12, q.y) * step(q.y, top);
+  float rails = max(joint(abs(q.y - .1), .02, dq.y), max(joint(abs(q.y - .93), .018, dq.y), joint(abs(q.y - 1.08), .025, dq.y)));
+  float post = joint(abs(fract(q.x / 2. + .5) - .5) * 2., .035, dq.x);
+  alpha = max(max(mix(arcs, .2 * step(.1, q.y) * step(q.y, .95), veil), rails), post) * step(q.y, 1.12);
+  c = vec3(.012); gRough = .5;
+} else if (code > 27.5 && code < 28.5) { gRough = .45; gMetal = .5; c *= .9 + .16 * mid.r; }
+else if (code < .5) { c *= .92 + .12 * mid.r; gRough = .55; }
 else if (code < 1.5) { gRough = .42; gMetal = .55; c *= .9 + .16 * mid.r; }
-else if (code < 3.5) {
+else if (code < 3.5 || code > 31.5 && code < 32.5) {
   // Precast kerbs, one metre long.
   float block = floor(q.x), e = min(fract(q.x), 1. - fract(q.x));
   float gap = joint(e, .006, dq.x);
-  if (code > 2.5) c = mix(vec3(.022), vec3(.62, .61, .58), stripe(q.x * .5, .5, dq.x * .5));
+  if (code > 31.) c = mix(c, vec3(.6, .59, .56) * (.8 + .25 * mid.g), stripe(q.x * .5, .5, dq.x * .5));
+  else if (code > 2.5) c = mix(vec3(.022), vec3(.62, .61, .58), stripe(q.x * .5, .5, dq.x * .5));
   else c *= .9 + .2 * hash12(vec2(block, 3.));
   c *= (.82 + .3 * mid.r) * (1. + (fine.r - .5) * .3 * fineOn);
   // Tyres and dust darken the foot.
@@ -185,7 +270,7 @@ else if (code < 3.5) {
 }
 if (alpha < .06) discard;
 diffuseColor = vec4(c, alpha);
-gGlow += code > 19.5 ? vec3(0.) : vec3(1., .74, .46) * c * uNight * .22;`,
+gGlow += code > 19.5 && code < 29.5 || code > 30.5 && code < 31.5 ? vec3(0.) : vec3(1., .74, .46) * c * uNight * .22;`,
       normal: `if (abs(grainN.x) + abs(grainN.y) > 0.) normal = normalize(normal + (viewMatrix * vec4(grainN.x, 0., grainN.y, 0.)).xyz);`,
     },
   );

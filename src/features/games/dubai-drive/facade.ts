@@ -134,6 +134,23 @@ if (style > 39.) {
   } else if (style == 48.) {
     // Timber boards of gates, doors and screens.
     base = paintTone * (.7 + .5 * g4.r) * (.75 + .25 * stripe(vWall.x / .16, .92, fw.x / .16)); gRough = .7;
+  } else if (style == 50.) {
+    // Sign band: white edge of the canopy, then the panel of each shop.
+    vec2 p = vWall.xy;
+    float edge = 1. - smoothstep(.12 - fw.y, .12 + fw.y, p.y);
+    vec3 panel = pow(vColorB.rgb, vec3(2.2)) * (.9 + .08 * g3.r);
+    float ends = min(p.x, vWall.z - p.x);
+    panel *= 1. - .6 * smoothstep(.05 + fw.x, .05, ends);
+    base = mix(panel, vec3(.62, .62, .6), edge);
+    glint = panel * uNight * .85 + edge * vec3(.8, .9, 1.) * uNight * 1.1;
+    gRough = .5;
+  } else if (style == 51.) {
+    // White canopy ceiling with a grid of round lamps, about 60 cm apart.
+    vec2 c = fract(vWall.xy / vec2(.62, .45) + vec2(0., .25)) - .5;
+    float lamp_ = smoothstep(.115 + fw.x, .115, length(c * vec2(.62, .45)));
+    lamp_ = mix(lamp_, .15, smoothstep(.12, .4, fw.x));
+    base = vec3(.68, .68, .66) * (.85 + .1 * g3.r);
+    glint = vec3(.82, .91, 1.) * (uNight * (lamp_ * 5. + .5) + uDay * lamp_ * .5);
   } else if (style == 49.) {
     base = paintTone * (.9 + .1 * g3.r + .08 * g4.g);
   } else if (style > 41.5 && style < 44.) {
@@ -159,7 +176,7 @@ if (style > 39.) {
     base = vec3(.075, .078, .08);
   }
   // Undersides of slabs only see the shaded ground.
-  if (N.y < -.7) base *= .62;
+  if (N.y < -.7 && style != 51.) base *= .62;
 } else if (isRoof) {
   vec2 p = vWall.xy;
   float kind = hash12(vec2(seed, 21.));
@@ -521,9 +538,9 @@ if (style > 39.) {
       face = mix(face, board, fascia * .85);
       gm = o * (1. - h.y) * (1. - bars * near) * (1. - shut);
       f0 = .06; coat = vec3(1.);
-      glint += gm * goods * vec3(1., .86, .66) * uNight * (.62 - .3 * in_.a) * (.5 + .8 * m2) * step(.12, m1);
+      glint += gm * goods * vec3(.9, .95, 1.) * uNight * (1.25 - .5 * in_.a) * (.6 + .8 * m2) * step(.06, m1);
       glint += gm * (goods * .12 + vec3(.05, .042, .03) * (1. - .6 * in_.a)) * uDay;
-      glint += fascia * board * uNight * .45;
+      glint += fascia * board * uNight * .8;
     } else if (type == 2.) {
       // Lobby: double-height glass between stone columns.
       vec2 a = vec2(.45, .08), b = vec2(M - .45, G - .7); vec2 q;

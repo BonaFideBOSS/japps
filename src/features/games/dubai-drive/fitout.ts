@@ -2,10 +2,11 @@
 // canopies, sills, air conditioners, porches and garden walls. Built for one
 // square of the map at a time, only near the camera. The shader paints the
 // same things flat on the wall further away, on the grid of layout.ts.
-import { Boards } from "./boards";
+import { Boards, type Busy, boardColor, type Front, frontOf } from "./boards";
 import type { Packed } from "./format";
 import { Base, Look, rand, zoneOf } from "./layout";
 import {
+  BAND,
   box,
   type Ground,
   hash,
@@ -14,6 +15,7 @@ import {
   type MeshData,
   PLANT,
   PLASTER,
+  SOFFIT,
   TIMBER,
 } from "./mesh";
 import { mast } from "./roofs";
@@ -34,7 +36,6 @@ export interface Fitout {
   glass: MeshData | null;
 }
 
-type Busy = (x: number, z: number) => number;
 type P2 = number[];
 
 /** The hash of the shader, near enough to agree on almost every window. */
@@ -72,7 +73,7 @@ function raised(...a: Parameters<typeof box>) {
 class Fitter {
   mesh = new Mesh();
   glass = new Mesh();
-  private busy: Busy;
+  busy: Busy;
   constructor(busy: Busy) {
     this.busy = busy;
   }
@@ -346,7 +347,61 @@ function balconies(
   });
 }
 
-function pavement(f: Fitter, s: Solid, v: Volume, run: Run) {
+const rgb = (hex: string) => {
+  const c = Number.parseInt(hex.slice(1), 16);
+  return [c >> 16, (c >> 8) & 255, c & 255];
+};
+
+/** One canopy from corner to corner with lamps below and a band of signs. */
+function parade(f: Fitter, s: Solid, run: Run, front: Front, boards: Boards) {
+  const { mesh } = f;
+  const L = run.length;
+  const [y0, y1] = [s.low + front.low, s.low + front.high];
+  const d = front.deep;
+  const tall = y1 - y0;
+  const white = [236, 236, 230, SOFFIT];
+  // The ceiling in short pieces, so that its lamps keep to a grid.
+  const [inner, outer] = [f.strip(run, 0, L, 0), f.strip(run, 0, L, d)];
+  let u = 0;
+  for (let i = 1; i < inner.length; i++) {
+    const [a, b, c, e] = [inner[i - 1], inner[i], outer[i], outer[i - 1]];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    f.face(
+      mesh,
+      [a, b, c, e].map(([x, z]) => [x, y0, z]),
+      [u, 0, u + l, d],
+      white,
+    );
+    f.flat(a, b, c, e, y1, [150, 146, 138, PLASTER], false);
+    u += l;
+  }
+  const units = boards.units(run, s.seed);
+  for (const unit of units) {
+    const tone = [...rgb(boardColor(unit.name, unit.trade)), BAND];
+    const p = f.strip(run, unit.a, unit.b, d);
+    let at = 0;
+    const wide = unit.b - unit.a;
+    for (let i = 1; i < p.length; i++) {
+      const [a, b] = [p[i - 1], p[i]];
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const q = mesh.vertex(a[0], y0, a[1], [at, 0, wide, 0], tone);
+      mesh.vertex(b[0], y0, b[1], [at + l, 0, wide, 0], tone);
+      mesh.vertex(b[0], y1, b[1], [at + l, tall, wide, 0], tone);
+      mesh.vertex(a[0], y1, a[1], [at, tall, wide, 0], tone);
+      mesh.quad(q, q + 1, q + 2, q + 3);
+      at += l;
+    }
+  }
+  const cap = (unit: (typeof units)[0]) => [
+    ...rgb(boardColor(unit.name, unit.trade)),
+    BAND,
+  ];
+  const n = inner.length - 1;
+  f.wall(mesh, inner[0], outer[0], y0, y1, cap(units[0]));
+  f.wall(mesh, outer[n], inner[n], y0, y1, cap(units[units.length - 1]));
+}
+
+function pavement(f: Fitter, s: Solid, v: Volume, run: Run, boards: Boards) {
   const { low, seed } = s;
   const L = run.length;
   const G = v.lift;
@@ -384,6 +439,11 @@ function pavement(f: Fitter, s: Solid, v: Volume, run: Run) {
         top + 0.4,
         stone,
       );
+    }
+    const front = frontOf(s, run, G, f.busy);
+    if (front) {
+      parade(f, s, run, front, boards);
+      return;
     }
     const way = hash(seed, 31);
     if (way < 0.45 && f.clear(run, L / 2, 2.4, 2)) {
@@ -827,7 +887,7 @@ export function fitout(
   const f = new Fitter(busy);
   const wanted = (x: number, z: number) =>
     x >= x0 && x < x0 + PLOT && z >= z0 && z < z0 + PLOT;
-  const boards = new Boards(data);
+  const boards = new Boards(data, null, busy);
   const sold = (run: Run) => boards.on(run).length > 0;
   for (const s of solids(data, ground, wanted, sold)) {
     if (s.style === 0) garden(f, s, ground);
@@ -838,7 +898,7 @@ export function fitout(
       if (v.look >= Look.bands && v.look <= Look.corners && v.to - v.from > 6)
         balconies(f, s, v, v.runs[0], zones);
       for (const run of v.runs[0]) {
-        pavement(f, s, v, run);
+        pavement(f, s, v, run, boards);
         windows(f, s, v, run);
         extras(f, s, v, run);
       }

@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { block, cylinder, merge, type Part } from "./landmarks/kit";
 import { Solid } from "./solid";
-import { lamp } from "./street";
+import { lamp, lampHeads } from "./street";
 
 function pylon() {
   const parts: Part[] = [];
@@ -65,7 +65,7 @@ export function propGeometries(): Record<number, THREE.BufferGeometry> {
 
 /** Slim street lights for the far view, one per type of street_tiles.py. */
 export function lampGeometries() {
-  return [0, 1, 2, 3].map((type) => {
+  return lampHeads.map((_, type) => {
     const solid = new Solid();
     lamp(solid, type, true);
     const data = solid.build();

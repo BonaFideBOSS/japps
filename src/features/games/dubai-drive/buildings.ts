@@ -1,7 +1,7 @@
 // Building shells: walls, parapets, roofs and crowns. The outlines and the
 // division into storeys come from solids.ts.
 import earcut from "earcut";
-import { Boards } from "./boards";
+import { Boards, type Busy } from "./boards";
 import type { Packed } from "./format";
 import { gridOf, Look, lookOf, packFit } from "./layout";
 import {
@@ -365,14 +365,18 @@ function hip(mesh: Mesh, p: number[], y: number, seed: number) {
   mesh.quad(q + 3, q + 2, q + 1, q);
 }
 
-export function buildings(data: Packed, ground: Ground): Shells {
+export function buildings(
+  data: Packed,
+  ground: Ground,
+  busy: Busy = () => 0,
+): Shells {
   const mesh = new Mesh();
   const chunks = Array.from({ length: 16 }, () => new Mesh());
   const domes: number[] = [];
   const minarets: number[] = [];
   mesh.look = PLAIN;
   mesh.fit = PLAIN;
-  const boards = new Boards(data, ground);
+  const boards = new Boards(data, ground, busy);
   const sold = (run: Run) => boards.on(run).length > 0;
   for (const s of solids(data, ground, undefined, sold)) {
     boards.hang(s);
