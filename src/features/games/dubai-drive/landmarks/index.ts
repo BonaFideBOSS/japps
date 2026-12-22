@@ -12,12 +12,14 @@ import { dubaiFrame } from "./dubai-frame";
 import { dubaiMallFront } from "./dubai-mall";
 import { emiratesTower } from "./emirates-towers";
 import { dubaiFountain } from "./fountain";
+import { fountainWalk, WALK } from "./fountain-walk";
 import { jltDeck } from "./jlt-decks";
 import { centre, later, outline, type Point } from "./kit";
 import { museumOfTheFuture } from "./museum";
 import { dubaiOpera } from "./opera";
 import { landmarkSkin } from "./skin";
 import { addressSkyView, oneZaabeel } from "./sky-bridges";
+import { soukBridge } from "./souk-bridge";
 import {
   alYaqoub,
   centuryTower,
@@ -44,6 +46,8 @@ export function buildLandmarks(
     [later(() => burjKhalifaTrim(own)), -22.5, -7.9],
     [later(() => dubaiMallFront(own)), 0, 0],
     [later(() => dubaiFountain()), 178, 180],
+    [later(() => soukBridge(own)), 296, 196],
+    [later(() => fountainWalk(own)), ...WALK],
     [later(() => cityWalkCanopy(own)), -1182, -1127],
     [later(() => arena(own)), -862.8, -720.5],
   ];
