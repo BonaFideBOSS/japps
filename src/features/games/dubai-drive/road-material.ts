@@ -144,7 +144,9 @@ if (drive || kind > 13.5 && kind < 14.5) {
   // From a distance only the lit surface is left to see.
   float away = smoothstep(.02, .5, px);
   float pools = .5 + .5 * cos(s * .196 + x * .05);
-  busy *= mix(.2 + .26 * pools * pools, 1., away);
+  busy *= mix(.2 + .26 * pools * pools, .8, away);
+  // The asphalt drinks the light; painted lines send it back.
+  busy *= mix(.58, 1.1, smoothstep(.12, .4, c.g));
   gGlow = vec3(1., .5, .15) * c * uNight * busy;
 } else {
   vec4 broad = noise4(lp * .06), fine = noise4(lp * 1.1), grit = noise4(lp * 17.);

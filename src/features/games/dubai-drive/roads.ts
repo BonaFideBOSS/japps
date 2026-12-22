@@ -760,6 +760,7 @@ export function lines(
       quay(solid, line, kind, ground, trim);
       continue;
     }
+    if (!looks[kind]) continue;
     const [height, half, look] = looks[kind];
     if (kind === 3) {
       // Conductors sag between pylons.

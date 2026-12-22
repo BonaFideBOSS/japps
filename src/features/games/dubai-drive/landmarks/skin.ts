@@ -62,6 +62,9 @@ if (kind < .5) {
     base *= .94 + .12 * hash12(cell) * near;
   }
   gGlow += colA * vec3(1., .78, .5) * uNight * .16 * exp(-max(p.y, 0.) * .03) * step(abs(N.y), .5);
+  // Paving in the light of lamps and shop windows; roofs higher up stay dark.
+  float pool = smoothstep(.3, .75, noise4(vWorldP.xz * .021).r);
+  gGlow += colA * vec3(1., .8, .58) * uNight * step(.5, N.y) * (.09 + .3 * pool) * smoothstep(26., 12., vWorldP.y);
 } else if (kind < 1.5) {
   float seam = vFace.z > 0. ? max(stripe(p.x / s.x, .02 / s.x, fw.x / s.x), stripe(p.y / s.y, .02 / s.y, fw.y / s.y)) : 0.;
   vec3 n2 = normalize(N + (T * (hash12(cell) - .5) + B * (hash12(cell + 7.) - .5)) * .02 * near);
