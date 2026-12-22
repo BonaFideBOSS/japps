@@ -13,6 +13,7 @@ import {
   paint,
   type Vec,
 } from "./coat";
+import { SEEF_RISE, SHORE_RISE, settle } from "./ground-rise";
 import type { Point } from "./kit";
 
 /** Middle of the lane every few metres, with the free width left and right. */
@@ -47,7 +48,7 @@ function bulbs(m: Model, a: Vec, b: Vec, sag: number) {
     wire,
     3,
   );
-  const n = Math.max(Math.round(l / 0.75), 2);
+  const n = Math.max(Math.round(l / 1), 2);
   for (let i = 1; i < n; i++) {
     const [x, y, z] = at(i / n);
     m.add(new THREE.OctahedronGeometry(0.055).translate(x, y - 0.09, z), BULB);
@@ -169,14 +170,14 @@ export function seefLane() {
               5,
             );
           }
-          for (let s = 0; s < 14; s++) {
-            const v = s / 13;
+          for (let s = 0; s < 9; s++) {
+            const v = s / 8;
             m.bar(
               [
                 [-1.7 + 0.1 * Math.sin(s * 5), 3.5 - 0.5 * v, 0.1 + out * v],
                 [1.7 + 0.1 * Math.cos(s * 7), 3.5 - 0.5 * v, 0.1 + out * v],
               ],
-              0.045,
+              0.06,
               s % 2 ? POLE : WOOD,
               4,
             );
@@ -219,8 +220,8 @@ export function seefLane() {
           );
         // Slack black cables from house to house.
         m.bar(
-          Array.from({ length: 6 }, (_, s): Vec => {
-            const v = s / 5;
+          Array.from({ length: 5 }, (_, s): Vec => {
+            const v = s / 4;
             return [(v - 0.5) * (l / count), 4.35 - 0.8 * v * (1 - v), 0.16];
           }),
           0.022,
@@ -231,7 +232,7 @@ export function seefLane() {
       });
     }
   });
-  return m.build();
+  return settle(m.build(), SEEF_LANE, SEEF_RISE);
 }
 
 /** Slim brown mast with a ribbed lantern drum. */
@@ -383,5 +384,5 @@ export function seefShore() {
       });
     m.fine = false;
   });
-  return m.build();
+  return settle(m.build(), SEEF_SHORE, SHORE_RISE);
 }

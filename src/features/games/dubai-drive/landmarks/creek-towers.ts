@@ -213,9 +213,10 @@ export function roundTower() {
   m.fine = false;
   // Smart police post: a sand cube with dark timber doors. No outline in the
   // map; it stands right of the tower as seen from the lane.
-  m.at(9.6, 0, -3.6, 0.1, () => {
+  m.at(9.6, -0.05, -3.6, 0.1, () => {
     const [w, d, h] = [6.4, 5, 4.1];
-    m.box([0, 0, 0], [w, h, d], paint("#b9a184", 0.6));
+    // The bank falls away behind it.
+    m.box([0, -0.6, 0], [w, h + 0.6, d], paint("#b9a184", 0.6));
     m.box([0, h, 0], [w + 0.16, 0.14, d + 0.16], paint("#8f7a62", 0.4));
     for (const x of [-1.7, 1.5]) {
       m.box([x, 0.1, d / 2 + 0.02], [2.1, 2.9, 0.14], wood);

@@ -49,6 +49,8 @@ SKIP |= {"463ded3d", "92b07fcf"}
 SKIP |= {"04ae3fe8", "07f22c2a", "bba22ab0", "24e95a05", "d742bf7c", "4ff3ab9d", "8d7699f1", "249d232a", "93848c57", "798a9767",
          "9f4ce0bf", "7123a981", "2654eae8", "dadeb511", "06b487ac", "8b424167", "aab9a21c", "97a9f003"}
 SKIP |= {"e4afaf84"}  # Naif Market, see landmarks/old-fronts.ts
+# Houses on the lanes of the Gold Souk (first two) and of Al Seef: a garden wall round them would block the shops.
+OPEN_PLOT = {"e0866902", "16c01032", "c6400805", "3c420999", "d18d59ae"}
 ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
 MALL, KHALIFA = "6616dedf", "289645fe"
 # Low glass pavilions with silver louvres around the foot of the Burj Khalifa.

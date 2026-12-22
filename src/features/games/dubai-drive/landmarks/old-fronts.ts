@@ -11,6 +11,7 @@ import {
   paved,
   weave,
 } from "./coat";
+import { NAIF_RISE, settle } from "./ground-rise";
 import { panel } from "./jlt-kit";
 import type { Point } from "./kit";
 import { type Board, boardMesh, TRADES } from "./market-signs";
@@ -176,7 +177,7 @@ export function naifMarket() {
   });
   const group = m.build();
   group.add(boardMesh(boards));
-  return group;
+  return settle(group, NAIF_AT, NAIF_RISE);
 }
 
 /** Ends of the two street fronts, left to right as seen from the street. */
