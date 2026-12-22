@@ -7,6 +7,7 @@ import { almasTower } from "./almas";
 import { atlantis } from "./atlantis";
 import { atlantisRoyal } from "./atlantis-royal";
 import { beachHotel } from "./beach-hotel";
+import { BLUEWATERS, bluewatersFunnels } from "./bluewaters";
 import { burjAlArab } from "./burj-al-arab";
 import { cayanTower } from "./cayan";
 import { bankOnTheCreek, creekClubhouse } from "./creek";
@@ -72,6 +73,7 @@ export function coastLandmarks(
   add("Jumeirah Mosque", "61287b48", jumeirahMosque);
   add("Cayan Tower", "3a897338", cayanTower);
   add("Ain Dubai", "1951ad83", ainDubai);
+  put("Bluewaters funnels", bluewatersFunnels, ...BLUEWATERS);
   add("Etihad Museum", "dca58bd8", etihadMuseum);
   put("Atlantis The Royal", atlantisRoyal, -14781, 6516);
   put("Infinity Bridge", infinityBridge, 2053, -8650);

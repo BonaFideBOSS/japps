@@ -9,6 +9,7 @@ import {
   rect,
   type Vec,
 } from "./coat";
+import { name } from "./jlt-kit";
 import { longAxis, type Point } from "./kit";
 
 /**
@@ -17,8 +18,8 @@ import { longAxis, type Point } from "./kit";
  */
 export function ainDubai(ring: Point[]) {
   const m = new Model(1500);
-  const R = 121;
-  const hub = 126;
+  const R = 117;
+  const hub = 130;
   const white = paint("#f2f3f1", 0.16);
   const steel = metal("#e4e8ea", 0.12);
   const blue = lamp("#7fb6ff", 0.55);
@@ -160,13 +161,81 @@ export function ainDubai(ring: Point[]) {
     });
     m.bar([on(a, R + 0.8, 0), on(a, R + 3.4, 0)], 0.9, white, 6);
   }
-  // Boarding hall below the wheel.
-  m.solid(rect(78, 34), 0, 9, glass, white);
-  m.solid(rect(84, 40), 9, 10.4, white, white);
-  m.plate({ y: 9, p: rect(84, 40) }, white);
-  m.solid(rect(44, 20), 10.4, 14, glass, white);
-  const group = m.build();
+  // The wheel turns through a sloping white block. On it two pods hang over
+  // both sides of the rim and hold the drives; sizes are estimated.
   const [ax, az] = longAxis(ring);
+  const south = az > 0 ? 1 : -1;
+  const clad = facade("#eceeed", "#c9cdcd", {
+    pane: 40,
+    storey: 1.5,
+    band: 0.94,
+    pier: 0,
+    depth: 0.05,
+  });
+  const slab = (w: number, d: number, z = 0): Point[] =>
+    rect(w, d).map(([x, v]): Point => [x, v + z]);
+  m.tower(
+    [
+      { y: -2, p: slab(96, 62) },
+      { y: 1.1, p: slab(94, 60) },
+    ],
+    paint("#d9d9d6", 0.3),
+    paint("#c4c3be", 0.2),
+  );
+  m.tower(
+    [
+      { y: 1.1, p: slab(66, 46) },
+      { y: 5, p: slab(56, 38) },
+    ],
+    clad,
+    paint("#d4d5d3", 0.25),
+  );
+  for (const s of [-1, 1]) {
+    // Foot, underside leaning outwards, then the pod itself.
+    m.tower(
+      [
+        { y: 4.6, p: slab(34, 7.4, s * 12.6) },
+        { y: 9.4, p: slab(34, 7, s * 12) },
+        { y: 11.6, p: slab(38, 13.4, s * 14.5) },
+        { y: 21, p: slab(38, 13, s * 14.3) },
+      ],
+      clad,
+      paint("#c9cccb", 0.3),
+    );
+    m.solid(
+      slab(37, 0.4, s * 7.7),
+      12,
+      20.4,
+      facade("#e8eced", "#5a8ba3", {
+        pane: 3.1,
+        storey: 4.2,
+        band: 0.12,
+        pier: 0.06,
+        depth: 0.1,
+      }),
+      white,
+    );
+    // Drive units reach over the pods to the rim.
+    for (const x of [-13, -4.5, 4.5, 13]) {
+      m.box([x, 21, s * 13], [3.4, 1.3, 9], paint("#5b6064", 0.2));
+      m.bar(
+        [
+          [x, 21.8, s * 9.5],
+          [x, 23.4, s * 6.6],
+        ],
+        0.45,
+        paint("#3d4246", 0.2),
+        6,
+      );
+    }
+  }
+  m.box([south * 47.6, 1.1, 0], [0.5, 1, 31], white);
+  const group = m.build();
+  group.add(
+    name("AIN DUBAI", 26, "#ffffff", [
+      [[south * 47.9, 3.3, 0], (south * Math.PI) / 2],
+    ]),
+  );
   group.rotation.y = Math.atan2(-az, ax);
   return group;
 }

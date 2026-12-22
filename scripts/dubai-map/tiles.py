@@ -43,6 +43,9 @@ SKIP |= {"f5dd550a", "a25771d1", "c9537f4d", "d0f03cfd", "61287b48", "dca58bd8",
 # Towers of Jumeirah Lakes Towers, see landmarks/jlt-towers.ts.
 SKIP |= {"2f39e2ce", "190e7566", "fca8ea71", "46b8c21a", "56ebe2f4", "13b66e3c", "0643a32e", "b241a863", "54ba7181", "e14d28ec",
          "d78f2b6d"}  # and the McDonald's in front of Cluster M
+# Lattice funnels on Bluewaters, see landmarks/bluewaters.ts.
+SKIP |= {"6b777b0c", "064a7e82", "38b06745", "e7d0e205", "e74f46f2", "657483df", "b54acf2a", "2232cc3d", "2d0ca389", "446dbde2",
+         "eb8094a0", "b989e529", "a687e389", "ff837a5d", "9b270b92"}
 ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
 MALL, KHALIFA = "6616dedf", "289645fe"
 # Low glass pavilions with silver louvres around the foot of the Burj Khalifa.
@@ -50,7 +53,9 @@ PAVILIONS = {"df711e1a", "c2773c31", "41f9e4a2"}
 FIX_HEIGHT = {"70745246": 4.0,  # Dubai Creek Tower: only the foundation exists
               # Podiums of Jumeirah Beach Residence, guessed as tall as their towers.
               "ac85ae70": 21.0, "dfc4f470": 21.0, "19a10199": 21.0, "1963aae7": 21.0, "a6be8f59": 21.0, "f2b1bd8c": 21.0,
-              "fe76e4de": 13.0}  # low shopping arcade beside Atlantis, an estimate
+              "fe76e4de": 13.0,  # low shopping arcade beside Atlantis, an estimate
+              # Two-storey shops on Bluewaters, lower than the lattice funnels over them; heights by eye.
+              "389cbc3a": 10.5, "d395d603": 11.5, "d13ec0cd": 11.5, "fc148038": 11.0}
 ATLANTIS, THE_LINK = "f5dd550a", "247d4d94"
 STYLE = dict(villa=0, apartment=1, glass=2, industrial=3, mosque=4, commercial=5, canopy=6, deck=7, rock=8,
              metal=9, civic=10, greenhouse=11, gold=12, khalifa=13, louvre=14, mall=15)
