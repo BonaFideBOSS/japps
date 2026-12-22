@@ -1208,7 +1208,7 @@ function shelter(s: Solid, long: number) {
       [0.87, 0.125],
     ]) {
       round(t, r + 0.045, [214, 214, 210, METAL], 0.012);
-      round(t, r, [26, 34, 38, METAL], 0.02);
+      round(t, r, [98, 116, 120, METAL], 0.02);
     }
     const [z, y] = arc(0.11, wide / 2);
     const r = 0.36;
