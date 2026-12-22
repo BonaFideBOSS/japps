@@ -7,6 +7,7 @@ import { almasTower } from "./almas";
 import { atlantis } from "./atlantis";
 import { atlantisRoyal } from "./atlantis-royal";
 import { beachHotel } from "./beach-hotel";
+import { beachPavilions, THE_BEACH } from "./beach-pavilions";
 import { BLUEWATERS, bluewatersFunnels } from "./bluewaters";
 import { burjAlArab } from "./burj-al-arab";
 import { cayanTower } from "./cayan";
@@ -36,8 +37,10 @@ import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
 import { hdsCentre, iconTower } from "./jlt-towers";
 import { jumeirahMosque } from "./jumeirah-mosque";
 import { karamaBlocks, karamaRows } from "./karama";
+import { JW_MARRIOTT, jwMarriott } from "./jw-marriott";
 import { centre, later, outline, type Point } from "./kit";
 import { GATE, marinaGate } from "./marina-gate";
+import { MARINA_MALL, marinaMall, PIER_7, pierSeven } from "./marina-mall";
 import {
   damacHeights,
   eliteResidence,
@@ -100,7 +103,11 @@ export function coastLandmarks(
   put("Mövenpick bridge", movenpickBridge, ...MOVENPICK);
   put("The Bridge", theBridge, ...THE_BRIDGE);
   put("Screen footbridge", screenBridge, ...SCREEN_BRIDGE);
+  put("The Beach", beachPavilions, ...THE_BEACH);
   put("Marina Gate frames", marinaGate, ...GATE);
+  put("Pier 7", pierSeven, ...PIER_7);
+  put("Dubai Marina Mall", marinaMall, ...MARINA_MALL);
+  put("JW Marriott Marina", jwMarriott, ...JW_MARRIOTT);
   add("Etihad Museum", "dca58bd8", etihadMuseum);
   put("Atlantis The Royal", atlantisRoyal, -14781, 6516);
   put("Infinity Bridge", infinityBridge, 2053, -8650);
@@ -112,21 +119,29 @@ export function coastLandmarks(
   add("23 Marina", "78c98e6d", marina23);
   add("Ocean Heights", "00a17979", oceanHeights);
   add("Damac Heights", "a13b5a2e", damacHeights);
-  add("Grosvenor House", "b91768c1", (ring) =>
-    grosvenorHouse(ring, [
+  const grosvenor = (name: string, id: string, shaft: Point[], wing: number) =>
+    add(name, id, (ring) => grosvenorHouse(ring, shaft, wing));
+  grosvenor(
+    "Grosvenor House",
+    "b91768c1",
+    [
       [4, -17],
       [26, 2],
       [7, 25],
       [-15, 6],
-    ]),
+    ],
+    6,
   );
-  add("Grosvenor House East", "dcff1f35", (ring) =>
-    grosvenorHouse(ring, [
+  grosvenor(
+    "Grosvenor House East",
+    "dcff1f35",
+    [
       [3, -6],
       [29, 17],
       [10, 38],
       [-16, 15],
-    ]),
+    ],
+    14,
   );
   add("Almas Tower", "c1421988", almasTower);
   add("McDonald's JLT", "d78f2b6d", mcDonalds);

@@ -57,6 +57,8 @@ SKIP |= {"759b2734", "f46cd3e9", "e35bab26", "635e88c5", "76b5a222"}
 SKIP |= {"21bf12b4"}  # Coca-Cola Arena, see landmarks/arena.ts
 # The towers round their northern lake, see landmarks/jlt-lake*.ts.
 SKIP |= {"6a5d01f6", "0cdaf599", "545334c9", "cb81398e", "81aeb4de", "49c58592"}
+# Pier 7, Dubai Marina Mall and the two blocks of the JW Marriott beside it, see landmarks/marina-mall.ts and jw-marriott.ts.
+SKIP |= {"e82cff37", "7e2278bc", "5ae7731f", "1b311487"}
 ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
 MALL, KHALIFA = "6616dedf", "289645fe"
 # Low glass pavilions with silver louvres around the foot of the Burj Khalifa.
