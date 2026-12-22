@@ -3,8 +3,10 @@ import * as THREE from "three";
 import { DECK, decks } from "../decks";
 import { addressDowntown } from "./address-downtown";
 import { alWaslDome } from "./al-wasl";
+import { arena } from "./arena";
 import { burjKhalifaTrim } from "./burj-khalifa";
 import { marriottMarquis, theOpus } from "./business-bay";
+import { cityWalkCanopy } from "./city-walk";
 import { coastLandmarks } from "./coast";
 import { dubaiFrame } from "./dubai-frame";
 import { dubaiMallFront } from "./dubai-mall";
@@ -42,6 +44,8 @@ export function buildLandmarks(
     [later(() => burjKhalifaTrim(own)), -22.5, -7.9],
     [later(() => dubaiMallFront(own)), 0, 0],
     [later(() => dubaiFountain()), 178, 180],
+    [later(() => cityWalkCanopy(own)), -1182, -1127],
+    [later(() => arena(own)), -862.8, -720.5],
   ];
   const add = (id: string, build: (ring: Point[]) => THREE.Group) => {
     const footprint = footprints[id];
