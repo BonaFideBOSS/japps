@@ -14,9 +14,11 @@ import {
 import {
   boxy,
   DEEP,
+  entrance,
   Faces,
   facing,
   finish,
+  name,
   panel,
   side,
   wall,
@@ -164,7 +166,14 @@ export function blackBoxes(ring: Point[]) {
     black,
     coal,
   );
-  return finish(m, turn);
+  side(m, Math.PI, -back, () => entrance(m, 12, 6.4, black));
+  return finish(
+    m,
+    turn,
+    name("JUMEIRAH BUSINESS CENTRE 1", 11.6, "#e8ebec", [
+      [[0, 7.2, back - 0.68], Math.PI],
+    ]),
+  );
 }
 
 /** Concorde Tower: a tall glass blade between two lower wings of balconies. */
@@ -344,5 +353,10 @@ export function concorde(ring: Point[]) {
     m.plate({ y: top - 0.02, p: brim }, under);
     m.solid(grow(plan, 0.7), top + 1, top + 4, blue, roofing);
   }
-  return finish(m, turn);
+  side(m, Math.PI, -back, () => entrance(m, 9.4, 6.2, white));
+  return finish(
+    m,
+    turn,
+    name("CONCORDE TOWER", 8.6, "#4b5a64", [[[0, 7, back - 0.68], Math.PI]]),
+  );
 }

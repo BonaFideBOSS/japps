@@ -1,7 +1,7 @@
 // Building blocks shared by the towers of Jumeirah Lakes Towers. Every tower is
 // modelled as seen from its front: x to the right, y up, z towards the viewer.
 import * as THREE from "three";
-import type { Finish, Model, Vec } from "./coat";
+import { type Finish, facade, lamp, type Model, metal, type Vec } from "./coat";
 import { lettering } from "./dubai-mall";
 import { mergeGeometries, type Point } from "./kit";
 
@@ -271,6 +271,68 @@ export function name(
   lod.addLevel(new THREE.Mesh(words, mesh.material), 0);
   lod.addLevel(new THREE.Object3D(), 1200);
   return lod;
+}
+
+/**
+ * A glass lobby under a flat canopy in the wall at z = 0, with double doors.
+ * Where a tower's real doors are is not known: these face the way in.
+ */
+export function entrance(
+  m: Model,
+  wide: number,
+  high: number,
+  frame: Finish,
+  reach = 3.6,
+) {
+  const half = wide / 2;
+  const steel = metal("#8d9498");
+  panel(
+    m,
+    -half,
+    half,
+    0,
+    high,
+    0.12,
+    facade("#2a2f31", "#5d6a68", {
+      pane: 1.6,
+      storey: high / 2,
+      band: 0.04,
+      pier: 0.05,
+      depth: 0.12,
+    }),
+  );
+  const f = new Faces();
+  const box = (x0: number, x1: number, y0: number, y1: number, z: number) =>
+    plank(
+      f,
+      [
+        [x0, y0],
+        [x1, y0],
+        [x1, y1],
+        [x0, y1],
+      ],
+      0,
+      z,
+    );
+  for (const s of [-1, 1])
+    box(s * half - 0.35, s * half + 0.35, DEEP, high, 0.6);
+  box(-half - 0.35, half + 0.35, high, high + 1.5, 0.6);
+  f.slab(boxy(-half - 0.8, half + 0.8, reach), high - 0.1, high + 0.35, true);
+  f.into(m, frame);
+  // Low step before the doors and a warm strip under the canopy.
+  m.box([0, DEEP, 0.9], [wide + 1, 0.12 - DEEP, 1.8], frame);
+  m.box(
+    [0, high - 0.16, reach - 0.9],
+    [wide - 0.6, 0.06, 0.25],
+    lamp("#ffdfae", 0.9),
+  );
+  panel(m, -1.5, 1.5, 0.12, 2.7, 0.2, lamp("#a99570", 0.35));
+  m.fine = true;
+  for (const x of [-1.5, 0, 1.5]) box(x - 0.06, x + 0.06, 0.12, 2.76, 0.3);
+  box(-1.56, 1.56, 2.7, 2.84, 0.3);
+  for (const x of [-0.24, 0.24]) box(x - 0.025, x + 0.025, 0.8, 1.7, 0.36);
+  f.into(m, steel);
+  m.fine = false;
 }
 
 /** The finished model turned to its place, with its names. */
