@@ -222,6 +222,7 @@ function string(solid: Solid, a: THREE.Vector3, b: THREE.Vector3, gap: number) {
 /** Paved promenade, its railing and pattern-cut lamp columns. */
 function promenade(
   solid: Solid,
+  tall: Solid,
   pairs: [Point, Point][],
   lamps: [number, number],
 ) {
@@ -277,21 +278,12 @@ function promenade(
   points.forEach((_, i) => {
     const p = inland(i, 0.35);
     solid.finish(RAIL);
-    solid.wall(circle(0.05, 6, p.x, p.z), p.y, p.y + 1.14, 0);
-    solid.wall(
-      circle(0.03, 6, p.x, p.z),
-      p.y + 1.14,
-      p.y + 1.2,
-      0,
-      circle(0.075, 6, p.x, p.z),
+    solid.wall(circle(0.05, 4, p.x, p.z), p.y, p.y + 1.16, 0);
+    const [neck, belly, tip] = [0.03, 0.08, 0.02].map((r) =>
+      circle(r, 5, p.x, p.z),
     );
-    solid.wall(
-      circle(0.075, 6, p.x, p.z),
-      p.y + 1.2,
-      p.y + 1.3,
-      0,
-      circle(0.02, 6, p.x, p.z),
-    );
+    solid.wall(neck, p.y + 1.14, p.y + 1.22, 0, belly);
+    solid.wall(belly, p.y + 1.22, p.y + 1.31, 0, tip);
     if (i + 1 === points.length) return;
     const q = inland(i + 1, 0.35);
     const up = (v: THREE.Vector3, y: number) => v.clone().setY(v.y + y);
@@ -316,16 +308,16 @@ function promenade(
     const p = inland(i, 3.4);
     const t = flow(i);
     const turn = Math.atan2(t.z, t.x);
-    solid.finish(COPING).box(1.1, 0.12, 0.7, p.x, p.y, p.z, turn);
-    solid.finish(POST);
+    tall.finish(COPING).box(1.1, 0.12, 0.7, p.x, p.y, p.z, turn);
+    tall.finish(POST);
     for (const s of [-0.36, 0.36])
-      solid.box(0.13, HEAD, 0.13, p.x + t.x * s, p.y, p.z + t.z * s, turn);
-    solid
+      tall.box(0.13, HEAD, 0.13, p.x + t.x * s, p.y, p.z + t.z * s, turn);
+    tall
       .box(1, 0.1, 1, p.x, p.y + 3.5, p.z, turn)
       .box(1, 0.1, 1, p.x, p.y + 7, p.z, turn);
-    solid.finish(PIERCED).box(0.92, 3.4, 0.92, p.x, p.y + 3.6, p.z, turn);
-    solid.finish(BULB).box(0.8, 0.62, 0.8, p.x, p.y + HEAD - 0.1, p.z, turn);
-    solid.finish(POST).box(1, 0.08, 1, p.x, p.y + HEAD + 0.52, p.z, turn);
+    tall.finish(PIERCED).box(0.92, 3.4, 0.92, p.x, p.y + 3.6, p.z, turn);
+    tall.finish(BULB).box(0.8, 0.62, 0.8, p.x, p.y + HEAD - 0.1, p.z, turn);
+    tall.finish(POST).box(1, 0.08, 1, p.x, p.y + HEAD + 0.52, p.z, turn);
     const tip = new THREE.Vector3(p.x, p.y + HEAD + 0.3, p.z);
     if (last) string(solid, last, tip, 1.1);
     last = tip;
@@ -436,29 +428,35 @@ function lanterns(solid: Solid, a: Point, b: Point, inland: Point) {
  * lamps. Spacing and sizes by eye; the plan follows the mapped shore.
  */
 export function fountainWalk(skin: THREE.Material) {
-  const solid = new Solid();
-  promenade(solid, MALL, [0.03, 0.76]);
-  promenade(solid, PLAZA, [0.24, 0.97]);
+  const [solid, tall] = [new Solid(), new Solid()];
+  promenade(solid, tall, MALL, [0.03, 0.76]);
+  promenade(solid, tall, PLAZA, [0.24, 0.97]);
   for (const [a, b, inland] of SOUK) {
-    lanterns(solid, a, b, inland);
+    lanterns(tall, a, b, inland);
     iron(solid, a, b, inland);
   }
-  return stand(solid, skin, WALK);
+  return stand(solid, tall, skin, WALK);
 }
 
 /** The same promenade further west, below the Burj Khalifa. */
 export function fountainBank(skin: THREE.Material) {
-  const solid = new Solid();
-  promenade(solid, BANK, [0.04, 0.96]);
-  return stand(solid, skin, BANKS);
+  const [solid, tall] = [new Solid(), new Solid()];
+  promenade(solid, tall, BANK, [0.04, 0.96]);
+  return stand(solid, tall, skin, BANKS);
 }
 
-/** Points above are counted from the tower; the model stands by the lake. */
-function stand(solid: Solid, skin: THREE.Material, [x, z]: Point) {
-  const mesh = solid.build(skin);
-  mesh.geometry.translate(-x, -ground(x, z), -z);
+/**
+ * Points above are counted from the tower; the model stands by the lake. Paving
+ * and railings take shadows but cast none, which keeps the shadow map cheap.
+ */
+function stand(solid: Solid, tall: Solid, skin: THREE.Material, [x, z]: Point) {
+  const low = solid.build(skin);
+  low.userData.ghost = true;
+  low.receiveShadow = true;
   const group = new THREE.Group();
-  group.add(mesh);
+  group.add(low, tall.build(skin));
+  for (const mesh of [low, group.children[1] as THREE.Mesh])
+    mesh.geometry.translate(-x, -ground(x, z), -z);
   return group;
 }
 
