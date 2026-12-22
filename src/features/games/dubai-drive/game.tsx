@@ -44,6 +44,10 @@ export function DubaiDrive() {
   const [place, setPlace] = useState("burj-khalifa");
   const [time, setTime] = useState<TimeOfDay>("day");
   const [labels, setLabels] = useState(true);
+  const wanted = useRef<{ time: TimeOfDay; labels: boolean; pose?: Pose }>({
+    time: "day",
+    labels: true,
+  });
 
   useEffect(() => {
     let live = true;
@@ -83,7 +87,16 @@ export function DubaiDrive() {
           saved = view;
         },
       );
+      if (!live) {
+        created.dispose();
+        return;
+      }
       world.current = created;
+      // Choices made while the city was still being prepared.
+      const { time, labels, pose: chosen } = wanted.current;
+      if (time !== "day") created.setTime(time);
+      created.setLabels(labels);
+      if (chosen) created.controls.goTo(chosen, true);
     }
     start().catch((reason: unknown) => {
       if (!live) return;
@@ -102,6 +115,7 @@ export function DubaiDrive() {
   }, []);
 
   function flyTo(pose: Pose) {
+    wanted.current.pose = pose;
     world.current?.controls.goTo(pose, reducedMotion());
     canvas.current?.focus({ preventScroll: true });
   }
@@ -152,6 +166,7 @@ export function DubaiDrive() {
               value={time}
               onValueChange={(value) => {
                 setTime(value as TimeOfDay);
+                wanted.current.time = value as TimeOfDay;
                 world.current?.setTime(value as TimeOfDay);
               }}
             >
@@ -172,6 +187,7 @@ export function DubaiDrive() {
               checked={labels}
               onCheckedChange={(on) => {
                 setLabels(on);
+                wanted.current.labels = on;
                 world.current?.setLabels(on);
               }}
             />

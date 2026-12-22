@@ -1,5 +1,6 @@
 // Ground, roads, water and sky. Buildings live in facade.ts.
 import * as THREE from "three";
+import { mirror } from "./facade";
 import { noise, patch, shared, sky, uniformsHead } from "./shaders";
 
 export { buildingMaterial, skylineMaterial } from "./facade";
@@ -87,11 +88,15 @@ diffuseColor.rgb = c;`,
 const water = /* glsl */ `
 uniform highp sampler2D uWaves;
 // Three wave trains; mip-maps flatten each before it could shimmer.
-vec3 waves(vec2 p, float t) {
-  vec2 a = texture2D(uWaves, p * .0041 + vec2(t * .0021, t * .0013)).rg;
-  vec2 b = texture2D(uWaves, p.yx * .0173 + vec2(-t * .0061, t * .0043)).rg;
-  vec2 c = texture2D(uWaves, p * .083 + vec2(t * .021, -t * .017)).rg;
-  vec2 w = (a - .502) * .2 + (b - .502) * .2 + (c - .502) * .24;
+vec3 waves(vec2 p, float t, float dist) {
+  vec2 q = mat2(.82, .57, -.57, .82) * p, r = mat2(.36, -.93, .93, .36) * p;
+  vec2 a = texture2D(uWaves, p * .0037 + vec2(t * .0021, t * .0013)).rg;
+  vec2 b = texture2D(uWaves, q * .0191 + vec2(-t * .0061, t * .0043)).rg;
+  vec2 c = texture2D(uWaves, r * .087 + vec2(t * .021, -t * .017)).rg;
+  // Gusts roughen patches; far out only a gentle swell remains visible.
+  float gust = .55 + .9 * noise4(p * .0061 + t * .01).r;
+  vec2 w = (a - .502) * .17 * smoothstep(5000., 900., dist) + ((b - .502) * .2 * smoothstep(2200., 250., dist) + (c - .502) * .24 * smoothstep(420., 60., dist)) * gust;
+  w += (noise4(p * .19 + t * .3).rg - .5) * .1 * smoothstep(3000., 400., dist);
   return normalize(vec3(w.x, 1., w.y));
 }
 vec3 seaColor(vec3 photo, float deep) {
@@ -153,10 +158,14 @@ varying vec4 vGround; varying vec3 vWorldP;
 uniform sampler2D uPhoto, uShore, uPaint;
 uniform float uWet, uHasPaint;
 float wet = 0.; vec3 waveN = vec3(0., 1., 0.); vec2 bump = vec2(0.);
-${water}`,
+${water}${mirror}`,
     color: /* glsl */ `
 vec3 photo = pow(texture2D(uPhoto, vGround.xy).rgb, vec3(2.2));
 photo = mix(vec3(dot(photo, vec3(.33))) * vec3(1.02, 1., .97), photo, .82) * .95;
+// Shadows caught by the satellite would darken the street a second time.
+float light_ = dot(photo, vec3(.33));
+float leafy = smoothstep(.0, .02, photo.g - photo.r);
+photo = mix(photo * max(1., .2 / max(light_, .02)), photo, max(leafy, smoothstep(.0, .03, photo.b - photo.r) * uWet * .5));
 float dist = length(vWorldP - cameraPosition);
 vec2 gp = vWorldP.xz;
 float px = max(fwidth(gp.x), fwidth(gp.y));
@@ -175,7 +184,7 @@ vec4 paint = uHasPaint > .5 ? texture2D(uPaint, vGround.zw) : vec4(0.);
 vec3 tint = pow(paint.rgb / max(paint.a, .001), vec3(2.2));
 float green = smoothstep(.0, .05, tint.g - max(tint.r, tint.b)) * paint.a;
 float pool = smoothstep(.08, .2, tint.b - tint.r) * smoothstep(.95, .99, paint.a);
-float blades = mix(.5, noise4(gp * vec2(31., 23.)).r * .65 + g3.g * .35, near);
+float blades = mix(.5, noise4(gp * vec2(31., 23.)).r * .4 + noise4(gp * vec2(83., 97.)).g * .4 + g3.g * .2, near);
 vec3 lawn = mix(vec3(.5, .56, .42), vec3(1.25, 1.06, .85), clamp(g2.g * .45 + blades * .75 - .1, 0., 1.)) * (.8 + .4 * g0.r);
 // Paving stones where the map has pavements and squares.
 float stone = smoothstep(.55, .72, paint.a) * (1. - green) * (1. - pool) * smoothstep(.06, .02, abs(tint.r - tint.b - .13)) * near;
@@ -189,16 +198,24 @@ land *= 1. - .35 * smoothstep(-4., 0., shore);
 float deep = smoothstep(4., 38., shore);
 // The lake below the Burj Khalifa has a painted turquoise floor.
 float lagoon = 1. - smoothstep(330., 420., distance(gp, vec2(170., 170.)));
-vec3 sea = mix(seaColor(photo, deep), mix(vec3(.05, .33, .36), vec3(.03, .25, .31), g0.r), lagoon);
+vec3 sea = mix(seaColor(photo, deep), mix(vec3(.035, .27, .3), vec3(.02, .2, .255), g0.r), lagoon);
 float t = uTime;
-if ((wet > 0. || pool > 0.) && dist < 9000.) waveN = waves(gp * (1. + pool), t);
+if ((wet > 0. || pool > 0.) && dist < 9000.) waveN = waves(gp * (1. + pool), t, dist);
 // Thin lapping edges, not blobs.
 float lap = sin(shore * 1.7 - t * .9 + g0.r * 9.);
+sea *= mix(.86 + .28 * noise4(gp * .0043 + 3.).g, 1., lagoon);
 float foam = smoothstep(2.6, .2, shore) * smoothstep(.35, .95, lap) * smoothstep(.35, .6, g2.r * .6 + g1.b * .4) * near;
 sea = mix(sea, vec3(.55), foam * .45 * (1. - lagoon));
 vec3 V = normalize(vWorldP - cameraPosition);
 gGlow = wet * seaLight(sea, V, waveN, dist);
-gGlow += (1. - wet) * land * vec3(1., .72, .45) * uNight * .3 * (1. - pool);
+if (lagoon * wet > 0.) {
+  // Still water between towers mirrors them, not the open sky.
+  vec3 R = reflect(V, normalize(vec3(waveN.x * .6, 1., waveN.z * .6)));
+  float fres = .02 + .8 * pow(1. - max(-V.y, 0.), 5.);
+  vec3 calm = sea * (.4 + .5 * max(uSun.y, 0.)) * uDay + fres * cityMirror(vec3(R.x, abs(R.y) + .01, R.z), vWorldP);
+  gGlow = mix(gGlow, calm + sea * uNight * .12, lagoon * wet);
+}
+gGlow += (1. - wet) * land * vec3(1., .72, .45) * uNight * .13 * (1. - pool);
 vec3 basin = mix(vec3(.02, .22, .27), vec3(.07, .4, .43), g1.r * .4 + waveN.x * 1.6 + .3);
 gGlow += (1. - wet) * pool * seaLight(basin, V, waveN, dist);
 wet = max(wet, pool);

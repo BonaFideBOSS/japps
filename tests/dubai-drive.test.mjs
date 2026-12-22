@@ -203,7 +203,7 @@ test("search finds landmarks, streets and districts where they are", () => {
 test("distant boxes line up with the detailed footprints", () => {
   // Same rotation as the skyline shader: local x points along (cos, sin).
   const shader = readFileSync(
-    new URL("../src/features/games/dubai-drive/materials.ts", import.meta.url),
+    new URL("../src/features/games/dubai-drive/facade.ts", import.meta.url),
     "utf8",
   );
   assert.match(
@@ -251,4 +251,79 @@ test("distant boxes line up with the detailed footprints", () => {
   }
   assert.ok(checked >= 5, `${checked} long buildings`);
   assert.ok(right * 2 < mirrored, `${right} m against ${mirrored} m`);
+});
+
+test("every building left out of the tiles has a hand-made model", () => {
+  const models = readFileSync(
+    new URL("../src/features/games/dubai-drive/models.ts", import.meta.url),
+    "utf8",
+  );
+  // Placed by surveyed position instead of by footprint.
+  const placed = {
+    aac5be58: "burjAlArab()",
+    f3414b26: "burjAlArab()", // its Skyview Bar
+    ac3089e7: "museumOfTheFuture()",
+    f81e9382: "alWaslDome()",
+  };
+  for (const id of Object.keys(map.footprints))
+    assert.ok(models.includes(placed[id] ?? `"${id}"`), `${id} is missing`);
+});
+
+test("walls face outwards and plants keep off roads and buildings", () => {
+  const { buildings, points } = downtown.built;
+  const [normal] = buildings.extra.normal;
+  const { position, index } = buildings;
+  let agree = 0;
+  for (let i = 0; i < index.length; i += 3) {
+    const [a, b, c] = index.subarray(i, i + 3);
+    const e = (p, q) =>
+      [0, 1, 2].map((k) => position[q * 3 + k] - position[p * 3 + k]);
+    const [u, v] = [e(a, b), e(a, c)];
+    const face = [
+      u[1] * v[2] - u[2] * v[1],
+      u[2] * v[0] - u[0] * v[2],
+      u[0] * v[1] - u[1] * v[0],
+    ];
+    const dot = face.reduce((s, f, k) => s + f * normal[a * 4 + k], 0);
+    if (dot >= -1e-3) agree++;
+  }
+  assert.ok(agree / (index.length / 3) > 0.999, "lighting matches the faces");
+
+  const { arrays } = downtown.packed;
+  const xy = decodeLines(arrays.r_xy, arrays.r_n, 0.1);
+  const lines = [];
+  let at = 0;
+  arrays.r_n.forEach((n, k) => {
+    // Driveable streets on the ground.
+    if (arrays.r_a[k * 6] <= 5 && !arrays.r_z[at])
+      for (let i = at + 1; i < at + n; i++)
+        lines.push([
+          ...xy.subarray(i * 2 - 2, i * 2 + 2),
+          arrays.r_a[k * 6 + 2] / 16,
+        ]);
+    at += n;
+  });
+  const palms = points[1];
+  let onRoad = 0;
+  let checked = 0;
+  for (let p = 0; p < palms.length; p += 5 * 7) {
+    const [x, z] = [palms[p], palms[p + 2]];
+    checked++;
+    if (
+      lines.some(([ax, az, bx, bz, half]) => {
+        const l = (bx - ax) ** 2 + (bz - az) ** 2 || 1;
+        const t = Math.min(
+          Math.max(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / l, 0),
+          1,
+        );
+        return (
+          Math.hypot(ax + (bx - ax) * t - x, az + (bz - az) * t - z) <
+          half - 0.5
+        );
+      })
+    )
+      onRoad++;
+  }
+  assert.ok(checked > 50, `${checked} palms`);
+  assert.ok(onRoad / checked < 0.01, `${onRoad} of ${checked} on a road`);
 });

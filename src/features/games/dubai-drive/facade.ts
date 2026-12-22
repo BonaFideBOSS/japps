@@ -16,7 +16,8 @@ vec3 cityMirror(vec3 R, vec3 P) {
   tower *= (.45 + .5 * hash12(vec2(k, 11.))) * uDay;
   // Looking down, glass shows the streets and roofs below.
   vec2 g = P.xz + R.xz * min(max(P.y, 0.) / max(-R.y, .05), 1500.);
-  vec3 floor_ = mix(vec3(.1, .1, .1), vec3(.42, .38, .32), step(.45, hash12(floor(g / 34.))) * (.6 + .4 * noise4(g * .08).r)) * uDay;
+  float block_ = mix(.5, noise4(g * .021).r * .6 + noise4(g * .07 + 5.).g * .4, smoothstep(420., 60., distance(g, P.xz)));
+  vec3 floor_ = mix(vec3(.13, .13, .125), vec3(.36, .33, .28), smoothstep(.3, .7, block_)) * uDay;
   vec3 low = mix(tower, floor_, smoothstep(.0, -.12, R.y + P.y * .0004));
   return mix(low, skyColor(R), smoothstep(h - .03, h + .03, R.y));
 }
@@ -248,9 +249,9 @@ if (style > 39.) {
     glint += glassMask * fr * cityMirror(R, vWorldP);
     gRough = mix(gRough, .5, glassMask);
     // Lights come on after sunset, room by room.
-    float on = step(.7, hash12(cell * 1.3 + seed * 3.7));
+    float on = step(.76, hash12(cell * 1.3 + seed * 3.7));
     vec3 lamp = mix(vec3(1., .62, .3), vec3(.86, .92, 1.), step(.82, hash12(cell * 1.7 + seed)));
-    glint += lamp * glassMask * mix(.26, on, near * .7 + .3) * uNight * (.25 + .6 * hash12(cell + 5.));
+    glint += lamp * glassMask * mix(.13, on, near * .7 + .3) * uNight * (.2 + .9 * hash12(cell + 5.));
   } else if (style == 2.) {
     // Curtain wall: glass panes, spandrels at each slab, fins or bands.
     float storey = mix(3.6, 4.1, r1), pane = mix(1.35, 1.8, r2);
@@ -301,9 +302,11 @@ if (style > 39.) {
     glint += glassMask * fr * coat * cityMirror(R, vWorldP);
     glint += glassMask * uSunColor * pow(max(dot(R, uSun), 0.), 900.) * 14. * (1. - uNight);
     gRough = mix(.5, .3, glassMask);
-    float on = step(.62, hash12(cell * vec2(.37, 1.3) + seed * 3.7));
+    // Whole office floors go dark; a few stay lit.
+    float busy = step(.55, hash12(vec2(cell.y, seed * 1.7)));
+    float on = step(mix(.93, .5, busy), hash12(cell * vec2(.37, 1.3) + seed * 3.7));
     vec3 lamp = mix(vec3(1., .7, .42), vec3(.82, .9, 1.), step(.55, hash12(cell * 1.7 + seed)));
-    glint += lamp * glassMask * (1. - solid) * mix(.3, on, near * .7 + .3) * uNight * (.2 + .5 * hash12(cell + 5.));
+    glint += lamp * glassMask * (1. - solid) * mix(.13, on, near * .7 + .3) * uNight * (.15 + .7 * hash12(cell + 5.));
     glint += lobby * glassMask * vec3(1., .74, .46) * uNight * .8;
   } else if (style == 13.) {
     // Burj Khalifa: silver reflective glazing, polished steel fins and the
@@ -338,9 +341,9 @@ if (style > 39.) {
     glint += glassMask * fr * vec3(.9, .97, 1.) * cityMirror(R, vWorldP);
     glint += (glassMask + fin) * uSunColor * pow(max(dot(R, uSun), 0.), 260.) * 5. * (1. - uNight);
     gRough = .38; gMetal = fin * .5;
-    float on = step(.6, hash12(cell * vec2(.37, 1.3) + seed * 3.7));
-    glint += vec3(1., .78, .5) * glassMask * (1. - solid) * mix(.34, on, near) * uNight * .5;
-    glint += vec3(.8, .88, 1.) * band * uNight * .25;
+    float on = step(.8, hash12(cell * vec2(.37, 1.3) + seed * 3.7));
+    glint += vec3(1., .78, .5) * glassMask * (1. - solid) * mix(.16, on, near) * uNight * .5;
+    glint += vec3(.8, .88, 1.) * band * uNight * .07;
   } else {
     // Style 14: glazed pavilions behind stacked silver louvres.
     float storey = 4.4;

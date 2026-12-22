@@ -1,7 +1,7 @@
 // Streams the city around the camera and draws it.
 import * as THREE from "three";
 import { FreeCamera } from "./controls";
-import { buildFoliage, type Foliage, type Plant } from "./foliage";
+import { buildFoliage, type Foliage, leafRange, type Plant } from "./foliage";
 import { fetchPacked } from "./format";
 import type { MeshData, TileData } from "./geometry";
 import {
@@ -126,10 +126,10 @@ const suns: Record<
     elevation: 38,
     azimuth: 140,
     sun: "#8ea6d6",
-    power: 0.32,
+    power: 0.3,
     sky: "#0a1226",
-    horizon: "#3a3440",
-    ambient: 0.9,
+    horizon: "#2f2b38",
+    ambient: 0.7,
     night: 1,
     exposure: 1.2,
   },
@@ -147,12 +147,15 @@ interface Block {
   tiles: Map<string, GroundTile>;
   textures: THREE.Texture[];
 }
-/** Plants of one kind in a 250 m square, drawn in detail only close by. */
+/** Plants of one kind in a 250 m square; the detailed mesh exists only nearby. */
 interface Grove {
-  mesh: THREE.InstancedMesh;
+  mesh: THREE.InstancedMesh | null;
   plant: Plant;
   x: number;
   z: number;
+  /** Offsets into the tile's plant list. */
+  list: number[];
+  source: Float32Array;
 }
 interface Tile {
   group: THREE.Group;
@@ -183,6 +186,7 @@ export class World {
   >();
   private jobId = 0;
   private busy = 0;
+  private arrived: Response[] = [];
   private blocks = new Map<string, Block | "loading" | "failed">();
   private tiles = new Map<string, Tile | "loading" | "failed">();
   private skyline = new Map<
@@ -243,6 +247,7 @@ export class World {
   private disposed = false;
   private error: string | null = null;
   private observer: ResizeObserver;
+  private watcher: IntersectionObserver;
   private farLabels: Label[];
   private night = 0;
   private mirrors: THREE.MeshStandardMaterial[] = [];
@@ -258,7 +263,9 @@ export class World {
     pose: Pose,
     onStatus: (status: Status) => void,
   ) {
-    return new World(canvas, overlay, index, pose, onStatus);
+    const world = new World(canvas, overlay, index, pose, onStatus);
+    await world.warmUp();
+    return world;
   }
 
   private constructor(
@@ -277,6 +284,7 @@ export class World {
       powerPreference: "high-performance",
     });
     this.foliage = buildFoliage(this.renderer);
+    leafRange.value = this.quality.leaves;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -347,8 +355,68 @@ export class World {
     this.setTime("day");
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(canvas);
+    // Scrolled out of view, the city stops drawing altogether.
+    this.watcher = new IntersectionObserver(([entry]) => {
+      this.onScreen = entry.isIntersecting;
+    });
+    this.watcher.observe(canvas);
     canvas.addEventListener("webglcontextlost", this.contextLost);
     this.resize();
+  }
+
+  /**
+   * Compile every shader in the background first. Left to the first frame that
+   * needs them, each would freeze the page for a moment.
+   */
+  private async warmUp() {
+    const room = new THREE.Scene();
+    const blank = (names: Record<string, number>) => {
+      const g = new THREE.BufferGeometry();
+      for (const [name, size] of Object.entries({ position: 3, ...names }))
+        g.setAttribute(
+          name,
+          new THREE.BufferAttribute(new Float32Array(size * 3), size),
+        );
+      return g;
+    };
+    const show = (g: THREE.BufferGeometry, m: THREE.Material, many = false) => {
+      const mesh = many
+        ? new THREE.InstancedMesh(g, m, 1)
+        : new THREE.Mesh(g, m);
+      mesh.receiveShadow = true;
+      room.add(mesh);
+      return mesh;
+    };
+    const wall = blank({ normal: 4, aWall: 4, aColor: 4 });
+    const ground = groundMaterial({
+      uPhoto: { value: null },
+      uShore: { value: null },
+      uPaint: { value: null },
+      uWet: { value: 0 },
+      uHasPaint: { value: 0 },
+    });
+    const m = this.materials;
+    const cube = new THREE.BoxGeometry(1, 1, 1);
+    show(wall, m.building);
+    show(wall, m.structure);
+    show(cube, m.skyline).receiveShadow = false;
+    show(blank({ normal: 3, aRoad: 3, aTrim: 2, aCode: 4 }), m.road);
+    show(blank({ normal: 3, aGround: 4 }), ground);
+    show(this.mosque.dome, m.prop, true).receiveShadow = false;
+    show(this.panel, m.solar, true).receiveShadow = false;
+    show(this.foliage.far.tree, this.foliage.farMaterial, true);
+    show(this.foliage.near.tree, this.foliage.nearMaterial, true);
+    show(wall, m.lid).receiveShadow = false;
+    try {
+      await this.renderer.compileAsync(room, this.camera, this.scene);
+      await this.renderer.compileAsync(this.scene, this.camera);
+    } catch {
+      // Compiling on first use still works, only less smoothly.
+    }
+    ground.dispose();
+    cube.dispose();
+    wall.dispose();
+    if (this.disposed) return;
     this.renderer.setAnimationLoop(this.frame);
   }
 
@@ -363,13 +431,20 @@ export class World {
   }
 
   private receive = ({ data }: MessageEvent<Response>) => {
+    this.arrived.push(data);
+  };
+
+  /** Hand over at most one finished piece per frame, so none feels heavy. */
+  private unpack() {
+    const data = this.arrived.shift();
+    if (!data) return;
     const job = this.jobs.get(data.id);
     this.jobs.delete(data.id);
     this.busy--;
     if (data.ok) job?.done(data.result);
     else job?.fail(new Error(data.error));
     this.sincePlan = 1;
-  };
+  }
 
   private ask(request: Omit<Request, "id" | "base">, worker: number) {
     const id = ++this.jobId;
@@ -418,7 +493,15 @@ export class World {
         Array.from(unit.index?.array ?? []).filter((_, i) => i < 18 || i >= 24),
       );
       let from = 0;
+      let batch = 0;
       for (const [i, j, count] of meta.tiles as number[][]) {
+        // Hand the page back every few thousand buildings.
+        batch += count;
+        if (batch > 12000) {
+          batch = 0;
+          await new Promise((done) => setTimeout(done));
+          if (this.disposed) return;
+        }
         const box = new Float32Array(count * 4);
         const lift = new Float32Array(count * 4);
         const color = new Uint8Array(count * 4);
@@ -466,6 +549,8 @@ export class World {
         mesh.matrixAutoUpdate = false;
         mesh.updateMatrix();
         this.scene.add(mesh);
+        // The detailed version may have arrived first.
+        mesh.visible = typeof this.tiles.get(`${i}_${j}`) !== "object";
         this.skyline.set(`${i}_${j}`, { mesh, tops, geometry });
         const block = this.blocks.get(`${i >> 2}_${j >> 2}`);
         if (typeof block === "object") this.settleSkyline(i, j, block.heights);
@@ -581,8 +666,9 @@ export class World {
   private removeBlock(key: string, block: Block) {
     this.scene.remove(block.group);
     for (const t of block.tiles.values()) {
-      t.fine.dispose();
-      t.coarse.dispose();
+      // The index buffers are shared by every tile and must survive.
+      t.fine.setIndex(null).dispose();
+      t.coarse.setIndex(null).dispose();
       (t.mesh.material as THREE.Material).dispose();
     }
     for (const child of block.group.children)
@@ -658,26 +744,33 @@ export class World {
         if (cell) cell.push(q);
         else cells.set(v * 16 + u, [q]);
       }
-      for (const [cell, list] of cells) {
-        const mesh = instance(
-          this.foliage.far[plant],
-          this.foliage.farMaterial,
-          list.length,
-          (k) => {
-            at.fromArray(p, list[k]);
-            turn.setFromAxisAngle(up, p[list[k] + 3]);
-            size.setScalar(p[list[k] + 4]);
-          },
-        );
-        if (!mesh) continue;
-        mesh.receiveShadow = true;
+      const all = [...cells.values()].flat();
+      const far = instance(
+        this.foliage.far[plant],
+        this.foliage.farMaterial,
+        all.length,
+        (k) => {
+          at.fromArray(p, all[k]);
+          turn.setFromAxisAngle(up, p[all[k] + 3]);
+          size.setScalar(p[all[k] + 4]);
+        },
+      );
+      if (far) {
+        far.receiveShadow = true;
+        if (plant === "shrub") {
+          far.castShadow = false;
+          near.push(far);
+        }
+      }
+      for (const [cell, list] of cells)
         groves.push({
-          mesh,
+          mesh: null,
           plant,
+          list,
+          source: p,
           x: x - TILE / 2 + ((cell % 16) + 0.5) * GROVE,
           z: z - TILE / 2 + (Math.floor(cell / 16) + 0.5) * GROVE,
         });
-      }
     }
     for (const [kind, p] of Object.entries(tile.points)) {
       const geometry = this.props[Number(kind)];
@@ -855,7 +948,8 @@ export class World {
         if (d > this.quality.tileRadius * 1.35) this.removeTile(key, state);
         else {
           for (const o of state.near) o.visible = d < 1700;
-          for (const grove of state.groves) this.settleGrove(grove);
+          for (const grove of state.groves)
+            this.settleGrove(grove, state.group);
         }
       } else if (d < this.quality.tileRadius) {
         pending++;
@@ -891,16 +985,44 @@ export class World {
   }
   private progress = 0;
 
-  private settleGrove({ mesh, plant, x, z }: Grove) {
+  /** Bring in or drop the leafy version of one square. */
+  private settleGrove(grove: Grove, group: THREE.Group) {
     const { pose } = this.controls;
-    const dx = Math.max(Math.abs(pose.x - x) - GROVE / 2, 0);
-    const dz = Math.max(Math.abs(pose.z - z) - GROVE / 2, 0);
+    const dx = Math.max(Math.abs(pose.x - grove.x) - GROVE / 2, 0);
+    const dz = Math.max(Math.abs(pose.z - grove.z) - GROVE / 2, 0);
     const d = Math.hypot(dx, dz, pose.altitude);
-    mesh.visible = plant !== "shrub" || d < 900;
-    const close = d < this.quality.leaves;
-    const form = close ? "near" : "far";
-    mesh.geometry = this.foliage[form][plant];
-    mesh.material = this.foliage[`${form}Material`];
+    if (grove.mesh && d > leafRange.value * 1.4) {
+      group.remove(grove.mesh);
+      grove.mesh.dispose();
+      grove.mesh = null;
+    }
+    if (grove.mesh || d > leafRange.value) return;
+    const { source: p, list, plant } = grove;
+    const mesh = new THREE.InstancedMesh(
+      this.foliage.near[plant],
+      this.foliage.nearMaterial,
+      list.length,
+    );
+    const matrix = new THREE.Matrix4();
+    const turn = new THREE.Quaternion();
+    const up = new THREE.Vector3(0, 1, 0);
+    list.forEach((q, k) => {
+      turn.setFromAxisAngle(up, p[q + 3]);
+      mesh.setMatrixAt(
+        k,
+        matrix.compose(
+          new THREE.Vector3().fromArray(p, q),
+          turn,
+          new THREE.Vector3().setScalar(p[q + 4]),
+        ),
+      );
+    });
+    mesh.computeBoundingSphere();
+    mesh.receiveShadow = true;
+    mesh.matrixAutoUpdate = false;
+    grove.mesh = mesh;
+    group.add(mesh);
+    mesh.updateMatrixWorld(true);
   }
 
   private requestBlock(
@@ -989,7 +1111,7 @@ export class World {
     shared.uHorizon.value.set(s.horizon);
     this.sun.color.set(s.sun);
     this.sun.intensity = s.power;
-    this.fill.color.set(s.sky).lerp(new THREE.Color("#ffffff"), 0.42);
+    this.fill.color.set(s.sky).lerp(new THREE.Color("#ffffff"), 0.66);
     shared.uSunColor.value.set(s.sun);
     shared.uDay.value = time === "day" ? 1 : time === "sunset" ? 0.5 : 0.03;
     haze.uHazeDir.value.copy(shared.uSun.value);
@@ -1019,9 +1141,15 @@ export class World {
     pmrem.dispose();
   }
 
+  private poseKey() {
+    const { x, z, altitude, heading, pitch } = this.controls.pose;
+    return `${x},${z},${altitude},${heading},${pitch}`;
+  }
+
   private resize() {
     const width = Math.max(this.canvas.clientWidth, 1);
     const height = Math.max(this.canvas.clientHeight, 1);
+    this.renderer.setPixelRatio(this.quality.pixelRatio * this.scale);
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     this.labelLayer.resize(width, height, this.quality.pixelRatio);
@@ -1029,7 +1157,69 @@ export class World {
 
   // ----- frame loop -----
 
+  /**
+   * Keep the picture smooth on any computer: when frames run late the
+   * resolution drops a step, then detail; it climbs back once there is room.
+   */
+  private govern(gap: number, dt: number) {
+    if (gap > 1500 || this.arrived.length) return;
+    this.pace += (gap - this.pace) * 0.06;
+    this.sinceStep += dt;
+    if (this.sinceStep < 1.2) return;
+    const slow = this.pace > 24;
+    const quick = this.pace < 17.6 && this.sinceStep > this.patience;
+    if (slow && this.scale > 0.5) this.scale = Math.max(this.scale * 0.84, 0.5);
+    else if (slow && !this.eased) {
+      this.eased = true;
+      this.quality.tileRadius *= 0.65;
+      this.quality.blockRadius *= 0.7;
+      leafRange.value *= 0.6;
+    } else if (quick && this.scale < 1) {
+      this.scale = Math.min(this.scale * 1.12, 1);
+      // A step up that soon fails is retried ever less often.
+      this.patience = Math.min(this.patience * 1.7, 60);
+    } else return;
+    this.sinceStep = 0;
+    this.pace = 19;
+    this.resize();
+  }
+  private pace = 17;
+  private scale = 1;
+  private eased = false;
+  private patience = 4;
+  private sinceStep = -2;
+  private stillFor = 0;
+  private skipped = false;
+  private lastPose = "";
+  private onScreen = true;
+  private lastPlan = 0;
+
   private frame = (now: number) => {
+    if (!this.onScreen) {
+      // Keep loading quietly, but draw nothing.
+      this.lastFrame = 0;
+      this.unpack();
+      if (now - this.lastPlan > 400) {
+        this.lastPlan = now;
+        this.plan();
+        this.report(this.controls.pose);
+      }
+      return;
+    }
+    // Nothing moves but water and clouds: half the frames are plenty.
+    if (this.stillFor > 1.5 && !this.arrived.length && !this.skipped) {
+      this.skipped = true;
+      this.controls.update(0);
+      if (this.poseKey() === this.lastPose) return;
+    }
+    const idle = this.skipped;
+    this.skipped = false;
+    if (this.lastFrame) {
+      // While idling, one drawn frame spans two refreshes.
+      const gap = (now - this.lastFrame) / (idle ? 2 : 1);
+      this.govern(gap, gap / 1000);
+    }
+    this.unpack();
     const dt = this.lastFrame
       ? Math.min((now - this.lastFrame) / 1000, 0.1)
       : 0;
@@ -1039,6 +1229,9 @@ export class World {
     this.sinceStatus += dt;
     this.sinceShadow += dt;
     this.controls.update(dt);
+    const key = this.poseKey();
+    this.stillFor = key === this.lastPose ? this.stillFor + dt : 0;
+    this.lastPose = key;
     const { pose } = this.controls;
     const terrain = this.terrain(pose.x, pose.z);
     // Follow the ground smoothly so flying low over dunes feels steady.
@@ -1173,6 +1366,7 @@ export class World {
     this.disposed = true;
     this.renderer.setAnimationLoop(null);
     this.observer.disconnect();
+    this.watcher.disconnect();
     this.controls.dispose();
     this.canvas.removeEventListener("webglcontextlost", this.contextLost);
     for (const w of this.workers) w.terminate();
@@ -1186,6 +1380,7 @@ export class World {
     });
     for (const m of Object.values(this.materials)) m.dispose();
     for (const g of Object.values(this.props)) g.dispose();
+    grids.clear();
     this.environment?.dispose();
     this.foliage.dispose();
     shared.uNoise.value?.dispose();
@@ -1211,6 +1406,41 @@ function toGeometry(data: MeshData) {
   }
   g.computeBoundingSphere();
   return g;
+}
+
+/** Every ground tile has the same triangles, so they share two index buffers. */
+const grids = new Map<number, THREE.BufferAttribute>();
+function gridIndex(
+  n: number,
+  step: number,
+  edges: ((s: number) => number[])[],
+) {
+  const known = grids.get(step);
+  if (known) return known;
+  const side = n + 1;
+  const index: number[] = [];
+  for (let j = 0; j < n; j += step)
+    for (let i = 0; i < n; i += step) {
+      const a = j * side + i;
+      const b = a + step;
+      const c = a + step * side + step;
+      const d = a + step * side;
+      index.push(a, c, b, a, d, c);
+    }
+  edges.forEach((edge, e) => {
+    for (let s = 0; s < n; s += step) {
+      const [i0, j0] = edge(s);
+      const [i1, j1] = edge(s + step);
+      const a = j0 * side + i0;
+      const b = j1 * side + i1;
+      const c = side * side + e * side + s;
+      const d = c + step;
+      index.push(a, b, c, b, d, c);
+    }
+  });
+  const shared = new THREE.BufferAttribute(new Uint16Array(index), 1);
+  grids.set(step, shared);
+  return shared;
 }
 
 function groundGeometry(
@@ -1259,36 +1489,15 @@ function groundGeometry(
       put(side * side + e * side + s, i, j, 12);
     }
   });
-  const make = (step: number) => {
-    const index: number[] = [];
-    for (let j = 0; j < n; j += step)
-      for (let i = 0; i < n; i += step) {
-        const a = j * side + i;
-        const b = a + step;
-        const c = a + step * side + step;
-        const d = a + step * side;
-        index.push(a, c, b, a, d, c);
-      }
-    edges.forEach((edge, e) => {
-      for (let s = 0; s < n; s += step) {
-        const [i0, j0] = edge(s);
-        const [i1, j1] = edge(s + step);
-        const a = j0 * side + i0;
-        const b = j1 * side + i1;
-        const c = side * side + e * side + s;
-        const d = c + step;
-        index.push(a, b, c, b, d, c);
-      }
-    });
-    return index;
-  };
   const fine = new THREE.BufferGeometry();
   fine.setAttribute("position", new THREE.BufferAttribute(position, 3));
   fine.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
   fine.setAttribute("aGround", new THREE.BufferAttribute(uv, 4));
-  const coarse = fine.clone();
-  fine.setIndex(make(1));
-  coarse.setIndex(make(4));
+  const coarse = new THREE.BufferGeometry();
+  for (const [name, data] of Object.entries(fine.attributes))
+    coarse.setAttribute(name, data);
+  fine.setIndex(gridIndex(n, 1, edges));
+  coarse.setIndex(gridIndex(n, 4, edges));
   fine.computeBoundingSphere();
   coarse.computeBoundingSphere();
   return { fine, coarse };

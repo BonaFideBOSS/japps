@@ -219,6 +219,13 @@ function buildings({ arrays }: Packed, ground: Ground) {
     const wall = [b_c[k * 3], b_c[k * 3 + 1], b_c[k * 3 + 2], style];
     const roof = [b_r[k * 3], b_r[k * 3 + 1], b_r[k * 3 + 2], style + 128];
     const flat = xy.subarray(first * 2, (first + total) * 2);
+    // Copings and plant rooms of glass towers are metal or render, not glass.
+    const trim =
+      style === 2
+        ? hash(seed, 3) < 0.5
+          ? [196, 194, 188, CONCRETE]
+          : [122, 124, 126, CONCRETE]
+        : [wall[0], wall[1], wall[2], CONCRETE];
     const canopy = style === CANOPY;
     const area = Math.abs(ringArea(xy, first, outer));
     const solid = !canopy && height - base > 2.6 && area > 45;
@@ -306,7 +313,7 @@ function buildings({ arrays }: Packed, ground: Ground) {
         u += len[i];
         if (!parapet) continue;
         // Coping and the inside face of the parapet.
-        const tone = [wall[0], wall[1], wall[2], CONCRETE];
+        const tone = trim;
         const [cx, cz] = [lip[i * 2], lip[i * 2 + 1]];
         const [dx, dz] = [lip[j * 2], lip[j * 2 + 1]];
         const q = mesh.vertex(ax, y, az, [0, 9, 1, seed], tone);
@@ -373,7 +380,7 @@ function buildings({ arrays }: Packed, ground: Ground) {
       }
     }
     if (solid && style !== 4 && style !== 8 && style !== 11 && style !== 12)
-      roofscape(mesh, flat, outer, area, turn, top, height, style, seed, wall);
+      roofscape(mesh, flat, outer, area, turn, top, height, style, seed, trim);
     ring += b_rings[k];
     point += total;
   }
@@ -391,7 +398,7 @@ function roofscape(
   height: number,
   style: number,
   seed: number,
-  wall: number[],
+  stone: number[],
 ) {
   if (area < 60) return;
   const ca = Math.cos(turn);
@@ -460,7 +467,6 @@ function roofscape(
   const cu = (x0 + x1) / 2;
   const cv = (z0 + z1) / 2;
   const [lu, lv] = [(x1 - x0) / 2, (z1 - z0) / 2];
-  const stone = [wall[0], wall[1], wall[2], CONCRETE];
   const plant = [178, 176, 170, PLANT];
   const steel = [150, 152, 152, PLANT];
 

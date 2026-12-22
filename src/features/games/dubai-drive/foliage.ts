@@ -261,7 +261,7 @@ function crown(
 function tree() {
   const cards = new Cards();
   const random = seeded(11);
-  const bark = [0.42, 0.36, 0.29];
+  const bark = [0.33, 0.32, 0.3];
   trunk(cards, [0, -0.2, 0], [0.1, 1.9, 0], 0.24, 0.17, bark);
   const boughs = [
     [0, 4.5, 0, 1.75],
@@ -297,7 +297,7 @@ function palm() {
   const cards = new Cards();
   const random = seeded(31);
   const H = 6.8;
-  trunk(cards, [0, -0.2, 0], [0.12, H, 0], 0.27, 0.2, [0.5, 0.42, 0.32], 7);
+  trunk(cards, [0, -0.2, 0], [0.12, H, 0], 0.27, 0.2, [0.4, 0.38, 0.35], 7);
   const [u, v, w, h] = FROND;
   const fronds = 34;
   for (let i = 0; i < fronds; i++) {
@@ -339,16 +339,21 @@ function palm() {
   return cards.build();
 }
 
-const looks = {
-  uniforms: {},
-  vertexHead: "varying float vTone;",
-  vertexMain: `#ifdef USE_INSTANCING
+/** Plants closer than this show every leaf; set per device. */
+export const leafRange = { value: 170 };
+
+/** Each plant folds away in the shader when its other form should show. */
+const looks = (close: boolean) => ({
+  uniforms: { uLeafRange: leafRange },
+  vertexHead: "varying float vTone; uniform float uLeafRange;",
+  vertexMain: `vTone = .5;
+#ifdef USE_INSTANCING
+vec3 root = (modelMatrix * instanceMatrix[3]).xyz;
 vTone = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453);
-#else
-vTone = .5;
+if (distance(root, cameraPosition) ${close ? ">" : "<="} uLeafRange * (.9 + .1 * vTone)) transformed *= 0.;
 #endif`,
   fragmentHead: "varying float vTone;",
-};
+});
 
 /** Leaves stay lit from behind, and never turn dark because a card faces away. */
 const leafColor = /* glsl */ `
@@ -357,7 +362,7 @@ diffuseColor.a = clamp(diffuseColor.a * 1.45, 0., 1.);
 diffuseColor.rgb *= mix(vec3(.84, .95, 1.02), vec3(1.2, 1.06, .86), vTone);
 gGlow = diffuseColor.rgb * uSunColor * uDay * .14;`;
 
-function material(map: THREE.Texture, key: string) {
+function material(map: THREE.Texture, key: string, close: boolean) {
   return patch(
     new THREE.MeshStandardMaterial({
       map,
@@ -367,7 +372,11 @@ function material(map: THREE.Texture, key: string) {
       side: THREE.DoubleSide,
     }),
     key,
-    { ...looks, color: leafColor, normal: "normal = normalize(vNormal);" },
+    {
+      ...looks(close),
+      color: leafColor,
+      normal: "normal = normalize(vNormal);",
+    },
   );
 }
 
@@ -415,7 +424,7 @@ function standIn(slot: number, half: number, height: number, base: number) {
 export function buildFoliage(renderer: THREE.WebGLRenderer): Foliage {
   const leaves = atlas();
   const near = { tree: tree(), palm: palm(), shrub: shrub() };
-  const nearMaterial = material(leaves, "dubai-leaves");
+  const nearMaterial = material(leaves, "dubai-leaves", true);
 
   // Photograph each plant from the side and from above.
   const cell = 256;
@@ -479,7 +488,7 @@ void main() { vec4 t = texture2D(map, vUv); if (t.a < .4) discard; gl_FragColor 
   renderer.autoClear = before.auto;
   flat.dispose();
 
-  const farMaterial = material(target.texture, "dubai-leaves-far");
+  const farMaterial = material(target.texture, "dubai-leaves-far", false);
   const plain = farMaterial.onBeforeCompile;
   farMaterial.onBeforeCompile = (shader, r) => {
     plain.call(farMaterial, shader, r);

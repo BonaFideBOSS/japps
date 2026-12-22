@@ -38,7 +38,7 @@ export function noiseTexture() {
 
 /** Tileable water: slopes in red and green, height in blue. */
 export function waveTexture() {
-  const size = 256;
+  const size = 128;
   const trains: number[][] = [];
   let s = 77;
   const random = () => {

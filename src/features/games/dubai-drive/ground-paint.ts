@@ -14,7 +14,7 @@ const fills: Record<number, string> = {
   8: "rgba(190,120,84,.8)", // playground
   9: "rgba(108,120,66,.45)", // trees and farmland
   10: "rgba(140,136,90,.3)", // scrub
-  11: "rgba(104,102,100,.88)", // parking
+  11: "rgba(126,123,118,.88)", // parking
   12: "rgba(158,156,150,.92)", // apron and taxiway
   13: "rgba(206,194,172,.85)", // plaza
   14: "rgba(64,176,204,1)", // pool

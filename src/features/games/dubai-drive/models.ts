@@ -240,13 +240,27 @@ function burjAlArab() {
       const belly = Math.sin(u * Math.PI) * (13 * reach(v) + ribs);
       return p.addScaledVector(inward, belly);
     }),
-    standard({
-      color: "#f7f5ee",
-      roughness: 0.7,
-      side: THREE.DoubleSide,
-      emissive: "#8fb6ff",
-      emissiveIntensity: 0,
-    }),
+    patch(
+      new THREE.MeshStandardMaterial({
+        color: "#f7f5ee",
+        roughness: 0.7,
+        side: THREE.DoubleSide,
+        emissive: "#8fb6ff",
+        emissiveIntensity: 0,
+      }),
+      "dubai-sail",
+      {
+        vertexHead: "varying vec3 vSail;",
+        vertexMain: "vSail = position;",
+        fragmentHead: "varying vec3 vSail;",
+        // Fabric panels between the trusses, with dust along each seam.
+        color: `float rib = fract(vSail.y / 23.7), seam = abs(rib - .5) * 2.;
+diffuseColor.rgb *= .9 + .1 * smoothstep(1., .86, seam);
+diffuseColor.rgb *= 1. - .3 * stripe(vSail.y / 23.7, .022, fwidth(vSail.y) / 23.7);
+diffuseColor.rgb *= 1. - .1 * stripe(vSail.y / 5.93, .03, fwidth(vSail.y) / 5.93);
+diffuseColor.rgb *= .93 + .14 * noise4(vSail.xy * .3).r;`,
+      },
+    ),
   );
   group.add(sail);
   const tip = mast.clone().setY(321);
@@ -584,19 +598,21 @@ function addressDowntown(ring: Point[], skin: THREE.Material) {
   const [ax, az] = longAxis(ring);
   const steps = [
     [0, 1],
-    [22, 1],
-    [22.1, 0.94],
-    [44, 0.93],
-    [44.1, 0.88],
-    [104, 0.85],
-    [104.1, 0.81],
-    [160, 0.77],
-    [160.1, 0.72],
-    [205, 0.66],
-    [205.1, 0.6],
-    [236, 0.53],
-    [236.1, 0.46],
-    [262, 0.36],
+    [18, 1],
+    [18.1, 0.94],
+    [30, 0.94],
+    [30.1, 0.88],
+    [42, 0.88],
+    [42.1, 0.76],
+    [120, 0.73],
+    [120.1, 0.69],
+    [178, 0.66],
+    [178.1, 0.61],
+    [214, 0.57],
+    [214.1, 0.5],
+    [240, 0.42],
+    [240.1, 0.35],
+    [266, 0.2],
   ];
   const lean = (y: number) => 13 * (y / 262) ** 2.4;
   group.add(
@@ -605,9 +621,9 @@ function addressDowntown(ring: Point[], skin: THREE.Material) {
         y,
         p: scaled(ring, s, ax * lean(y), az * lean(y)),
       })),
-      [196, 199, 198, 14],
+      [222, 220, 212, 1],
       [170, 168, 162, 129],
-      90,
+      16,
       skin,
     ),
   );
