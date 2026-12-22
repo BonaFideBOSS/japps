@@ -106,21 +106,29 @@ export function coastLandmarks(
   add("23 Marina", "78c98e6d", marina23);
   add("Ocean Heights", "00a17979", oceanHeights);
   add("Damac Heights", "a13b5a2e", damacHeights);
-  add("Grosvenor House", "b91768c1", (ring) =>
-    grosvenorHouse(ring, [
+  const grosvenor = (name: string, id: string, shaft: Point[], wing: number) =>
+    add(name, id, (ring) => grosvenorHouse(ring, shaft, wing));
+  grosvenor(
+    "Grosvenor House",
+    "b91768c1",
+    [
       [4, -17],
       [26, 2],
       [7, 25],
       [-15, 6],
-    ]),
+    ],
+    6,
   );
-  add("Grosvenor House East", "dcff1f35", (ring) =>
-    grosvenorHouse(ring, [
+  grosvenor(
+    "Grosvenor House East",
+    "dcff1f35",
+    [
       [3, -6],
       [29, 17],
       [10, 38],
       [-16, 15],
-    ]),
+    ],
+    14,
   );
   add("Almas Tower", "c1421988", almasTower);
   add("McDonald's JLT", "d78f2b6d", mcDonalds);

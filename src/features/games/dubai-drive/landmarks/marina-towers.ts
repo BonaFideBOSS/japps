@@ -14,7 +14,9 @@ import {
   turned,
   type Vec,
 } from "./coat";
+import { glowSkin, lit } from "./glow";
 import { type Point, scaled } from "./kit";
+import { Solid } from "./solid";
 
 /** Cut every corner of a ring; `cut` is the share of each side removed. */
 export const chamfer = (ring: Point[], cut: number): Point[] =>
@@ -483,54 +485,126 @@ export function damacHeights(ring: Point[]) {
   return m.build();
 }
 
-/** Grosvenor House: twin 210 m towers with stepped, blue-lit crowns. */
-export function grosvenorHouse(ring: Point[], shaft: Point[]) {
+/**
+ * Grosvenor House, one of twin 210 m towers: taupe stone, a rounded bay of
+ * bronze glass in the middle and balcony slabs stepping down both flanks,
+ * edged with cyan light. `wing` is how far the lowest steps reach out.
+ */
+export function grosvenorHouse(ring: Point[], shaft: Point[], wing: number) {
   const m = new Model(1100);
-  const sand = paint("#e0d8c8", 0.12);
-  const wall = facade("#dcd3c1", "#4b7690", {
-    pane: 3,
+  const lines = new Solid();
+  const stone_ = paint("#b8a284", 0.16);
+  const trim = paint("#a28c70", 0.12);
+  const wall = facade("#b8a284", "#4b453c", {
+    pane: 3.4,
     storey: 3.9,
-    band: 0.26,
-    pier: 0.26,
+    band: 0.3,
+    pier: 0.34,
     depth: 0.5,
   });
-  const glass = facade("#cdd3d3", "#41718e", {
-    pane: 1.6,
+  const glass = facade("#6d5a48", "#4a4740", {
+    pane: 1.55,
     storey: 3.9,
     band: 0.1,
     pier: 0.06,
     depth: 0.1,
   });
-  const blue = paint("#7fb2d8", 0.9);
-  m.solid(ring, 0, 11, wall, sand);
+  const base = facade("#b8a284", "#4b453c", {
+    pane: 5.2,
+    storey: 5.6,
+    band: 0.3,
+    pier: 0.24,
+    depth: 1.2,
+  });
+  m.solid(ring, -1, 11, base, stone_);
+  m.solid(grow(ring, 0.5), 10.4, 11.8, stone_, stone_);
   const [cx, cz] = [0, 1].map((k) =>
     shaft.reduce((s, p) => s + p[k] / shaft.length, 0),
   );
-  m.at(cx, 0, cz, 0, () => {
-    const p = shaft.map(([x, z]): Point => [x - cx, z - cz]);
-    m.solid(p, 11, 176, wall, sand);
-    bays(m, p, 11, 182, 0.5, 2.4, glass, sand);
-    m.solid(scaled(p, 0.82), 176, 190, wall, sand);
-    m.solid(grow(scaled(p, 0.82), 0.6), 190, 191.4, blue, sand);
-    m.solid(scaled(p, 0.6), 191.4, 199, glass, sand);
-    m.tower(
-      [
-        { y: 199, p: scaled(p, 0.62) },
-        { y: 208, p: scaled(p, 0.08) },
-      ],
-      metal("#8fa9b6", 0.6),
-      sand,
-    );
+  // Local x runs from one twin towards the other, along the first side.
+  const [a, b] = shaft;
+  const turn = Math.atan2(a[1] - b[1], b[0] - a[0]);
+  lines.finish(lit("#1fb2ff", "#a8937a"));
+  lines.place.makeRotationY(turn).setPosition(cx, 0, cz);
+  const H = 176;
+  const F = 3.9;
+  m.at(cx, 0, cz, turn, () => {
+    const box = (
+      x0: number,
+      x1: number,
+      y0: number,
+      y1: number,
+      d: number,
+      finish: Finish,
+    ) => m.box([(x0 + x1) / 2, y0, 0], [x1 - x0, y1 - y0, d], finish);
+    box(-9.6, 9.6, 11, H, 26.5, wall);
+    // Dark recesses behind the balconies.
+    box(-12, 12, 11, H - 12, 20.5, glass);
+    for (const s of [-1, 1]) {
+      // Rounded glass bay with stone bands, and a slim flat strip beside it.
+      const bow = (r: number, d: number): Point[] =>
+        Array.from({ length: 13 }, (_, i): Point => {
+          const t = (i / 12) * Math.PI;
+          return [Math.cos(t) * r * s, s * (13 + Math.sin(t) ** 0.8 * d)];
+        });
+      m.solid(bow(4.7, 3), 11, H + 9, glass, stone_);
+      for (const y of [30.5, 69.5, 108.5, 147.5, H + 8])
+        m.solid(bow(5, 3.4), y, y + 1.6, stone_, stone_);
+      for (const x of [-7.2, 7.2])
+        m.box([x, 15, s * 13.3], [2.6, H - 22, 0.5], glass);
+    }
+    for (let y = 11 + F; y < H - 6; y += F) {
+      const near = Math.max(0, y - (H - 44)) / 38;
+      for (const s of [-1, 1]) {
+        // Upper floors step in, the lowest ones step out on one side.
+        const out = 15.2 - Math.round(near * 3) * 1.1;
+        const low = s > 0 ? wing * Math.max(0, 1 - (y - 11) / (wing * 6.4)) : 0;
+        const edge = out + Math.round(low / 1.6) * 1.6;
+        const d = low > 1 ? 21 : 23 - Math.round(near * 3) * 1.4;
+        const [x0, x1] = s > 0 ? [9.4, edge] : [-edge, -9.4];
+        box(x0, x1, y - 0.35, y + 1, d, y % (F * 4) < F ? trim : stone_);
+        if (low > 1) box(9.4, edge - 2.6, y - F + 1, y - 0.3, d - 1.6, stone_);
+        // The light runs under the slab along its three free sides.
+        const t = 0.16;
+        lines.box(t, 0.2, d + 0.1, s * (edge + 0.03), y - 0.4, 0);
+        for (const z of [-1, 1])
+          lines.box(
+            edge - 9.6,
+            0.2,
+            t,
+            (s * (edge + 9.6)) / 2,
+            y - 0.4,
+            z * (d / 2 + 0.03),
+          );
+      }
+    }
+    // Crown: two setbacks with slabs, a pale lantern and a mast.
+    box(-8, 8, H, H + 13, 21, wall);
+    box(-5.6, 5.6, H + 13, H + 23, 15, wall);
+    for (const [y, w, d] of [
+      [H, 21.5, 27.6],
+      [H + F, 19, 23.5],
+      [H + F * 2, 18.4, 23],
+      [H + 12.4, 17.6, 22.4],
+      [H + 17, 13.4, 17],
+      [H + 22.4, 12.6, 16.2],
+    ])
+      m.box([0, y, 0], [w, 1.2, d], stone_);
+    m.box([0, H + 23.6, 0], [6, 5.4, 6], glass);
+    m.box([0, H + 29, 0], [7, 1, 7], stone_);
+    m.box([0, H + 28.2, 0], [7.2, 0.7, 7.2], lamp("#e6f3ff", 0.6));
     m.bar(
       [
-        [0, 206, 0],
+        [0, H + 30, 0],
         [0, 217, 0],
       ],
-      0.5,
-      metal("#d9dcdc"),
+      0.4,
+      metal("#c9cccc"),
       6,
       0.1,
     );
   });
-  return m.build();
+  const group = m.build();
+  group.add(lines.build(glowSkin()));
+  return group;
 }
