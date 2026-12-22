@@ -30,6 +30,7 @@ import { dubaiGate, lagunaTower, meDoRe, preatoniTower } from "./jlt-north";
 import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
 import { hdsCentre, iconTower } from "./jlt-towers";
 import { jumeirahMosque } from "./jumeirah-mosque";
+import { JW_MARRIOTT, jwMarriott } from "./jw-marriott";
 import { centre, later, outline, type Point } from "./kit";
 import { GATE, marinaGate } from "./marina-gate";
 import { MARINA_MALL, marinaMall, PIER_7, pierSeven } from "./marina-mall";
@@ -96,6 +97,7 @@ export function coastLandmarks(
   put("Marina Gate frames", marinaGate, ...GATE);
   put("Pier 7", pierSeven, ...PIER_7);
   put("Dubai Marina Mall", marinaMall, ...MARINA_MALL);
+  put("JW Marriott Marina", jwMarriott, ...JW_MARRIOTT);
   add("Etihad Museum", "dca58bd8", etihadMuseum);
   put("Atlantis The Royal", atlantisRoyal, -14781, 6516);
   put("Infinity Bridge", infinityBridge, 2053, -8650);
