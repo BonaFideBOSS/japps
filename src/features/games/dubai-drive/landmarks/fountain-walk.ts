@@ -1,0 +1,350 @@
+import * as THREE from "three";
+import type { Point } from "./kit";
+import { type Finish, GOLD, LAMP, METAL, STONE } from "./skin";
+import { circle, rect, Solid } from "./solid";
+
+// Pairs of points at the water and at the fronts behind; metres from the
+// Burj Khalifa, taken from the mapped shore with its small steps smoothed out.
+const MALL: [Point, Point][] = [
+  [
+    [142, 93.5],
+    [138, 55],
+  ],
+  [
+    [161, 76.5],
+    [156, 43],
+  ],
+  [
+    [180, 75],
+    [168, 25],
+  ],
+  [
+    [203, 84],
+    [190, 21],
+  ],
+  [
+    [222, 75.5],
+    [212, 38],
+  ],
+  [
+    [237, 73],
+    [236, 46],
+  ],
+  [
+    [255, 90.5],
+    [258, 51],
+  ],
+  [
+    [271, 111],
+    [283, 79],
+  ],
+  [
+    [282, 129],
+    [299, 109],
+  ],
+  [
+    [293.5, 141],
+    [302, 130],
+  ],
+  [
+    [299, 156],
+    [307, 145],
+  ],
+  [
+    [308, 167.5],
+    [318, 156],
+  ],
+];
+const PLAZA: [Point, Point][] = [
+  [
+    [329, 180.5],
+    [345, 162.5],
+  ],
+  [
+    [355, 181.5],
+    [362, 156],
+  ],
+  [
+    [367, 184.2],
+    [374, 153],
+  ],
+  [
+    [383, 190.7],
+    [404, 177],
+  ],
+  [
+    [394.5, 198.7],
+    [440, 196],
+  ],
+  [
+    [398.6, 210.5],
+    [450, 214],
+  ],
+  [
+    [394, 222.5],
+    [431, 238],
+  ],
+  [
+    [385, 227.3],
+    [405, 254],
+  ],
+  [
+    [364, 228.7],
+    [379, 243],
+  ],
+  [
+    [349, 235.8],
+    [361, 254],
+  ],
+  [
+    [338, 244.7],
+    [352, 272],
+  ],
+];
+/** Quays of Souk Al Bahar: from, to, and the way inland. */
+const SOUK: [Point, Point, Point][] = [
+  [
+    [146, 246.3],
+    [227, 199.4],
+    [0.5, 0.866],
+  ],
+  [
+    [145.5, 254.7],
+    [159.5, 286],
+    [0.913, -0.408],
+  ],
+];
+
+const PLANK: Finish = { kind: STONE, a: "#7d6f6f", w: 0.6, h: 0.15 };
+const BAND: Finish = { kind: STONE, a: "#b5b1ab", w: 1.1, h: 0.6 };
+const COPING: Finish = { kind: STONE, a: "#a9a59d", w: 1.2, h: 3 };
+const RAIL: Finish = { kind: METAL, a: "#a9aeb0" };
+const IRON: Finish = { kind: METAL, a: "#17191a" };
+const POST: Finish = { kind: METAL, a: "#7c7a74" };
+/** Pierced plates that let the light out. */
+const PIERCED: Finish = { kind: GOLD, a: "#8a8172", w: 0.5, h: 9 };
+const BULB: Finish = { kind: LAMP, a: "#f1e2bd", b: "#ffd488" };
+const LANTERN: Finish = { kind: LAMP, a: "#d9a83e", b: "#ffb43a" };
+
+/** Just above the mapped footpaths, which run underneath. */
+const TOP = 0.16;
+const HEAD = 7.5;
+
+/** Bulbs on a slack wire between two points. */
+function string(solid: Solid, a: THREE.Vector3, b: THREE.Vector3, gap: number) {
+  const n = Math.max(Math.round(a.distanceTo(b) / gap), 2);
+  const at = (t: number) => {
+    const p = a.clone().lerp(b, t);
+    p.y -= 4 * t * (1 - t) * a.distanceTo(b) * 0.06;
+    return p;
+  };
+  solid.finish(IRON);
+  solid.tube(
+    Array.from({ length: 9 }, (_, i) => at(i / 8)),
+    0.012,
+    3,
+  );
+  solid.finish(BULB);
+  for (let i = 1; i < n; i++) {
+    const p = at(i / n);
+    const [r, y] = [0.055, p.y - 0.2];
+    const mid = circle(r, 5, p.x, p.z);
+    const tip = circle(0.01, 5, p.x, p.z);
+    solid.wall(tip, y, y + 0.09, 0, mid).wall(mid, y + 0.09, y + 0.18, 0, tip);
+  }
+}
+
+/** Paved promenade, its railing and pattern-cut lamp columns. */
+function promenade(
+  solid: Solid,
+  pairs: [Point, Point][],
+  lamps: [number, number],
+) {
+  const line = (side: 0 | 1) =>
+    new THREE.CatmullRomCurve3(
+      pairs.map((p) => new THREE.Vector3(p[side][0], TOP, p[side][1])),
+      false,
+      "centripetal",
+    );
+  const [shore, front] = [line(0), line(1)];
+  const long = shore.getLength();
+  // The same share of both lines, so the bands fan out in the bends.
+  const at = (s: number, t: number) => {
+    const u = Math.min(Math.max(s, 0), 1);
+    return shore.getPoint(u).lerp(front.getPoint(u), t);
+  };
+  const count = Math.round(long / 5.4);
+  const half = 0.55 / long;
+  const strip = (s0: number, s1: number, finish: Finish) => {
+    // Bands bow a little on their way from the fronts to the water.
+    const bow = (t: number) => (Math.sin(Math.PI * t) * 1.8) / long;
+    const p = (u: number, t: number) => at(s0 + (s1 - s0) * u + bow(t), t);
+    solid.finish(finish).sheet(finish === BAND ? 1 : 3, 6, p, (u, t) => {
+      const q = p(u, t);
+      return finish === BAND
+        ? [q.x, q.z]
+        : [(s0 + (s1 - s0) * u) * long, t * p(u, 0).distanceTo(p(u, 1))];
+    });
+  };
+  for (let k = 0; k < count; k++) {
+    strip(k / count + half, (k + 1) / count - half, PLANK);
+    if (k) strip(k / count - half, k / count + half, BAND);
+  }
+  // Stone edge down into the lake, railing 0.35 m behind it.
+  const points = shore.getSpacedPoints(Math.round(long / 2.5));
+  const edge = points.map((p): Point => [p.x, p.z]);
+  solid.finish(COPING).strip(edge, -2.6, TOP + 0.02);
+  const flow = (i: number) =>
+    points[Math.min(i + 1, points.length - 1)]
+      .clone()
+      .sub(points[Math.max(i - 1, 0)])
+      .normalize();
+  const inland = (i: number, d: number) => {
+    const t = flow(i);
+    const p = points[i]
+      .clone()
+      .add(new THREE.Vector3(t.z, 0, -t.x).multiplyScalar(d));
+    return p;
+  };
+  points.forEach((_, i) => {
+    const p = inland(i, 0.35);
+    solid.finish(RAIL);
+    solid.wall(circle(0.05, 6, p.x, p.z), TOP, TOP + 1.14, 0);
+    solid.wall(
+      circle(0.03, 6, p.x, p.z),
+      TOP + 1.14,
+      TOP + 1.2,
+      0,
+      circle(0.075, 6, p.x, p.z),
+    );
+    solid.wall(
+      circle(0.075, 6, p.x, p.z),
+      TOP + 1.2,
+      TOP + 1.3,
+      0,
+      circle(0.02, 6, p.x, p.z),
+    );
+    if (i + 1 === points.length) return;
+    const q = inland(i + 1, 0.35);
+    const up = (v: THREE.Vector3, y: number) => v.clone().setY(TOP + y);
+    solid.beam(up(p, 1.08), up(q, 1.08), 0.03, 4);
+    solid.beam(up(p, 0.14), up(q, 0.14), 0.02, 4);
+    const n = 17;
+    for (let k = 1; k < n; k++) {
+      const [a, b] = [(k - 0.08) / n, (k + 0.08) / n].map((t) =>
+        p.clone().lerp(q, t),
+      );
+      solid.polygon([up(a, 0.14), up(b, 0.14), up(b, 1.08), up(a, 1.08)]);
+    }
+  });
+  // Lamp columns: two slim posts, a pierced box between them, a lit head.
+  const [from, to] = lamps.map((s) => s * long);
+  const n = Math.round((to - from) / 17);
+  let last: THREE.Vector3 | null = null;
+  for (let k = 0; k <= n; k++) {
+    const i = Math.round(
+      ((from + ((to - from) * k) / n) / long) * (points.length - 1),
+    );
+    const p = inland(i, 3.4);
+    const t = flow(i);
+    const turn = Math.atan2(t.z, t.x);
+    solid.finish(COPING).box(1.1, 0.12, 0.7, p.x, TOP, p.z, turn);
+    solid.finish(POST);
+    for (const s of [-0.36, 0.36])
+      solid.box(
+        0.13,
+        HEAD - TOP,
+        0.13,
+        p.x + t.x * s,
+        TOP,
+        p.z + t.z * s,
+        turn,
+      );
+    solid.box(1, 0.1, 1, p.x, 3.5, p.z, turn).box(1, 0.1, 1, p.x, 7, p.z, turn);
+    solid.finish(PIERCED).box(0.92, 3.4, 0.92, p.x, 3.6, p.z, turn);
+    solid.finish(BULB).box(0.8, 0.62, 0.8, p.x, HEAD - 0.1, p.z, turn);
+    solid.finish(POST).box(1, 0.08, 1, p.x, HEAD + 0.52, p.z, turn);
+    const tip = new THREE.Vector3(p.x, HEAD + 0.3, p.z);
+    if (last) string(solid, last, tip, 1.1);
+    last = tip;
+  }
+}
+
+/** Black iron lamp posts with two scrolled arms and yellow lanterns. */
+function lanterns(solid: Solid, a: Point, b: Point, inland: Point) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const n = Math.round(l / 9);
+  const [tx, tz] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+  let last: THREE.Vector3 | null = null;
+  for (let i = 0; i <= n; i++) {
+    const x = a[0] + (tx * l * i) / n + inland[0] * 1.5;
+    const z = a[1] + (tz * l * i) / n + inland[1] * 1.5;
+    solid.finish(IRON);
+    solid.prism(rect(0.56, 0.56, x, z), -0.2, 0.95);
+    solid.prism(rect(0.66, 0.66, x, z), 0.95, 1.05);
+    solid.beam(
+      new THREE.Vector3(x, 1, z),
+      new THREE.Vector3(x, 5.3, z),
+      0.09,
+      8,
+      0.055,
+    );
+    for (const y of [1.25, 2.5, 4.3])
+      solid.prism(circle(0.13, 8, x, z), y, y + 0.09);
+    solid.beam(
+      new THREE.Vector3(x, 5.3, z),
+      new THREE.Vector3(x, 5.75, z),
+      0.09,
+      6,
+      0.01,
+    );
+    for (const s of [-1, 1]) {
+      const p = (d: number, y: number) =>
+        new THREE.Vector3(x + inland[0] * d * s, y, z + inland[1] * d * s);
+      // The arm rises from the post, curls over and ends in a hook.
+      solid.tube(
+        [
+          [0.05, 4.35],
+          [0.24, 4.42],
+          [0.4, 4.7],
+          [0.46, 5.02],
+          [0.6, 5.22],
+          [0.78, 5.14],
+          [0.84, 4.94],
+          [0.76, 4.82],
+        ].map(([d, y]) => p(d, y)),
+        0.028,
+        5,
+      );
+      const c = p(0.76, 0);
+      const [w, m] = [circle(0.2, 6, c.x, c.z), circle(0.13, 6, c.x, c.z)];
+      solid.wall(w, 4.6, 4.8, 0, circle(0.03, 6, c.x, c.z));
+      solid.wall(circle(0.03, 6, c.x, c.z), 3.92, 4.02, 0, m);
+      solid.finish(LANTERN).wall(m, 4.02, 4.6, 0, circle(0.18, 6, c.x, c.z));
+      solid.finish(IRON);
+    }
+    const tip = new THREE.Vector3(x, 5.6, z);
+    if (last) string(solid, last, tip, 0.9);
+    last = tip;
+  }
+}
+
+/**
+ * Promenade round the fountain lake: plank paving with pale bands, railing and
+ * lamps. Spacing and sizes by eye; the plan follows the mapped shore.
+ */
+export function fountainWalk(skin: THREE.Material) {
+  const solid = new Solid();
+  promenade(solid, MALL, [0.03, 0.76]);
+  promenade(solid, PLAZA, [0.24, 0.97]);
+  for (const [a, b, inland] of SOUK) lanterns(solid, a, b, inland);
+  const mesh = solid.build(skin);
+  // Points above are counted from the tower; the model stands by the lake.
+  mesh.geometry.translate(-WALK[0], 0, -WALK[1]);
+  const group = new THREE.Group();
+  group.add(mesh);
+  return group;
+}
+
+/** Where the model is placed. */
+export const WALK: Point = [250, 70];

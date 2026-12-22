@@ -43,6 +43,20 @@ SKIP |= {"f5dd550a", "a25771d1", "c9537f4d", "d0f03cfd", "61287b48", "dca58bd8",
 # Towers of Jumeirah Lakes Towers, see landmarks/jlt-towers.ts.
 SKIP |= {"2f39e2ce", "190e7566", "fca8ea71", "46b8c21a", "56ebe2f4", "13b66e3c", "0643a32e", "b241a863", "54ba7181", "e14d28ec",
          "d78f2b6d"}  # and the McDonald's in front of Cluster M
+# The watchtowers at the mouth of the creek, see landmarks/creek-towers.ts.
+SKIP |= {"463ded3d", "92b07fcf"}
+# The equal blocks of Karama Shopping Complex, see landmarks/karama.ts.
+SKIP |= {"04ae3fe8", "07f22c2a", "bba22ab0", "24e95a05", "d742bf7c", "4ff3ab9d", "8d7699f1", "249d232a", "93848c57", "798a9767",
+         "9f4ce0bf", "7123a981", "2654eae8", "dadeb511", "06b487ac", "8b424167", "aab9a21c", "97a9f003"}
+SKIP |= {"e4afaf84"}  # Naif Market, see landmarks/old-fronts.ts
+# Lattice funnels on Bluewaters, see landmarks/bluewaters.ts.
+SKIP |= {"6b777b0c", "064a7e82", "38b06745", "e7d0e205", "e74f46f2", "657483df", "b54acf2a", "2232cc3d", "2d0ca389", "446dbde2",
+         "eb8094a0", "b989e529", "a687e389", "ff837a5d", "9b270b92"}
+# Al Fattan towers, the Sofitel portal and three bridges over The Walk, see landmarks/jbr.ts.
+SKIP |= {"759b2734", "f46cd3e9", "e35bab26", "635e88c5", "76b5a222"}
+SKIP |= {"21bf12b4"}  # Coca-Cola Arena, see landmarks/arena.ts
+# The towers round their northern lake, see landmarks/jlt-lake*.ts.
+SKIP |= {"6a5d01f6", "0cdaf599", "545334c9", "cb81398e", "81aeb4de", "49c58592"}
 ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
 MALL, KHALIFA = "6616dedf", "289645fe"
 # Low glass pavilions with silver louvres around the foot of the Burj Khalifa.
@@ -50,7 +64,9 @@ PAVILIONS = {"df711e1a", "c2773c31", "41f9e4a2"}
 FIX_HEIGHT = {"70745246": 4.0,  # Dubai Creek Tower: only the foundation exists
               # Podiums of Jumeirah Beach Residence, guessed as tall as their towers.
               "ac85ae70": 21.0, "dfc4f470": 21.0, "19a10199": 21.0, "1963aae7": 21.0, "a6be8f59": 21.0, "f2b1bd8c": 21.0,
-              "fe76e4de": 13.0}  # low shopping arcade beside Atlantis, an estimate
+              "fe76e4de": 13.0,  # low shopping arcade beside Atlantis, an estimate
+              # Two-storey shops on Bluewaters, lower than the lattice funnels over them; heights by eye.
+              "389cbc3a": 10.5, "d395d603": 11.5, "d13ec0cd": 11.5, "fc148038": 11.0}
 ATLANTIS, THE_LINK = "f5dd550a", "247d4d94"
 STYLE = dict(villa=0, apartment=1, glass=2, industrial=3, mosque=4, commercial=5, canopy=6, deck=7, rock=8,
              metal=9, civic=10, greenhouse=11, gold=12, khalifa=13, louvre=14, mall=15)
@@ -426,7 +442,8 @@ for r2, g2 in [*aland, (irow, ig)]:
         elif r["class"] in ("runway", "taxiway") and y == 1:
             apoly.append(q.buffer(28 if r["class"] == "runway" else 11, cap_style="flat"))
             akind.append(17 if r["class"] == "runway" else 12)
-for kd, q in json.loads((CACHE / "deck_grounds.json").read_text()):
+GROUNDS = [v for f in ("deck_grounds.json", "quays.json") for v in json.loads((CACHE / f).read_text())]
+for kd, q in GROUNDS:
     if kd < 0:  # lines, see below
         continue
     apoly += [v for v in shapely.get_parts(shapely.from_wkt(q)) if v.geom_type == "Polygon"]
@@ -470,7 +487,7 @@ LINE = {"wall": 0, "fence": 1, "hedge": 2, "power_line": 3, "city_wall": 0, "ret
         "guard_rail": 4, "pier": 5, "boardwalk": 5}
 cutter = shapely.STRtree(cells)
 drawn = [(LINE[icls[k]], ig[k]) for k in np.flatnonzero(np.isin(icls, list(LINE)))]
-drawn += [(-kd, shapely.from_wkt(q)) for kd, q in json.loads((CACHE / "deck_grounds.json").read_text()) if kd < 0]
+drawn += [(-kd, shapely.from_wkt(q)) for kd, q in GROUNDS if kd < 0]
 for kd, q in drawn:
     if q.geom_type.endswith("Polygon"):
         if kd == 5:
@@ -512,7 +529,7 @@ gp = shapely.points(px, py)
 bad = np.zeros(len(gp), bool)
 orchard = [q for r, q in zip(*aland[0]) if r["class"] == "orchard"]
 bad[shapely.STRtree(orchard).query(gp, predicate="within")[0]] = True
-lawn = np.isin(akind, [4, 5, 6, 7, 11, 12, 14, 15, 16, 17])
+lawn = np.isin(akind, [4, 5, 6, 7, 11, 12, 14, 15, 16, 17, 20])
 bad[shapely.STRtree(apoly[lawn]).query(gp, predicate="within")[0]] = True
 bad[btree.query(gp, predicate="dwithin", distance=1.5)[0]] = True
 rl = shapely.linestrings(pts[:, :2], indices=np.repeat(np.arange(len(start) - 1), np.diff(start)))
@@ -549,7 +566,7 @@ for kd, c in P.items():
         for s in np.split(o, cut):
             t = (int(tx[s[0]]), int(ty[s[0]]))
             tiles[t]["p"].append(np.column_stack([rel(c[s], t), np.full(len(s), kd)]))
-deck_plants = np.load(CACHE / "deck_plants.npy")
+deck_plants = np.vstack([np.load(CACHE / "deck_plants.npy"), np.load(CACHE / "quay_plants.npy")])
 near = shapely.points(deck_plants[:, :2])
 i, j = rt.query(near, predicate="dwithin", distance=11)
 bad = np.zeros(len(near), bool)

@@ -340,9 +340,7 @@ def grounds(cover, shapes):
         c = shapely.get_coordinates(shapely.line_interpolate_point(ring, np.arange(4, ring.length, 11.0)))
         for k in np.flatnonzero(shapely.contains_xy(lawn, c)):
             plants.append((*c[k], (PALM, TREE, PALM, BLOSSOM, TREE, SHRUB)[k % 6], k * 1.7, 0.85 + k % 4 * 0.1))
-    # The promenade round the lakes: a stone edge with a railing, and palms behind it.
-    edge = shapely.intersection(shapely.boundary(shapely.simplify(water, 1.2).buffer(0.5)), near)
-    edge = shapely.line_merge(shapely.difference(edge, shapely.union(cover.buffer(1), drive.buffer(1))))
+    # The promenade round the lakes; its edge and railing come from quays.py.
     blocked = shapely.union_all([cover.buffer(9.5), built.buffer(4), drive.buffer(1.5)])
     promenade = shapely.intersection(paved, shapely.union(water.buffer(24), cover.buffer(9)))
     promenade = shapely.difference(promenade, shapely.union_all([drive.buffer(2.5), *lot])).buffer(-0.8).buffer(0.8)
@@ -351,20 +349,28 @@ def grounds(cover, shapes):
     beds = []
     shapely.prepare([near, blocked])
     for ring in shapely.get_parts(lines_[1]):
-        for start in np.arange(4, ring.length - 26, 34.0):
-            bed = substring(ring, start, start + 26).buffer(2.5)
-            if shapely.contains(near, bed) and not shapely.intersects(blocked, bed):
-                beds.append(bed)
-                for k, m in enumerate(np.arange(start + 2.5, start + 25, 4.6)):
-                    p = ring.interpolate(m)
-                    plants.append((p.x, p.y, (TREE, SHRUB, PALM, BLOSSOM, PALM)[k % 5], m * 1.3, 0.85 + k % 3 * 0.12))
+        start = 3.0
+        while start < ring.length - 9:
+            # The longest bed that fits here, or a step further.
+            for long, deep in ((26, 2.5), (14, 2.5), (9, 1.6)):
+                bed = substring(ring, start, min(start + long, ring.length)).buffer(deep)
+                if shapely.contains(near, bed) and not shapely.intersects(blocked, bed):
+                    break
+            else:
+                start += 4
+                continue
+            beds.append(bed)
+            for k, m in enumerate(np.arange(start + 2, start + long - 0.5, 4.6)):
+                p = ring.interpolate(m)
+                plants.append((p.x, p.y, (PALM, TREE, PALM, SHRUB, PALM, BLOSSOM)[k % 6], m * 1.3, 0.9 + k % 3 * 0.12))
+            start += long + 8
     beds = shapely.union_all(beds)
     shapely.prepare(beds)
     for ring in shapely.get_parts([lines_[0], lines_[2]]):
         c = shapely.get_coordinates(shapely.line_interpolate_point(ring, np.arange(1, ring.length, 2.0)))
         t = np.roll(c, -1, 0) - c
         plants += [(*c[k], HEDGE, np.arctan2(t[k][1], t[k][0]), 0.7) for k in np.flatnonzero(shapely.contains_xy(beds, c)) if np.hypot(*t[k]) > 1.5]
-    shapes += [(19, paved), (20, promenade), (1, lawn), (1, beds), (-6, edge)]
+    shapes += [(19, paved), (20, promenade), (1, lawn), (1, beds), (-18, shapely.boundary(beds))]
     return plants
 
 

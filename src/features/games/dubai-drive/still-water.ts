@@ -1,0 +1,183 @@
+// Sheltered water: the lakes, the Marina, the canal and the Creek lie almost
+// flat and mirror the towers around them. A small second picture of the
+// buildings, seen from below the surface, is drawn only while such water is near.
+import * as THREE from "three";
+import { shared } from "./shaders";
+
+/** Middle lines as x, z, x, z, then half the width in metres and stillness. */
+export const INLAND: readonly (readonly number[])[] = [
+  [-13912, 14798, -12296, 12916, 240, 1], // Jumeirah Lakes Towers
+  [170, 170, 171, 171, 330, 1], // below the Burj Khalifa
+  [-15000, 13900, -14400, 14080, 200, 0.75], // Dubai Marina
+  [-14400, 14080, -13700, 13350, 200, 0.75],
+  [-13700, 13350, -12850, 12480, 200, 0.75],
+  [-12850, 12480, -13800, 11500, 200, 0.75],
+  [-4000, 100, -3000, 1000, 200, 0.75], // canal and Business Bay
+  [-3000, 1000, -2000, 1200, 200, 0.75],
+  [-2000, 1200, -500, 1700, 200, 0.75],
+  [-500, 1700, 300, 1550, 200, 0.75],
+  [300, 1550, 1400, 600, 240, 0.75],
+  [1400, 600, 3000, 700, 200, 0.75],
+  [1900, -9000, 1800, -8000, 420, 0.5], // the Creek
+  [1800, -8000, 2500, -7600, 420, 0.5],
+  [2500, -7600, 3600, -7000, 420, 0.5],
+  [3600, -7000, 5300, -5800, 420, 0.5],
+  [5300, -5800, 5900, -4800, 420, 0.5],
+  [5900, -4800, 6500, -3800, 420, 0.5],
+  [6500, -3800, 6900, -2800, 420, 0.5],
+  [6900, -2800, 6500, -1800, 420, 0.5],
+];
+
+const number = (v: number) => (Number.isInteger(v) ? `${v}.` : `${v}`);
+
+export const stillWater = /* glsl */ `
+uniform sampler2D uMirror; uniform mat4 uMirrorView; uniform float uMirrorOn;
+const vec4 INLAND[${INLAND.length}] = vec4[${INLAND.length}](${INLAND.map(
+  (s) => `vec4(${s.slice(0, 4).map(number).join()})`,
+).join()});
+const vec2 REACH[${INLAND.length}] = vec2[${INLAND.length}](${INLAND.map(
+  (s) => `vec2(${s.slice(4).map(number).join()})`,
+).join()});
+/** How still the water is here, 0 to 1, and whether it is a dark lake. */
+vec2 inland(vec2 p) {
+  float still = 0., lake = 0.;
+  for (int i = 0; i < ${INLAND.length}; i++) {
+    vec2 a = INLAND[i].xy, d = INLAND[i].zw - a;
+    float r = distance(p, a + d * clamp(dot(p - a, d) / dot(d, d), 0., 1.));
+    float here = REACH[i].y * smoothstep(REACH[i].x * 1.45, REACH[i].x, r);
+    still = max(still, here);
+    if (i == 0) lake = here;
+  }
+  return vec2(still, lake);
+}
+/** The towers in the water; the waves of normal n pull the picture about. */
+vec4 towers(vec3 P, vec3 V, vec3 n) {
+  vec4 q = uMirrorView * vec4(P, 1.);
+  vec2 side = normalize(vec2(-V.z, V.x) + 1e-5);
+  vec2 uv = q.xy / q.w + vec2(dot(n.xz, side) * .22, dot(n.xz, vec2(side.y, -side.x)) * .4);
+  vec2 rim = smoothstep(vec2(0.), vec2(.04), uv) * smoothstep(vec2(1.), vec2(.96), uv);
+  return vec4(texture2D(uMirror, clamp(uv, .002, .998), .8).rgb, uMirrorOn * rim.x * rim.y);
+}
+// At night every lamp on the far bank draws a long trembling line on the water.
+vec3 streaks(vec3 V, float up, vec3 n, vec2 p) {
+  float a = atan(V.z, V.x) * 70. + n.x * 1.3;
+  vec3 sum = vec3(0.);
+  for (float o = 0.; o < 2.; o++) {
+    float at = a * (1. + o * .37), i = floor(at);
+    vec4 h = vec4(hash12(vec2(i, 3. + o)), hash12(vec2(i, 11. + o)), hash12(vec2(i, 23. + o)), hash12(vec2(i, 31. + o)));
+    float line_ = smoothstep(.05 + .16 * h.y, 0., abs(at - i - .3 - .4 * h.z)) * step(.42, h.x);
+    float low = exp(-abs(up - .015 - .1 * h.z * h.z) * mix(9., 22., h.w));
+    vec3 hue = h.w < .56 ? vec3(1., .55, .18) : h.w < .8 ? vec3(1., .82, .55) : h.w < .93 ? vec3(.85, .93, 1.) : h.w < .97 ? vec3(1., .12, .1) : vec3(.15, .4, 1.);
+    sum += hue * line_ * low * (.35 + h.y);
+  }
+  return sum * (.45 + 1.1 * noise4(p * .55).g);
+}
+`;
+
+/** Objects that show in the water carry this layer besides the usual one. */
+const MIRRORED = 1;
+export function mirrored(object: THREE.Object3D) {
+  object.traverse((o) => o.layers.enable(MIRRORED));
+}
+
+/** Distance from a point to the nearest sheltered water, and where that is. */
+export function nearestInland(x: number, z: number) {
+  let best = { d: Number.POSITIVE_INFINITY, x, z };
+  for (const [ax, az, bx, bz, half] of INLAND) {
+    const [dx, dz] = [bx - ax, bz - az];
+    const t = THREE.MathUtils.clamp(
+      ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz),
+      0,
+      1,
+    );
+    const [qx, qz] = [ax + dx * t, az + dz * t];
+    const d = Math.max(Math.hypot(x - qx, z - qz) - half, 0);
+    if (d < best.d) best = { d, x: qx, z: qz };
+  }
+  return best;
+}
+
+export class StillWater {
+  private target = new THREE.WebGLRenderTarget(8, 8, {
+    type: THREE.HalfFloatType,
+    generateMipmaps: true,
+    minFilter: THREE.LinearMipmapLinearFilter,
+  });
+  private camera = new THREE.PerspectiveCamera();
+  private view = new THREE.Matrix4();
+  private look = new THREE.Vector3();
+  private size = new THREE.Vector2();
+  constructor() {
+    this.camera.layers.set(MIRRORED);
+    shared.uMirror.value = this.target.texture;
+    shared.uMirrorView.value = this.view;
+  }
+
+  /**
+   * Compiles the materials for the small picture in the background: it has no
+   * tone mapping, so they need a second program. False until they are ready.
+   */
+  ready(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
+    if (this.warm === "cold") {
+      this.warm = "warming";
+      const jobs: Promise<unknown>[] = [];
+      const known = new Set<THREE.Material>();
+      renderer.setRenderTarget(this.target);
+      scene.traverse((o) => {
+        if (!(o instanceof THREE.Mesh) || !o.layers.isEnabled(MIRRORED)) return;
+        if (Array.isArray(o.material) || known.has(o.material)) return;
+        known.add(o.material);
+        jobs.push(renderer.compileAsync(o, this.camera, scene));
+      });
+      renderer.setRenderTarget(null);
+      void Promise.allSettled(jobs).then(() => {
+        this.warm = "ready";
+      });
+    }
+    return this.warm === "ready";
+  }
+  private warm: "cold" | "warming" | "ready" = "cold";
+
+  /** Draws the city upside down as the water at height `level` shows it. */
+  draw(
+    renderer: THREE.WebGLRenderer,
+    scene: THREE.Scene,
+    eye: THREE.PerspectiveCamera,
+    level: number,
+  ) {
+    const { camera, view, look, size } = this;
+    renderer.getDrawingBufferSize(size);
+    const width = Math.min(Math.round(size.x * 0.4), 720);
+    const height = Math.max(Math.round((width * size.y) / size.x), 2);
+    if (this.target.width !== width || this.target.height !== height)
+      this.target.setSize(width, height);
+    camera.position.copy(eye.position);
+    camera.position.y = 2 * level - eye.position.y;
+    eye.getWorldDirection(look);
+    look.y *= -1;
+    camera.up.set(0, 1, 0);
+    camera.lookAt(look.add(camera.position));
+    camera.fov = eye.fov;
+    camera.aspect = eye.aspect;
+    camera.near = eye.near;
+    camera.far = 3200;
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    const { shadowMap } = renderer;
+    const shadows = shadowMap.autoUpdate;
+    shadowMap.autoUpdate = false;
+    renderer.setRenderTarget(this.target);
+    renderer.render(scene, camera);
+    renderer.setRenderTarget(null);
+    shadowMap.autoUpdate = shadows;
+    view
+      .set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1)
+      .multiply(camera.projectionMatrix)
+      .multiply(camera.matrixWorldInverse);
+    shared.uMirrorOn.value = 1;
+  }
+
+  dispose() {
+    this.target.dispose();
+  }
+}

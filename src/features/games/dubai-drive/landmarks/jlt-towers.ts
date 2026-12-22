@@ -33,6 +33,79 @@ import type { Point } from "./kit";
 const SOUTH_WEST = 225;
 const NORTH_EAST = 45;
 
+/** Printed boards in front of an empty shop: pink waves around a white door. */
+function hoarding(m: Model, x0: number, x1: number, y0: number, y1: number) {
+  panel(m, x0, x1, y0, y1, 0.14, paint("#e6d3d8", 0.1));
+  const waves = [new Faces(), new Faces()];
+  const inside = (x: number, y: number): Vec => [
+    Math.min(Math.max(x, x0), x1),
+    Math.min(Math.max(y, y0), y1 - 1.5),
+    0.17,
+  ];
+  for (const s of [1, -1])
+    for (let k = 0; k < 6; k++) {
+      const from = s > 0 ? x0 : x1;
+      const at = (i: number, r: number) => {
+        const a = -0.5 + (i / 12) * 2.1;
+        const wide = 1 + 0.16 * Math.sin(a * 3 + k);
+        return inside(
+          from + s * Math.cos(a) * r * wide,
+          y0 + Math.sin(a) * r * 1.9 + 0.6,
+        );
+      };
+      for (let i = 0; i < 12; i++) {
+        const r = 0.35 + k * 0.4;
+        const face = [
+          at(i, r),
+          at(i, r + 0.23),
+          at(i + 1, r + 0.23),
+          at(i + 1, r),
+        ];
+        const [p, q, u, v] = s > 0 ? face : face.reverse();
+        waves[k % 2].quad(p, q, u, v);
+      }
+    }
+  waves[0].into(m, paint("#c4567d"));
+  waves[1].into(m, paint("#d98aa4"));
+  const middle = (x0 + x1) / 2;
+  panel(m, middle - 0.75, middle + 0.75, y0, y0 + 3, 0.2, paint("#eceae4"));
+}
+
+/** Red pillar hydrant with two capped outlets. */
+function hydrant(m: Model, x: number, z: number) {
+  const red = paint("#b3222a");
+  m.bar(
+    [
+      [x, -0.1, z],
+      [x, 0.8, z],
+    ],
+    0.12,
+    red,
+    10,
+  );
+  turned(
+    m,
+    [x, 0.8, z],
+    [
+      [0.17, 0],
+      [0.17, 0.06],
+      [0.1, 0.2],
+      [0.02, 0.25],
+    ],
+    red,
+    10,
+  );
+  m.bar(
+    [
+      [x - 0.26, 0.55, z],
+      [x + 0.26, 0.55, z],
+    ],
+    0.075,
+    red,
+    8,
+  );
+}
+
 /** HDS Business Centre, 160 m: bowed ribbon-glass sides and flat ends. */
 export function hdsCentre(ring: Point[]) {
   const { turn, w, d } = facing(ring, NORTH_EAST);
@@ -198,21 +271,7 @@ export function hdsCentre(ring: Point[]) {
         .into(m, metal("#dcd7cf"));
       panel(m, -2.5, 2.5, 0, 3.3, 0.35, lamp("#d9c7a4", 0.35));
       panel(m, -11.6, -6, 0.9, 5.4, 0.12, paint("#d6d4c8"));
-      panel(
-        m,
-        6.2,
-        12,
-        0.4,
-        6.6,
-        0.12,
-        facade("#dfe0dd", "#6d7b80", {
-          pane: 1.9,
-          storey: 6.2,
-          band: 0.05,
-          pier: 0.05,
-          depth: 0.15,
-        }),
-      );
+      hoarding(m, 6.2, 12.2, 0.4, 6.4);
       m.fine = true;
       const slats = new Faces();
       for (const y of every(1.2, 5.2, 0.35))
@@ -223,6 +282,7 @@ export function hdsCentre(ring: Point[]) {
           [-11.5, y + 0.1, 0.24],
         );
       slats.into(m, paint("#a9a89e"));
+      for (const x of [14.2, 15.1]) hydrant(m, x, 2.6);
       m.fine = false;
     });
   }
@@ -265,6 +325,7 @@ export function hdsCentre(ring: Point[]) {
     name("HDS BUSINESS CENTRE", 29, "#f4f5f3", sides, {
       bend: (x) => curve(x) + 0.25,
     }),
+    name("PRIMA DONNA", 4.4, "#b8466f", [[[9.2, 5.55, half + 0.2], 0]]),
   );
 }
 

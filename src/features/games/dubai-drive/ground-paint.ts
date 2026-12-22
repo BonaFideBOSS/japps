@@ -20,6 +20,7 @@ const fills: Record<number, string> = {
   16: "rgba(172,84,62,.95)", // running track
   17: "rgba(74,74,76,1)", // runway
   19: "rgba(158,142,132,.94)", // brick paving
+  20: "rgba(182,179,174,.97)", // promenade slabs
 };
 
 /** Share of clipped lawn (red), paving (green) and loose sand (blue). */
@@ -41,6 +42,7 @@ const surfaces: Record<number, string> = {
   16: "rgb(0,255,0)",
   17: "rgb(0,255,0)",
   19: "rgb(0,255,0)",
+  20: "rgb(0,255,0)",
 };
 const PAVED = "rgb(0,255,0)";
 

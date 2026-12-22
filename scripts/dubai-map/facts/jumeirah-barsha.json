@@ -1505,7 +1505,14 @@
       "id": "3d9981cb",
       "name": "Sheraton Dubai Mall of the Emirates Hotel",
       "sign": "SHERATON",
-      "source": "name on the building; floors as mapped where known"
+      "source": "name on the building; floors as mapped where known; seen in DubaiStreetsWalker 6y0NSO4fen0-1: tan stone, two wings with stacked blue windows and arched top floor, blue glass drum between them, 5-storey stepped podium with balustrades, red Sheraton letters",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#b0885c",
+      "trim": "#dcd0b4",
+      "glass": "blue",
+      "crown": "flat",
+      "podium": 5
     },
     {
       "id": "ca79f435",

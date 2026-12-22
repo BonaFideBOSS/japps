@@ -6,6 +6,7 @@ import { facade, lamp, type Model, metal, paint, stone } from "./coat";
 import type { Point } from "./kit";
 
 const CREAM = paint("#dcd3c3", 0.12);
+const WHITE = paint("#e8e6df", 0.12);
 const SOFFIT = paint("#e4ded2", 0.5);
 const BAND = paint("#5d6269", 0.2);
 const STEEL = metal("#8f9499");
@@ -26,7 +27,8 @@ const SIGN = 1.05;
 const LINE = 64;
 
 /** Colours of raised letters, by trade; see scripts/dubai-map/signs.py. */
-const LETTERS = ["#f5f2ea", "#f2c230", "#f5f2ea", "#58d08a", "#f5f2ea"];
+const LETTERS = ["#f5f2ea", "#f2c230", "#f5f2ea", "#e8453c", "#f5f2ea"];
+const PANELS = ["#1d1f22", "#2b2f35", "#3c434c", "#1d1f22", "#53585f"];
 
 export interface Board {
   text: string;
@@ -73,13 +75,24 @@ export function shopFront(
   slab(0, l, -0.15, 0.12, -DECK - 2, 0.1, CREAM);
   slab(0.3, l - 0.3, 0.12, 0.3, -DECK - 0.05, -0.5, FRONT);
   slab(-0.1, l + 0.1, 0, OUT, -0.62, -0.12, SOFFIT);
-  slab(-0.1, l + 0.1, OUT - 0.3, OUT, -0.62, 0.42, CREAM);
+  slab(-0.1, l + 0.1, OUT - 0.3, OUT, -0.62, 0.42, WHITE);
   for (const e of [0.12, l - 0.12])
     slab(e - 0.15, e + 0.15, 0, OUT - 0.3, -0.12, 0.42, CREAM);
   slab(0, l, OUT - 0.26, OUT - 0.04, -1.72, -0.62, BAND);
-  for (let i = 0; i <= count; i++) {
-    const s = Math.min(Math.max(i * step, 0.28), l - 0.28);
+  // Square piers at the ends, round white columns between them.
+  for (const s of [0.28, l - 0.28])
     slab(s - 0.28, s + 0.28, OUT - 0.5, OUT + 0.06, -DECK - 1, 0.42, CREAM);
+  for (let i = 1; i < count; i++) {
+    const [x, z] = at(i * step, OUT - 0.27);
+    m.bar(
+      [
+        [x, -DECK - 1, z],
+        [x, -0.6, z],
+      ],
+      0.23,
+      WHITE,
+      10,
+    );
   }
   m.fine = true;
   // Leaning steel railing round the terrace.
@@ -193,19 +206,20 @@ export function shopNames(boards: Board[]) {
   const parts: number[][] = [[], [], []];
   const index: number[] = [];
   boards.forEach((board, i) => {
-    let long = 1;
+    // Every board fills its bay: dark, with raised letters in the middle.
+    const w = Math.min(board.width, (512 / LINE) * SIGN);
+    const h = SIGN;
+    const long = (w / SIGN) * LINE;
+    const k = board.trade + board.text.length;
     if (ctx) {
-      ctx.font = `700 ${LINE * 0.62}px 'Helvetica Neue', Arial, sans-serif`;
+      ctx.font = `700 ${LINE * 0.56}px 'Helvetica Neue', Arial, sans-serif`;
       ctx.textBaseline = "middle";
-      ctx.fillStyle = "#5d6269";
+      ctx.textAlign = "center";
+      ctx.fillStyle = PANELS[(k * 3) % 5];
       ctx.fillRect(0, i * LINE, 512, LINE);
-      ctx.fillStyle = LETTERS[(board.trade + board.text.length) % 5];
-      long = Math.min(ctx.measureText(board.text).width + 16, 512);
-      ctx.fillText(board.text, 8, (i + 0.54) * LINE, 496);
+      ctx.fillStyle = LETTERS[k % 5];
+      ctx.fillText(board.text, long / 2, (i + 0.54) * LINE, long - 24);
     }
-    // The letters keep their shape; long names shrink to fit the bay.
-    const w = Math.min((long / LINE) * SIGN, board.width);
-    const h = (w * LINE) / long;
     const [c, s] = [Math.cos(board.turn), Math.sin(board.turn)];
     const first = parts[0].length / 3;
     for (const [u, v] of [

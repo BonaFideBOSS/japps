@@ -1674,11 +1674,13 @@
       "floors": 53,
       "height": 265,
       "style": "glass",
-      "look": "curtain",
+      "look": "strips",
       "glass": "blue",
       "crown": "spire",
       "podium": 6,
-      "source": "twin 265 m glass towers modelled on the Chrysler Building over a six-level podium (Wikipedia, asgcgroup.com)"
+      "source": "twin 265 m glass towers modelled on the Chrysler Building over a six-level podium (Wikipedia, asgcgroup.com); seen in DubaiStreetsWalker F5vqvP-2JbA-1, a8sdK-8L4-w-1: twin stone-clad shafts, pale beige-grey with closely set vertical windows, pink-brown band at 2/3 height, big arched glass entrance, open steel crown with spire",
+      "wall": "#c9c0b2",
+      "trim": "#c9c4b8"
     },
     {
       "name": "Business Central Tower B",
@@ -1735,7 +1737,13 @@
       "name": "Icon Tower",
       "floors": 15,
       "height": 60,
-      "source": "15 floors of offices (Bayut)"
+      "source": "15 floors of offices (Bayut); seen in DubaiStreetsWalker 2eHVlT8nbkg-3, NPKnjDxwBvQ-2: dark blue glass strips, silver-white spandrels, sloping grey entrance canopy; Aster and Spinneys at ground level",
+      "style": "glass",
+      "look": "ribbon",
+      "wall": "#cdd1d4",
+      "trim": "#a7b3bb",
+      "glass": "blue",
+      "crown": "flat"
     },
     {
       "id": "78a6f01b",

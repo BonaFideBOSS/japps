@@ -142,7 +142,9 @@ if (drive || kind > 13.5 && kind < 14.5) {
   // Sodium lamps: pools of amber, strongest over the main roads.
   float busy = kind < 1.5 ? 4. : kind < 4.5 ? 2.8 : 1.8;
   // From a distance only the lit surface is left to see.
-  busy *= mix(.42, 1., smoothstep(.02, .5, px));
+  float away = smoothstep(.02, .5, px);
+  float pools = .5 + .5 * cos(s * .196 + x * .05);
+  busy *= mix(.2 + .26 * pools * pools, 1., away);
   gGlow = vec3(1., .5, .15) * c * uNight * busy;
 } else {
   vec4 broad = noise4(lp * .06), fine = noise4(lp * 1.1), grit = noise4(lp * 17.);

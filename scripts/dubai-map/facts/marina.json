@@ -14,13 +14,39 @@
       "crown": "flat",
       "source": "seen from the street by a resident",
       "front": {
-        "from": [25.0700833, 55.1270098],
-        "to": [25.0700248, 55.1272348],
+        "from": [
+          25.0700833,
+          55.1270098
+        ],
+        "to": [
+          25.0700248,
+          55.1272348
+        ],
         "boards": [
-          [4.6, 5.6, 5, "Pink Pearl"],
-          [11.8, 4, 0, "MARINA 1"],
-          [16.6, 4.6, 5, "Hair Cut"],
-          [21.3, 4, 8, "Collinear"]
+          [
+            4.6,
+            5.6,
+            5,
+            "Pink Pearl"
+          ],
+          [
+            11.8,
+            4,
+            0,
+            "MARINA 1"
+          ],
+          [
+            16.6,
+            4.6,
+            5,
+            "Hair Cut"
+          ],
+          [
+            21.3,
+            4,
+            8,
+            "Collinear"
+          ]
         ]
       }
     },
@@ -1755,9 +1781,10 @@
       "height": 360,
       "style": "glass",
       "look": "curtain",
-      "glass": "blue",
+      "glass": "green",
       "crown": "spire",
-      "source": "Wikipedia list of tallest buildings in Dubai; appearance recalled from photographs"
+      "source": "Wikipedia list of tallest buildings in Dubai; appearance recalled from photographs; seen in DubaiStreetsWalker yc2A0y0Kp7M-1 (west side): flat front of green curtain glass between silver-grey piers, beside a full-height half cylinder in silver-white floor bands; low ribbed stone podium with green glass gables",
+      "trim": "#a7b3bb"
     },
     {
       "id": "da124449",
@@ -1765,7 +1792,12 @@
       "floors": 45,
       "height": 180,
       "style": "glass",
-      "source": "Wikipedia; offices; glass and steel facade (aigentsrealty, Cushman & Wakefield), colour unknown"
+      "source": "Wikipedia; offices; glass and steel facade (aigentsrealty, Cushman & Wakefield), colour unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-3, 3WD75ToDDj4-3, zV5pGkOd1sw-2: three equal white towers, a white band and a grey glass band per floor, one taller plain band at about 60 % height",
+      "look": "ribbon",
+      "wall": "#e6e6e2",
+      "trim": "#f2f0ea",
+      "glass": "silver",
+      "crown": "flat"
     },
     {
       "id": "3149e347",
@@ -1773,7 +1805,12 @@
       "floors": 45,
       "height": 180,
       "style": "glass",
-      "source": "Wikipedia; offices; glass and steel facade (aigentsrealty, Cushman & Wakefield), colour unknown"
+      "source": "Wikipedia; offices; glass and steel facade (aigentsrealty, Cushman & Wakefield), colour unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-3, 3WD75ToDDj4-3, zV5pGkOd1sw-2: three equal white towers, a white band and a grey glass band per floor, one taller plain band at about 60 % height",
+      "look": "ribbon",
+      "wall": "#e6e6e2",
+      "trim": "#f2f0ea",
+      "glass": "silver",
+      "crown": "flat"
     },
     {
       "id": "dbbf016e",
@@ -1781,7 +1818,12 @@
       "floors": 45,
       "height": 180,
       "style": "glass",
-      "source": "Wikipedia; offices; glass and steel facade (aigentsrealty, Cushman & Wakefield), colour unknown"
+      "source": "Wikipedia; offices; glass and steel facade (aigentsrealty, Cushman & Wakefield), colour unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-3, 3WD75ToDDj4-3, zV5pGkOd1sw-2: three equal white towers, a white band and a grey glass band per floor, one taller plain band at about 60 % height",
+      "look": "ribbon",
+      "wall": "#e6e6e2",
+      "trim": "#f2f0ea",
+      "glass": "silver",
+      "crown": "flat"
     },
     {
       "id": "60db68af",
@@ -1808,8 +1850,10 @@
       "height": 340,
       "style": "glass",
       "look": "curtain",
-      "glass": "blue",
-      "source": "81 storeys, 340 m, faceted glass (web listing; CTBUH gives 77 and 333 m)"
+      "glass": "silver",
+      "source": "81 storeys, 340 m, faceted glass (web listing; CTBUH gives 77 and 333 m); seen in DubaiStreetsWalker yc2A0y0Kp7M-1 (far, hazy): pale silver faceted shaft, narrow waist with sloped facets, square flat top",
+      "trim": "#f2f0ea",
+      "crown": "flat"
     },
     {
       "id": "82d3ee26",
@@ -1830,8 +1874,10 @@
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
-      "trim": "#a7b3bb",
-      "source": "Bayut, Cushman & Wakefield; indigo glass in a silver-grey A-shaped frame by Atkins (Bayut, SkyscraperCity)"
+      "trim": "#f2f0ea",
+      "source": "Bayut, Cushman & Wakefield; indigo glass in a silver-grey A-shaped frame by Atkins (Bayut, SkyscraperCity); seen in DubaiStreetsWalker 3WD75ToDDj4-2, KE6x57BywbM-3: white A-shaped truss with 7 X-braced panels tapering to a point in front of dark blue glass, pale mirror glass sides, open ring canopy behind the tip",
+      "wall": "#e9e8e3",
+      "crown": "spire"
     },
     {
       "id": "190e7566",
@@ -1941,14 +1987,21 @@
       "id": "4da2c6d3",
       "name": "Fortune Tower",
       "style": "glass",
-      "source": "offices, aluminium cladding (CTBUH); glass colour unknown"
+      "source": "offices, aluminium cladding (CTBUH); glass colour unknown; seen in DubaiStreetsWalker the title picture of ou-4DL7tm00: rounded front, blue-teal curtain glass with thin floor lines",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "flat"
     },
     {
       "id": "00137a41",
       "name": "The Palladium",
       "style": "apartment",
-      "look": "balcony_stacks",
-      "source": "flats with large balconies beside central glazing above ten glazed office floors (dar.ae, architect); colours unknown"
+      "look": "grid",
+      "source": "flats with large balconies beside central glazing above ten glazed office floors (dar.ae, architect); colours unknown; seen in DubaiStreetsWalker KE6x57BywbM-2 and the title picture of ou-4DL7tm00: light sand stone, square green windows in a grid, taller green bays on the corners, balconies stacked in the middle; 2-storey stone podium with rail",
+      "wall": "#d8cdbb",
+      "trim": "#dcd0b4",
+      "glass": "green",
+      "crown": "flat"
     },
     {
       "id": "53b854f2",
@@ -1970,15 +2023,22 @@
       "id": "49c58592",
       "name": "Global Lake View",
       "style": "apartment",
-      "look": "fins",
-      "source": "residential, vertically expressed glass facade (dxboffplan); colours unknown"
+      "look": "balcony_stacks",
+      "source": "residential, vertically expressed glass facade (dxboffplan); colours unknown; seen in DubaiStreetsWalker 3WD75ToDDj4-2, ou-4DL7tm00-3: pale grey square tiles, one recessed column of dark balconies up the middle of each front, thin mast",
+      "wall": "#cfccc4",
+      "trim": "#4b4e52",
+      "crown": "flat"
     },
     {
       "id": "81aeb4de",
       "name": "Al Shera Tower",
       "style": "apartment",
-      "look": "grid",
-      "source": "residential, structured grid of full-height windows (aigentsrealty); colours unknown"
+      "look": "balcony_stacks",
+      "source": "residential, structured grid of full-height windows (aigentsrealty); colours unknown; seen in DubaiStreetsWalker ou-4DL7tm00-3, 3WD75ToDDj4-2: beige stone frame, teal glass in 4-storey bays, curved stacked balconies on the lake corner, overhanging arc visor on the roof",
+      "wall": "#cbb8a0",
+      "trim": "#dcd0b4",
+      "glass": "teal",
+      "crown": "flat"
     },
     {
       "id": "d4b53689",
@@ -1996,8 +2056,12 @@
       "id": "a4cbc81c",
       "name": "HDS Tower",
       "style": "glass",
-      "look": "curtain",
-      "source": "offices, glass front with solar-reflective glazing (aigentsrealty, skyloov); glass colour unknown"
+      "look": "ribbon",
+      "source": "offices, glass front with solar-reflective glazing (aigentsrealty, skyloov); glass colour unknown; seen in DubaiStreetsWalker 3WD75ToDDj4-2: blue-grey glass in dark horizontal strips, plain beige stone cap and one tall beige pier over the roof",
+      "wall": "#c4b39c",
+      "trim": "#c9c4b8",
+      "glass": "blue",
+      "crown": "flat"
     },
     {
       "id": "545334c9",
@@ -2005,39 +2069,63 @@
       "style": "glass",
       "look": "curtain",
       "glass": "black",
-      "source": "a Jumeirah Business Centre tower beside Indigo Icon is described as one of the few black glass skyscrapers in Dubai (worldtravelimages.net); taken to be number 1, the tallest and nearest"
+      "source": "a Jumeirah Business Centre tower beside Indigo Icon is described as one of the few black glass skyscrapers in Dubai (worldtravelimages.net); taken to be number 1, the tallest and nearest; seen in DubaiStreetsWalker 3WD75ToDDj4-3, KE6x57BywbM-3: black, front of 4 smooth stacked boxes with open 2-storey gaps between them, stepped black fins at the side, sloping pergola on the roof",
+      "wall": "#1f2326",
+      "trim": "#1f2224",
+      "crown": "slope"
     },
     {
       "id": "cb81398e",
       "name": "Concorde Tower",
       "style": "glass",
-      "look": "curtain",
+      "look": "balcony_stacks",
       "glass": "blue",
-      "source": "curved glass envelope, crystal-blue exterior (aigentsrealty, metropolitan.realestate)"
+      "source": "curved glass envelope, crystal-blue exterior (aigentsrealty, metropolitan.realestate); seen in DubaiStreetsWalker 3WD75ToDDj4-3, yc2A0y0Kp7M-3, KE6x57BywbM-3: blue glass spine with a rounded, two-step top and rows of rounded white-edged balconies down both sides",
+      "wall": "#c9ced2",
+      "trim": "#a7b3bb",
+      "crown": "crescent"
     },
     {
       "id": "eb49dd36",
       "name": "Platinum Tower",
       "style": "glass",
-      "source": "offices (Cushman & Wakefield); look unknown"
+      "source": "offices (Cushman & Wakefield); look unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-2: mirror silver glass, thin steel fin ledge at every floor, curved plan, green glass lobby; KFC at its foot",
+      "look": "curtain",
+      "trim": "#a7b3bb",
+      "glass": "silver",
+      "crown": "flat"
     },
     {
       "id": "7af00cf9",
       "name": "Goldcrest Views 2",
       "style": "apartment",
-      "source": "residential (Bayut); look unknown"
+      "source": "residential (Bayut); look unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-1: warm sand walls, one wide full-height strip of pale green glass in the middle, flat top",
+      "look": "strips",
+      "wall": "#dcbb93",
+      "trim": "#dcd0b4",
+      "glass": "green",
+      "crown": "flat"
     },
     {
       "id": "2943d912",
       "name": "Mohammed Ibrahim Tower",
       "style": "apartment",
-      "source": "residential (Bayut); look unknown"
+      "source": "residential (Bayut); look unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-1: tan-pink stone, small balconies stacked all the way up, green glass column in the middle, three-step top with arched openings",
+      "look": "balcony_stacks",
+      "wall": "#c39a7a",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "stepped"
     },
     {
       "id": "b9c76c0e",
       "name": "Bonnington Tower",
       "style": "apartment",
-      "source": "hotel and serviced apartments; look unknown"
+      "source": "hotel and serviced apartments; look unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-1: off-white wall with small square windows on the left, a tall column of green glass bays on the right, dark BONNINGTON letters at about 3/4 height",
+      "look": "punched",
+      "wall": "#e4e1d6",
+      "trim": "#f2f0ea",
+      "glass": "green"
     },
     {
       "id": "bb28c838",
@@ -2718,6 +2806,169 @@
       "glass": "blue",
       "crown": "flat",
       "source": "seen in DubaiStreetsWalker KMYrPYWXQJ4-2, MyWJ1tqiEg4-2, lrAgTyCAFBo-2; matched by the Karakeeb shop: white and dark grey stripes, rounded balcony corner; about 9 floors"
+    },
+    {
+      "id": "0cdaf599",
+      "name": "Dubai Arch Tower",
+      "style": "glass",
+      "look": "balcony_bands",
+      "wall": "#ece7da",
+      "trim": "#f2f0ea",
+      "glass": "black",
+      "crown": "crescent",
+      "source": "seen in DubaiStreetsWalker 3WD75ToDDj4-3, KE6x57BywbM-3, yc2A0y0Kp7M-3: cream-white slab edges on every floor over dark glass, one cream arc running diagonally from the lower left to the upper right corner, curved horn at the roof corner, open screen top"
+    },
+    {
+      "id": "89d48b6f",
+      "name": "Goldcrest Executive Tower",
+      "style": "glass",
+      "look": "strips",
+      "wall": "#eceeec",
+      "trim": "#f2f0ea",
+      "glass": "silver",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker yc2A0y0Kp7M-1, KE6x57BywbM-2: full-height white piers about 3 m apart with silver-green mirror glass between"
+    },
+    {
+      "id": "3e8dffd7",
+      "name": "Al Shafar Tower 1",
+      "style": "glass",
+      "look": "ribbon",
+      "wall": "#d5d3cf",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "flat",
+      "podium": 7,
+      "source": "seen in DubaiStreetsWalker 2eHVlT8nbkg-3, dNv2vkQ7hAs-1: rounded blue glass tower with thin white floor lines, 7-storey pale grey parking podium with black louvre slots and green arrow sign"
+    },
+    {
+      "id": "cd88cdf6",
+      "name": "Al Shafar Tower 2",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#b59d86",
+      "trim": "#8a4b32",
+      "glass": "black",
+      "crown": "stepped",
+      "podium": 8,
+      "source": "seen in DubaiStreetsWalker dNv2vkQ7hAs-1, VAl88pRI15E-1: brown-beige tower, small paired windows, two steps at the top, 8-storey white louvred parking podium"
+    },
+    {
+      "id": "5f74617d",
+      "name": "Stella Tower",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#c3b2a8",
+      "trim": "#8a4b32",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker iFMhYBUDs_c-2: red-brown balcony fronts on every floor, blue-grey glass, lit white STELLA letters under the roof"
+    },
+    {
+      "id": "0305a8b6",
+      "name": "Al Hassani Tower",
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#cbb9a6",
+      "trim": "#dcd0b4",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker wY91J5bbklY-3 (Hiit Zone Gym and bench at its foot): curved front, beige stone frames two floors high around dark blue glass, small recessed balconies"
+    },
+    {
+      "id": "41ad8d2b",
+      "name": "Ramada by Wyndham Dubai Barsha Heights",
+      "style": "glass",
+      "look": "panels",
+      "wall": "#d3d6d8",
+      "trim": "#a7b3bb",
+      "glass": "blue",
+      "crown": "frame",
+      "source": "seen in DubaiStreetsWalker F-yqRO1GqM8-3: pale grey panels, blue-teal glass box on the corner under an open roof frame, red RAMADA letters"
+    },
+    {
+      "id": "a64a6f1d",
+      "name": "Gulf Oasis Hotel Apartments",
+      "style": "apartment",
+      "look": "ribbon",
+      "wall": "#e3e6e8",
+      "trim": "#f2f0ea",
+      "glass": "teal",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker F-yqRO1GqM8-3: white panels with wide teal-blue strips, stack of small rounded balconies on the corner"
+    },
+    {
+      "id": "f73721d7",
+      "name": "Golden Tulip Media Hotel",
+      "style": "glass",
+      "look": "curtain",
+      "trim": "#a7b3bb",
+      "glass": "blue",
+      "source": "seen in DubaiStreetsWalker VAl88pRI15E-2: dark blue-teal glass with glass-fronted balconies, black fan-shaped entrance canopy"
+    },
+    {
+      "id": "a4fef7c8",
+      "name": "Vista Tower",
+      "style": "apartment",
+      "look": "strips",
+      "wall": "#e8e8e6",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker dNv2vkQ7hAs-3, NPKnjDxwBvQ-3 (matched by the Carrefour in front and its height, no name seen): white, three blue glass columns up the middle, small balconies down the edges, flat top"
+    },
+    {
+      "id": "2be4593c",
+      "name": "Mall of the Emirates",
+      "style": "mall",
+      "look": "arcade",
+      "wall": "#e5dac3",
+      "trim": "#2f7f6f",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker TiMDCgp581E-3: smooth cream wall, horseshoe openings two floors high, three rows of small round arches along the parking floors, narrow teal tile line under the parapet, dark brown letters"
+    },
+    {
+      "id": "3d3db8c5",
+      "name": "Ascana Building",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e3d3ae",
+      "trim": "#f2f0ea",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker BKvBDH0v66g-1: pale yellow plaster, small paired windows, arched gable with name"
+    },
+    {
+      "id": "bd641d2c",
+      "name": "Ivory Grand Hotel Apartments",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e9e8e3",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker H-2cVok7JiQ-1: white, window and balcony strip per floor, name along the parapet"
+    },
+    {
+      "id": "16ded6e1",
+      "name": "Arjaan By Rotana Hotel Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#cfae8b",
+      "trim": "#dcd0b4",
+      "crown": "dome",
+      "source": "seen in DubaiStreetsWalker axPKgNQHFs0-1: tan-pink stone, small windows and balconies in deep columns, stepped top with lattice dome"
+    },
+    {
+      "id": "2eca0fad",
+      "name": "Arjaan By Rotana Offices Tower",
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#cfae8b",
+      "trim": "#dcd0b4",
+      "glass": "black",
+      "crown": "dome",
+      "source": "seen in DubaiStreetsWalker axPKgNQHFs0-1: same stone, dark glass in two-storey openings with arches at the top, small lattice dome"
     }
   ]
 }

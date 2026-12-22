@@ -50,6 +50,7 @@ import {
 } from "./relief";
 import { haze, noiseTexture, patch, shared, waveTexture } from "./shaders";
 import { SignLayer } from "./signs";
+import { mirrored, nearestInland, StillWater } from "./still-water";
 import { CHUNK, lampCold, lampHeads, lampPools } from "./street";
 import { letteringMaterial, streetMaterial } from "./street-material";
 import type {
@@ -333,6 +334,7 @@ export class World {
   private panel = new THREE.BoxGeometry(1, 0.06, 1);
   private landmarks: THREE.Group[];
   private raising = true;
+  private raised = 0;
   private labelLayer: LabelLayer;
   private timer = 0;
   private lastFrame = 0;
@@ -409,6 +411,7 @@ export class World {
     this.sky.renderOrder = 100;
     this.scene.add(this.sky, this.sun, this.sun.target);
     this.scene.add(this.wide, this.wide.target, this.fill);
+    for (const o of [this.sky, this.sun, this.wide, this.fill]) mirrored(o);
     for (const light of [this.sun, this.wide]) {
       light.castShadow = true;
       light.shadow.mapSize.setScalar(this.quality.shadow);
@@ -588,6 +591,10 @@ export class World {
         const { x, z } = this.controls.pose;
         const mark = raiseLandmark(this.landmarks, x, z);
         this.raising = mark !== null;
+        if (mark) {
+          mirrored(mark);
+          this.raised++;
+        }
         if (mark) this.present(mark);
       }
       return;
@@ -1066,6 +1073,9 @@ export class World {
       labels,
     });
     this.applyPaint(key, texture, cover);
+    for (const o of group.children)
+      if (o instanceof THREE.Mesh && o.material === this.materials.building)
+        mirrored(o);
     const far = this.skyline.get(key);
     if (far) far.mesh.visible = false;
     this.shadowsStale = [true, true];
@@ -1797,12 +1807,32 @@ export class World {
     }
     this.signs.paint();
     this.renderer.render(this.scene, camera);
+    this.reflect(pose, key);
     this.drawLabels(pose);
     if (this.sinceStatus > 0.3) {
       this.sinceStatus = 0;
       this.report(pose);
     }
   };
+
+  private water = new StillWater();
+  private reflected = "";
+  private turn = 0;
+  /** Lakes and canals mirror the towers, redrawn every other moving frame. */
+  private reflect(pose: Pose, key: string) {
+    const { d, x, z } = nearestInland(pose.x, pose.z);
+    const level = this.terrain(x, z);
+    if (d > 450 || pose.altitude > 260 || this.eased || level === null) {
+      shared.uMirrorOn.value = 0;
+      this.reflected = "";
+      return;
+    }
+    const state = `${key},${this.tiles.size},${this.night},${this.raised},${this.scale}`;
+    if (state === this.reflected || ++this.turn % 2) return;
+    if (!this.water.ready(this.renderer, this.scene)) return;
+    this.reflected = state;
+    this.water.draw(this.renderer, this.scene, this.camera, level);
+  }
 
   /** Grass and stones belong to the tile under the camera. */
   private dressGround(pose: Pose) {
@@ -1965,6 +1995,7 @@ export class World {
     this.pool.dispose();
     grids.clear();
     this.environment?.dispose();
+    this.water.dispose();
     this.foliage.dispose();
     this.detail.dispose();
     this.nearGround.dispose();

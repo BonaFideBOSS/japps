@@ -16,6 +16,8 @@ const KIND = {
   tile: 5,
   stone: 6,
   leaf: 7,
+  weave: 8,
+  goods: 9,
 } as const;
 
 export interface Finish {
@@ -46,6 +48,42 @@ export const lamp = plain("lamp");
 export const tile = plain("tile");
 export const stone = plain("stone");
 export const leaf = plain("leaf");
+
+const sized = (f: Finish, w: number, h: number, c = 0, d = 0): Finish => ({
+  ...f,
+  grid: [w * 20, h * 20, c * 255, d * 255].map(Math.round),
+});
+/** Stone slabs of w by h metres in half bond, lit by the shops at night. */
+export const paved = (hex: string, w: number, h: number, glow = 0) =>
+  sized(stone(hex, glow), w, h);
+/** Woven cane or lattice: strips of one colour over dark gaps. */
+export const weave = (hex: string, gap: string, size: number, glow = 0) =>
+  sized(
+    {
+      ...plain("weave")(hex),
+      tint: [...rgb(gap), Math.round(glow * 255)],
+    },
+    size,
+    size,
+  );
+/** Goods on lit shelves; `mixed` runs from one colour to all of them. */
+export const goods = (
+  back: string,
+  item: string,
+  w: number,
+  h: number,
+  mixed = 0,
+  glow = 0.8,
+) =>
+  sized(
+    {
+      ...plain("goods")(back),
+      tint: [...rgb(item), Math.round(glow * 255)],
+    },
+    w,
+    h,
+    mixed,
+  );
 
 /**
  * Windows between slabs and piers. `pane` and `storey` are metres, `band` and
@@ -140,7 +178,7 @@ if (kind == 0.) {
   gGlow += pane * fr * coat_ * cityMirror(R, vWorldP) * mix(.55, 1., lit);
   gGlow += pane * uSunColor * pow(max(dot(R, uSun), 0.), 700.) * 8. * (1. - uNight);
   gRough = mix(.75, .35, pane);
-  float on = step(.84, hash12(cell * vec2(1.3, 1.7) + 21.));
+  float on = step(abs(size.y - 4.55) < .06 ? .08 : .84, hash12(cell * vec2(1.3, 1.7) + 21.));
   gGlow += pane * mix(vec3(1., .66, .34), vec3(.9, .93, 1.), step(.6, h2)) * mix(.06, on, near * .6 + .4) * uNight * (.3 + 1.3 * h1);
 } else if (kind == 3.) {
   base *= .93 + .07 * g1.r;
@@ -156,11 +194,48 @@ if (kind == 0.) {
   gGlow += base * (.35 * cityMirror(reflect(V, N), vWorldP) + vTint.a * flood);
 } else if (kind == 6.) {
   // Coursed stone with darker joints.
-  vec2 q = vAt / vec2(1.2, .6); q.x += .5 * step(.5, fract(q.y * .5));
-  float joint = max(stripe(q.x, .03, fw.x / 1.2), stripe(q.y, .05, fw.y / .6));
+  vec2 size = vGrid.x > 0. ? vGrid.xy * 12.75 : vec2(1.2, .6);
+  vec2 q = vAt / size; q.x += .5 * step(.5, fract(q.y * .5));
+  float joint = max(stripe(q.x, .03, fw.x / size.x), stripe(q.y, .05, fw.y / size.y));
   base *= (.8 + .2 * g1.r + .12 * (hash12(floor(q)) - .5) * smoothstep(.5, .1, px)) * (1. - .25 * joint);
   base *= .92 + .14 * noise4(vAt * 6.).r;
   gGlow += base * vTint.a * flood * smoothstep(26., 0., vUp);
+  if (vGrid.x > 0.) {
+    gRough = .52;
+    gGlow += base * vTint.a * uNight * vec3(1., .9, .76) * (.35 + .5 * g1.g);
+  }
+} else if (kind == 8.) {
+  // Strips pass over and under each other; light leaks through from above.
+  vec2 q = vAt / (vGrid.xy * 12.75), f = fract(q) - .5;
+  float near = 1. - smoothstep(.12, .45, px / (vGrid.x * 12.75));
+  float over = mod(floor(q.x) + floor(q.y), 2.);
+  float a = abs(mix(f.x, f.y, over)), b = abs(mix(f.y, f.x, over));
+  float strip = (1. - smoothstep(.36, .44, a)) * (.62 + .38 * (1. - 4. * b * b)) * (.85 + .3 * hash12(floor(q)));
+  base = mix(tint, base * (.85 + .3 * g1.r), mix(.62, strip, near));
+  gGlow += base * (.1 * uDay + vTint.a * uNight * vec3(1., .86, .66) * .5);
+} else if (kind == 9.) {
+  // Shelves of goods behind glass or on a stall, lit all day.
+  vec2 size = vGrid.xy * 12.75, q = vAt / size, cell = floor(q), f = fract(q);
+  float near = 1. - smoothstep(.1, .5, px / size.x), mixed = vGrid.z;
+  float h1 = hash12(cell + 1.7), h2 = hash12(cell * 1.7 + 31.);
+  // Warm reds, ochres and creams with some green and blue between them.
+  vec3 any = clamp(vec3(.58, .46, .41) + vec3(.32, .28, .27) * cos(6.283 * (h1 * vec3(1., 1.1, 1.3) + vec3(0., .2, .42))), 0., 1.);
+  vec3 item = mix(tint * (.75 + .5 * h2), any * any * (.5 + .8 * h2), mixed);
+  // Jewels: a necklace on its bust or a pair of bangles.
+  vec2 g = f - vec2(.5, .55);
+  float bust = 1. - smoothstep(.36, .42, length(g * vec2(1., .85)));
+  float jewel = h1 < .6
+    ? (1. - smoothstep(.04, .1, abs(length(g * vec2(1.25, 1.)) - .27))) * step(g.y, .12) + 1. - smoothstep(.05, .09, length(g + vec2(0., .31)))
+    : 1. - smoothstep(.03, .08, min(abs(length(g - vec2(.16, -.18)) - .17), abs(length(g + vec2(.17, .16)) - .17)));
+  float fold = (.8 + .2 * sin(f.x * 25. + h2 * 6.)) * step(.05, f.x) * step(.06, f.y);
+  float loose = step(.3, mixed);
+  float mask = mix(mix(.3, .85, loose), mix(clamp(jewel, 0., 1.) * (.7 + .6 * hash12(floor(vAt * 60.))), fold, loose), near);
+  base = mix(base * (.75 + .25 * f.y) * (1. - .25 * bust * near * (1. - loose)), item, mask);
+  float shelf = stripe(q.y, .05, fw.y / size.y) * step(mixed, .3);
+  base = mix(base, vec3(.55, .5, .42), shelf);
+  gGlow += base * vTint.a * (.3 * uDay + 1.15 * uNight);
+  gGlow += .16 * cityMirror(reflect(V, N), vWorldP) * step(mixed, .3) * mix(1., .4, uNight);
+  gRough = .4;
 } else {
   // Leaves: clumps, twigs and the light between them.
   vec2 q = vWorldP.xz + vWorldP.y * vec2(.62, -.41);

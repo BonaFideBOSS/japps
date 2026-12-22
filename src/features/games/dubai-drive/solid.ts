@@ -10,6 +10,10 @@ export const KERB_BW = 3;
 export const CONCRETE = 5;
 export const PANELS = 6;
 export const RAILING = 7;
+/** Thin horizontal bars between leaning posts. */
+export const RAIL_BARS = 8;
+/** Paving slabs in the colour of the vertex. */
+export const SLABS = 9;
 export const PAVING = 10;
 export const SIGN = 20;
 export const DECAL = 21;

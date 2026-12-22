@@ -86,7 +86,10 @@
       "name": "Grand Excelsior Hotel Deira",
       "floors": 5,
       "height": 19,
-      "source": "hotel listings: 5 floors; height estimated from the storeys"
+      "source": "hotel listings: 5 floors; height estimated from the storeys; seen in DubaiStreetsWalker 7a3lzGQPKPY-1 (name in Arabic): white with long blue window ribbons and a white roof frame",
+      "look": "ribbon",
+      "wall": "#f0f0ed",
+      "glass": "blue"
     },
     {
       "id": "ebc9007f",
@@ -339,6 +342,112 @@
       "trim": "#4b4e52",
       "podium": 2,
       "source": "seen in DubaiStreetsWalker AzAbselQaBM-3, BFWJAA0yZPc-2, ji9ATkiNYG0-1: 2 tall shop storeys in stone piers and 3 storeys above, narrow paired windows, dark metal balconies, roof pergola. Matched to the nearest outline, 6 m from the mapped restaurant, so likely, not certain. 15 m in the map is low for 5 storeys with tall shops"
+    },
+    {
+      "id": "590dacf1",
+      "name": "Hyatt Place Dubai Baniyas Square",
+      "look": "panels",
+      "wall": "#b8624f",
+      "trim": "#a7b3bb",
+      "glass": "teal",
+      "source": "seen in DubaiStreetsWalker z2qeI8LcGN8-1 (roof sign), JAu0HDbpRds-3, 1tPnuesH4jU-1: terracotta panel box, teal glass corner strip, glazed two-storey base"
+    },
+    {
+      "id": "aa00acca",
+      "name": "Deira Palace Hotel",
+      "floors": 6,
+      "look": "arabic",
+      "wall": "#6f5751",
+      "trim": "#f2f0ea",
+      "source": "seen in DubaiStreetsWalker CkndRGHb28Y-3: mauve-brown zigzag front, pointed arches over white balconies, blue vertical signs"
+    },
+    {
+      "id": "c6123ed3",
+      "name": "Tara Hotel",
+      "look": "balcony_bands",
+      "wall": "#e2b9b5",
+      "trim": "#f2f0ea",
+      "source": "seen in DubaiStreetsWalker qgKnrcEbKiw-2: pink curved corner, white balustrades on every floor, crimson vertical sign"
+    },
+    {
+      "id": "0a63467f",
+      "name": "Bank Saderat Iran",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#d3d1c2",
+      "trim": "#1f2224",
+      "glass": "teal",
+      "source": "seen in DubaiStreetsWalker 79RZGKYjQZk-2 (roof sign), AXau7flNcaw-1: pale reflective glass boxes stepping up one corner, dark teal curtain wall with pale curved panels"
+    },
+    {
+      "id": "9a2929d6",
+      "name": "Al Masraf tower",
+      "look": "grid",
+      "wall": "#ebe9e2",
+      "glass": "black",
+      "source": "seen in DubaiStreetsWalker x7EHjxMnt2s-1 (roof sign), 4IUu3EqhG9c-1, 374O2gyaW5E-2: white grid of narrow dark windows in pairs"
+    },
+    {
+      "id": "ffd92372",
+      "name": "Al Futtaim",
+      "look": "fins",
+      "wall": "#c6cacb",
+      "glass": "teal",
+      "source": "seen in DubaiStreetsWalker YG6zQ0IwJW8-1 (sign), swnbQuA7kF8-1: grey-white vertical piers, teal glass between"
+    },
+    {
+      "id": "200aaae3",
+      "name": "Al Ghurair Centre",
+      "style": "mall",
+      "wall": "#d9a67e",
+      "trim": "#dcd0b4",
+      "source": "seen in DubaiStreetsWalker mUmPaU4pmmM-3 (gold letters), YG6zQ0IwJW8-1: apricot-tan mall podium under beige balcony blocks"
+    },
+    {
+      "id": "cbb48244",
+      "name": "Lotus Grand Hotel",
+      "look": "punched",
+      "wall": "#e4e3dc",
+      "glass": "bronze",
+      "source": "seen in DubaiStreetsWalker fGN1yut8aMI-3 (name on the wall): flat off-white tile front, small square bronze windows, dark glass base"
+    },
+    {
+      "id": "daf69c8b",
+      "name": "Delta Center building",
+      "trim": "#8a4b32",
+      "source": "seen in DubaiStreetsWalker LfOhPJsu718-2, mUmPaU4pmmM-1: red-brown plank cladding on the lower floors, wide white fascia; tower wall unsure"
+    },
+    {
+      "id": "03af304f",
+      "name": "Al Maya building",
+      "look": "balcony_bands",
+      "wall": "#dcd8d0",
+      "source": "seen in DubaiStreetsWalker YG6zQ0IwJW8-3, y_e1sgZcqh8-2: rounded corner, off-white balcony bands, blue awnings"
+    },
+    {
+      "id": "8885a014",
+      "name": "Al Bassam Centre",
+      "floors": 5,
+      "look": "balcony_bands",
+      "wall": "#b8968a",
+      "source": "seen in DubaiStreetsWalker Rg23Wpy37wA-3: dusty pink-brown, long solid balcony bands with cut corners"
+    },
+    {
+      "id": "d2582227",
+      "name": "Waterview Executive Apartments",
+      "look": "balcony_stacks",
+      "wall": "#ddd3c3",
+      "glass": "teal",
+      "crown": "stepped",
+      "source": "seen in DubaiStreetsWalker AH4XyaA5o9c-2 (name on the crown): warm cream, deep balcony stacks, teal window strip, stepped top"
+    },
+    {
+      "id": "618cd7de",
+      "name": "Block beside Waterview (Mexa Casiani shop)",
+      "look": "balcony_stacks",
+      "wall": "#d3ccbf",
+      "trim": "#4b4e52",
+      "source": "seen in DubaiStreetsWalker AH4XyaA5o9c-2: next to Waterview, small round balconies with black rails, arched top window; matched by position and 13 storeys"
     }
   ]
 }
