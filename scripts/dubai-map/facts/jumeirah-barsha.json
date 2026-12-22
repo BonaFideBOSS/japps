@@ -1,0 +1,1577 @@
+{
+  "area": "Jumeirah, Al Quoz, Al Barsha and Dubai Hills",
+  "buildings": [
+    {
+      "id": "40f6ae5e",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "97d2e231",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "6683de1d",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "14707e5c",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "afe232d7",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "511af817",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "ddf5bda8",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "13604a9e",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "bfa0a7c4",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "0e9a0051",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "3f9edbd3",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "4d717264",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "3ada0e20",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "5bc4df9f",
+      "name": "Al Khail Gate 1-12",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "2db13caa",
+      "name": "Al Khail Gate 3-1",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "ec63307f",
+      "name": "Al Khail Gate 3-2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "41aea654",
+      "name": "Al Khail Gate 3-3",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "9602f149",
+      "name": "Al Khail Gate 1-14",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "156d1a84",
+      "name": "Al Khail Gate 1-13",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "271606cf",
+      "name": "Al Khail Gate 1-6",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "908ed6b9",
+      "name": "Al Khail gate 1-5",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "9db1bcff",
+      "name": "Al Khail Gate 1-3",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "f84402f4",
+      "name": "Al Khail gate 1-1",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "f2fe1356",
+      "name": "Al Khail Gate 1-2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "c63dabab",
+      "name": "Al Khail Gate 1-7",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "170a7a0f",
+      "name": "Al Khail Gate 1-4",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "bf1dd573",
+      "name": "Al Khail Gate 1-9",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "ab41aba9",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "f4579a6b",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "76c58d8f",
+      "name": "Al Khail Gate 1-8",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "03e4489f",
+      "name": "Al Khail Gate Phase 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "one design; floors as mapped, fits 33 buildings with 5,664 flats (Bayut); colour from memory"
+    },
+    {
+      "id": "04abcd6a",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "65c41f22",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "fa199a8c",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "d1cf4225",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "851b5d39",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "8e08e269",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "4b8477ad",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "12967cfd",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "4a3b23db",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "524aedcc",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "fc571a18",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "26aa4978",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "91c4909a",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "5ca1696b",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "5116da5d",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "33fb2151",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "b000b7b3",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "aceea8b6",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "b56cb153",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "87b9e05e",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "76136434",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "86099544",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "254aff3a",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "e621badf",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "de285b28",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "fe00df54",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "22f5b2a6",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "2eb90fa8",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "b7dd704e",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "6a7dac83",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "b72cd4c0",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "3959331f",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "d1f05761",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "6c1ef807",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "12b86c1e",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "d8677aa2",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "2378c0a5",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "99c7e4e3",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "a96c218f",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "3ab8a76a",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "a058eb48",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "f79e2d4b",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "97238718",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "7ab4ce99",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "a3b6b06b",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "4285c6e7",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "1fc87845",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "23ed1a34",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "b42a8e75",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "3ed4df4b",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "6c86b42f",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "c9f6a725",
+      "name": "Al Khail Gate Phase 1",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "estimate: one design; 49 buildings with 3,835 flats (Bayut) gives about five storeys"
+    },
+    {
+      "id": "a2696213",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "9fba0620",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "69fe8e8e",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "dfa04131",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "0e298a16",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "bd4cf77c",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "18273ce1",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "80c7e0f5",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "d45a4a63",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "dbe8a618",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "550f1836",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "68ce0d20",
+      "name": "Alserkal Avenue",
+      "height": 8,
+      "style": "industrial",
+      "look": "warehouse",
+      "wall": "#8f9296",
+      "source": "former warehouses with grey corrugated cladding; tall single halls with a mezzanine"
+    },
+    {
+      "id": "842c7b6a",
+      "name": "The Lakes, Zulal",
+      "floors": 2,
+      "style": "villa",
+      "source": "The Lakes: two-storey villas and townhouses"
+    },
+    {
+      "id": "6e05f6da",
+      "name": "The Lakes, Zulal",
+      "floors": 2,
+      "style": "villa",
+      "source": "The Lakes: two-storey villas and townhouses"
+    },
+    {
+      "id": "ca59ee88",
+      "name": "The Lakes, Zulal",
+      "floors": 2,
+      "style": "villa",
+      "source": "The Lakes: two-storey villas and townhouses"
+    },
+    {
+      "id": "544977e7",
+      "name": "School in Al Safa 1",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: school grounds in Al Safa 1, where nothing off Sheikh Zayed Road is high"
+    },
+    {
+      "id": "cec998b8",
+      "name": "School in Al Safa 1",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: school grounds in Al Safa 1, where nothing off Sheikh Zayed Road is high"
+    },
+    {
+      "id": "01840a0d",
+      "name": "School in Al Safa 1",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: school grounds in Al Safa 1, where nothing off Sheikh Zayed Road is high"
+    },
+    {
+      "id": "129c6e3f",
+      "name": "School in Al Safa 1",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: school grounds in Al Safa 1, where nothing off Sheikh Zayed Road is high"
+    },
+    {
+      "id": "338597ae",
+      "name": "School in Al Safa 1",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: school grounds in Al Safa 1, where nothing off Sheikh Zayed Road is high"
+    },
+    {
+      "id": "cce53670",
+      "name": "School in Al Safa 1",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: school grounds in Al Safa 1, where nothing off Sheikh Zayed Road is high"
+    },
+    {
+      "id": "8488e202",
+      "name": "School in Al Safa 1",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: school grounds in Al Safa 1, where nothing off Sheikh Zayed Road is high"
+    },
+    {
+      "id": "eab648d3",
+      "name": "School in Al Safa 1",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: school grounds in Al Safa 1, where nothing off Sheikh Zayed Road is high"
+    },
+    {
+      "id": "a545f2a0",
+      "name": "School in Al Safa 1",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: school grounds in Al Safa 1, where nothing off Sheikh Zayed Road is high"
+    },
+    {
+      "id": "1c3cab13",
+      "name": "School in Al Safa 1",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: school grounds in Al Safa 1, where nothing off Sheikh Zayed Road is high"
+    },
+    {
+      "id": "a5c73e47",
+      "name": "GEMS Wellington Academy Al Khail",
+      "floors": 4,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: Dubai schools are low, two to four storeys"
+    },
+    {
+      "id": "d2d3ea4b",
+      "name": "GEMS New Millennium School",
+      "floors": 4,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: Dubai schools are low, two to four storeys"
+    },
+    {
+      "id": "cc0f99fb",
+      "name": "GEMS International School Al Khail",
+      "floors": 4,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: Dubai schools are low, two to four storeys"
+    },
+    {
+      "id": "0ef15494",
+      "name": "GEMS International School Al Khail",
+      "floors": 4,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: Dubai schools are low, two to four storeys"
+    },
+    {
+      "id": "d461a4cd",
+      "name": "Gold and Diamond Park",
+      "source": "low business park, three storeys (Building 3, Office 311); the tall guess came from four-digit room numbers",
+      "floors": 3,
+      "style": "commercial",
+      "wall": "#dccba8"
+    },
+    {
+      "id": "a2973d37",
+      "name": "Gold and Diamond Park",
+      "source": "low business park, three storeys (Building 3, Office 311); the tall guess came from four-digit room numbers",
+      "floors": 3,
+      "style": "commercial",
+      "wall": "#dccba8"
+    },
+    {
+      "id": "5ae35dfa",
+      "name": "Gold and Diamond Park Building 3",
+      "source": "low business park, three storeys (Building 3, Office 311); the tall guess came from four-digit room numbers",
+      "floors": 3,
+      "style": "commercial",
+      "wall": "#dccba8"
+    },
+    {
+      "id": "3af09a38",
+      "name": "Gold and Diamond Park",
+      "source": "low business park, three storeys (Building 3, Office 311); the tall guess came from four-digit room numbers",
+      "floors": 3,
+      "style": "commercial",
+      "wall": "#dccba8"
+    },
+    {
+      "id": "89a1aaa9",
+      "name": "Al Quoz Mall",
+      "source": "low mall, ground and first floor on its addresses",
+      "floors": 2,
+      "height": 12,
+      "style": "mall",
+      "sign": "AL QUOZ MALL"
+    },
+    {
+      "id": "538d1a5e",
+      "name": "The Curve Building",
+      "source": "estimate: low curved glass building on Sheikh Zayed Road",
+      "floors": 4,
+      "style": "glass",
+      "look": "curtain"
+    },
+    {
+      "id": "acd8c648",
+      "name": "Indigo Building",
+      "source": "estimate: low showroom and office row on Sheikh Zayed Road",
+      "floors": 4,
+      "style": "commercial"
+    },
+    {
+      "id": "97dd30c5",
+      "name": "Restaurant Village, Four Seasons Resort",
+      "source": "estimate: low restaurant and office village beside the resort",
+      "floors": 3,
+      "style": "commercial",
+      "wall": "#e5d3b3"
+    },
+    {
+      "id": "b6833269",
+      "name": "Weatherford building",
+      "source": "estimate: this part of Al Barsha 1 is seven storeys throughout as mapped",
+      "floors": 7
+    },
+    {
+      "id": "1b992d00",
+      "name": "Town Centre Jumeirah",
+      "source": "estimate: low shopping centre next to Mercato, taken for a hotel",
+      "floors": 3,
+      "style": "mall",
+      "sign": "TOWN CENTRE"
+    },
+    {
+      "id": "344b8df9",
+      "name": "Park Point, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e8e6e1",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "31f95c06",
+      "name": "Park Point, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e8e6e1",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "fc2a5b77",
+      "name": "Park Point, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e8e6e1",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "060aa816",
+      "name": "Gardenia, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e6ddcc",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "3760b752",
+      "name": "Park Point, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e8e6e1",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "a61f9315",
+      "name": "Gardenia, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e6ddcc",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "f6b5a683",
+      "name": "Acacia A",
+      "style": "apartment",
+      "wall": "#e6ddcc",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "56d133d1",
+      "name": "Acacia B",
+      "style": "apartment",
+      "wall": "#e6ddcc",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "26b1aea3",
+      "name": "Park Heights Offices, Dubai Hills",
+      "style": "glass",
+      "wall": "#d9d9d6",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "bf68ef95",
+      "name": "Acacia C",
+      "style": "apartment",
+      "wall": "#e6ddcc",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "0cbbcb08",
+      "name": "A1, Mulberry 1",
+      "style": "apartment",
+      "wall": "#e4d8c3",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "0df7d034",
+      "name": "Park Heights, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e8e6e1",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "2663c7c4",
+      "name": "Park Heights Offices, Dubai Hills",
+      "style": "glass",
+      "wall": "#d9d9d6",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "5141359e",
+      "name": "Park Heights 2 Tower 1",
+      "style": "apartment",
+      "wall": "#e8e6e1",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "47412f3d",
+      "name": "Park Ridge, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e9e7e2",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "62729728",
+      "name": "A2, Mulberry 1",
+      "style": "apartment",
+      "wall": "#e4d8c3",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "20022915",
+      "name": "B1, Mulberry 1",
+      "style": "apartment",
+      "wall": "#e4d8c3",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "d943a889",
+      "name": "Park Ridge, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e9e7e2",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "70bce662",
+      "name": "Park Ridge, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e9e7e2",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "17340eff",
+      "name": "Park Heights, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e8e6e1",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "fb110790",
+      "name": "Collective 2, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e9e7e2",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "c26b3863",
+      "name": "B1, Mulberry 2",
+      "style": "apartment",
+      "wall": "#e4d8c3",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "ba224572",
+      "name": "B2, Mulberry 1",
+      "style": "apartment",
+      "wall": "#e4d8c3",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "46b51056",
+      "name": "Park Ridge, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e9e7e2",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "d3faeb0d",
+      "name": "Park Ridge, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e9e7e2",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "b572db7b",
+      "name": "B2, Mulberry 2",
+      "style": "apartment",
+      "wall": "#e4d8c3",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "779cfcd9",
+      "name": "A2, Mulberry 2",
+      "style": "apartment",
+      "wall": "#e4d8c3",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "437d1fcc",
+      "name": "Park Ridge, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e9e7e2",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "6a53cf01",
+      "name": "A1, Mulberry 2",
+      "style": "apartment",
+      "wall": "#e4d8c3",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "54f833b3",
+      "name": "Collective 2, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e9e7e2",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "5809c51a",
+      "name": "Golf Ville, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e9e7e2",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "a0220ed9",
+      "name": "Golf Suites, Dubai Hills",
+      "style": "apartment",
+      "wall": "#e8e3d8",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+    },
+    {
+      "id": "8da20e97",
+      "name": "King's College Hospital London Dubai Hills",
+      "style": "civic",
+      "wall": "#ecebe7",
+      "sign": "KING'S COLLEGE HOSPITAL",
+      "source": "white hospital; floors as mapped"
+    },
+    {
+      "id": "5763e284",
+      "name": "Dubai Hills Mall",
+      "style": "mall",
+      "sign": "DUBAI HILLS MALL",
+      "source": "name on the mall"
+    },
+    {
+      "id": "8fe062a3",
+      "name": "Mercato Shopping Mall",
+      "style": "mall",
+      "look": "arcade",
+      "wall": "#d9a871",
+      "trim": "#8a4b32",
+      "sign": "MERCATO",
+      "source": "Mercato: Italian Renaissance street fronts in ochre and terracotta"
+    },
+    {
+      "id": "5c0438df",
+      "name": "Al Farooq Omar Bin Al Khattab",
+      "style": "mosque",
+      "wall": "#e6dfd0",
+      "source": "Ottoman style after Istanbul's Blue Mosque, four minarets and 21 domes; light stone"
+    },
+    {
+      "id": "145e85ba",
+      "name": "Iranian Hospital",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e7e3d8",
+      "trim": "#3b6ea5",
+      "source": "light walls with blue Persian tile work"
+    },
+    {
+      "id": "f1c11384",
+      "name": "Four Seasons Resort Dubai at Jumeirah Beach",
+      "wall": "#e5d3b3",
+      "look": "arabic",
+      "source": "sand-coloured Moorish style resort"
+    },
+    {
+      "id": "3853c69f",
+      "name": "Jumeirah Marsa Al Arab",
+      "wall": "#f0efeb",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "white curved decks shaped like a superyacht; floors as mapped"
+    },
+    {
+      "id": "2779745f",
+      "name": "Jumeirah Residences Marsa Al Arab",
+      "wall": "#f0efeb",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "white curved decks shaped like a superyacht; floors as mapped"
+    },
+    {
+      "id": "132d9f11",
+      "name": "The Springs Souk",
+      "sign": "THE SPRINGS SOUK",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "db3defa5",
+      "name": "Al Barsha Mall",
+      "sign": "AL BARSHA MALL",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "02d8b878",
+      "name": "Times Square Center",
+      "sign": "TIMES SQUARE CENTER",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "8ac5ada9",
+      "name": "Oasis Mall",
+      "sign": "OASIS MALL",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "ce9a0749",
+      "name": "Kempinski Hotel",
+      "sign": "KEMPINSKI",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "3d9981cb",
+      "name": "Sheraton Dubai Mall of the Emirates Hotel",
+      "sign": "SHERATON",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "ca79f435",
+      "name": "DoubleTree by Hilton Hotel and Residences Dubai Al Barsha",
+      "sign": "DOUBLETREE BY HILTON",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "4f60d899",
+      "name": "Citymax Hotel Al Barsha At The Mall",
+      "sign": "CITYMAX",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "a106183b",
+      "name": "Holiday Inn Dubai - Al Barsha",
+      "sign": "HOLIDAY INN",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "b171c8ef",
+      "name": "Hilton Garden Inn Dubai, Mall Avenue",
+      "sign": "HILTON GARDEN INN",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "3a5081e4",
+      "name": "Novotel Suites Mall of the Emirates",
+      "sign": "NOVOTEL SUITES",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "040aa60e",
+      "name": "Ibis Mall of the Emirates",
+      "sign": "IBIS",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "c6e78970",
+      "name": "Hampton By Hilton Dubai Al Barsha",
+      "sign": "HAMPTON BY HILTON",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "5929e467",
+      "name": "Millennium Al Barsha",
+      "sign": "MILLENNIUM",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "60aa02cf",
+      "name": "Centro Barsha",
+      "sign": "CENTRO",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "bfa141b6",
+      "name": "Rove La Mer Beach",
+      "sign": "ROVE",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "eb8753fa",
+      "name": "Saudi German Hospital Dubai",
+      "sign": "SAUDI GERMAN HOSPITAL",
+      "source": "name on the building; floors as mapped where known"
+    }
+  ]
+}

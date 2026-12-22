@@ -1,0 +1,1150 @@
+{
+  "area": "Expo City, Dubai South, Jebel Ali, Dubai Parks, Hatta and the desert",
+  "buildings": [
+    {
+      "id": "789ea7f3",
+      "name": "Alif, the Mobility Pavilion",
+      "style": "metal",
+      "look": "fins",
+      "wall": "#b9bdc1",
+      "glass": "silver",
+      "crown": "flat",
+      "source": "dezeen.com, Foster + Partners: trefoil plan; photo memory of the building: curved bands of steel fins"
+    },
+    {
+      "id": "8d99bddb",
+      "name": "UAE Pavilion",
+      "style": "civic",
+      "look": "fins",
+      "wall": "#f1efea",
+      "trim": "#f2f0ea",
+      "source": "gulfnews.com, Santiago Calatrava: falcon in flight, 28 opening wings; photo memory of the building"
+    },
+    {
+      "id": "62a3c0d4",
+      "name": "Saudi Arabia Pavilion",
+      "style": "glass",
+      "look": "panels",
+      "wall": "#6f767c",
+      "glass": "black",
+      "source": "photo memory of the building: tilted slab with a screen underneath"
+    },
+    {
+      "id": "2d58d1a6",
+      "name": "India Pavilion",
+      "style": "civic",
+      "look": "panels",
+      "trim": "#e39a3b",
+      "source": "photo memory of the building: front of turning coloured panels"
+    },
+    {
+      "id": "e0401837",
+      "name": "Rove Expo City",
+      "sign": "ROVE",
+      "source": "mapped name; chain sign"
+    },
+    {
+      "id": "f616c4b0",
+      "name": "Dubai Exhibition Centre South",
+      "style": "civic",
+      "look": "panels",
+      "wall": "#dedfdd",
+      "crown": "flat",
+      "source": "photo memory of the building"
+    },
+    {
+      "id": "52807547",
+      "name": "Dubai Exhibition Centre South",
+      "style": "civic",
+      "look": "panels",
+      "wall": "#dedfdd",
+      "crown": "flat",
+      "source": "photo memory of the building"
+    },
+    {
+      "id": "edc3c11f",
+      "name": "Dubai Exhibition Centre North",
+      "style": "civic",
+      "look": "panels",
+      "wall": "#dedfdd",
+      "crown": "flat",
+      "source": "photo memory of the building"
+    },
+    {
+      "id": "02277408",
+      "name": "Dubai Exhibition Centre North",
+      "style": "civic",
+      "look": "panels",
+      "wall": "#dedfdd",
+      "crown": "flat",
+      "source": "photo memory of the building"
+    },
+    {
+      "id": "3b2d0d07",
+      "name": "Expo City Al Karama Quarter B 30",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "48db881e",
+      "name": "Expo City Sky Quarter B 31",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "3b231975",
+      "name": "Expo City Al Karama Quarter B 14",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "505a9ce2",
+      "name": "Expo City Sky Quarter B 23",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "e8e923e0",
+      "name": "Expo City Sky Quarter B 25",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "2ccc247b",
+      "name": "Expo City Sky Quarter B 19",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "3c444ddc",
+      "name": "Expo City Sky Quarter B 27",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "a29420ca",
+      "name": "Expo City Mangrove Quarter B 18",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "febbfc18",
+      "name": "Expo City Mangrove Quarter B 16",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "6048525e",
+      "name": "Expo City Al Karama Quarter B 18",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "3f560f95",
+      "name": "Expo City Al Karama Quarter B 12",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "7b864c51",
+      "name": "Expo City Al Karama Quarter B 16",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "1d2234e9",
+      "name": "Expo City Sky Quarter A 11",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "f24a6136",
+      "name": "Expo City Al Karama Quarter A 8",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "4cf8e9be",
+      "name": "Expo City Al Karama Quarter A 2",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "2e9a9f36",
+      "name": "Expo City Sky Quarter A 7",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "912a6caa",
+      "name": "Expo City Sky Quarter A 13",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "62ac9c63",
+      "name": "Expo City Sky Quarter A 9",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "a3e97b44",
+      "name": "Expo City Sky Quarter A 5",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "0a14761c",
+      "name": "Expo City Sky Quarter A 3",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "6f5a4ff3",
+      "name": "Expo City Sky Quarter A 1",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "ca7d48b1",
+      "name": "Expo City Zabeel Quarter A 1",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "00541aba",
+      "name": "Expo City Zabeel Quarter A 5",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "3f13ece5",
+      "name": "Expo City Zabeel Quarter B 21",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "3c283701",
+      "name": "Expo City Zabeel Quarter B 11",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "a2a8f4eb",
+      "name": "Expo City Zabeel Quarter B 15",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "cb76a207",
+      "name": "Expo City Zabeel Quarter B 19",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "5b40ee34",
+      "name": "Expo City Unity Quarter B 18",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "3ad9f0bb",
+      "name": "Expo City Unity Quarter A 16",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "fb7f6af3",
+      "name": "Expo City Zabeel Quarter A 7",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "e019ff7e",
+      "name": "Expo City Unity Quarter A 10",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "a4e4db82",
+      "name": "Expo City Unity Quarter A 4",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "0479bb68",
+      "name": "Expo City Unity Quarter A 6",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "c50f7b91",
+      "name": "Expo City Unity Quarter A 2",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "989b45a2",
+      "name": "Expo City Unity Quarter A 8",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "08e7d2b2",
+      "name": "Expo City Mangrove Quarter A 10",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "9bd7fd2c",
+      "name": "Expo City Mangrove Quarter A 8",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "4529f6d6",
+      "name": "Expo City Sidr Quarter A 7",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "a6195a60",
+      "name": "Expo City Sidr Quarter A 5",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "c7a064f7",
+      "name": "Expo City Sidr Quarter A 3",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "a34c0bc7",
+      "name": "Expo City Sidr Quarter A 1",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "59555a01",
+      "name": "Expo City Sidr Quarter A 13",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "502383fd",
+      "name": "Expo City Sidr Quarter A 11",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "60b8121b",
+      "name": "Expo City Mangrove Quarter B 14",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "0ecb5b8b",
+      "name": "Expo City Sidr Quarter B 15",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "552da06a",
+      "name": "Expo City Sidr Quarter B 25",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "7ed2329a",
+      "name": "Expo City Sidr Quarter B 27",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "a722f12f",
+      "name": "Expo City Unity Quarter B 22",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "77f314fe",
+      "name": "Expo City Unity Quarter B 20",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "55db8937",
+      "name": "Expo City Unity Quarter B 30",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "4022ab09",
+      "name": "Expo City Unity Quarter B 38",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "a24f7746",
+      "name": "Expo City Unity Quarter B 32",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "e6eb1826",
+      "name": "Expo City Unity Quarter B 28",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "2b6bf9be",
+      "name": "Expo City Zabeel Quarter B 27",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "eb53a93d",
+      "name": "Expo City Zabeel Quarter B 31",
+      "style": "commercial",
+      "look": "mesh",
+      "wall": "#dfd4bf",
+      "crown": "flat",
+      "source": "photo memory of the building: pale panels with patterned screens; storeys as mapped"
+    },
+    {
+      "id": "7e032fac",
+      "name": "Al Maktoum International Airport passenger terminal",
+      "style": "metal",
+      "look": "curtain",
+      "wall": "#d9dcde",
+      "glass": "blue",
+      "sign": "DUBAI WORLD CENTRAL",
+      "source": "photo memory of the building"
+    },
+    {
+      "id": "8923f71e",
+      "name": "Al Maktoum Airport expansion, Concourse 1",
+      "remove": true,
+      "source": "still a building site: first phase opens in 2032 (mediaoffice.ae, June 2026)"
+    },
+    {
+      "id": "0556461f",
+      "name": "Al Maktoum Airport expansion, Concourse 2",
+      "remove": true,
+      "source": "still a building site: first phase opens in 2032 (mediaoffice.ae, June 2026)"
+    },
+    {
+      "id": "73fc292b",
+      "name": "Al Maktoum Airport expansion, West Terminal",
+      "remove": true,
+      "source": "still a building site: first phase opens in 2032 (mediaoffice.ae, June 2026)"
+    },
+    {
+      "id": "2b624080",
+      "name": "Holiday Inn Dubai Al-Maktoum Airport",
+      "sign": "Holiday Inn",
+      "source": "mapped name; chain sign"
+    },
+    {
+      "id": "8819460a",
+      "name": "Staybridge Suites Dubai Al-Maktoum Airport",
+      "sign": "STAYBRIDGE SUITES",
+      "source": "mapped name; chain sign"
+    },
+    {
+      "id": "51375b0d",
+      "name": "The Galleries 1, Downtown Jebel Ali",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#d8d5cd",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo memory of the building; storeys as mapped"
+    },
+    {
+      "id": "1075ba7f",
+      "name": "The Galleries 2, Downtown Jebel Ali",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#d8d5cd",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo memory of the building; storeys as mapped"
+    },
+    {
+      "id": "7b0867a7",
+      "name": "The Galleries 3, Downtown Jebel Ali",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#d8d5cd",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo memory of the building; storeys as mapped"
+    },
+    {
+      "id": "5f3161ed",
+      "name": "The Galleries 4, Downtown Jebel Ali",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#d8d5cd",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo memory of the building; storeys as mapped"
+    },
+    {
+      "id": "3742c47d",
+      "name": "JAFZA View 18",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#c5ccd1",
+      "glass": "blue",
+      "source": "photo memory of the building; storeys as mapped"
+    },
+    {
+      "id": "24447b96",
+      "name": "JAFZA View 19",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#c5ccd1",
+      "glass": "blue",
+      "source": "photo memory of the building; storeys as mapped"
+    },
+    {
+      "id": "2192e5e5",
+      "name": "JAFZA One",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#c5ccd1",
+      "glass": "blue",
+      "sign": "JAFZA ONE",
+      "source": "photo memory of the building; storeys as mapped"
+    },
+    {
+      "id": "e7d69ee2",
+      "name": "easyHotel Dubai Jebel Ali",
+      "look": "punched",
+      "trim": "#e39a3b",
+      "sign": "easyHotel",
+      "source": "mapped name; chain colours"
+    },
+    {
+      "id": "9860a7db",
+      "name": "LEGOLAND Hotel Dubai",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#f0c63c",
+      "trim": "#c8402e",
+      "sign": "LEGOLAND",
+      "source": "photo memory of the building"
+    },
+    {
+      "id": "045f08b9",
+      "name": "Rove At The Park",
+      "sign": "ROVE",
+      "source": "mapped name; chain sign"
+    },
+    {
+      "id": "8c5f003b",
+      "name": "Hatta Fort Hotel",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#b8a184",
+      "crown": "flat",
+      "source": "photo memory of the building: low stone mountain lodge, the estimated 24 m is wrong"
+    },
+    {
+      "id": "db6bcd68",
+      "name": "Al Maha Desert Resort reception",
+      "floors": 2,
+      "height": 9,
+      "style": "villa",
+      "wall": "#d3b98f",
+      "source": "photo memory of the building: low lodge, the estimated 24 m is wrong"
+    },
+    {
+      "id": "952b86a3",
+      "name": "Al Maha Desert Resort, Bedouin Suite 26",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "8a9baf65",
+      "name": "Al Maha Desert Resort, Bedouin Suite 25",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "4f247b8d",
+      "name": "Al Maha Desert Resort, Bedouin Suite 24",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "28db8547",
+      "name": "Al Maha Desert Resort, Presidential Suite",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "250539e4",
+      "name": "Al Maha Desert Resort, Emirates Suite 1",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "f23e7c9d",
+      "name": "Al Maha Desert Resort, Royal Suite 2",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "9ecdff24",
+      "name": "Al Maha Desert Resort, Bedouin Suite 3",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "9ece2ea8",
+      "name": "Al Maha Desert Resort, Bedouin Suite 4",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "aeaab6e7",
+      "name": "Al Maha Desert Resort, Bedouin Suite 5",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "07fd0a4f",
+      "name": "Al Maha Desert Resort, Bedouin Suite 8",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "87d78ce3",
+      "name": "Al Maha Desert Resort, Bedouin Suite 12",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "ed0f6465",
+      "name": "Al Maha Desert Resort, Bedouin Suite 10",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "afb737ab",
+      "name": "Al Maha Desert Resort, Bedouin Suite 11",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "3543564f",
+      "name": "Al Maha Desert Resort, Bedouin Suite 9",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "3e481432",
+      "name": "Al Maha Desert Resort, Bedouin Suite 7",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "16711643",
+      "name": "Al Maha Desert Resort, Bedouin Suite 6",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "96356fcf",
+      "name": "Al Maha Desert Resort, Bedouin Suite 14",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "bc71f47b",
+      "name": "Al Maha Desert Resort, Bedouin Suite 15",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "fd1ac476",
+      "name": "Al Maha Desert Resort, Bedouin Suite 13",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "c7336419",
+      "name": "Al Maha Desert Resort, Bedouin Suite 27",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "4db1f636",
+      "name": "Al Maha Desert Resort, Bedouin Suite 28",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "e287ce01",
+      "name": "Al Maha Desert Resort, Bedouin Suite 29",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "32c34d2c",
+      "name": "Al Maha Desert Resort, Bedouin Suite 16",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "b150e585",
+      "name": "Al Maha Desert Resort, Bedouin Suite 20",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "6d5572a1",
+      "name": "Al Maha Desert Resort, Bedouin Suite 23",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "22fb15bb",
+      "name": "Al Maha Desert Resort, Bedouin Suite 22",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "f01421b0",
+      "name": "Al Maha Desert Resort, Bedouin Suite 21",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "741c4c46",
+      "name": "Al Maha Desert Resort, Bedouin Suite 19",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "04e88ec0",
+      "name": "Al Maha Desert Resort, Bedouin Suite 18",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "a7cb8ee2",
+      "name": "Al Maha Desert Resort, Bedouin Suite 17",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "24690707",
+      "name": "Al Maha Desert Resort, Bedouin Suite 33",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "befe971e",
+      "name": "Al Maha Desert Resort, Bedouin Suite 31",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "3828b9a9",
+      "name": "Al Maha Desert Resort, Bedouin Suite 32",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "e7870f23",
+      "name": "Al Maha Desert Resort, Royal Suite 30",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "8937deb8",
+      "name": "Al Maha Desert Resort, Bedouin Suite 36",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "45892236",
+      "name": "Al Maha Desert Resort, Bedouin Suite 37",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "b8a02a6a",
+      "name": "Al Maha Desert Resort, Bedouin Suite 38",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "81411f66",
+      "name": "Al Maha Desert Resort, Bedouin Suite 39",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "b40aa0eb",
+      "name": "Al Maha Desert Resort, Bedouin Suite 40",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "56cc37f9",
+      "name": "Al Maha Desert Resort, Emirates Suite 2",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "19c448dd",
+      "name": "Al Maha Desert Resort, Bedouin Suite 34",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    },
+    {
+      "id": "2f85e274",
+      "name": "Al Maha Desert Resort, Bedouin Suite 35",
+      "floors": 1,
+      "height": 6,
+      "style": "villa",
+      "wall": "#d8c6a2",
+      "trim": "#f2f0ea",
+      "source": "stand-alone tented suites on one level; photo memory of the building"
+    }
+  ]
+}

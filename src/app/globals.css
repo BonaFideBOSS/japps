@@ -1246,6 +1246,48 @@ button:focus-visible,
     padding-top: max(12px, env(safe-area-inset-top));
   }
 }
+.fullscreen-bar:has(.panel-toggle) {
+  flex-direction: row;
+  gap: 9px;
+}
+.fullscreen-bar:has(.panel-toggle) .fullscreen-toggle {
+  flex: 1;
+  width: auto;
+}
+.panel-toggle {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-color: #58486e;
+  color: #dfd4f1;
+}
+/* Hidden controls leave only two small buttons floating over the game. */
+.play-panel-collapsed {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+}
+.play-panel-collapsed.play-panel-focus {
+  position: fixed;
+}
+.play-panel-collapsed .game-toolbar,
+.play-panel-collapsed .game-sidebar {
+  display: none;
+}
+.play-panel-collapsed .fullscreen-bar:has(.panel-toggle) {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 5;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.play-panel-collapsed .fullscreen-bar:has(.panel-toggle) button {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  background: #211a30db;
+}
 .game-setting {
   display: flex;
   flex-direction: column;

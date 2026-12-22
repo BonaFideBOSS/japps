@@ -1,0 +1,144 @@
+// Masts, lamps and mosque parts, one geometry per kind. The furniture close to
+// the camera is built in street.ts.
+import * as THREE from "three";
+import { block, cylinder, merge, type Part } from "./landmarks/kit";
+import { Solid } from "./solid";
+import { lamp } from "./street";
+
+function pylon() {
+  const parts: Part[] = [];
+  for (const [x, z] of [
+    [1, 1],
+    [-1, 1],
+    [1, -1],
+    [-1, -1],
+  ]) {
+    const leg = new THREE.CylinderGeometry(0.12, 0.18, 34, 3);
+    leg.applyMatrix4(
+      new THREE.Matrix4().makeShear(0, -z * 0.075, -x * 0.075, 0, 0, 0),
+    );
+    const p = leg.getAttribute("position");
+    for (let i = 0; i < p.count; i++) {
+      const t = (p.getY(i) + 17) / 34;
+      p.setX(i, x * (3.2 - 2.6 * t) + (p.getX(i) % 0.2));
+      p.setZ(i, z * (3.2 - 2.6 * t) + (p.getZ(i) % 0.2));
+      p.setY(i, t * 36);
+    }
+    leg.computeVertexNormals();
+    parts.push([leg, "#8f9498"]);
+  }
+  for (const y of [8, 16, 23])
+    parts.push([block(6.2 - y * 0.16, 0.18, 6.2 - y * 0.16, 0, y), "#8f9498"]);
+  parts.push([block(13, 0.5, 0.5, 0, 27), "#8f9498"]);
+  parts.push([block(9.6, 0.5, 0.5, 0, 33), "#8f9498"]);
+  return merge(parts);
+}
+
+/** One geometry per point kind used by the map tiles. */
+export function propGeometries(): Record<number, THREE.BufferGeometry> {
+  return {
+    4: pylon(),
+    6: merge([
+      [cylinder(0.9, 0.25, 42, 0, 0, 0, 4), "#b6b9bb"],
+      [cylinder(0.9, 0.9, 2.4, 0, 36, 0, 8), "#e6e6e3"],
+      [cylinder(0.8, 0.8, 2, 0, 31, 0, 8), "#e6e6e3"],
+    ]),
+    7: merge([
+      [cylinder(3, 3.2, 0.7, 0, 0, 0, 16), "#d9cfbd"],
+      [cylinder(2.7, 2.7, 0.08, 0, 0.62, 0, 16), "#7cc3d3"],
+      [cylinder(0.2, 0.9, 2.6, 0, 0.6, 0, 8), "#dcecf0"],
+    ]),
+    8: merge([
+      [cylinder(0.16, 0.11, 9.5), "#8b7a62"],
+      [block(2, 0.12, 0.12, 0, 9), "#8b7a62"],
+    ]),
+    9: merge([
+      [cylinder(0.32, 0.18, 26, 0, 0, 0, 6), "#a5a8aa"],
+      [block(3.4, 1.8, 0.4, 0, 25), "#f1ead8"],
+    ]),
+    11: merge([
+      [cylinder(0.2, 0.2, 5, 0, 0, 0, 5), "#9da2a5"],
+      [block(10, 7, 0.15, 0, 2.6).rotateX(-0.5), "#c9d8e2"],
+    ]),
+  };
+}
+
+/** Slim street lights for the far view, one per type of street_tiles.py. */
+export function lampGeometries() {
+  return [0, 1, 2, 3].map((type) => {
+    const solid = new Solid();
+    lamp(solid, type, true);
+    const data = solid.build();
+    const g = new THREE.BufferGeometry();
+    if (!data) return g;
+    g.setAttribute("position", new THREE.BufferAttribute(data.position, 3));
+    for (const [name, [array, size]] of Object.entries(data.extra))
+      g.setAttribute(
+        name,
+        new THREE.BufferAttribute(
+          array,
+          size,
+          !(array instanceof Float32Array),
+        ),
+      );
+    g.setIndex(new THREE.BufferAttribute(data.index, 1));
+    return g;
+  });
+}
+
+export function mosqueGeometries() {
+  // Slightly bulbous dome on a drum with small arched windows.
+  const profile = [
+    [1.0, 0.42],
+    [1.05, 0.58],
+    [1.04, 0.78],
+    [0.95, 1.02],
+    [0.78, 1.24],
+    [0.55, 1.42],
+    [0.3, 1.55],
+    [0.1, 1.64],
+    [0.03, 1.72],
+  ].map(([x, y]) => new THREE.Vector2(x, y));
+  const dome = new THREE.LatheGeometry(profile, 28);
+  const slits: Part[] = Array.from({ length: 12 }, (_, i) => [
+    block(0.13, 0.22, 0.05, 0, 0.12, 0.985).rotateY((i / 12) * Math.PI * 2),
+    "#3a3c3c",
+  ]);
+  const flutes: Part[] = Array.from({ length: 8 }, (_, i) => [
+    block(0.16, 8.4, 0.1, 0, 15.4, 0.92).rotateY((i / 8) * Math.PI * 2),
+    "#e2d6bd",
+  ]);
+  const windows: Part[] = [0, 1, 2, 3].map((i) => [
+    block(0.5, 2, 0.06, 0, 9, 1.12).rotateY((i * Math.PI) / 2),
+    "#4a4238",
+  ]);
+  return {
+    dome: merge([
+      [dome, "#e9dfc6"],
+      ...slits,
+      [cylinder(0.05, 0.015, 0.42, 0, 1.68, 0, 6), "#d8ab4e"],
+      [
+        new THREE.TorusGeometry(0.09, 0.016, 5, 12, 5).translate(0, 2.18, 0),
+        "#d8ab4e",
+      ],
+      [cylinder(1, 1, 0.42, 0, 0, 0, 28), "#e4d9c0"],
+      [cylinder(1.06, 1.06, 0.05, 0, 0.4, 0, 28), "#d8c9a8"],
+    ]),
+    // A slender shaft: square foot, fluted octagon, two balconies, lantern.
+    minaret: merge([
+      [block(2.5, 1.2, 2.5), "#d8caac"],
+      [block(2.2, 11.8, 2.2, 0, 1.2), "#ece2cd"],
+      ...windows,
+      [cylinder(1.35, 1.7, 0.9, 0, 13, 0, 12), "#dccfb3"],
+      [cylinder(1.75, 1.75, 0.9, 0, 13.9, 0, 12), "#e6dbc2"],
+      [cylinder(0.92, 0.84, 10.4, 0, 14, 0, 16), "#efe7d4"],
+      ...flutes,
+      [cylinder(0.95, 1.4, 0.8, 0, 24, 0, 12), "#dccfb3"],
+      [cylinder(1.45, 1.45, 0.85, 0, 24.8, 0, 12), "#e6dbc2"],
+      [cylinder(0.6, 0.56, 5.2, 0, 24.8, 0, 12), "#efe7d4"],
+      [cylinder(0.85, 0.85, 0.25, 0, 29.9, 0, 12), "#dccfb3"],
+      [cylinder(0.72, 0.05, 2.6, 0, 30.1, 0, 12), "#d9c9a4"],
+      [cylinder(0.04, 0.02, 1.4, 0, 32.6, 0, 6), "#d8ab4e"],
+    ]),
+  };
+}

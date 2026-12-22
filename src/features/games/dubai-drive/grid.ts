@@ -17,13 +17,15 @@ export interface MapIndex {
   blocks: [number, number, "land" | "sea" | "mixed"][];
   tiles: [number, number][];
   roads: [number, number][];
+  /** Tiles that have a file with kerbs and street furniture. */
+  streets: string[];
   districts: [string, number, number, number][];
   footprints: Record<string, [number, number][]>;
   counts: Record<string, number>;
 }
 
 export function decodeHeights(buffer: ArrayBuffer): Float32Array {
-  const d = new Int16Array(buffer);
+  const d = new Int16Array(buffer, 0, NODES * NODES);
   const out = new Float32Array(NODES * NODES);
   for (let row = 0; row < NODES; row++) {
     let h = 0;
@@ -34,6 +36,12 @@ export function decodeHeights(buffer: ArrayBuffer): Float32Array {
     }
   }
   return out;
+}
+
+/** Dune and rock strength per node in decimetres, where a block has any. */
+export function decodeRelief(buffer: ArrayBuffer): Int8Array | null {
+  const from = NODES * NODES * 2;
+  return buffer.byteLength > from ? new Int8Array(buffer.slice(from)) : null;
 }
 
 /** Height on the same triangles the renderer draws; x and z are block-local. */

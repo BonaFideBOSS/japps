@@ -1,0 +1,1257 @@
+{
+  "area": "Sheikh Zayed Road, DIFC, Trade Centre and Za'abeel",
+  "buildings": [
+    {
+      "id": "caef1c98",
+      "name": "The Gate Building",
+      "floors": 15,
+      "height": 60,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#bdb7ab",
+      "glass": "blue",
+      "crown": "frame",
+      "source": "multiplex.global (15 storeys, granite and glazed curtain wall, shaped as a gate)"
+    },
+    {
+      "id": "f1aca8e3",
+      "name": "Gate Precinct Building 3",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#bdb7ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); same grey stone as The Gate, general knowledge"
+    },
+    {
+      "id": "1fe0f386",
+      "name": "Gate Precinct Building 4",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#bdb7ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); same grey stone as The Gate, general knowledge"
+    },
+    {
+      "id": "87482190",
+      "name": "Gate Precinct Building 5",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#bdb7ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); same grey stone as The Gate, general knowledge"
+    },
+    {
+      "id": "42c4f2c4",
+      "name": "Gate Precinct (ICD building)",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#bdb7ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); same grey stone as The Gate, general knowledge"
+    },
+    {
+      "id": "718b8a8e",
+      "name": "Gate Precinct (Standard Chartered)",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#bdb7ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); same grey stone as The Gate, general knowledge"
+    },
+    {
+      "id": "e5af270e",
+      "name": "Legatum Plaza",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#bdb7ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); same grey stone as The Gate, general knowledge"
+    },
+    {
+      "id": "8b9272c4",
+      "name": "Gate Village",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#c0b39f",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "stone clad low blocks on a raised walk, appearance from general knowledge of the building"
+    },
+    {
+      "id": "b2640440",
+      "name": "ICD Brookfield Place",
+      "floors": 53,
+      "height": 282,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#a7b2b9",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Foster + Partners glass office tower of 282 m; appearance from general knowledge of the building"
+    },
+    {
+      "id": "fad05ffe",
+      "name": "Index Tower",
+      "style": "glass",
+      "look": "ribbon",
+      "wall": "#c4c4be",
+      "glass": "black",
+      "crown": "flat",
+      "source": "fosterandpartners.com (326 m, light grey concrete fins, sun shades on the south face)"
+    },
+    {
+      "id": "6cd5f01f",
+      "name": "Index Tower and Park Towers podium",
+      "height": 15,
+      "style": "commercial",
+      "look": "curtain",
+      "wall": "#c4c4be",
+      "source": "low shopping podium between Index Tower and its neighbours; the guess of 88 m came from floor numbers in the tower"
+    },
+    {
+      "id": "fb1fc383",
+      "name": "Park Towers",
+      "floors": 46,
+      "height": 180,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "tradearabia.com (180 m roof, oval twin towers, curved glazed facade)"
+    },
+    {
+      "id": "9958ed88",
+      "name": "Emirates Financial Towers",
+      "floors": 29,
+      "height": 135,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "skyscrapercenter.com (135 m, 29 floors); cushwake.ae (twin towers with a glass bridge on floor 16)"
+    },
+    {
+      "id": "1412f572",
+      "name": "Central Park Office Tower",
+      "floors": 45,
+      "height": 220,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "Wikipedia (45 floors, 219.9 m); alabbargroup.com (unitised curtain wall)"
+    },
+    {
+      "id": "180cecf8",
+      "name": "Central Park Residential Tower",
+      "floors": 47,
+      "height": 216,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "Wikipedia (47 floors); alabbargroup.com (unitised curtain wall); height as mapped"
+    },
+    {
+      "id": "22ea4b94",
+      "name": "Al Fattan Currency House",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "bf02cf2e",
+      "name": "Burj Daman",
+      "style": "glass",
+      "look": "curtain",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "c133a855",
+      "name": "Ritz-Carlton DIFC",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#d4c5a8",
+      "sign": "THE RITZ-CARLTON",
+      "source": "pale stone hotel around a court, appearance from general knowledge of the building"
+    },
+    {
+      "id": "aa2c29cf",
+      "name": "Sky Gardens",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e2e2de",
+      "glass": "blue",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "494390c2",
+      "name": "DIFC Square Building 1",
+      "floors": 13,
+      "height": 81,
+      "style": "glass",
+      "look": "curtain",
+      "crown": "flat",
+      "podium": 3,
+      "source": "mediaoffice.ae (8, 10 and 13 floors on three podium levels; 58, 68 and 81 m)"
+    },
+    {
+      "id": "1f17b016",
+      "name": "DIFC Square Building 2",
+      "floors": 10,
+      "height": 68,
+      "style": "glass",
+      "look": "curtain",
+      "crown": "flat",
+      "podium": 3,
+      "source": "mediaoffice.ae (8, 10 and 13 floors on three podium levels; 58, 68 and 81 m)"
+    },
+    {
+      "id": "0c9e0530",
+      "name": "DIFC Square Building 3",
+      "floors": 8,
+      "height": 58,
+      "style": "glass",
+      "look": "curtain",
+      "crown": "flat",
+      "podium": 3,
+      "source": "mediaoffice.ae (8, 10 and 13 floors on three podium levels; 58, 68 and 81 m)"
+    },
+    {
+      "id": "3e7ef877",
+      "name": "Immersive Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "zawya.com (DIFC office tower)"
+    },
+    {
+      "id": "b9f77eab",
+      "name": "DIFC Living and Innovation Two",
+      "style": "apartment",
+      "source": "skyscrapercenter.com name; zawya.com (homes above nine office floors)"
+    },
+    {
+      "id": "45c0955d",
+      "name": "DIFC Innovation One",
+      "style": "glass",
+      "look": "curtain",
+      "source": "name from the businesses inside"
+    },
+    {
+      "id": "333143b8",
+      "name": "Millennium Tower",
+      "floors": 60,
+      "height": 285,
+      "style": "apartment",
+      "look": "strips",
+      "wall": "#e3dccd",
+      "glass": "blue",
+      "crown": "spire",
+      "source": "height and floors as mapped; appearance from general knowledge of the building"
+    },
+    {
+      "id": "7905bf61",
+      "name": "Paramount Hotel Midtown",
+      "style": "glass",
+      "sign": "PARAMOUNT",
+      "source": "name as mapped"
+    },
+    {
+      "id": "85bc4c96",
+      "name": "Al Hikma Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "name and height (282 m) as mapped; appearance from general knowledge of the building"
+    },
+    {
+      "id": "2f2e8a83",
+      "name": "Volta",
+      "style": "glass",
+      "source": "propertyfinder.ae (about 60 storeys planned; 29 percent built in September 2026, which matches the mapped part of 58 m)"
+    },
+    {
+      "id": "fc0cb17c",
+      "name": "Mr. C Residences Downtown",
+      "style": "glass",
+      "look": "balcony_bands",
+      "source": "skyscrapercenter.com; dubizzle.com (71 storeys, 70 percent built in April 2026)"
+    },
+    {
+      "id": "29040669",
+      "name": "48 Burj Gate and Sofitel Dubai Downtown",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "sign": "SOFITEL",
+      "source": "skyscrapercenter.com (203 m, 51 floors, and 133 m, 31 floors)"
+    },
+    {
+      "id": "0536ab60",
+      "name": "Wasl Tower",
+      "floors": 64,
+      "height": 302,
+      "style": "glass",
+      "look": "fins",
+      "wall": "#b4b0a6",
+      "glass": "blue",
+      "source": "archdaily.com, designboom.com (302 m, twisted tower with glazed ceramic fins)"
+    },
+    {
+      "id": "57f2bca8",
+      "name": "Toyota Building (Nasser Rashid Lootah Building)",
+      "floors": 15,
+      "height": 50,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#ded5c4",
+      "crown": "flat",
+      "sign": "TOYOTA",
+      "source": "khaleejtimes.com (15 storeys, built 1974, red sign on the roof since 1981, to be demolished in 2027)"
+    },
+    {
+      "id": "2e76739c",
+      "name": "Dusit Thani Dubai",
+      "floors": 40,
+      "height": 153,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#7f95a6",
+      "glass": "blue",
+      "crown": "flat",
+      "sign": "DUSIT THANI",
+      "source": "Wikipedia (153 m, two legs that join at the top like a Thai greeting); appearance from general knowledge of the building"
+    },
+    {
+      "id": "580db763",
+      "name": "Shangri-La Dubai",
+      "floors": 43,
+      "height": 200,
+      "style": "apartment",
+      "look": "strips",
+      "wall": "#e6e2d8",
+      "glass": "blue",
+      "sign": "SHANGRI-LA",
+      "source": "Wikipedia (200 m, 43 floors); gulfconstructiononline.com (granite and structural glazing)"
+    },
+    {
+      "id": "107dfdb1",
+      "name": "Aspin Commercial Tower",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "f335c05e",
+      "name": "Dr. Khalifa Tower (the Pink Building)",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#d3a294",
+      "source": "known as the Pink Building in the addresses of the businesses inside"
+    },
+    {
+      "id": "c80d9479",
+      "name": "Chelsea Tower (Al Salam Hotel Suites)",
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#e9e6de",
+      "glass": "blue",
+      "source": "Wikipedia (250 m, 49 floors, needle in an open frame); appearance from general knowledge of the building"
+    },
+    {
+      "id": "12abd0e1",
+      "name": "Four Points by Sheraton Sheikh Zayed Road",
+      "style": "apartment",
+      "sign": "FOUR POINTS",
+      "source": "name as mapped"
+    },
+    {
+      "id": "4f749f79",
+      "name": "City Tower One",
+      "floors": 94,
+      "height": 363,
+      "style": "glass",
+      "source": "structurae.net (362.8 m, 94 floors); pcparch.com (restrained residential tower)"
+    },
+    {
+      "id": "fcb1758d",
+      "name": "HHHR Tower (Blue Tower)",
+      "floors": 72,
+      "height": 317,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#5d82a6",
+      "glass": "blue",
+      "source": "height and floors as mapped; known as the Blue Tower; appearance from general knowledge of the building"
+    },
+    {
+      "id": "9ef87fe8",
+      "name": "Latifa Tower",
+      "floors": 45,
+      "height": 210,
+      "style": "glass",
+      "look": "strips",
+      "wall": "#cbb999",
+      "glass": "blue",
+      "source": "210 m, 45 floors as mapped; stone frame with a curved blue glass front, appearance from general knowledge of the building"
+    },
+    {
+      "id": "0241a962",
+      "name": "Grosvenor House Commercial Tower",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "89d629ea",
+      "name": "Voco Hotel and Nassima Towers",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "sign": "VOCO",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "1f5a6ed8",
+      "name": "Park Place Tower",
+      "floors": 56,
+      "height": 234,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "height and floors as mapped; appearance from general knowledge of the building"
+    },
+    {
+      "id": "62bcfec3",
+      "name": "API World Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "name as mapped; office tower"
+    },
+    {
+      "id": "f254142a",
+      "name": "Conrad Dubai",
+      "floors": 51,
+      "height": 255,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#8fa4b2",
+      "glass": "blue",
+      "crown": "flat",
+      "sign": "CONRAD",
+      "source": "height as mapped; two curved glass slabs; appearance from general knowledge of the building"
+    },
+    {
+      "id": "a02e29a1",
+      "name": "Fairmont Dubai",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#cfbc98",
+      "glass": "blue",
+      "sign": "FAIRMONT",
+      "source": "sand coloured hotel with four corner turrets like a wind tower, appearance from general knowledge of the building"
+    },
+    {
+      "id": "5f08a2bc",
+      "name": "Sama Tower",
+      "floors": 51,
+      "height": 194,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "Wikipedia and skyscrapercenter.com (194 m, 51 floors); appearance from general knowledge of the building"
+    },
+    {
+      "id": "c4103b0e",
+      "name": "Duja Tower",
+      "floors": 52,
+      "height": 191,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#d8c7a4",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "Wikipedia (191 m, postmodern); bayut.com (52 storeys); appearance from general knowledge of the building"
+    },
+    {
+      "id": "fde045b4",
+      "name": "Burj Al Salam (Sheraton Grand)",
+      "floors": 58,
+      "height": 197,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "sign": "SHERATON GRAND",
+      "source": "Wikipedia (197.45 m, 58 floors)"
+    },
+    {
+      "id": "03e18e16",
+      "name": "The H Dubai",
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#c9bda6",
+      "glass": "blue",
+      "crown": "flat",
+      "sign": "THE H",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "12cb09cf",
+      "name": "The H Dubai Office Tower",
+      "style": "glass",
+      "look": "grid",
+      "wall": "#c9bda6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "b2692e7e",
+      "name": "Rove Trade Centre",
+      "style": "apartment",
+      "sign": "ROVE",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "24f18cc6",
+      "name": "Rolex Tower",
+      "floors": 59,
+      "height": 235,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#6d8c82",
+      "glass": "green",
+      "crown": "flat",
+      "source": "som.com (patterned green glass that grows clearer towards the top); luxhabitat.ae (235 m)"
+    },
+    {
+      "id": "71f04f52",
+      "name": "Liberty House",
+      "style": "glass",
+      "look": "curtain",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "6b82ec4d",
+      "name": "Carlton Downtown Hotel",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "sign": "CARLTON",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "4eda3040",
+      "name": "Residence Inn (twin of the Carlton Downtown)",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "f7154921",
+      "name": "21st Century Tower",
+      "floors": 55,
+      "height": 269,
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#dcdad2",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "height and floors as mapped; appearance from general knowledge of the building"
+    },
+    {
+      "id": "a560d9aa",
+      "name": "Rose Rayhaan by Rotana",
+      "floors": 72,
+      "height": 315,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#9fb0bd",
+      "glass": "blue",
+      "crown": "spire",
+      "sign": "ROSE RAYHAAN",
+      "source": "Wikipedia (72 floors, 333 m with its spire; blue and silver mirrored glass)"
+    },
+    {
+      "id": "dd802a4b",
+      "name": "Gevora Hotel",
+      "style": "glass",
+      "look": "grid",
+      "wall": "#c7ab6c",
+      "trim": "#d8b15a",
+      "glass": "gold",
+      "crown": "pyramid",
+      "sign": "GEVORA",
+      "source": "dezeen.com and Wikipedia (356 m to the tip, 75 floors, gold facade and gold lattice pyramid)"
+    },
+    {
+      "id": "cf82268d",
+      "name": "Al Attar Business Tower",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office tower, name as mapped"
+    },
+    {
+      "id": "6388f443",
+      "name": "The Maze Tower",
+      "floors": 56,
+      "height": 210,
+      "style": "apartment",
+      "look": "panels",
+      "wall": "#c6c8c8",
+      "crown": "flat",
+      "source": "thenationalnews.com, khaleejtimes.com (a maze pattern runs up the facade); appearance from general knowledge of the building"
+    },
+    {
+      "id": "63eee066",
+      "name": "Capricorn Tower",
+      "floors": 46,
+      "height": 185,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "structurae.net (184.52 m, 46 floors); appearance from general knowledge of the building"
+    },
+    {
+      "id": "ce7f6dc2",
+      "name": "AHS Tower (formerly Al Yaqoub Tower)",
+      "style": "glass",
+      "crown": "flat",
+      "source": "gulfnews.com, emirates247.com (new exterior by Killa Design, clock crown taken down in 2026)"
+    },
+    {
+      "id": "7aaf5107",
+      "name": "The Tower",
+      "floors": 54,
+      "height": 243,
+      "style": "glass",
+      "look": "grid",
+      "wall": "#d6cdbb",
+      "glass": "blue",
+      "crown": "pyramid",
+      "source": "skyscrapercenter.com (243 m, 54 floors); multiplex.global (glazed pyramid and metal fins)"
+    },
+    {
+      "id": "3394151e",
+      "name": "The Tower Plaza Hotel",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "83204af0",
+      "name": "Burj Azizi (building site)",
+      "remove": true,
+      "source": "structurae.net, gulfnews.com (raft foundation being cast in May 2026, 725 m tower due 2028 to 2030)"
+    },
+    {
+      "id": "5f13cd7c",
+      "name": "Sheikh Rashid Tower (Dubai World Trade Centre)",
+      "floors": 39,
+      "height": 149,
+      "style": "civic",
+      "look": "grid",
+      "wall": "#e5ddcb",
+      "glass": "black",
+      "crown": "flat",
+      "source": "height and floors as mapped; thenationalnews.com (recessed windows, honeycomb look)"
+    },
+    {
+      "id": "7e975a63",
+      "name": "World Trade Centre Residence",
+      "floors": 41,
+      "height": 158,
+      "style": "apartment",
+      "source": "158 m, 41 floors as mapped"
+    },
+    {
+      "id": "8f46b989",
+      "name": "One Central, The Offices 1",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#cbc4b6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "pale stone frame and glass, appearance from general knowledge of the building"
+    },
+    {
+      "id": "0c90347b",
+      "name": "One Central, The Offices 2",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#cbc4b6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "pale stone frame and glass, appearance from general knowledge of the building"
+    },
+    {
+      "id": "0162118d",
+      "name": "One Central, The Offices 3",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#cbc4b6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "pale stone frame and glass, appearance from general knowledge of the building"
+    },
+    {
+      "id": "3ce5662a",
+      "name": "One Central, The Offices 4",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#cbc4b6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "pale stone frame and glass, appearance from general knowledge of the building"
+    },
+    {
+      "id": "cb3f1dbf",
+      "name": "One Central, The Offices 5",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#cbc4b6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "pale stone frame and glass, appearance from general knowledge of the building"
+    },
+    {
+      "id": "34bdec4c",
+      "name": "ibis One Central",
+      "style": "apartment",
+      "sign": "ibis",
+      "source": "name as mapped"
+    },
+    {
+      "id": "d5f0840b",
+      "name": "25hours Hotel One Central",
+      "style": "apartment",
+      "sign": "25hours",
+      "source": "name as mapped"
+    },
+    {
+      "id": "bf4bb224",
+      "name": "Novotel World Trade Centre",
+      "style": "apartment",
+      "sign": "NOVOTEL",
+      "source": "name as mapped"
+    },
+    {
+      "id": "a3e7030c",
+      "name": "One Za'abeel Tower 1 (The Tower)",
+      "floors": 68,
+      "height": 305,
+      "style": "glass",
+      "look": "fins",
+      "wall": "#8e9aa2",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "height as mapped; archdaily.com, architecturalrecord.com (glass fins printed with white dots)"
+    },
+    {
+      "id": "fc5e5e8e",
+      "name": "One Za'abeel, The Residences",
+      "floors": 59,
+      "height": 238,
+      "style": "glass",
+      "look": "fins",
+      "wall": "#8e9aa2",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "skyscrapercenter.com (238.3 m, 59 floors); archdaily.com"
+    },
+    {
+      "id": "25af1e9a",
+      "name": "Etisalat Tower 2 (Al Kifaf)",
+      "floors": 33,
+      "height": 185,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#b3bcc2",
+      "glass": "blue",
+      "crown": "dome",
+      "source": "skyscrapercenter.com (185 m, 33 floors); structurae.net; round ball on the roof"
+    },
+    {
+      "id": "fa44b05b",
+      "name": "1 Residences, Wasl 1",
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#e6e4de",
+      "source": "famproperties.com (twin towers joined by sky bridges); appearance from general knowledge of the building"
+    },
+    {
+      "id": "da99293e",
+      "name": "Park Gate Residences",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "source": "wasl.ae (four towers with terraces on podiums)"
+    },
+    {
+      "id": "2e65379e",
+      "name": "Park Gate Residences",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "source": "wasl.ae (four towers with terraces on podiums)"
+    },
+    {
+      "id": "609a2d6b",
+      "name": "1B Pitches",
+      "remove": true,
+      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+    },
+    {
+      "id": "1559d128",
+      "name": "LinkedIn",
+      "remove": true,
+      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+    },
+    {
+      "id": "bd6a22d1",
+      "name": "Media Center",
+      "remove": true,
+      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+    },
+    {
+      "id": "82b6982c",
+      "name": "Youtube",
+      "remove": true,
+      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+    },
+    {
+      "id": "27f89ffc",
+      "name": "Tiktok",
+      "remove": true,
+      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+    },
+    {
+      "id": "f88658ed",
+      "name": "Auditorium",
+      "remove": true,
+      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+    },
+    {
+      "id": "6db5b538",
+      "name": "Visa Lounge",
+      "remove": true,
+      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+    },
+    {
+      "id": "a67683e6",
+      "name": "Network Lounge",
+      "remove": true,
+      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+    },
+    {
+      "id": "324bf114",
+      "name": "Network Lounge",
+      "remove": true,
+      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+    },
+    {
+      "id": "2905800b",
+      "name": "Hall between Emirates Towers and the Museum of the Future",
+      "height": 8,
+      "source": "no tower stands between the museum and Emirates Towers; low structure"
+    },
+    {
+      "id": "b89ecff7",
+      "name": "Car park",
+      "height": 31,
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park; height of the nine storey car park beside it"
+    },
+    {
+      "id": "d0bf004f",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "08e442a2",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "5203b760",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "2abdadf0",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "7b2a633a",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "2bcc33aa",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "8fae9944",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "f0818912",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "9a9de7b8",
+      "name": "Emirates Grand Hotel car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "0da7dae5",
+      "name": "Carlton Downtown Hotel car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "8c0d3559",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "244154af",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "cb8465d8",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "80a0e5b7",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "7c6ce354",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "d8b0e34e",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "18a0eb22",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "fe68d79a",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "d5f6e874",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "996bcc56",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "4a24f0a1",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "8e2f9d59",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "6bebf93c",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "ffd58ca3",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "666c7756",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "ed6b17cd",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "b92c1c87",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "ae2f7284",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "7dc763ea",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "7e9485d0",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "204b9504",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "13df2b18",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "b51e2571",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "8bd10dad",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "68ebedec",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "91df6f0c",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "f23b2dca",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "5f0c0e3a",
+      "name": "Nassima Tower car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "1434b726",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "001b17f0",
+      "name": "Nassima Royal Hotel car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "82b3e789",
+      "name": "Blue Tower Parking",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "37956f75",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "48193789",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "a6edc305",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "6a12838a",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "30ef6192",
+      "name": "Fairmont Dubai car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "11ff979e",
+      "name": "API car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    },
+    {
+      "id": "be6bd4a9",
+      "name": "Car park",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "source": "mapped as a car park"
+    }
+  ]
+}

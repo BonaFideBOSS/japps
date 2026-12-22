@@ -1,18 +1,23 @@
 /// <reference lib="webworker" />
-import { fetchPacked, gunzip } from "./format";
+import { fetchPacked, gunzip, type Packed } from "./format";
 import {
   buildMajorRoads,
   buildTile,
+  type Fitout,
+  fitout,
   type MeshData,
+  occupied,
   type TileData,
   tileGround,
 } from "./geometry";
-import { decodeHeights } from "./grid";
-import { paintGround } from "./ground-paint";
+import { decodeHeights, decodeRelief } from "./grid";
+import { paintGround, paintSurface } from "./ground-paint";
+import { FINE, groundMesh, type ReliefMesh } from "./relief";
+import { buildStreet, drawLettering } from "./street";
 
 export type Request = {
   id: number;
-  type: "block" | "tile";
+  type: "block" | "tile" | "relief" | "fit" | "street";
   i: number;
   j: number;
   base: string;
@@ -20,30 +25,56 @@ export type Request = {
   size?: number;
   water?: boolean;
   roads?: boolean;
+  /** Which 250 m square of the tile, for street detail. */
+  square?: number;
+  /** Corner of a fit-out square inside its tile. */
+  x?: number;
+  z?: number;
 };
 
 export type BlockResult = {
   heights: Float32Array;
+  /** Dune and rock strength per terrain node. */
+  relief: Int8Array | null;
   photo: ImageBitmap;
   water: ImageBitmap | null;
   roads: MeshData | null;
 };
-export type TileResult = { tile: TileData; paint: ImageBitmap | null };
+/** Kerbs and furniture of one square, with the lettering of its signs. */
+export type StreetResult = {
+  street: MeshData | null;
+  text: MeshData | null;
+  letters: ImageBitmap | null;
+};
+export type TileResult = {
+  tile: TileData;
+  paint: ImageBitmap | null;
+  surface: Uint8Array | null;
+};
 export type Response =
-  | { id: number; ok: true; result: BlockResult | TileResult }
+  | {
+      id: number;
+      ok: true;
+      result: BlockResult | TileResult | ReliefMesh | Fitout | StreetResult;
+    }
   | { id: number; ok: false; error: string };
 
-const heights = new Map<string, Promise<Float32Array>>();
+interface Terrain {
+  heights: Float32Array;
+  relief: Int8Array | null;
+}
+const terrains = new Map<string, Promise<Terrain>>();
 
-function blockHeights(base: string, i: number, j: number) {
+function terrain(base: string, i: number, j: number) {
   const key = `${i}_${j}`;
-  let h = heights.get(key);
+  let h = terrains.get(key);
   if (!h) {
-    h = fetch(`${base}/ground/${key}.bin`).then(async (response) =>
-      decodeHeights(await gunzip(response)),
-    );
-    h.catch(() => heights.delete(key));
-    heights.set(key, h);
+    h = fetch(`${base}/ground/${key}.bin`).then(async (response) => {
+      const data = await gunzip(response);
+      return { heights: decodeHeights(data), relief: decodeRelief(data) };
+    });
+    h.catch(() => terrains.delete(key));
+    terrains.set(key, h);
   }
   return h;
 }
@@ -57,29 +88,103 @@ async function picture(url: string) {
   });
 }
 
-async function run(r: Request): Promise<BlockResult | TileResult> {
+/** Street files stay unpacked while their squares are being built. */
+const streets = new Map<string, Promise<Packed>>();
+function streetFile(base: string, name: string) {
+  let file = streets.get(name);
+  if (file) streets.delete(name);
+  else {
+    file = fetchPacked(`${base}/street/${name}.bin`);
+    file.catch(() => streets.delete(name));
+  }
+  streets.set(name, file);
+  if (streets.size > 4) streets.delete(streets.keys().next().value as string);
+  return file;
+}
+
+/** The last few tiles stay unpacked: details near the camera are cut from them. */
+const recent = new Map<
+  string,
+  { packed: Packed; busy: ReturnType<typeof occupied> }
+>();
+async function unpackedTile(base: string, name: string) {
+  let tile = recent.get(name);
+  recent.delete(name);
+  if (!tile) {
+    const packed = await fetchPacked(`${base}/tiles/${name}.bin`);
+    tile = { packed, busy: occupied(packed) };
+  }
+  recent.set(name, tile);
+  for (const old of recent.keys()) {
+    if (recent.size <= 5) break;
+    recent.delete(old);
+  }
+  return tile;
+}
+
+async function run(
+  r: Request,
+): Promise<BlockResult | TileResult | ReliefMesh | Fitout | StreetResult> {
   const name = `${r.i}_${r.j}`;
+  if (r.type === "street") {
+    const [h, packed] = await Promise.all([
+      terrain(r.base, r.i >> 2, r.j >> 2),
+      streetFile(r.base, name),
+    ]);
+    const { mesh, text } = buildStreet(
+      packed,
+      r.square ?? 0,
+      tileGround(h.heights, r.i, r.j, h.relief),
+    );
+    return {
+      street: mesh,
+      text: text?.mesh ?? null,
+      letters: text && drawLettering(text),
+    };
+  }
+  if (r.type === "relief") {
+    const h = await terrain(r.base, r.i >> 2, r.j >> 2);
+    return groundMesh(h.heights, h.relief, r.i, r.j, FINE);
+  }
+  if (r.type === "fit") {
+    const [h, { packed, busy }] = await Promise.all([
+      terrain(r.base, r.i >> 2, r.j >> 2),
+      unpackedTile(r.base, name),
+    ]);
+    return fitout(
+      packed,
+      tileGround(h.heights, r.i, r.j),
+      busy,
+      r.x ?? 0,
+      r.z ?? 0,
+    );
+  }
   if (r.type === "block") {
     const [h, photo, water, packed] = await Promise.all([
-      blockHeights(r.base, r.i, r.j),
+      terrain(r.base, r.i, r.j),
       picture(`${r.base}/ground/${name}.webp`),
       r.water ? picture(`${r.base}/ground/${name}w.webp`) : null,
       r.roads ? fetchPacked(`${r.base}/roads/${name}.bin`) : null,
     ]);
     return {
-      heights: h.slice(),
+      heights: h.heights.slice(),
+      relief: h.relief?.slice() ?? null,
       photo,
       water,
-      roads: packed && buildMajorRoads(packed, h),
+      roads: packed && buildMajorRoads(packed, h.heights),
     };
   }
   const [h, packed] = await Promise.all([
-    blockHeights(r.base, r.i >> 2, r.j >> 2),
+    terrain(r.base, r.i >> 2, r.j >> 2),
     fetchPacked(`${r.base}/tiles/${name}.bin`),
   ]);
-  const tile = buildTile(packed, tileGround(h, r.i, r.j));
-  const paint = r.size ? paintGround(packed, r.size) : null;
-  return { tile, paint: paint?.transferToImageBitmap() ?? null };
+  const tile = buildTile(packed, tileGround(h.heights, r.i, r.j, h.relief));
+  const paint = r.size ? paintGround(packed, r.size, tile.beds) : null;
+  return {
+    tile,
+    paint: paint?.transferToImageBitmap() ?? null,
+    surface: paintSurface(packed, tile.beds),
+  };
 }
 
 function buffers(value: unknown, found = new Set<Transferable>()) {

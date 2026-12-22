@@ -1,0 +1,157 @@
+{
+  "area": "Bur Dubai, Mankhool, Oud Metha, Healthcare City",
+  "buildings": [
+    {
+      "id": "8f7f29a2",
+      "name": "Citymax Hotel Bur Dubai",
+      "floors": 8,
+      "height": 30,
+      "source": "HotelPlanner: 8 floors; Hotels.com says 7; height estimated from the storeys"
+    },
+    {
+      "id": "0e03b5b1",
+      "name": "Four Points by Sheraton Downtown Dubai",
+      "floors": 8,
+      "height": 31,
+      "source": "two listings: 8 floors; a travel guide says 7; height estimated from the storeys"
+    },
+    {
+      "id": "b2e7e0da",
+      "name": "Grand Excelsior Hotel Bur Dubai",
+      "floors": 8,
+      "height": 30,
+      "source": "Hotels.com: 8 floors; other listings say 6 or 11; height estimated from the storeys"
+    },
+    {
+      "id": "2174d7f3",
+      "name": "Arabian Courtyard Hotel & Spa",
+      "floors": 9,
+      "height": 34,
+      "source": "most listings: 9 floors; HRS and Hotels.com say 10; height estimated from the storeys"
+    },
+    {
+      "id": "90976cc7",
+      "name": "Canopy by Hilton Dubai Al Seef",
+      "floors": 8,
+      "height": 31,
+      "source": "hilton.com: 8 floors; height estimated from the storeys"
+    },
+    {
+      "id": "7f098732",
+      "name": "Al Seef Heritage Hotel",
+      "look": "arabic",
+      "wall": "#d8bf98",
+      "source": "traditional sand-coloured plaster houses; colours and facade from general knowledge"
+    },
+    {
+      "id": "c7631ca7",
+      "name": "Al Seef heritage quarter",
+      "look": "arabic",
+      "wall": "#d8bf98",
+      "source": "traditional sand-coloured plaster houses; colours and facade from general knowledge"
+    },
+    {
+      "id": "4e8809f8",
+      "name": "Sofitel Dubai The Obelisk",
+      "wall": "#d9c6a2",
+      "crown": "pyramid",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "d1d8462c",
+      "name": "Wafi Mall",
+      "wall": "#d8c3a0",
+      "source": "Egyptian-style sandstone; colours and facade from general knowledge"
+    },
+    {
+      "id": "f46abb7b",
+      "name": "Hyatt Regency Dubai Creek Heights",
+      "wall": "#d9cbb2",
+      "glass": "blue",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "0c0ac28b",
+      "name": "Grand Hyatt Dubai",
+      "wall": "#e3d3bc",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "a84523d8",
+      "name": "Mediclinic City Hospital",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "d7f561d4",
+      "name": "Dubai Healthcare City Building 25",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "c5db42a6",
+      "name": "Dubai Healthcare City Building 26",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "306245f3",
+      "name": "Dubai Healthcare City Building 27 (Ibn Sina)",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "479e56e2",
+      "name": "Dubai Healthcare City Building 34",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "5a9b391e",
+      "name": "Dubai Healthcare City Building 41",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "3f3ee8c3",
+      "name": "Dubai Healthcare City Building 42",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "b4fa5218",
+      "name": "Dubai Healthcare City Building 33",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "a495c5ef",
+      "name": "Dubai Healthcare City Building 39",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "a734ec32",
+      "name": "Dubai Healthcare City Building 40",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "94cf17c0",
+      "name": "Stargate, Zabeel Park",
+      "height": 9,
+      "style": "civic",
+      "source": "low children's centre; height estimated"
+    }
+  ]
+}

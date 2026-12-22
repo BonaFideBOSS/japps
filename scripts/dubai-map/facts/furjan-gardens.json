@@ -1,0 +1,3646 @@
+{
+  "area": "Al Furjan, Discovery Gardens, Ibn Battuta and Dubai Investments Park",
+  "buildings": [
+    {
+      "id": "b1a4556f",
+      "name": "Discovery Gardens Building 50",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "dc68f9ad",
+      "name": "Discovery Gardens Building 46",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "d503a220",
+      "name": "Discovery Gardens Building 22",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "0aded178",
+      "name": "Discovery Gardens Building 21",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "e5720b3b",
+      "name": "Discovery Gardens Building 23",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "c3ae90b0",
+      "name": "Discovery Gardens Building 24",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "6973c8ab",
+      "name": "Discovery Gardens Building 26",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "606ed313",
+      "name": "Discovery Gardens Building 25",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "3c094b26",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "b0612c44",
+      "name": "Discovery Gardens Building 39",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "5d764122",
+      "name": "Discovery Gardens Building 40",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "65ea30d5",
+      "name": "Discovery Gardens Building 44",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "8eab775f",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "0540e882",
+      "name": "Discovery Gardens Building 45",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "09f085bf",
+      "name": "Discovery Gardens Building 43",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "18d8ef94",
+      "name": "Discovery Gardens Building 42",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "78cb867f",
+      "name": "Discovery Gardens Building 36",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "eb5f632b",
+      "name": "Discovery Gardens Building 31",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "09af432b",
+      "name": "Discovery Gardens Building 32",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "fd69cec3",
+      "name": "Discovery Gardens Building 33",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "40b1c7bc",
+      "name": "Discovery Gardens Building 37",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "3c0a29ae",
+      "name": "Discovery Gardens Building 37",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "77e6b457",
+      "name": "Discovery Gardens Building 36",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "26452055",
+      "name": "Discovery Gardens Building 35",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "d5e88667",
+      "name": "Discovery Gardens Building 34",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "9a9b6fd2",
+      "name": "Discovery Gardens Building 16",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "4e070bcc",
+      "name": "Discovery Gardens Building 28",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "8ff856a7",
+      "name": "Discovery Gardens Building 27",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "2249c79f",
+      "name": "Discovery Gardens Building 14",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "32e03ba4",
+      "name": "Discovery Gardens Building 15",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "3ca46314",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "93fb55e1",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "d62c2aeb",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "59426b0f",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "45841091",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "6a507208",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "96f272d8",
+      "name": "Discovery Gardens Building 13",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "6311dd4c",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "d9b4cc39",
+      "name": "Discovery Gardens Building 9",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "fe881ec3",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "fb7c8ca9",
+      "name": "Discovery Gardens Building 10",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "63dd3bd2",
+      "name": "Discovery Gardens Building 7",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "cdaccef3",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "61cb90ba",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "bc0b447d",
+      "name": "Discovery Gardens Building 2",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "7d8adb2a",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "4988af20",
+      "name": "Discovery Gardens block",
+      "floors": 9,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; nine storeys, Bayut building pages and OpenStreetMap"
+    },
+    {
+      "id": "1834bbf7",
+      "name": "Discovery Gardens Building 246",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "34e8593d",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "8b7a4af4",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "89c966ae",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "eadd0410",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "4a9668de",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "c9d0d8c6",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "df044411",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "53320ccd",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "431d541b",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "e5ad5f3b",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "6cd803af",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "9cf44dbc",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "426ab7b4",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "c1c4c87b",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "a9a9efbc",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "83d22c1e",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "c65e6461",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "cb752402",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "bee1d301",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "059801e2",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "27a971da",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "7bff33d7",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "9cd68908",
+      "name": "Discovery Gardens Building 221",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "32dfeac3",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "46211f5b",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "a73dc2e3",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "452c6192",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "05756bfd",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "22648ec7",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "e4c8689f",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "a932ecb9",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "0e06270e",
+      "name": "Discovery Gardens Building 220",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "0d9e6a29",
+      "name": "Discovery Gardens Building 222",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "ccb6ff09",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "ffdb406b",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "b6907c1a",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "8454197e",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "120a906b",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "53db4c07",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "186d36f9",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "01e6d97c",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "6eb4797e",
+      "name": "Discovery Gardens Building 183",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "1dfcc962",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "6fbeb70e",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "2e455479",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "8fa9be35",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "6c046b8c",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "2b935a27",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "438baef6",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "e49589a0",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "6fe44c6e",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "60aa3bac",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "c1c58114",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "32662ab6",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "2d0ea568",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "34f26598",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "63c2c4f2",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "0d357447",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "55958b6a",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "52ceb976",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "8e79c339",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "b0fd9686",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "fbd9a7fe",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "9473bad6",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "50ad63fc",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "6b0b17d2",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "ad96a5ba",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "f3031165",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "3bda168b",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "8bd4f317",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "72b4c976",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "408a7366",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "9c0ab7ab",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "a0c99f1e",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "2e1c53e0",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "5f11ba7a",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "e2683198",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "50dd94a0",
+      "name": "Discovery Gardens Building 157",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "d5326870",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "c50b9047",
+      "name": "Discovery Gardens Building 155",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "70d577a4",
+      "name": "Discovery Gardens Building 156",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "441e43e4",
+      "name": "Discovery Gardens Building 153",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "48e7670c",
+      "name": "Discovery Gardens Building 154",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "9320ac50",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "389957ce",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "22241aeb",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "232282b9",
+      "name": "Discovery Gardens Building 152",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "76964c54",
+      "name": "Discovery Gardens Building 149",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "1412be22",
+      "name": "Discovery Gardens Building 114",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "7014b74b",
+      "name": "Discovery Gardens Building 110",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "ba3727b8",
+      "name": "Discovery Gardens Building 113",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "469b6f2d",
+      "name": "Discovery Gardens Building 115",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "37682f73",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "3e6c99db",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "960fbbaa",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "ff44808e",
+      "name": "Discovery Gardens Building 111",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "7663423f",
+      "name": "Discovery Gardens Building 112",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "b56ceaa5",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "4f4837c0",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "99bfd668",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "86094b87",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "eece601f",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "ed714217",
+      "name": "Discovery Gardens Building 129",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "75c552a3",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "780adb02",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "85634c0e",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "2f1d42ca",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "18c4a404",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "da52e8f6",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "c7b24683",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "0010027c",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "be441235",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "6cef80ef",
+      "name": "Discovery Gardens Building 94",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "5f02bb11",
+      "name": "Discovery Gardens Building 93",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "bae4c2ba",
+      "name": "Discovery Gardens Building 92",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "d199a78b",
+      "name": "Discovery Gardens Building 84",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "dc9843b8",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "a5abb313",
+      "name": "Discovery Gardens Building 78",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "71fb3a9f",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "c5d5f5be",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "26e54970",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "1173767d",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#dcb09c",
+      "crown": "flat",
+      "source": "Zen cluster (buildings 1 to 37); pink theme from Property Finder; five storeys, Bayut pages of buildings 22, 24 and 25"
+    },
+    {
+      "id": "5a6eeb71",
+      "name": "Discovery Gardens Building 77",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "2f4d59e6",
+      "name": "Discovery Gardens Building 87",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "092ac290",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "6fa36c07",
+      "name": "Discovery Gardens Building 79",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "1a62e8cc",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "e4f8c1ed",
+      "name": "Discovery Gardens Building 72",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "bbd9ab1e",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "cac1f272",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "bcd389b5",
+      "name": "Discovery Gardens Building 83",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "ecb59e4c",
+      "name": "Discovery Gardens Building 85",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "d0ead3ae",
+      "name": "Discovery Gardens Building 88",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "bf8c80da",
+      "name": "Discovery Gardens Building 89",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "c9b603ee",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "c58d4388",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "4721585a",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "b204ad2e",
+      "name": "Discovery Gardens Building 59",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "a97d1a3c",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "41307b11",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "ba7ffc75",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "06796746",
+      "name": "Discovery Gardens Building 48",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "53f029b8",
+      "name": "Discovery Gardens Building 47",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "36f776e6",
+      "name": "Discovery Gardens Building 51",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "17be31a3",
+      "name": "Discovery Gardens Building 49",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "535a64c4",
+      "name": "Discovery Gardens Building 53",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "fcec3963",
+      "name": "Discovery Gardens Building 54",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "f294c873",
+      "name": "Discovery Gardens Building 52",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "b1b7a472",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "2d4eeb43",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "ccb46c29",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "57d90eea",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "e7f43d62",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "1def5737",
+      "name": "Discovery Gardens Building 68",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "33dff93c",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "3f9d139c",
+      "name": "Discovery Gardens Building 55",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "46e4e2a7",
+      "name": "Discovery Gardens Building 90",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "b1b6b4e8",
+      "name": "Discovery Gardens Building 91",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "a7d124a0",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "0e248259",
+      "name": "Discovery Gardens Building 98",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "aefcda4c",
+      "name": "Discovery Gardens Building 99",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "fca63c8e",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "585f45df",
+      "name": "Discovery Gardens Building 102",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "eb600ec9",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "0912e175",
+      "name": "Discovery Gardens Building 97",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "e29206f5",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "7f96b88a",
+      "name": "Discovery Gardens Building 104",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "012b7144",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "06e53b6f",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "82e02f67",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "511b9084",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "ee696d45",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "88b2c7ed",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "31eb8875",
+      "name": "Discovery Gardens block",
+      "floors": 5,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "five storeys: Bayut pages of buildings 83, 87 and 96, building 114 as mapped (buildings 44, 54 and 89 are listed with six)"
+    },
+    {
+      "id": "09047102",
+      "name": "Discovery Gardens Building 172",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "d62f3498",
+      "name": "Discovery Gardens Building 171",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "e62c825e",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "1efb7bf8",
+      "name": "Discovery Gardens Building 170",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "bf094f14",
+      "name": "Discovery Gardens Building 175",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "574a6177",
+      "name": "Discovery Gardens Building 174",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "d43c0166",
+      "name": "Discovery Gardens Building 173",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "f1d918e1",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "8d055d66",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "32fa33a0",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "d88c9d18",
+      "name": "Discovery Gardens Building 150",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "2d8e0b89",
+      "name": "Discovery Gardens Building 151",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "51efe08f",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "b3839a00",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "b146ab41",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "dc849274",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "9a83c800",
+      "name": "Discovery Gardens Building 176",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "75913e2c",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "9effa203",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "8d9b13c3",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "ac9897d4",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "80a254eb",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "6f1cc12d",
+      "name": "Discovery Gardens block",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#e4cfa8",
+      "crown": "flat",
+      "source": "six storeys: every block mapped here and a Bayut listing (G+5)"
+    },
+    {
+      "id": "4c3b234d",
+      "name": "The Gardens Building 28",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "1d42bd9c",
+      "name": "The Gardens Building 69",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "a3c57d22",
+      "name": "The Gardens Building 77",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "8fbc750d",
+      "name": "The Gardens Building 86",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "bc6b788a",
+      "name": "The Gardens Building 82",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "37209610",
+      "name": "The Gardens Building 81",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "b63596ae",
+      "name": "The Gardens Building 80",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "cce01cad",
+      "name": "The Gardens Building 83",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "34192e20",
+      "name": "The Gardens Building 106",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "b5bb6601",
+      "name": "The Gardens Building 105",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "9f4a9483",
+      "name": "The Gardens Building 100",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "7304124b",
+      "name": "The Gardens Building 101",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "ae65c868",
+      "name": "The Gardens Building 103",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "0d96a59e",
+      "name": "The Gardens Building 109",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "8771489d",
+      "name": "The Gardens Building 110",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "98832b5a",
+      "name": "The Gardens Building 108",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "6a55e385",
+      "name": "The Gardens Building 104",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "0b1522ac",
+      "name": "The Gardens Building 107",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "cfb33458",
+      "name": "The Gardens Building 112",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "e6aa9cc3",
+      "name": "The Gardens Building 111",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "1729709d",
+      "name": "The Gardens Building 117",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "200b49fb",
+      "name": "The Gardens Building 118",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "55677a60",
+      "name": "The Gardens Building 116",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "7d8e42fe",
+      "name": "The Gardens Building 115",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "e826cff2",
+      "name": "The Gardens Building 114",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "65cde8ba",
+      "name": "The Gardens Building 90",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "06dbd6e1",
+      "name": "The Gardens Building 113",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "469eb260",
+      "name": "The Gardens Building 84",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "c93d95ee",
+      "name": "The Gardens Building 85",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "0e5e80db",
+      "name": "The Gardens Building 89",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "fecadf04",
+      "name": "The Gardens Building 88",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "b5b26fc4",
+      "name": "The Gardens Building 87",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "84875ae3",
+      "name": "The Gardens Building 92",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "73eae0ca",
+      "name": "The Gardens Building 91",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "1e942d7d",
+      "name": "The Gardens Building 96",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "8bad2b6d",
+      "name": "The Gardens Building 95",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "a0114bd4",
+      "name": "The Gardens Building 93",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "5da74adb",
+      "name": "The Gardens Building 127",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "7f40c5fe",
+      "name": "The Gardens Building 126",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "427e3325",
+      "name": "The Gardens Building 94",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "e61c8087",
+      "name": "The Gardens Building 125",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "07d910b8",
+      "name": "The Gardens Building 128",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "d843c4cd",
+      "name": "The Gardens Building 129",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "87a132f9",
+      "name": "The Gardens Building 120",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "74960bce",
+      "name": "The Gardens Building 121",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "a74c2f4b",
+      "name": "The Gardens Building 124",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "ca1ecd92",
+      "name": "The Gardens Building 123",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "c8410515",
+      "name": "The Gardens Building 122",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "3ae86068",
+      "name": "The Gardens Building 119",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "435caecc",
+      "name": "The Gardens 8",
+      "style": "apartment",
+      "wall": "#e2cda6",
+      "crown": "flat",
+      "source": "Nakheel: eight Garden Apartments blocks of nine storeys above ground floor level; colour from memory"
+    },
+    {
+      "id": "d59202c3",
+      "name": "The Gardens 1",
+      "style": "apartment",
+      "wall": "#e2cda6",
+      "crown": "flat",
+      "source": "Nakheel: eight Garden Apartments blocks of nine storeys above ground floor level; colour from memory"
+    },
+    {
+      "id": "156959f4",
+      "name": "The Gardens 7",
+      "style": "apartment",
+      "wall": "#e2cda6",
+      "crown": "flat",
+      "source": "Nakheel: eight Garden Apartments blocks of nine storeys above ground floor level; colour from memory"
+    },
+    {
+      "id": "6efe5cb8",
+      "name": "The Gardens 6",
+      "style": "apartment",
+      "wall": "#e2cda6",
+      "crown": "flat",
+      "source": "Nakheel: eight Garden Apartments blocks of nine storeys above ground floor level; colour from memory"
+    },
+    {
+      "id": "8bb1feab",
+      "name": "The Gardens 2",
+      "style": "apartment",
+      "wall": "#e2cda6",
+      "crown": "flat",
+      "source": "Nakheel: eight Garden Apartments blocks of nine storeys above ground floor level; colour from memory"
+    },
+    {
+      "id": "a426f9fe",
+      "name": "The Gardens 3",
+      "style": "apartment",
+      "wall": "#e2cda6",
+      "crown": "flat",
+      "source": "Nakheel: eight Garden Apartments blocks of nine storeys above ground floor level; colour from memory"
+    },
+    {
+      "id": "4739647d",
+      "name": "The Gardens Building 62",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "1b34c6a3",
+      "name": "The Gardens 5",
+      "style": "apartment",
+      "wall": "#e2cda6",
+      "crown": "flat",
+      "source": "Nakheel: eight Garden Apartments blocks of nine storeys above ground floor level; colour from memory"
+    },
+    {
+      "id": "7606f7ad",
+      "name": "The Gardens Building 58",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "2f553b3a",
+      "name": "The Gardens Building 48",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "724ed4b9",
+      "name": "The Gardens Building 49",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "f3b74c43",
+      "name": "The Gardens Building 57",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "521cfba5",
+      "name": "The Gardens Building 55",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "777d9fbb",
+      "name": "The Gardens Building 56",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "131a7935",
+      "name": "The Gardens Building 59",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "f43db096",
+      "name": "The Gardens Building 60",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "071ce350",
+      "name": "The Gardens 4",
+      "style": "apartment",
+      "wall": "#e2cda6",
+      "crown": "flat",
+      "source": "Nakheel: eight Garden Apartments blocks of nine storeys above ground floor level; colour from memory"
+    },
+    {
+      "id": "b5ea0d66",
+      "name": "The Gardens Building 61",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "1ac1e3b3",
+      "name": "The Gardens Building 63",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "e90745ac",
+      "name": "The Gardens Building 64",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "3a735cbe",
+      "name": "The Gardens Building 65",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "ee9202f4",
+      "name": "The Gardens Building 66",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "b2a6868e",
+      "name": "The Gardens Building 98",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "d6659764",
+      "name": "The Gardens Building 97",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "b26f8c64",
+      "name": "The Gardens Building 102",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "2ef5a13d",
+      "name": "The Gardens Building 79",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "d2b99957",
+      "name": "The Gardens Building 78",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "ed65a93c",
+      "name": "The Gardens Building 75",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "1ede6ad4",
+      "name": "The Gardens Building 99",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "2b7781bc",
+      "name": "The Gardens Building 74",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "4b316072",
+      "name": "The Gardens Building 76",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "5452ae2d",
+      "name": "The Gardens Building 72",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "8380c72c",
+      "name": "The Gardens Building 73",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "587db460",
+      "name": "The Gardens Building 52",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "4efc890a",
+      "name": "The Gardens Building 68",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "022c9717",
+      "name": "The Gardens Building 67",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "d26fa519",
+      "name": "The Gardens Building 54",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "6b1b65c2",
+      "name": "The Gardens Building 50",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "bf673e5d",
+      "name": "The Gardens Building 53",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "cf65ce6a",
+      "name": "The Gardens Building 44",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "bda8dbcf",
+      "name": "The Gardens Building 51",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "75516c3d",
+      "name": "The Gardens Building 43",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "b9bcf932",
+      "name": "The Gardens Building 42",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "a75e8634",
+      "name": "The Gardens Building 21",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "850b6415",
+      "name": "The Gardens Building 22",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "c5e325de",
+      "name": "The Gardens Building 33",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "442eeb61",
+      "name": "The Gardens Building 34",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "15426283",
+      "name": "The Gardens Building 32",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "b1e1a01a",
+      "name": "The Gardens Building 71",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "5217fb44",
+      "name": "The Gardens Building 70",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "386c89a0",
+      "name": "The Gardens Building 31",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "2733ebcf",
+      "name": "The Gardens Building 23",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "ec3897e6",
+      "name": "The Gardens Building 24",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "3839f3f4",
+      "name": "The Gardens Building 30",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "b6e89484",
+      "name": "The Gardens Building 29",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "c0ca95aa",
+      "name": "The Gardens Building 27",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "422373b8",
+      "name": "The Gardens Building 25",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "0688c2cd",
+      "name": "The Gardens Building 07",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "40db4a8f",
+      "name": "The Gardens Building 08",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "ffacf75a",
+      "name": "The Gardens Building 09",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "af226469",
+      "name": "The Gardens Building 20",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "9b94daa7",
+      "name": "The Gardens Building 19",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "6ebd85ea",
+      "name": "The Gardens Building 18",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "f46153dc",
+      "name": "The Gardens Building 35",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "645e4ff0",
+      "name": "The Gardens Building 39",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "2cfbaa73",
+      "name": "The Gardens Building 36",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "66cdd700",
+      "name": "The Gardens Building 37",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "c758c0f3",
+      "name": "The Gardens Building 38",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "1251e8ac",
+      "name": "The Gardens Building 41",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "4c1b44d9",
+      "name": "The Gardens Building 45",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "b0b33e29",
+      "name": "The Gardens Building 46",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "399ee103",
+      "name": "The Gardens Building 40",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "568dc882",
+      "name": "The Gardens Building 47",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "83c194f7",
+      "name": "The Gardens Building 03",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "e8d31aa1",
+      "name": "The Gardens Building 15",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "d6712148",
+      "name": "The Gardens Building 14",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "0334752f",
+      "name": "The Gardens Building 01",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "8e3c852a",
+      "name": "The Gardens Building 02",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "90efbc21",
+      "name": "The Gardens Building 12",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "d7156e5c",
+      "name": "The Gardens Building 13",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "a7cb5c6e",
+      "name": "The Gardens Building 16",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "d8cb20f1",
+      "name": "The Gardens Building 17",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "07055aba",
+      "name": "The Gardens Building 10",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "764c9c89",
+      "name": "The Gardens Building 11",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "8377c916",
+      "name": "The Gardens Building 06",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "bb249fec",
+      "name": "The Gardens Building 05",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "c8b591ee",
+      "name": "The Gardens Building 04",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "8877c78a",
+      "name": "The Gardens Building 26",
+      "style": "apartment",
+      "wall": "#e6d5b0",
+      "crown": "flat",
+      "source": "one design across the community; colour from memory, floors as mapped"
+    },
+    {
+      "id": "96e880cd",
+      "name": "Masakin Al Furjan",
+      "floors": 6,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "estimate: one design, same size as the neighbouring Discovery Gardens blocks mapped with six storeys"
+    },
+    {
+      "id": "82bffa3f",
+      "name": "Masakin Al Furjan",
+      "floors": 6,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "estimate: one design, same size as the neighbouring Discovery Gardens blocks mapped with six storeys"
+    },
+    {
+      "id": "88257e2b",
+      "name": "Masakin Al Furjan",
+      "floors": 6,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "estimate: one design, same size as the neighbouring Discovery Gardens blocks mapped with six storeys"
+    },
+    {
+      "id": "6918bfb3",
+      "name": "Masakin Al Furjan",
+      "floors": 6,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "estimate: one design, same size as the neighbouring Discovery Gardens blocks mapped with six storeys"
+    },
+    {
+      "id": "319bfcb0",
+      "name": "Masakin Al Furjan",
+      "floors": 6,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "estimate: one design, same size as the neighbouring Discovery Gardens blocks mapped with six storeys"
+    },
+    {
+      "id": "8ad79522",
+      "name": "Masakin Al Furjan",
+      "floors": 6,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "estimate: one design, same size as the neighbouring Discovery Gardens blocks mapped with six storeys"
+    },
+    {
+      "id": "3da8a602",
+      "name": "Masakin Al Furjan",
+      "floors": 6,
+      "style": "apartment",
+      "crown": "flat",
+      "source": "estimate: one design, same size as the neighbouring Discovery Gardens blocks mapped with six storeys"
+    },
+    {
+      "id": "961e0cbb",
+      "name": "Dreamz by Danube townhouses",
+      "floors": 3,
+      "style": "apartment",
+      "wall": "#ebe9e4",
+      "crown": "flat",
+      "source": "townhouse community, G+2; no high buildings"
+    },
+    {
+      "id": "12643b36",
+      "name": "Dreamz by Danube townhouses",
+      "floors": 3,
+      "style": "apartment",
+      "wall": "#ebe9e4",
+      "crown": "flat",
+      "source": "townhouse community, G+2; no high buildings"
+    },
+    {
+      "id": "ce283d8b",
+      "name": "Dreamz by Danube townhouses",
+      "floors": 3,
+      "style": "apartment",
+      "wall": "#ebe9e4",
+      "crown": "flat",
+      "source": "townhouse community, G+2; no high buildings"
+    },
+    {
+      "id": "72e518bb",
+      "name": "Dreamz by Danube townhouses",
+      "floors": 3,
+      "style": "apartment",
+      "wall": "#ebe9e4",
+      "crown": "flat",
+      "source": "townhouse community, G+2; no high buildings"
+    },
+    {
+      "id": "9fd33fd8",
+      "name": "Dreamz by Danube townhouses",
+      "floors": 3,
+      "style": "apartment",
+      "wall": "#ebe9e4",
+      "crown": "flat",
+      "source": "townhouse community, G+2; no high buildings"
+    },
+    {
+      "id": "8ac6fac4",
+      "name": "Dreamz by Danube townhouses",
+      "floors": 3,
+      "style": "apartment",
+      "wall": "#ebe9e4",
+      "crown": "flat",
+      "source": "townhouse community, G+2; no high buildings"
+    },
+    {
+      "id": "904c4f61",
+      "name": "Dreamz by Danube townhouses",
+      "floors": 3,
+      "style": "apartment",
+      "wall": "#ebe9e4",
+      "crown": "flat",
+      "source": "townhouse community, G+2; no high buildings"
+    },
+    {
+      "id": "cdfd8f24",
+      "name": "Dreamz by Danube townhouses",
+      "floors": 3,
+      "style": "apartment",
+      "wall": "#ebe9e4",
+      "crown": "flat",
+      "source": "townhouse community, G+2; no high buildings"
+    },
+    {
+      "id": "d7856932",
+      "name": "Dreamz by Danube townhouses",
+      "floors": 3,
+      "style": "apartment",
+      "wall": "#ebe9e4",
+      "crown": "flat",
+      "source": "townhouse community, G+2; no high buildings"
+    },
+    {
+      "id": "29d1e74f",
+      "name": "The Arbor School",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: Dubai schools are low, two to four storeys"
+    },
+    {
+      "id": "22496c0e",
+      "name": "Mayfair Building",
+      "source": "Dubizzle listing of Mayfair Business Centre: four floors",
+      "floors": 4,
+      "style": "commercial"
+    },
+    {
+      "id": "fda538f7",
+      "name": "The Pavilion, Jumeirah Park",
+      "source": "neighbourhood retail centre, low",
+      "height": 9,
+      "style": "commercial",
+      "sign": "PAVILION"
+    },
+    {
+      "id": "5c7ce6be",
+      "name": "Jebel Ali Recreation Club shops",
+      "source": "estimate: low community shops",
+      "floors": 2,
+      "style": "commercial"
+    },
+    {
+      "id": "00489751",
+      "name": "Ibn Battuta Mall",
+      "source": "single retail level about 1 km long; sand-coloured outside",
+      "height": 11,
+      "style": "mall",
+      "wall": "#d9c19a",
+      "sign": "IBN BATTUTA MALL"
+    },
+    {
+      "id": "c490b908",
+      "name": "Glamz by Danube",
+      "style": "apartment",
+      "wall": "#ecebe7",
+      "glass": "blue",
+      "look": "balcony_bands",
+      "source": "white bands and blue glass, from memory; floors as mapped"
+    },
+    {
+      "id": "f61d06bb",
+      "name": "Glamz by Danube",
+      "style": "apartment",
+      "wall": "#ecebe7",
+      "glass": "blue",
+      "look": "balcony_bands",
+      "source": "white bands and blue glass, from memory; floors as mapped"
+    },
+    {
+      "id": "60e3b88b",
+      "name": "Glamz by Danube",
+      "style": "apartment",
+      "wall": "#ecebe7",
+      "glass": "blue",
+      "look": "balcony_bands",
+      "source": "white bands and blue glass, from memory; floors as mapped"
+    },
+    {
+      "id": "10c6cadd",
+      "name": "West-F Garden Apartments",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "0934652b",
+      "name": "Lake Apartments",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "4887f704",
+      "name": "Archirodon Construction (OOVERSEAS) Co. S.A.",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "93618e76",
+      "name": "Lake Views Apartments & Townhouses",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "8ea3be25",
+      "name": "Courtyard Dubai, Green Community",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "f8ec0476",
+      "name": "Green Community flats",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "f0c6e343",
+      "name": "Green Community flats",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "dd46819d",
+      "name": "Green Community flats",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "54827985",
+      "name": "Green Community flats",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "ff596094",
+      "name": "Green Community flats",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "7e558d77",
+      "name": "Green Community flats",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "3a4bc41e",
+      "name": "Green Community flats",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "70ee7026",
+      "name": "Green Community flats",
+      "style": "apartment",
+      "wall": "#d9a982",
+      "trim": "#8a4b32",
+      "source": "peach and terracotta Mediterranean style across the community; floors as mapped"
+    },
+    {
+      "id": "248d9895",
+      "name": "Oaks Ibn Battuta Gate Hotel Dubai",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d8b088",
+      "source": "Ibn Battuta Gate: sand and terracotta Moroccan gateway; floors as mapped"
+    },
+    {
+      "id": "ef31adcc",
+      "name": "Ibn Battuta Gate Offices",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d8b088",
+      "source": "Ibn Battuta Gate: sand and terracotta Moroccan gateway; floors as mapped"
+    },
+    {
+      "id": "eff97b97",
+      "name": "Avani Ibn Battuta Dubai",
+      "sign": "AVANI",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "7fc4ffaa",
+      "name": "Premier Inn Ibn Battuta",
+      "sign": "PREMIER INN",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "591900d4",
+      "name": "Premier Inn Dubai Investments Park",
+      "sign": "PREMIER INN",
+      "source": "name on the building; floors as mapped where known"
+    }
+  ]
+}

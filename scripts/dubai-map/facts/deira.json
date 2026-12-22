@@ -1,0 +1,209 @@
+{
+  "area": "Deira, Port Saeed, Al Garhoud, airport, Al Mamzar, Deira Islands",
+  "buildings": [
+    {
+      "id": "07271488",
+      "name": "Deira Tower",
+      "wall": "#e6e1d6",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "8db82058",
+      "name": "Dubai Creek Tower",
+      "floors": 27,
+      "height": 117,
+      "source": "Wikipedia: Dubai Creek Tower (Deira), 27 floors, 117 m"
+    },
+    {
+      "id": "0e384e53",
+      "name": "Dubai Chamber",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "06f209f7",
+      "name": "Radisson Blu Hotel Dubai Deira Creek",
+      "wall": "#d3c3a5",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "698b1adb",
+      "name": "Deira Twin Towers",
+      "wall": "#d9cdb8",
+      "glass": "blue",
+      "source": "colours and facade from general knowledge; 22 floors and 102 m each on Bayut, the mapped tower parts say 24 and 110"
+    },
+    {
+      "id": "d5e4e10f",
+      "name": "Hilton Dubai Creek",
+      "floors": 17,
+      "height": 70,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "black",
+      "trim": "#8f9296",
+      "source": "SKYDB: 17 floors, 70 m, 2001, architect Carlos Ott; colours and facade from general knowledge"
+    },
+    {
+      "id": "938ca467",
+      "name": "Hyatt Regency Dubai",
+      "wall": "#d8c9ae",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "ad1c41ff",
+      "name": "Dubai Hospital",
+      "wall": "#efeae0",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "ddfd56ba",
+      "name": "City Centre Deira",
+      "style": "mall",
+      "sign": "City Centre Deira",
+      "source": "name on the map and its shops"
+    },
+    {
+      "id": "0466e03a",
+      "name": "Crowne Plaza Dubai Deira",
+      "floors": 6,
+      "height": 24,
+      "source": "IHG amenities page: 6 floors; height estimated from the storeys"
+    },
+    {
+      "id": "a6f5853b",
+      "name": "Ramada Plaza by Wyndham Dubai Deira",
+      "floors": 6,
+      "height": 22,
+      "source": "Expedia and Orbitz: 6 floors; height estimated from the storeys"
+    },
+    {
+      "id": "60ecac7e",
+      "name": "Grand Excelsior Hotel Deira",
+      "floors": 5,
+      "height": 19,
+      "source": "hotel listings: 5 floors; height estimated from the storeys"
+    },
+    {
+      "id": "ebc9007f",
+      "name": "ibis Al Rigga",
+      "floors": 5,
+      "height": 19,
+      "source": "Accor and two trade directories: 4 floors, taken as 4 above the ground floor; HotelPlanner says 9; height estimated from the storeys"
+    },
+    {
+      "id": "7f691cc5",
+      "name": "Hues Boutique Hotel",
+      "floors": 5,
+      "height": 19,
+      "source": "Hotels.com: 5 floors; one directory says 6; height estimated from the storeys"
+    },
+    {
+      "id": "e92d9dc9",
+      "name": "Star Metro Deira Hotel Apartments",
+      "floors": 11,
+      "height": 38,
+      "source": "Hotels.com and Expedia: 11 floors; height estimated from the storeys"
+    },
+    {
+      "id": "e96d408d",
+      "name": "Fortune Grand Hotel",
+      "floors": 5,
+      "height": 20,
+      "source": "several listings: 5 floors; one says 7; height estimated from the storeys"
+    },
+    {
+      "id": "3b63e8ec",
+      "name": "Fortune Pearl Hotel",
+      "floors": 5,
+      "height": 19,
+      "source": "Travel Weekly: 5 floors; one listing says 4; height estimated from the storeys"
+    },
+    {
+      "id": "fb519e9e",
+      "name": "Royalton Hotel",
+      "floors": 4,
+      "height": 16,
+      "source": "two listings: 4 floors; height estimated from the storeys"
+    },
+    {
+      "id": "ca889fda",
+      "name": "Saffron Boutique Hotel",
+      "floors": 4,
+      "height": 16,
+      "source": "Hotels.com: 4 floors; height estimated from the storeys"
+    },
+    {
+      "id": "07a4cf74",
+      "name": "Landmark Grand Hotel",
+      "floors": 8,
+      "height": 30,
+      "source": "Hotels.com: 8 floors; one directory says 7; height estimated from the storeys"
+    },
+    {
+      "id": "f1914020",
+      "name": "Studio M Arabian Plaza",
+      "floors": 4,
+      "height": 17,
+      "source": "Hotels.com and Expedia: 4 floors; height estimated from the storeys"
+    },
+    {
+      "id": "876ac800",
+      "name": "Studio M Arabian Plaza",
+      "floors": 4,
+      "height": 17,
+      "source": "Hotels.com and Expedia: 4 floors; height estimated from the storeys"
+    },
+    {
+      "id": "2f23b6fa",
+      "name": "Millennium Airport Hotel",
+      "floors": 8,
+      "height": 31,
+      "source": "Hotels.com: 8 floors; height estimated from the storeys"
+    },
+    {
+      "id": "ede337b0",
+      "name": "The Square",
+      "floors": 6,
+      "height": 22,
+      "source": "three brokers: residential blocks of ground floor plus 5; height estimated from the storeys"
+    },
+    {
+      "id": "fc6f3a8b",
+      "name": "Centara Mirage Beach Resort",
+      "floors": 9,
+      "height": 34,
+      "source": "Green Apple Travel: 9 floors; place points of the resort surround this outline; height estimated from the storeys"
+    },
+    {
+      "id": "e0edca72",
+      "name": "Dubai Airport Concourse B",
+      "height": 30,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "wall": "#c9ced2",
+      "source": "Permasteelisa: end-wall glass up to 29 m; 30 m is the estimated height above the apron, Wikipedia gives 49.5 m with the levels below; colours and facade from general knowledge"
+    },
+    {
+      "id": "27da931c",
+      "name": "Dubai Airport Concourse A",
+      "height": 30,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "wall": "#c9ced2",
+      "source": "30 m estimated from its twin Concourse B, Wikipedia gives 40 m with the levels below; colours and facade from general knowledge"
+    },
+    {
+      "id": "5636c773",
+      "name": "Dubai Airport Concourse D",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "colours and facade from general knowledge"
+    }
+  ]
+}

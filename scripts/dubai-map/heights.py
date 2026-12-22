@@ -4,8 +4,10 @@ Mapped heights and floor counts always win. The rest are predicted from the
 Copernicus surface model, footprint shape, land use and known neighbours.
 """
 import collections
+import json
 
 import numpy as np
+import scipy.spatial
 import shapely
 from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
@@ -64,7 +66,10 @@ profile = np.column_stack([light(x + bx * (edge + d), y + by * (edge + d))
 dark = np.minimum.accumulate(profile, axis=1)
 reach = np.maximum.accumulate(profile, axis=1)  # stays low while still in shadow
 
-classes = [(r["class"] or r["subtype"] or "") for r in rows]
+held = json.load(open(CACHE / "places.json"))
+held = [held.get(r["id"][:8], {}) for r in rows]
+inside = np.array([[np.log1p(h.get("n", 0)), h.get("top", 0), h.get("hint", 0), h.get("hints", 0)] for h in held], float)
+classes = [(r["class"] or h.get("kind") or r["subtype"] or "") for r, h in zip(rows, held)]
 cls_names = sorted(set(classes))
 cls = np.array([cls_names.index(k) for k in classes])
 mapped = np.array([r["height"] or np.nan for r in rows], float)
@@ -72,6 +77,8 @@ floors = np.array([r["num_floors"] or np.nan for r in rows], float)
 floors[floors > 170] = np.nan
 known = np.where(np.isfinite(mapped), mapped, floors * 3.35 + 1.2)
 known = np.where(known > 1.5, known, np.nan)
+# A block of flats mapped with a single floor is a slip of the pen.
+known[(floors == 1) & ~np.isfinite(mapped) & (area > 700) & np.isin(classes, ["apartments", "residential", "hotel"])] = np.nan
 ml = np.array([r["sources"][0]["dataset"] != "OpenStreetMap" for r in rows])
 k = np.flatnonzero(np.isfinite(known))
 print("known heights", len(k), "of", n)
@@ -92,7 +99,7 @@ def features(idx, ref):
     return np.column_stack([
         np.log(area[idx]), compact[idx], shapely.get_num_coordinates(g[idx]), f_max[idx], f_mean[idx],
         f_wide[idx], f_rel[idx], cls[idx], use[idx], ml[idx], (h * w).sum(1) / w.sum(1), h.max(1), h.min(1), d[:, 0], d[:, -1],
-        x[idx], y[idx], profile[idx], reach[idx], dark[idx][:, -1]])
+        x[idx], y[idx], profile[idx], reach[idx], dark[idx][:, -1], inside[idx]])
 
 
 def model():
@@ -119,6 +126,63 @@ est = np.where(small, np.minimum(est, 11), est)
 est = np.where(area[un] < 40, np.minimum(est, 4), est)
 industrial = np.isin(use_name[un], ["industrial", "farmland", "farmyard", "military", "construction"]) & (f_max[un] < 14)
 est = np.where(industrial, np.minimum(est, 12), est)
+est = np.where(area[un] < 70, np.minimum(est, 5), est)
+green = np.isin(use_name[un], ["park", "garden", "recreation_ground", "golf_course", "playground", "beach", "nature_reserve", "pitch"])
+est = np.where(green, np.minimum(est, 8), est)
+# Several businesses that give a floor number settle the matter.
+firm = inside[un][:, 3] >= 3
+est = np.where(firm, np.maximum(est, np.minimum(inside[un][:, 2] * 3.4, 180)), est)
+kind = np.array(classes)[un]
+urban = f_wide[un] > 1.5
+kind_near = np.where(~urban & (kind == "hotel"), "lodge", kind)
+for name, least, smallest in (("hotel", 24, 500), ("dormitory", 24, 300), ("hospital", 15, 900), ("office", 18, 400),
+                              ("mall", 14, 6000), ("school", 9, 700)):
+    est = np.where((kind_near == name) & (area[un] > smallest), np.maximum(est, least), est)
+# Dense districts whose blocks are typically this many storeys: lat, lon, radius, low, high.
+TYPICAL = [(25.2725, 55.3045, 650, 4, 7), (25.2640, 55.3230, 600, 7, 12), (25.2650, 55.3330, 500, 6, 11),
+           (25.2530, 55.2930, 600, 5, 10), (25.2440, 55.3040, 700, 4, 7), (25.2360, 55.3110, 500, 5, 12),
+           (25.2920, 55.3720, 800, 6, 14), (25.2790, 55.3830, 700, 4, 8), (25.2200, 55.3330, 700, 6, 14),
+           (25.2790, 55.3370, 600, 3, 6)]
+block = (area[un] > 330) & (area[un] < 3500) & ~industrial & np.isin(kind, ["", "residential", "apartments", "hotel", "office", "commercial"])
+for lat, lon, r, low, high in TYPICAL:
+    px, py = PROJ(lon, lat)
+    m = np.flatnonzero(block & (np.hypot(x[un] - px, y[un] - py) < r))
+    rank = np.argsort(np.argsort(est[m])) / max(len(m) - 1, 1)
+    est[m] = np.maximum(est[m], (low + (high - low) * rank ** 1.4) * 3.3 + 1.5)
+est = np.where(kind == "mosque", np.minimum(est, 8 + np.sqrt(area[un]) / 6), est)
+est = np.where((kind == "mall") | (area[un] > 15000), np.minimum(est, 22), est)
+# A lone guess never towers over every measured building around it.
+kn = np.flatnonzero(np.isfinite(known))
+tall = np.flatnonzero((est > 45) & (inside[un][:, 3] < 6))
+near = scipy.spatial.cKDTree(np.column_stack([x, y])[kn]).query_ball_point(np.column_stack([x, y])[un][tall], 300)
+est[tall] = np.minimum(est[tall], [max(45, np.percentile(known[kn][q], 80) if q else 45) for q in near])
+# Low districts: Al Quoz, Al Safa, Jumeirah and Umm Suqeim, Dubai Investment Park, villa communities.
+for lat, lon, r, most in ((25.1350, 55.2350, 3200, 19), (25.1700, 55.2350, 2300, 19), (25.2080, 55.2450, 2200, 19),
+                          (25.1400, 55.1980, 1900, 19), (24.9950, 55.1700, 3500, 24), (25.0650, 55.1750, 2500, 14),
+                          (25.0500, 55.2700, 2200, 12), (25.0250, 55.1600, 1500, 12)):
+    px, py = PROJ(lon, lat)
+    m = np.hypot(x[un] - px, y[un] - py) < r
+    est = np.where(m, np.minimum(est, most), est)
+# Named communities built to one pattern: words in the name of the land use, then low and high metres.
+label = np.array([english(r["names"]) or "" for r in lu_rows])
+for words, low, high in ((("Townhouse", "Mira", "Reem", "Mudon", "Arabella", "Villanova"), 6.5, 9), (("Meydan Heights", "Millenium Estates"), 7, 10),
+                         (("Akoya",), 7, 11), (("Warsan 4",), 18, 31), (("Dubai Residence Complex",), 34, 70)):
+    plots = lu[[any(w in name for w in words) for name in label]]
+    m = np.zeros(len(un), bool)
+    m[shapely.STRtree(plots).query(c[un], predicate="within")[0]] = True
+    m &= (area[un] > (120 if high < 12 else 500)) & (area[un] < 5000)
+    est = np.where(m, np.clip(est, low, high), est)
+    print(words[0], m.sum())
+est = np.where(kind == "school", np.clip(est, 8, 15), est)
+# Two storeys and a parapet, the usual Dubai villa.
+villa = (area[un] > 150) & (area[un] < 750) & (est > 4.6) & (est < 8) & np.isin(use_name[un], ["residential", ""]) \
+    & np.isin(kind, ["", "residential", "house", "villa", "detached", "semidetached_house", "terrace"])
+est = np.where(villa, 8.2 + (est - 4.6) * 0.25, est)
+# Equal outlines side by side are one design: give them one height.
+around = shapely.length(g[un])
+twin = scipy.spatial.cKDTree(np.column_stack([x[un] / 260, y[un] / 260, np.log(area[un]) * 22, np.log(around) * 30]))
+big = np.flatnonzero((area[un] > 250) & ~firm)
+est[big] = [np.median(est[q]) if len(q) > 3 else est[i] for i, q in zip(big, twin.query_ball_point(twin.data[big], 1))]
 height = known.copy()
 height[un] = est
 low = np.array([q in ("roof", "carport", "shelter", "shed", "guardhouse", "kiosk") for q in classes])

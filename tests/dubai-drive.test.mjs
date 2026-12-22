@@ -16,8 +16,11 @@ const { decodeLines, unpack } = await import(
   "../src/features/games/dubai-drive/format.ts"
 );
 const grid = await import("../src/features/games/dubai-drive/grid.ts");
-const { buildTile, tileGround } = await import(
+const { buildTile, fitout, occupied, PLOT, tileGround } = await import(
   "../src/features/games/dubai-drive/geometry.ts"
+);
+const { buildStreet } = await import(
+  "../src/features/games/dubai-drive/street.ts"
 );
 const { landmarks, parseView, viewOf } = await import(
   "../src/features/games/dubai-drive/places.ts"
@@ -146,6 +149,37 @@ test("roads face up, follow the ground and bridges rise above it", () => {
   assert.ok(raised > 100);
 });
 
+test("barriers stand on the edge of their own road deck", () => {
+  const at = grid.toWorld(25.0695, 55.1268, map.origin);
+  const { arrays } = tile(...cell(at.x, at.z)).packed;
+  const { r_n, r_a, r_z, e_n, e_z } = arrays;
+  const road = decodeLines(arrays.r_xy, r_n, 0.1);
+  const edge = decodeLines(arrays.e_xy, e_n, 0.04);
+  const decks = [];
+  let i = 0;
+  r_n.forEach((n, k) => {
+    for (let j = i + 1; j < i + n; j++)
+      decks.push([j, r_a[k * 6 + 2] / 16 + 2.5]);
+    i += n;
+  });
+  let lost = 0;
+  for (let k = 0; k < e_z.length; k++) {
+    const [x, z] = [edge[k * 2], edge[k * 2 + 1]];
+    const fits = decks.some(([j, reach]) => {
+      const [ax, az] = [road[j * 2 - 2], road[j * 2 - 1]];
+      const [dx, dz] = [road[j * 2] - ax, road[j * 2 + 1] - az];
+      const along = (x - ax) * dx + (z - az) * dz;
+      const t = Math.max(0, Math.min(1, along / (dx * dx + dz * dz || 1)));
+      if (Math.hypot(x - ax - dx * t, z - az - dz * t) > reach) return false;
+      const y = (r_z[j - 1] + (r_z[j] - r_z[j - 1]) * t) / 10;
+      return Math.abs(e_z[k] / 100 - y) < 1.2;
+    });
+    if (!fits) lost++;
+  }
+  assert.ok(e_z.length > 1000);
+  assert.ok(lost < e_z.length / 100, `${lost} barrier points are off the deck`);
+});
+
 test("every fifth tile decodes into finite geometry", () => {
   for (let k = 0; k < map.tiles.length; k += 5) {
     const { packed, built } = tile(...map.tiles[k]);
@@ -158,6 +192,44 @@ test("every fifth tile decodes into finite geometry", () => {
     assert.equal(built.names.length * 5, built.labels.length);
     assert.equal((packed.arrays.r_n?.length ?? 0) > 0, built.roads !== null);
   }
+});
+
+test("kerbs, signs and furniture are lit as their faces lie", () => {
+  for (const key of map.streets)
+    assert.ok(
+      existsSync(new URL(`../public/dubai/street/${key}.bin`, import.meta.url)),
+    );
+  const [i, j] = cell(566, -2199);
+  const heights = grid.decodeHeights(file(`ground/${i >> 2}_${j >> 2}.bin`));
+  const ground = tileGround(heights, i, j);
+  const packed = unpack(file(`street/${i}_${j}.bin`));
+  let faces = 0;
+  let wrong = 0;
+  let signs = 0;
+  for (let square = 0; square < 64; square += 5) {
+    const { mesh, text } = buildStreet(packed, square, ground);
+    signs += text?.plates.length ?? 0;
+    if (!mesh) continue;
+    const { position: p, index } = mesh;
+    const [normal] = mesh.extra.normal;
+    assert.ok(p.every(Number.isFinite));
+    assert.ok(index.length / 3 < 40000, "light enough to build while driving");
+    for (let t = 0; t < index.length; t += 3) {
+      const [a, b, c] = index.subarray(t, t + 3);
+      const e = (q, k) => p[q * 3 + k] - p[a * 3 + k];
+      const face = [
+        e(b, 1) * e(c, 2) - e(b, 2) * e(c, 1),
+        e(b, 2) * e(c, 0) - e(b, 0) * e(c, 2),
+        e(b, 0) * e(c, 1) - e(b, 1) * e(c, 0),
+      ];
+      const lit = (q) =>
+        face.reduce((sum, f, k) => sum + f * normal[q * 4 + k], 0);
+      faces++;
+      if (lit(a) + lit(b) + lit(c) < -1e-3) wrong++;
+    }
+  }
+  assert.ok(faces > 20000 && signs > 5, `${faces} faces, ${signs} signs`);
+  assert.ok(wrong / faces < 0.003, `${wrong} of ${faces}`);
 });
 
 test("shared views are validated", () => {
@@ -254,16 +326,31 @@ test("distant boxes line up with the detailed footprints", () => {
 });
 
 test("every building left out of the tiles has a hand-made model", () => {
-  const models = readFileSync(
-    new URL("../src/features/games/dubai-drive/models.ts", import.meta.url),
-    "utf8",
-  );
+  const models = ["index", "coast"]
+    .map((file) =>
+      readFileSync(
+        new URL(
+          `../src/features/games/dubai-drive/landmarks/${file}.ts`,
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    )
+    .join();
   // Placed by surveyed position instead of by footprint.
   const placed = {
-    aac5be58: "burjAlArab()",
-    f3414b26: "burjAlArab()", // its Skyview Bar
-    ac3089e7: "museumOfTheFuture()",
+    "33aef9c5": "dubaiFrame(own)",
+    aac5be58: "burjAlArab,",
+    f3414b26: "burjAlArab,", // its Skyview Bar
+    ac3089e7: "museumOfTheFuture(own)",
     f81e9382: "alWaslDome()",
+    f88658ed: "museumOfTheFuture(own)", // its auditorium lies inside
+    "48d8a053": "atlantisRoyal,",
+    "5cbb3096": "atlantisRoyal,", // its other tower
+    "26362a5e": "atlantisRoyal,",
+    "38f7b6b3": "atlantisRoyal,", // the sky bridge
+    "5a859542": "meydanGrandstand,",
+    "90f7d55b": "meydanGrandstand,", // its lower tiers
   };
   for (const id of Object.keys(map.footprints))
     assert.ok(models.includes(placed[id] ?? `"${id}"`), `${id} is missing`);
@@ -326,4 +413,50 @@ test("walls face outwards and plants keep off roads and buildings", () => {
   }
   assert.ok(checked > 50, `${checked} palms`);
   assert.ok(onRoad / checked < 0.01, `${onRoad} of ${checked} on a road`);
+});
+
+test("no two faces share the same place, which would flicker", () => {
+  for (const [name, mesh] of [
+    ["structures", tile(...cell(-14849, 14066)).built.structures],
+    ["structures", downtown.built.structures],
+  ]) {
+    const { position, index } = mesh;
+    const seen = new Set();
+    let twice = 0;
+    for (let i = 0; i < index.length; i += 3) {
+      const corners = [0, 1, 2].map((k) =>
+        [0, 1, 2].map((c) => position[index[i + k] * 3 + c].toFixed(2)).join(),
+      );
+      if (new Set(corners).size < 3) continue;
+      const key = corners.sort().join("|");
+      if (seen.has(key)) twice++;
+      seen.add(key);
+    }
+    assert.ok(twice < 6, `${twice} doubled faces in ${name}`);
+  }
+});
+
+test("balconies and shop fronts belong to the square they are built for", () => {
+  const { packed, ground } = downtown;
+  const busy = occupied(packed);
+  let faces = 0;
+  for (const [x0, z0] of [
+    [0, 0],
+    [-500, 250],
+    [250, -750],
+    [-1000, 500],
+  ]) {
+    const { solid, glass } = fitout(packed, ground, busy, x0, z0);
+    for (const mesh of [solid, glass]) {
+      if (!mesh) continue;
+      faces += mesh.index.length / 3;
+      assert.ok(mesh.position.every(Number.isFinite));
+      // Long buildings may reach over the edge, never far beyond it.
+      for (let i = 0; i < mesh.position.length; i += 3) {
+        assert.ok(Math.abs(mesh.position[i] - x0 - PLOT / 2) < PLOT * 1.6);
+        assert.ok(Math.abs(mesh.position[i + 2] - z0 - PLOT / 2) < PLOT * 1.6);
+      }
+    }
+  }
+  assert.ok(faces > 1000, `${faces} faces`);
 });

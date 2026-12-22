@@ -1,0 +1,103 @@
+{
+  "area": "Emirates Towers and DIFC event stands",
+  "buildings": [
+    {
+      "id": "291f1857",
+      "name": "Design LAB",
+      "remove": true,
+      "source": "temporary event stand at Emirates Towers (mapped name), not a building"
+    },
+    {
+      "id": "398298bb",
+      "name": "View Roaster",
+      "remove": true,
+      "source": "temporary event stand at Emirates Towers (mapped name), not a building"
+    },
+    {
+      "id": "177bd857",
+      "name": "AB TALKS",
+      "remove": true,
+      "source": "temporary event stand at Emirates Towers (mapped name), not a building"
+    },
+    {
+      "id": "83deb843",
+      "name": "AL MASHAD",
+      "remove": true,
+      "source": "temporary event stand at Emirates Towers (mapped name), not a building"
+    },
+    {
+      "id": "41f8e6ac",
+      "remove": true,
+      "source": "unnamed outline of 5 m² under the Gate at DIFC, not a building"
+    },
+    {
+      "id": "f519fdc8",
+      "remove": true,
+      "source": "unnamed outline of 5 m² under the Gate at DIFC, not a building"
+    },
+    {
+      "id": "c56401ce",
+      "remove": true,
+      "source": "unnamed outline of 5 m² under the Gate at DIFC, not a building"
+    },
+    {
+      "id": "a1972ac8",
+      "remove": true,
+      "source": "unnamed outline of 5 m² under the Gate at DIFC, not a building"
+    },
+    {
+      "id": "417c72fc",
+      "name": "Tesla op3",
+      "remove": true,
+      "source": "event stand under 60 m² beside the Gate at DIFC (mapped name), not a building"
+    },
+    {
+      "id": "eee148c4",
+      "name": "House Of POPS",
+      "remove": true,
+      "source": "event stand under 60 m² beside the Gate at DIFC (mapped name), not a building"
+    },
+    {
+      "id": "65c7de16",
+      "name": "Selfie Corner",
+      "remove": true,
+      "source": "event stand under 60 m² beside the Gate at DIFC (mapped name), not a building"
+    },
+    {
+      "id": "12041dac",
+      "name": "Selfie Corner",
+      "remove": true,
+      "source": "event stand under 60 m² beside the Gate at DIFC (mapped name), not a building"
+    },
+    {
+      "id": "45ba3a35",
+      "name": "Bake My Day",
+      "remove": true,
+      "source": "event stand under 60 m² beside the Gate at DIFC (mapped name), not a building"
+    },
+    {
+      "id": "09866e7a",
+      "name": "Mattar",
+      "remove": true,
+      "source": "event stand under 60 m² beside the Gate at DIFC (mapped name), not a building"
+    },
+    {
+      "id": "3a3c0941",
+      "name": "MR Brisket",
+      "remove": true,
+      "source": "event stand under 60 m² beside the Gate at DIFC (mapped name), not a building"
+    },
+    {
+      "id": "d3c07897",
+      "name": "Home Bakery",
+      "remove": true,
+      "source": "event stand under 60 m² beside the Gate at DIFC (mapped name), not a building"
+    },
+    {
+      "id": "527e7b1b",
+      "name": "Burger 28",
+      "remove": true,
+      "source": "event stand under 60 m² beside the Gate at DIFC (mapped name), not a building"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 """Stage 6: pack every feature into 2 km tiles plus the far-view and search files."""
 import collections
 import concurrent.futures as cf
+import gc
 import gzip
 import json
 import re
@@ -10,6 +11,11 @@ import numpy as np
 import shapely
 from scipy import ndimage as ndi
 
+import facts
+import roadtiles
+import nature
+import looks
+import plots
 from blocks import tone
 from common import *
 
@@ -25,12 +31,22 @@ def log(*a):
 
 
 # Buildings that extrusion cannot describe are modelled in landmarks.ts.
-SKIP = {"aac5be58", "f3414b26", "ac3089e7", "1951ad83", "f81e9382", "35ce9f81", "3a897338", "c770cbb0", "8af10775"}
+SKIP = {"f88658ed", "aac5be58", "f3414b26", "ac3089e7", "1951ad83", "f81e9382", "35ce9f81", "3a897338", "c770cbb0", "8af10775",
+        "33aef9c5", "2e76739c", "5f13cd7c", "caef1c98", "a560d9aa", "ce7f6dc2", "dd802a4b", "7aaf5107", "f7154921",
+        "8909a602", "0c6c2e6c", "ebe8f96d", "aaa9eb4e",
+        "cb581c8a", "cf7270cf", "caa02536", "a3e7030c", "fc5e5e8e", "247d4d94"}
+# The same for the coast, the creek and the south, see landmarks/coast.ts.
+SKIP |= {"f5dd550a", "a25771d1", "c9537f4d", "d0f03cfd", "61287b48", "dca58bd8", "3717d805", "78c98e6d", "4674530c",
+         "84090dac", "00a17979", "c1421988", "b91768c1", "dcff1f35", "a13b5a2e", "4509903c", "d0f42180", "0afe245c",
+         "4c21d0ec", "938ca467", "789ea7f3", "5a859542", "90f7d55b", "48d8a053", "5cbb3096", "26362a5e", "38f7b6b3"}
 ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
 MALL, KHALIFA = "6616dedf", "289645fe"
 # Low glass pavilions with silver louvres around the foot of the Burj Khalifa.
 PAVILIONS = {"df711e1a", "c2773c31", "41f9e4a2"}
-FIX_HEIGHT = {"70745246": 4.0}  # Dubai Creek Tower: only the foundation exists
+FIX_HEIGHT = {"70745246": 4.0,  # Dubai Creek Tower: only the foundation exists
+              # Podiums of Jumeirah Beach Residence, guessed as tall as their towers.
+              "ac85ae70": 21.0, "dfc4f470": 21.0, "19a10199": 21.0, "1963aae7": 21.0, "a6be8f59": 21.0, "f2b1bd8c": 21.0,
+              "fe76e4de": 13.0}  # low shopping arcade beside Atlantis, an estimate
 ATLANTIS, THE_LINK = "f5dd550a", "247d4d94"
 STYLE = dict(villa=0, apartment=1, glass=2, industrial=3, mosque=4, commercial=5, canopy=6, deck=7, rock=8,
              metal=9, civic=10, greenhouse=11, gold=12, khalifa=13, louvre=14, mall=15)
@@ -105,7 +121,7 @@ shapely.prepare(border)
 # --- buildings ---------------------------------------------------------------
 H = dict(np.load(CACHE / "heights.npz"))
 rows, g = load("building", ["id", "names", "height", "min_height", "num_floors", "subtype", "class", "facade_color",
-                            "roof_shape", "has_parts", "geometry"])
+                            "roof_shape", "has_parts", "sources", "geometry"])
 prow, pg = load("building_part", ["names", "height", "min_height", "num_floors", "facade_color", "roof_shape",
                                   "facade_material", "building_id", "is_underground", "geometry"])
 part_of = collections.defaultdict(list)
@@ -117,7 +133,10 @@ GLASSY = re.compile("tower|office|plaza|business|gate|bay|world trade", re.I)
 
 
 def style_of(r, h, area, use):
-    c, s = r.get("class") or "", r.get("subtype") or ""
+    known = facts.LOOK.get(r["id"][:8], {}).get("style")
+    if known:
+        return STYLE[known]
+    c, s = r.get("class") or r.get("kind") or "", r.get("subtype") or ""
     if r["id"][:8] in PAVILIONS:
         return 14
     if (c in ("retail", "supermarket", "commercial") and area > 9000 and h < 45) or r["id"][:8] == MALL:
@@ -126,7 +145,7 @@ def style_of(r, h, area, use):
         return 4
     if c == "train_station":
         return 12
-    if c in ("roof", "carport", "shelter"):
+    if c in ("roof", "carport", "shelter", "fuel"):
         return 6
     if c == "greenhouse" or (use in ("farmland", "farmyard", "plant_nursery") and area > 250):
         return 11
@@ -134,7 +153,11 @@ def style_of(r, h, area, use):
         return 9
     if c in ("industrial", "warehouse", "hangar", "factory", "service") or (use == "industrial" and h < 25):
         return 3
-    if s in ("education", "medical", "civic", "military", "transportation"):
+    if c in ("hotel", "dormitory") and 11 < h <= 75:
+        return 1
+    if c == "mall":
+        return 15 if area > 6000 else 5
+    if c in ("school", "hospital") or s in ("education", "medical", "civic", "military", "transportation"):
         return 10
     if h > 75 or c == "office" or (h > 30 and GLASSY.search(english(r.get("names")) or "")):
         return 2 if (hash_id(r) % 100) < (62 if c != "apartments" else 30) else 1
@@ -151,64 +174,119 @@ def hash_id(r):
     return int(re.sub(r"\D", "", r.get("id") or r.get("building_id") or "7")[-6:] or 7)
 
 
-def color_of(r, style, k):
+def color_of(r, style, k, paint=None):
+    known = facts.LOOK.get(r["id"][:8], {}).get("wall")
+    if known:
+        return np.array(known)
     v = r.get("facade_color") or ""
     if re.fullmatch(r"#[0-9a-fA-F]{6}", v):
         # Mapped colours are paint names, not sunlit walls: mute and lift them.
         c = np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)], float)
         return (c * 0.3 + c.mean() * 0.7).clip(52, 238) * 0.92 + 12
+    if paint:
+        return np.array(paint)
     p = PALETTE[style]
     return p[k % len(p)]
 
 
+def part_top(part, h):
+    return part["height"] or (part["num_floors"] * 3.35 + 1.2 if part["num_floors"] else h)
+
+
+held = json.load(open(CACHE / "places.json"))
 footprints = {}
-B = []  # (polygon, base, height, style, colour)
+B = []  # (polygon, base, height, style, colour, look)
+big = {}  # large letters: row of B -> words
 stat = collections.Counter()
 mosques = []
+town = looks.Town(H["x"], H["y"])
+doubled, podium = plots.stacked(rows, g, H["height"], H["known"])
 for k, r in enumerate(rows):
     if r["id"][:8] in SKIP:
         stat["landmark"] += 1
         footprints[r["id"][:8]] = [[round(x, 1), round(-y, 1)] for x, y in shapely.get_coordinates(shapely.simplify(g[k], 0.5))]
         continue
-    h = float(H["height"][k])
+    known = facts.LOOK.get(r["id"][:8], {})
+    if known.get("remove") or (k in doubled and not known):
+        stat["removed"] += 1
+        continue
+    r["kind"] = held.get(r["id"][:8], {}).get("kind", "")
+    look = facts.code(known, r)
+    h = known.get("height") or float(H["height"][k])
     h = FIX_HEIGHT.get(r["id"][:8], h)
+    if k in podium and not known.get("height"):
+        h = podium[k]
     use = str(H["use"][k])
+    dress = lambda look, st, h: looks.complete(look, known, st, h, H["area"][k], town.zone[k], town.name[k], hash_id(r), use)
     ps = part_of.get(r["id"], [])
     st = style_of(r, h, H["area"][k], use)
     if ps:
         cover = shapely.area(shapely.union_all(pg[ps])) / max(H["area"][k], 1)
+        # A corrected height stretches the tower above its podium.
+        peak = max(part_top(prow[q], h) for q in ps)
+        true = known.get("height") or peak
+        foot = min(25.0, peak / 2, true / 2)
+        held_up = 0
+        fit = lambda v: v if v <= foot else foot + (v - foot) * (true - foot) / (peak - foot)
+        if abs(true - peak) > 2:
+            stat["parts rescaled"] += 1
+            print(f'  {r["id"][:8]} {known.get("name")}: {peak:.0f} -> {true:.0f} m')
         for q in ps:
             if r["id"][:8] == ADDRESS:
                 footprints[ADDRESS] = [[round(x, 1), round(-y, 1)] for x, y in shapely.get_coordinates(shapely.simplify(pg[q], 0.3))]
                 continue
-            pr = dict(prow[q], id=r["id"], subtype=r["subtype"])
+            pr = dict(prow[q], id=r["id"], subtype=r["subtype"], kind=r["kind"])
             pr["class"] = r["class"]
-            fl = pr["num_floors"]
-            top = pr["height"] or (fl * 3.35 + 1.2 if fl else h)
-            base = min(pr["min_height"] or 0, top - 0.5)
+            raw = part_top(pr, h)
+            top = fit(raw)
+            base = min(fit(pr["min_height"] or 0), top - 0.5)
+            # Only the highest part carries the crown and the sign.
+            piece = look if raw > peak - 1 else (*look[:2], look[2] // 16 * 16, look[3])
             s = 12 if r["id"].startswith("33aef9c5") else 2 if top > 200 else style_of(pr, top, pg[q].area, use)
             if r["id"][:8] == KHALIFA:
                 s = 13 if top > 20 else 14
-            B.append((pg[q], base, top, s, color_of(dict(pr, facade_color=pr["facade_color"] or r["facade_color"]), s, k)))
+            # Nothing floats: a raised part rests on the parts below it, or reaches down to the ground.
+            below = [min(fit(part_top(prow[j], h)), base) for j in ps if j != q and (prow[j]["min_height"] or 0) < (pr["min_height"] or 0)
+                     and shapely.area(shapely.intersection(pg[j], pg[q])) > pg[q].area * 0.3]
+            if base > 0 and base - max(below, default=0) > 1:
+                if cover > 0.7:
+                    base = max(below, default=0)
+                elif pg[q].area > H["area"][k] * 0.12:
+                    held_up = max(held_up, base)
+                    print(f'  {r["id"][:8]} {english(r["names"])}: body raised to {base:.0f} m')
+            (a, b, _, d), paint = dress(look, s, h)
+            piece = (a, b, piece[2], d)  # parts already describe the shape
+            if raw > peak - 1 and known.get("sign") and pg[q].area > 100:
+                big[len(B)] = known["sign"]
+            B.append((pg[q], base, top, s, color_of(dict(pr, facade_color=pr["facade_color"] or r["facade_color"]), s, k, paint), piece))
             stat["part"] += 1
         if cover > 0.7:
             stat["replaced by parts"] += 1
             continue
-        h = min(h, 14.0, max([prow[q]["height"] or 14 for q in ps]))
-        st = 15 if r["id"][:8] == MALL else 5
+        if held_up > 14:
+            h = held_up
+        else:
+            h = min(h, 14.0, max([prow[q]["height"] or 14 for q in ps]))
+            st = 15 if r["id"][:8] == MALL else 5
+    look, paint = dress(look, st, h)
     if st == 4:
         mosques.append((H["x"][k], H["y"][k], H["area"][k], h))
-    base = min(r["min_height"] or 0, h - 0.5)
+    base = min(known.get("base", r["min_height"] or 0), h - 0.5)
     if r["id"][:8] == THE_LINK:
         base = 100.0
     if r["id"][:8] == ATLANTIS:  # cut the famous archway through the middle
         mid, ax = np.array([-15864.0, -7384.0]), np.array([-0.644, -0.765])
         gap = shapely.LineString([mid - ax * 15, mid + ax * 15]).buffer(60, cap_style="flat").intersection(g[k])
-        B.append((shapely.difference(g[k], gap), 0, h, 1, [226, 186, 158]))
-        B.append((gap, 58.0, h + 9, 1, [226, 186, 158]))
+        B.append((shapely.difference(g[k], gap), 0, h, 1, [226, 186, 158], look))
+        B.append((gap, 58.0, h + 9, 1, [226, 186, 158], look))
         continue
-    B.append((g[k], base, h, st, color_of(r, st, k)))
+    if known.get("sign"):
+        big[len(B)] = known["sign"]
+    B.append((g[k], base, h, st, color_of(r, st, k, paint), look))
     stat["building"] += 1
+for extra in facts.ADDED:
+    st = STYLE[extra.get("style", "apartment")]
+    B.append((extra["outline"], extra.get("base", 0), extra["height"], st, extra.get("wall", PALETTE[st][0]), facts.code(extra, {})))
 log(dict(stat))
 irow, ig = load("infrastructure", ["class", "subtype", "names", "height", "geometry"])
 icls = np.array([r["class"] or "" for r in irow])
@@ -220,9 +298,9 @@ for want, st, dh in (("storage_tank", 9, 12), ("silo", 9, 18), ("pier", 7, 1.2),
     for k in np.flatnonzero((icls == want) & poly):
         if st == 9 and len(btree.query(ig[k].centroid, predicate="within")):
             continue
-        B.append((ig[k], 0, irow[k]["height"] or dh, st, PALETTE[st][0]))
+        B.append((ig[k], 0, irow[k]["height"] or dh, st, PALETTE[st][0], facts.PLAIN))
 for k in np.flatnonzero((np.isin(icls, ["storage_tank", "silo", "water_tower"])) & (itype == 0)):
-    B.append((ig[k].buffer(5, 4), 0, irow[k]["height"] or 14, 9, PALETTE[9][0]))
+    B.append((ig[k].buffer(5, 4), 0, irow[k]["height"] or 14, 9, PALETTE[9][0], facts.PLAIN))
 
 BG = np.array([b[0] for b in B])
 BG = np.where(shapely.area(BG) > 25, shapely.simplify(BG, 0.22), BG)
@@ -233,10 +311,14 @@ barea = shapely.area(BG)
 bt = np.column_stack(tile_of(bx, by))
 far = collections.defaultdict(list)
 box = shapely.oriented_envelope(BG)
-for k, (_, base, h, st, col) in enumerate(B):
+front, yard = plots.fronts(BG, box, np.array([b[3] for b in B]), np.array([b[2] for b in B]), irow, ig)
+for k, (_, base, h, st, col, look) in enumerate(B):
     t = tuple(bt[k])
     d = tiles[t]
     rf = roof[k] if barea[k] > 260 and st not in (4,) else np.clip(np.array(col) * 0.95 + 8, 0, 255)
+    if k in big:
+        d["w"].append(len(d["b_rings"]))
+        d["wt"].append(big[k])
     for rr in rings_of(BG[k]):
         d["b_rings"].append(len(rr))
         for ring in rr:
@@ -247,6 +329,8 @@ for k, (_, base, h, st, col) in enumerate(B):
         d["b_z"].append((round(base * 10), max(round(h * 10), 5)))
         d["b_s"].append(st)
         d["b_c"].append(col)
+        d["b_l"].append(look)
+        d["b_f"].append((front[k], yard[k]))
         d["b_r"].append(rf)
     q = shapely.get_coordinates(box[k])
     if len(q) >= 4:
@@ -260,90 +344,60 @@ for k, (_, base, h, st, col) in enumerate(B):
         far[t].append((m[0], m[1], min(a * s * 5, 65535), min(b * s * 5, 65535), base * 10, h * 10,
                        round(((ang % np.pi) / np.pi) * 255), st, *[(int(u) * 2 + int(v)) // 3 for u, v in zip(col, rf)]))
 log("building solids", len(B))
+boards = json.load(open(CACHE / "signs.json"))
+for known in facts.LOOK.values():
+    if known.get("front"):  # the real order of the shops, where somebody looked
+        (la, lo), (lb, mo) = known["front"]["from"], known["front"]["to"]
+        a, b = np.array(PROJ(lo, la)), np.array(PROJ(mo, lb))
+        wall, along = shapely.LineString([a, b]), (b - a) / np.hypot(*(b - a))
+        turn = [q[2] for q in boards if wall.distance(shapely.Point(q[:2])) < 1.5][0]
+        boards = [q for q in boards if wall.distance(shapely.Point(q[:2])) >= 1.5]
+        boards += [[*(a + along * at), turn, w, c, n] for at, w, c, n in known["front"]["boards"]]
+for x, y, a, w, c, n in boards:
+    t = tuple(int(v) for v in tile_of(np.array(x), np.array(y)))
+    m = rel(np.array([[x, y]]), t)[0]
+    tiles[t]["sg"].append((m[0], m[1], round(a * 1000), round(w * 10), c))
+    tiles[t]["st"].append(n)
+# The rest of the build needs none of this; it is worth more than a gigabyte.
+del prow, pg, part_of, held, H, B, BG, bc, bx, by, roof, barea, bt, box
+gc.collect()
+ndvi = nature.vegetation()
 
 # --- roads ---------------------------------------------------------------------
-R = dict(np.load(CACHE / "roads.npz"))
+# Packed by roadtiles.py from stages 6 and 7; the far view below keeps whole roads.
+R = dict(np.load(CACHE / "roads2.npz"))
 pts, start = R["pts"], R["start"]
+ROADS, R["names"] = roadtiles.collect(green=nature.greenness(ndvi, pts, start))
 major = collections.defaultdict(lambda: collections.defaultdict(list))
-
-
-def emit(d, t, p, k, first, last, size):
-    c = rel(p, t)
-    z = np.round(p[:, 2] * 10).astype(np.int32)
-    d["r_n"].append(len(p))
-    d["r_xy"].append(c)
-    d["r_z"].append(np.column_stack([z, p[:, 3].astype(int)]))
-    w = R["width"][k]
-    tr = R["trim"][k]
-    d["r_a"].append((R["kind"][k], R["flag"][k], min(w[0] * 8, 255), min(w[1] * 8, 255),
-                     min(tr[0] * 4, 255) if first else 0, min(tr[1] * 4, 255) if last else 0))
-    d["r_name"].append(int(R["name"][k]))
-
-
-def split(p, size):
-    """Cut a polyline where it crosses the tile grid."""
-    out, cur = [], [p[0]]
-    for a, b in zip(p[:-1], p[1:]):
-        ts = set()
-        for ax, off, sg in ((0, X0, 1), (1, TOP, -1)):
-            u, v = (a[ax] - off) * sg / size, (b[ax] - off) * sg / size
-            lo, hi = sorted((u, v))
-            for m in range(int(np.floor(lo)) + 1, int(np.floor(hi)) + 1):
-                ts.add((m - u) / (v - u))
-        for s in sorted(ts):
-            if 1e-6 < s < 1 - 1e-6:
-                q = a + (b - a) * s
-                q[3] = min(a[3], b[3]) if a[3] != b[3] else a[3]
-                cur.append(q)
-                out.append(np.array(cur))
-                cur = [q]
-        cur.append(b)
-    out.append(np.array(cur))
-    return out
-
-
-ends = shapely.points(pts[start[:-1], :2]), shapely.points(pts[start[1:] - 1, :2])
-inside = shapely.contains(border, ends[0]) & shapely.contains(border, ends[1])
-for k in range(len(start) - 1):
+for k in np.flatnonzero((R["kind"] <= 3) | np.isin(R["kind"], (20, 21, 22))):
     p = pts[start[k]:start[k + 1]]
-    if not inside[k]:  # finer pieces make a cleaner cut at the border
-        p = np.vstack([p[:1], *[a + (b - a) * np.linspace(0, 1, max(2, int(np.hypot(*(b - a)[:2]) / 60) + 1))[1:, None]
-                                for a, b in zip(p[:-1], p[1:])]])
-        keep = shapely.contains_xy(border, p[:, 0], p[:, 1])
-        if keep.sum() < 2:
+    w = p * [1, 1, 2, 9]
+    p = p[np.r_[0, 1 + roadtiles.thin(w), len(p) - 1]] if len(p) > 2 else p
+    keep = np.flatnonzero(shapely.contains_xy(border, p[:, 0], p[:, 1]))
+    if len(keep) < 2:
+        continue
+    for q in roadtiles.split(p[keep[0]:keep[-1] + 1], BLOCK):
+        if np.hypot(*(q[-1, :2] - q[0, :2])) < 0.05 and len(q) == 2:
             continue
-        p = p[np.flatnonzero(keep)[0]:np.flatnonzero(keep)[-1] + 1]
-    for size, store in ((TILE, tiles), (BLOCK, major)):
-        if size == BLOCK and not (R["kind"][k] <= 3 or R["kind"][k] in (20, 21, 22)):
-            continue
-        lo, hi = p[:, :2].min(0), p[:, :2].max(0)
-        same = (np.floor((lo[0] - X0) / size) == np.floor((hi[0] - X0) / size)
-                and np.floor((TOP - lo[1]) / size) == np.floor((TOP - hi[1]) / size))
-        pieces = [p] if same else split(p, size)
-        for i, q in enumerate(pieces):
-            if len(q) < 2 or np.hypot(*(q[-1, :2] - q[0, :2])) < 0.05 and len(q) == 2:
-                continue
-            mid = (q[len(q) // 2 - 1, :2] + q[len(q) // 2, :2]) / 2
-            if not inside[k] and not shapely.contains_xy(border, *mid):
-                continue
-            t = (int(np.floor((mid[0] - X0) / size)), int(np.floor((TOP - mid[1]) / size)))
-            if size == TILE:
-                emit(store[t], t, q, k, i == 0, i == len(pieces) - 1, size)
-            else:
-                cx, cy = X0 + (t[0] + 0.5) * BLOCK, TOP - (t[1] + 0.5) * BLOCK
-                c = np.column_stack([np.round((q[:, 0] - cx) * 5), np.round((cy - q[:, 1]) * 5)]).astype(np.int32)
-                m = store[t]
-                m["n"].append(len(q))
-                m["xy"].append(c)
-                m["z"].append(np.round(q[:, 2] * 10).astype(int))
-                m["f"].append(q[:, 3].astype(int))
-                m["a"].append((R["kind"][k], min(R["width"][k].mean() * 8, 255)))
+        mid = (q[len(q) // 2 - 1, :2] + q[len(q) // 2, :2]) / 2
+        t = (int(np.floor((mid[0] - X0) / BLOCK)), int(np.floor((TOP - mid[1]) / BLOCK)))
+        cx, cy = X0 + (t[0] + 0.5) * BLOCK, TOP - (t[1] + 0.5) * BLOCK
+        m = major[t]
+        m["n"].append(len(q))
+        m["xy"].append(np.column_stack([np.round((q[:, 0] - cx) * 5), np.round((cy - q[:, 1]) * 5)]).astype(np.int32))
+        m["z"].append(np.round(q[:, 2] * 10).astype(int))
+        m["f"].append(q[:, 3].astype(int))
+        m["a"].append((R["kind"][k], min(R["width"][k].mean() * 8, 255)))
+split = roadtiles.split
+for t in ROADS:
+    tiles[t]  # a tile may hold nothing but roads
 log("roads tiled")
 
 # --- painted ground ----------------------------------------------------------------
 KIND = {"grass": 1, "garden": 2, "park": 2, "village_green": 2, "dog_park": 2, "flowerbed": 2, "nature_reserve": 0,
         "golf_course": 3, "rough": 3, "fairway": 4, "green": 5, "tee": 5, "bunker": 6, "sand": 0, "beach": 6,
-        "pitch": 7, "playground": 8, "orchard": 9, "farmland": 9, "meadow": 1, "plant_nursery": 9, "forest": 9,
+        "pitch": 7, "playground": 8, "water": 18, "reservoir": 18, "basin": 18, "pond": 18, "river": 18, "canal": 18, "lake": 18,
+        "lagoon": 18, "orchard": 9, "farmland": 9, "meadow": 1, "plant_nursery": 9, "forest": 9,
         "wood": 9, "scrub": 10, "parking": 11, "apron": 12, "pedestrian": 13, "plaza": 13, "swimming_pool": 14,
         "reflecting_pool": 14, "fountain": 14, "wastewater": 15, "cemetery": 0, "track": 16, "stadium": 0,
         "helipad": 12, "parking_space": 11, "wetland": 9}
@@ -359,6 +413,9 @@ for r2, g2 in [*aland, (irow, ig)]:
         elif r["class"] in ("runway", "taxiway") and y == 1:
             apoly.append(q.buffer(28 if r["class"] == "runway" else 11, cap_style="flat"))
             akind.append(17 if r["class"] == "runway" else 12)
+rings = nature.roundabouts(pts, start, R["kind"], R["flag"], R["width"][:, 0])
+apoly += list(rings)
+akind += [1] * len(rings)
 apoly, akind = np.array(apoly), np.array(akind)
 grid = [(i, j) for j in range(TY) for i in range(TX)]
 cells = shapely.box(*np.array([(X0 + i * TILE, TOP - (j + 1) * TILE, X0 + (i + 1) * TILE, TOP - j * TILE) for i, j in grid]).T)
@@ -405,8 +462,9 @@ for k in np.flatnonzero(np.isin(icls, list(LINE))):
             tiles[t]["l_xy"].append(rel(piece, t))
 
 # --- points ------------------------------------------------------------------------------
-POINT = {"street_lamp": 2, "traffic_signals": 3, "power_tower": 4, "bus_stop": 5, "communication_tower": 6,
-         "mobile_phone_tower": 6, "fountain": 7, "power_pole": 8, "utility_pole": 8, "lighting": 9, "bench": 10,
+# Lamps, signals, bus stops, benches and the like come from street_tiles.py.
+POINT = {"power_tower": 4, "communication_tower": 6,
+         "mobile_phone_tower": 6, "fountain": 7, "power_pole": 8, "utility_pole": 8, "lighting": 9,
          "portal": 4, "heliostat": 11, "lighthouse": 6, "observation": 6}
 P = collections.defaultdict(list)
 for k in np.flatnonzero(np.isin(icls, list(POINT))):
@@ -419,14 +477,13 @@ for r, q in zip(*aland[1]):
         P[1] += [(c.x, c.y) for c in shapely.line_interpolate_point(q, np.arange(0, q.length, 8))]
 mapped_trees = len(P[0]) + len(P[1])
 # Vegetation seen by the satellite, away from lawns, buildings and roads.
-nir, red = np.load(CACHE / "s2_B08.npy").astype(np.float32), np.asarray(bands[0]).astype(np.float32)
-ndvi = (nir - red) / (nir + red + 1)
-v, u = np.nonzero((ndvi > 0.3) & (rng.random(ndvi.shape) < np.clip((ndvi - 0.2) * 1.7, 0, 0.7)))
-del nir, red
+v, u = nature.scatter(ndvi, lambda q: np.where(q > 0.3, np.clip((q - 0.2) * 1.7, 0, 0.7), 0), rng)
 px = X0 + (u + rng.random(len(u))) * 8
 py = TOP - (v + rng.random(len(v))) * 8
 gp = shapely.points(px, py)
 bad = np.zeros(len(gp), bool)
+orchard = [q for r, q in zip(*aland[0]) if r["class"] == "orchard"]
+bad[shapely.STRtree(orchard).query(gp, predicate="within")[0]] = True
 lawn = np.isin(akind, [4, 5, 6, 7, 11, 12, 14, 15, 16, 17])
 bad[shapely.STRtree(apoly[lawn]).query(gp, predicate="within")[0]] = True
 bad[btree.query(gp, predicate="dwithin", distance=1.5)[0]] = True
@@ -456,6 +513,16 @@ for kd, c in P.items():
         for s in np.split(o, cut):
             t = (int(tx[s[0]]), int(ty[s[0]]))
             tiles[t]["p"].append(np.column_stack([rel(c[s], t), np.full(len(s), kd)]))
+placed = np.vstack([nature.furnish(aland[0], aland[1], g, ndvi, sd, rings, rl[ok]),
+                    nature.canopies([q for r, q in zip(irow, ig) if r["class"] == "parking" and q.geom_type == "Polygon"], g)])
+del ndvi
+placed = placed[shapely.contains_xy(border, placed[:, 0], placed[:, 1])]
+tx, ty = tile_of(placed[:, 0], placed[:, 1])
+o = np.lexsort((ty, tx))
+for s in np.split(o, np.flatnonzero(np.diff(tx[o] * 1000 + ty[o])) + 1):
+    t = (int(tx[s[0]]), int(ty[s[0]]))
+    tiles[t]["q"].append(np.column_stack([rel(placed[s, :2], t), placed[s, 2], np.round((placed[s, 3] % (2 * np.pi)) * 100), np.round(placed[s, 4] * 100)]))
+log("placed by rule", len(placed))
 for x, y, a, h in mosques:
     t = tuple(int(v) for v in tile_of(np.array(x), np.array(y)))
     m = rel(np.array([[x, y]]), t)[0]
@@ -547,21 +614,23 @@ def arr(d, key, dtype):
 
 def write(item):
     t, d = item
-    used = sorted({n for n in d.get("r_name", [])})
-    idx = {n: i for i, n in enumerate(used)}
-    rz = np.vstack(d["r_z"]) if "r_z" in d else np.zeros((0, 2), int)
+    road = dict(ROADS.get(t, {}))
+    used, road["r_name"] = np.unique(road.get("r_name", np.zeros(0, int)), return_inverse=True)
+    road["r_name"] = road["r_name"].astype("<u2")
     out = dict(
         b_xy=delta(d.get("b_xy")), b_z=arr(d, "b_z", "<u2"), b_n=arr(d, "b_n", "<u2"), b_rings=arr(d, "b_rings", "u1"),
-        b_s=arr(d, "b_s", "u1"), b_c=arr(d, "b_c", "u1"), b_r=arr(d, "b_r", "u1"),
-        r_xy=delta(d.get("r_xy")), r_z=rz[:, 0].astype("<i2"), r_f=rz[:, 1].astype("u1"), r_n=arr(d, "r_n", "<u2"),
-        r_a=arr(d, "r_a", "u1"), r_name=np.array([idx[n] for n in d.get("r_name", [])], "<u2"),
+        b_s=arr(d, "b_s", "u1"), b_c=arr(d, "b_c", "u1"), b_r=arr(d, "b_r", "u1"), b_l=arr(d, "b_l", "u1"),
+        **road,
+        b_f=arr(d, "b_f", "u1"), sg=arr(d, "sg", "<i2"), w=arr(d, "w", "<u2"),
         a_xy=delta(d.get("a_xy")), a_n=arr(d, "a_n", "<u2"), a_rings=arr(d, "a_rings", "u1"), a_k=arr(d, "a_k", "u1"),
         l_xy=delta(d.get("l_xy")), l_n=arr(d, "l_n", "<u2"), l_k=arr(d, "l_k", "u1"),
         p=np.vstack(d["p"]).astype("<i2").ravel() if "p" in d else np.zeros(0, "<i2"),
+        q=np.vstack(d["q"]).astype("<i2").ravel() if "q" in d else np.zeros(0, "<i2"),
         m=arr(d, "m", "<i2"), s=np.vstack(d["s"]).astype("<i2").ravel() if "s" in d else np.zeros(0, "<i2"),
         n=arr(d, "n", "<i2"))
     out = {k: v for k, v in out.items() if v.size}
-    meta = dict(streets=[str(R["names"][n]) for n in used], names=d.get("nt", []))
+    meta = dict(streets=[str(R["names"][n]) for n in used], names=d.get("nt", []),
+                signs=d.get("st", []), big=d.get("wt", []))
     return t, pack(OUT / f"{t[0]}_{t[1]}.bin", meta, out)
 
 
@@ -585,7 +654,8 @@ pack(PUBLIC / "city.bin", dict(tiles=[[int(t[0]), int(t[1]), len(f)] for t, f in
     r=A[:, 6].astype("u1"), s=A[:, 7].astype("u1"), c=A[:, 8:11].astype("u1").T.ravel()))
 blocks = json.load(open(CACHE / "blocks.json"))
 json.dump(dict(origin=[LON0, LAT0], x0=X0, z0=-TOP, nx=NX, ny=NY, blocks=blocks, tiles=[[int(v) for v in t] for t in sorted(sizes)],
-               roads=[list(t) for t in sorted(major) if t in ground_blocks], districts=districts, footprints=footprints,
+               roads=[list(t) for t in sorted(major) if t in ground_blocks],
+               streets=json.load(open(PUBLIC / "street/index.json")), districts=districts, footprints=footprints,
                counts=dict(buildings=len(rows), roads=int(len(start) - 1), places=len(uniq), trees=int(mapped_trees), solar=int(len(sol)))),
           open(PUBLIC / "map.json", "w"), ensure_ascii=False, separators=(",", ":"))
 log("tiles", len(sizes), "MB", round(sum(sizes.values()) / 1e6, 1), "largest", sorted(sizes.items(), key=lambda s: -s[1])[:4])

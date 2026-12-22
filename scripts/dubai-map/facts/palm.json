@@ -1,0 +1,13 @@
+{
+  "area": "Palm Jumeirah",
+  "buildings": [
+    {
+      "id": "fe76e4de",
+      "name": "Atlantis shopping arcade",
+      "style": "mall",
+      "look": "arcade",
+      "wall": "#dcc3a2",
+      "source": "plastered in the colours of the hotel; height is an estimate kept in tiles.py"
+    }
+  ]
+}

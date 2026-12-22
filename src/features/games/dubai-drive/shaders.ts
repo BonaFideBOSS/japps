@@ -15,6 +15,8 @@ export const shared = {
   uDay: { value: 1 },
   uNoise: { value: null as THREE.Texture | null },
   uWaves: { value: null as THREE.Texture | null },
+  /** Close-up surface textures, see detail.ts. */
+  uDetail: { value: null as THREE.Texture | null },
 };
 
 /** Random texels; bilinear sampling turns them into cheap, mip-mapped noise. */
@@ -110,12 +112,40 @@ float stripe(float x, float duty, float w) {
 export const sky = /* glsl */ `
 vec3 skyColor(vec3 d) {
   float h = max(d.y, 0.);
-  vec3 c = mix(uHorizon, uSky, 1. - exp(-h * 5.2));
-  c = mix(c, uSky * .62, smoothstep(.2, 1., h));
+  // Dust keeps the lowest few degrees pale; the blue deepens slowly above.
+  vec3 c = mix(uHorizon, uSky, 1. - exp(-h * 3.4 - h * h * 3.));
+  c *= 1. - .3 * smoothstep(.25, 1., h);
   float s = max(dot(d, uSun), 0.);
   float up = smoothstep(-.12, .02, uSun.y);
-  return c + uSunColor * (pow(s, 6.) * .16 + pow(s, 60.) * .3) * up * (1. - uNight * .8);
+  float low = 1. - smoothstep(.1, .5, uSun.y);
+  c += uSunColor * (pow(s, 5.) * .09 + pow(s, 24.) * .16 + pow(s, 220.) * .5) * up * (1. - uNight * .8);
+  // At dusk the glow hugs the horizon around the sun.
+  float side = max(dot(normalize(d.xz + 1e-4), normalize(uSun.xz + 1e-4)), 0.);
+  c += uSunColor * low * up * side * side * exp(-h * 7.) * .34 * (1. - step(.99, uNight));
+  // City light caught by the dust at night.
+  return c + (vec3(.075, .05, .034) * exp(-h * 11.) + vec3(.018, .015, .02) * exp(-h * 3.)) * step(.99, uNight);
 }
+`;
+
+/** Film response: straight in the mid-tones, soft in toe and highlights. */
+export const grade = /* glsl */ `
+#ifdef TONE_MAPPING
+vec3 grade(vec3 c) {
+  c = max(c, 0.) * toneMappingExposure;
+  float l = dot(c, vec3(.27, .62, .11));
+  c = mix(vec3(l), c, 1.05 - .4 * smoothstep(.8, 4., l));
+  c *= mix(vec3(.95, .985, 1.05), vec3(1.015, 1., .975), smoothstep(.02, .45, l));
+  vec3 toe = .22 * pow(max(c, 1e-5) / .22, vec3(1.22));
+  vec3 high = 1. - .468 * exp(-2.137 * (c - .532));
+  c = mix(toe, c, smoothstep(0., .22, c));
+  return mix(c, high, step(.532, c));
+}
+#endif
+`;
+export const graded = /* glsl */ `
+#ifdef TONE_MAPPING
+  gl_FragColor.rgb = grade(gl_FragColor.rgb);
+#endif
 `;
 
 /** Distance haze: takes the colour of the sky behind it, brighter sunwards. */
@@ -131,7 +161,7 @@ const hazeFragment = /* glsl */ `
   vec3 hv = vHaze / max(hd, 1e-3);
   float hs = pow(max(dot(hv, uHazeDir), 0.), 6.);
   // Near haze scatters blue; the far distance fades into the horizon.
-  vec3 hf = 1. - exp(-hd * fogDensity * vec3(.62, .82, 1.12));
+  vec3 hf = 1. - exp(-hd * fogDensity * vec3(.72, .86, 1.08));
   vec3 hc = mix(uHazeSky, fogColor, smoothstep(.1, .85, hf.g)) + uHazeSun * hs;
   gl_FragColor.rgb = mix(gl_FragColor.rgb, hc, hf);
 }
@@ -207,6 +237,7 @@ export function patch<T extends THREE.MeshStandardMaterial>(
 #endif`,
       )
       .replace("#include <fog_fragment>", hazeFragment)
+      .replace("#include <tonemapping_fragment>", graded)
       .replace("#include <lights_fragment_begin>", lights)
       .replace(
         "#include <shadowmap_pars_fragment>",
@@ -228,7 +259,7 @@ export function patch<T extends THREE.MeshStandardMaterial>(
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
-        `#include <common>\n${uniformsHead}${noise}${sky}${edits.fragmentHead ?? ""}`,
+        `#include <common>\n${uniformsHead}${noise}${sky}${grade}${edits.fragmentHead ?? ""}`,
       )
       .replace(
         "#include <color_fragment>",

@@ -1,6 +1,11 @@
 "use client";
 
-import { Maximize, Minimize } from "lucide-react";
+import {
+  Maximize,
+  Minimize,
+  PanelRightClose,
+  PanelRightOpen,
+} from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SelectPortalContainer } from "@/components/ui/select";
@@ -10,15 +15,19 @@ export function PlayPanel({
   toolbar,
   children,
   details,
+  collapsible = false,
 }: {
   toolbar: ReactNode;
   children: ReactNode;
   details: ReactNode;
+  /** Let players hide the controls so the game fills the whole panel. */
+  collapsible?: boolean;
 }) {
   const [panel, setPanel] = useState<HTMLDivElement | null>(null);
   const fullscreenButton = useRef<HTMLButtonElement>(null);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
   const [focusMode, setFocusMode] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const fullscreen = nativeFullscreen || focusMode;
 
   useEffect(() => {
@@ -101,6 +110,7 @@ export function PlayPanel({
         "play-panel",
         fullscreen && "play-panel-fullscreen",
         focusMode && "play-panel-focus",
+        collapsed && "play-panel-collapsed",
       )}
       role={focusMode ? "dialog" : undefined}
       aria-modal={focusMode || undefined}
@@ -116,8 +126,30 @@ export function PlayPanel({
             aria-pressed={fullscreen}
           >
             {fullscreen ? <Minimize /> : <Maximize />}{" "}
-            {fullscreen ? "Exit fullscreen" : "Fullscreen"}
+            <span className={cn(collapsed && "sr-only")}>
+              {fullscreen ? "Exit fullscreen" : "Fullscreen"}
+            </span>
           </Button>
+          {collapsible && (
+            <Button
+              variant="outline"
+              size="icon"
+              className="panel-toggle"
+              onClick={(event) => {
+                setCollapsed(!collapsed);
+                // After a mouse or touch press the keys steer the game again.
+                if (event.detail > 0)
+                  panel
+                    ?.querySelector<HTMLElement>("canvas[tabindex]")
+                    ?.focus({ preventScroll: true });
+              }}
+              aria-expanded={!collapsed}
+              aria-label={collapsed ? "Show controls" : "Hide controls"}
+              title={collapsed ? "Show controls" : "Hide controls"}
+            >
+              {collapsed ? <PanelRightOpen /> : <PanelRightClose />}
+            </Button>
+          )}
         </div>
         <div className="game-toolbar">{toolbar}</div>
         {children}

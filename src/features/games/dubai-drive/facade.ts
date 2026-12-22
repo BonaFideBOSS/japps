@@ -2,6 +2,7 @@
 // mullions and their depth are ray-traced against the wall plane in the shader,
 // so detail costs no geometry or textures and never shimmers in the distance.
 import * as THREE from "three";
+import { gridOf, lookOf, TRIMS, zoneGlsl } from "./layout";
 import { patch } from "./shaders";
 
 /** What glass sees: the sky, a broken skyline and the ground. */
@@ -16,31 +17,75 @@ vec3 cityMirror(vec3 R, vec3 P) {
   tower *= (.45 + .5 * hash12(vec2(k, 11.))) * uDay;
   // Looking down, glass shows the streets and roofs below.
   vec2 g = P.xz + R.xz * min(max(P.y, 0.) / max(-R.y, .05), 1500.);
-  float block_ = mix(.5, noise4(g * .021).r * .6 + noise4(g * .07 + 5.).g * .4, smoothstep(420., 60., distance(g, P.xz)));
+  float block_ = mix(.5, textureLod(uNoise, g * .021 * .00390625, 1.).r * .6 + textureLod(uNoise, (g * .07 + 5.) * .00390625, 2.).g * .4, smoothstep(420., 60., distance(g, P.xz)));
   vec3 floor_ = mix(vec3(.13, .13, .125), vec3(.36, .33, .28), smoothstep(.3, .7, block_)) * uDay;
   vec3 low = mix(tower, floor_, smoothstep(.0, -.12, R.y + P.y * .0004));
   return mix(low, skyColor(R), smoothstep(h - .03, h + .03, R.y));
 }
 `;
 
-const holes = /* glsl */ `
-// One opening per cell, cut "depth" metres into the wall.
-//   x: opening coverage, y: visible side wall, z: sunlight reaching the back
-vec3 hole(vec2 p, vec2 size, vec2 lo, vec2 hi, float depth, vec3 Vt, vec3 Lt, vec2 fw, float near, out vec2 q) {
+const lin = (c: number[]) =>
+  c.map((v) => ((v / 255) ** 2.2).toFixed(4)).join(", ");
+
+const parts = /* glsl */ `
+const vec3 TRIM[16] = vec3[16](${TRIMS.map((c) => `vec3(${lin(c)})`).join(", ")});
+${zoneGlsl}
+// Ray-traced opening in cell space: x coverage, y visible side wall, z sunlight
+// on the back. "wide" openings run on from bay to bay without side walls.
+vec3 hole(vec2 p, vec2 size, vec2 lo, vec2 hi, float depth, float wide, vec3 Vt, vec3 Lt, vec2 fw, float near, out vec2 q) {
   vec2 w = hi - lo;
-  float open = stripe((p.x - lo.x) / size.x, w.x / size.x, fw.x / size.x)
+  float open = mix(stripe((p.x - lo.x) / size.x, w.x / size.x, fw.x / size.x), 1., wide)
              * stripe((p.y - lo.y) / size.y, w.y / size.y, fw.y / size.y);
   q = p - floor(p / size) * size;
   q += Vt.xy * depth / max(-Vt.z, .12) * near;
   vec2 aa = max(fw, vec2(.012));
   vec2 in_ = smoothstep(lo - aa, lo + aa, q) * (1. - smoothstep(hi - aa, hi + aa, q));
+  in_.x = mix(in_.x, 1., wide);
   float side = (1. - in_.x * in_.y) * near;
   vec2 cast_ = Lt.xy * depth / max(Lt.z, .08);
   vec2 s = q + cast_;
   vec2 sun = smoothstep(lo - .05, lo + .05, s) * (1. - smoothstep(hi - .05, hi + .05, s));
   vec2 mean = clamp(1. - abs(cast_) / w, 0., 1.);
+  sun.x = mix(sun.x, 1., wide); mean.x = mix(mean.x, 1., wide);
   float lit = mix(mean.x * mean.y, sun.x * sun.y, near) * step(.0, Lt.z);
   return vec3(open, side, lit);
+}
+// The room behind a window: walls, floor and ceiling of one bay.
+//   rgb: colour, a: how deep the eye looks into it
+vec4 room(vec2 q, vec2 size, vec3 Vt, float r) {
+  vec3 d = vec3(Vt.xy, max(-Vt.z, .05));
+  q = clamp(q, vec2(.02), size - .02);
+  float deep = 3.2 + 3. * r;
+  float tx = (d.x > 0. ? size.x - q.x : q.x) / max(abs(d.x), 1e-3);
+  float ty = (d.y > 0. ? size.y - q.y : q.y) / max(abs(d.y), 1e-3);
+  float tz = deep / d.z;
+  float t = min(tx, min(ty, tz));
+  vec3 p = vec3(q, 0.) + d * t;
+  vec3 c = mix(vec3(.42, .37, .3), vec3(.5, .5, .47), step(.5, fract(r * 7.3)));
+  if (t == ty) c = d.y > 0. ? vec3(.6) : vec3(.2, .15, .1);
+  else if (t == tz) {
+    // Something against the back wall: a cupboard, a door, a picture.
+    vec2 f = p.xy / size;
+    float thing = step(abs(f.x - .3 - .4 * fract(r * 13.)), .16) * step(f.y, .35 + .3 * fract(r * 5.));
+    c = mix(c, vec3(.16, .12, .09), thing * .7);
+  }
+  return vec4(c, clamp(p.z / deep, 0., 1.));
+}
+// Arched opening: 1 inside. "point" sharpens the top.
+float arch(vec2 q, float cx, float w, float spring, float point, float aa) {
+  float x = abs(q.x - cx) / w;
+  float rise = mix(sqrt(max(1. - x * x, 0.)), 1.25 * sqrt(max(1. - x, 0.)), point) * w;
+  return smoothstep(aa, -aa, abs(q.x - cx) - w) * smoothstep(aa, -aa, q.y - spring - rise);
+}
+void glassOf(float g, out vec3 body, out vec3 coat, out float f0) {
+  body = vec3(.03, .034, .035); coat = vec3(1.); f0 = .1;
+  if (g == 2.) { body = vec3(.014, .035, .06); coat = vec3(.62, .82, 1.); f0 = .24; }
+  else if (g == 3.) { body = vec3(.016, .042, .034); coat = vec3(.72, .97, .86); f0 = .22; }
+  else if (g == 4.) { body = vec3(.012, .045, .055); coat = vec3(.6, .95, .98); f0 = .24; }
+  else if (g == 5.) { body = vec3(.045, .03, .018); coat = vec3(1., .82, .62); f0 = .22; }
+  else if (g == 6.) { body = vec3(.09, .058, .016); coat = vec3(1.1, .82, .42); f0 = .4; }
+  else if (g == 7.) { body = vec3(.055, .062, .068); coat = vec3(.94, .98, 1.); f0 = .4; }
+  else if (g == 8.) { body = vec3(.008, .009, .011); coat = vec3(.86, .9, .96); f0 = .13; }
 }
 `;
 
@@ -48,27 +93,50 @@ const facadeFragment = /* glsl */ `
 float style = floor(vColorB.a * 255. + .5);
 bool isRoof = style > 127.;
 if (isRoof) style -= 128.;
-vec3 base = pow(vColorB.rgb, vec3(2.2));
+// Colours are given as seen in warm daylight, which the sun adds again here.
+vec3 paintTone = pow(vColorB.rgb, vec3(2.2));
+paintTone = mix(vec3(dot(paintTone, vec3(.27, .62, .11))), paintTone, .74);
+vec3 base = paintTone;
 float seed = floor(vWall.w + .5), H = floor(vWall.z * 10. + .5) / 10.;
 vec2 fw = max(fwidth(vWall.xy) * .72, vec2(1e-4));
-vec3 V = normalize(vWorldP - cameraPosition);
+vec3 toEye = vWorldP - cameraPosition;
+float away = length(toEye);
+vec3 V = toEye / away;
 vec3 N = normalize(vNormalW) * (gl_FrontFacing ? 1. : -1.);
+// All noise is read here, outside the branches, where mip levels are defined.
+vec2 pw = vWall.xy;
+vec4 g1 = noise4(vec2(pw.x * .16, pw.y * .06) + seed), g2 = noise4(vec2(pw.x * 1.9, pw.y * .5) + seed);
+vec4 g3 = noise4(vec2(vWorldP.x + vWorldP.z, vWorldP.y * 2. + vWorldP.z * .3) * .9);
+vec4 g4 = noise4(pw * 7.);
 gRough = .9;
+// Set by glass; the reflection itself is added once at the end.
+float gm = 0., f0 = .1; vec3 coat = vec3(1.), Ng = N, glint = vec3(0.);
 if (style > 39.) {
   // Concrete, walls and piers.
-  vec4 n = noise4(vec2(vWorldP.x + vWorldP.z, vWorldP.y * 2.) * .9);
-  base *= .74 + .3 * n.r + .16 * noise4(vWorldP.xz * 7. + vWorldP.y * 5.).g;
-  if (style > 44.5) {
+  base *= .76 + .3 * g3.r + .14 * g4.g;
+  if (style == 45.) {
     // Glazed vault: panes between white ribs.
     vec2 p = vWall.xy;
     float rib = max(stripe(p.x / 6., .12, fw.x / 6.), stripe(p.y / 3.2, .1, fw.y / 3.2));
     float skin = step(.38, hash12(vec2(seed, floor(p.x / 24.))));
     base = mix(vec3(.05, .065, .07), vec3(.58, .57, .54), max(rib, skin * .85));
-    vec3 V = normalize(vWorldP - cameraPosition);
-    gGlow = (1. - max(rib, skin)) * (.1 + .9 * pow(1. - abs(dot(V, N)), 5.)) * skyColor(reflect(V, N) * vec3(1., sign(N.y), 1.));
-    gGlow += (1. - max(rib, skin)) * vec3(1., .74, .46) * uNight * .5;
+    glint = (1. - max(rib, skin)) * (.1 + .9 * pow(1. - abs(dot(V, N)), 5.)) * skyColor(reflect(V, N) * vec3(1., sign(N.y), 1.));
+    glint += (1. - max(rib, skin)) * vec3(1., .74, .46) * uNight * .5;
     gRough = .5;
-  } else if (style > 41.5) {
+  } else if (style == 46.) {
+    // Clay tiles: rounded rows with a shadow under every course.
+    vec2 p = vWall.xy;
+    base = paintTone * (.72 + .36 * g3.r + .3 * (hash12(floor(p / vec2(.24, .34))) - .5) * smoothstep(.3, .05, fw.x));
+    base *= .7 + .3 * stripe(p.y / .34, .82, fw.y / .34);
+    base *= mix(.86, .62 + .38 * sin(fract(p.x / .24) * 3.1416), smoothstep(.2, .03, fw.x));
+  } else if (style == 47.) {
+    base = paintTone * (.86 + .16 * g3.r); gRough = .38; gMetal = .45;
+  } else if (style == 48.) {
+    // Timber boards of gates, doors and screens.
+    base = paintTone * (.7 + .5 * g4.r) * (.75 + .25 * stripe(vWall.x / .16, .92, fw.x / .16)); gRough = .7;
+  } else if (style == 49.) {
+    base = paintTone * (.9 + .1 * g3.r + .08 * g4.g);
+  } else if (style > 41.5 && style < 44.) {
     // Rooftop plant: louvred casings with fans on top.
     vec2 p = vWall.xy;
     if (N.y > .5) {
@@ -81,7 +149,7 @@ if (style > 39.) {
       base *= .75 + .25 * smoothstep(0., .5, p.y);
     }
     gRough = .55;
-  } else if (style > 40.5) {
+  } else if (style > 40.5 && style < 41.5) {
     // Railings: slim uprights between two rails, a grey veil far away.
     float bars = stripe(vWall.x / .13, .17, fw.x / .13);
     float rails = max(stripe((vWall.y - .12) / 1.72, .03, fw.y / 1.72), step(1.93, vWall.y));
@@ -90,316 +158,492 @@ if (style > 39.) {
     if (mask < mix(.35, .12 + .88 * fract(52.98 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711, .00584)))), smoothstep(.02, .05, fw.x))) discard;
     base = vec3(.075, .078, .08);
   }
+  // Undersides of slabs only see the shaded ground.
+  if (N.y < -.7) base *= .62;
 } else if (isRoof) {
   vec2 p = vWall.xy;
-  vec4 a = noise4(p * .11 + seed), b = noise4(p * 1.9 + seed * 3.), c = noise4(p * .7 + 9.);
   float kind = hash12(vec2(seed, 21.));
   // Dubai roofs: pale membrane, pavers or gravel, streaked by dust.
   vec3 tone = mix(base, mix(vec3(.5, .47, .42), vec3(.36, .35, .33), kind), .5);
-  base = tone * (.66 + .34 * a.r + .22 * c.g + .1 * b.b);
+  base = tone * (.66 + .34 * g1.r + .22 * g3.g + .1 * g2.b);
   float seam = stripe(p.x / 2.4, .02, fw.x / 2.4) + stripe(p.y / 2.4, .02, fw.y / 2.4);
   base *= 1. - .3 * clamp(seam, 0., 1.) * step(.35, kind);
-  base *= 1. - .3 * smoothstep(.62, .86, a.g * .7 + b.r * .3);
+  base *= 1. - .3 * smoothstep(.62, .86, g1.g * .7 + g2.r * .3);
   if (style == 3. || style == 9.) {
     // Profiled metal sheet with rooflights.
     float rib = stripe(p.x / .9, .5, fw.x / .9);
-    base = mix(vec3(.55, .54, .5), base, .5) * (.86 + .14 * rib) * (.85 + .25 * a.r);
+    base = mix(vec3(.55, .54, .5), base, .5) * (.86 + .14 * rib) * (.85 + .25 * g1.r);
     float light_ = stripe(p.y / 9., .1, fw.y / 9.) * stripe(p.x / 14., .72, fw.x / 14.);
     base = mix(base, vec3(.62, .68, .7), light_ * .7);
     gRough = .6;
   }
-  if (style == 6.) { gRough = .65; base = pow(vColorB.rgb, vec3(2.2)) * (.8 + .25 * a.r); }
+  if (style == 6.) { gRough = .65; base = paintTone * (.8 + .25 * g1.r); }
   if (style == 2. || style == 13. || style == 14.) base *= .72;
   if (style == 12.) { base = vec3(.62, .43, .13); gMetal = .7; gRough = .35; }
   if (style == 15.) { // retail deck: plant yards, walkways, white membrane
     float zone = hash12(floor(p / vec2(38., 26.)) + seed);
-    base = mix(vec3(.62, .6, .55), vec3(.4, .38, .35), step(.62, zone)) * (.75 + .3 * a.r + .12 * c.g);
+    base = mix(vec3(.62, .6, .55), vec3(.4, .38, .35), step(.62, zone)) * (.75 + .3 * g1.r + .12 * g3.g);
     float glassy = step(.86, zone);
     float bars = stripe(p.x / 3., .9, fw.x / 3.) * stripe(p.y / 3., .9, fw.y / 3.);
     vec2 z = abs(fract(p / vec2(38., 26.)) - .5);
     glassy *= step(z.x, .3) * step(z.y, .22);
     base = mix(base, vec3(.05, .07, .08), glassy * bars);
-    gGlow += glassy * bars * skyColor(reflect(V, N)) * .2;
+    glint = glassy * bars * skyColor(reflect(V, N)) * .2;
   }
 } else {
   vec3 T = normalize(vec3(N.z, 0., -N.x) + vec3(1e-5, 0., 0.));
   vec3 Vt = vec3(dot(V, T), V.y, min(dot(V, N), -.02));
   vec3 Lt = vec3(dot(uSun, T), uSun.y, dot(uSun, N));
-  float u = vWall.x + 400., v = vWall.y;
-  vec2 p = vec2(u, v);
+  // --- the wall's own grid, see layout.ts --------------------------------------
+  float look = floor(vLook.x * 255. + .5), gt = floor(vLook.y * 255. + .5);
+  float ways = floor(vLook.z * 255. + .5), kind = floor(vLook.w * 255. + .5);
+  float gcode = mod(gt, 16.), rail = mod(ways, 4.), scheme = floor(ways / 4.);
+  vec3 trim_ = TRIM[int(gt / 16.)];
+  vec4 fit = floor(vFit * 65535. + .5);
+  float L = fit.x * .02, B = max(fit.y * .001, .1), S = max(fit.z * .001, .5);
+  float type = floor(fit.w / 8192.), odd = floor(mod(fit.w, 8192.) / 4096.), G = mod(fit.w, 4096.) * .01;
+  float n = floor(L / B + .01), P = .5 * (L - n * B);
+  float u = vWall.x, v = vWall.y;
+  vec2 p = vec2(u - P, v - G), size = vec2(B, S);
+  float c = clamp(floor(p.x / B), 0., max(n - 1., 0.)), s = floor(p.y / S);
+  vec2 cell = vec2(c + odd * 37. + floor(L * 3.), s), q0 = p - vec2(c * B, s * S);
   float px = max(fw.x, fw.y);
-  float near = 1. - smoothstep(.1, .55, px);
-  float r1 = hash12(vec2(seed, 1.)), r2 = hash12(vec2(seed, 2.)), r3 = hash12(vec2(seed, 3.)), r4 = hash12(vec2(seed, 4.));
+  float near = 1. - smoothstep(.08, .5, px);
+  vec4 r = fract(seed * vec4(.618034, .754877, .56984, .819173) + vec4(0., .13, .26, .39));
+  float hc = hash12(cell + seed * 1.7), hd = hash12(cell * 1.3 + seed), he = hash12(vec2(c + odd * 5., seed));
+  float body = n < .5 ? 0. : smoothstep(-fw.x, fw.x, p.x) * smoothstep(-fw.x, fw.x, n * B - p.x)
+    * smoothstep(-fw.y, fw.y, p.y) * smoothstep(H - .12 + fw.y, H - .12 - fw.y, v);
+  // Balconies are painted only where fitout.ts has not built them.
+  float painted = smoothstep(uFitRange * .8, uFitRange, away);
+  vec3 gbody; glassOf(gcode, gbody, coat, f0);
+  f0 *= .8 + .4 * r.w;
 
-  // --- describe the facade ---------------------------------------------------
-  vec2 size = vec2(3.6, 3.3);          // bay and storey
-  vec2 lo = vec2(1., .9), hi = vec2(2.6, 2.5);
-  float depth = .22, shine = .07, mull = 1.2;
-  vec3 tint = vec3(.03, .04, .045);
-  vec3 trim_ = base * .8;
-  float loggia = 0.;                   // share of bays that are balconies
-  float curtain = 1.;
-  bool windows = true;
-  if (style == 0.) {
-    size = vec2(mix(3.4, 5., r1), 3.6); lo = vec2(size.x * .32, .85); hi = vec2(size.x * mix(.6, .78, r2), 2.65);
-    trim_ = mix(base * .7, vec3(.08, .06, .045), step(.5, r3));
-  } else if (style == 1.) {
-    size = vec2(mix(3.2, 4.4, r1), 3.25); lo = vec2(.5, .55); hi = vec2(size.x - .5, 2.75);
-    loggia = r2 < .45 ? .5 : (r2 < .7 ? 1. : 0.);
-    if (loggia == 0.) { lo = vec2(size.x * .2, .8); hi = vec2(size.x * .8, 2.55); }
-    tint = mix(vec3(.02, .035, .04), vec3(.035, .045, .05), r3); shine = .1;
-    trim_ = mix(vec3(.07, .07, .07), vec3(.55, .54, .52), step(.45, r4));
-  } else if (style == 2. || style == 13. || style == 14.) {
-    windows = false;
-  } else if (style == 3.) {
-    size = vec2(8., max(H, 4.)); lo = vec2(2., size.y * .72); hi = vec2(6., size.y * .9); depth = .08; curtain = 0.;
-  } else if (style == 4.) {
-    size = vec2(4.2, 6.); lo = vec2(1.45, 1.2); hi = vec2(2.75, 4.8); depth = .45;
-  } else if (style == 5.) {
-    size = vec2(mix(5., 7.5, r1), 4.4); lo = vec2(.35, .5); hi = vec2(size.x - .35, 3.5); depth = .3; shine = .1; mull = 1.6; curtain = .4;
-  } else if (style == 10.) {
-    size = vec2(3.8, 3.7); lo = vec2(.5, .95); hi = vec2(3.3, 2.75); depth = .3; shine = .09;
-  } else if (style == 15.) {
-    // Shopping centre: stone panels, tall arcades at ground level.
-    size = vec2(9., 9.); lo = vec2(2., .3); hi = vec2(7., 6.4); depth = .8; shine = .1; curtain = 0.; mull = 1.7;
-    base = mix(base, vec3(.56, .46, .33), .6);
-  } else if (style == 11.) {
-    size = vec2(2., 2.); lo = vec2(.04); hi = vec2(1.96); depth = .02; tint = vec3(.4, .46, .42); curtain = 0.;
-  } else { size = vec2(5.); lo = vec2(6.); hi = vec2(6.1); }
-
-  // --- weathering --------------------------------------------------------------
-  vec4 g1 = noise4(vec2(u * .16, v * .05) + seed), g2 = noise4(vec2(u * 1.9, v * .4) + seed);
-  float dust = .8 + .2 * g1.r + .1 * g2.g;
-  vec3 wall = base * dust;
-  // Slab joints and panel seams.
-  wall *= 1. - .16 * stripe(v / size.y, .035, fw.y / size.y) * step(.5, v);
-  if (style == 3.) wall *= .82 + .22 * stripe(u / .45, .5, fw.x / .45);
-  if (style == 8.) wall *= .5 + .9 * noise4(vWorldP.xz * .8 + vWorldP.y).r;
-  if (style == 9.) { gRough = .42; gMetal = .35; wall *= .8 + .3 * stripe(v / 2.4, .94, fw.y / 2.4); }
-  if (style == 12.) {
-    float da = (fw.x + fw.y) / 2.6;
-    float lace = stripe((u + v) / 2.6, .72, da) * stripe((u - v) / 2.6 + 90., .72, da);
-    wall = mix(vec3(.2, .12, .03), vec3(.72, .5, .15), 1. - lace * .7); gMetal = .75; gRough = .3;
-  }
-  vec3 face = wall;
-  float glassMask = 0.;
-  vec3 glint = vec3(0.);
-
-  if (windows) {
-    float body = smoothstep(H + .1, H - .1, v + (H > 9. ? .9 : .5)) * step(0., v);
-    vec2 cell = floor(p / size);
-    float pick = hash12(vec2(cell.x, seed));
-    float balcony = loggia > .75 ? 1. : loggia * 2. * step(.5, fract((cell.x + floor(r3 * 2.)) * .5)) ;
-    balcony *= step(H, 400.) * step(9., H);
-    vec2 q; vec3 h;
-    vec3 back = wall;
-    float under = 1.;
-    vec2 pw = p; vec3 vt = Vt;
-    vec2 wlo = lo, whi = hi;
-    if (balcony > .5) {
-      // A 1.5 m deep loggia between slabs, then the glazing at its back.
-      vec2 blo = vec2(.12, .16), bhi = vec2(size.x - .12, size.y - .02);
-      h = hole(p, size, blo, bhi, 1.4, Vt, Lt, fw, near, q);
-      float open = h.x * body;
-      vec3 inner = wall * mix(.34, .95, h.z);
-      vec2 aa = max(fw, vec2(.015));
-      vec2 door = smoothstep(vec2(.45, .2) - aa, vec2(.45, .2) + aa, q) * (1. - smoothstep(vec2(size.x - .5, 2.55) - aa, vec2(size.x - .5, 2.55) + aa, q));
-      float d = mix(.62, door.x * door.y, near);
-      vec3 pane = mix(tint * 1.4, vec3(.3, .27, .22), step(.62, hash12(cell + seed)) * .55 * curtain) * mix(.5, 1., h.z);
-      inner = mix(inner, pane, d);
-      inner = mix(inner, wall * .5, h.y);
-      // Balustrade in the plane of the facade.
-      float y = v - cell.y * size.y;
-      float rail = (1. - smoothstep(1.12 - fw.y, 1.12 + fw.y, y)) * step(.0, y);
-      float handrail = smoothstep(fw.y + .035, fw.y * .5, abs(y - 1.13));
-      vec3 R = reflect(V, N);
-      bool glassRail = r4 > .4;
-      vec3 railing = glassRail ? inner * .72 + vec3(.02, .03, .03) : mix(inner, wall * .95, stripe(u / .14, .4, fw.x / .14));
-      if (r4 < .16) railing = wall * .98;
-      inner = mix(inner, railing, rail);
-      inner = mix(inner, vec3(.45), handrail * .7 * near);
-      face = mix(wall, inner, open);
-      float fr = .05 + .95 * pow(1. + min(dot(V, N), 0.), 5.);
-      if (glassRail && open * rail > .01) glint += open * rail * .8 * fr * cityMirror(R, vWorldP);
-      glassMask = open * d * (1. - rail) * (1. - h.y) * .6;
-      cell += 40.;
-    } else {
-      h = hole(p, size, lo, hi, depth, Vt, Lt, fw, near, q);
-      glassMask = h.x * body * step(.03 + .1 * step(1., style), pick + step(4., style));
-      if (style == 4.) glassMask *= step(length(vec2((q.x - 2.1) * 1.6, max(q.y - 3.7, 0.))), 1.06);
-      float frame = 1. - smoothstep(.05, .05 + fw.x + .01, min(min(q.x - lo.x, hi.x - q.x), min(q.y - lo.y, hi.y - q.y)));
-      float bars = stripe((q.x - lo.x) / mull + .02, .05, fw.x / mull);
-      frame = max(frame, bars) * near * (1. - h.y);
-      float blind = hash12(cell + seed * 1.7);
-      float drop = lo.y + (hi.y - lo.y) * blind * .7;
-      float cover = step(.42, hash12(cell * 1.3 + seed)) * smoothstep(-.02, .02, (hi.y + lo.y - q.y) * -1. + drop + (hi.y - lo.y) * .5) * curtain;
-      cover = mix(.22 * curtain, cover, near);
-      vec3 inside = mix(tint, vec3(.3, .275, .23), cover * .6) * mix(.55, 1., h.z);
-      inside = mix(inside, trim_ * mix(.5, 1., h.z), frame);
-      inside = mix(inside, wall * .62, h.y);
-      face = mix(wall, inside, glassMask);
-      // Sills catch dust and throw a thin shadow.
-      float sill = stripe((v - lo.y + .1) / size.y, .1 / size.y, fw.y / size.y) * stripe((u - lo.x + .1) / size.x, (hi.x - lo.x + .2) / size.x, fw.x / size.x);
-      face = mix(face, wall * 1.12, sill * body * .6 * step(style, 1.5));
-      glassMask *= (1. - h.y) * (1. - frame) * (1. - cover * .3);
+  // --- describe the bay ----------------------------------------------------------
+  float w0 = min(B * .58, 1.5 + r.x * .6);
+  vec2 lo = vec2(.5 * (B - w0), .95), hi = vec2(.5 * (B + w0), 2.5);
+  float depth = .2, wide = 0., mull = .9, zone = 0., curtain = 1., arched = 0., frameW = .055;
+  float roomy = 1., keep = 1., slab = 0.;
+  vec3 wall = base, frameC = mix(vec3(.05), vec3(.5), step(.6, r.w));
+  if (scheme == 3.) frameC = vec3(.14, .09, .06);
+  float joint = stripe(v / S, .012, fw.y / S);
+  if (look < 17.5 && n > .5) {
+    zone = zoneOf(look, c, n, odd);
+    // Accent colour, laid on the way architects do: bands, panels, window heads.
+    bool light = dot(trim_, vec3(.33)) > dot(base, vec3(.33));
+    if (look == 1. || look == 16.) {
+      if (scheme < 2.) wall = mix(wall, trim_, stripe((p.x - lo.x + .16) / B, (w0 + .32) / B, fw.x / B) * step(q0.y, hi.y + .16) * step(lo.y - .16, q0.y) * step(G + s * S + hi.y + .2, H));
+      else if (scheme < 4.) wall = mix(wall, trim_, stripe((p.x - lo.x) / B, w0 / B, fw.x / B) * .9);
+      else if (H > 30.) {
+        // Tall blocks: darker panels tie the windows into upright strips.
+        wall = mix(wall, mix(wall, trim_, .25) * .72, stripe((p.x - lo.x) / B, w0 / B, fw.x / B) * step(S * 2., H - v));
+      }
+      if (look == 16.) {
+        // Running bond, one colour from afar.
+        vec2 b = vec2(u / .24, v / .075); b.x += .5 * step(.5, fract(b.y * .5));
+        float mortar = stripe(b.x, .94, fw.x / .24) * stripe(b.y, .84, fw.y / .075);
+        wall *= mix(1., .72 + .5 * hash12(floor(b)), smoothstep(.12, .03, px));
+        wall = mix(vec3(.42, .38, .33), wall, mix(.86, mortar, smoothstep(.12, .03, px)));
+      }
+    } else if (look == 2.) {
+      lo = vec2(0., .95); hi = vec2(B, 2.75); wide = 1.; mull = 1.5; depth = .25;
+      wall = mix(wall, trim_, step(1.5, scheme) * smoothstep(.05, .02, abs(q0.y - .85)));
+    } else if (look == 4.) {
+      lo = vec2(.28, .32); hi = vec2(B - .28, S - .28); depth = .65; mull = 1.2;
+      if (scheme > 5.) wall = mix(wall, trim_, step(.5, mod(c, 2.)) * .0 + step(q0.y, .32));
+    } else if (look >= 6. && look <= 8.) {
+      if (zone == 1.) {
+        lo = vec2(.35, .06); hi = vec2(B - .35, 2.45); depth = .14; mull = 1.1; slab = 1.;
+        if (scheme > 2.) wall = mix(wall, trim_, .85);
+      } else if (zone == 2.) {
+        lo = vec2(0., .5); hi = vec2(B, S - .12); wide = 1.; mull = 1.15; depth = .08; frameC = vec3(.42);
+        wall = look == 7. ? mix(vec3(.5), base, .3) : wall;
+      } else {
+        float w = min(1.25 + r.x * .7, B * .5); lo.x = .5 * (B - w); hi.x = .5 * (B + w);
+      }
+    } else if (look == 9.) {
+      lo = vec2(mod(c, 2.) < .5 ? .35 : 0., .8); hi = vec2(mod(c, 2.) < .5 ? B : B - .35, 2.6); depth = .16; mull = 1.25; frameC = vec3(.12);
+      if (n < 2.) { lo.x = .35; hi.x = B - .35; }
+      if (scheme > 4.) wall = mix(wall, trim_, step(.5, mod(floor(c * .5), 2.)));
+    } else if (look == 10.) {
+      float w = min(B * .4, 1.3); lo = vec2(.5 * (B - w), .85); hi = vec2(.5 * (B + w), 2.75); arched = 1.; depth = .35; frameC = vec3(.12, .075, .045);
+      wall = mix(wall, trim_, .7 * smoothstep(.14, .1, abs(v - H + .9)));
+    } else if (look == 11.) {
+      float w = min(.72, B * .44); lo = vec2(.32, .35); hi = vec2(.32 + w, S - .45); depth = .16; mull = 2.; frameC = vec3(.1);
+      // Blocks of grey and white; coloured strips beside some windows.
+      vec3 other = dot(base, vec3(.33)) > .35 ? vec3(.17, .175, .18) : vec3(.72, .7, .66);
+      float block_ = step(.44, hash12(vec2(floor(c / 7.) + odd * 3., floor(s / 3.) + seed)));
+      wall = mix(wall, other, block_);
+      float lane = step(.62, hash12(vec2(c, floor(s / 2.) + seed * 3.)));
+      wall = mix(wall, trim_, lane * stripe((p.x - .32 - w - .12) / B, .34 / B, fw.x / B) * step(q0.y, S - .3));
+      if (zone == 2.) { lo = vec2(0., .4); hi = vec2(B, S - .06); wide = 1.; depth = .05; mull = B; wall = vec3(.2, .22, .24); frameC = vec3(.1); }
+    } else if (look == 12.) {
+      lo = vec2(.5, .3); hi = vec2(B - .5, S - .5); arched = 2.; depth = 1.3; mull = 1.2;
+    } else if (look == 13.) {
+      // Open decks behind upstands, or a screen of vertical blades.
+      lo = vec2(0., 1.15); hi = vec2(B, S - .35); wide = 1.; depth = .5; curtain = 0.; roomy = 0.;
+      if (scheme > 3.) wall = mix(wall, trim_, stripe(u / .4, .3, fw.x / .4) * .8);
+    } else if (look == 14.) {
+      lo = vec2(.12, S * .8); hi = vec2(B - .12, min(S * .8 + 1.3, S - .5)); depth = .05; curtain = 0.; roomy = 0.; mull = 1.; keep = step(.35, r.y);
+      wall *= mix(.88, .78 + .3 * stripe(u / .3, .5, fw.x / .3), smoothstep(.3, .1, px));
+      wall = mix(wall, trim_, step(H - .8, v) * step(3., scheme));
+      wall = mix(wall, trim_, step(v, 1.1) * step(5., scheme) * .8);
+    } else if (look == 15.) {
+      lo = vec2(.3, 1.); hi = vec2(B - .3, 2.9); depth = .3; mull = 1.35;
+      wall = mix(wall, trim_, step(.55, hash12(vec2(c, seed + s))) * step(q0.y, .95) * step(.1, q0.y) * step(.3, q0.x) * step(q0.x, B - .3));
+      wall = mix(wall, vec3(.7, .68, .63), step(q0.x, .2) + step(B - .2, q0.x));
     }
-    vec3 n2 = normalize(N + (T * (hash12(cell + 3.) - .5) + vec3(0., hash12(cell + 9.) - .5, 0.)) * .03 * near);
-    vec3 R = reflect(V, n2);
-    float fr = shine + (1. - shine) * pow(1. + min(dot(V, n2), 0.), 5.);
-    if (glassMask > .01) glint += glassMask * fr * cityMirror(R, vWorldP);
-    gRough = mix(gRough, .5, glassMask);
-    // Lights come on after sunset, room by room.
-    float on = step(.76, hash12(cell * 1.3 + seed * 3.7));
-    vec3 lamp = mix(vec3(1., .62, .3), vec3(.86, .92, 1.), step(.82, hash12(cell * 1.7 + seed)));
-    glint += lamp * glassMask * mix(.13, on, near * .7 + .3) * uNight * (.2 + .9 * hash12(cell + 5.));
-  } else if (style == 2.) {
-    // Curtain wall: glass panes, spandrels at each slab, fins or bands.
-    float storey = mix(3.6, 4.1, r1), pane = mix(1.35, 1.8, r2);
-    vec2 s = vec2(pane, storey);
-    vec2 cell = floor(p / s);
-    float type = r3;
-    float spandrel = type < .3 ? .32 : (type < .75 ? .22 : .1);
-    float solid = stripe(v / storey, spandrel, fw.y / storey);
-    float mv = stripe(u / pane, .06, fw.x / pane);
-    float mh = stripe(v / storey, .03, fw.y / storey);
-    // Projecting fins shade and hide the glass beside them.
+  } else if (look == 19.) {
+    lo = vec2(.5 * B - .65, 1.2); hi = vec2(.5 * B + .65, min(4.8, H - 1.)); depth = .45; arched = 1.; frameC = vec3(.12, .08, .05);
+    wall = mix(wall, vec3(.75, .7, .6), smoothstep(.25, .2, abs(v - H + .6)));
+  } else if (look == 20.) {
+    lo = vec2(.04); hi = vec2(1.96); depth = .02; gbody = vec3(.4, .46, .42); curtain = 0.; roomy = 0.;
+  } else if (look == 18.) {
+    // Shopping centre: stone panels, tall arcades at ground level.
+    lo = vec2(2., .3); hi = vec2(7., min(6.4, S - .4)); depth = .8; curtain = 0.; mull = 1.7; roomy = 0.;
+    wall = mix(wall, vec3(.56, .46, .33), .45);
+  } else body = 0.;
+
+  // --- weathering ------------------------------------------------------------------
+  float dust = .82 + .18 * g1.r + .08 * g2.g + .06 * g4.g * near;
+  wall *= dust;
+  if (look == 9. || (look == 7. && dot(base, vec3(.333)) > .45 && max(base.r - base.b, 0.) < .08) || (style == 2. && look != 3. && look != 5. && look != 17.) || look == 18.) {
+    // Composite panels: thin dark joints, faint differences, a satin sheen.
+    vec2 k = vec2(u - P, p.y) / vec2(B * .5, S * .5);
+    wall *= 1. - .55 * clamp(stripe(k.x + .01, .012, fw.x / B * 2.) + stripe(k.y + .01, .016, fw.y / S * 2.), 0., 1.);
+    wall *= .95 + .1 * hash12(floor(k)) * near; gRough = .5; gMetal = .12;
+  } else wall *= 1. - .2 * joint;
+  vec3 face = wall;
+
+  if (look == 3. || look == 5. || look == 17.) {
+    // Curtain wall: panes, spandrels at each slab, fins, or a metal veil.
+    float solid = look == 5. ? .16 : (r.z < .4 ? .3 : .2);
+    float sp = stripe(p.y / S, solid, fw.y / S) * body;
+    float mv = stripe((p.x + .03) / B, .06 / B, fw.x / B), mh = stripe(p.y / S, .02, fw.y / S);
     float fin = 0., shade = 1.;
-    if (type > .55) {
-      float every = type > .8 ? pane : pane * 3.;
-      float deep = .45;
-      float f0 = fract(u / every) * every;
+    if (look == 5. || (look == 3. && r.z > .72)) {
+      // Projecting fins shade and hide the glass beside them.
+      float every = look == 5. ? B : B * 4., deep = look == 5. ? .42 : .3;
+      float x = mod(p.x, every);
       float slide = abs(Vt.x) / -Vt.z * deep, cast_ = Lt.z > 0. ? abs(Lt.x) / max(Lt.z, .1) * deep : 0.;
-      float a = Vt.x > 0. ? every - f0 : f0;
-      float b = Lt.x > 0. ? every - f0 : f0;
-      fin = mix(clamp((slide + .12) / every, 0., 1.), 1. - smoothstep(slide + .1, slide + .14, a), near);
+      float a = Vt.x > 0. ? every - x : x, b = Lt.x > 0. ? every - x : x;
+      fin = mix(clamp((slide + .1) / every, 0., 1.), 1. - smoothstep(slide + .08, slide + .11, a), near);
       shade = 1. - .5 * mix(clamp(cast_ / every, 0., 1.), 1. - smoothstep(cast_, cast_ + .08, b), near);
     }
-    vec3 metal = mix(vec3(.5, .5, .49), vec3(.12, .12, .125), step(.45, r4));
-    float plant = stripe(v / (storey * 14.) + r2, .05, fw.y / (storey * 14.)) * step(60., H);
-    float bright = .55 + .9 * hash12(cell + seed);
-    vec3 glassy = base * (.16 + .1 * mix(1., bright, near)) * shade;
-    float cover = mix(.12, step(.86, hash12(cell * 1.9 + seed)), near);
-    glassy = mix(glassy, vec3(.2, .185, .16) * shade, cover * .5);
-    vec3 slab = mix(base * .5, metal, .35) * shade;
-    face = mix(glassy, slab, solid * (type < .75 ? .85 : .6));
-    face = mix(face, metal * .55 * shade, clamp(mv + mh, 0., 1.) * mix(.55, 1., near));
-    face = mix(face, metal * .3 * (.6 + .6 * stripe(v / .5, .5, fw.y / .5)), plant);
-    face = mix(face, metal * .9, fin);
-    float lobby = step(v, 6.) * step(18., H);
-    // Crowns: louvred, plain, or glass carried up past the roof.
-    float crown_ = hash12(vec2(seed, 9.));
-    float cap_ = smoothstep(H + .2, H + .4, v) * step(30., H) * step(.4, crown_);
-    vec3 cap3 = crown_ > .7 ? metal * .5 * (.5 + stripe(u / .6, .5, fw.x / .6)) : mix(metal, base, .5) * .75;
-    face = mix(face, cap3, cap_);
-    glassMask = (1. - fin) * (1. - plant) * (1. - cap_) * (1. - .75 * clamp(mv + mh, 0., 1.)) * (1. - .7 * solid);
-    vec3 n2 = normalize(N + (T * (hash12(cell + 3.) - .5) + vec3(0., hash12(cell + 9.) - .5, 0.)) * .011 * near
-      + T * (noise4(p * .05).r - .5) * .03);
-    vec3 R = reflect(V, n2);
-    float f0 = mix(.2, .34, r4);
-    float fr = f0 + (1. - f0) * pow(1. + min(dot(V, n2), 0.), 5.);
-    // Coated glass colours what it reflects.
-    vec3 coat = mix(vec3(1.), base / max(max(base.r, base.g), max(base.b, .02)), .45);
-    glint += glassMask * fr * coat * cityMirror(R, vWorldP);
-    glint += glassMask * uSunColor * pow(max(dot(R, uSun), 0.), 900.) * 14. * (1. - uNight);
-    gRough = mix(.5, .3, glassMask);
+    float plant = stripe(v / (S * 15.) + r.y, .06, fw.y / (S * 15.)) * step(70., H);
+    float bright = mix(1., .6 + .8 * hc, near);
+    vec4 in_ = near > .3 ? room(q0, vec2(B, S), Vt, he) : vec4(.3, .28, .25, .6);
+    vec3 glassy = (gbody * 1.2 + base * .05) * bright * shade + in_.rgb * .045 * (1. - in_.a * .7) * near;
+    glassy = mix(glassy, vec3(.22, .205, .18) * shade, mix(.1, step(.84, hd), near) * .5);
+    vec3 metal = mix(trim_, vec3(.42, .42, .41), .35);
+    vec3 cap = mix(gbody * 1.6 + base * .16, metal * .7, step(.62, r.x)) * shade;
+    face = mix(glassy, cap, sp);
+    face = mix(face, metal * .6 * shade, clamp(mv + mh, 0., 1.) * mix(.6, 1., near));
+    face = mix(face, metal * .35 * (.6 + .6 * stripe(v / .5, .5, fw.y / .5)), plant);
+    face = mix(face, trim_ * .95, fin);
+    // Corner posts and the screen above the roof.
+    float post = 1. - smoothstep(-fw.x, fw.x, p.x) * smoothstep(-fw.x, fw.x, n * B - p.x);
+    if (n < .5) post = 1.;
+    float cap_ = smoothstep(H + .1, H + .3, v);
+    vec3 cap3 = r.x > .6 ? metal * .6 * (.5 + stripe(u / .6, .5, fw.x / .6)) : metal * .8;
+    face = mix(face, metal * .8, post); face = mix(face, cap3, cap_);
+    gm = (1. - fin) * (1. - plant) * (1. - cap_) * (1. - post) * (1. - .75 * clamp(mv + mh, 0., 1.)) * (1. - sp * .35);
+    if (look == 17.) {
+      // Perforated screen of triangles in front of the glass.
+      vec2 t = vec2(u, v) / 1.5; float da = (fw.x + fw.y) / 1.5;
+      float web = max(stripe(t.x + t.y * .577, .16, da), max(stripe(t.x - t.y * .577 + 50., .16, da), stripe(t.y * 1.1547, .13, da)));
+      float solid_ = max(web, step(.55, hash12(floor(vec2(t.x + t.y * .577, t.y * 1.1547)) + seed)) * .8);
+      face = mix(face * .6, mix(trim_, base, .5) * dust, solid_); gm *= 1. - solid_;
+    }
+    Ng = normalize(N + (T * (hash12(cell + 3.) - .5) + vec3(0., hash12(cell + 9.) - .5, 0.)) * .012 * near + T * (g1.b - .5) * .02);
+    glint += gm * uSunColor * pow(max(dot(reflect(V, Ng), uSun), 0.), 900.) * 14. * (1. - uNight);
+    gRough = mix(.5, .3, gm);
     // Whole office floors go dark; a few stay lit.
-    float busy = step(.55, hash12(vec2(cell.y, seed * 1.7)));
-    float on = step(mix(.93, .5, busy), hash12(cell * vec2(.37, 1.3) + seed * 3.7));
-    vec3 lamp = mix(vec3(1., .7, .42), vec3(.82, .9, 1.), step(.55, hash12(cell * 1.7 + seed)));
-    glint += lamp * glassMask * (1. - solid) * mix(.13, on, near * .7 + .3) * uNight * (.15 + .7 * hash12(cell + 5.));
-    glint += lobby * glassMask * vec3(1., .74, .46) * uNight * .8;
-  } else if (style == 13.) {
+    float busy = step(.55, hash12(vec2(s, seed * 1.7)));
+    float on = step(mix(.93, .5, busy), hash12(floor(cell * vec2(.34, 1.)) + seed * 3.7));
+    vec3 lamp = mix(vec3(1., .7, .42), vec3(.82, .9, 1.), step(.55, hd));
+    glint += lamp * gm * (1. - sp) * mix(.13, on, near * .7 + .3) * uNight * (.15 + .7 * hc) * mix(1., .5 + in_.r, near);
+  } else if (look < 21.) {
+    // --- windows and balconies ---------------------------------------------------
+    vec2 q;
+    vec3 h = hole(p, size, lo, hi, depth, wide, Vt, Lt, fw, near, q);
+    // Leave a few bays blank, as bathrooms and stairs do.
+    if (look == 1. || look == 16. || look == 10.) keep = step(.1, he) * step(q0.y, S);
+    if (style == 0.) keep *= step(.22, hash12(cell + 7.7));
+    float open = h.x * body * keep * step(G + s * S + min(hi.y, 1.6), H);
+    if (arched > 0. && near > 0.) {
+      float a = arch(q, .5 * B, .5 * (hi.x - lo.x), hi.y - .5 * (hi.x - lo.x), 2. - arched, max(px, .01));
+      open *= mix(1., arch(q0, .5 * B, .5 * (hi.x - lo.x), hi.y - .5 * (hi.x - lo.x), 2. - arched, max(px, .01)), near);
+      h.y = max(h.y, (1. - a) * near);
+    }
+    vec2 e = min(q - lo, hi - q); if (wide > .5) e.x = 9.;
+    float x = q.x - lo.x;
+    float frame = 1. - smoothstep(frameW, frameW + fw.x + .008, min(e.x, e.y));
+    frame = max(frame, stripe(x / mull + .025 / mull, .05 / mull, fw.x / mull));
+    if (zone == 1.) frame = max(frame, smoothstep(.04, .03, abs(q.y - 2.05)) * .0);
+    frame *= near * (1. - h.y);
+    // Curtains drawn from the sides, blinds from the top.
+    float drape = step(.35, hc) * curtain;
+    float cw = (hi.x - lo.x) * .42 * hd;
+    float cover = max(step(x, cw), step(hi.x - lo.x - cw, x)) * step(.5, hash12(cell + 2.2));
+    cover = max(cover, step(lo.y + (hi.y - lo.y) * (1. - hd * .8), q.y) * step(.62, hash12(cell + 6.1)));
+    cover = mix(.3 * curtain, cover * drape, near);
+    vec4 in_ = roomy * near > .2 ? room(q0 + Vt.xy * depth / max(-Vt.z, .12), vec2(B, S), Vt, hd) : vec4(.3, .27, .23, .75);
+    vec3 cloth = mix(vec3(.55, .5, .42), vec3(.36, .34, .32), step(.6, hc)) * (.8 + .2 * stripe(x / .11, .5, fw.x / .11));
+    vec3 inside = gbody + in_.rgb * mix(.2, .035, in_.a) * near;
+    if (look == 13.) inside = vec3(.035, .034, .032) * (1. + 2. * in_.a) + vec3(.05) * smoothstep(.12, .05, abs(q.y - hi.y + .1));
+    if (look == 14.) inside = vec3(.4, .46, .48);
+    inside = mix(inside, cloth * .42, cover) * mix(.55, 1., h.z);
+    inside = mix(inside, frameC * mix(.5, 1., h.z), frame);
+    inside = mix(inside, wall * .62, h.y);
+    face = mix(face, inside, open);
+    gm = open * (1. - h.y) * (1. - frame) * (1. - cover * .2);
+    if (look == 13.) gm = 0.;
+    if (look == 20.) gm *= .5;
+    // Mashrabiya: a lattice of turned wood over some windows.
+    if (look == 10. && zone == 0. && hash12(cell + 11.) > .62) {
+      float da = (fw.x + fw.y) / .16;
+      float lattice = max(stripe((q0.x + q0.y) / .16, .4, da), stripe((q0.x - q0.y) / .16 + 60., .4, da));
+      face = mix(face, frameC * 1.5, open * lattice); gm *= 1. - lattice;
+    }
+    if (wide < .5 && depth < .5 && zone == 0. && look != 11.) {
+      // Sills catch dust and throw a thin shadow.
+      float sill = stripe((p.y - lo.y + .1) / S, .1 / S, fw.y / S) * stripe((p.x - lo.x + .1) / B, (hi.x - lo.x + .2) / B, fw.x / B);
+      face = mix(face, wall * 1.15, sill * body * keep * .6);
+    }
+    if (slab > 0.) {
+      // The slab above shades the wall; from afar the balcony itself is painted.
+      float drop = Lt.z > 0. ? 1.5 * max(Lt.y, .1) / max(Lt.z, .15) : 1.;
+      float under = smoothstep(S - .25 - drop, S - .1 - drop, q0.y);
+      face *= mix(1., .55, under * painted * body); face *= 1. - .3 * smoothstep(S - 1.4, S, q0.y) * body;
+      vec3 rim = rail < .5 ? (dot(trim_, vec3(.33)) > .5 ? trim_ : mix(base, vec3(.75), .35)) * dust : base * dust;
+      float across = look == 6. ? 1. : stripe((p.x - .1) / B, 1. - .2 / B, fw.x / B);
+      float tray = stripe((p.y + .22) / S, .24 / S, fw.y / S) * across * body * painted;
+      float guard = stripe(p.y / S, 1.05 / S, fw.y / S) * across * body * painted;
+      if (rail < .5) face = mix(face, rim, guard);
+      else if (rail < 1.5) { face = mix(face, face * .7 + vec3(.05, .065, .065), guard); gm = max(gm * (1. - guard), guard * .7); }
+      else face = mix(face, vec3(.12), guard * mix(.35, stripe(u / .14, .3, fw.x / .14), near));
+      face = mix(face, rim, tray);
+      if (rail < .5) gm *= 1. - guard;
+      gm *= 1. - tray;
+    }
+    Ng = normalize(N + (T * (hash12(cell + 3.) - .5) + vec3(0., hash12(cell + 9.) - .5, 0.)) * .03 * near);
+    gRough = mix(gRough, .5, gm);
+    // Lights come on after sunset, room by room.
+    float on = step(.72, hash12(cell * 1.3 + seed * 3.7)) * step(.5, curtain);
+    if (look == 13.) { on = .3; }
+    vec3 lamp = mix(vec3(1., .62, .3), vec3(.86, .92, 1.), look == 13. ? .6 : step(.8, hash12(cell * 1.7 + seed)));
+    float glow = look == 13. ? open * (1. - h.y) * .6 : gm;
+    glint += lamp * glow * mix(.13, on, near * .7 + .3) * uNight * (look == 13. ? .8 : .25 + .8 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
+    if (look == 18.) glint += gm * vec3(1., .74, .46) * uNight * .4;
+  } else if (look == 26.) face *= .5 + .9 * g3.r;
+  else if (look == 25.) { gRough = .42; gMetal = .35; face *= .8 + .3 * stripe(v / 2.4, .94, fw.y / 2.4); }
+  else if (look == 24.) {
+    float da = (fw.x + fw.y) / 2.6;
+    float lace = stripe((u + v) / 2.6, .72, da) * stripe((u - v) / 2.6 + 90., .72, da);
+    face = mix(vec3(.2, .12, .03), vec3(.72, .5, .15), 1. - lace * .7); gMetal = .75; gRough = .3;
+  } else if (look == 22.) {
     // Burj Khalifa: silver reflective glazing, polished steel fins and the
     // louvred mechanical floors that ring the tower.
     float pane = 1.4, storey = 3.7;
-    vec2 cell = floor(p / vec2(pane, storey));
-    float f0 = fract(u / pane) * pane;
+    float ub = u + 400.; cell = floor(vec2(ub, v) / vec2(pane, storey));
+    float x = mod(ub, pane);
     float slide = abs(Vt.x) / -Vt.z * .28;
-    float fin = mix(clamp((slide + .16) / pane, 0., .85), 1. - smoothstep(slide + .14, slide + .18, Vt.x > 0. ? pane - f0 : f0), near);
+    float fin = mix(clamp((slide + .16) / pane, 0., .85), 1. - smoothstep(slide + .14, slide + .18, Vt.x > 0. ? pane - x : x), near);
     float solid = stripe(v / storey, .2, fw.y / storey);
-    float tier = stripe(u / 11.2, .09, fw.x / 11.2);
+    float tier = stripe(ub / 11.2, .09, fw.x / 11.2);
     float w = vWorldP.y;
-    float band = 0.;
-    band = max(band, 1. - smoothstep(5.5, 6.2, abs(w - 78.)));
-    band = max(band, 1. - smoothstep(6.5, 7.2, abs(w - 160.)));
-    band = max(band, 1. - smoothstep(6.5, 7.2, abs(w - 278.)));
-    band = max(band, 1. - smoothstep(6.5, 7.2, abs(w - 402.)));
-    band = max(band, 1. - smoothstep(6.5, 7.2, abs(w - 504.)));
-    band = max(band, 1. - smoothstep(5.5, 6.2, abs(w - 590.)));
-    float crown = smoothstep(624., 640., w);
+    float band = 1. - smoothstep(5.5, 6.2, min(abs(w - 78.), abs(w - 590.)));
+    band = max(band, 1. - smoothstep(6.5, 7.2, min(min(abs(w - 160.), abs(w - 278.)), min(abs(w - 402.), abs(w - 504.)))));
+    float top = smoothstep(624., 640., w);
     vec3 steel_ = vec3(.36, .385, .41);
     face = mix(vec3(.028, .038, .046), vec3(.1, .11, .118), solid);
     fin = max(fin, tier);
     face = mix(face, steel_ * .85, fin * .8);
     vec3 louvre = vec3(.17, .145, .115) * (.5 + .7 * stripe(v / .55, .55, fw.y / .55));
     face = mix(face, louvre, band * (1. - fin * .4));
-    face = mix(face, steel_ * (.6 + .4 * stripe(v / 3.7, .8, fw.y / 3.7)), crown);
-    glassMask = (1. - fin * .6) * (1. - band * .9) * (1. - solid * .45) * (1. - crown * .5);
-    vec3 n2 = normalize(N + (T * (hash12(cell + 3.) - .5) + vec3(0., hash12(cell + 9.) - .5, 0.)) * .02 * near);
-    vec3 R = reflect(V, n2);
-    float fr = .24 + .76 * pow(1. + min(dot(V, n2), 0.), 5.);
-    glint += glassMask * fr * vec3(.9, .97, 1.) * cityMirror(R, vWorldP);
-    glint += (glassMask + fin) * uSunColor * pow(max(dot(R, uSun), 0.), 260.) * 5. * (1. - uNight);
+    face = mix(face, steel_ * (.6 + .4 * stripe(v / 3.7, .8, fw.y / 3.7)), top);
+    gm = (1. - fin * .6) * (1. - band * .9) * (1. - solid * .45) * (1. - top * .5);
+    Ng = normalize(N + (T * (hash12(cell + 3.) - .5) + vec3(0., hash12(cell + 9.) - .5, 0.)) * .02 * near);
+    f0 = .24; coat = vec3(.9, .97, 1.);
+    glint += (gm + fin) * uSunColor * pow(max(dot(reflect(V, Ng), uSun), 0.), 260.) * 5. * (1. - uNight);
     gRough = .38; gMetal = fin * .5;
     float on = step(.8, hash12(cell * vec2(.37, 1.3) + seed * 3.7));
-    glint += vec3(1., .78, .5) * glassMask * (1. - solid) * mix(.16, on, near) * uNight * .5;
+    glint += vec3(1., .78, .5) * gm * (1. - solid) * mix(.16, on, near) * uNight * .5;
     glint += vec3(.8, .88, 1.) * band * uNight * .07;
-  } else {
-    // Style 14: glazed pavilions behind stacked silver louvres.
-    float storey = 4.4;
-    float y = fract(v / storey) * storey;
-    vec2 cell = floor(p / vec2(1.5, storey));
-    float blade = stripe(v / .55, .42, fw.y / .55);
-    float edge = stripe(v / storey, .12, fw.y / storey);
+  } else if (look == 23.) {
+    // Glazed pavilions behind stacked silver louvres.
+    float blade = stripe(v / .55, .42, fw.y / .55), edge = stripe(v / 4.4, .12, fw.y / 4.4), post = stripe(u / 4.5, .035, fw.x / 4.5);
     vec3 silver = vec3(.55, .55, .54);
-    float post = stripe(u / 4.5, .035, fw.x / 4.5);
-    face = mix(vec3(.05, .06, .065), silver * (.45 + .45 * noise4(p * .4).r), clamp(blade * .75 + edge + post, 0., 1.));
-    glassMask = (1. - clamp(blade * .7 + edge + post, 0., 1.));
-    vec3 R = reflect(V, N);
-    float fr = .16 + .84 * pow(1. + min(dot(V, N), 0.), 5.);
-    glint += glassMask * fr * cityMirror(R, vWorldP);
-    gRough = .4; gMetal = .3 * blade;
-    glint += vec3(1., .75, .48) * glassMask * uNight * .55;
+    face = mix(vec3(.05, .06, .065), silver * (.45 + .45 * g1.r), clamp(blade * .75 + edge + post, 0., 1.));
+    gm = 1. - clamp(blade * .7 + edge + post, 0., 1.);
+    f0 = .16; gRough = .4; gMetal = .3 * blade;
+    glint += vec3(1., .75, .48) * gm * uNight * .55;
   }
-  // Shop fronts along the pavement.
-  if ((style == 1. || style == 2.) && H > 16. && v < 5. && v > 0.) {
-    vec2 q; vec3 h = hole(p, vec2(6.4, 5.), vec2(.3, .15), vec2(6.1, 4.), .5, Vt, Lt, fw, near, q);
-    vec2 cell = floor(p / vec2(6.4, 5.));
-    float bars = stripe(q.x / 1.45, .04, fw.x / 1.45) + step(3.1, q.y) * step(q.y, 3.2);
-    vec3 shop = mix(vec3(.03, .034, .036), vec3(.24, .2, .15), .5 * noise4(q * 9. + cell * 31.).r);
-    shop = mix(shop, vec3(.1), clamp(bars, 0., 1.) * near);
-    vec3 sign_ = mix(wall * .8, vec3(hash12(cell + 1.), hash12(cell + 2.), hash12(cell + 4.)) * .4, .45);
-    vec3 front = mix(shop, sign_, step(3.35, q.y) * near);
-    front = mix(front, wall * .5, h.y);
-    face = mix(style == 2. ? vec3(.3, .29, .27) * dust : wall, front, h.x);
-    float gm = h.x * (1. - h.y) * (1. - step(3.3, q.y));
-    float fr = .08 + .92 * pow(1. + min(dot(V, N), 0.), 5.);
-    glint = gm * fr * cityMirror(reflect(V, N), vWorldP) + gm * vec3(1., .74, .46) * uNight * .7;
+
+  // --- pavement level -----------------------------------------------------------------
+  if (type > .5 && v < G) {
+    glint = vec3(0.); gm = 0.; gRough = .85; gMetal = 0.; Ng = N;
+    float count = max(floor(L / 5.6 + .5), 1.), M = L / count;
+    float m = clamp(floor(u / M), 0., count - 1.), x = u - m * M;
+    vec2 id = vec2(m + odd * 11. + floor(L), seed);
+    float m1 = hash12(id), m2 = hash12(id + 3.3);
+    vec3 stone = mix(base, mix(vec3(.3, .28, .25), mix(base, trim_, .55), step(.5, r.x)), .55 * step(style, 5.5)) * dust;
+    // Large stone tiles.
+    stone *= 1. - .3 * clamp(stripe(u / 1.2, .012, fw.x / 1.2) + stripe(v / .75, .02, fw.y / .75), 0., 1.) * near;
+    face = stone;
+    float wideOpen = L < 2.4 ? 0. : 1.;
+    vec2 size_ = vec2(M, 50.);
+    if (type == 1.) {
+      // Shop fronts: glass between piers, a door, and a fascia for the sign.
+      float top = min(G - .95, 3.05);
+      vec2 a = vec2(.22, .12), b = vec2(M - .22, top); vec2 q;
+      vec3 h = hole(vec2(u, v), size_, a, b, .22, 0., Vt, Lt, fw, near, q);
+      float o = h.x * wideOpen;
+      vec4 in_ = room(q, vec2(M, top + .3), Vt, m1);
+      // Shelves and goods make shops colourful inside.
+      vec2 gp = vec2(q.x * 7., q.y * 2.6) + in_.a * vec2(5., 0.), g = floor(gp);
+      vec3 goods = mix(in_.rgb, mix(vec3(hash12(g + id + 6.)), vec3(hash12(g + id), hash12(g + id + 4.), hash12(g + id + 8.)), .4) * .55, .5 * step(.45, hash12(id + 7.1)) * step(q.y, 1.9) * step(.35, hash12(vec2(floor(g.x * .25), 1.7) + id)) * near);
+      goods *= mix(1., .45, step(.45, hash12(id + 7.1)) * step(q.y, 1.9) * step(.84, fract(gp.y)) * near);
+      vec3 shop = gbody * .5 + goods * mix(.22, .07, in_.a);
+      float door = abs(x - M * (.3 + .4 * m2));
+      float bars = max(smoothstep(.05, .035, abs(door - .95)), step(door, .95) * smoothstep(.05, .035, abs(q.y - 2.25)));
+      bars = max(bars, max(stripe(q.x / 1.9 + .3, .03, fw.x / 1.9) * step(.95, door), smoothstep(.06, .04, min(min(q.x - a.x, b.x - q.x), min(q.y - a.y, b.y - q.y)))));
+      vec3 metal = m1 > .5 ? vec3(.06) : vec3(.4);
+      shop = mix(shop, metal, bars * near);
+      // A few units are shut behind roller shutters.
+      float shut = step(.88, m2);
+      shop = mix(shop, vec3(.42, .42, .4) * (.7 + .3 * stripe(v / .11, .6, fw.y / .11)), shut);
+      shop = mix(shop, stone * .5, h.y);
+      face = mix(stone, shop, o);
+      float fascia = step(top + .04, v) * step(v, top + .84) * step(.12, x) * step(x, M - .12) * wideOpen;
+      vec3 board = mix(vec3(.05), vec3(hash12(id + 1.), hash12(id + 2.), hash12(id + 4.)), .5) * .45;
+      face = mix(face, board, fascia * .85);
+      gm = o * (1. - h.y) * (1. - bars * near) * (1. - shut);
+      f0 = .06; coat = vec3(1.);
+      glint += gm * goods * vec3(1., .86, .66) * uNight * (.62 - .3 * in_.a) * (.5 + .8 * m2) * step(.12, m1);
+      glint += gm * (goods * .12 + vec3(.05, .042, .03) * (1. - .6 * in_.a)) * uDay;
+      glint += fascia * board * uNight * .45;
+    } else if (type == 2.) {
+      // Lobby: double-height glass between stone columns.
+      vec2 a = vec2(.45, .08), b = vec2(M - .45, G - .7); vec2 q;
+      vec3 h = hole(vec2(u, v), size_, a, b, .6, 0., Vt, Lt, fw, near, q);
+      float o = h.x * wideOpen;
+      vec4 in_ = room(q, vec2(M, G - .4), Vt, r.y);
+      float bars = max(stripe((q.x - a.x) / 1.55, .035, fw.x / 1.55), smoothstep(.05, .035, abs(q.y - 2.6)));
+      vec3 lobby = gbody * .7 + in_.rgb * mix(.24, .1, in_.a);
+      lobby = mix(mix(lobby, vec3(.1), bars * near), stone * .6, h.y);
+      face = mix(stone, lobby * mix(.7, 1., h.z), o);
+      gm = o * (1. - h.y) * (1. - bars * near); f0 = .1;
+      glint += gm * in_.rgb * vec3(1., .78, .5) * uNight * .6;
+    } else if (type == 4.) {
+      // Arcade: deep shade behind a row of arches.
+      vec2 a = vec2(.55, 0.), b = vec2(M - .55, G - .35); vec2 q;
+      vec3 h = hole(vec2(u, v), size_, a, b, 1.6, 0., Vt, Lt, fw, near, q);
+      float w = min(.5 * M - .55, G - 1.6), point = look == 10. ? 1. : 0.;
+      float o = arch(vec2(x, v), .5 * M, w, G - .55 - w * 1.05, point, max(px, .01)) * wideOpen;
+      float back = arch(vec2(q.x, q.y), .5 * M, w, G - .55 - w * 1.05, point, .02);
+      vec3 deep = mix(stone * .55, vec3(.05, .045, .04), step(abs(q.x - .5 * M), 1.) * step(q.y, 2.5));
+      face = mix(mix(base * dust, stone, .4), mix(wall * .7, deep * mix(.45, .9, h.z), back), o);
+      glint += o * back * vec3(1., .7, .4) * uNight * .2 * exp(-.45 * length(vec2(q.x - .5 * M, q.y - G + 1.)));
+    } else if (type == 3.) {
+      // Car park and service side: louvres, a ramp door, a steel door.
+      float ramp = step(abs(x - .5 * M), 2.1) * step(v, 2.9) * step(abs(m - floor(count * r.x)), .5);
+      vec3 slats = vec3(.3, .3, .29) * (.45 + .55 * stripe(v / .16, .6, fw.y / .16));
+      face = mix(face, slats, step(1.1, v) * step(v, G - .8) * step(.35, x) * step(x, M - .35) * step(m1, .7));
+      face = mix(face, mix(vec3(.03, .028, .026) * (1. + 2. * smoothstep(1.4, 0., v)), vec3(.4) * (.7 + .3 * stripe(v / .3, .8, fw.y / .3)), step(.4, m1)), ramp);
+    } else if (wideOpen > .5) {
+      // Plain side: high vents and now and then a door.
+      float vent = step(2.5, v) * step(v, 3.2) * step(abs(x - .5 * M), .7);
+      face = mix(face, vec3(.09), vent * (.5 + .5 * stripe(v / .12, .5, fw.y / .12)) * step(.3, m1));
+      face = mix(face, vec3(.12, .11, .1), step(abs(x - .5 * M), .55) * step(v, 2.2) * step(.72, m2));
+    }
+    // A string course closes the base.
+    float ledge = smoothstep(G - .22 - fw.y, G - .22 + fw.y, v);
+    face = mix(face, mix(base, trim_, .3) * dust, ledge); gm *= 1. - ledge; glint *= 1. - ledge;
+  } else if (look == 14. && v < 5.2 && n > .5) {
+    // Roller doors and loading bays of warehouses, one in two or three bays.
+    float door = step(.52, he), hh = min(4.6, H * .7), x = p.x - c * B - .5 * B;
+    float o = door * step(abs(x), 2.1) * step(v, hh);
+    vec3 shutter = mix(vec3(.5, .5, .48), trim_, step(3., scheme) * .8) * (.72 + .28 * stripe(v / .14, .6, fw.y / .14));
+    shutter = mix(shutter, vec3(.03), step(.86, he) * step(v, hh * .75));
+    face = mix(face, shutter * dust, o);
+    face = mix(face, vec3(.12), door * max(step(abs(abs(x) - 2.15), .06) * step(v, hh), step(abs(x), 2.2) * step(abs(v - hh), .08)));
+    float man = (1. - door) * step(abs(x - 1.), .5) * step(v, 2.15);
+    face = mix(face, vec3(.16, .2, .24), man);
   }
   // Streaks below ledges, splash marks at the base, sky light fading in canyons.
-  face *= 1. - .28 * smoothstep(2.2, 0., v) * (.4 + .6 * g2.b);
-  face *= mix(.84, 1., smoothstep(0., 20., v));
-  face *= 1. - .14 * smoothstep(.55, .95, g2.r) * smoothstep(H - 9., H, v);
+  face *= 1. - .25 * smoothstep(1.6, 0., v) * (.3 + .7 * g2.b);
+  face *= mix(.86, 1., smoothstep(0., 20., v));
+  if (look != 3. && look != 5.) face *= 1. - .16 * smoothstep(.55, .95, g2.r) * smoothstep(H - 9., H, v);
   base = face;
-  gGlow += glint;
 }
+if (gm > .01) {
+  float fr = f0 + (1. - f0) * pow(1. + min(dot(V, Ng), 0.), 5.);
+  vec3 seen = cityMirror(reflect(V, Ng), vWorldP);
+  glint += gm * fr * coat * mix(vec3(dot(seen, vec3(.3, .5, .2))), seen, .7);
+}
+gGlow += glint;
 diffuseColor.rgb = base;
 `;
 
 const varyings = `
-varying vec4 vWall; varying vec4 vColorB; varying vec3 vWorldP; varying vec3 vNormalW;`;
+varying vec4 vWall; varying vec4 vColorB; varying vec4 vLook; varying vec4 vFit; varying vec3 vWorldP; varying vec3 vNormalW;`;
+const fragmentHead = `uniform float uFitRange;${varyings}${mirror}${parts}`;
+
+/** Within this many metres balconies and other details are real geometry. */
+export const fitRange = { value: 200 };
 
 export function buildingMaterial(side: THREE.Side = THREE.FrontSide) {
   return patch(
     new THREE.MeshStandardMaterial({ envMapIntensity: 0.6, side }),
     `dubai-building-${side}`,
     {
-      vertexHead: `attribute vec4 aWall; attribute vec4 aColor;${varyings}`,
-      vertexMain: `vWall = aWall; vColorB = aColor;
+      vertexHead: `attribute vec4 aWall; attribute vec4 aColor; attribute vec4 aLook; attribute vec4 aFit;${varyings}`,
+      vertexMain: `vWall = aWall; vColorB = aColor; vLook = aLook; vFit = aFit;
 vNormalW = mat3(modelMatrix) * objectNormal;
 vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
-      fragmentHead: `${varyings}${mirror}${holes}`,
+      fragmentHead,
+      uniforms: { uFitRange: fitRange },
       color: facadeFragment,
+    },
+  );
+}
+
+const far = Array.from({ length: 16 }, (_, style) => {
+  const look = lookOf(0, style);
+  const { bay, storey } = gridOf(look, style, 128);
+  return `vec3(${[look, bay, storey].map((v) => v.toFixed(2)).join(", ")})`;
+});
+
+/** Balcony rails: thin sheets of glass, or steel bars where the red channel is dark. */
+export function railMaterial() {
+  return patch(
+    new THREE.MeshStandardMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      envMapIntensity: 0.4,
+    }),
+    "dubai-rail",
+    {
+      vertexHead: `attribute vec4 aWall; attribute vec4 aColor; varying vec3 vWorldP; varying vec3 vNormalW; varying vec3 vRail;`,
+      vertexMain: `vRail = vec3(aWall.xy, aColor.r); vNormalW = mat3(modelMatrix) * objectNormal;
+vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
+      fragmentHead: `varying vec3 vWorldP; varying vec3 vNormalW; varying vec3 vRail;${mirror}`,
+      color: /* glsl */ `
+vec3 V = normalize(vWorldP - cameraPosition), N = normalize(vNormalW);
+if (dot(V, N) > 0.) N = -N;
+float fr = .07 + .93 * pow(1. + min(dot(V, N), 0.), 5.);
+gRough = .4;
+vec2 fw = fwidth(vRail.xy);
+if (vRail.z > .5) {
+  gGlow = fr * cityMirror(reflect(V, N), vWorldP);
+  diffuseColor = vec4(.1, .15, .15, .3 + .6 * fr);
+} else {
+  // Steel uprights; blending turns them into a grey veil further away.
+  float bar = max(stripe(vRail.x / .13, .16, fw.x / .13), stripe(vRail.y - .06, .04, fw.y));
+  diffuseColor = vec4(.06, .063, .066, bar);
+}`,
     },
   );
 }
@@ -413,7 +657,8 @@ export function skylineMaterial() {
       vertexHead: `
 attribute vec4 aBox;   // x, z, half width, half depth
 attribute vec4 aLift;  // base, top, angle, ground
-attribute vec4 aColor;${varyings}`,
+attribute vec4 aColor;
+const vec3 FAR[16] = vec3[16](${far.join(", ")});${varyings}`,
       vertexNormal: `
 float ca = cos(aLift.z), sa = sin(aLift.z);
 objectNormal = vec3(normal.x * ca - normal.z * sa, normal.y, normal.x * sa + normal.z * ca);`,
@@ -421,13 +666,21 @@ objectNormal = vec3(normal.x * ca - normal.z * sa, normal.y, normal.x * sa + nor
 vec2 q = position.xz * aBox.zw;
 float y = aLift.w + mix(aLift.x - 1.5, aLift.y, position.y);
 transformed = vec3(aBox.x + q.x * ca - q.y * sa, y, aBox.y + q.x * sa + q.y * ca);
+float side = abs(normal.x) > .5 ? aBox.w * 2. : aBox.z * 2.;
 float alongWall = abs(normal.x) > .5 ? q.y * -normal.x : q.x * normal.z;
-vWall = vec4(normal.y > .5 ? q : vec2(alongWall + 40., y - aLift.w), aLift.y, floor(fract(aBox.x * .37 + aBox.y * .71) * 255.));
+vWall = vec4(normal.y > .5 ? q : vec2(alongWall + side * .5, y - aLift.w), aLift.y, floor(fract(aBox.x * .37 + aBox.y * .71) * 255.));
 vColorB = aColor;
+// Look, bay, storey and balcony rail typical for each material family.
+int family = int(aColor.a * 255. + .5);
+vec3 way = FAR[min(family, 15)];
+float wide = side / max(floor(side / way.y + .5), 1.), tall = aLift.y / max(floor(aLift.y / way.z + .5), 1.);
+vLook = vec4(way.x, 2. + 16., 0., 0.) / 255.;
+vFit = vec4(side * 50. + 2., wide * 1000., min(tall * 1000., 65000.), 0.) / 65535.;
 if (normal.y > .5) vColorB.a += 128. / 255.;
 vNormalW = objectNormal;
 vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
-      fragmentHead: `${varyings}${mirror}${holes}`,
+      fragmentHead,
+      uniforms: { uFitRange: fitRange },
       color: facadeFragment,
     },
   );

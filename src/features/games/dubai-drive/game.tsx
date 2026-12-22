@@ -121,170 +121,172 @@ export function DubaiDrive() {
   }
 
   return (
-    <PlayPanel
-      toolbar={
-        <>
-          <PlaceSearch
-            onPick={(p) => {
-              setPlace("");
-              const altitude = p.kind === 10 ? 900 : 170;
-              flyTo({
-                x: p.x,
-                z: p.z + altitude * 1.3,
-                altitude,
-                heading: 0,
-                pitch: -36,
-              });
-            }}
-          />
-          <div className="game-setting">
-            <label htmlFor="dubai-place">Landmark</label>
-            <Select
-              value={place}
-              onValueChange={(id) => {
-                const target = landmarks.find((l) => l.id === id);
-                if (!target) return;
-                setPlace(id);
-                flyTo(viewOf(target));
-              }}
-            >
-              <SelectTrigger id="dubai-place">
-                <SelectValue placeholder="Choose a landmark" />
-              </SelectTrigger>
-              <SelectContent>
-                {landmarks.map((l) => (
-                  <SelectItem key={l.id} value={l.id}>
-                    {l.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="game-setting">
-            <label htmlFor="dubai-time">Time of day</label>
-            <Select
-              value={time}
-              onValueChange={(value) => {
-                setTime(value as TimeOfDay);
-                wanted.current.time = value as TimeOfDay;
-                world.current?.setTime(value as TimeOfDay);
-              }}
-            >
-              <SelectTrigger id="dubai-time">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="day">Day</SelectItem>
-                <SelectItem value="sunset">Sunset</SelectItem>
-                <SelectItem value="night">Night</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="dubai-toggle">
-            <label htmlFor="dubai-labels">Place names</label>
-            <Switch
-              id="dubai-labels"
-              checked={labels}
-              onCheckedChange={(on) => {
-                setLabels(on);
-                wanted.current.labels = on;
-                world.current?.setLabels(on);
-              }}
-            />
-          </div>
-        </>
-      }
-      details={
-        <>
-          {index && (
-            <OverviewMap
-              index={index}
-              pose={status?.pose ?? null}
-              onPick={(x, z) => {
+    <>
+      <PlayPanel
+        collapsible
+        toolbar={
+          <>
+            <PlaceSearch
+              onPick={(p) => {
                 setPlace("");
-                const current = world.current?.controls.pose;
+                const altitude = p.kind === 10 ? 900 : 170;
                 flyTo({
-                  x,
-                  z,
-                  altitude: Math.min(
-                    Math.max(current?.altitude ?? 400, 150),
-                    4000,
-                  ),
-                  heading: current?.heading ?? 0,
-                  pitch: Math.min(current?.pitch ?? -20, -12),
+                  x: p.x,
+                  z: p.z + altitude * 1.3,
+                  altitude,
+                  heading: 0,
+                  pitch: -36,
                 });
               }}
             />
-          )}
-          {status && (
-            <a
-              className="dubai-compare"
-              href={`https://www.google.com/maps/@${status.lat.toFixed(6)},${status.lon.toFixed(6)},${Math.max(Math.round(status.pose.altitude * 2), 200)}m/data=!3m1!1e3`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <ExternalLink size={15} /> Compare on Google Maps
-            </a>
-          )}
-          <p className="sidebar-hint">
-            Drag to look. WASD or arrow keys to fly, E and Q for up and down,
-            Shift to go faster, scroll to zoom.
-          </p>
-        </>
-      }
-    >
-      <div className="play-area dubai-play-area">
-        <div className="dubai-surface">
-          <canvas
-            ref={canvas}
-            tabIndex={0}
-            className="dubai-canvas"
-            aria-label="3D map of Dubai. Use WASD or arrow keys to fly, E and Q to change height, and drag to look around."
-          />
-          <canvas ref={overlay} className="dubai-labels" />
-          <div className="dubai-hud" role="status">
-            {error ? (
-              <strong>{error}</strong>
-            ) : ready && status ? (
-              <>
-                <strong>{status.street || status.district}</strong>
-                <span>
-                  {status.street && status.district
-                    ? `${status.district} · `
-                    : ""}
-                  {altitudeText(status.pose.altitude)}
-                </span>
-              </>
-            ) : (
-              <strong>Building Dubai…</strong>
+            <div className="game-setting">
+              <label htmlFor="dubai-place">Landmark</label>
+              <Select
+                value={place}
+                onValueChange={(id) => {
+                  const target = landmarks.find((l) => l.id === id);
+                  if (!target) return;
+                  setPlace(id);
+                  flyTo(viewOf(target));
+                }}
+              >
+                <SelectTrigger id="dubai-place">
+                  <SelectValue placeholder="Choose a landmark" />
+                </SelectTrigger>
+                <SelectContent>
+                  {landmarks.map((l) => (
+                    <SelectItem key={l.id} value={l.id}>
+                      {l.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="game-setting">
+              <label htmlFor="dubai-time">Time of day</label>
+              <Select
+                value={time}
+                onValueChange={(value) => {
+                  setTime(value as TimeOfDay);
+                  wanted.current.time = value as TimeOfDay;
+                  world.current?.setTime(value as TimeOfDay);
+                }}
+              >
+                <SelectTrigger id="dubai-time">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="day">Day</SelectItem>
+                  <SelectItem value="sunset">Sunset</SelectItem>
+                  <SelectItem value="night">Night</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="dubai-toggle">
+              <label htmlFor="dubai-labels">Place names</label>
+              <Switch
+                id="dubai-labels"
+                checked={labels}
+                onCheckedChange={(on) => {
+                  setLabels(on);
+                  wanted.current.labels = on;
+                  world.current?.setLabels(on);
+                }}
+              />
+            </div>
+          </>
+        }
+        details={
+          <>
+            {index && (
+              <OverviewMap
+                index={index}
+                pose={status?.pose ?? null}
+                onPick={(x, z) => {
+                  setPlace("");
+                  const current = world.current?.controls.pose;
+                  flyTo({
+                    x,
+                    z,
+                    altitude: Math.min(
+                      Math.max(current?.altitude ?? 400, 150),
+                      4000,
+                    ),
+                    heading: current?.heading ?? 0,
+                    pitch: Math.min(current?.pitch ?? -20, -12),
+                  });
+                }}
+              />
             )}
+            {status && (
+              <a
+                className="dubai-compare"
+                href={`https://www.google.com/maps/@${status.lat.toFixed(6)},${status.lon.toFixed(6)},${Math.max(Math.round(status.pose.altitude * 2), 200)}m/data=!3m1!1e3`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <ExternalLink size={15} /> Compare on Google Maps
+              </a>
+            )}
+            <p className="sidebar-hint">
+              Drag to look. WASD or arrow keys to fly, E and Q for up and down,
+              Shift to go faster, scroll to zoom.
+            </p>
+          </>
+        }
+      >
+        <div className="play-area dubai-play-area">
+          <div className="dubai-surface">
+            <canvas
+              ref={canvas}
+              tabIndex={0}
+              className="dubai-canvas"
+              aria-label="3D map of Dubai. Use WASD or arrow keys to fly, E and Q to change height, and drag to look around."
+            />
+            <canvas ref={overlay} className="dubai-labels" />
+            <div className="dubai-hud" role="status">
+              {error ? (
+                <strong>{error}</strong>
+              ) : ready && status ? (
+                <>
+                  <strong>{status.street || status.district}</strong>
+                  <span>
+                    {status.street && status.district
+                      ? `${status.district} · `
+                      : ""}
+                    {altitudeText(status.pose.altitude)}
+                  </span>
+                </>
+              ) : (
+                <strong>Building Dubai…</strong>
+              )}
+            </div>
+            {status && (
+              <span
+                className="dubai-compass"
+                role="img"
+                aria-label={`Facing ${Math.round(status.pose.heading)} degrees`}
+                style={{ rotate: `${-status.pose.heading}deg` }}
+              >
+                N
+              </span>
+            )}
+            <TouchControls world={world} />
           </div>
-          {status && (
-            <span
-              className="dubai-compass"
-              role="img"
-              aria-label={`Facing ${Math.round(status.pose.heading)} degrees`}
-              style={{ rotate: `${-status.pose.heading}deg` }}
-            >
-              N
-            </span>
-          )}
-          <TouchControls world={world} />
-          <p className="dubai-credit">
-            ©{" "}
-            <a
-              href="https://www.openstreetmap.org/copyright"
-              target="_blank"
-              rel="noreferrer"
-            >
-              OpenStreetMap contributors
-            </a>
-            , Overture Maps, Microsoft. Contains modified Copernicus Sentinel
-            data 2026.
-          </p>
         </div>
-      </div>
-    </PlayPanel>
+      </PlayPanel>
+      <p className="dubai-credit">
+        Map data ©{" "}
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noreferrer"
+        >
+          OpenStreetMap contributors
+        </a>
+        , Overture Maps, Microsoft and modified Copernicus Sentinel data 2026.
+      </p>
+    </>
   );
 }
 

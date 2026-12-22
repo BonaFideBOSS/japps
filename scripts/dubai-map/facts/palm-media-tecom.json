@@ -1,0 +1,1757 @@
+{
+  "area": "Palm Jumeirah, Media City, Internet City, Barsha Heights, The Greens, The Views and Emirates Hills",
+  "buildings": [
+    {
+      "id": "85ff24b6",
+      "name": "Al Habool, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "0120f211",
+      "name": "Al Das, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "4d53a47c",
+      "name": "Al Msalli, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "90a04839",
+      "name": "Al Anbara, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "01662cd4",
+      "name": "Al Sarrood, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "df4da628",
+      "name": "Al Hallawi, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "17b7306e",
+      "name": "Al Nabat, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "0980d241",
+      "name": "Al Haseer, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "737fd0d0",
+      "name": "Al Tamr, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "b3451ee6",
+      "name": "Palm Terrace, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "37dbb75f",
+      "name": "Al Hatimi, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "6cc6adf8",
+      "name": "Al Shahla, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "8c32c34e",
+      "name": "Abu Keibal, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "a4fc8735",
+      "name": "Jash Hamad, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "97267b5d",
+      "name": "Jash Falqa, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "e43e62b7",
+      "name": "Al Sultana, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "667447d7",
+      "name": "Al Dabas, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "29501686",
+      "name": "Al Hamri, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "a325df16",
+      "name": "Al Khushkar, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "6f18d728",
+      "name": "Al Basari, Shoreline Apartments",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a3",
+      "trim": "#f2f0ea",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "3dbb152d",
+      "name": "Golden Mile 1",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d7bd94",
+      "crown": "stepped",
+      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+    },
+    {
+      "id": "0e90e720",
+      "name": "Golden Mile 2",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d7bd94",
+      "crown": "stepped",
+      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+    },
+    {
+      "id": "1a7092d9",
+      "name": "Golden Mile 3",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d7bd94",
+      "crown": "stepped",
+      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+    },
+    {
+      "id": "1668240f",
+      "name": "Golden Mile 4",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d7bd94",
+      "crown": "stepped",
+      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+    },
+    {
+      "id": "6628db8d",
+      "name": "Golden Mile 5",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d7bd94",
+      "crown": "stepped",
+      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+    },
+    {
+      "id": "5271dc53",
+      "name": "Golden Mile 6",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d7bd94",
+      "crown": "stepped",
+      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+    },
+    {
+      "id": "50f8c9d0",
+      "name": "Golden Mile 7",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d7bd94",
+      "crown": "stepped",
+      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+    },
+    {
+      "id": "cf2c1b36",
+      "name": "Golden Mile 8",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d7bd94",
+      "crown": "stepped",
+      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+    },
+    {
+      "id": "8b5fcfaf",
+      "name": "Golden Mile 9",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d7bd94",
+      "crown": "stepped",
+      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+    },
+    {
+      "id": "cb30856b",
+      "name": "Golden Mile 10",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d7bd94",
+      "crown": "stepped",
+      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+    },
+    {
+      "id": "ab580884",
+      "name": "Marina Residences 1, Palm Jumeirah",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e2d3b7",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "51a55920",
+      "name": "Marina Residences 2, Palm Jumeirah",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e2d3b7",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "d198fcc1",
+      "name": "Marina Residences 3, Palm Jumeirah",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e2d3b7",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "06ec34ce",
+      "name": "Marina Residences 4, Palm Jumeirah",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e2d3b7",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "7c9bf8f3",
+      "name": "Marina Residences 5, Palm Jumeirah",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e2d3b7",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "dfe5e3da",
+      "name": "Marina Residences 6, Palm Jumeirah",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e2d3b7",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "99ba17c1",
+      "name": "Aquamarine, Tiara Residences",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e8e6e1",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "e710ed9a",
+      "name": "Diamond, Tiara Residences",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e8e6e1",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "177ebe65",
+      "name": "Emerald, Tiara Residences",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e8e6e1",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "27b4c53c",
+      "name": "Ruby, Tiara Residences",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e8e6e1",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "70aedaf5",
+      "name": "Sapphire, Tiara Residences",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e8e6e1",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "188b79e8",
+      "name": "Amber, Tiara Residences",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e8e6e1",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "69b17dca",
+      "name": "Tanzanite, Tiara Residences",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e8e6e1",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "f97bc47b",
+      "name": "Caribbean, Oceana",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6decd",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "de447c8b",
+      "name": "Atlantic, Oceana",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6decd",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "2d8b9ef3",
+      "name": "Aegean, Oceana",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6decd",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "9576d021",
+      "name": "Adriatic, Oceana",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6decd",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "aa5b8796",
+      "name": "Pacific, Oceana",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6decd",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "6833da55",
+      "name": "Southern, Oceana",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6decd",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "10e8422b",
+      "name": "Baltic, Oceana",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6decd",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "e9174663",
+      "name": "Fairmont The Palm",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc9a8",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "2512d8e5",
+      "name": "Fairmont North Residence",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc9a8",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "3c93cb18",
+      "name": "Fairmont South Residence",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc9a8",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "cfddac3c",
+      "name": "Palm Views East",
+      "floors": 5,
+      "height": 19,
+      "style": "apartment",
+      "source": "five storeys (Bayut, Metropolitan); metres from the floors"
+    },
+    {
+      "id": "44130785",
+      "name": "Palm Views West",
+      "floors": 5,
+      "height": 19,
+      "style": "apartment",
+      "source": "five storeys (Bayut, Metropolitan); metres from the floors"
+    },
+    {
+      "id": "e8649860",
+      "name": "Hilton Dubai Palm Jumeirah",
+      "floors": 14,
+      "height": 59,
+      "source": "skyscrapercenter.com (CTBUH)"
+    },
+    {
+      "id": "53842fd9",
+      "name": "Marriott Resort Palm Jumeirah",
+      "floors": 14,
+      "height": 56,
+      "source": "skyscrapercenter.com (CTBUH) for the floors; height estimated from the Hilton of the same block"
+    },
+    {
+      "id": "c4ab1b68",
+      "name": "NH Collection Dubai The Palm (Seven Palm)",
+      "floors": 14,
+      "height": 51,
+      "style": "apartment",
+      "source": "two 14-storey towers joined at the top (developer's brochure)"
+    },
+    {
+      "id": "f5ab8a22",
+      "name": "FIVE Palm Jumeirah",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e2e2df",
+      "glass": "black",
+      "sign": "FIVE",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "0e7ab09d",
+      "name": "One at Palm Jumeirah",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e4e2dd",
+      "glass": "black",
+      "crown": "stepped",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "a25771d1",
+      "name": "The Palm Tower",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "6ea62a00",
+      "name": "Raffles The Palm Dubai",
+      "style": "apartment",
+      "look": "arcade",
+      "wall": "#e8dcc3",
+      "trim": "#f2f0ea",
+      "crown": "dome",
+      "source": "17th-century European palace style, domes and columns, seven room floors (Forbes Travel Guide, The Week)"
+    },
+    {
+      "id": "392125bd",
+      "name": "Kempinski Hotel & Residences Palm Jumeirah",
+      "style": "apartment",
+      "look": "arcade",
+      "wall": "#e6dac2",
+      "trim": "#f2f0ea",
+      "source": "eight floors (meetings-conventions.com); appearance recalled from photographs"
+    },
+    {
+      "id": "88e65c9e",
+      "name": "Jumeirah Zabeel Saray",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a0",
+      "trim": "#f2f0ea",
+      "crown": "dome",
+      "source": "Ottoman-palace design; appearance recalled from photographs"
+    },
+    {
+      "id": "935adf10",
+      "name": "Waldorf Astoria Dubai Palm Jumeirah",
+      "style": "apartment",
+      "look": "arcade",
+      "wall": "#ebe4d5",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "52d42920",
+      "name": "Th8 Palm",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#ebe9e4",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "ee8e94ac",
+      "name": "One&Only The Palm",
+      "floors": 3,
+      "height": 12,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#ece5d6",
+      "source": "low buildings among gardens; height estimated; appearance recalled from photographs"
+    },
+    {
+      "id": "891637a9",
+      "name": "One&Only Royal Mirage",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc193",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "737caf02",
+      "name": "One&Only Royal Mirage",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc193",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "47931b6c",
+      "name": "One&Only Royal Mirage",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc193",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "b49ad8a0",
+      "name": "Al Sidir 1, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "981e8e24",
+      "name": "Al Sidir 2, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "0ac459d9",
+      "name": "Al Sidir 3, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "b33dfda4",
+      "name": "Al Sidir 4, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "82746378",
+      "name": "Al Ghaf 1, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "6e448902",
+      "name": "Al Ghaf 2, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "aa236e8c",
+      "name": "Al Ghaf 3, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "2dd7e069",
+      "name": "Al Ghaf 4, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "348ea1c3",
+      "name": "Al Nakheel 1, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "92d494f9",
+      "name": "Al Nakheel 2, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "666e4e47",
+      "name": "Al Nakheel 3, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "1ef5e3a4",
+      "name": "Al Nakheel 4, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "1b8829e0",
+      "name": "Al Jaz 1, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "38b656ce",
+      "name": "Al Jaz 2, The Greens",
+      "height": 19,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National); four to seven storeys (property portals), height estimated"
+    },
+    {
+      "id": "05bafa22",
+      "name": "Al Samar 1, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "dd913cf8",
+      "name": "Al Samar 2, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "aaa12e47",
+      "name": "Al Samar 3, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "d93bb5ad",
+      "name": "Al Samar 4, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "32fc731b",
+      "name": "Al Dhafrah 1, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "02522027",
+      "name": "Al Dhafrah 2, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "2af2f984",
+      "name": "Al Dhafrah 3, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "c9373859",
+      "name": "Al Dhafrah 4, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "0f51b7c4",
+      "name": "Al Thayyal 1, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "d5baa54a",
+      "name": "Al Thayyal 2, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "2ee93eb8",
+      "name": "Al Thayyal 3, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "b0188628",
+      "name": "Al Thayyal 4, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "f866636a",
+      "name": "Al Ghozlan 1, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "a4edf3f5",
+      "name": "Al Ghozlan 2, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "6be8383e",
+      "name": "Al Ghozlan 3, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "d44644e6",
+      "name": "Al Ghozlan 4, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "3ecacbe0",
+      "name": "Al Arta 1, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "3389fb7c",
+      "name": "Al Arta 2, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "45b8c523",
+      "name": "Al Arta 3, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "7bcb5667",
+      "name": "Al Arta 4, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dfc48e",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "307bcb1f",
+      "name": "Al Alka 1, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "0861aa98",
+      "name": "Al Alka 2, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "11256f9a",
+      "name": "Al Alka 3, The Greens",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e2cd9f",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "low blocks in ochre or yellow with arabesque detail (The National)"
+    },
+    {
+      "id": "a542ab21",
+      "name": "Golf Tower 1, The Views",
+      "floors": 26,
+      "height": 90,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfcdab",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "Bayut; metres from the floors; appearance recalled from photographs"
+    },
+    {
+      "id": "8568191a",
+      "name": "Golf Tower 2, The Views",
+      "floors": 26,
+      "height": 90,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfcdab",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "Bayut; metres from the floors; appearance recalled from photographs"
+    },
+    {
+      "id": "23f0884d",
+      "name": "The Links West, The Views",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfcdab",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "13638fa8",
+      "name": "The Links East, The Views",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfcdab",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "31813632",
+      "name": "The Fairways West, The Views",
+      "floors": 35,
+      "height": 121,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfcdab",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "Bayut; metres from the floors; appearance recalled from photographs"
+    },
+    {
+      "id": "d5d389f4",
+      "name": "The Fairways North, The Views",
+      "floors": 30,
+      "height": 104,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfcdab",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "Bayut; metres from the floors; appearance recalled from photographs"
+    },
+    {
+      "id": "01ac3e33",
+      "name": "The Fairways East, The Views",
+      "floors": 26,
+      "height": 90,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfcdab",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "Bayut; metres from the floors; appearance recalled from photographs"
+    },
+    {
+      "id": "5d4e9e84",
+      "name": "Mosela, The Views",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfcdab",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "7741f4bc",
+      "name": "Tanaro, The Views",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfcdab",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "a005e8f5",
+      "name": "Panorama at The Views, The Views",
+      "floors": 14,
+      "height": 50,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfcdab",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "source": "Bayut; metres from the floors; appearance recalled from photographs"
+    },
+    {
+      "id": "d1e7cf16",
+      "name": "Canal Villas, The Views",
+      "floors": 3,
+      "height": 11,
+      "style": "villa",
+      "source": "a row of townhouses; height estimated"
+    },
+    {
+      "id": "3896b97e",
+      "name": "Villa, The Lakes",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "a8897ca0",
+      "name": "Villa, The Lakes",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "81e42445",
+      "name": "Villa, The Lakes",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "2b32718a",
+      "name": "Villa, The Lakes",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "6857b3cc",
+      "name": "Villa, The Lakes",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "87e383a3",
+      "name": "Villa, The Lakes",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "8f32466f",
+      "name": "Villa, The Lakes",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "87b94321",
+      "name": "Villa, The Lakes",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "e0fbf23f",
+      "name": "Villa, The Lakes",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "eae45b90",
+      "name": "Villa, The Lakes",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "426cd306",
+      "name": "Villa, The Lakes",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "02448344",
+      "name": "House, Emirates Living",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "5c972487",
+      "name": "House, Emirates Living",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "812df528",
+      "name": "House, Emirates Living",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "b9b88241",
+      "name": "House, Emirates Living",
+      "floors": 2,
+      "height": 8,
+      "style": "villa",
+      "source": "a district of two-storey houses, general knowledge; height estimated"
+    },
+    {
+      "id": "82b8a933",
+      "name": "Villa, Emirates Hills",
+      "height": 10,
+      "style": "villa",
+      "source": "a large villa; height estimated"
+    },
+    {
+      "id": "2091b2c9",
+      "name": "Villa, Emirates Hills",
+      "height": 10,
+      "style": "villa",
+      "source": "a large villa; height estimated"
+    },
+    {
+      "id": "0f654919",
+      "name": "Villa, Emirates Hills",
+      "height": 10,
+      "style": "villa",
+      "source": "a large villa; height estimated"
+    },
+    {
+      "id": "91e603d6",
+      "name": "CNN Building",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "5ee49e99",
+      "name": "Thomson Reuters Building",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "f312b2da",
+      "name": "MBC Building",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "504c50b5",
+      "name": "DIC Building 1",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "8049041a",
+      "name": "DIC Building 2",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "11115b79",
+      "name": "DIC Building 3 (Dell)",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "c8f18f41",
+      "name": "DIC Building 4",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "22a8c867",
+      "name": "DIC Building 5 (IBM)",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "d9433f4f",
+      "name": "DIC Building 6 (Oracle)",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "5fc43f96",
+      "name": "DIC Building 8",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "e4a4d251",
+      "name": "DIC Building 9 (Canon)",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "486b97e2",
+      "name": "DIC Building 10",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "1d839d52",
+      "name": "DIC Building 11 (3M)",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "a23ce5c2",
+      "name": "DIC Building 12",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "d061b788",
+      "name": "DIC Building 13 (HP)",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "080ab6e4",
+      "name": "DIC Building 14",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "office building; appearance recalled from photographs"
+    },
+    {
+      "id": "b862fe93",
+      "name": "DIC Buildings 15-17",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "large glazed fronts (Cushman & Wakefield)"
+    },
+    {
+      "id": "2ca9dadd",
+      "name": "Zee Tower",
+      "floors": 5,
+      "height": 20,
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "five floors (Bayut)"
+    },
+    {
+      "id": "145186bd",
+      "name": "Media One Tower",
+      "sign": "MEDIA ONE",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "bbfecf2e",
+      "name": "Block 2A, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "06324cd2",
+      "name": "Block 2B, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "227476d9",
+      "name": "Block 3, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "3ea13a38",
+      "name": "Block 4, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "ba057c42",
+      "name": "Block 5, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "ef2ff067",
+      "name": "Block 6, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "00cc6e2f",
+      "name": "Block 7, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "d87193d9",
+      "name": "Block 8, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "17a90b61",
+      "name": "Block 11, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "9364b025",
+      "name": "Block 12, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "13a795b1",
+      "name": "Block 13, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "ca1884b8",
+      "name": "Block 14, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "4104482e",
+      "name": "Block 15, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "0c6c1a3e",
+      "name": "Block 16, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "da62b38c",
+      "name": "Block 17, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "f41aeada",
+      "name": "Block 19, Dubai Knowledge Park",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#dcc8a2",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "528f7d4e",
+      "name": "American University in Dubai, campus",
+      "style": "civic",
+      "look": "arcade",
+      "wall": "#ebe4d4",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "c673e861",
+      "name": "American University in Dubai, business building",
+      "style": "civic",
+      "look": "arcade",
+      "wall": "#ebe4d4",
+      "trim": "#f2f0ea",
+      "source": "appearance recalled from photographs"
+    },
+    {
+      "id": "034533e0",
+      "name": "Dubai Internet City metro station",
+      "height": 15,
+      "style": "gold",
+      "source": "elevated station with the golden shell of the Red Line; height estimated"
+    },
+    {
+      "id": "fcf7be80",
+      "name": "DEWA substation",
+      "height": 10,
+      "style": "industrial",
+      "source": "an electricity substation; height estimated"
+    },
+    {
+      "id": "f80206ef",
+      "name": "Business Central Towers",
+      "floors": 53,
+      "height": 265,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "spire",
+      "podium": 6,
+      "source": "twin 265 m glass towers modelled on the Chrysler Building over a six-level podium (Wikipedia, asgcgroup.com)"
+    },
+    {
+      "name": "Business Central Tower B",
+      "add": true,
+      "lat": 25.1006,
+      "lon": 55.16961,
+      "width": 32,
+      "depth": 30,
+      "angle": 47,
+      "floors": 53,
+      "height": 265,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "spire",
+      "source": "twin 265 m glass towers modelled on the Chrysler Building over a six-level podium (Wikipedia, asgcgroup.com); missing from the map, placed opposite Tower A on the shared podium"
+    },
+    {
+      "id": "b8a1936b",
+      "name": "The One Tower",
+      "floors": 51,
+      "height": 207,
+      "source": "Bayut"
+    },
+    {
+      "id": "8e401123",
+      "name": "i-Rise Tower",
+      "floors": 37,
+      "height": 136,
+      "source": "Cushman & Wakefield"
+    },
+    {
+      "id": "1307bfc6",
+      "name": "Tameem House",
+      "height": 145,
+      "source": "Cushman & Wakefield"
+    },
+    {
+      "id": "70a57964",
+      "name": "Smart Heights",
+      "floors": 26,
+      "height": 123,
+      "source": "Cushman & Wakefield"
+    },
+    {
+      "id": "2a1fdb1a",
+      "name": "DAMAC Executive Heights",
+      "floors": 24,
+      "height": 102,
+      "source": "24 floors of offices (Bayut)"
+    },
+    {
+      "id": "5209222a",
+      "name": "Icon Tower",
+      "floors": 15,
+      "height": 60,
+      "source": "15 floors of offices (Bayut)"
+    },
+    {
+      "id": "78a6f01b",
+      "name": "API Barsha Heights",
+      "floors": 27,
+      "height": 100,
+      "style": "apartment",
+      "source": "Bayut"
+    },
+    {
+      "id": "e50e1788",
+      "name": "Two Towers",
+      "floors": 25,
+      "height": 106,
+      "style": "apartment",
+      "source": "two residential towers of 25 storeys (Bayut)"
+    }
+  ]
+}

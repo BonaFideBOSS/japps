@@ -1,0 +1,181 @@
+"""Packs the road pieces and far-view street parts of stages 6 and 7 for tiles.py."""
+import collections
+import pickle
+
+import numpy as np
+
+from common import *
+
+TOP = Y0 + NY * BLOCK
+
+
+def split(p, size):
+    """Cut a polyline where it crosses the tile grid."""
+    out, cur = [], [p[0]]
+    for a, b in zip(p[:-1], p[1:]):
+        ts = set()
+        for ax, off, sg in ((0, X0, 1), (1, TOP, -1)):
+            u, v = (a[ax] - off) * sg / size, (b[ax] - off) * sg / size
+            lo, hi = sorted((u, v))
+            for m in range(int(np.floor(lo)) + 1, int(np.floor(hi)) + 1):
+                ts.add((m - u) / (v - u))
+        for s in sorted(ts):
+            if 1e-6 < s < 1 - 1e-6:
+                q = a + (b - a) * s
+                q[3] = min(a[3], b[3]) if a[3] != b[3] else a[3]
+                cur.append(q)
+                out.append(np.array(cur))
+                cur = [q]
+        cur.append(b)
+    out.append(np.array(cur))
+    return out
+
+
+def thin(p, slack=0.5):
+    """Indices of the inner points that a line needs to stay within `slack` metres."""
+    keep, last = [], 0
+    for k in range(1, len(p) - 1):
+        u, v, q = p[last], p[k + 1], p[last + 1:k + 1]
+        n = v - u
+        t = ((q - u) @ n / (n @ n + 1e-9)).clip(0, 1)
+        if np.linalg.norm(q - u - t[:, None] * n, axis=1).max() > slack:
+            keep.append(k)
+            last = k
+    return np.array(keep, int) - 1
+
+
+def delta(chunks, dtype="<i2"):
+    if not chunks:
+        return np.zeros(0, dtype)
+    return np.vstack([np.vstack([c[:1], np.diff(c, axis=0)]) for c in chunks]).clip(-32768, 32767).astype(dtype).ravel()
+
+
+class Streets:
+    """Finds where the ramps and railings of raised footpaths would block a street."""
+
+    def __init__(self, pts, start, kind, width):
+        piece = np.repeat(np.arange(len(kind)), np.diff(start))
+        a = np.flatnonzero((piece[:-1] == piece[1:]) & (kind[piece[:-1]] <= 7))
+        self.a, self.d = pts[a, :3], pts[a + 1, :3] - pts[a, :3]
+        self.half = width[piece[a]].max(1) / 2 + 0.3
+        self.tree = shapely.STRtree(shapely.linestrings(np.stack([self.a[:, :2], pts[a + 1, :2]], 1)))
+
+    def clear(self, line):
+        """The parts of a line (x, y, z, …) that keep off the asphalt or pass well above it."""
+        at = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(line[:, :2], axis=0).T))])
+        s = np.unique(np.concatenate([at, np.arange(0, at[-1], 1.0)]))
+        p = np.column_stack([np.interp(s, at, line[:, c]) for c in range(line.shape[1])])
+        if p.shape[1] > 3:  # flags do not blend
+            p[:, 3] = line[(np.searchsorted(at, s, "right") - 1).clip(0, len(line) - 1), 3]
+        k, r = self.tree.query(shapely.points(p[:, :2]), predicate="dwithin", distance=16)
+        u = p[k, :3] - self.a[r]
+        d = self.d[r]
+        t = ((u[:, :2] * d[:, :2]).sum(1) / ((d[:, :2] ** 2).sum(1) + 1e-9)).clip(0, 1)
+        off = u - d * t[:, None]
+        bad = np.zeros(len(p), bool)
+        bad[k[(np.hypot(off[:, 0], off[:, 1]) < self.half[r]) & (np.abs(off[:, 2]) < 3.6)]] = True
+        if not bad.any():
+            return [line]
+        own = np.isin(s, at)
+        out = []
+        for g in np.split(np.arange(len(p)), np.flatnonzero(np.diff(bad)) + 1):
+            if not bad[g[0]] and s[g[-1]] - s[g[0]] > 1.5:
+                g = g[own[g] | (g == g[0]) | (g == g[-1])]
+                out.append(p[g])
+        return out
+
+
+def collect(want=None, green=None):
+    """Arrays of every tile (or only those in `want`), and the road names they refer to.
+    `green` tells how planted the surroundings of each road are."""
+    R = np.load(CACHE / "street.npz")
+    M = np.load(CACHE / "roads2.npz")
+    pts, start = R["pts"], R["start"]
+    kind, flag, width, phase, lanes, extra, name = (R[k] for k in ("kind", "flag", "width", "phase", "lanes", "extra", "name"))
+    road = R["road"]
+    far = pickle.load(open(CACHE / "street_tiles.pkl", "rb"))
+    streets = Streets(pts, start, kind, width)
+    d = collections.defaultdict(lambda: collections.defaultdict(list))
+    border = dubai().buffer(120)
+    shapely.prepare(border)
+
+    def emit(t, q, k, f, w0, w1, ph, ln, nm, source):
+        cx, cy = X0 + (t[0] + 0.5) * TILE, TOP - (t[1] + 0.5) * TILE
+        c = np.column_stack([q[:, 0] - cx, cy - q[:, 1], q[:, 2]])
+        coarse = np.round(c * 10)
+        e = d[t]
+        e["r_n"].append(len(q))
+        e["r_xy"].append(coarse[:, :2].astype(np.int32))
+        e["r_z"].append(coarse[:, 2])
+        # Hundredths of a metre, so that curves stay smooth.
+        e["r_xr"].append(np.round((c - coarse / 10) * 100) if k <= 8 or k >= 20 else np.zeros_like(c))
+        e["r_f"].append(q[:, 3])
+        e["r_a"].append((k, f, min(round(w0 * 8), 255), min(round(w1 * 8), 255), round((ph % 9) * 28), ln))
+        e["r_name"].append(nm)
+        e["r_v"].append(0 if green is None else green[source])
+
+    a, b = pts[start[:-1], :2], pts[start[1:] - 1, :2]
+    inside = shapely.contains_xy(border, a) & shapely.contains_xy(border, b)
+    ta = np.column_stack([np.floor((pts[:, 0] - X0) / TILE), np.floor((TOP - pts[:, 1]) / TILE)]).astype(int)
+    lo, hi = np.minimum.reduceat(ta, start[:-1]), np.maximum.reduceat(ta, start[:-1])
+    for i in range(len(kind)):
+        if want is not None and not any(lo[i, 0] <= t[0] <= hi[i, 0] and lo[i, 1] <= t[1] <= hi[i, 1] for t in want):
+            continue
+        p = pts[start[i]:start[i + 1]]
+        if not inside[i]:  # finer pieces make a cleaner cut at the border
+            p = np.vstack([p[:1], *[u + (v - u) * np.linspace(0, 1, max(2, int(np.hypot(*(v - u)[:2]) / 60) + 1))[1:, None]
+                                    for u, v in zip(p[:-1], p[1:])]])
+            keep = np.flatnonzero(shapely.contains_xy(border, p[:, 0], p[:, 1]))
+            if len(keep) < 2:
+                continue
+            p = p[keep[0]:keep[-1] + 1]
+        s, total = 0.0, np.hypot(*np.diff(p[:, :2], axis=0).T).sum() or 1
+        for q in [p] if (lo[i] == hi[i]).all() else split(p, TILE):
+            L = np.hypot(*np.diff(q[:, :2], axis=0).T).sum()
+            w = [width[i, 0] + (width[i, 1] - width[i, 0]) * v / total for v in (s, s + L)]
+            at = s
+            s += L
+            if L < 0.04:
+                continue
+            m = (q[len(q) // 2 - 1, :2] + q[len(q) // 2, :2]) / 2
+            if not inside[i] and not shapely.contains_xy(border, *m):
+                continue
+            t = (int((m[0] - X0) // TILE), int((TOP - m[1]) // TILE))
+            if want is None or t in want:
+                rail = kind[i] >= 20
+                ramp = 10 <= kind[i] <= 12 and np.abs(p[:, 2]).max() > 0.02
+                for v in streets.clear(q) if ramp else [q]:
+                    emit(t, v, kind[i], flag[i], *w, phase[i] if rail else phase[i] + at, lanes[i] + extra[i] * 16, name[i], road[i])
+    for t, v in far.items():
+        if want is not None and t not in want:
+            continue
+        for i, c in v["feet"]:
+            for q in split(np.column_stack([c, np.zeros((len(c), 2))]), TILE):
+                m = (q[len(q) // 2 - 1, :2] + q[len(q) // 2, :2]) / 2
+                if (int((m[0] - X0) // TILE), int((TOP - m[1]) // TILE)) == t:
+                    emit(t, q, M["kind"][i], M["flag"][i], *M["width"][i], 0, 0, M["name"][i], i)
+        rings = dict(v["rings"])
+        if rings.get("e_n"):
+            cx, cy = X0 + (t[0] + 0.5) * TILE, TOP - (t[1] + 0.5) * TILE
+            kept = collections.defaultdict(list)
+            for code, c, z in zip(rings["e_k"], rings["e_xy"], rings["e_z"]):
+                line = np.column_stack([cx + c[:, 0] * 0.04, cy - c[:, 1] * 0.04, z / 100])
+                for p in streets.clear(line) if code == 3 and len(c) > 1 else [line]:
+                    kept["e_k"].append(code)
+                    kept["e_n"].append(len(p))
+                    kept["e_xy"].append(np.round((p[:, :2] - [cx, cy]) / [0.04, -0.04]).astype(np.int32))
+                    kept["e_z"].append(np.round(p[:, 2] * 100))
+            rings.update(kept)
+        d[t].update(rings)
+    return {t: pack_tile(v) for t, v in d.items()}, R["names"]
+
+
+def pack_tile(d):
+    many = lambda k, ty: np.concatenate(d[k]).astype(ty) if d.get(k) else np.zeros(0, ty)
+    flat = lambda k, ty: np.array(d.get(k, ())).astype(ty).ravel()
+    out = dict(r_xy=delta(d.get("r_xy")), r_z=many("r_z", "<i2"), r_f=many("r_f", "u1"), r_xr=many("r_xr", "i1").ravel(),
+               r_n=flat("r_n", "<u2"), r_a=flat("r_a", "u1"), r_name=flat("r_name", "<i4"), r_v=flat("r_v", "u1"),
+               f_xy=delta(d.get("f_xy")), f_n=flat("f_n", "<u2"), f_r=flat("f_r", "u1"),
+               e_xy=delta(d.get("e_xy")), e_z=many("e_z", "<i2"), e_n=flat("e_n", "<u2"), e_k=flat("e_k", "u1"),
+               u=flat("u", "<i4"), v=flat("v", "<i4"), g=flat("g", "<i4"))
+    return {k: v for k, v in out.items() if v.size}
