@@ -18,6 +18,7 @@ import { dubaiGate, lagunaTower, meDoRe, preatoniTower } from "./jlt-north";
 import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
 import { hdsCentre, iconTower } from "./jlt-towers";
 import { jumeirahMosque } from "./jumeirah-mosque";
+import { karamaBlocks, karamaRows } from "./karama";
 import { centre, later, outline, type Point } from "./kit";
 import {
   damacHeights,
@@ -126,6 +127,8 @@ export function coastLandmarks(
   put("Al Shindagha watchtower", squareTower, 1600, -7543.2);
   put("Watchtower at the abra station", roundTower, 1906.7, -7472.7);
   put("Wind tower on Al Hisn Street", hisnTower, 2130.8, -7251.6);
+  for (const row of karamaRows)
+    put("Karama Shopping Complex", () => karamaBlocks(row), ...row.at);
   for (const [name, build, at] of souks) put(name, build, ...at);
   return list;
 }
