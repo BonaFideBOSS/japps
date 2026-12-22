@@ -280,6 +280,19 @@ export class World {
       polygonOffsetUnits: -40,
       fog: false,
     }),
+    /** Light of the shops on the pavement. */
+    spill: new THREE.MeshBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.5,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      polygonOffset: true,
+      polygonOffsetFactor: 0,
+      polygonOffsetUnits: -40,
+      fog: false,
+    }),
     lid: lidMaterial(),
     rail: railMaterial(),
     prop: patch(
@@ -1482,7 +1495,7 @@ export class World {
   }
   private fitting = 0;
 
-  private addPlot(tile: Tile, { solid, glass }: Fitout) {
+  private addPlot(tile: Tile, { solid, glass, spill }: Fitout) {
     const group = new THREE.Group();
     for (const [data, material] of [
       [solid, this.materials.building],
@@ -1493,6 +1506,13 @@ export class World {
       mesh.castShadow = material !== this.materials.rail;
       mesh.receiveShadow = true;
       mesh.matrixAutoUpdate = false;
+      group.add(mesh);
+    }
+    if (spill) {
+      const mesh = new THREE.Mesh(toGeometry(spill), this.materials.spill);
+      mesh.matrixAutoUpdate = false;
+      mesh.userData.lamp = true;
+      mesh.visible = this.night > 0;
       group.add(mesh);
     }
     tile.group.add(group);

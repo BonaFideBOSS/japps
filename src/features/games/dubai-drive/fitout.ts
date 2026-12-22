@@ -34,6 +34,8 @@ export const PLOT = 250;
 export interface Fitout {
   solid: MeshData | null;
   glass: MeshData | null;
+  /** Light of the shops on the pavement, seen after dark. */
+  spill: MeshData | null;
 }
 
 type P2 = number[];
@@ -73,6 +75,7 @@ function raised(...a: Parameters<typeof box>) {
 class Fitter {
   mesh = new Mesh();
   glass = new Mesh();
+  spill = new Mesh();
   busy: Busy;
   constructor(busy: Busy) {
     this.busy = busy;
@@ -352,8 +355,44 @@ const rgb = (hex: string) => {
   return [c >> 16, (c >> 8) & 255, c & 255];
 };
 
+/** Cold white light from the shops, fading out over the pavement. */
+function spill(f: Fitter, run: Run, ground: Ground) {
+  const steps = [
+    [0, 0.55],
+    [1.6, 0.42],
+    [3.2, 0.14],
+    [4.8, 0],
+  ];
+  const { spill: mesh } = f;
+  const n = Math.max(Math.ceil(run.length / 8), 1);
+  let last = -1;
+  for (let i = 0; i <= n; i++) {
+    const u = (run.length * i) / n;
+    // The light also thins out beyond the first and last shop.
+    const end = i && i < n ? 1 : 0.55;
+    const first = mesh.count;
+    for (const [d, glow] of steps) {
+      const [x, z] = along(run, u, d);
+      const c = glow * end;
+      mesh.vertex(x, ground(x, z) + 0.24, z, [c * 0.8, c * 0.9, c], []);
+    }
+    if (last >= 0)
+      for (let k = 0; k < steps.length - 1; k++)
+        mesh.quad(last + k, first + k, first + k + 1, last + k + 1);
+    last = first;
+  }
+}
+
 /** One canopy from corner to corner with lamps below and a band of signs. */
-function parade(f: Fitter, s: Solid, run: Run, front: Front, boards: Boards) {
+function parade(
+  f: Fitter,
+  s: Solid,
+  run: Run,
+  front: Front,
+  boards: Boards,
+  ground: Ground,
+) {
+  spill(f, run, ground);
   const { mesh } = f;
   const L = run.length;
   const [y0, y1] = [s.low + front.low, s.low + front.high];
@@ -401,7 +440,14 @@ function parade(f: Fitter, s: Solid, run: Run, front: Front, boards: Boards) {
   f.wall(mesh, outer[n], inner[n], y0, y1, cap(units[units.length - 1]));
 }
 
-function pavement(f: Fitter, s: Solid, v: Volume, run: Run, boards: Boards) {
+function pavement(
+  f: Fitter,
+  s: Solid,
+  v: Volume,
+  run: Run,
+  boards: Boards,
+  ground: Ground,
+) {
   const { low, seed } = s;
   const L = run.length;
   const G = v.lift;
@@ -442,7 +488,7 @@ function pavement(f: Fitter, s: Solid, v: Volume, run: Run, boards: Boards) {
     }
     const front = frontOf(s, run, G, f.busy);
     if (front) {
-      parade(f, s, run, front, boards);
+      parade(f, s, run, front, boards, ground);
       return;
     }
     const way = hash(seed, 31);
@@ -898,7 +944,7 @@ export function fitout(
       if (v.look >= Look.bands && v.look <= Look.corners && v.to - v.from > 6)
         balconies(f, s, v, v.runs[0], zones);
       for (const run of v.runs[0]) {
-        pavement(f, s, v, run, boards);
+        pavement(f, s, v, run, boards, ground);
         windows(f, s, v, run);
         extras(f, s, v, run);
       }
@@ -908,5 +954,6 @@ export function fitout(
   return {
     solid: f.mesh.build("aWall", 4, "aColor"),
     glass: f.glass.build("aWall", 4, "aColor"),
+    spill: f.spill.build("color", 3),
   };
 }
