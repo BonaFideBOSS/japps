@@ -3,7 +3,9 @@ import type { Point } from "./kit";
 import { type Finish, GLASS, LAMP, METAL, STONE } from "./skin";
 import { circle, grow, Solid } from "./solid";
 
-const SILVER: Finish = { kind: METAL, a: "#ccd3d8", w: 3, h: 4.2 };
+const SILVER: Finish = { kind: METAL, a: "#bcc1c3", w: 3, h: 4.2 };
+/** Copper-coloured drums in the openings near the top. */
+const COPPER: Finish = { kind: METAL, a: "#a8705a", w: 1.5, h: 3 };
 const BANDS: Finish = {
   kind: GLASS,
   a: "#2c5878",
@@ -80,28 +82,59 @@ export function emiratesTower(
   face(cb, b, base, shoulder, 1.2);
   face(c, cc, base, shoulder, 4.2, 1.2);
   solid.finish(CLEAR).strip([cc, cb], base, shoulder);
-  face(top, b, shoulder, rise);
-  face(c, top, shoulder, rise);
   solid.finish(SILVER).cap([top, cb, cc], shoulder, true);
+  // Above it the corner opens once more round a copper drum.
+  const [sill, head] = [shoulder + 5, shoulder + 27];
+  for (const [from, to] of [
+    [shoulder, sill],
+    [head, rise],
+  ] as [number, number | typeof rise][]) {
+    face(top, b, from, to);
+    face(c, top, from, to);
+  }
+  face(cb, b, sill, head, 1.2);
+  face(c, cc, sill, head, 4.2, 1.2);
+  solid.finish(SILVER).strip([cc, cb], sill, head);
+  solid.cap([top, cb, cc], sill).cap([top, cb, cc], head, true);
+  const niche = between(top, foot, 6.1 / reach);
+  solid.finish(COPPER).wall(circle(3, 24, ...niche), sill, head - 1.4);
+  solid.cap(circle(3, 24, ...niche), head - 1.4);
 
-  // The low side is split by a rounded bay of glass that runs its full height.
-  const bay = 5;
-  const [m0, m1] = [
-    between(b, c, 0.5 - bay / side),
-    between(b, c, 0.5 + bay / side),
+  // The low side is a plain frame round a tall bow of glass; above a cross
+  // beam the same frame holds a broad copper drum.
+  const [m0, m1] = [between(b, c, 0.21), between(b, c, 0.79)];
+  const inwards: Point = [
+    (top[0] - foot[0]) / reach,
+    (top[1] - foot[1]) / reach,
   ];
-  face(b, m0, base, rise, 4.2, 1.1);
-  face(m1, c, base, rise, 1.1, 4.2);
-  const out: Point = [(foot[0] - top[0]) / reach, (foot[1] - top[1]) / reach];
-  const bow = Array.from({ length: 11 }, (_, i): Point => {
-    const t = i / 10;
-    const p = between(m0, m1, t);
-    const d = Math.sin(t * Math.PI) ** 0.7 * 3.4;
-    return [p[0] + out[0] * d, p[1] + out[1] * d];
-  });
-  solid.finish(CLEAR).strip(bow, base, low + 5.5);
-  solid.finish(SILVER).cap(bow, low + 5.5);
-  solid.strip([m1, m0], low - 1, low + 5.5);
+  const deep = 5;
+  const set = (p: Point, d: number): Point => [
+    p[0] + inwards[0] * d,
+    p[1] + inwards[1] * d,
+  ];
+  solid.finish(SILVER);
+  solid.strip([b, m0], base, rise).strip([m1, c], base, rise);
+  const [beam, lintel] = [low - 34, low - 6];
+  const sides = [m0, set(m0, deep), set(m1, deep), m1];
+  solid.strip([sides[0], sides[1]], base, lintel);
+  solid.strip([sides[2], sides[3]], base, lintel);
+  solid.strip([sides[1], sides[2]], beam, lintel);
+  solid.strip([m0, m1], lintel, rise).cap(sides, lintel, true);
+  const bow = (d: number, edge: number) =>
+    Array.from({ length: 17 }, (_, i): Point => {
+      const t = i / 16;
+      const p = between(m0, m1, edge + (1 - 2 * edge) * t);
+      return set(p, deep - Math.sin(t * Math.PI) ** 0.7 * d);
+    });
+  solid.finish(CLEAR).strip(bow(4.2, 0.03), base, beam);
+  solid.finish(SILVER).strip([m0, m1], beam, beam + 1.6);
+  solid.strip([m0, m1], beam + 4, beam + 5.4);
+  solid.cap(sides, beam, true).cap(sides, beam + 5.4);
+  solid.finish({ kind: METAL, a: "#4a4e50" });
+  solid.strip([set(m0, 0.7), set(m1, 0.7)], beam + 1.6, beam + 4);
+  const drum = [...bow(4.4, 0.07), ...bow(-4, 0.07).reverse()];
+  solid.finish(COPPER).strip(bow(4.4, 0.07), beam + 5.4, lintel - 1.8);
+  solid.cap(drum, lintel - 1.8);
 
   // Louvred plant floors.
   const louvre: Finish = {
@@ -117,8 +150,6 @@ export function emiratesTower(
   for (const y of [base, low * 0.62, shoulder])
     for (const [p, q] of [
       [y < shoulder ? cb : top, b],
-      [b, m0],
-      [m1, c],
       [c, y < shoulder ? cc : top],
     ]) {
       const n = grow([p, q, [0, 0]], 0.14);
