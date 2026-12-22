@@ -10,6 +10,7 @@ import { beachHotel } from "./beach-hotel";
 import { burjAlArab } from "./burj-al-arab";
 import { cayanTower } from "./cayan";
 import { bankOnTheCreek, creekClubhouse } from "./creek";
+import { hisnTower, roundTower, squareTower } from "./creek-towers";
 import { etihadMuseum } from "./etihad-museum";
 import { hyattRegency } from "./hyatt-regency";
 import { infinityBridge } from "./infinity-bridge";
@@ -18,6 +19,7 @@ import { jltPark } from "./jlt-park";
 import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
 import { hdsCentre, iconTower } from "./jlt-towers";
 import { jumeirahMosque } from "./jumeirah-mosque";
+import { karamaBlocks, karamaRows } from "./karama";
 import { centre, later, outline, type Point } from "./kit";
 import {
   damacHeights,
@@ -30,9 +32,11 @@ import {
 } from "./marina-towers";
 import { mcDonalds } from "./mcdonalds";
 import { meydanGrandstand } from "./meydan";
+import { NAIF_AT, naifMarket, OVALS_AT, ovalScreen } from "./old-fronts";
 import { clocktower, fahidiFort } from "./old-town";
 import { palmTower } from "./palm-tower";
 import { skiDubai } from "./ski-dubai";
+import { souks } from "./souks";
 import { toleranceBridge } from "./tolerance-bridge";
 import { uptownTower } from "./uptown-tower";
 import { fahidiTowers, madinatTowers } from "./wind-towers";
@@ -119,9 +123,17 @@ export function coastLandmarks(
   add("Hyatt Regency", "938ca467", hyattRegency);
   add("Alif", "789ea7f3", alifPavilion);
   put("Meydan grandstand", meydanGrandstand, 2840, 4310);
-  put("Clocktower", clocktower, 4867, -6643);
+  put("Clocktower", clocktower, 4862, -6646);
   put("Tolerance Bridge", toleranceBridge, -3022, 872);
   put("Madinat Jumeirah", madinatTowers, -8940, 6980);
   put("Al Fahidi", fahidiTowers, 2560, -7390);
+  put("Al Shindagha watchtower", squareTower, 1600, -7543.2);
+  put("Watchtower at the abra station", roundTower, 1906.7, -7472.7);
+  put("Wind tower on Al Hisn Street", hisnTower, 2130.8, -7251.6);
+  put("Naif Market", naifMarket, ...NAIF_AT);
+  put("Oval screen on Al Fahidi Street", ovalScreen, ...OVALS_AT);
+  for (const row of karamaRows)
+    put("Karama Shopping Complex", () => karamaBlocks(row), ...row.at);
+  for (const [name, build, at] of souks) put(name, build, ...at);
   return list;
 }

@@ -43,6 +43,12 @@ SKIP |= {"f5dd550a", "a25771d1", "c9537f4d", "d0f03cfd", "61287b48", "dca58bd8",
 # Towers of Jumeirah Lakes Towers, see landmarks/jlt-towers.ts.
 SKIP |= {"2f39e2ce", "190e7566", "fca8ea71", "46b8c21a", "56ebe2f4", "13b66e3c", "0643a32e", "b241a863", "54ba7181", "e14d28ec",
          "d78f2b6d"}  # and the McDonald's in front of Cluster M
+# The watchtowers at the mouth of the creek, see landmarks/creek-towers.ts.
+SKIP |= {"463ded3d", "92b07fcf"}
+# The equal blocks of Karama Shopping Complex, see landmarks/karama.ts.
+SKIP |= {"04ae3fe8", "07f22c2a", "bba22ab0", "24e95a05", "d742bf7c", "4ff3ab9d", "8d7699f1", "249d232a", "93848c57", "798a9767",
+         "9f4ce0bf", "7123a981", "2654eae8", "dadeb511", "06b487ac", "8b424167", "aab9a21c", "97a9f003"}
+SKIP |= {"e4afaf84"}  # Naif Market, see landmarks/old-fronts.ts
 ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
 MALL, KHALIFA = "6616dedf", "289645fe"
 # Low glass pavilions with silver louvres around the foot of the Burj Khalifa.

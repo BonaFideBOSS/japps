@@ -1,5 +1,5 @@
 // Small monuments of Bur Dubai and Deira.
-import { lamp, Model, oval, paint, stone, type Vec } from "./coat";
+import { type Finish, lamp, leaf, Model, oval, paint, paved } from "./coat";
 import type { Point } from "./kit";
 
 /** Al Fahidi Fort, 1787: coral walls, a round tower and two square ones. */
@@ -57,98 +57,201 @@ export function fahidiFort(ring: Point[]) {
   return m.build();
 }
 
-/** Deira Clocktower, 1965: four curved legs meet above a fountain. */
+/** Washingtonia palm: a thin leaning trunk under a ball of fan leaves. */
+export function fanPalm(m: Model, x: number, z: number, h: number, seed = 1) {
+  const lean = (k: number) => Math.sin(seed * k) * 0.35;
+  const [tx, tz] = [x + lean(7.1), z + lean(3.7)];
+  m.bar(
+    [
+      [x, 0, z],
+      [(x + tx) / 2 + lean(5) * 0.3, h * 0.5, (z + tz) / 2],
+      [tx, h, tz],
+    ],
+    0.24,
+    paint("#8c7a63"),
+    7,
+    0.13,
+  );
+  m.bar(
+    [
+      [tx, h - 1.1, tz],
+      [tx, h - 0.1, tz],
+    ],
+    0.42,
+    paint("#9a835c"),
+    8,
+    0.2,
+  );
+  for (let i = 0; i < 26; i++) {
+    const a = i * 2.4 + seed;
+    // The lowest leaves hang down, the highest stand up.
+    const up = 1.15 - (i / 25) * 1.75;
+    const long = 1.45 + 0.35 * Math.sin(i * 5.3);
+    const [c, s] = [Math.cos(a), Math.sin(a)];
+    m.sheet(
+      4,
+      2,
+      (u, v) => {
+        const spread = (u - 0.5) * 2.1 * v ** 0.7;
+        const out =
+          0.25 + v * long * Math.cos(up) * (1 - 0.25 * (u * 2 - 1) ** 2);
+        const y =
+          v * long * Math.sin(up) - v * v * 0.55 - Math.abs(u - 0.5) * 0.5 * v;
+        return [
+          tx + c * out - s * spread * 0.75,
+          h + y,
+          tz + s * out + c * spread * 0.75,
+        ];
+      },
+      leaf(i > 20 ? "#8d8a55" : i % 3 ? "#5f7f3c" : "#6f8f45"),
+    );
+  }
+}
+
+/** Deira Clocktower, 1965: four legs of pale concrete meet above the clock. */
 export function clocktower() {
   const m = new Model(900);
-  const white = paint("#f3f1ea", 0.6);
-  const blue = paint("#4f8fae", 0.4);
+  const pale = paint("#e2dfd5", 0.75);
+  const [R, TOP] = [22.5, 20.4];
+  // A low round of polished stone inside a black and white kerb.
   m.solid(
-    oval(17, 17, 40),
-    0,
-    0.5,
-    stone("#cfc3ad", 0.3),
-    stone("#d6cab4", 0.3),
+    oval(R, R, 64),
+    -0.3,
+    0.3,
+    paint("#c9c6bf", 0.2),
+    paved("#aaa398", 1.2, 1.2, 0.5),
   );
-  m.solid(oval(11, 11, 40), 0.5, 1.3, white, paint("#8fc3d2", 0.5));
-  m.at(0, 0, 0, Math.PI / 4, () => {
-    for (let i = 0; i < 4; i++)
-      m.at(0, 0, 0, (i * Math.PI) / 2, () => {
-        // Each leg springs outward from its foot, then sweeps in to the clock.
-        const leg = Array.from({ length: 13 }, (_, k): Vec => {
-          const t = k / 12;
-          return [7.6 * (1 - t) ** 1.8 + 1.5, 0.6 + 14.6 * t, 0];
-        });
-        for (const s of [-0.55, 0.55])
-          m.bar(
-            leg.map(([x, y, z]): Vec => [x, y, z + s]),
-            0.62,
-            white,
-            8,
-            0.42,
-          );
-        m.bar(leg, 0.7, white, 8, 0.4);
-        // Low arch that ties each pair of feet.
-        m.bar(
-          Array.from({ length: 9 }, (_, k): Vec => {
-            const a = (k / 8) * (Math.PI / 2);
-            const r = 6.4 - 1.5 * Math.sin(a * 2);
-            return [
-              Math.cos(a) * r,
-              1.6 + 5 * Math.sin(a * 2),
-              Math.sin(a) * r,
-            ];
-          }),
-          0.34,
-          white,
-          6,
-        );
-      });
-  });
-  m.box([0, 15.2, 0], [4, 4, 4], white);
-  m.box([0, 19.2, 0], [4.6, 0.5, 4.6], white);
-  m.box([0, 14.8, 0], [4.6, 0.5, 4.6], white);
+  const kerbs = 96;
+  for (let i = 0; i < kerbs; i++) {
+    const a = (i / kerbs) * Math.PI * 2;
+    m.box(
+      [Math.cos(a) * R, 0, Math.sin(a) * R],
+      [0.34, 0.36, (R * Math.PI * 2) / kerbs],
+      paint(i % 2 ? "#e9e7e1" : "#232323", 0.2),
+      -a,
+    );
+  }
+  // Fountain between the feet.
+  m.solid(oval(4.2, 4.2, 32), 0.3, 0.75, pale, paint("#7f9fb0", 0.8));
+  m.fine = true;
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2;
+    const r = i % 2 ? 0.5 : 1.3;
+    m.bar(
+      [
+        [Math.cos(a) * r, 0.7, Math.sin(a) * r],
+        [Math.cos(a) * r * 1.15, i % 2 ? 3.6 : 2.5, Math.sin(a) * r * 1.15],
+      ],
+      0.05,
+      lamp("#b79be0", 0.35),
+      5,
+      0.16,
+    );
+  }
+  m.fine = false;
+  /**
+   * One limb, cut level at each height: distance of its inner and outer edge
+   * from the axis, and half its width. The outer face carries a flute.
+   */
+  const limb = (cuts: [number, number, number, number][]) =>
+    m.tower(
+      cuts.map(([y, a, b, w]) => ({
+        y,
+        p: [
+          [a, -w * 0.55],
+          [b - w * 0.45, -w],
+          [b, -w * 0.5],
+          [b - w * 0.4, 0],
+          [b, w * 0.5],
+          [b - w * 0.45, w],
+          [a, w * 0.55],
+        ],
+      })),
+      pale,
+      pale,
+    );
   for (let i = 0; i < 4; i++)
-    m.at(0, 17.2, 0, (i * Math.PI) / 2, () => {
-      m.bar(
-        [
-          [0, 0, 1.95],
-          [0, 0, 2.12],
-        ],
-        1.65,
-        blue,
-        28,
-      );
-      m.bar(
-        [
-          [0, 0, 2.05],
-          [0, 0, 2.17],
-        ],
-        1.45,
-        lamp("#f7f3e4", 0.35),
-        28,
-      );
-      m.box([0, 0, 2.2], [0.14, 1.1, 0.06], paint("#1c1c1c"));
-      m.box([0.35, -0.07, 2.2], [0.8, 0.14, 0.06], paint("#1c1c1c"));
+    m.at(0, 0, 0, Math.PI / 4 + (i * Math.PI) / 2, () => {
+      // The broad foot with its pointed fin a third of the way up.
+      limb([
+        [0.2, 9.9, 11.7, 0.95],
+        [1.6, 9.6, 11.8, 0.92],
+        [3.2, 9.1, 12.1, 0.88],
+        [4.1, 8.8, 12.7, 0.85],
+        [4.45, 8.65, 13, 0.82],
+        [4.8, 8.5, 12, 0.8],
+        [5.6, 8.05, 10.6, 0.76],
+        [6.6, 7.2, 9.55, 0.72],
+      ]);
+      // Outer rib, curving in to the tip above the clock.
+      limb([
+        [6.6, 8.1, 9.55, 0.72],
+        [8, 7.55, 8.6, 0.64],
+        [10, 6.75, 7.6, 0.56],
+        [12, 5.85, 6.65, 0.5],
+        [14, 4.75, 5.5, 0.44],
+        [16, 3.45, 4.2, 0.38],
+        [18, 1.95, 2.75, 0.33],
+        [19.4, 0.75, 1.6, 0.3],
+        [TOP, 0, 0.7, 0.28],
+      ]);
+      // Lower strut to the foot of the clock.
+      limb([
+        [6.6, 7.2, 8.6, 0.7],
+        [7.6, 5.75, 7.35, 0.6],
+        [9, 3.95, 5.35, 0.5],
+        [10.6, 2.05, 3.3, 0.4],
+        [12.2, 0.3, 1.5, 0.32],
+        [12.9, 0, 0.8, 0.3],
+      ]);
+    });
+  m.bar(
+    [
+      [0, TOP - 0.3, 0],
+      [0, TOP + 0.5, 0],
+      [0, TOP + 1.9, 0],
+    ],
+    0.32,
+    pale,
+    8,
+    0.05,
+  );
+  // The clock hangs inside the ribs under a wine-red band.
+  const ink = paint("#1c1c1c");
+  m.box([0, 13, 0], [3.1, 3.2, 3.1], paint("#d6d3ca", 0.8));
+  m.box([0, 12.7, 0], [2.4, 0.3, 2.4], pale);
+  m.box([0, 16.2, 0], [3.35, 0.62, 3.35], paint("#6e1f30", 0.9));
+  m.box([0, 16.82, 0], [2.6, 0.22, 2.6], pale);
+  for (let i = 0; i < 4; i++)
+    m.at(0, 14.6, 0, (i * Math.PI) / 2, () => {
+      const disc = (z: number, r: number, look: Finish) =>
+        m.bar(
+          [
+            [0, 0, 1.5],
+            [0, 0, z],
+          ],
+          r,
+          look,
+          32,
+        );
+      disc(1.62, 1.38, paint("#8d8a82", 0.4));
+      disc(1.66, 1.28, lamp("#f7f3e4", 0.35));
+      m.box([-0.02, -0.02, 1.68], [0.12, 1.05, 0.05], ink, 0);
+      m.box([0.33, -0.06, 1.68], [0.74, 0.13, 0.05], ink);
       m.fine = true;
       for (let k = 0; k < 12; k++) {
         const a = (k / 12) * Math.PI * 2;
         m.box(
-          [Math.cos(a) * 1.22, Math.sin(a) * 1.22, 2.2],
-          [0.12, 0.12, 0.05],
-          paint("#1c1c1c"),
+          [Math.cos(a) * 1.08, Math.sin(a) * 1.08 - 0.1, 1.67],
+          [k % 3 ? 0.07 : 0.13, 0.2, 0.04],
+          ink,
         );
       }
       m.fine = false;
     });
-  m.bar(
-    [
-      [0, 19.6, 0],
-      [0, 22.4, 0],
-    ],
-    0.3,
-    white,
-    6,
-    0.06,
-  );
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2 + 0.3;
+    fanPalm(m, Math.cos(a) * 19, Math.sin(a) * 19, 7.4 + (i % 3) * 0.6, i + 1);
+  }
   return m.build();
 }
