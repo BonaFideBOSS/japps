@@ -15,8 +15,10 @@ const BYTES: Record<number, number> = {
   33776: 0.5, // BC1
   33777: 0.5,
   33779: 1, // BC3
+  35916: 0.5, // BC1 for colours
+  35919: 1, // BC3 for colours
   37492: 0.5, // ETC2
-  37493: 0.5,
+  37493: 0.5, // ETC2 for colours
   6403: 1, // RED
 };
 

@@ -2066,7 +2066,7 @@ export class World {
     shared.uHorizon.value.set(s.horizon);
     this.sun.color.set(s.sun);
     this.sun.intensity = s.power;
-    this.fill.color.set(s.sky).lerp(new THREE.Color("#ffffff"), 0.78);
+    this.fill.color.set(s.sky).lerp(new THREE.Color("#ffffff"), 0.85);
     shared.uSunColor.value.set(s.sun);
     shared.uDay.value = time === "day" ? 1 : time === "sunset" ? 0.5 : 0.03;
     shared.uAir.value.x = s.haze;
@@ -2240,6 +2240,8 @@ export class World {
     if (this.pipeline) this.pipeline.render(this.scene, camera, this.night);
     else this.renderer.render(this.scene, camera);
     this.timer_.end();
+    for (const light of this.lights())
+      light.userData.drawn = light.shadow.map !== null;
     this.reflect(pose, key);
     this.figures = {
       code: performance.now() - begun,
@@ -2259,6 +2261,8 @@ export class World {
   /** Extra pictures that light and glass read: lamps from above, the city. */
   private mirrorCity(pose: Pose) {
     const { scene, night, raised } = this;
+    // A shadow map can only be read once the main picture has filled it.
+    if (this.lights().some((l) => l.shadow.map && !l.userData.drawn)) return;
     this.lampLight.update(
       scene,
       pose.x,
@@ -2510,8 +2514,9 @@ export class World {
     shared.uNoise.value?.dispose();
     shared.uWaves.value?.dispose();
     this.renderer.dispose();
-    // Frees the graphics memory now, not when the page happens to tidy up.
-    this.renderer.forceContextLoss();
+    // Frees the graphics memory now, not when the page happens to tidy up. A
+    // canvas that is still on the page may already serve the next world.
+    if (!this.canvas.isConnected) this.renderer.forceContextLoss();
   }
 }
 

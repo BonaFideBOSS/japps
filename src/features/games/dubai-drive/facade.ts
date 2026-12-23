@@ -527,7 +527,7 @@ if (style > 39.) {
       vec4 in_ = room(q, vec2(M, top + .3), Vt, m1);
       // Shelves and goods make shops colourful inside.
       vec2 gp = vec2(q.x * 7., q.y * 2.6) + in_.a * vec2(5., 0.), g = floor(gp);
-      vec3 goods = mix(in_.rgb, mix(vec3(hash12(g + id + 6.)), vec3(hash12(g + id), hash12(g + id + 4.), hash12(g + id + 8.)), .4) * .55, .5 * step(.45, hash12(id + 7.1)) * step(q.y, 1.9) * step(.35, hash12(vec2(floor(g.x * .25), 1.7) + id)) * near);
+      vec3 goods = mix(in_.rgb, mix(vec3(hash12(g + id + 6.)), vec3(hash12(g + id), hash12(g + id + 4.), hash12(g + id + 8.)), .3) * .6, .85 * step(.45, hash12(id + 7.1)) * step(q.y, 1.9) * step(.35, hash12(vec2(floor(g.x * .25), 1.7) + id)) * near);
       goods *= mix(1., .45, step(.45, hash12(id + 7.1)) * step(q.y, 1.9) * step(.84, fract(gp.y)) * near);
       vec3 shop = gbody * .5 + goods * mix(.22, .07, in_.a);
       float door = abs(x - M * (.3 + .4 * m2));
@@ -545,7 +545,7 @@ if (style > 39.) {
       face = mix(face, board, fascia * .85);
       gm = o * (1. - h.y) * (1. - bars * near) * (1. - shut);
       f0 = .06; coat = vec3(1.);
-      glint += gm * goods * vec3(.9, .95, 1.) * uNight * (1.25 - .5 * in_.a) * (.6 + .8 * m2) * step(.06, m1);
+      glint += gm * goods * vec3(.9, .95, 1.) * uNight * (.95 - .45 * in_.a) * (.55 + .8 * m2) * step(.06, m1);
       glint += gm * (goods * .12 + vec3(.05, .042, .03) * (1. - .6 * in_.a)) * uDay;
       glint += fascia * board * uNight * .8;
     } else if (type == 2.) {
