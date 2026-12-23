@@ -971,6 +971,9 @@ diffuseColor.rgb *= mix(vec3(.84, .92, 1.), vec3(1.16, 1.04, .86), vTone) * mix(
 // Dust greys the leaves, but petals are fresh and keep their colour.
 float petal_ = smoothstep(.02, .1, diffuseColor.r - diffuseColor.g) * smoothstep(.0, .05, diffuseColor.b - diffuseColor.g);
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(.36))) * vec3(1.12, 1., .8), (.1 + .18 * fract(vTone * 3.7)) * (1. - petal_));
+// Leaves, not wood or petals: as light and dusty as in street photographs.
+float leaf_ = smoothstep(-.01, .015, diffuseColor.g - diffuseColor.r) * (1. - petal_);
+diffuseColor.rgb *= mix(vec3(1.15), vec3(2.25, 2.15, 2.5), leaf_);
 diffuseColor.a *= vThere;
 gGlow = diffuseColor.rgb * vec3(1., .66, .34) * uNight * .09 * gFar;`;
 
@@ -980,7 +983,7 @@ const through = /* glsl */ `
   float back = max(-dot(normal, directLight.direction), 0.) * .5 + .5 * pow(max(dot(geometryViewDir, -directLight.direction), 0.), 4.);
   // Wood and dead leaves are browner and let nothing through.
   back *= smoothstep(-.01, .02, diffuseColor.g - diffuseColor.r);
-  reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1.25, 1.2, .5) * directLight.color * back * .2;
+  reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1.25, 1.2, .5) * directLight.color * back * .24;
   // Waxy leaves glint a little, but only those that face the viewer.
   reflectedLight.directSpecular *= .1 * smoothstep(.1, .5, dot(normal, geometryViewDir));
 }`;
