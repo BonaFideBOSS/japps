@@ -2,7 +2,7 @@
 // basketball courts with volleyball lines and two padel courts. East: football
 // and, below it, tennis; both turned a little with the ring road.
 import * as THREE from "three";
-import { Model, paint, type Vec } from "./coat";
+import { type Model, paint, type Vec } from "./coat";
 import {
   BLUE,
   CONCRETE,
@@ -11,7 +11,8 @@ import {
   floodlight,
   goal,
   hoop,
-  Netting,
+  type Netting,
+  place,
   stand,
   WHITE,
 } from "./diac-kit";
@@ -253,10 +254,7 @@ function south(ctx: Ctx) {
   sportsSign(ctx, WEST_SIGN);
 }
 
-function southCourts() {
-  const group = new THREE.Group();
-  const m = new Model(420);
-  const net = new Netting();
+function southCourts(m: Model, net: Netting) {
   const plan: Plan = { x: -20, z: 130, w: 102, d: 52, sharp: 26, draw: south };
   const ground = new Painted(plan);
   ground.flat(
@@ -431,8 +429,7 @@ function southCourts() {
     m.fine = false;
   }
   for (const z of [156, 166]) floodlight(m, 57.2, z, 0, 6.8);
-  group.add(ground.build(), m.build(), net.build());
-  return group;
+  return ground.build();
 }
 
 /** Turn of the eastern courts and where the middle of the pitch lies. */
@@ -621,12 +618,8 @@ function east(ctx: Ctx) {
   ]);
 }
 
-function eastCourts() {
-  const group = new THREE.Group();
-  group.position.set(EAST.x, 0, EAST.z);
-  group.rotation.y = EAST.turn;
-  const m = new Model(420);
-  const net = new Netting();
+/** Drawn around the middle of the pitch; the caller turns and moves it. */
+function eastCourts(m: Model, net: Netting) {
   const ground = new Painted({
     x: -20,
     z: -36,
@@ -660,9 +653,8 @@ function eastCourts() {
     [17.2, 21.6],
     [-17.2, 21.6],
   ]);
-  const same = (x: number, z: number): Point => [x, z];
-  goal(m, net, same, 0, -(d - 3.4) / 2, 1);
-  goal(m, net, same, 0, (d - 3.4) / 2, -1);
+  goal(m, net, 0, -(d - 3.4) / 2, 1);
+  goal(m, net, 0, (d - 3.4) / 2, -1);
   for (const x of [-17.2, 17.2])
     for (const z of [-15, 0, 15])
       floodlight(m, x, z, x < 0 ? Math.PI / 2 : -Math.PI / 2);
@@ -763,12 +755,17 @@ function eastCourts() {
     m.box([x, 0, z + 0.6], [0.12, 2.3, 0.12], DARK);
   }
   m.fine = false;
-  group.add(ground.build(), m.build(), net.build());
-  return group;
+  return ground.build();
 }
 
-export function diacCourts() {
-  const group = new THREE.Group();
-  group.add(southCourts(), eastCourts());
-  return group;
+export function diacCourts(m: Model, net: Netting) {
+  const south = southCourts(m, net);
+  const { x, z, turn } = EAST;
+  let east = new THREE.Mesh();
+  place(m, net, [x, 0, z], turn, () => {
+    east = eastCourts(m, net);
+  });
+  east.position.set(x, 0, z);
+  east.rotation.y = turn;
+  return [south, east];
 }

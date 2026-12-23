@@ -37,8 +37,7 @@ data, look guessed from the type and age of the building.
 
 ## DIAC Park and University of Birmingham, Dubai International Academic City
 
-- [x] The campus is missing in the map data. It is modelled on its mapped plot (way
-      1133600372) from 12 photos supplied by the user: wings, membrane roofs, central hall,
+- [x] The campus is missing in the map data. It is modelled on its mapped plot (way 1133600372) from 12 photos supplied by the user: wings, membrane roofs, central hall,
       towers, forecourt.
 - [x] Paths, lawns and car parks lie on the mapped ways; they are footpaths of paving
       blocks now, no longer asphalt. Courts, playgrounds, terraces and pavilions are not

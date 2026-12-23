@@ -1,6 +1,7 @@
 // Parts used all over the park in Dubai International Academic City: mesh
 // fences, floodlights, hoops, nets and the shelters with tiers of seats.
 import * as THREE from "three";
+import { fading } from "../layers";
 import { patch } from "../shaders";
 import {
   type Finish,
@@ -57,9 +58,12 @@ export class Netting {
   private normal: number[] = [];
   private mesh: number[] = [];
   private index: number[] = [];
+  /** Where the points of a place that is turned end up on the site. */
+  put = (p: Point): Point => p;
 
   /** A sheet between two points on the ground, from y0 to y1. */
-  sheet(a: Point, b: Point, y0: number, y1: number, kind = 0, lean = 0) {
+  sheet(from: Point, to: Point, y0: number, y1: number, kind = 0, lean = 0) {
+    const [a, b] = [this.put(from), this.put(to)];
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const n = [(b[1] - a[1]) / l, (a[0] - b[0]) / l];
     const base = this.position.length / 3;
@@ -86,8 +90,23 @@ export class Netting {
     g.setIndex(this.index);
     const mesh = new THREE.Mesh(g, wires());
     mesh.userData.ghost = true;
-    return mesh;
+    return fading(mesh, 900);
   }
+}
+
+/** `Model.at` for a place that has netting as well. */
+export function place(
+  m: Model,
+  net: Netting,
+  [x, y, z]: Vec,
+  turn: number,
+  build: () => void,
+) {
+  const outer = net.put;
+  const [c, s] = [Math.cos(turn), Math.sin(turn)];
+  net.put = ([u, v]) => outer([x + u * c + v * s, z - u * s + v * c]);
+  m.at(x, y, z, turn, build);
+  net.put = outer;
 }
 
 const span = (a: Point, b: Point) => ({
@@ -210,20 +229,10 @@ export function pipe(
   );
 }
 
-/** White football goal, mouth towards +z. */
-export function goal(
-  m: Model,
-  net: Netting,
-  at: (x: number, z: number) => Point,
-  x: number,
-  z: number,
-  s: number,
-) {
+/** White football goal; `s` is 1 where the pitch lies towards +z. */
+export function goal(m: Model, net: Netting, x: number, z: number, s: number) {
   const [w, h, d] = [3, 2, 1];
-  const p = (u: number, y: number, v: number): Vec => {
-    const [a, b] = at(x + u, z + v * s);
-    return [a, y, b];
-  };
+  const p = (u: number, y: number, v: number): Vec => [x + u, y, z + v * s];
   for (const u of [-w / 2, w / 2]) {
     m.bar([p(u, 0, 0), p(u, h, 0)], 0.06, WHITE, 6);
     m.bar(
@@ -232,17 +241,11 @@ export function goal(
       WHITE,
       4,
     );
-    net.sheet(at(x + u, z), at(x + u, z - s * d * 0.7), 0.05, h, 1);
+    net.sheet([x + u, z], [x + u, z - s * d * 0.7], 0.05, h, 1);
   }
   m.bar([p(-w / 2, h, 0), p(w / 2, h, 0)], 0.06, WHITE, 6);
-  net.sheet(
-    at(x - w / 2, z - s * d),
-    at(x + w / 2, z - s * d),
-    0.05,
-    h,
-    1,
-    s * 0.65,
-  );
+  const back = z - s * d;
+  net.sheet([x - w / 2, back], [x + w / 2, back], 0.05, h, 1, s * 0.65);
 }
 
 export interface Stand {

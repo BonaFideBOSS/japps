@@ -29,9 +29,9 @@ import {
 } from "./diac-park-data";
 import type { Point } from "./kit";
 
-const PAVING = paved("#a5a29d", 0.6, 0.3, 0.2);
-const PLAZA = paved("#b0b0af", 0.6, 0.3, 0.25);
-const PALE = paved("#d8d3c8", 1.2, 0.6, 0.25);
+const PAVING = paved("#a3a09b", 0.4, 0.2, 0.2);
+const PLAZA = paved("#adadac", 0.45, 0.3, 0.25);
+const PALE = paved("#c6c0b4", 1.2, 0.6, 0.25);
 const BLOCKS = paved("#7f858b", 0.24, 0.12, 0.08);
 const LINE = paint("#e2dfd8", 0.1);
 const WHITE = stone("#e9e5dc", 0.3);
@@ -46,7 +46,7 @@ const THICKETS = [
   "#8c8a4e",
   "#6b5a3c",
 ].map((h) => leaf(h));
-const RED = leaf("#7e2f2a");
+const RED = leaf("#6b3a2a");
 const PETALS = [leaf("#d3222f"), leaf("#e9e4de"), leaf("#c02a5a")];
 const CONCRETE = paint("#a5a39e", 0.12);
 const DARK = metal("#3a3d40");
@@ -61,6 +61,22 @@ const ring = (flat: number[]): Point[] =>
     flat[i * 2] / 10,
     flat[i * 2 + 1] / 10,
   ]);
+/** Rounds the corners of an outline. */
+const soft = (p: Point[]): Point[] =>
+  p.flatMap((b, i) => {
+    const a = p[(i + p.length - 1) % p.length];
+    const c = p[(i + 1) % p.length];
+    const la = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const lc = Math.hypot(c[0] - b[0], c[1] - b[1]);
+    const bend =
+      ((b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])) / la / lc;
+    if (bend > 0.965) return [b];
+    const [s, t] = [Math.min(0.28 * la, 1) / la, Math.min(0.28 * lc, 1) / lc];
+    return [
+      [b[0] + (a[0] - b[0]) * s, b[1] + (a[1] - b[1]) * s],
+      [b[0] + (c[0] - b[0]) * t, b[1] + (c[1] - b[1]) * t],
+    ];
+  });
 const hash = (n: number) => {
   const v = Math.sin(n * 127.1 + 11.7) * 43758.5453;
   return v - Math.floor(v);
@@ -382,8 +398,8 @@ const BUILT = [
 function beds(m: Model) {
   m.plate({ y: 0.03, p: ring(LAND) }, PAVING);
   const lay = (flat: number[], finish: Finish) => {
-    const p = ring(flat);
-    m.plate({ y: 0.045, p: grow(p, 0.22) }, PALE);
+    const p = soft(ring(flat));
+    m.plate({ y: 0.045, p: grow(p, 0.17) }, PALE);
     m.plate({ y: 0.06, p }, finish);
     // Beds without courts or buildings are clipped flat, a hand above the path.
     const open =
@@ -682,8 +698,8 @@ function entrance(m: Model) {
       const [a, b] = at(6, 50);
       m.run(curve(15.3, a, b, 0), block(0.5, 0.45), WHITE);
       const [c, d] = at(19, 50);
-      m.run(curve(21.4, c, d, 0.05), hedge(1.2, 0.42), RED);
-      m.run(curve(25.4, c, d, 0.05), hedge(3, 0.3), RED);
+      m.run(curve(21.4, c, d, 0.05), hedge(1.2, 0.2), RED);
+      m.run(curve(25.4, c, d, 0.05), hedge(3, 0.2), RED);
       // Concrete wings fall from the cascade to the ground.
       const [e, f] = at(15.5, 40);
       const wing = curve(27.3, e, f, 0, 2.5).map(([x, , z]): Vec => {
@@ -701,7 +717,7 @@ function entrance(m: Model) {
         CONCRETE,
       );
     }
-    m.run(curve(22.35, -16, 16, 0.05), hedge(0.45, 0.34), RED);
+    m.run(curve(22.35, -16, 16, 0.05), hedge(0.45, 0.2), RED);
     // Dark cascade over a shallow pool with jets.
     m.sheet(
       12,
@@ -720,7 +736,7 @@ function entrance(m: Model) {
     );
     m.run(curve(23.7, -15.5, 15.5, 0), block(0.3, 0.2), stone("#4b4947"));
     // Behind the wall: flowers round the palms, clipped cover and a lawn.
-    m.run(curve(29.8, -42, 42, 0.05), hedge(2.6, 0.28), RED);
+    m.run(curve(29.8, -42, 42, 0.05), hedge(2.6, 0.2), RED);
     m.plate({ y: 0.09, p: sector(33.6, 36, -36, 36) }, TURF);
     m.fine = true;
     // Petunias over the beds, red with some white.
@@ -730,14 +746,14 @@ function entrance(m: Model) {
         [21.4, 1],
         [25.4, 2.7],
       ])
-        for (let i = 0; i < wide * 90; i++)
+        for (let i = 0; i < wide * 150; i++)
           flowers.push(
             arc(
               r + (hash(i * 3.1 + r) - 0.5) * wide,
               s * (19 + 31 * hash(i + r + s)),
             ),
           );
-    for (let i = 0; i < 330; i++)
+    for (let i = 0; i < 1300; i++)
       flowers.push(
         arc(29.8 + (hash(i * 1.7) - 0.5) * 2.4, -42 + 84 * hash(i + 0.7)),
       );
@@ -746,12 +762,10 @@ function entrance(m: Model) {
         arc(22.35 + (hash(i) - 0.5) * 0.4, -16 + 32 * hash(i + 0.4)),
       );
     PETALS.forEach((finish, k) => {
-      tufts(
+      blossoms(
         m,
-        flowers.filter((_, i) => (i % 9 < 6 ? 0 : i % 9 < 8 ? 1 : 2) === k),
+        flowers.filter((_, i) => (i % 9 < 7 ? 0 : i % 9 < 8 ? 1 : 2) === k),
         finish,
-        [0.16, 0.24, 0.1, 0.24],
-        5,
       );
     });
     for (let i = 0; i < 11; i++) {
@@ -1099,6 +1113,34 @@ function tufts(
   m.add(g, finish);
 }
 
+/** Small petals that lie on a bed, each tilted its own way. */
+function blossoms(m: Model, places: Point[], finish: Finish) {
+  const g = new THREE.BufferGeometry();
+  const position: number[] = [];
+  const normal: number[] = [];
+  const index: number[] = [];
+  places.forEach(([x, z], n) => {
+    const a = n * 2.4;
+    const r = 0.07 + 0.08 * hash(n);
+    const y = 0.22 + 0.07 * hash(n + 0.5);
+    for (let k = 0; k < 4; k++) {
+      const t = a + (k * Math.PI) / 2;
+      position.push(
+        x + Math.cos(t) * r,
+        y + (k % 2 ? 0 : k - 1) * r * 0.6,
+        z + Math.sin(t) * r,
+      );
+      normal.push(Math.cos(a) * 0.4, 0.9, Math.sin(a) * 0.4);
+    }
+    const v = n * 4;
+    index.push(v, v + 2, v + 1, v, v + 3, v + 2);
+  });
+  g.setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3));
+  g.setIndex(index);
+  m.add(g, finish);
+}
+
 export function diacPark() {
   const m = new Model(420);
   beds(m);
@@ -1178,7 +1220,7 @@ export function diacPark() {
           Math.floor((a[0] + s) / 9) + Math.floor(a[1] / 9) * 17 + i,
         );
         if (
-          patch < 0.42 &&
+          patch < 0.24 &&
           !taken(
             a[0] + ((b[0] - a[0]) * s) / l,
             a[1] + ((b[1] - a[1]) * s) / l,

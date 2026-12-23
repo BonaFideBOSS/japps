@@ -450,6 +450,15 @@ function courtyard(c: Campus, push: number) {
     22.4,
     BROWN,
   );
+  c.walls(
+    [
+      [22.5, 6],
+      [22.5, 0.4],
+    ],
+    0,
+    four,
+    FLUTED,
+  );
   c.front([43.6, 0.6], [26.4, 0.6], 2, 4, "drive");
   c.walls(
     [
@@ -606,7 +615,7 @@ function courtyard(c: Campus, push: number) {
     [46.6, 53, 45],
   ]) {
     c.walls(
-      [park(a, 13.2), park(a, 1.7), park(b, 1.7), park(b, 13.2)],
+      [park(a, 13.2), park(a, 1.7), park(b, 1.7), park(b, 13.2), park(a, 13.2)],
       0,
       19.6,
       BRICK,

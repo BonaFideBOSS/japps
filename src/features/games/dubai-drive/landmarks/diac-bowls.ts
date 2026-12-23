@@ -7,7 +7,7 @@ import {
   fabric,
   grow,
   leaf,
-  Model,
+  type Model,
   metal,
   paint,
   paved,
@@ -441,9 +441,7 @@ export const GARDENS = [settled, across].flatMap((put) => [
   [...SLOPE, ...SLOPE_FOOT].map(put),
 ]);
 
-export function diacBowls() {
-  const m = new Model(300);
+export function diacBowls(m: Model) {
   garden(m, settled, false);
   garden(m, across, true);
-  return m.build();
 }

@@ -8,13 +8,21 @@ import {
   fabric,
   grow,
   leaf,
-  Model,
+  type Model,
   metal,
   paint,
   turned,
   type Vec,
 } from "./coat";
-import { CONCRETE, DARK, Netting, pipe, ring, WHITE } from "./diac-kit";
+import {
+  CONCRETE,
+  DARK,
+  type Netting,
+  pipe,
+  place,
+  ring,
+  WHITE,
+} from "./diac-kit";
 import {
   arc,
   area,
@@ -435,7 +443,7 @@ function planter(m: Model, x: number, z: number) {
 function mainPlayground(m: Model, net: Netting) {
   for (const at of PLANTERS) planter(m, ...at);
   // Hoop with its steel frame, north of the ring.
-  m.at(SHOOT.x + 0.4, 0, SHOOT.z - 7.2, 0, () => {
+  place(m, net, [SHOOT.x + 0.4, 0, SHOOT.z - 7.2], 0, () => {
     for (const x of [-1.6, 1.6]) m.box([x, 0, 0], [0.16, 3.2, 0.16], POST);
     m.box([0, 2.25, 0.03], [3.1, 0.22, 0.1], paint("#6fbf5a", 0.2));
     for (const y of [2.55, 3.1]) m.box([0, y, 0], [3.1, 0.08, 0.08], POST);
@@ -1011,7 +1019,7 @@ function northPlayground(m: Model, net: Netting) {
   ])
     mast(m, x, z, h);
   // Something to climb and slide on below the larger sail.
-  m.at(73.6, 0.08, -13, 0.5, () => {
+  place(m, net, [73.6, 0.08, -13], 0.5, () => {
     for (const u of [-1, 1])
       for (const v of [-1, 1]) m.box([u, 0, v], [0.12, 2.8, 0.12], TIMBER);
     m.box([0, 1.4, 0], [2.1, 0.1, 2.1], TIMBER);
@@ -1069,10 +1077,7 @@ function northPlayground(m: Model, net: Netting) {
   m.fine = false;
 }
 
-export function diacPlaygrounds() {
-  const group = new THREE.Group();
-  const m = new Model(300);
-  const net = new Netting();
+export function diacPlaygrounds(m: Model, net: Netting) {
   const main = new Painted({
     x: -62,
     z: 56,
@@ -1103,6 +1108,5 @@ export function diacPlaygrounds() {
   m.fine = true;
   balls(m);
   m.fine = false;
-  group.add(main.build(), other.build(), m.build(), net.build());
-  return group;
+  return [main.build(), other.build()];
 }
