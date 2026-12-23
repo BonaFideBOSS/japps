@@ -56,6 +56,24 @@ most. A frame at 60 per second lasts 16.7 ms, so a few stay free for driving.
   the viewer. Stations of one kind share their golden shell.
 - Tiles are asked for where the viewer will be in a few seconds.
 
+## Hand-made models
+
+Landmarks and the metro are code, up to a third of a second of it for a single
+model. `landmarks/worker.ts` runs it, the nearest model first, and hands over
+parcels (`parcel.ts`): numbers for the graphics card, and materials as the few
+settings and shader edits that make them up (`recipes` in `shaders.ts`). The page
+does not even load that code. `raiser.ts` asks for models and puts them up,
+`unpack.ts` puts them together again, and `dock.ts` sends the largest ones to the
+graphics card in helpings of 2 MB per frame before they come into view.
+
+A model may use anything that `pack.ts` can describe: groups, meshes, levels made
+by `fading`, instanced meshes, standard materials changed by `patch`, pictures
+drawn on a canvas and `fileTexture`. Ground that is drawn anew when somebody comes
+near uses `hasCloseUp`. Whatever else a model does (its own `onBeforeRender`, live
+uniforms) makes `pack.ts` refuse it, and the page builds that one as it did before;
+the console says so and a test fails. The page also takes over when workers or
+`OffscreenCanvas` are missing or the worker fails (`yard.ts`).
+
 ## Measuring
 
 Add `#bench` to the address of the game, or `#bench=short` for one highway and one

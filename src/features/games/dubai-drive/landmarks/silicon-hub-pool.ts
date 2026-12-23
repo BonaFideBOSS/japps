@@ -50,23 +50,25 @@ export function stillPools(
   );
   g.setIndex(index);
 
-  // Middle and direction of the front; half sizes, foot, top and look.
-  const where: THREE.Vector4[] = [];
-  const size: THREE.Vector4[] = [];
-  const foot: number[] = [];
+  // Middle and direction of the front; half sizes, top and look; foot. They
+  // never change, so they are constants of the shader and travel with it.
+  const vec4 = (...v: number[]) => `vec4(${v.map((n) => n.toFixed(4))})`;
+  const where: string[] = [];
+  const size: string[] = [];
+  const foot: string[] = [];
   for (const q of blocks.slice(0, MOST)) {
     const l = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]) || 1;
     const u = [(q.b[0] - q.a[0]) / l, (q.b[1] - q.a[1]) / l];
     where.push(
-      new THREE.Vector4(
+      vec4(
         (q.a[0] + q.b[0]) / 2 + (u[1] * q.deep) / 2 + dx,
         (q.a[1] + q.b[1]) / 2 - (u[0] * q.deep) / 2 + dz,
         u[0],
         u[1],
       ),
     );
-    size.push(new THREE.Vector4(l / 2, q.deep / 2, q.top + dy, q.look));
-    foot.push(q.foot + dy);
+    size.push(vec4(l / 2, q.deep / 2, q.top + dy, q.look));
+    foot.push((q.foot + dy).toFixed(4));
   }
   const count = where.length;
   return new THREE.Mesh(
@@ -75,17 +77,14 @@ export function stillPools(
       new THREE.MeshStandardMaterial({ color: "#0b1719", envMapIntensity: 0 }),
       "dubai-pool",
       {
-        uniforms: {
-          uWhere: { value: where },
-          uSize: { value: size },
-          uFoot: { value: foot },
-        },
         vertexHead: "varying vec3 vSpot; varying vec3 vWorldP;",
         vertexMain:
           "vSpot = position; vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;",
         fragmentHead: /* glsl */ `
 varying vec3 vSpot; varying vec3 vWorldP;
-uniform vec4 uWhere[${count}]; uniform vec4 uSize[${count}]; uniform float uFoot[${count}];`,
+const vec4 WHERE[${count}] = vec4[${count}](${where});
+const vec4 SIZE[${count}] = vec4[${count}](${size});
+const float FOOT[${count}] = float[${count}](${foot});`,
         color: /* glsl */ `
 vec3 V = normalize(vWorldP - cameraPosition);
 vec2 wave = noise4(vSpot.xz * 3.1 + uTime * .35).rg + noise4(vSpot.zx * 7.3 - uTime * .5).gb - 1.;
@@ -95,7 +94,7 @@ R.y = max(R.y, .004);
 vec3 seen = skyColor(normalize(vec3(R.x, R.y * 1.4 + .16, R.z))) * vec3(.5, .66, .7);
 float near = 1e5;
 for (int i = 0; i < ${count}; i++) {
-  vec4 w = uWhere[i], s = uSize[i];
+  vec4 w = WHERE[i], s = SIZE[i];
   vec2 q = vSpot.xz - w.xy, o = vec2(dot(q, w.zw), dot(q, vec2(-w.w, w.z)));
   vec2 d = vec2(dot(R.xz, w.zw), dot(R.xz, vec2(-w.w, w.z)));
   d = mix(vec2(1e-5), d, step(1e-5, abs(d)));
@@ -105,7 +104,7 @@ for (int i = 0; i < ${count}; i++) {
   near = t;
   vec2 at = o + d * t;
   bool side = lo.x > lo.y;
-  float along = side ? at.y : at.x, half_ = side ? s.y : s.x, up = h - uFoot[i];
+  float along = side ? at.y : at.x, half_ = side ? s.y : s.x, up = h - FOOT[i];
   vec2 n = side ? w.zw * -sign(d.x) : vec2(-w.w, w.z) * -sign(d.y);
   float sun = max(dot(vec3(n.x, 0., n.y), uSun), 0.);
   vec3 wall = vec3(.6, .56, .48) * ((.3 + .9 * sun) * uDay + .03 * uNight);

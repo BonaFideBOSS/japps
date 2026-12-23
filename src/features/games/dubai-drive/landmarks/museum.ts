@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { mirror } from "../facade";
+import { fileTexture } from "../pictures";
 import { patch } from "../shaders";
 import type { Point } from "./kit";
 import { museumGarden } from "./museum-garden";
@@ -275,7 +276,7 @@ function hill(skin: THREE.Material) {
 /** Museum of the Future: a silver ring on a green hill, wrapped in script. */
 export function museumOfTheFuture(skin: THREE.Material) {
   const group = new THREE.Group();
-  const texture = new THREE.TextureLoader().load("/dubai/museum.webp");
+  const texture = fileTexture("/dubai/museum.webp");
   texture.anisotropy = 8;
   texture.generateMipmaps = true;
   group.add(steelRing(texture), hill(skin), ...museumGarden(at).children);

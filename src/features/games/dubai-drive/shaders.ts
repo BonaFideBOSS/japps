@@ -316,6 +316,12 @@ export interface Edits {
   lift?: string;
 }
 
+/** What each material was patched with, so that it can be made again elsewhere. */
+export const recipes = new WeakMap<
+  THREE.Material,
+  { key: string; edits: Edits }
+>();
+
 /**
  * Extend a standard material. `color` may set diffuseColor, gRough, gMetal and
  * gGlow (light added on top, such as reflections).
@@ -414,5 +420,6 @@ ${edits.leaves ?? "reflectedLight.indirectSpecular += skySheen(normal, geometryV
       .replace("#include <tonemapping_fragment>", airApplied);
   };
   material.customProgramCacheKey = () => key;
+  recipes.set(material, { key, edits });
   return material;
 }

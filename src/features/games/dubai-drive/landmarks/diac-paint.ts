@@ -2,8 +2,8 @@
 // rubber playgrounds, artificial grass, sand and slabs. The paint is drawn from
 // above onto one picture per place, sharp only while the viewer is close.
 import * as THREE from "three";
-import { packed } from "../pictures";
 import { patch } from "../shaders";
+import { hasCloseUp, plainTexture } from "./close-up";
 import type { Vec } from "./coat";
 import type { Point } from "./kit";
 
@@ -154,45 +154,20 @@ export class Painted {
       }
       return canvas;
     };
-    const plain = (canvas: HTMLCanvasElement) => {
-      const map: THREE.Texture = new THREE.CanvasTexture(canvas);
-      map.flipY = false;
-      map.colorSpace = THREE.SRGBColorSpace;
-      map.anisotropy = 8;
-      return map;
-    };
-    const small = plain(drawn(5));
-    const m = material(small);
-    const mesh = new THREE.Mesh(g, m);
-    let sharp: THREE.Texture | null = null;
-    let near = false;
-    const middle = new THREE.Vector3();
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    const sharpen = async () => {
-      const canvas = drawn(plan.sharp / (coarse ? 2 : 1));
-      const next = (await packed(canvas, false)) ?? plain(canvas);
-      // The viewer may have driven on meanwhile.
-      if (!near || sharp) next.dispose();
-      else m.map = sharp = next;
-    };
-    const reach = 90 + Math.hypot(plan.w, plan.d) / 2;
+    const mesh = new THREE.Mesh(g, material(plainTexture(drawn(5))));
     g.computeBoundingSphere();
-    mesh.onBeforeRender = (_renderer, _scene, camera) => {
-      const { center } = g.boundingSphere as THREE.Sphere;
-      const d = middle
-        .copy(center)
-        .applyMatrix4(mesh.matrixWorld)
-        .distanceTo(camera.position);
-      if (!near && d < reach) {
-        near = true;
-        void sharpen();
-      } else if (near && d > reach + 60) {
-        near = false;
-        sharp?.dispose();
-        sharp = null;
-        m.map = small;
-      }
-    };
+    const { center } = g.boundingSphere as THREE.Sphere;
+    const near = 90 + Math.hypot(plan.w, plan.d) / 2;
+    hasCloseUp(
+      mesh,
+      {
+        spot: center.toArray(),
+        near,
+        far: near + 60,
+        sharp: [plan.sharp, plan.sharp / 2],
+      },
+      drawn,
+    );
     return mesh;
   }
 }

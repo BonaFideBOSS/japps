@@ -16,6 +16,7 @@ import {
   type Plant,
   plantShare,
   setPlantTime,
+  whenGrown,
   wind,
 } from "./foliage";
 import { fetchPacked } from "./format";
@@ -24,12 +25,8 @@ import { Governor } from "./governor";
 import { BLOCK, heightAt, type MapIndex, STEP, TILE, toLatLon } from "./grid";
 import { type Label, LabelLayer } from "./labels";
 import { LampLight, onlyFar } from "./lamp-light";
-import {
-  buildLandmarks,
-  coat,
-  raiseLandmark,
-  setLandmarkNight,
-} from "./landmarks";
+import { Dock } from "./landmarks/dock";
+import { Raiser, setLandmarkNight } from "./landmarks/raiser";
 import {
   casts,
   extent,
@@ -52,8 +49,6 @@ import {
   skyMaterial,
 } from "./materials";
 import { hash } from "./mesh";
-import { buildMetro } from "./metro";
-import type { MetroMap } from "./metro/data";
 import { NearGround } from "./near-ground";
 import { outdoorGeometries } from "./outdoor";
 import { setPacker, toTexture } from "./pictures";
@@ -363,8 +358,10 @@ export class World {
   private signs: SignLayer;
   private mosque = mosqueGeometries();
   private panel = new THREE.BoxGeometry(1, 0.06, 1);
-  private landmarks: THREE.Group[];
-  private raising = true;
+  private raiser: Raiser;
+  private dock: Dock;
+  /** Hand-made models on their way into the picture. */
+  private rising = 0;
   private raised = 0;
   private labelLayer: LabelLayer;
   private timer = 0;
@@ -524,13 +521,8 @@ export class World {
     for (const [i, j] of index.tiles) this.tileKeys.add(`${i}_${j}`);
     for (const [i, j] of index.roads) this.roadKeys.add(`${i}_${j}`);
     this.streetKeys = new Set(index.streets);
-    this.landmarks = buildLandmarks(
-      index.footprints,
-      this.materials.structure,
-      [index.x0, index.z0],
-    );
-    this.scene.add(...this.landmarks);
-    this.mirrors.push(coat());
+    this.dock = new Dock(this.renderer);
+    this.raiser = this.hireRaiser(quality.foliage.full);
     const known = new Set(landmarks.map((l) => l.name));
     this.farLabels = [
       ...landmarks.slice(0, -1).map((l) => ({
@@ -576,7 +568,6 @@ export class World {
     this.foliage.lighten();
     this.addHorizon();
     void this.loadSkyline();
-    void this.loadMetro();
     this.setTime("day");
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(canvas);
@@ -621,7 +612,7 @@ export class World {
     const quality = qualityOf(share);
     this.quality = quality;
     thrift.reach = quality.reach;
-    for (const mark of this.landmarks) refade(mark);
+    for (const mark of this.raiser.groups) refade(mark);
     plantShare.value = quality.trees;
     this.pipeline?.adapt(quality);
     this.lampLight.adapt(quality);
@@ -644,11 +635,11 @@ export class World {
    * Compiles in the background what an object needs. The picture it is drawn
    * into decides which shader that is.
    */
-  private prepare(object: THREE.Object3D) {
+  private async prepare(object: THREE.Object3D) {
     this.renderer.setRenderTarget(this.pipeline?.picture ?? null);
     const done = this.renderer.compileAsync(object, this.camera, this.scene);
     this.renderer.setRenderTarget(null);
-    return done;
+    await done;
   }
 
   /**
@@ -723,6 +714,8 @@ export class World {
     wall.dispose();
     if (this.disposed) return;
     this.renderer.setAnimationLoop(this.frame);
+    // Hand-made models come on top of a city that can be seen already.
+    this.raiser.start();
   }
 
   private contextLost = (event: Event) => {
@@ -739,7 +732,64 @@ export class World {
     this.arrived.push(data);
   };
 
-  /** Shows a new landmark once the browser has prepared its materials. */
+  /** The hand-made models, which arrive once the first picture stands. */
+  private hireRaiser(leaves: number) {
+    const { index } = this;
+    let greenery = {};
+    whenGrown((grown) => {
+      greenery = grown;
+    });
+    return new Raiser({
+      site: {
+        footprints: index.footprints,
+        corner: [index.x0, index.z0],
+        base: location.origin + BASE,
+      },
+      leaves,
+      stock: { structure: this.materials.structure, ...greenery },
+      onGroups: (groups) => {
+        this.scene.add(...groups);
+        this.settleLandmarks();
+      },
+      onLost: () =>
+        this.fail("Part of the map did not load. Check your connection."),
+    });
+  }
+
+  /** Landmarks stand on the ground, as far as it is known. */
+  private settleLandmarks() {
+    for (const mark of this.raiser.unplaced) {
+      const { group, lift } = mark;
+      const { x, z } = group.position;
+      const y = lift ? this.bareTerrain(x, z) : this.terrain(x, z);
+      if (y !== null) group.position.y = y + lift;
+    }
+    this.shifted = true;
+  }
+
+  /** Shaders that were asked for, each with the moment it is there. */
+  private shaders = new Map<string, Promise<unknown>>();
+  /** Small jobs for landmarks, spread over the frames. */
+  private chores: (() => void)[] = [];
+
+  /** Compiles what a landmark needs, unless an earlier one needed the same. */
+  private compile(mark: THREE.Group) {
+    const needed = new Set<string>();
+    mark.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const many = o instanceof THREE.InstancedMesh;
+      const key = `${o.material.uuid},${many},${many && !!o.instanceColor}`;
+      needed.add(key);
+      if (this.shaders.has(key)) return;
+      const job = new Promise((done) => {
+        this.chores.push(() => done(this.prepare(o).catch(() => {})));
+      });
+      this.shaders.set(key, job);
+    });
+    return Promise.all([...needed].map((key) => this.shaders.get(key)));
+  }
+
+  /** Shows a new landmark once the browser has all it takes to draw it. */
   private present(mark: THREE.Group) {
     mark.traverse((o) => {
       if (!(o instanceof THREE.Mesh) || o.material === this.materials.structure)
@@ -749,9 +799,18 @@ export class World {
       o.material.envMapIntensity = this.night === 1 ? 0.3 : 0.6;
     });
     setLandmarkNight([mark], this.night);
+    mark.updateMatrixWorld(true);
     mark.visible = false;
-    void this.prepare(mark).finally(() => {
+    this.rising++;
+    const ready = [
+      this.compile(mark),
+      this.dock.add(mark, this.camera.position, this.leastSize),
+    ];
+    void Promise.all(ready).finally(() => {
+      this.rising--;
+      if (this.disposed) return;
       mark.visible = true;
+      this.raised++;
       this.stale();
       mark.updateMatrixWorld(true);
       mark.traverse((o) => {
@@ -775,25 +834,21 @@ export class World {
 
   /** Hand over at most one finished piece per frame, so none feels heavy. */
   private unpack() {
+    const { x, z } = this.controls.pose;
+    this.raiser.ask(x, z);
     const data = this.arrived.shift();
     if (!data) {
       // Quiet frames add hand-made landmarks, the nearest first, for as long
       // as nobody would notice.
       const start = performance.now();
-      while (this.raising && performance.now() - start < 3) {
-        const { x, z } = this.controls.pose;
-        let mark: THREE.Group | null;
-        try {
-          mark = raiseLandmark(this.landmarks, x, z);
-        } catch (error) {
-          // One broken model must not stop the whole city.
-          console.error("A landmark could not be built.", error);
-          continue;
-        }
-        this.raising = mark !== null;
+      const spare = () => performance.now() - start < 3;
+      while (this.chores.length && spare()) this.chores.shift()?.();
+      this.dock.send();
+      // Small models go to the card with the next picture, so only a few.
+      for (let k = 0; k < 4 && spare(); k++) {
+        const mark = this.raiser.raise(x, z);
         if (!mark) break;
         mirrored(mark);
-        this.raised++;
         this.present(mark);
       }
       return;
@@ -827,23 +882,6 @@ export class World {
   }
 
   // ----- scenery that is always present -----
-
-  /** Lines, stations and footbridges of the metro join the landmarks. */
-  private async loadMetro(tries = 3) {
-    try {
-      const answer = await fetch(`${BASE}/metro.json`);
-      if (!answer.ok) throw new Error(answer.statusText);
-      const groups = buildMetro((await answer.json()) as MetroMap);
-      if (this.disposed) return;
-      this.landmarks.push(...groups);
-      this.scene.add(...groups);
-      this.raising = true;
-    } catch {
-      if (this.disposed) return;
-      if (tries > 1) setTimeout(() => void this.loadMetro(tries - 1), 4000);
-      else this.fail("Part of the map did not load. Check your connection.");
-    }
-  }
 
   private addHorizon() {
     const { nx, ny, x0, z0 } = this.index;
@@ -1115,14 +1153,7 @@ export class World {
     });
     for (let k = 0; k < 4; k++)
       this.settleSkyline(`${bi * 2 + (k & 1)}_${bj * 2 + (k >> 1)}`, heights);
-    for (const mark of this.landmarks) {
-      const { lift, placed } = mark.userData;
-      if (placed) continue;
-      const { x, z } = mark.position;
-      const y = lift ? this.bareTerrain(x, z) : this.terrain(x, z);
-      if (y !== null) mark.position.y = y + (lift ?? 0);
-    }
-    this.shifted = true;
+    this.settleLandmarks();
   }
 
   private removeBlock(key: string, block: Block) {
@@ -1588,18 +1619,9 @@ export class World {
     const low = pose.altitude < 45;
     const lanes = this.laneReach();
     const wanted: { score: number; run: () => void }[] = [];
-    for (const { position: p, userData: u } of this.landmarks)
-      if (
-        u.drop &&
-        Math.hypot(p.x - pose.x, p.z - pose.z) > (u.within ?? 0) * 1.8
-      )
-        u.drop();
     // Some details are only made once somebody comes near them.
-    this.raising ||= this.landmarks.some(({ position: p, userData: u }) => {
-      if (!u.raise) return false;
-      return !u.within || Math.hypot(p.x - pose.x, p.z - pose.z) < u.within;
-    });
-    let pending = this.raising ? 1 : 0;
+    const raising = this.raiser.tend(pose.x, pose.z) || this.rising > 0;
+    let pending = raising ? 1 : 0;
     let ready = 0;
     for (const [key, kind] of this.blockKinds) {
       const [i, j] = key.split("_").map(Number);
@@ -1689,9 +1711,11 @@ export class World {
 
     this.settleLeaves();
     const cam = this.camera.position;
-    const small = 0.0024 / thrift.reach;
+    const small = this.leastSize;
+    this.dock.look(cam, small);
     for (const { mesh, centre, radius } of this.parts)
-      mesh.visible = radius > centre.distanceTo(cam) * small;
+      mesh.visible =
+        radius > centre.distanceTo(cam) * small && !this.dock.holds(mesh);
     // Far away, only buildings tall enough to see are worth drawing.
     for (const entry of this.skyline.values()) {
       const d = Math.max(entry.mesh.position.distanceTo(cam) - 2800, 0);
@@ -1710,6 +1734,10 @@ export class World {
     }
   }
   private progress = 0;
+  /** Radius per metre of distance below which a part cannot be made out. */
+  private get leastSize() {
+    return 0.0024 / thrift.reach;
+  }
 
   /** Bring in or drop the kerbs and furniture around the camera. */
   private settleStreets(
@@ -2182,7 +2210,7 @@ export class World {
     this.haze.set(s.horizon);
     this.scene.background = this.haze;
     this.renderer.toneMappingExposure = s.exposure;
-    setLandmarkNight(this.landmarks, s.night);
+    setLandmarkNight(this.raiser.groups, s.night);
     this.scene.traverse((o) => {
       if (o.userData.lamp) o.visible = s.night > 0;
     });
@@ -2610,6 +2638,7 @@ export class World {
     this.controls.dispose();
     this.canvas.removeEventListener("webglcontextlost", this.contextLost);
     for (const w of this.workers) w.terminate();
+    this.raiser.dispose();
     for (const [key, t] of this.tiles)
       if (typeof t === "object") this.removeTile(key, t);
     for (const [key, b] of this.blocks)
@@ -2627,6 +2656,7 @@ export class World {
     this.environment?.dispose();
     this.water.dispose();
     for (const mesh of this.leafy.values()) mesh.dispose();
+    this.dock.dispose();
     this.lampLight.dispose();
     this.city?.dispose();
     this.pipeline?.dispose();

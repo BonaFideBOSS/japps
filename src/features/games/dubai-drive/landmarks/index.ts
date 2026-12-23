@@ -1,8 +1,7 @@
 // Every building whose shape cannot be described by extruding a footprint.
 
-import * as THREE from "three";
+import type * as THREE from "three";
 import { DECK, decks } from "../decks";
-import { casts, extent } from "../layers";
 import { addressDowntown } from "./address-downtown";
 import { alWaslDome } from "./al-wasl";
 import { arena } from "./arena";
@@ -132,43 +131,3 @@ export function buildLandmarks(
     return group;
   });
 }
-
-function shade(group: THREE.Group) {
-  group.traverse((o) => {
-    if (o instanceof THREE.Mesh && !o.userData.ghost) {
-      const detail = o.parent instanceof THREE.LOD;
-      casts(o, !detail && extent(o).radius > 9 ? "large" : "small");
-      o.receiveShadow = true;
-    }
-  });
-}
-
-/** Builds and returns the nearest landmark still waiting; null if none is near enough. */
-export function raiseLandmark(groups: THREE.Group[], x: number, z: number) {
-  let next = null as THREE.Group | null;
-  let least = Number.POSITIVE_INFINITY;
-  for (const group of groups) {
-    if (!group.userData.raise) continue;
-    const { position: p, userData } = group;
-    const d = (p.x - x) ** 2 + (p.z - z) ** 2;
-    if (userData.within && d > userData.within ** 2) continue;
-    if (d < least) [next, least] = [group, d];
-  }
-  if (!next) return null;
-  next.userData.raise();
-  shade(next);
-  return next;
-}
-
-export { coat } from "./coat";
-
-export function setLandmarkNight(groups: THREE.Group[], night: number) {
-  for (const group of groups)
-    group.traverse((o) => {
-      if (o instanceof THREE.Mesh) {
-        const m = o.material as THREE.MeshStandardMaterial;
-        m.emissiveIntensity = night * 0.5;
-      }
-    });
-}
-export { refade } from "../layers";

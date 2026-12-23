@@ -12,8 +12,8 @@ import {
   WAY,
 } from "../decks";
 import { type Bay, deckBays, rearBays } from "../parking";
-import { packed } from "../pictures";
 import { patch } from "../shaders";
+import { hasCloseUp, plainTexture } from "./close-up";
 
 /** The picture's corner and size in the deck's own metres. */
 export const SHEET = { x: -84, z: -94, w: 168, d: 186 };
@@ -415,42 +415,13 @@ export class DeckTop {
       draw(canvas, deck, scale);
       return canvas;
     };
-    const plain = (canvas: HTMLCanvasElement) => {
-      const map: THREE.Texture = new THREE.CanvasTexture(canvas);
-      map.flipY = false;
-      map.colorSpace = THREE.SRGBColorSpace;
-      map.anisotropy = 8;
-      return map;
-    };
-    const small = plain(drawn(2));
-    const m = material(small);
-    const mesh = new THREE.Mesh(g, m);
-    let sharp: THREE.Texture | null = null;
-    let near = false;
-    const middle = new THREE.Vector3();
-    const fine = window.matchMedia("(pointer: coarse)").matches ? 6 : 14;
-    const sharpen = async () => {
-      const canvas = drawn(fine);
-      const next = (await packed(canvas, false)) ?? plain(canvas);
-      // The viewer may have driven on meanwhile.
-      if (!near || sharp) next.dispose();
-      else m.map = sharp = next;
-    };
+    const mesh = new THREE.Mesh(g, material(plainTexture(drawn(2))));
     // The sharp picture only exists for the deck or two next to the camera.
-    mesh.onBeforeRender = (_renderer, _scene, camera) => {
-      const d = middle
-        .setFromMatrixPosition(mesh.matrixWorld)
-        .distanceTo(camera.position);
-      if (!near && d < 190) {
-        near = true;
-        void sharpen();
-      } else if (near && d > 260) {
-        near = false;
-        sharp?.dispose();
-        sharp = null;
-        m.map = small;
-      }
-    };
+    hasCloseUp(
+      mesh,
+      { spot: [0, 0, 0], near: 190, far: 260, sharp: [14, 6] },
+      drawn,
+    );
     return mesh;
   }
 }

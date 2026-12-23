@@ -38,6 +38,16 @@ export function toTexture(image: Picture, srgb = false): THREE.Texture {
   return texture;
 }
 
+/** A picture among the files of the site. In a worker only its name is noted. */
+export function fileTexture(file: string): THREE.Texture {
+  const texture =
+    typeof Image === "undefined"
+      ? new THREE.Texture()
+      : new THREE.TextureLoader().load(file);
+  texture.userData.file = file;
+  return texture;
+}
+
 type Packer = (image: ImageBitmap, alpha: boolean) => Promise<Picture | null>;
 let packer: Packer | null = null;
 /** Set by the world, which owns the workers. */
@@ -52,13 +62,20 @@ export const setPacker = (next: Packer | null) => {
 export async function packed(canvas: HTMLCanvasElement, alpha: boolean) {
   if (!packer) return null;
   try {
-    const image = await createImageBitmap(canvas, {
-      premultiplyAlpha: "none",
-      colorSpaceConversion: "none",
-    });
-    const picture = await packer(image, alpha);
-    return picture && toTexture(picture, true);
+    return await fromBitmap(
+      await createImageBitmap(canvas, {
+        premultiplyAlpha: "none",
+        colorSpaceConversion: "none",
+      }),
+      alpha,
+    );
   } catch {
     return null;
   }
+}
+
+/** The same for a drawing that comes from a worker; it is used up. */
+export async function fromBitmap(image: ImageBitmap, alpha: boolean) {
+  const picture = packer ? await packer(image, alpha) : image;
+  return picture && toTexture(picture, true);
 }

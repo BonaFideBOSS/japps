@@ -143,7 +143,7 @@ export function longAxis(ring: Point[]): Point {
   return [best[0], best[1]];
 }
 
-/** An empty group that builds its model when raiseLandmark() asks for it. */
+/** An empty group that builds its model when the yard asks for it. */
 export function later(build: () => THREE.Group) {
   const group = new THREE.Group();
   group.userData.raise = () => {

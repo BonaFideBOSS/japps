@@ -1104,6 +1104,23 @@ export function whenGrown(dress: (greenery: Greenery) => void) {
   else waiting.add(dress);
 }
 
+/**
+ * Greenery for a worker, where no leaves grow: only good for building with. The
+ * page puts its own in place of whatever bears the same name.
+ */
+export function standIns(full: number): Greenery {
+  fullness = full;
+  grown = {
+    near: new THREE.MeshStandardMaterial(),
+    edging: new THREE.MeshStandardMaterial(),
+    far: new THREE.MeshStandardMaterial(),
+    shadow: new THREE.MeshDepthMaterial(),
+    quad: quad(),
+    flowers: flowers(),
+  };
+  return grown;
+}
+
 /** Landmarks mirror the sky and plants do not, whoever asks for it. */
 function matt(m: THREE.MeshStandardMaterial) {
   return Object.defineProperty(m, "envMap", {
@@ -1111,6 +1128,8 @@ function matt(m: THREE.MeshStandardMaterial) {
     set: () => {},
   });
 }
+
+const quad = () => new THREE.PlaneGeometry(2, 1).translate(0, 0.5, 0);
 
 /** Half width, height and base of each plant's photograph. */
 const frames: [Plant, number, number, number][] = [
@@ -1233,7 +1252,7 @@ export function buildFoliage(
   const nearMaterial = material("dubai-leaves", "near", leaves);
   const edgingMaterial = material("dubai-edging", "edging", leaves);
   const { photos, faces } = photograph(renderer, near, leaves, size);
-  const far = new THREE.PlaneGeometry(2, 1).translate(0, 0.5, 0);
+  const far = quad();
   const farMaterial = material("dubai-leaves-far", "far", leaves, {
     uPhotos: { value: photos.texture },
     uFaces: { value: faces.texture },

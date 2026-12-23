@@ -114,7 +114,7 @@ export function coastLandmarks(
   skin: THREE.Material,
 ): Placed[] {
   const list: Placed[] = [];
-  // Only an empty group for now; raiseLandmark() fills it while driving.
+  // Only an empty group for now, filled when somebody comes near, see yard.ts.
   const put = (
     name: string,
     build: () => THREE.Group,
