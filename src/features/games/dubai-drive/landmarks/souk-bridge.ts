@@ -15,11 +15,12 @@ const TIMBER: Finish = { kind: STONE, a: "#7c4a30" };
 /** Top of the paving: high enough to hide the two mapped paths it carries. */
 const DECK = 8.1;
 const FLAT = 29;
-/** The last metres run down to the paths at both ends. */
-const top = (x: number) => DECK - Math.max(Math.abs(x) - FLAT, 0) * 0.114;
+/** The last metres run down: to a path at the mall, to the wall of the Souk. */
+const top = (x: number) =>
+  DECK - Math.max(Math.abs(x) - FLAT, 0) * (x < 0 ? 0.052 : 0.114);
 // Outline as mapped, x along the bridge towards the mall, z to the south-east.
 const PLAN: Point[] = [
-  [-35.2, -9],
+  [-43.8, -9],
   [-18, -9],
   [-18, -13.6],
   [17, -13.6],
@@ -34,7 +35,7 @@ const PLAN: Point[] = [
   [-6, 11.6],
   [-13.5, 11.6],
   [-13.5, 8.2],
-  [-32.4, 8.4],
+  [-40.7, 8.4],
 ];
 /** Middle of the two gates, along the bridge. */
 const GATES = [-21, 20.4];
@@ -296,7 +297,7 @@ export function soukBridge(skin: THREE.Material) {
   solid.cap(inner, DECK);
   for (const s of [-1, 1]) {
     const [a, b] = s < 0 ? [-9, 8.4] : [-8.5, 8.2];
-    const [p, q] = s < 0 ? [-35.2, -32.4] : [36, 36];
+    const [p, q] = s < 0 ? [-43.8, -40.7] : [36, 36];
     solid.cap(
       [
         [FLAT * s, a],
@@ -321,8 +322,6 @@ export function soukBridge(skin: THREE.Material) {
     ];
     balustrade(solid, cut(a), cut(b));
   });
-  // Beside the way out, where the Souk path runs lower.
-  balustrade(solid, [-33.6, 4.2], [-32.2, 8.1]);
   for (const x of GATES) for (const s of [-1, 1]) tower(solid, x, s * 5.1);
   vault(solid, GATES[0] + 2.5, GATES[1] - 2.5);
   field(solid, -28.7, -23.8, 2.1);
