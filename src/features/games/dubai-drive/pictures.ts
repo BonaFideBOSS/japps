@@ -1,0 +1,64 @@
+// Pictures on their way to the graphics card. Large ones are packed by the
+// workers first (see compress.ts); any part of the game may ask for that.
+import * as THREE from "three";
+import type { Picture } from "./worker";
+
+/** Turns a picture from a worker into a texture; `srgb` for colours. */
+export function toTexture(image: Picture, srgb = false): THREE.Texture {
+  let texture: THREE.Texture;
+  if ("levels" in image) {
+    const { packing, alpha, levels } = image;
+    texture = new THREE.CompressedTexture(
+      levels,
+      levels[0].width,
+      levels[0].height,
+      packing === "etc"
+        ? THREE.RGB_ETC2_Format
+        : alpha
+          ? THREE.RGBA_S3TC_DXT5_Format
+          : THREE.RGB_S3TC_DXT1_Format,
+    );
+    // The blocks live on the card now; the page need not keep them.
+    texture.onUpdate = () => {
+      texture.mipmaps = [];
+    };
+  } else if ("pixels" in image) {
+    texture = new THREE.DataTexture(image.pixels, image.size, image.size);
+    texture.generateMipmaps = true;
+  } else {
+    texture = new THREE.Texture(image);
+    texture.onUpdate = () => image.close();
+  }
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  texture.flipY = false;
+  texture.anisotropy = 8;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+type Packer = (image: ImageBitmap, alpha: boolean) => Promise<Picture | null>;
+let packer: Packer | null = null;
+/** Set by the world, which owns the workers. */
+export const setPacker = (next: Packer | null) => {
+  packer = next;
+};
+
+/**
+ * A packed copy of something drawn on a canvas, or null if the device reads no
+ * packed colours. With `alpha`, colours come out multiplied by it.
+ */
+export async function packed(canvas: HTMLCanvasElement, alpha: boolean) {
+  if (!packer) return null;
+  try {
+    const image = await createImageBitmap(canvas, {
+      premultiplyAlpha: "none",
+      colorSpaceConversion: "none",
+    });
+    const picture = await packer(image, alpha);
+    return picture && toTexture(picture, true);
+  } catch {
+    return null;
+  }
+}

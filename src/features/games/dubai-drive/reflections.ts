@@ -93,6 +93,11 @@ export class CityReflection {
     uCityAt.value.set(x, y, z, 1);
   }
 
+  /** Takes a new view even if nothing moved. */
+  forget() {
+    this.known = "";
+  }
+
   dispose() {
     shared.uCity.value = null;
     shared.uCityAt.value.w = 0;

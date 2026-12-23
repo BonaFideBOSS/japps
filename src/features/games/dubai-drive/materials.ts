@@ -79,15 +79,16 @@ vec3 readPhoto(vec4 t) {
 }`;
 
 /** Low-resolution photo of the whole emirate, continued to the horizon. */
-export function horizonMaterial(photo: THREE.Texture) {
+export function horizonMaterial(photo: THREE.IUniform<THREE.Texture | null>) {
   return patch(new THREE.MeshStandardMaterial(), "dubai-horizon", {
-    uniforms: { uPhoto: { value: photo } },
+    uniforms: { uPhoto: photo },
     vertexHead: "varying vec2 vMap; varying vec3 vWorldP;",
     vertexMain:
       "vMap = uv; vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;",
     fragmentHead: `varying vec2 vMap; varying vec3 vWorldP; uniform sampler2D uPhoto;\n${water}${reading}`,
     color: /* glsl */ `
-vec3 photo = readPhoto(texture2D(uPhoto, vMap));
+// Pictures from the workers start at the top.
+vec3 photo = readPhoto(texture2D(uPhoto, vec2(vMap.x, 1. - vMap.y)));
 float dist = length(vWorldP - cameraPosition);
 float wet = smoothstep(.0, .025, photo.b - photo.r);
 gGlow = wet * seaLight(seaColor(photo * 1.25), normalize(vWorldP - cameraPosition), vec3(0., 1., 0.), dist);

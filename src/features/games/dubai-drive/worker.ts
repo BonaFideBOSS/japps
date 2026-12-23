@@ -19,7 +19,7 @@ import { buildStreet, drawLettering } from "./street";
 
 export type Request = {
   id: number;
-  type: "block" | "tile" | "relief" | "fit" | "street";
+  type: "block" | "tile" | "relief" | "fit" | "street" | "pack";
   i: number;
   j: number;
   base: string;
@@ -27,6 +27,12 @@ export type Request = {
   size?: number;
   water?: boolean;
   roads?: boolean;
+  /** To pack: a drawing, or the address of a file, and its new size. */
+  image?: ImageBitmap;
+  file?: string;
+  wide?: number;
+  high?: number;
+  alpha?: boolean;
   /** Picture blocks this device reads. */
   packing?: Packing;
   /** Which 250 m square of the tile, for street detail. */
@@ -63,7 +69,13 @@ export type Response =
   | {
       id: number;
       ok: true;
-      result: BlockResult | TileResult | ReliefMesh | Fitout | StreetResult;
+      result:
+        | BlockResult
+        | TileResult
+        | ReliefMesh
+        | Fitout
+        | StreetResult
+        | Picture;
     }
   | { id: number; ok: false; error: string };
 
@@ -96,21 +108,29 @@ async function picture(url: string) {
   });
 }
 
-/** The satellite picture, scaled to a size that can be packed. */
-async function photograph(url: string, packing: Packing) {
-  const image = await picture(url);
-  if (!packs(packing, false) || typeof OffscreenCanvas === "undefined")
+/** Scales a picture to a size that can be packed and does so. */
+function shrink(
+  image: ImageBitmap,
+  packing: Packing,
+  alpha: boolean,
+  wide = 1024,
+  high = wide,
+): Picture {
+  if (!packs(packing, alpha) || typeof OffscreenCanvas === "undefined")
     return image;
-  const size = 1024;
-  const ctx = new OffscreenCanvas(size, size).getContext("2d", {
+  const ctx = new OffscreenCanvas(wide, high).getContext("2d", {
     willReadFrequently: true,
   });
   if (!ctx) return image;
   ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(image, 0, 0, size, size);
+  ctx.drawImage(image, 0, 0, wide, high);
+  const { data } = ctx.getImageData(0, 0, wide, high);
+  if (alpha)
+    for (let i = 0; i < data.length; i += 4)
+      for (let c = 0; c < 3; c++)
+        data[i + c] = (data[i + c] * data[i + 3]) / 255;
   image.close();
-  const { data } = ctx.getImageData(0, 0, size, size);
-  return compress(data, size, size, packing, false) as PackedPicture;
+  return compress(data, wide, high, packing, alpha) as PackedPicture;
 }
 
 const pack = (
@@ -156,8 +176,14 @@ async function unpackedTile(base: string, name: string) {
 
 async function run(
   r: Request,
-): Promise<BlockResult | TileResult | ReliefMesh | Fitout | StreetResult> {
+): Promise<
+  BlockResult | TileResult | ReliefMesh | Fitout | StreetResult | Picture
+> {
   const name = `${r.i}_${r.j}`;
+  if (r.type === "pack") {
+    const image = r.image ?? (await picture(`${r.base}/${r.file}`));
+    return shrink(image, r.packing ?? null, !!r.alpha, r.wide, r.high);
+  }
   if (r.type === "street") {
     const [h, packed] = await Promise.all([
       terrain(r.base, r.i >> 2, r.j >> 2),
@@ -194,7 +220,9 @@ async function run(
   if (r.type === "block") {
     const [h, photo, water, packed] = await Promise.all([
       terrain(r.base, r.i, r.j),
-      photograph(`${r.base}/ground/${name}.webp`, r.packing ?? null),
+      picture(`${r.base}/ground/${name}.webp`).then((image) =>
+        shrink(image, r.packing ?? null, false),
+      ),
       r.water ? picture(`${r.base}/ground/${name}w.webp`) : null,
       r.roads ? fetchPacked(`${r.base}/roads/${name}.bin`) : null,
     ]);

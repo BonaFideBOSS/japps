@@ -44,6 +44,7 @@ import {
 import { hash } from "./mesh";
 import { NearGround } from "./near-ground";
 import { outdoorGeometries } from "./outdoor";
+import { setPacker, toTexture } from "./pictures";
 import { Pipeline } from "./pipeline";
 import { landmarks, type Pose } from "./places";
 import { lampGeometries, mosqueGeometries, propGeometries } from "./props";
@@ -551,7 +552,6 @@ export class World {
         })),
     ];
     this.scene.matrixWorldAutoUpdate = false;
-    this.addHorizon();
     // Leave cores for the page, the browser and later the physics.
     const helpers = Math.min(
       Math.max(Math.floor((navigator.hardwareConcurrency ?? 4) / 3), 2),
@@ -565,6 +565,13 @@ export class World {
       worker.onerror = () => this.fail("The map could not be prepared.");
       this.workers.push(worker);
     }
+    // Only colours that decode by themselves can take the place of drawings.
+    if (extensions.has("WEBGL_compressed_texture_s3tc_srgb"))
+      setPacker((image, alpha) =>
+        this.pack({ image, alpha, wide: 2048, high: 2048 }),
+      );
+    this.foliage.lighten();
+    this.addHorizon();
     void this.loadSkyline();
     this.setTime("day");
     this.observer = new ResizeObserver(() => this.resize());
@@ -743,16 +750,23 @@ export class World {
     this.sincePlan = 1;
   }
 
-  private ask<T>(request: Omit<Request, "id" | "base">, worker: number) {
+  private ask<T>(
+    request: Omit<Request, "id" | "base">,
+    worker: number,
+    gifts: Transferable[] = [],
+  ) {
     const id = ++this.jobId;
     this.busy++;
     return new Promise<T>((done, fail) => {
       this.jobs.set(id, { done: (r) => done(r.result as T), fail });
-      this.workers[worker % this.workers.length].postMessage({
-        ...request,
-        id,
-        base: location.origin + BASE,
-      } satisfies Request);
+      this.workers[worker % this.workers.length].postMessage(
+        {
+          ...request,
+          id,
+          base: location.origin + BASE,
+        } satisfies Request,
+        gifts,
+      );
     });
   }
 
@@ -760,8 +774,15 @@ export class World {
 
   private addHorizon() {
     const { nx, ny, x0, z0 } = this.index;
-    const texture = new THREE.TextureLoader().load(`${BASE}/overview.webp`);
-    texture.anisotropy = 4;
+    const photo = { value: null as THREE.Texture | null };
+    this.pack({ file: "overview.webp", wide: 2048, high: 1024 }).then(
+      (image) => {
+        if (this.disposed) return;
+        photo.value = this.texture(image, true);
+        this.city?.forget();
+      },
+      () => this.fail("Part of the map did not load. Check your connection."),
+    );
     // The picture's edge pixels stretch outwards to meet the horizon.
     const reach = 5;
     // Many small squares: two triangles hundreds of kilometres long lose so much
@@ -775,7 +796,7 @@ export class World {
         (uv.getY(k) - 0.5) * reach + 0.5,
       );
     geometry.scale(reach, reach, 1).rotateX(-Math.PI / 2);
-    const plane = new THREE.Mesh(geometry, horizonMaterial(texture));
+    const plane = new THREE.Mesh(geometry, horizonMaterial(photo));
     plane.position.set(x0 + (nx * BLOCK) / 2, -14, z0 + (ny * BLOCK) / 2);
     // So large a plane has too coarse a depth near the camera and would cover
     // the streets, so it is drawn last, only where nothing else has been.
@@ -931,51 +952,26 @@ export class World {
   // ----- streaming -----
 
   private texture(image: Picture, color: boolean) {
-    if ("levels" in image) {
-      const { packing, alpha, levels } = image;
-      const texture = new THREE.CompressedTexture(
-        levels,
-        levels[0].width,
-        levels[0].height,
-        packing === "etc"
-          ? THREE.RGB_ETC2_Format
-          : alpha
-            ? THREE.RGBA_S3TC_DXT5_Format
-            : THREE.RGB_S3TC_DXT1_Format,
-      );
-      texture.magFilter = THREE.LinearFilter;
-      texture.minFilter = THREE.LinearMipmapLinearFilter;
-      texture.anisotropy = 8;
-      texture.needsUpdate = true;
-      // The blocks live on the card now; the page need not keep them.
-      texture.onUpdate = () => {
-        texture.mipmaps = [];
-      };
-      return texture;
-    }
-    const plain = "pixels" in image;
-    const texture = plain
-      ? new THREE.DataTexture(image.pixels, image.size, image.size)
-      : new THREE.Texture(image);
-    if (plain) {
-      texture.magFilter = THREE.LinearFilter;
-      texture.minFilter = THREE.LinearMipmapLinearFilter;
-      texture.generateMipmaps = true;
-    }
     // The ground shader decodes sRGB itself, so blending stays predictable.
-    texture.colorSpace = THREE.NoColorSpace;
-    texture.flipY = false;
-    texture.anisotropy = color ? 8 : 2;
+    const texture = toTexture(image);
     if (!color) {
       texture.format = THREE.RedFormat;
+      texture.anisotropy = 2;
       texture.generateMipmaps = false;
       texture.minFilter = THREE.LinearFilter;
     }
-    texture.needsUpdate = true;
-    texture.onUpdate = () => {
-      if (!plain) image.close();
-    };
     return texture;
+  }
+
+  /** Packs a picture in a worker: a drawing, or a file of the map. */
+  private pack(
+    what: Pick<Request, "image" | "file" | "wide" | "high" | "alpha">,
+  ) {
+    return this.ask<Picture>(
+      { type: "pack", i: 0, j: 0, packing: this.packing, ...what },
+      this.jobId,
+      what.image ? [what.image] : [],
+    );
   }
 
   private addBlock(key: string, result: BlockResult) {
@@ -2417,6 +2413,7 @@ export class World {
     cam.far = 8200;
     cam.updateProjectionMatrix();
     light.shadow.normalBias = (half / light.shadow.mapSize.x) * 2.6;
+    light.shadow.map ??= slimMap(light.shadow.mapSize.x);
     light.shadow.needsUpdate = true;
   }
   private shadowSpots = Array.from({ length: 3 }, () => ({
@@ -2479,6 +2476,7 @@ export class World {
 
   dispose() {
     this.disposed = true;
+    setPacker(null);
     this.renderer.setAnimationLoop(null);
     this.observer.disconnect();
     this.watcher.disconnect();
@@ -2515,6 +2513,22 @@ export class World {
     // Frees the graphics memory now, not when the page happens to tidy up.
     this.renderer.forceContextLoss();
   }
+}
+
+/** A shadow map. Only depth is read, so the colour part it needs is slim. */
+function slimMap(size: number) {
+  const depthTexture = new THREE.DepthTexture(
+    size,
+    size,
+    THREE.UnsignedIntType,
+  );
+  depthTexture.compareFunction = THREE.LessEqualCompare;
+  depthTexture.minFilter = THREE.LinearFilter;
+  depthTexture.magFilter = THREE.LinearFilter;
+  return new THREE.WebGLRenderTarget(size, size, {
+    format: THREE.RedFormat,
+    depthTexture,
+  });
 }
 
 function toGeometry(data: MeshData) {

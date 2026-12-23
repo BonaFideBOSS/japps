@@ -3,6 +3,7 @@
 // from the right one of eight sides and lit anew by the sun.
 import * as THREE from "three";
 import { ART, type Art, leafAtlas, seeded } from "./leaf-atlas";
+import { packed } from "./pictures";
 import { patch, shared } from "./shaders";
 
 /** Point kinds of the map tiles that are plants with a far stand-in. */
@@ -34,6 +35,8 @@ export interface Foliage {
   farMaterial: THREE.MeshStandardMaterial;
   /** Draws the stand-ins into the shadow maps. */
   shadowMaterial: THREE.MeshDepthMaterial;
+  /** Swaps the leaf atlas for a packed copy once the workers made one. */
+  lighten: () => void;
   dispose: () => void;
 }
 
@@ -1130,7 +1133,7 @@ export function buildFoliage(
   { atlas, photo: size, full }: { atlas: number; photo: number; full: number },
 ): Foliage {
   fullness = full;
-  const leaves = leafAtlas(atlas);
+  let leaves: THREE.Texture = leafAtlas(atlas);
   const near: Record<Plant, THREE.BufferGeometry> = {
     tree: tree(),
     palm: palm(),
@@ -1194,6 +1197,14 @@ gl_Position = projectionMatrix * mvPosition;`,
     edgingMaterial,
     farMaterial,
     shadowMaterial,
+    lighten() {
+      void packed(leaves.image as HTMLCanvasElement, true).then((small) => {
+        if (!small) return;
+        for (const m of [nearMaterial, edgingMaterial]) m.map = small;
+        leaves.dispose();
+        leaves = small;
+      });
+    },
     dispose() {
       const all = [...Object.values(near), ...Object.values(edging), far];
       for (const g of all) g.dispose();
