@@ -782,7 +782,14 @@ export class World {
       const start = performance.now();
       while (this.raising && performance.now() - start < 3) {
         const { x, z } = this.controls.pose;
-        const mark = raiseLandmark(this.landmarks, x, z);
+        let mark: THREE.Group | null;
+        try {
+          mark = raiseLandmark(this.landmarks, x, z);
+        } catch (error) {
+          // One broken model must not stop the whole city.
+          console.error("A landmark could not be built.", error);
+          continue;
+        }
         this.raising = mark !== null;
         if (!mark) break;
         mirrored(mark);
@@ -822,7 +829,7 @@ export class World {
   // ----- scenery that is always present -----
 
   /** Lines, stations and footbridges of the metro join the landmarks. */
-  private async loadMetro() {
+  private async loadMetro(tries = 3) {
     try {
       const answer = await fetch(`${BASE}/metro.json`);
       if (!answer.ok) throw new Error(answer.statusText);
@@ -832,7 +839,9 @@ export class World {
       this.scene.add(...groups);
       this.raising = true;
     } catch {
-      this.fail("Part of the map did not load. Check your connection.");
+      if (this.disposed) return;
+      if (tries > 1) setTimeout(() => void this.loadMetro(tries - 1), 4000);
+      else this.fail("Part of the map did not load. Check your connection.");
     }
   }
 
@@ -1579,6 +1588,12 @@ export class World {
     const low = pose.altitude < 45;
     const lanes = this.laneReach();
     const wanted: { score: number; run: () => void }[] = [];
+    for (const { position: p, userData: u } of this.landmarks)
+      if (
+        u.drop &&
+        Math.hypot(p.x - pose.x, p.z - pose.z) > (u.within ?? 0) * 1.8
+      )
+        u.drop();
     // Some details are only made once somebody comes near them.
     this.raising ||= this.landmarks.some(({ position: p, userData: u }) => {
       if (!u.raise) return false;

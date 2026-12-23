@@ -11,26 +11,39 @@ import { station } from "./station";
 import { fittings, pier, portal, shield, trough } from "./viaduct";
 
 /** Metres within which each kind of thing is worth making. */
-const NEAR = { fittings: 1400, street: 4000, stations: 12000 };
+const NEAR = { fittings: 1000, street: 4000, stations: 12000 };
 
 function waiting(
   x: number,
   z: number,
   build: () => THREE.Group,
   within?: number,
+  /** Leaves memory again once the viewer is far away. */
+  passing = false,
 ) {
   const group = new THREE.Group();
   group.position.set(x, 0, z);
   // World heights are measured, not taken from the terrain below.
   group.userData.placed = true;
   if (within) group.userData.within = within;
-  group.userData.raise = () => {
+  const raise = () => {
     group.userData.raise = undefined;
     const model = build();
     group.position.y = model.position.y;
     group.rotation.copy(model.rotation);
     group.add(...model.children);
+    if (!passing) return;
+    // Made again when somebody comes back.
+    group.userData.drop = () => {
+      group.traverse((o) => {
+        if (o instanceof THREE.Mesh) o.geometry.dispose();
+      });
+      group.clear();
+      group.userData.drop = undefined;
+      group.userData.raise = raise;
+    };
   };
+  group.userData.raise = raise;
   return group;
 }
 
@@ -66,6 +79,7 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
             return model.fineOnly(560);
           },
           NEAR.fittings,
+          true,
         ),
       );
     }

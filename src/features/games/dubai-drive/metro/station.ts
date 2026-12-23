@@ -16,6 +16,7 @@ import {
   type Vec,
 } from "../landmarks/coat";
 import type { Point } from "../landmarks/kit";
+import { refade } from "../layers";
 import type { MetroStation } from "./data";
 import { TRACK } from "./viaduct";
 
@@ -408,7 +409,9 @@ function shared(kind: string) {
     group = shell(SHELLS[kind] ?? SHELLS.leaf).build();
     shells.set(kind, group);
   }
-  return group.clone();
+  const copy = group.clone();
+  refade(copy); // the quality may have changed since the first was made
+  return copy;
 }
 
 export function station(site: MetroStation) {

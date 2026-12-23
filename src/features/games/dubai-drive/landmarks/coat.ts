@@ -546,6 +546,8 @@ export class Model {
     path.forEach(([x, y, z], i) => {
       if (i) along += Math.hypot(x - path[i - 1][0], z - path[i - 1][2]);
       const [rx, rz] = right[i];
+      // The mitre lengthens `right`; a normal must stay one long.
+      const m = Math.hypot(rx, rz) || 1;
       for (let k = 1; k < profile.length; k++) {
         const [p, q] = [profile[k - 1], profile[k]];
         const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
@@ -553,7 +555,7 @@ export class Model {
         const v = position.length / 3;
         for (const [u, h] of [p, q]) {
           position.push(x + rx * u, y + h, z + rz * u);
-          normal.push(rx * side, up, rz * side);
+          normal.push((rx / m) * side, up, (rz / m) * side);
           at.push(...(Math.abs(up) > 0.7 ? [u, along] : [along, h]));
         }
         const back = (profile.length - 1) * 2;

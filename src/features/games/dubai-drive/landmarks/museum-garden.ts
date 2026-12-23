@@ -145,7 +145,7 @@ export function museumGarden(slope: Slope) {
   // Its palm looks away from the museum, the thumb points at the doors.
   m.box([69, -0.8, -21], [4.4, 1.15, 6.4], paint("#aeaba3"));
   m.add(
-    blob(FINGERS, 0.13, 0.13, [1, 1, 1.25])
+    blob(FINGERS, 0.15, 0.13, [1, 1, 1.25])
       .rotateY(Math.PI / 2)
       .translate(69, 0.35, -21),
     chrome("#eef0f1"),
