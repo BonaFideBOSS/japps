@@ -35,7 +35,7 @@ Deploy on Vercel's free plan using the Next.js preset. Follow the deployment con
 
 ## Dubai map data
 
-Dubai Drive streams prebuilt static files from `public/dubai`. See [scripts/dubai-map](scripts/dubai-map/README.md) for the sources, licences, accuracy and rebuild steps.
+Dubai Drive streams prebuilt static files from `public/dubai`. See [scripts/dubai-map](scripts/dubai-map/README.md) for the sources, licences, accuracy and rebuild steps. [GRAPHICS.md](src/features/games/dubai-drive/GRAPHICS.md) explains the graphics levels and how to measure them.
 
 ## Design inspiration
 

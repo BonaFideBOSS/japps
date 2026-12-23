@@ -32,6 +32,12 @@ data, look guessed from the type and age of the building.
   used for places that have not changed since.
 - Many pictures of the supplied Wikimedia list were refused (too many requests).
 
+## Nature, checked as types and not place by place
+
+Trees and palms, the sea, beaches, breakwaters, dunes and mountains follow what
+such things look like in Dubai in general. Which species stands where, and how
+each beach or slope looks, has not been compared with pictures of that place.
+
 ## Next
 
 1. JLT clusters N to Y, both car-park entries of each cluster.

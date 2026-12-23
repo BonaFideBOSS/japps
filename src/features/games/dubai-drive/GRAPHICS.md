@@ -51,4 +51,25 @@ Add `#bench` to the address of the game. The camera races along five streets at
 up to 144 km/h and a report appears that can be copied: frame times, time on the
 graphics card, draw calls, triangles, memory and gaps in streaming.
 
-RESULTS
+## Results
+
+Before and after the realism update of December 2026, driving the same line at
+eye level. Middle values per frame, including shadow maps and reflections.
+
+| Drive                                      | Draw calls | Triangles        | Slowest 1 % of frames |
+| ------------------------------------------ | ---------- | ---------------- | --------------------- |
+| Sheikh Zayed Road, 144 km/h, High          | 601 to 461 | 2.89 M to 1.99 M | 88 to 26 ms           |
+| Dubai Marina, 90 km/h, High                | 606 to 496 | 3.15 M to 1.97 M | 21 to 33 ms           |
+| JLT, 90 km/h, High                         | 715 to 597 | 4.04 M to 2.32 M | 41 to 32 ms           |
+| Sheikh Zayed Road, 144 km/h, phone, Medium | 435 to 292 | 2.00 M to 1.44 M | 105 to 29 ms          |
+| Dubai Marina, 90 km/h, phone, Medium       | 430 to 262 | 1.96 M to 1.20 M | 23 to 22 ms           |
+| JLT, 90 km/h, phone, Medium                | 524 to 296 | 2.50 M to 1.44 M | 22 to 23 ms           |
+
+At one spot in JLT on High, textures went from 640 to 276 MB and the work of the
+processor from 9.0 to 7.2 ms per frame.
+
+What these numbers do not say: they were taken without a graphics card. The frame
+times cover the processor only, with drawing switched off. How long a real card
+takes has to be measured with `#bench` on real devices. In a software renderer,
+corner shadows, live reflections and the third shadow map each changed the frame
+time by less than the noise of about 4 %, and drawing at 78 % resolution saved 18 %.
