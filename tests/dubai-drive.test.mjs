@@ -7,7 +7,7 @@ import { gunzipSync } from "node:zlib";
 // The feature uses bundler-style imports without file extensions.
 registerHooks({
   resolve(specifier, context, next) {
-    if (specifier.startsWith("./") && !/\.\w+$/.test(specifier))
+    if (/^\.{1,2}\//.test(specifier) && !/\.\w+$/.test(specifier))
       return next(`${specifier}.ts`, context);
     return next(specifier, context);
   },
@@ -717,5 +717,68 @@ test("no plant or post placed by rule stands on a raised deck", () => {
         count++;
       }
     assert.ok(count > 1000, `${count} plants in ${i}_${j}`);
+  }
+});
+
+test("every hand-made model can be built from the outlines of the map", async () => {
+  const THREE = await import("three");
+  // Signs are drawn on a canvas; a canvas that ignores its orders is enough.
+  const pen = new Proxy(
+    {},
+    {
+      get: (own, key) => {
+        if (key in own) return own[key];
+        if (key === "measureText") return () => ({ width: 10 });
+        if (/Gradient|Pattern/.test(String(key)))
+          return () => ({ addColorStop() {} });
+        if (/ImageData$/.test(String(key)))
+          return (width, height) => ({
+            data: new Uint8ClampedArray(4 * 1024 * 1024),
+            width,
+            height,
+          });
+        return () => undefined;
+      },
+    },
+  );
+  const canvas = () => ({
+    style: {},
+    getContext: () => pen,
+    addEventListener() {},
+    removeEventListener() {},
+  });
+  globalThis.document = {
+    createElement: canvas,
+    createElementNS: canvas,
+    fonts: { load: async () => [], ready: Promise.resolve() },
+  };
+  globalThis.window = { matchMedia: () => ({ matches: false }) };
+  globalThis.Path2D = function Path2D() {
+    return new Proxy({}, { get: () => () => {} });
+  };
+  try {
+    const { buildLandmarks } = await import(
+      "../src/features/games/dubai-drive/landmarks/index.ts"
+    );
+    const skin = new THREE.MeshBasicMaterial();
+    const groups = buildLandmarks(map.footprints, skin, [map.x0, map.z0]);
+    assert.ok(groups.length > 130, `${groups.length} models`);
+    for (const group of groups) {
+      const where = group.name || group.position.toArray().map(Math.round);
+      group.userData.raise?.();
+      let points = 0;
+      group.traverse(({ geometry }) => {
+        const place = geometry?.attributes.position;
+        if (!place) return;
+        points += place.count;
+        for (const v of place.array)
+          if (!Number.isFinite(v)) assert.fail(`${where} has a broken corner`);
+      });
+      assert.ok(points > 0, `${where} is empty`);
+    }
+  } finally {
+    delete globalThis.document;
+    delete globalThis.window;
+    delete globalThis.Path2D;
   }
 });

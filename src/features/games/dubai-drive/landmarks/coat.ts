@@ -220,7 +220,11 @@ if (kind == 0.) {
   float h1 = hash12(cell + 1.7), h2 = hash12(cell * 1.7 + 31.);
   // Warm reds, ochres and creams with some green and blue between them.
   vec3 any = clamp(vec3(.58, .46, .41) + vec3(.32, .28, .27) * cos(6.283 * (h1 * vec3(1., 1.1, 1.3) + vec3(0., .2, .42))), 0., 1.);
-  vec3 item = mix(tint * (.75 + .5 * h2), any * any * (.5 + .8 * h2), mixed);
+  // Close to half of all cloth is black, white or sand.
+  vec3 cloth = hash12(cell + 53.) < .48
+    ? mix(vec3(.018, .017, .02), vec3(.5, .45, .37), h2 * h2)
+    : mix(vec3(dot(any, vec3(.3))), any * any, .8) * (.28 + .6 * h2);
+  vec3 item = mix(tint * (.75 + .5 * h2), cloth, mixed);
   // Jewels: a necklace on its bust or a pair of bangles.
   vec2 g = f - vec2(.5, .55);
   float bust = 1. - smoothstep(.36, .42, length(g * vec2(1., .85)));
@@ -238,6 +242,7 @@ if (kind == 0.) {
     fold = (1. - smoothstep(.34, .39, abs(f.x - .5) + .09 * lid)) * smoothstep(.02, .06, f.y) * (1. - smoothstep(.84, .88, f.y));
   }
   float mask = mix(mix(.3, .85, loose), mix(clamp(jewel, 0., 1.) * (.7 + .6 * hash12(floor(vAt * 60.))), fold, loose), near);
+  item *= mix(1., .55 + .45 * smoothstep(1., .55, f.y), loose * near);
   base = mix(base * (.75 + .25 * f.y) * (1. - .25 * bust * near * (1. - loose)), item, mask);
   float shelf = stripe(q.y, .05, fw.y / size.y) * step(mixed, .3);
   base = mix(base, vec3(.55, .5, .42), shelf);
@@ -288,7 +293,10 @@ export class Model {
   private close: Piece[] = [];
   /** Shapes added while this is true vanish beyond `reach` metres. */
   fine = false;
-  constructor(private reach = 1100) {}
+  private reach: number;
+  constructor(reach = 1100) {
+    this.reach = reach;
+  }
 
   private push(piece: Piece) {
     (this.fine ? this.close : this.far).push(piece);

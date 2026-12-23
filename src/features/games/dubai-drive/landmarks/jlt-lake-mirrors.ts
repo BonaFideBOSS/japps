@@ -20,31 +20,30 @@ const loop = (ring: Point[], out: number): Point[] => {
   return [...p, p[0]];
 };
 
-/** The outline turned so that it starts at the corner nearest to a point. */
-function from(ring: Point[], x: number, z: number) {
-  let k = 0;
-  ring.forEach((p, i) => {
-    if (
-      Math.hypot(p[0] - x, p[1] - z) <
-      Math.hypot(ring[k][0] - x, ring[k][1] - z)
-    )
-      k = i;
-  });
-  return [...ring.slice(k), ...ring.slice(0, k)];
-}
-
-/** Corners between two places, listed left to right as seen from outside. */
+/** The wall between two places, listed left to right as seen from outside. */
 const stretch = (ring: Point[], a: Point, b: Point, out: number) => {
-  const line = from(grow(ring, out), ...a);
-  let end = 1;
-  line.forEach((p, i) => {
-    if (
-      Math.hypot(p[0] - b[0], p[1] - b[1]) <
-      Math.hypot(line[end][0] - b[0], line[end][1] - b[1])
-    )
-      end = i;
-  });
-  return line.slice(0, end + 1);
+  const line = grow(ring, out);
+  const n = line.length;
+  // Nearest place on the outline: its edge, the share of it, and the point.
+  const nearest = ([x, z]: Point) => {
+    let best = { at: 0, p: line[0], d: Number.POSITIVE_INFINITY };
+    line.forEach(([x0, z0], i) => {
+      const [x1, z1] = line[(i + 1) % n];
+      const l = (x1 - x0) ** 2 + (z1 - z0) ** 2;
+      let t = ((x - x0) * (x1 - x0) + (z - z0) * (z1 - z0)) / l;
+      const snap = 1 / Math.sqrt(l);
+      t = t < snap ? 0 : t > 1 - snap ? 1 : t;
+      const p: Point = [x0 + (x1 - x0) * t, z0 + (z1 - z0) * t];
+      const d = Math.hypot(p[0] - x, p[1] - z);
+      if (d < best.d) best = { at: i + t, p, d };
+    });
+    return best;
+  };
+  const [from, to] = [nearest(a), nearest(b)];
+  const end = to.at > from.at ? to.at : to.at + n;
+  const list: Point[] = [from.p];
+  for (let k = Math.floor(from.at) + 1; k < end; k++) list.push(line[k % n]);
+  return [...list, to.p];
 };
 
 /** Thin joints between the storeys and, close by, between the panes. */
@@ -173,21 +172,21 @@ export function silverTower(ring: Point[]) {
   });
   for (const [a, b] of [
     [
-      [-2.1, -11.5],
-      [-6.6, -10.4],
+      [1, -13.2],
+      [-3.5, -12.1],
     ],
     [
-      [-17.1, -2.5],
-      [-20.4, 5.7],
+      [-14, -4.2],
+      [-17.3, 4],
     ],
     [
-      [11.1, 5.1],
-      [13.7, 0.5],
+      [14.2, 3.4],
+      [16.8, -1.2],
     ],
   ] as [Point, Point][])
     wall(m, stretch(ring, a, b, 0.12), 5, top + 0.1, black);
   // Raised rim, a little higher over the rounded side.
-  const rim = stretch(ring, [4.4, -13.4], [-21.8, 11.9], 0.02);
+  const rim = stretch(ring, [7.5, -15.1], [-18.7, 10.2], 0.02);
   wall(m, rim, top, 157.5, silver);
   wall(
     m,
@@ -199,14 +198,14 @@ export function silverTower(ring: Point[]) {
   // Round white column on the northern corner.
   m.bar(
     [
-      [6.4, DEEP, -13.6],
-      [6.4, 146, -13.6],
+      [9.5, DEEP, -15.3],
+      [9.5, 146, -15.3],
     ],
     0.9,
     paint("#eceeee", 0.15),
     10,
   );
-  m.box([-1, top, 2], [12, 4.2, 10], paint("#c3c7c8"));
+  m.box([2.1, top, 0.3], [12, 4.2, 10], paint("#c3c7c8"));
   return m.build();
 }
 

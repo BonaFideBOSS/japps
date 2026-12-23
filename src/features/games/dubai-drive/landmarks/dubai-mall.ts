@@ -82,12 +82,12 @@ const WASH: Finish = { kind: LAMP, a: "#a8977a", b: "#4a3009" };
 /** Flat upright part of a front: u along the wall, d out from it. */
 class Bay {
   readonly l: number;
+  readonly solid: Solid;
+  private a: Point;
   private t: Point;
-  constructor(
-    readonly solid: Solid,
-    private a: Point,
-    b: Point,
-  ) {
+  constructor(solid: Solid, a: Point, b: Point) {
+    this.solid = solid;
+    this.a = a;
     this.l = Math.hypot(b[0] - a[0], b[1] - a[1]);
     this.t = [(b[0] - a[0]) / this.l, (b[1] - a[1]) / this.l];
   }
