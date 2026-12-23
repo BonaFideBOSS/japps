@@ -227,10 +227,17 @@ else if (code < 3.5 || code > 31.5 && code < 32.5) {
     c = asphalt(lp, px, grainN) * vec3(4.2, 1.6, 1.15);
   } else {
     // Medians: gravel and low ground cover.
-    float leaf = smoothstep(.36, .56, broad.r * .55 + mid.r * .45);
-    vec3 soil = mix(vec3(.4, .31, .2), vec3(.31, .24, .16), mid.g);
-    vec3 green = mix(vec3(.07, .115, .03), vec3(.125, .175, .05), mid.b);
-    c = mix(soil, green, leaf) * (.75 + .5 * mix(.5, fine.r, fineOn));
+    // Creepers in clumps: ragged edges, dark gaps between bright small leaves.
+    float close_ = smoothstep(.06, .012, px), mids = smoothstep(.2, .04, px);
+    vec4 clump = noise4(lp * 5.2), leaves = noise4(lp * 27.);
+    float leaf = smoothstep(.43, .5, broad.r * .42 + mid.r * .34 + mix(.5, clump.r, mids) * .16 + mix(.5, leaves.r, close_) * .1);
+    vec3 soil = mix(vec3(.36, .28, .185), vec3(.28, .215, .145), mid.g) * (.8 + .4 * mix(.5, leaves.b, close_));
+    vec3 green = mix(vec3(.045, .078, .022), vec3(.1, .14, .04), mid.b * .5 + .5 * mix(.5, clump.g, mids));
+    float gap_ = mix(.62, smoothstep(.2, .75, leaves.g * .6 + clump.b * .4), close_);
+    green *= .35 + 1.15 * gap_;
+    green = mix(green, vec3(.3, .05, .14), step(.8, leaves.a) * step(.55, broad.b) * close_ * .7);
+    c = mix(soil, green, leaf);
+    grainN = (leaves.gb - .5) * leaf * close_ * 1.1;
     gRough = .95;
   }
   c *= .84 + .26 * broad.g;
