@@ -344,10 +344,14 @@ itype = shapely.get_type_id(ig)
 poly = (itype == 3) | (itype == 6)
 # Plants keep clear of buildings and of the metro's halls and towers.
 btree = shapely.STRtree(np.concatenate([g, shapely.from_wkt(json.loads((CACHE / "metro_bodies.json").read_text()))]))
+# Tram shelters bring their platforms along.
+TRAMS = shapely.STRtree(shapely.points([(p[2], -p[3]) for p in json.loads((PUBLIC / "metro.json").read_text())["pods"] if p[0] == "tram"]))
 for want, st, dh in (("storage_tank", 9, 12), ("silo", 9, 18), ("pier", 7, 1.2), ("breakwater", 8, 1.8),
                      ("quay", 7, 1.6), ("water_tower", 9, 30), ("platform", 7, 1.0)):
     for k in np.flatnonzero((icls == want) & poly):
         under = btree.query(ig[k].centroid, predicate="within")
+        if want == "platform" and len(TRAMS.query(ig[k], predicate="dwithin", distance=20)):
+            continue
         if st == 9 and len(under) or want == "platform" and shapely.area(ig[k]) > 600 and (under >= len(g)).any():
             continue
         B.append((ig[k], 0, irow[k]["height"] or dh, st, PALETTE[st][0], facts.PLAIN))

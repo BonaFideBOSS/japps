@@ -775,7 +775,8 @@
       "name": "Palm Jumeirah Mall",
       "kind": "mono",
       "lat": 25.11494,
-      "lon": 55.13754
+      "lon": 55.13754,
+      "over": 19.8
     },
     {
       "line": "palm",

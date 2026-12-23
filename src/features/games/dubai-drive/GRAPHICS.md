@@ -58,9 +58,19 @@ most. A frame at 60 per second lasts 16.7 ms, so a few stay free for driving.
 
 ## Measuring
 
-Add `#bench` to the address of the game. The camera races along five streets at
-up to 144 km/h and a report appears that can be copied: frame times, time on the
-graphics card, draw calls, triangles, memory and gaps in streaming.
+Add `#bench` to the address of the game, or `#bench=short` for one highway and one
+city street. The camera drives 1.5 m above real carriageways, taken from their
+OpenStreetMap ways: Sheikh Zayed Road at 100 km/h past Dubai Marina and past the
+financial centre, Downtown, JLT, the Marina and Deira at 50 km/h. Every route is
+driven with nothing loaded and again with everything loaded, two of them at night,
+two three times over to see whether memory grows, all with fixed quality first and
+two again with the quality that adapts. The full run takes about six minutes.
+
+The report can be copied. For each run it holds the median, 95th and 99th percentile
+of the frame times, stalls over 50 ms, how long the place ahead was unfinished, time
+on processor and graphics card, draw calls, triangles, memory at both ends, the
+lowest resolution and quality used, and the spare time towards 60 and 30 pictures a
+second. A quarter of the time should stay free for driving in phase 2.
 
 ## Results
 

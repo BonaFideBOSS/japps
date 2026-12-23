@@ -669,11 +669,11 @@
       "height": 210,
       "style": "apartment",
       "look": "strips",
-      "wall": "#7d6b60",
+      "wall": "#6f5a4c",
       "crown": "flat",
-      "trim": "#6d5a48",
+      "trim": "#dcd0b4",
       "glass": "black",
-      "source": "thenationalnews.com, khaleejtimes.com (a maze pattern runs up the facade); photographs on propsearch.ae/dubai/the-maze-tower, cushwake.ae/en/guides/towers/maze-tower, bayut.com/buildings/maze-tower; brown granite with a maze of balconies on both faces"
+      "source": "thenationalnews.com, khaleejtimes.com (a maze pattern runs up the facade); photographs on propsearch.ae/dubai/the-maze-tower, cushwake.ae/en/guides/towers/maze-tower, bayut.com/buildings/maze-tower; brown granite with a maze of balconies on both faces; photograph commons.wikimedia.org, page id 168259700, 2020-03-06: bronze-brown with pale bars in a maze pattern"
     },
     {
       "id": "63eee066",
@@ -709,10 +709,13 @@
     {
       "id": "3394151e",
       "name": "The Tower Plaza Hotel",
-      "style": "glass",
-      "look": "curtain",
-      "glass": "blue",
-      "source": "appearance from general knowledge of the building"
+      "style": "apartment",
+      "look": "strips",
+      "glass": "black",
+      "source": "appearance from general knowledge of the building; photograph commons.wikimedia.org, page id 168259700, 2020-03-06: beige stone grid, one dark strip up each face, lantern and spire",
+      "wall": "#d8cbb0",
+      "trim": "#4b4e52",
+      "crown": "spire"
     },
     {
       "id": "83204af0",

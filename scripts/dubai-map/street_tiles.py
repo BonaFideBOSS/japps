@@ -169,10 +169,11 @@ CHECKED = shapely.union_all([INTERNATIONAL, INVESTMENT_PARK])  # black and white
 OLD = shapely.union_all([BUR_DUBAI, DEIRA, KARAMA, SATWA])
 CROWNS = shapely.union_all([named("Khalid Bin Waleed Road", 26, BUR_DUBAI), area((25.2689, 55.3069), r=120)])
 DECEMBER = named("2nd December Street", 26, SATWA)
+ACADEMIC = area((25.1316, 55.4231), r=1100)  # plain warm-grey blocks and unpainted kerbs, still of December 2026
 # Paving from ten upwards is drawn by its own part of street-material.ts.
-DISTRICT = [(MAMSHA, 14), (SZR, 12), (BUR_DUBAI, 11), (DEIRA, 10), (KARAMA, 13), (SATWA, 13), (DOWNTOWN, 15), (BARSHA_HEIGHTS, 17), (BARSHA, 11), (CLUSTERS, 17), (FURJAN, 13), (INTERNATIONAL, 13)]
+DISTRICT = [(MAMSHA, 14), (SZR, 12), (BUR_DUBAI, 11), (DEIRA, 10), (KARAMA, 13), (SATWA, 13), (DOWNTOWN, 15), (BARSHA_HEIGHTS, 17), (BARSHA, 11), (CLUSTERS, 17), (FURJAN, 13), (INTERNATIONAL, 13), (ACADEMIC, 17)]
 # Unpainted kerbs: district, kerb code, strip of plain paving behind it, see street.ts.
-KERBS = [(MAMSHA, 5, 3), (DOWNTOWN, 5, 4), (SZR, 4, 0), (named("Al Hisn Street", 14, BUR_DUBAI), 4, 2), (BUR_DUBAI, 2, 2), (DEIRA, 2, 1), (BARSHA_HEIGHTS, 2, 0), (BARSHA, 4, 2), (CLUSTERS, -2, 0), (FURJAN, -2, 0)]  # below zero: not painted at crossings either
+KERBS = [(MAMSHA, 5, 3), (DOWNTOWN, 5, 4), (SZR, 4, 0), (named("Al Hisn Street", 14, BUR_DUBAI), 4, 2), (BUR_DUBAI, 2, 2), (DEIRA, 2, 1), (BARSHA_HEIGHTS, 2, 0), (BARSHA, 4, 2), (CLUSTERS, -2, 0), (FURJAN, -2, 0), (ACADEMIC, -2, 0)]  # below zero: not painted at crossings either
 for _g in [OLD, SZR, DOWNTOWN, BOULEVARD, MAMSHA, CROWNS, DECEMBER, RIGGA, DEIRA, BUR_DUBAI, *[q for q, _ in DISTRICT]]:
     shapely.prepare(_g)
 isin = lambda g, p: bool(shapely.contains_xy(g, p[0], p[1]))

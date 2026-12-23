@@ -9,6 +9,7 @@ from rasterio.transform import from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage as ndi
 
+import sites
 from common import *
 
 crs = rasterio.crs.CRS.from_proj4(PROJ.srs)
@@ -63,5 +64,12 @@ for r, q in zip(wrow, wg):
         wet = rasterio.features.rasterize([(q, 1)], out_shape=sh25, transform=tf25, dtype="uint8", all_touched=True) > 0
         print("lake", r["id"][:8], "from", ground[wet].min(), "to", ground[wet].max(), "now", np.percentile(ground[wet], 50))
         ground[wet] = np.percentile(ground[wet], 50)
+# Sites that are level in reality: height, level within, back to the terrain at (metres from the middle).
+for s in sites.SITES:
+    h, near, far = s["level"]
+    d = np.hypot(X0 + (np.arange(sh25[1]) + 0.5) * 25 - s["origin"][0], (TOP - (np.arange(sh25[0]) + 0.5) * 25 + s["origin"][1])[:, None])
+    t = np.clip((d - near) / (far - near), 0, 1)
+    t = t * t * (3 - 2 * t)
+    ground = h * (1 - t) + ground * t
 np.save(CACHE / "ground25.npy", ground.astype(np.float32))
 print("terrain", ground.min(), ground.max(), "burj", ground[int(TOP / 25), int(-X0 / 25)])

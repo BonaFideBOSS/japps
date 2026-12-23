@@ -78,8 +78,9 @@ export function buildLandmarks(
   };
   add("80107933", (ring) => addressDowntown(ring, own));
   add("8af10775", (ring) => dubaiOpera(ring, own));
-  add("c770cbb0", (ring) => emiratesTower(ring, 1, 230, 280, 355, own));
-  add("35ce9f81", (ring) => emiratesTower(ring, -1, 196, 243, 309, own));
+  // The eastern one is the taller office tower; the map has their names swapped.
+  add("c770cbb0", (ring) => emiratesTower(ring, 1, 196, 243, 309, own));
+  add("35ce9f81", (ring) => emiratesTower(ring, -1, 230, 280, 355, own));
   add("2e76739c", (ring) => dusitThani(ring, own));
   add("5f13cd7c", (ring) => tradeCentre(ring, own));
   add("caef1c98", (ring) => difcGate(ring, own));

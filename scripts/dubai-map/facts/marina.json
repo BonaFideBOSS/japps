@@ -1093,9 +1093,10 @@
       "style": "glass",
       "look": "fins",
       "glass": "bronze",
-      "source": "28 office floors, glass front (Bayut, Engel & Voelkers); seen in DubaiStreetsWalker 613fTpu84t4-1, S6LNyCCl9P8-1, KaR90bSEp8U-2, VYmG1wCODN8-3; close vertical piers full height, dark bronze glass, EMAAR on the roof edge; matched by the sign and its place behind West Avenue",
+      "source": "28 office floors, glass front (Bayut, Engel & Voelkers); seen in DubaiStreetsWalker 613fTpu84t4-1, S6LNyCCl9P8-1, KaR90bSEp8U-2, VYmG1wCODN8-3; close vertical piers full height, dark bronze glass, EMAAR on the roof edge; matched by the sign and its place behind West Avenue; photograph commons.wikimedia.org, page id 167544580, 2016-08-10: roof at about 160 m by sight angle, give or take 12",
       "wall": "#9b9184",
-      "crown": "flat"
+      "crown": "flat",
+      "height": 160
     },
     {
       "id": "31bafad6",
@@ -2012,8 +2013,8 @@
       "name": "The Palladium",
       "style": "apartment",
       "look": "grid",
-      "source": "flats with large balconies beside central glazing above ten glazed office floors (dar.ae, architect); colours unknown; seen in DubaiStreetsWalker KE6x57BywbM-2 and the title picture of ou-4DL7tm00: light sand stone, square green windows in a grid, taller green bays on the corners, balconies stacked in the middle; 2-storey stone podium with rail",
-      "wall": "#d8cdbb",
+      "source": "flats with large balconies beside central glazing above ten glazed office floors (dar.ae, architect); colours unknown; seen in DubaiStreetsWalker KE6x57BywbM-2 and the title picture of ou-4DL7tm00: light sand stone, square green windows in a grid, taller green bays on the corners, balconies stacked in the middle; 2-storey stone podium with rail; photograph commons.wikimedia.org, page id 66733128: salmon-beige stone, green windows in a grid",
+      "wall": "#d9b99c",
       "trim": "#dcd0b4",
       "glass": "green",
       "crown": "flat"
@@ -2341,11 +2342,11 @@
       "name": "One Lake Plaza",
       "style": "glass",
       "look": "ribbon",
-      "wall": "#ccd0c9",
+      "wall": "#c4bfb2",
       "trim": "#c9c4b8",
-      "glass": "teal",
+      "glass": "green",
       "crown": "slope",
-      "source": "offices (CTBUH, listings); look unknown; photographs on propsearch.ae/dubai/1-lake-plaza, bayut.com/buildings/one-lake-plaza, cushwake.ae/en/guides/towers/one-lake-plaza"
+      "source": "offices (CTBUH, listings); look unknown; photographs on propsearch.ae/dubai/1-lake-plaza, bayut.com/buildings/one-lake-plaza, cushwake.ae/en/guides/towers/one-lake-plaza; photograph commons.wikimedia.org, page id 167544588, 167544595: grey-beige bands, green glass end"
     },
     {
       "id": "7c38fcf1",

@@ -11,10 +11,11 @@ import { expoCity } from "./expo-city";
 import { gate } from "./gates";
 import { interchange } from "./interchange";
 import { gateOf, look } from "./looks";
-import { monorailStation } from "./monorail";
+import { palmBeam, palmPier, palmStop, palmWalk } from "./palm-stops";
 import { ribbedBridge } from "./ribbed-bridge";
 import { route2020 } from "./route2020";
 import { station } from "./station";
+import { tramPod } from "./tram-stop";
 import { fittings, pier, portal, shield, trough } from "./viaduct";
 
 /** Metres within which each kind of thing is worth making. */
@@ -66,13 +67,15 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
       spans.push(span);
       groups.push(
         waiting(x, z, () => {
-          const model = trough(piece, twin, x, z, map.portals);
-          for (const q of span.piers) pier(model, q, x, z);
+          const palm = twin === 2;
+          const model = palm
+            ? palmBeam(piece, twin, x, z)
+            : trough(piece, twin, x, z, map.portals);
+          for (const q of span.piers) (palm ? palmPier : pier)(model, q, x, z);
           return model.build();
         }),
       );
     }
-    if (twin === 2) continue;
     for (const piece of pieces(p, 260)) {
       const [x, z] = middle(piece);
       groups.push(
@@ -80,7 +83,7 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
           x,
           z,
           () => {
-            const model = fittings(piece, twin, x, z);
+            const model = (twin === 2 ? palmWalk : fittings)(piece, twin, x, z);
             for (const q of map.piers)
               if (Math.hypot(q[0] - x, q[1] - z) < 150) shield(model, q, x, z);
             return model.fineOnly(560);
@@ -123,7 +126,7 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
               : site.kind === "inter"
                 ? interchange(site)
                 : site.kind === "mono"
-                  ? monorailStation(site)
+                  ? palmStop(site)
                   : site.kind === "long"
                     ? route2020(site)
                     : style
@@ -156,7 +159,11 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
         q[3],
         () => {
           const kind = gateOf(q, map.stations);
-          return kind ? gate(kind, q) : pod(q);
+          return kind
+            ? gate(kind, q)
+            : q[0] === "tram"
+              ? tramPod(q, map.pods)
+              : pod(q);
         },
         NEAR.street,
       ),

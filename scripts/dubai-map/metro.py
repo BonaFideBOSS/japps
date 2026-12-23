@@ -307,7 +307,7 @@ for k, e in enumerate(edges):
     s, xy, _ = resample(e.xy)
     p = shapely.points(xy)
     d, h = np.array([beside_main(v, 60) for v in p]).T
-    if np.median(d) < 5.2 or (d < 5.2).mean() > 0.6:
+    if np.median(d) < 5.2 or (d < 5.2).mean() > 0.6 or shapely.distance(main["palm"], p).max() < 12:
         continue
     # On the level of the running line beside it, and of the platforms at a station.
     halt = np.min([np.hypot(*(xy - v["at"]).T) for v in STOPS if v["kind"] in FULL], 0) < 110
@@ -900,6 +900,10 @@ for r, q in zip(irow, igeo):
     if np.hypot(*a) < 25:
         continue
     pods.append(dict(kind="tram", at=ring[:4].mean(0), turn=float(np.arctan2(a[1], a[0])), size=(np.hypot(*a), min(np.hypot(*b), 7)), name=english(r["names"])))
+# The second shelter at Marina Mall is not mapped; an unnamed platform in the depot is no stop.
+pods.append(dict(kind="tram", at=np.array([-13355.7, -13376.9]), turn=0.86, size=(43.1, 6.3), name="Dubai Marina Mall"))
+depot = np.array(PROJ(55.17674, 25.11546))
+pods = [p for p in pods if p["kind"] != "tram" or np.hypot(*(p["at"] - depot)) > 40]
 print("tram platforms", [(p["name"], round(p["size"][0]), round(p["size"][1], 1)) for p in pods if p["kind"] == "tram"])
 
 # --- files -----------------------------------------------------------------------------------------------
@@ -1019,6 +1023,8 @@ for p in pods:
 print("metro.json", (PUBLIC / "metro.json").stat().st_size, "points", sum(len(v["p"]) // 4 for v in out["lines"]))
 
 # --- take the metro out of the streets and the buildings ---------------------------------------------------
+drop.add(named["cabf5e15"])  # a roof over the tram stop at Dubai Marina, part of the shelter
+drop.add(named["cabf5e15"])  # the roof over the tram stop at Dubai Marina, part of the shelter
 json.dump(sorted(brow[k]["id"] for k in drop), open(CACHE / "metro_drop.json", "w"))
 # Stations with an outline that reaches out to their own entrances take all of it.
 wide = [bgeo[v["outline"]] for v in STOPS if v["kind"] in ("long", "expo", "inter") and v["outline"] is not None]
@@ -1039,6 +1045,8 @@ lids = shapely.union_all([shapely.buffer(shapely.linestrings(c), 3) for q in sit
 shapely.prepare(lids)
 used |= {int(j) for j in wtree.query(lids, predicate="intersects") if shapely.length(shapely.intersection(walk_at[j], lids)) > (2 if walk[j]["steps"] else 0.6 * walk_at[j].length)}
 gone |= {walk[j]["row"] for j in used}
+# Unnamed pieces of the Palm's beams, drawn by the monorail itself.
+gone |= {i for i, r in enumerate(rows) if r["id"][:8] in ("602e4051", "ab146de6", "c751c63d")}
 # Mapped paths and stairs that photographs do not show, or that run through a hall.
 odd = {q for v in STOPS for q in v.get("paths", ())}
 gone |= {i for i, r in enumerate(rows) if r["id"][:8] in odd}
