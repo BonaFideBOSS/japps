@@ -28,6 +28,14 @@ export function flySpeed(altitude: number, boost: boolean) {
   return Math.min(14 + altitude * 0.9, 9000) * (boost ? 4 : 1);
 }
 
+/** Lets a page in fullscreen receive Escape; Chromium browsers only. */
+const keyboard = () =>
+  (
+    navigator as Navigator & {
+      keyboard?: { lock?(keys: string[]): Promise<void>; unlock?(): void };
+    }
+  ).keyboard;
+
 export class FreeCamera {
   pose: Pose;
   /** Touch joystick and buttons, each from -1 to 1. */
@@ -40,8 +48,8 @@ export class FreeCamera {
   private pinch = 0;
   private flight: { from: Pose; to: Pose; t: number; time: number } | null =
     null;
-  /** The mouse was only just taken. */
-  private fresh = false;
+  /** In fullscreen Escape comes here first, not to the browser. */
+  private ownsEscape = false;
   private stop = new AbortController();
   private element: HTMLElement;
 
@@ -53,7 +61,10 @@ export class FreeCamera {
     element.addEventListener("keyup", this.keyUp, on);
     element.addEventListener("blur", this.leave, on);
     window.addEventListener("keydown", this.firstKey, on);
+    window.addEventListener("keydown", this.escape, on);
     document.addEventListener("pointerlockchange", this.lockChange, on);
+    document.addEventListener("fullscreenchange", this.fullscreenChange, on);
+    this.fullscreenChange();
     element.addEventListener("pointerdown", this.pointerDown, on);
     element.addEventListener("pointermove", this.pointerMove, on);
     for (const type of ["pointerup", "pointercancel"] as const)
@@ -71,6 +82,7 @@ export class FreeCamera {
   dispose() {
     this.stop.abort();
     if (this.captured) document.exitPointerLock();
+    if (this.ownsEscape) keyboard()?.unlock?.();
   }
 
   /** Whether the mouse belongs to the game, so that moving it looks around. */
@@ -79,7 +91,7 @@ export class FreeCamera {
   }
 
   /**
-   * Takes the mouse until Escape gives it back. Browsers allow it only after a
+   * Takes the mouse until Tab or Escape gives it back. Browsers allow it only after a
    * click or a key press; without it, dragging looks around as well.
    */
   private capture() {
@@ -90,16 +102,31 @@ export class FreeCamera {
   }
 
   private lockChange = () => {
-    // In fullscreen, Escape first gives the mouse back and then leaves.
-    const { keyboard } = navigator as Navigator & {
-      keyboard?: { lock?(keys: string[]): Promise<void>; unlock?(): void };
-    };
-    this.fresh = this.captured;
-    if (this.captured) {
-      this.pointers.clear();
-      if (document.fullscreenElement)
-        keyboard?.lock?.(["Escape"]).catch(() => undefined);
-    } else keyboard?.unlock?.();
+    if (this.captured) this.pointers.clear();
+  };
+
+  /**
+   * One Escape would end fullscreen together with the mouse look. So the game
+   * keeps the key for as long as it fills the screen, see `escape`.
+   */
+  private fullscreenChange = () => {
+    this.ownsEscape = false;
+    if (!document.fullscreenElement?.contains(this.element)) return;
+    keyboard()
+      ?.lock?.(["Escape"])
+      .then(() => {
+        this.ownsEscape = document.fullscreenElement !== null;
+      })
+      .catch(() => undefined);
+  };
+
+  /** First gives the mouse back, then leaves fullscreen. */
+  private escape = (event: KeyboardEvent) => {
+    // An open menu or the search field uses the key for itself.
+    if (event.code !== "Escape" || event.defaultPrevented) return;
+    if (this.captured) document.exitPointerLock();
+    else if (this.ownsEscape && !event.repeat)
+      document.exitFullscreen().catch(() => undefined);
   };
 
   private leave = () => {
@@ -141,7 +168,8 @@ export class FreeCamera {
 
   private keyDown = (event: KeyboardEvent) => {
     this.boost = event.shiftKey;
-    if (event.code === "Escape" && this.captured) {
+    if (event.code === "Tab" && this.captured) {
+      // The next one moves on to the buttons, as everywhere.
       event.preventDefault();
       document.exitPointerLock();
       return;
@@ -179,11 +207,6 @@ export class FreeCamera {
   private pointerMove = (event: PointerEvent) => {
     if (this.captured) {
       if (!event.movementX && !event.movementY) return;
-      if (this.fresh) {
-        // The first report can be the way of the cursor to the middle.
-        this.fresh = false;
-        return;
-      }
       this.flight = null;
       // Some systems report a wild jump now and then.
       const most = window.innerWidth / 2;

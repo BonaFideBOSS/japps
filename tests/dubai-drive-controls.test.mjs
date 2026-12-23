@@ -78,8 +78,6 @@ test("after one click the mouse looks around without holding a button", () => {
   point("pointerdown", { button: 0, clientX: 10, clientY: 10 });
   point("pointerup", { button: 0 });
   assert.ok(camera.captured);
-  move(-900, 400);
-  assert.equal(camera.pose.heading, 90, "taking the mouse does not turn");
   move(100, -50);
   assert.equal(Math.round(camera.pose.heading), 100, "right turns right");
   assert.ok(camera.pose.pitch > 0, "up looks up");
@@ -112,10 +110,14 @@ test("typing, arrows on the page and shortcuts stay with the page", () => {
   assert.deepEqual(camera.pose, pose);
 });
 
-test("Escape and leaving the map free the mouse", () => {
+test("Tab, Escape and leaving the map free the mouse", () => {
   press("KeyD");
-  press("Escape");
+  window.dispatchEvent(press("Escape"));
   assert.ok(!camera.captured);
+  press("KeyD");
+  assert.ok(press("Tab").defaultPrevented);
+  assert.ok(!camera.captured);
+  assert.ok(!press("Tab").defaultPrevented, "the next one moves on");
   press("KeyD");
   assert.ok(camera.captured);
   send(canvas, "blur", {});
@@ -123,6 +125,36 @@ test("Escape and leaving the map free the mouse", () => {
   const { heading } = camera.pose;
   move(300, 0);
   assert.equal(camera.pose.heading, heading);
+});
+
+test("in fullscreen Escape frees the mouse first and leaves only then", async () => {
+  const asked = [];
+  let left = 0;
+  navigator.keyboard = {
+    lock: async (keys) => asked.push(...keys),
+    unlock: () => asked.push("given back"),
+  };
+  document.exitFullscreen = async () => left++;
+  document.fullscreenElement = { contains: (other) => other === canvas };
+  document.dispatchEvent(new Event("fullscreenchange"));
+  await new Promise((done) => setTimeout(done));
+  assert.deepEqual(asked, ["Escape"]);
+  press("KeyW");
+  press("Escape", window);
+  assert.ok(!camera.captured);
+  assert.equal(left, 0, "still fullscreen");
+  assert.deepEqual(asked, ["Escape"], "the browser must not get this Escape");
+  // A menu that closes with Escape keeps the key for itself.
+  const event = new Event("keydown", { cancelable: true });
+  event.code = "Escape";
+  event.preventDefault();
+  window.dispatchEvent(event);
+  assert.equal(left, 0);
+  press("Escape", window);
+  assert.equal(left, 1);
+  camera.dispose();
+  assert.equal(asked.at(-1), "given back");
+  delete navigator.keyboard;
 });
 
 test("dragging still looks around where the mouse cannot be taken", async () => {

@@ -149,7 +149,7 @@ const dubaiDrive: Game = {
   description:
     "Fly free over a true-to-scale 3D Dubai, built from real map data with every mapped road and building in the emirate.",
   instructions:
-    "Click the map, then move the mouse to look around and use WASD or the arrow keys to fly. Press E to climb, Q to descend, hold Shift to go faster and press Esc to free the mouse. On a phone, fly with your left thumb and swipe to look. Search for any place or street, jump to a landmark, or tap the overview map. Driving comes next.",
+    "Click the map, then move the mouse to look around and use WASD or the arrow keys to fly. Press E to climb, Q to descend, hold Shift to go faster and press Tab or Esc to free the mouse. On a phone, fly with your left thumb and swipe to look. Search for any place or street, jump to a landmark, or tap the overview map. Driving comes next.",
   players: [1],
   artwork: "dubai",
   accent: "#ffc56b",

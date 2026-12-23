@@ -332,7 +332,7 @@ export function DubaiDrive() {
             <p className="sidebar-hint dubai-with-mouse">
               Click the map, then move the mouse to look. WASD or arrow keys to
               fly, E and Q for up and down, Shift to go faster, scroll to zoom.
-              Esc frees the mouse.
+              Tab or Esc frees the mouse.
             </p>
             <p className="sidebar-hint dubai-with-touch">
               Left thumb to fly, swipe to look, arrows for up and down, pinch to
@@ -349,7 +349,7 @@ export function DubaiDrive() {
               ref={canvas}
               tabIndex={0}
               className="dubai-canvas"
-              aria-label="3D map of Dubai. Use WASD or arrow keys to fly, and E and Q to change height. Click, then move the mouse to look around; Escape frees the mouse. On a touchscreen, swipe to look."
+              aria-label="3D map of Dubai. Use WASD or arrow keys to fly, and E and Q to change height. Click, then move the mouse to look around; Tab or Escape frees the mouse. On a touchscreen, swipe to look."
             />
             <canvas
               key={`names-${round}`}
@@ -383,9 +383,14 @@ export function DubaiDrive() {
                 N
               </span>
             )}
-            {status && !captured && !report && !error && (
-              <span className="dubai-capture dubai-with-mouse">
-                <Mouse size={16} aria-hidden="true" /> Click to look around
+            {status && !report && !error && (
+              <span
+                key={captured ? "free" : "take"}
+                className="dubai-capture dubai-with-mouse"
+                data-brief={captured || undefined}
+              >
+                <Mouse size={16} aria-hidden="true" />
+                {captured ? "Tab frees the mouse" : "Click to look around"}
               </span>
             )}
             <TouchControls world={world} />

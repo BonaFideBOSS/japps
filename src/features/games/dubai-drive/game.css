@@ -205,7 +205,7 @@
 .dubai-compare:hover {
   text-decoration: underline;
 }
-/* How to take the mouse; gone while it looks around. */
+/* How to take the mouse, and for a moment how to get it back. */
 .dubai-capture {
   position: absolute;
   bottom: 18px;
@@ -222,6 +222,18 @@
   font-weight: 650;
   white-space: nowrap;
   pointer-events: none;
+}
+.dubai-capture[data-brief] {
+  animation: dubai-brief 4s forwards;
+}
+@keyframes dubai-brief {
+  85% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 .dubai-touch,
 .dubai-with-touch {
