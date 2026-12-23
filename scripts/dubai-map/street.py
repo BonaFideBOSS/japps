@@ -24,6 +24,9 @@ R = dict(np.load(CACHE / "roads2.npz"))
 kind, flag, width, lanes = R["kind"].astype(int), R["flag"].astype(int), R["width"], R["lanes"].astype(int)
 start, pts, through, row = R["start"], R["pts"], R["through"], R["row"]
 reach_of = R["span"]  # the part of its source road that each road covers
+# Every roundabout is one way round, also where the map does not say so.
+_round = R["ring"] & (R["pair"][:, 1] > 0)
+R["pair"][_round] = np.column_stack([R["pair"][_round].sum(1), np.zeros(_round.sum(), int)])
 N = len(kind)
 XY = [pts[start[i]:start[i + 1], :2] for i in range(N)]
 S = [np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))] for c in XY]
