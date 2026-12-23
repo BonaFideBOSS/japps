@@ -340,7 +340,7 @@ function volume(
   const open =
     look !== Look.warehouse &&
     look !== Look.parking &&
-    look < Look.mall &&
+    (look < Look.mall || look === Look.patchwork) &&
     style !== 0;
   if (from < 0.5 && open) {
     if (to > 10.5) lift = to > 34 ? 5 : 4.3;

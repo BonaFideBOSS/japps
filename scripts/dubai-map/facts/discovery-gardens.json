@@ -1,0 +1,17 @@
+{
+  "area": "The Gardens: school",
+  "buildings": [
+    {
+      "id": "e6f48e26",
+      "name": "Delhi Private School",
+      "floors": 3,
+      "style": "civic",
+      "look": "punched",
+      "wall": "#dba96c",
+      "trim": "#dcd0b4",
+      "crown": "flat",
+      "sign": "DELHI PRIVATE SCHOOL",
+      "source": "frame dip/HOpOVmmUVOw-3: apricot front of three storeys, name in green letters on the parapet"
+    }
+  ]
+}

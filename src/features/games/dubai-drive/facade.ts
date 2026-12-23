@@ -242,6 +242,18 @@ if (style > 39.) {
   vec3 gbody; glassOf(gcode, gbody, coat, f0);
   f0 *= .8 + .4 * r.w;
 
+  // Full-height strips of one or two bays, each in its own colour.
+  bool patch_ = look == 27.;
+  float strip_ = 0.;
+  if (patch_) {
+    float q = mod(c, 7.);
+    strip_ = floor(c / 7.) * 5. + (q < .5 ? 0. : q < 2.5 ? 1. : q < 3.5 ? 2. : q < 4.5 ? 3. : 4.);
+    float t = hash12(vec2(strip_ + odd * 19., seed + 4.));
+    if (n > 4.5) base = t < .27 ? trim_ : t < .46 ? base * vec3(.93, .74, .42) : t < .64 ? base * vec3(.62, .55, .48) : base;
+    trim_ = vec3(.72, .7, .66);
+    look = zoneOf(27., c, n, odd) > .5 ? 8. : 1.;
+  }
+
   // --- describe the bay ----------------------------------------------------------
   float w0 = min(B * .58, 1.5 + r.x * .6);
   vec2 lo = vec2(.5 * (B - w0), .95), hi = vec2(.5 * (B + w0), 2.5);
@@ -251,7 +263,7 @@ if (style > 39.) {
   if (scheme == 3.) frameC = vec3(.14, .09, .06);
   float joint = stripe(v / S, .012, fw.y / S);
   if (look < 17.5 && n > .5) {
-    zone = zoneOf(look, c, n, odd);
+    zone = patch_ ? step(2., look) : zoneOf(look, c, n, odd);
     // Accent colour, laid on the way architects do: bands, panels, window heads.
     bool light = dot(trim_, vec3(.33)) > dot(base, vec3(.33));
     if (look == 1. || look == 16.) {
@@ -315,6 +327,11 @@ if (style > 39.) {
       lo = vec2(.3, 1.); hi = vec2(B - .3, 2.9); depth = .3; mull = 1.35;
       wall = mix(wall, trim_, step(.55, hash12(vec2(c, seed + s))) * step(q0.y, .95) * step(.1, q0.y) * step(.3, q0.x) * step(q0.x, B - .3));
       wall = mix(wall, vec3(.7, .68, .63), step(q0.x, .2) + step(B - .2, q0.x));
+    }
+    if (patch_) {
+      // White surrounds and cornices; round arches over some strips.
+      if (zone < .5) { wall = mix(base, trim_, stripe((p.x - lo.x + .14) / B, (w0 + .28) / B, fw.x / B) * step(q0.y, hi.y + .14) * step(lo.y - .14, q0.y) * step(4.5, n)); arched = hash12(vec2(strip_, seed + 9.)) > .55 ? 2. : 0.; frameC = vec3(.62); }
+      wall = mix(wall, trim_, max(smoothstep(.16 + fw.y, .16, abs(v - H + .4)), smoothstep(.09 + fw.y, .09, abs(v - G - S))));
     }
   } else if (look == 19.) {
     lo = vec2(.5 * B - .65, 1.2); hi = vec2(.5 * B + .65, min(4.8, H - 1.)); depth = .45; arched = 1.; frameC = vec3(.12, .08, .05);
@@ -393,6 +410,7 @@ if (style > 39.) {
     // Leave a few bays blank, as bathrooms and stairs do.
     if (look == 1. || look == 16. || look == 10.) keep = step(.1, he) * step(q0.y, S);
     if (style == 0.) keep *= step(.22, hash12(cell + 7.7));
+    if (patch_) keep = step(4.5, n);
     float open = h.x * body * keep * step(G + s * S + min(hi.y, 1.6), H);
     if (arched > 0. && near > 0.) {
       float a = arch(q, .5 * B, .5 * (hi.x - lo.x), hi.y - .5 * (hi.x - lo.x), 2. - arched, max(px, .01));

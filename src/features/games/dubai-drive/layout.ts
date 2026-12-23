@@ -30,6 +30,7 @@ export const Look = {
   gold: 24,
   metal: 25,
   rock: 26,
+  patchwork: 27,
 } as const;
 
 /** What stands at pavement level, below the first full storey. */
@@ -154,6 +155,8 @@ export function gridOf(look: number, style: number, seed: number): Grid {
       return { bay: 9, storey: 9 };
     case Look.mosque:
       return { bay: 4.2, storey: 100 };
+    case Look.patchwork:
+      return { bay: 3.1 + r * 0.4, storey: 3.35 };
     case Look.greenhouse:
       return { bay: 2, storey: 2 };
     default:
@@ -178,6 +181,9 @@ export function zoneOf(look: number, c: number, n: number, odd: number) {
       (n > 8.5 && Math.abs(c - (n - 1) / 2) < 1.1)
       ? 1
       : 0;
+  // Two strips in five are stacks of balconies; short end walls stay blank.
+  if (look === Look.patchwork)
+    return n > 4.5 && (c % 7 === 0 || c % 7 === 4) ? 1 : 0;
   if (look === Look.strips && n > 10)
     return (odd > 0.5 ? c < 2.5 : c > n - 3.5) ? 2 : 0;
   return 0;
@@ -193,6 +199,7 @@ float zoneOf(float k, float c, float n, float odd) {
     return abs(i - (m - 1.) * .5) < g ? 2. : 0.;
   }
   if (k == 8.) return c < .5 || c > n - 1.5 || (n > 8.5 && abs(c - (n - 1.) * .5) < 1.1) ? 1. : 0.;
+  if (k == 27.) return n > 4.5 && (mod(c, 7.) < .5 || abs(mod(c, 7.) - 4.) < .5) ? 1. : 0.;
   if (k == 11. && n > 10.) return (odd > .5 ? c < 2.5 : c > n - 3.5) ? 2. : 0.;
   return 0.;
 }
@@ -202,6 +209,7 @@ float zoneOf(float k, float c, float n, float odd) {
 export const railOf = (seed: number, look: number, style: number) => {
   const r = rand(seed, 3);
   if (look === Look.bands) return r < 0.5 ? 0 : 1;
+  if (look === Look.patchwork) return 2;
   return style === 2 || r > 0.66 ? 1 : r > 0.4 ? 2 : 0;
 };
 

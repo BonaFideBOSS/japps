@@ -32,7 +32,8 @@ from common import PROJ
 STYLES = ["villa", "apartment", "glass", "industrial", "mosque", "commercial", "canopy", "deck", "rock", "metal",
           "civic", "greenhouse", "gold", "khalifa", "louvre", "mall"]
 LOOKS = ["auto", "punched", "ribbon", "curtain", "grid", "fins", "balcony_bands", "balcony_stacks", "balcony_corners",
-         "panels", "arabic", "strips", "arcade", "parking", "warehouse", "school", "brick", "mesh"]
+         "panels", "arabic", "strips", "arcade", "parking", "warehouse", "school", "brick", "mesh",
+         "mall", "mosque", "greenhouse", "plain", "khalifa", "louvre", "gold", "metal", "rock", "patchwork"]
 GLASS = ["auto", "clear", "blue", "green", "teal", "bronze", "gold", "silver", "black"]
 CROWNS = ["auto", "flat", "stepped", "spire", "slope", "dome", "crescent", "frame", "pyramid", "disc"]
 TRIMS = ["auto", "#f2f0ea", "#c9c4b8", "#8f9296", "#4b4e52", "#1f2224", "#b98a55", "#8a4b32", "#d8b15a", "#3b6ea5",

@@ -157,13 +157,21 @@ BOULEVARD = named("Sheikh Mohammed bin Rashid Boulevard", 24, DOWNTOWN)
 BARSHA_HEIGHTS, BARSHA = area((25.0975, 55.1755), r=750), area((25.1140, 55.1950), r=900)
 CLUSTERS = shapely.buffer(decks.region(), 40)  # roads round the towers of JLT, seen in the user's own pictures
 FURJAN = area((25.0318, 55.1500), (25.0290, 55.1545), r=260)
+outline = lambda *at: shapely.polygons([PROJ(lon, lat) for lat, lon in at])
+INTERNATIONAL = outline((25.1752, 55.4000), (25.1751, 55.4095), (25.1726, 55.4141), (25.1712, 55.4160), (25.1640, 55.4205), (25.1628, 55.4250),
+                        (25.1588, 55.4238), (25.1590, 55.4160), (25.1540, 55.4110), (25.1552, 55.4050), (25.1590, 55.3975), (25.1625, 55.3962), (25.1720, 55.3985))
+# Older Mirdif has open sand between the asphalt and the garden walls instead of pavements.
+SANDY = outline((25.2316, 55.4109), (25.2316, 55.4252), (25.2287, 55.4252), (25.2233, 55.4226), (25.2211, 55.4236), (25.2162, 55.4274),
+                (25.2138, 55.4248), (25.2137, 55.4200), (25.2141, 55.4112), (25.2157, 55.4100), (25.2238, 55.4107))
+INVESTMENT_PARK = outline((25.0120, 55.1560), (25.0100, 55.1700), (24.9960, 55.1780), (24.9790, 55.1780), (24.9740, 55.1560), (24.9960, 55.1500))
+CHECKED = shapely.union_all([INTERNATIONAL, INVESTMENT_PARK])  # black and white kerbs on every street
 OLD = shapely.union_all([BUR_DUBAI, DEIRA, KARAMA, SATWA])
 CROWNS = shapely.union_all([named("Khalid Bin Waleed Road", 26, BUR_DUBAI), area((25.2689, 55.3069), r=120)])
 DECEMBER = named("2nd December Street", 26, SATWA)
 # Paving from ten upwards is drawn by its own part of street-material.ts.
-DISTRICT = [(MAMSHA, 14), (SZR, 12), (BUR_DUBAI, 11), (DEIRA, 10), (KARAMA, 13), (SATWA, 13), (DOWNTOWN, 15), (BARSHA_HEIGHTS, 17), (BARSHA, 11), (CLUSTERS, 17), (FURJAN, 13)]
+DISTRICT = [(MAMSHA, 14), (SZR, 12), (BUR_DUBAI, 11), (DEIRA, 10), (KARAMA, 13), (SATWA, 13), (DOWNTOWN, 15), (BARSHA_HEIGHTS, 17), (BARSHA, 11), (CLUSTERS, 17), (FURJAN, 13), (INTERNATIONAL, 13)]
 # Unpainted kerbs: district, kerb code, strip of plain paving behind it, see street.ts.
-KERBS = [(MAMSHA, 5, 3), (DOWNTOWN, 5, 4), (SZR, 4, 0), (named("Al Hisn Street", 14, BUR_DUBAI), 4, 2), (BUR_DUBAI, 2, 2), (DEIRA, 2, 1), (BARSHA_HEIGHTS, 2, 0), (BARSHA, 4, 2), (CLUSTERS, 2, 0), (FURJAN, 2, 0)]
+KERBS = [(MAMSHA, 5, 3), (DOWNTOWN, 5, 4), (SZR, 4, 0), (named("Al Hisn Street", 14, BUR_DUBAI), 4, 2), (BUR_DUBAI, 2, 2), (DEIRA, 2, 1), (BARSHA_HEIGHTS, 2, 0), (BARSHA, 4, 2), (CLUSTERS, -2, 0), (FURJAN, -2, 0)]  # below zero: not painted at crossings either
 for _g in [OLD, SZR, DOWNTOWN, BOULEVARD, MAMSHA, CROWNS, DECEMBER, RIGGA, DEIRA, BUR_DUBAI, *[q for q, _ in DISTRICT]]:
     shapely.prepare(_g)
 isin = lambda g, p: bool(shapely.contains_xy(g, p[0], p[1]))
@@ -512,7 +520,7 @@ def tile(t):
     # The land along streets in built-up areas.
     town = shapely.union_all(shapely.buffer(shapely.points(lived[ptree.query(room.buffer(60))]), 45, quad_segs=2))
     strip = {0: 1.6, 1: 1.6, 2: 3.4, 3: 3.4, 4: 3.0, 5: 2.6, 6: 2.4, 7: 1.5, 8: 1.0}
-    zones = [q for i in road for q in ribbon(i, level, strip[kind[i]])] + [shapely.buffer(q, 2.2, quad_segs=2) for q in bay_shapes] + [shapely.buffer(q, 1.0, quad_segs=2) for q in park]
+    zones = [q for i in road for q in ribbon(i, level, 0.05 if kind[i] > 3 and shapely.intersects(SANDY, LN[i]) else strip[kind[i]])] + [shapely.buffer(q, 2.2, quad_segs=2) for q in bay_shapes] + [shapely.buffer(q, 1.0, quad_segs=2) for q in park]
     P = shapely.intersection(shapely.difference(shapely.union_all(zones, grid_size=0.001), A), town)
     # Medians and islands are kerbed as a whole.
     median = []
@@ -572,6 +580,7 @@ def tile(t):
              for r in [15 if nbox[k] else 11 if v[2] < 5 else 6 if v[2] <= 6 else 0] if r]
     paint += [shapely.buffer(q, 1) for q, *_ in median] + [shapely.buffer(q, 2) for q in drop]
     paint += [shapely.difference(shapely.buffer(shapely.union_all([q for i in road if kind[i] <= 3 for q in ground[i]]), 2), shapely.buffer(solid, 16, quad_segs=2))]
+    paint.append(CHECKED)
     paint = shapely.intersection(shapely.union_all(paint), town.buffer(60) if not town.is_empty else room)
     kn, kc, kxy, kchunk = [], [], [], []
 
@@ -604,7 +613,7 @@ def tile(t):
             if here.is_empty:
                 continue
             rest = shapely.difference(rest, g)
-            parts = [(here, code)] if code == 5 else [(shapely.intersection(here, paint), 3), (shapely.difference(here, paint), code)]
+            parts = [(here, abs(code))] if code == 5 or code < 0 else [(shapely.intersection(here, paint), 3), (shapely.difference(here, paint), code)]
             for q, c in parts:
                 if band:
                     lay(shapely.intersection(q, broad), c + band * 8)

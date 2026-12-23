@@ -331,6 +331,9 @@ for extra in facts.ADDED:
     B.append((extra["outline"], extra.get("base", 0), extra["height"], st, extra.get("wall", PALETTE[st][0]), facts.code(extra, {})))
 log(dict(stat))
 irow, ig = load("infrastructure", ["class", "subtype", "names", "height", "geometry"])
+for r in irow:  # modelled in landmarks/expo-water.ts
+    if english(r["names"]) == "Surreal - Water Feature":
+        r["class"] = ""
 icls = np.array([r["class"] or "" for r in irow])
 itype = shapely.get_type_id(ig)
 poly = (itype == 3) | (itype == 6)

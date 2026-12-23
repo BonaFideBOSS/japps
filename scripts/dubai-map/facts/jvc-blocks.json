@@ -1,0 +1,3505 @@
+{
+  "area": "Jumeirah Village Circle: villa districts 16 and 19",
+  "buildings": [
+    {
+      "id": "e34d90bc",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "cd638e8a",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "82ee7e09",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "e76c4954",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "32acd788",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "bb42999a",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "4a5e1cd3",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "caca479e",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "6d19fd4a",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "51645c3a",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "0b419d7b",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "8b4a1b30",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "b89e219d",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "9089a826",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "df7c8e83",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "e653b752",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "e15404ad",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "30d8c31f",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "ae2ee1f0",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "5df377f0",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "2cb58879",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "b7094f87",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "d54a718f",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "52e11730",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "9d092dcc",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "55830abf",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "376e197f",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "136cbb29",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "272a6f33",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "f1ef43e8",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "9f5c1ddf",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "9d93008e",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "ca6bbfd7",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "16f97114",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "44da8dcb",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "ee325b19",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "04df03c1",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "c775b4b4",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "2c9cfac8",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "049be0e7",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "dab8ef99",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "6815f86e",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "5158f82f",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "68e94b4c",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "ba1c3f3f",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "08b8fa20",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "bcccae48",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "65f0e2b4",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "01095b59",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "4e6d260b",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "dc65cf13",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "8834ad97",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "37761f3c",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "c89f0194",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "f86ea5af",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "b44bcf24",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "c625a140",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "bd355714",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "638a022e",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "9191d83b",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "e085657d",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "9325ddd6",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "fc5c7674",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "bf35e394",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "c424bf7c",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "1ce41e8e",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "4b77da81",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "4d6bab67",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "2035b221",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "a54d4f7a",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "9186d257",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "938eff65",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "800bed52",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "480478d5",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "30404224",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "bba6bb0d",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "03dccf1e",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "0de9b026",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "a101d668",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "0f4397d2",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "42703071",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "deb1a56a",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "7b907bca",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "0017ea07",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "7fdf3b83",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "94193cea",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "7983f6dc",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "c0fa7d3a",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "77e44882",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "9bac9203",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "e01ee22f",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "59fbbcf4",
+      "name": "Nakheel Circle Villas",
+      "floors": 3,
+      "style": "villa",
+      "look": "punched",
+      "wall": "#efebe2",
+      "trim": "#c9c4b8",
+      "source": "frames WJ-ig3PI3IE-1, -3: two rings of white cubes with flat roofs round the park; two to three storeys by eye"
+    },
+    {
+      "id": "0cc2b570",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "2ac2ee0c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "e3fbed05",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "0cfc50ad",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "364c0783",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "3341d56e",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "8fe8a2c1",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "0fb65022",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b944fafc",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "24997a42",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "82969077",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "bb662af0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "ff87d013",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "fb95e169",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b3cc2d8d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "5d2e6213",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "021a93b7",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "9682b3d1",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "adc7b67a",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a0777897",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "55f963af",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "cb462862",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "1ef1dc6f",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "6f6696fc",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "df8d7369",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a580ec48",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "76b101c5",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "5935de16",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "2da5d96d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c205bc19",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b74fbbfd",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "871db6ca",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a1645999",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "bb58f565",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c23c1a4a",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "f004215c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "d1a5abb0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a1d5e2ef",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "8e873c88",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a58553b8",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "1f750a15",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "09086b1a",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b16a4f69",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "344a9098",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "8c7c4828",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "31f73a36",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "38e65e8d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "67a22376",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "3f81fe26",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "73111c2b",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c849e3f9",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "cbe994f5",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "0a5a1ea5",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "37fa3958",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "f7a52a15",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "419825ec",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "f022cc54",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "24c93176",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c435437d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "dffe1478",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c087ed6a",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "74ec18cc",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "3cee4d9d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "db3dfe03",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "07b37553",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c973607b",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "cd774a4c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "79a9c4f7",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "2b47721f",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "8f7bd092",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "50ed7f19",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "83eabf53",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "9e10f262",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "1cb079ce",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "efeb69a9",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "beb92888",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "70ad9f41",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "bdcf96df",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c0e22968",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "da134b78",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "373f0d53",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "fb9ac0f1",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "9c849c77",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a99bd1c8",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "ad8695fc",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b4578236",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "0ee74408",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "cc9666a0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "493b5a53",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "15599e4b",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "276192a6",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c871d486",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a2ec5f6b",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "3ca9bf14",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "6a6b4264",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "d0ee76de",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "7a2eac1c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "7f999d29",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "836cf075",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "986954c0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "7721601c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "64e2844c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "594e9009",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "91b3bb19",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "6cfbbb80",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "6948c34e",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "9c7826bc",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "15d623e9",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "9c39939f",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a33e46e2",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "6c017c69",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a51580a0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "2b9fb3de",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "1780559f",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "9ed58d1f",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "e10c22e2",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "aa5fc9b3",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "593c27b8",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "252731ee",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "f31a768b",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a1283cf7",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "3354d603",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "74cd6c5e",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "4ac44a4c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "cff97bc9",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "2fb24684",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "dde26593",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "9b80f0cb",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "1162cbb1",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "aa86ac81",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "9d4ec801",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "7e154cf2",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "74c792c0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "9273dfe5",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "1328b48f",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "6679e1b4",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "3fd153fa",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "e49c8dd3",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "fc660bae",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "ec12cdac",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "ce5598cb",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "1bfe217c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "7ff90924",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "507b67f7",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "dd336d84",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "485a8de8",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "756d81f1",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "ac869b53",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "be765546",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "6b58e9a0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "9f8a6313",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "deb68d98",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a2429bd4",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b87255b6",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "0c26e73d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "398d941a",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "df388716",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "afcf396e",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "1971422e",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "3be96e1d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "d3d27001",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "66d12251",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "e2c3390c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "11f62d1c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "9441617c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "4c587b76",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "3da721a7",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "6f92f693",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "ab3e732d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "1d26f295",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "7fd7ca12",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "3c1ef851",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "fcbc3314",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "ea500dad",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "37378e13",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "1292350f",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "5ffbd265",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "7613ec2a",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "d6524a8c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "8b9cf3a7",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "2dcaabc0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c0c283bf",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a172ad3f",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "e2e91047",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "2f89cfe9",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "7873f1f3",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "2c13a102",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "5b751572",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b9efc337",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "2fde524d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "170b0a0c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "622e925c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "42f57e77",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "7fb7f4c3",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b6a0c1f3",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "18fc14ac",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "d063e24e",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "0689e6f5",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "f47ddb55",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "f40104ff",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "d3f92b3d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "39c99023",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c2a0c82f",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b8796cd0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "52da396a",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "ff19aedf",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "4b8cde27",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "838c7c37",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "5a863139",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "15997b4f",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "3e5d349c",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c808aa87",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "08b7d318",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "7de8c5f0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "e3aa568b",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "886bb5ff",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "93558e39",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "db6227a6",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "6db85f08",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b07364f7",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "e7dd3437",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b7579182",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "94c4978d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "cfa157d7",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "324bb681",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "3600033e",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "fbb81fba",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "5110274a",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "8228b0b9",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "1f6a74bd",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a0f71b23",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "df727890",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "09d729fb",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "567ce664",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "5eb6fc66",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "6991eb47",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "b25616ff",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "fd132550",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "cb3b7132",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "634307e5",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "92ced69e",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "08a99add",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "8fce6acf",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "bed6882b",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "34d93a91",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a2ddf1e0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c7e13bd1",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "22fecdf3",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "c28f1177",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "f782f270",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "6de5a9e0",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "30c649a1",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "cfc974cb",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "f3013b0e",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "92560ea5",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "293b0872",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "a778d811",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    },
+    {
+      "id": "692fa44d",
+      "name": "JVC District 16 villas",
+      "floors": 2,
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#efe5d6",
+      "trim": "#8a4b32",
+      "source": "frames N7VLMGfbu4A-1, -3: arcs of white houses with pink-red tile roofs round the oval green"
+    }
+  ]
+}

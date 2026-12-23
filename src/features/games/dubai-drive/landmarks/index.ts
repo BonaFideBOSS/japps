@@ -13,8 +13,17 @@ import { coastLandmarks } from "./coast";
 import { dubaiFrame } from "./dubai-frame";
 import { dubaiMallFront } from "./dubai-mall";
 import { emiratesTower } from "./emirates-towers";
+import { EXPO_WATER, expoWater } from "./expo-water";
 import { dubaiFountain } from "./fountain";
 import { BANKS, fountainBank, fountainWalk, WALK } from "./fountain-walk";
+import {
+  CHINA_AT,
+  chinaTowers,
+  DRAGON_AT,
+  dragonLane,
+  PERSIA_AT,
+  persiaPortals,
+} from "./international-city";
 import { jltDeck } from "./jlt-decks";
 import { centre, later, outline, type Point } from "./kit";
 import { museumOfTheFuture } from "./museum";
@@ -56,6 +65,10 @@ export function buildLandmarks(
     [later(() => wingsOfMexico(own)), 114, 659],
     [later(() => cityWalkCanopy(own)), -1182, -1127],
     [later(() => arena(own)), -862.8, -720.5],
+    [later(() => expoWater()), ...EXPO_WATER],
+    [later(() => dragonLane()), ...DRAGON_AT],
+    [later(() => persiaPortals()), ...PERSIA_AT],
+    [later(() => chinaTowers()), ...CHINA_AT],
   ];
   const add = (id: string, build: (ring: Point[]) => THREE.Group) => {
     const footprint = footprints[id];
