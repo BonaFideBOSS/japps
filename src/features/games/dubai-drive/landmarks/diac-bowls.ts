@@ -218,18 +218,18 @@ const RINGS: Ring[] = [
 ];
 /** Crescent of a sloping concrete face below the rim, towards the lane. */
 const SLOPE: Point[] = [
-  [-106.6, 139.4],
-  [-103.4, 142.6],
-  [-100.2, 145.8],
-  [-97.2, 148.6],
-  [-94.8, 151],
+  [-104.9, 139],
+  [-102, 142],
+  [-99, 145.1],
+  [-96.2, 147.9],
+  [-94, 150.2],
 ];
 
 const SLOPE_FOOT: Point[] = [
-  [-97.4, 151.8],
-  [-101.4, 149.4],
-  [-105, 145.6],
-  [-106.9, 141.6],
+  [-96.4, 150.8],
+  [-100.2, 148.4],
+  [-103.4, 145],
+  [-105.2, 141.2],
 ];
 
 /** Closed smooth curve with `n` points through a ring of corners. */
@@ -392,7 +392,7 @@ function garden(m: Model, put: (p: Point) => Point, flipped: boolean) {
       const f = u * n - i;
       const x = SLOPE[i][0] + (SLOPE[i + 1][0] - SLOPE[i][0]) * f;
       const z = SLOPE[i][1] + (SLOPE[i + 1][1] - SLOPE[i][1]) * f;
-      const wide = 3 * Math.sin(u * Math.PI) ** 0.7;
+      const wide = 2.4 * Math.sin(u * Math.PI) ** 0.7;
       const [a, b] = put([x - 0.7 * wide * v, z + 0.7 * wide * v]);
       return [
         a,

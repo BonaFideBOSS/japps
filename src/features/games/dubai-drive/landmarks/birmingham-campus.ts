@@ -16,7 +16,6 @@ import {
   FLUTED,
   front,
   glass,
-  LIT,
   type Look,
   rail,
   SHADE,
@@ -38,7 +37,7 @@ import {
 import {
   type Finish,
   fabric,
-  facade,
+  finned,
   lamp,
   louvres,
   Model,
@@ -375,19 +374,8 @@ function hall(c: Campus) {
     );
   }
   along(m, [-wide, pane], [wide, pane], (long) => {
-    m.sheet(
-      1,
-      1,
-      (u, v) => [long * u, sill * v, 0],
-      facade("#5d5248", "#43525c", {
-        pane: 3.3,
-        storey: LIT,
-        band: 0.03,
-        pier: 0.045,
-        depth: 0.1,
-      }),
-      [long, 8 * LIT],
-    );
+    // Seen from the park the tall room glows only softly after dark.
+    panel(m, 0, long, 0, sill, 0, finned("#5d5248", "#33424c", 1.65, 1.41));
     // Ten sloping sun shades of perforated metal.
     const blade = louvres("#a39684", 3.3, 0.12);
     const from = (long - 33) / 2;
@@ -413,7 +401,7 @@ function hall(c: Campus) {
       [-1.9, 0],
       [long, long + 1.9],
     ])
-      glass(m, [x0, x1], [0, 3 * FLOOR + 0.5], -0.3, 1, 6);
+      glass(m, [x0, x1], [0, 3 * FLOOR + 0.5], -0.3);
     // Two bronze porches with the doors to the park.
     for (const s of [-1, 1]) {
       const x = long / 2 + s * 12;
@@ -515,7 +503,7 @@ function courtyard(c: Campus, push: number) {
       grooved(m, [1.9, long - 1.9], [0, 25.4]);
       grooved(m, [long - 0.9, long], [0, 25.4]);
       for (const x of [0.9, long - 1.9]) {
-        glass(m, [x, x + 1], [0, 21.7], -0.12, 1, 7);
+        glass(m, [x, x + 1], [0, 21.7], -0.12);
         panel(m, x, x + 1, 21.7, 25.4, -0.12, ATTIC);
       }
     });
@@ -579,7 +567,7 @@ function courtyard(c: Campus, push: number) {
   );
   c.roof(end, 21.6);
   c.wall(drive(66, 14.2), drive(66, 1.6), (long) =>
-    glass(m, [long - 3.4, long - 1.8], [4.6, 17.6], 0.06, 1, 6),
+    glass(m, [long - 3.4, long - 1.8], [4.6, 17.6], 0.06),
   );
 
   // Wing on the side of the park, three storeys over an open walk.
@@ -623,16 +611,16 @@ function courtyard(c: Campus, push: number) {
     );
     c.roof([park(a, 1.7), park(b, 1.7), park(b, 13.2), park(a, 13.2)], 19.4);
     c.wall(park(g, 2.1), park(g + 1.7, 2.1), (long) =>
-      glass(m, [0, long], [0, 19.2], 0, 1, 8),
+      glass(m, [0, long], [0, 19.2], 0),
     );
   }
 
   // The outer corner is glazed as well.
   c.wall(park(51.4, 1.64), park(53.06, 1.64), (long) =>
-    glass(m, [0, long], [0.3, 17.6], 0, 1, 8),
+    glass(m, [0, long], [0.3, 17.6], 0),
   );
   c.wall(park(53.06, 1.64), park(53.06, 3.4), (long) =>
-    glass(m, [0, long], [0.3, 17.6], 0, 1, 8),
+    glass(m, [0, long], [0.3, 17.6], 0),
   );
 
   // Two bays beside the hall.
@@ -810,13 +798,7 @@ function stairs(c: Campus, drive: Axis, park: Axis) {
         { y: 0, p: oval(4.1, 4.1, 24) },
         { y: 10, p: oval(4.1, 4.1, 24) },
       ],
-      facade("#5a3a2c", "#2b2f33", {
-        pane: 1.07,
-        storey: LIT,
-        band: 0.3,
-        pier: 0.1,
-        depth: 0.1,
-      }),
+      finned("#5a3a2c", "#2b3338", 1.07, 2.4),
       WHITE,
     );
     for (const y of [3.7, 8.2])
@@ -874,7 +856,7 @@ function stairs(c: Campus, drive: Axis, park: Axis) {
       const q: Point = [to[0] + n[0] * k, to[1] + n[1] * k];
       const face = (long: number) => {
         panel(m, 0, long, 4.1, 4.9, 0, CREAM);
-        glass(m, [0, long], [4.9, 8.3], -0.05, 3, 1);
+        glass(m, [0, long], [4.9, 8.3], -0.05);
         panel(m, 0, long, 8.3, 9.2, 0, CREAM);
         m.fine = true;
         panel(m, 0, long, 10.2, 10.28, 0, BRONZE);

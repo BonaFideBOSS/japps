@@ -35,13 +35,13 @@ const PAINT = {
   navy: "#30507c",
   sky: "#5a9ecb",
   orange: "#dd6d48",
-  salmon: "#d2685a",
+  salmon: "#cf7058",
   yellow: "#e9ab2a",
   white: "#efeee9",
   slab: "#c9c3b8",
   slate: "#5b6675",
-  turf: "#4b7a2f",
-  lawn: "#5a8436",
+  turf: "#4a642b",
+  lawn: "#556f33",
 };
 /** Text that runs north, with its feet to the east. */
 const NORTH = -Math.PI / 2;
@@ -120,8 +120,8 @@ const PADEL: Point[] = [
 ];
 /** Red path that swings up from the pavilion, round a bed, to the courts. */
 const PATH: Point[] = [
-  [-18.2, 137],
-  [-16.8, 135],
+  [-20, 137],
+  [-18.6, 134.6],
   [-12, 133.3],
   [-7, 132.7],
   [-3, 133.6],
@@ -139,7 +139,7 @@ const PATH: Point[] = [
   [-11.4, 141],
   [-12.2, 137.8],
   [-14, 137],
-  [-17.6, 138.8],
+  [-18.9, 139.6],
 ];
 const BED: Point[] = [
   [-8, 139],
@@ -737,7 +737,7 @@ function eastCourts(m: Model, net: Netting) {
     stand(m, {
       length: 21,
       depth: 3.4,
-      roof: ["#e9e4dc", "#dd8f72", "#ece8e0", "#d77f63", "#e9e4dc"],
+      roof: ["#e9e4dc", "#dd8f52", "#d8c795", "#b8705a", "#ebdfc9", "#dd8255"],
       tiers: [
         [1.5, 0.95, 0.45, 0.9],
         [0.55, 0.9, 0.9, 0.9],

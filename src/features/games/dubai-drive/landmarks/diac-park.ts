@@ -38,14 +38,6 @@ const WHITE = stone("#e9e5dc", 0.3);
 const TURF = leaf("#48682c");
 const COVER = leaf("#59663a");
 const HEDGES = ["#48592b", "#536632", "#41532a", "#5c6936"].map((h) => leaf(h));
-const THICKETS = [
-  "#4a6630",
-  "#5c7038",
-  "#72793f",
-  "#3f5a2c",
-  "#8c8a4e",
-  "#6b5a3c",
-].map((h) => leaf(h));
 const RED = leaf("#6b3a2a");
 const PETALS = [leaf("#d3222f"), leaf("#e9e4de"), leaf("#c02a5a")];
 const CONCRETE = paint("#a5a39e", 0.12);
@@ -70,7 +62,7 @@ const soft = (p: Point[]): Point[] =>
     const lc = Math.hypot(c[0] - b[0], c[1] - b[1]);
     const bend =
       ((b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])) / la / lc;
-    if (bend > 0.965) return [b];
+    if (bend > 0.988) return [b];
     const [s, t] = [Math.min(0.28 * la, 1) / la, Math.min(0.28 * lc, 1) / lc];
     return [
       [b[0] + (a[0] - b[0]) * s, b[1] + (a[1] - b[1]) * s],
@@ -105,6 +97,36 @@ const hedge = (w: number, h: number): Point[] => [
   [0.05 - w / 2, h - 0.12],
   [-w / 2, 0],
 ];
+
+/** A profile along a path, closed at both ends. */
+function capped(m: Model, path: Vec[], profile: Point[], finish: Finish) {
+  m.run(path, profile, finish);
+  const last = path.length - 1;
+  for (const [at, next, side] of [
+    [path[0], path[1], -1],
+    [path[last], path[last - 1], 1],
+  ] as [Vec, Vec, number][]) {
+    const l = Math.hypot(next[0] - at[0], next[2] - at[2]) || 1;
+    const [ux, uz] = [
+      (-side * (next[0] - at[0])) / l,
+      (-side * (next[2] - at[2])) / l,
+    ];
+    const g = new THREE.BufferGeometry();
+    const points = profile.flatMap(([u, h]) => [
+      at[0] - uz * u,
+      at[1] + h,
+      at[2] + ux * u,
+    ]);
+    const out = profile.flatMap(() => [ux * side, 0, uz * side]);
+    g.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(out, 3));
+    const index: number[] = [];
+    for (let i = 2; i < profile.length; i++)
+      index.push(0, side > 0 ? i - 1 : i, side > 0 ? i : i - 1);
+    g.setIndex(index);
+    m.add(g, finish);
+  }
+}
 
 /** The great lawn is an oval; places around it are an angle and a distance. */
 const [CX, CZ, RX, RZ] = [38.4, 60, 53.6, 52.2];
@@ -217,7 +239,8 @@ function terraces(m: Model) {
       (deg) => [d - 0.2, level(deg, k) + 0.1],
       PALE,
     );
-    m.run(
+    capped(
+      m,
       angles.map((deg): Vec => {
         const [x, z] = around(deg, d);
         const up = 0.46 - (0.4 * rise(deg)) / HIGH;
@@ -265,7 +288,8 @@ function terraces(m: Model) {
     [52, 66],
     [70, 86],
   ])
-    m.run(
+    capped(
+      m,
       every(a, b, 3).map((deg): Vec => {
         const [x, z] = around(deg, top + 1.2);
         return [x, rise(deg), z];
@@ -276,8 +300,8 @@ function terraces(m: Model) {
   strip(
     m,
     [12, 80],
-    (deg) => [top + 0.2, rise(deg) + 0.05],
-    (deg) => [walk(deg), rise(deg) + 0.05],
+    (deg) => [top + 0.2, rise(deg) + 0.07],
+    (deg) => [walk(deg), rise(deg) + 0.07],
     PLAZA,
   );
   // The bank: rows of seats look back over the stage, planting falls outwards.
@@ -315,11 +339,30 @@ function terraces(m: Model) {
           2.5,
         );
     }
+  // Hedges step down the outer slope.
+  for (const [k, share] of [0.12, 0.42, 0.72].entries())
+    for (const [from, to] of [
+      [24, 40],
+      [43, 58],
+      [61, 74],
+    ])
+      capped(
+        m,
+        every(from + k, to - k, 2).map((deg): Vec => {
+          const [c, deep] = [seats(deg), foot(deg) - walk(deg)];
+          const [d, y] = bank(deg, c + (deep - c) * share);
+          const [x, z] = around(deg, d);
+          return [x, y - 0.25, z];
+        }),
+        hedge(1.5, 0.85),
+        HEDGES[(k + from) % 4],
+      );
   for (let k = 0; k < 6; k++) {
     const s = 0.3 + k * 2.2;
     const path = every(26, 76, 1.5).filter((deg) => seats(deg) >= s - 0.4);
     if (path.length < 3) continue;
-    m.run(
+    capped(
+      m,
       path.map((deg): Vec => {
         const [d, y] = bank(deg, Math.min(s, seats(deg)));
         const [x, z] = around(deg, d);
@@ -335,7 +378,8 @@ function terraces(m: Model) {
     );
   }
   m.run(high(RIBBON, 0.075), flat(2), PALE);
-  m.run(
+  capped(
+    m,
     high(RIBBON.slice(3), 0),
     block(0.4, 0.5).map(([u, h]) => [u + 1.4, h]),
     WHITE,
@@ -419,7 +463,8 @@ function beds(m: Model) {
     }
   };
   BEDS.forEach((p) => {
-    lay(p, COVER);
+    // The bed round the fountain is a lawn.
+    lay(p, within(ring(p), -2, 3, 0) ? TURF : COVER);
   });
   LAWNS.forEach((p) => {
     lay(p, TURF);
@@ -454,7 +499,8 @@ function carPark(m: Model, line: number[], half: number, reserved: number[]) {
   for (const off of [-3.5, 0, 3.5])
     m.run(high(path, 0.07), flat(0.4, off), PALE);
   for (const off of [-half, half])
-    m.run(
+    capped(
+      m,
       high(path, 0),
       block(0.3, 0.16).map(([u, h]): Point => [u + off, h]),
       WHITE,
@@ -695,18 +741,25 @@ function entrance(m: Model) {
         Math.min(a * s, b * s),
         Math.max(a * s, b * s),
       ];
-      const [a, b] = at(6, 50);
-      m.run(curve(15.3, a, b, 0), block(0.5, 0.45), WHITE);
+      // The bed ends sooner towards the campus wing in the south-west.
+      const [a, b] = at(6, 38);
+      capped(m, curve(15.3, a, b, 0), block(0.5, 0.45), WHITE);
       const [c, d] = at(19, 50);
-      m.run(curve(21.4, c, d, 0.05), hedge(1.2, 0.2), RED);
-      m.run(curve(25.4, c, d, 0.05), hedge(3, 0.2), RED);
+      capped(m, curve(21.4, c, d, 0.05), hedge(1.2, 0.2), RED);
+      capped(
+        m,
+        curve(25.4, s < 0 ? -36 : c, s < 0 ? d : 50, 0.05),
+        hedge(3, 0.2),
+        RED,
+      );
       // Concrete wings fall from the cascade to the ground.
-      const [e, f] = at(15.5, 40);
+      const [e, f] = at(15.5, s < 0 ? 29 : 40);
       const wing = curve(27.3, e, f, 0, 2.5).map(([x, , z]): Vec => {
         const t = Math.min(Math.max((Math.hypot(x, 0) - 7) / 10, 0), 1);
         return [x, 0.1 + 1.75 * (1 - t) ** 1.4, z];
       });
-      m.run(
+      capped(
+        m,
         wing,
         [
           [0.2, -1.9],
@@ -717,7 +770,7 @@ function entrance(m: Model) {
         CONCRETE,
       );
     }
-    m.run(curve(22.35, -16, 16, 0.05), hedge(0.45, 0.2), RED);
+    capped(m, curve(22.35, -16, 16, 0.05), hedge(0.45, 0.2), RED);
     // Dark cascade over a shallow pool with jets.
     m.sheet(
       12,
@@ -729,15 +782,14 @@ function entrance(m: Model) {
       paved("#4d4a47", 0.12, 0.06, 0.4),
       [14.6, 1.9],
     );
-    m.run(curve(27.9, -15.5, 15.5, 0), block(0.5, 1.85), metal("#4a4a4a"));
+    capped(m, curve(27.9, -15.5, 15.5, 0), block(0.5, 1.85), metal("#4a4a4a"));
     m.plate(
       { y: 0.14, p: sector(23.8, 26.9, -15.5, 15.5) },
       metal("#5f7d86", 0.5),
     );
-    m.run(curve(23.7, -15.5, 15.5, 0), block(0.3, 0.2), stone("#4b4947"));
+    capped(m, curve(23.7, -15.5, 15.5, 0), block(0.3, 0.2), stone("#4b4947"));
     // Behind the wall: flowers round the palms, clipped cover and a lawn.
-    m.run(curve(29.8, -42, 42, 0.05), hedge(2.6, 0.2), RED);
-    m.plate({ y: 0.09, p: sector(33.6, 36, -36, 36) }, TURF);
+    capped(m, curve(29.8, -22, 35, 0.05), hedge(2.6, 0.2), RED);
     m.fine = true;
     // Petunias over the beds, red with some white.
     const flowers: Point[] = [];
@@ -750,12 +802,12 @@ function entrance(m: Model) {
           flowers.push(
             arc(
               r + (hash(i * 3.1 + r) - 0.5) * wide,
-              s * (19 + 31 * hash(i + r + s)),
+              s * (19 + (s < 0 && r > 25 ? 17 : 31) * hash(i + r + s)),
             ),
           );
-    for (let i = 0; i < 1300; i++)
+    for (let i = 0; i < 900; i++)
       flowers.push(
-        arc(29.8 + (hash(i * 1.7) - 0.5) * 2.4, -42 + 84 * hash(i + 0.7)),
+        arc(29.8 + (hash(i * 1.7) - 0.5) * 2.4, -22 + 57 * hash(i + 0.7)),
       );
     for (let i = 0; i < 60; i++)
       flowers.push(
@@ -855,7 +907,7 @@ function pavilion(m: Model, put: (p: Point) => Point) {
   }
   const edge = roof.map(put);
   edge.push(edge[0]);
-  m.run(high(edge, 4.05), block(0.3, 0.45), DARK);
+  capped(m, high(edge, 4.05), block(0.3, 0.45), DARK);
   for (const p of [
     ...roof,
     [-45, 146],
@@ -980,44 +1032,6 @@ function pergola(m: Model, x: number, z: number, turn: number) {
           );
       }
     m.fine = false;
-  });
-}
-
-/** Loose masses of shrubs that fill the beds, each clipped a little. */
-function thickets(m: Model) {
-  BEDS.forEach((flat, n) => {
-    const p = ring(flat);
-    const xs = p.map(([x]) => x);
-    const zs = p.map(([, z]) => z);
-    const [x0, z0] = [Math.min(...xs), Math.min(...zs)];
-    const [w, d] = [Math.max(...xs) - x0, Math.max(...zs) - z0];
-    for (let i = 0; i < (w * d) / 60; i++) {
-      const k = n * 400 + i;
-      const [x, z] = [x0 + w * hash(k), z0 + d * hash(k + 0.31)];
-      const r = 1.4 + 2.4 * hash(k + 0.62);
-      if (
-        !within(p, x, z, r + 1.9) ||
-        taken(x, z, r + 0.6) ||
-        BUILT.some(([a, b, u, v]) => Math.abs(x - a) < u && Math.abs(z - b) < v)
-      )
-        continue;
-      const h = 0.35 + 0.6 * hash(k + 0.8);
-      const blob = (s: number): Point[] =>
-        every(0, 9, 1).map((j) => {
-          const a = (j / 10) * Math.PI * 2;
-          const q = r * s * (0.8 + 0.35 * hash(k + j * 0.07));
-          return [x + Math.cos(a) * q, z + Math.sin(a) * q * 0.8];
-        });
-      m.tower(
-        [
-          { y: 0.05, p: blob(1) },
-          { y: h * 0.75, p: blob(0.94) },
-          { y: h, p: blob(0.72) },
-        ],
-        THICKETS[Math.floor(hash(k + 0.9) * THICKETS.length)],
-        THICKETS[Math.floor(hash(k + 0.9) * THICKETS.length)],
-      );
-    }
   });
 }
 
@@ -1151,7 +1165,8 @@ export function diacPark() {
   const lane = ring(CAMPUS_LANE);
   m.run(high(lane, 0.05), flat(5), BLOCKS);
   for (const off of [-2.6, 2.6])
-    m.run(
+    capped(
+      m,
       high(lane, 0),
       block(0.2, 0.14).map(([u, h]): Point => [u + off, h]),
       WHITE,
@@ -1167,6 +1182,30 @@ export function diacPark() {
     ],
   ] as Point[][])
     m.run(high([a, b], 0.055), flat(6.6), BLOCKS);
+  // Low walls that flank the ways in from the ring road.
+  for (const path of [
+    [
+      [99.6, 171.6],
+      [106.6, 167.8],
+      [113.2, 163.2],
+    ],
+    [
+      [126.4, 155.2],
+      [132, 150.4],
+      [137, 145.2],
+    ],
+    [
+      [-122.6, 152.4],
+      [-118.4, 154.6],
+      [-113.6, 153.6],
+    ],
+    [
+      [162.6, -62.8],
+      [166.2, -67],
+      [167.2, -71.6],
+    ],
+  ] as Point[][])
+    capped(m, high(path, 0), block(0.5, 0.5), WHITE);
   pavilion(m, (p) => p);
   pavilion(m, mirrored);
   cafe(m);
@@ -1184,17 +1223,17 @@ export function diacPark() {
       ),
     );
   for (const [x, z, turn] of [
-    [-20, -6, 0.6],
-    [-66, 66, 0.7],
-    [-113, 118, 0.4],
-    [-60, 158, 2.2],
-    [-29, 128, 1.2],
+    [-26.6, -14.8, 0.6],
+    [-66.1, 65.9, 0.7],
+    [-119.8, 115, 0.4],
+    [-59.3, 157.7, 2.2],
+    [-29.6, 127.7, 1.2],
     [96, 158, 2.4],
     [121, 134, 2.3],
     [106, 22, 0.3],
     [156, -24, 0.8],
     [64, -33, 0.5],
-    [170, 20, 1.5],
+    [167.8, 19.6, 1.5],
   ])
     totem(m, x, z, turn);
   m.fine = true;
@@ -1208,7 +1247,6 @@ export function diacPark() {
       Math.PI / 2 - (deg * Math.PI) / 180,
     );
   }
-  thickets(m);
   const grass: Point[] = [];
   BEDS.forEach((flat_, i) => {
     const p = grow(ring(flat_), -0.75);

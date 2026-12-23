@@ -50,7 +50,7 @@ if (vKind < .5) {
   gGlow += c * uNight * .16;
 } else if (vKind < 1.5) {
   float blades = mix(.5, noise4(vSpot * 34.).g * .6 + fine.g * .4, smoothstep(.05, .008, px));
-  c *= (.8 + .22 * broad.r + .16 * mid.r) * (.55 + .9 * blades);
+  c *= .8 * (.8 + .22 * broad.r + .16 * mid.r) * (.55 + .9 * blades);
   gRough = 1.;
   gGlow += c * uNight * .12;
 } else if (vKind < 2.5) {

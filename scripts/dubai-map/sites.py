@@ -29,7 +29,7 @@ def _parts(key):
                 yield s["origin"], json.loads(f.read_text()).get(key) or []
 
 
-def _shrubs(every=34.8, kind=48):
+def _shrubs(every=20.0, kind=48):
     """Low desert shrubs on open sand, one to so many square metres, never two at one spot."""
     rng = np.random.default_rng(11)
     for n, (o, v) in enumerate(_parts("sand")):

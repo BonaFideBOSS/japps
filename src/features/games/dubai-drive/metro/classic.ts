@@ -17,6 +17,7 @@ import {
   rect,
   type Vec,
 } from "../landmarks/coat";
+import { lettering } from "../landmarks/dubai-mall";
 import type { Point } from "../landmarks/kit";
 import { refade } from "../layers";
 import { around, type MetroStation, type Strip } from "./data";
@@ -440,7 +441,7 @@ const stands = (clear: Strip[], e: number, shape: Shape) => {
   );
 };
 
-/** Dark windows of one size, spread in staggered rows. */
+/** Few long, thin dark windows of different lengths, spread in staggered rows. */
 function slits(m: Model, { point, edge, reach }: Skin, half: number) {
   let row = 0;
   for (
@@ -451,21 +452,23 @@ function slits(m: Model, { point, edge, reach }: Skin, half: number) {
     const shift = (row * 0.382) % 1;
     for (let k = -7; k <= 7; k++) {
       const lot = Math.abs(Math.sin(row * 12.99 + k * 78.23) * 43758.5) % 1;
-      if (lot < 0.2) continue;
+      if (lot < 0.52) continue;
+      const long = 2.6 + ((lot * 7.31) % 1) ** 2 * 6.5;
       const x = (k + shift) * 10.8 + (lot - 0.5) * 2.4;
       const d = deg > 90 ? 180 - deg : deg;
       if (Math.abs(x) > half) continue;
-      if (d < Math.max(edge(x - 1.7), edge(x + 1.7)) + 5) continue;
-      if (Math.abs(x) > reach(deg) - 5) continue;
+      if (d < Math.max(edge(x - long / 2 - 0.2), edge(x + long / 2 + 0.2)) + 5)
+        continue;
+      if (Math.abs(x) > reach(deg) - 3.5 - long / 2) continue;
       m.sheet(
-        1,
+        Math.ceil(long / 3),
         1,
         (u, v) => {
           const [a, b] = [
-            point(x + (u - 0.5) * 3.2, deg, 0.37),
-            0.55 * (v - 0.5),
+            point(x + (u - 0.5) * long, deg, 0.37),
+            0.5 * (v - 0.5),
           ];
-          const w = point(x + (u - 0.5) * 3.2, deg + 1, 0.37);
+          const w = point(x + (u - 0.5) * long, deg + 1, 0.37);
           const l = Math.hypot(w[1] - a[1], w[2] - a[2]) || 1;
           return [
             a[0],
@@ -474,7 +477,7 @@ function slits(m: Model, { point, edge, reach }: Skin, half: number) {
           ];
         },
         SLOT,
-        [3.2, 0.6],
+        [long, 0.6],
       );
     }
   }
@@ -1159,6 +1162,21 @@ function shared(key: string, make: () => THREE.Group) {
   return copy;
 }
 
+/** White board with a navy name, a little in front of the louvres. */
+function named(text: string, end: 1 | -1, side: Side) {
+  const z = side === "right" ? 1 : -1;
+  const m = new Model(1200);
+  const [x, out] = [end * 53, z * (OUTER + 0.75)];
+  m.box([x, -3.3, out], [9.2, 4.2, 0.3], BOARD);
+  m.box([x, -3.32, out + z * 0.02], [9.24, 0.7, 0.3], NAVY);
+  const group = m.build();
+  const word = lettering(text, 6.8, "#1d2b57");
+  word.position.set(x, -0.95, out + z * 0.19);
+  if (z < 0) word.rotation.y = Math.PI;
+  group.add(word);
+  return new THREE.Group().add(group);
+}
+
 export interface Options {
   /** Side whose louvres give way to dark glass behind white bars. */
   bars?: Side;
@@ -1166,6 +1184,8 @@ export interface Options {
   shift?: number;
   /** Broad sunshades stacked on the glass beside the hoops, on this side. */
   shades?: Side;
+  /** Name on a white board across the louvres of one box: along (1 or -1), side. */
+  board?: { text: string; end: 1 | -1; side: Side };
   /** End with a low building below the viaduct: 1 ahead, -1 behind. */
   annex?: 1 | -1;
 }
@@ -1173,7 +1193,7 @@ export interface Options {
 export function classic(
   site: MetroStation,
   type: ClassicType,
-  { bars, shift = 0, annex, shades }: Options = {},
+  { bars, shift = 0, annex, shades, board }: Options = {},
 ) {
   const [x, z, y, ground, turn] = site.at;
   const up = y - ground;
@@ -1228,6 +1248,7 @@ export function classic(
         : shared([type, deep, bars, annex, spots].join(), make),
     );
   }
+  if (board) group.add(named(board.text, board.end, board.side));
   for (const part of group.children) part.position.set(0, y, shift);
   group.position.set(x, 0, z);
   group.rotation.y = turn;

@@ -20,37 +20,32 @@ import { mergeGeometries, type Point } from "./kit";
 
 /** From floor to floor, from a photograph set against the aerial view. */
 export const FLOOR = 4.75;
-/** Rows of panes are drawn this high: the shader lights nearly all of them. */
-export const LIT = 4.55;
+/** Rooms drawn this high are nearly all lit by the shader. */
+const LIT = 4.55;
 export const CREAM = paint("#d9cfc1", 0.16);
 export const SHADE = paint("#a89d90", 0.1);
-export const PINK = weave("#cf9c8a", "#bd8877", 0.15);
-const SMOOTH = paint("#cc9583", 0.12);
+export const PINK = weave("#d2a694", "#c79886", 0.1);
+const SMOOTH = paint("#cf9f8d", 0.12);
 export const BRONZE = paint("#54453a");
 export const ATTIC = louvres("#81766a", 3, 0.17);
-export const BROWN = louvres("#5f4638", 4, 0.13);
+export const BROWN = louvres("#5e4b40", 4, 0.13);
 /** Upright metal ribs of the brown end blocks. */
-export const BRICK = louvres("#755747", 12, 0.24);
+export const BRICK = louvres("#6d5a4d", 12, 0.24);
 /** Cream concrete with upright grooves and a joint on every floor. */
 export const FLUTED = paved("#ddd3c4", 0.42, 4.6, 0.2);
 const RAIL = panels("#8d8375", 1.5, 1.5);
-const glazed = (glass: string, depth: number) =>
-  facade("#4b3d32", glass, {
-    pane: 1.5,
-    storey: LIT,
-    band: 0.05,
-    pier: 0.07,
-    depth,
+/**
+ * Glass that shows one room per bay and floor: rooms are `bay` metres wide and
+ * light up as a whole. Only few are lit unless `busy`.
+ */
+const rooms = (bay: number, busy: boolean) =>
+  facade("#4b3d32", "#39424a", {
+    pane: bay,
+    storey: busy ? LIT : FLOOR,
+    band: 0,
+    pier: 0,
+    depth: 0,
   });
-export const GLASS = glazed("#39424a", 0.12);
-/** Windows behind upright fins. */
-const SLATTED = facade("#4b3d32", "#2f363c", {
-  pane: 1.5,
-  storey: LIT,
-  band: 0.05,
-  pier: 0.34,
-  depth: 0.3,
-});
 const DOORS = lamp("#b99f74", 0.4);
 
 /** Works on a wall from `a` to `b`, listed left to right from outside. */
@@ -64,22 +59,22 @@ export function along(
   m.at(ax, 0, az, Math.atan2(az - bz, bx - ax), () => build(long));
 }
 
-/** Glass divided into `cols` by `rows` equal panes. */
+/** A flat pane; rooms are counted from the left end of the wall in hand. */
 export const glass = (
   m: Model,
   [x0, x1]: Point,
   [y0, y1]: Point,
   z: number,
-  cols: number,
-  rows: number,
-  finish = GLASS,
+  bay = 3,
+  busy = false,
 ) =>
-  m.sheet(
-    1,
-    1,
-    (u, v): Vec => [x0 + (x1 - x0) * u, y0 + (y1 - y0) * v, z],
-    finish,
-    [cols * 1.5, rows * LIT],
+  m.add(
+    new THREE.PlaneGeometry(x1 - x0, y1 - y0).translate(
+      (x0 + x1) / 2,
+      (y0 + y1) / 2,
+      z,
+    ),
+    rooms(bay, busy),
   );
 
 /** A wall whose pattern stands upright. */
@@ -175,15 +170,18 @@ export function front(
       const door = x0 + (look === "park" ? 1.7 : 0.5);
       const high = FLOOR - 0.35;
       flat(pink, [door, b], [0, 3.35], -deep);
-      glass(m, [a, door], [0, high], -deep, 1, 1);
-      glass(m, [door, b], [3.35, high], -deep, 5, 1);
+      glass(m, [a, door], [0, high], -deep, w, i % 2 > 0);
+      glass(m, [door, b], [3.35, high], -deep, w, i % 2 > 0);
     } else {
       const y1 = tall * FLOOR - 0.35;
-      glass(m, [x0, x1], [0, y1], -0.75, 6, tall * 2);
+      glass(m, [x0, x1], [0, y1], -0.75, w, true);
+      for (let y = 2.8; y < y1; y += 2.1)
+        flat(dark, [x0, x1], [y, y + 0.1], -0.68);
     }
     for (let k = tall; k < floors; k++) {
       const [y0, y1] = [k * FLOOR + 0.3, (k + 1) * FLOOR - 0.35];
       const high = y1 - y0;
+      const busy = look === "hall" || (i * 7 + k * 5 + bays) % 5 < 3;
       if (look === "park" || look === "drive") {
         const span = look === "park" ? 0.145 : 0.14;
         const a = x0 + wide * span;
@@ -194,9 +192,26 @@ export function front(
             : [y0 + high * 0.24, y0 + high * 0.87];
         around(pink, [x0, x1], [y0 + 0.22, y1], [a, b, c, d], -0.36);
         flat(smooth, [x0, x1], [y0, y0 + 0.22], -0.3);
-        if (look === "drive") glass(m, [a, b], [c, d], -0.36, 8, 1, SLATTED);
+        glass(m, [a, b], [c, d], -0.58, w, busy);
+        for (const [p, q] of [
+          [a, b],
+          [b, a],
+        ])
+          dark.quad(
+            [p, c, p < q ? -0.58 : -0.34],
+            [p, c, p < q ? -0.34 : -0.58],
+            [p, d, p < q ? -0.34 : -0.58],
+            [p, d, p < q ? -0.58 : -0.34],
+          );
+        dark.quad([a, c, -0.34], [b, c, -0.34], [b, c, -0.58], [a, c, -0.58]);
+        dark.quad([a, d, -0.58], [b, d, -0.58], [b, d, -0.34], [a, d, -0.34]);
+        if (look === "drive")
+          // Upright fins across the window.
+          for (let n = 0; n < 8; n++) {
+            const x = a + ((b - a) * (n + 0.5)) / 8;
+            flat(dark, [x - 0.15, x + 0.15], [c, d], -0.4);
+          }
         else {
-          glass(m, [a, b], [c, d], -0.36, 4, 1);
           // Two sloping sun shades across each window.
           for (const y of [d - 0.25, d - 0.85])
             dark.quad(
@@ -207,7 +222,13 @@ export function front(
             );
         }
       } else {
-        glass(m, [x0, x1], [y0, y1], -0.7, 6, 2);
+        glass(m, [x0, x1], [y0, y1], -0.7, w, busy);
+        flat(
+          dark,
+          [x0, x1],
+          [y0 + high * 0.55, y0 + high * 0.55 + 0.09],
+          -0.64,
+        );
         // Pink boxes stand out of every other bay of the courtyards.
         if (look === "court" && i % 2) {
           const [a, b, c, d] = [

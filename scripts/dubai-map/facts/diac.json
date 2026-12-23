@@ -8,6 +8,12 @@
       "source": "satellite picture 2026"
     },
     {
+      "id": "894e5ec6",
+      "name": "Gate of BITS Pilani, mapped as a wall across both lanes; modelled in landmarks/academic-sites.ts",
+      "remove": true,
+      "source": "photo DIAC-046"
+    },
+    {
       "id": "80d6f511",
       "name": "Student homes south of the park",
       "floors": 7,

@@ -61,7 +61,7 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
   const groups: THREE.Group[] = [];
   const spans: { x: number; z: number; piers: number[][] }[] = [];
   for (const { p, twin } of map.lines) {
-    for (const piece of pieces(p, 900)) {
+    for (const piece of pieces(p, 500)) {
       const [x, z] = middle(piece);
       const span = { x, z, piers: [] as number[][] };
       spans.push(span);

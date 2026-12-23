@@ -57,6 +57,8 @@ const LOOKS: Record<string, Look> = {
   // The marina side was not seen.
   red37: {
     type: "raised",
+    shades: "right",
+    board: { text: "DMCC", end: 1, side: "right" },
     gates: { left: ["halfShell", "halfShell"], right: "archPod" },
   },
   red38: { type: "street", gates: { right: "halfShell" } },

@@ -337,7 +337,7 @@ export function forecourt(m: Model, list: Sign[]) {
   }
   walk(m, list);
   bank(m);
-  pylon(m, list, -5.5, 0.05, -100.5, 1.75, "bus");
+  pylon(m, list, -17, 0.05, -103, 1.75, "bus");
 }
 
 /** The straight way through the car park. */
@@ -550,13 +550,13 @@ export function grounds(m: Model, plot: Point[]) {
     m.solid(ring, 0, 4, louvres("#918d86", 4, 0.22), paint("#3d5149"));
     m.solid(grow(ring, 0.15), 4, 4.25, EDGE, paint("#3d5149"));
   }
-  const inside = ([x, , z]: Vec) => x < 60 && x > -93 && z > -74 && z < 44;
+  const inside = ([x, , z]: Vec) => x < 60 && x > -98 && z > -74 && z < 48;
   // Straight past the wings, further out around the letters before the hall.
   const middle = ([x]: Vec) => x > WAYS[0] && x < WAYS[1];
   m.fine = true;
   for (const [off, part] of [
-    [-3, (q: Vec) => !middle(q)],
-    [-5.6, middle],
+    [3, (q: Vec) => !middle(q)],
+    [5.6, middle],
   ] as const) {
     const line = beside(lane, off).filter(inside);
     for (let i = 1; i < line.length; i++) {

@@ -765,7 +765,7 @@ const VOLLEY: Point = [126.8, -8.6];
 function north(ctx: Ctx) {
   const c = RUBBER;
   block(ctx, "#cfc8bb", 66, -30, 76, 40);
-  area(ctx, "#d6c4a2", SAND);
+  area(ctx, "#d2c4aa", SAND);
   const [vx, vz] = VOLLEY;
   ctx.strokeStyle = "#5d6a80";
   ctx.lineWidth = 0.07;
@@ -952,7 +952,7 @@ function balls(m: Model) {
   );
   ball(
     m,
-    [-12.4, 121.4],
+    [-19.6, 119.6],
     1.35,
     () => paint("#c88f5e", 0.15),
     16,
@@ -963,18 +963,8 @@ function balls(m: Model) {
 }
 
 function northPlayground(m: Model, net: Netting) {
-  // Hedge between the ground and its lawn, with the kerb in front.
-  const inner = ARC.slice(12);
-  planting(
-    m,
-    band(
-      inner.slice(0, 7).map(([x, z]): Point => [x + 0.2, z + 1.1]),
-      1.3,
-    ),
-    0.75,
-    HEDGE,
-  );
-  kerb(m, inner, 0.18, 0.14, CONCRETE);
+  // Kerbs; the hedge along the lawn and the grasses come with the map.
+  kerb(m, ARC.slice(12), 0.18, 0.14, CONCRETE);
   kerb(m, ARC.slice(0, 13), 0.18, 0.14, CONCRETE);
   swing(m, 79.8, -21.4, 0.6);
   swing(m, 75.6, -18.2, 0.8);

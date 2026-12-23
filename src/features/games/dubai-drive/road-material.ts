@@ -87,7 +87,7 @@ if (drive || kind > 13.5 && kind < 14.5) {
     c *= 1. - (.04 + .26 * along.r * along.r * 1.6) * smoothstep(.13, .0, side) * worn; // oil line
     // Trench repairs and overlays, sealed with bitumen.
     vec2 patchId = vec2(floor(k), floor(s / 17.));
-    float roll = hash12(patchId + kind * 3.1 + floor(hw * 8.));
+    float roll = hash12(patchId + kind * 3.1 + count * 8.); // whole numbers only: neighbouring pixels must agree
     vec2 q = vec2(inLane, fract(s / 17.));
     vec2 lo = vec2(.06 + .2 * fract(roll * 57.), .1 + .4 * fract(roll * 91.)), hi = lo + vec2(.35 + .35 * fract(roll * 23.), .08 + .4 * fract(roll * 131.));
     vec2 in2 = min(q - lo, hi - q) * vec2(laneW, 17.);
@@ -121,7 +121,8 @@ if (drive || kind > 13.5 && kind < 14.5) {
           float r = line(x + hw - max(onRight, .28), kind < 1.5 ? .1 : .07, wx) * (1. - bit(extra, 2.));
           float l = line(x - hw + max(onLeft, .28), kind < 1.5 ? .1 : .07, wx) * (1. - bit(extra, 4.));
           paint = max(paint, r);
-          tint = mix(tint, yellow, step(.001, l)); paint = max(paint, l);
+          // Main carriageways in Dubai are edged in yellow on both sides, smaller ones in white on the right.
+          tint = mix(tint, yellow, step(.001, l + r * step(kind, 2.5))); paint = max(paint, l);
         }
       } else if (kind < 6.5 && hw > 2.7) {
         float dash = max(stripe((s + 1.5) / 9., .3334, ws / 9.), step(vEnds.y, 14.) * bit(flags, 16.));
