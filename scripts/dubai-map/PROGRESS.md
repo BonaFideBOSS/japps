@@ -27,13 +27,13 @@ data, look guessed from the type and age of the building.
 ## Car parks of Jumeirah Lakes Towers
 
 - [x] Every cluster: a narrow ramp with a brick median and walled sides, and on both
-  sides of it a one-way lane at street level with brick islands, a crossing and a
-  barrier, open to the storey below the deck. Seen in the user's own video of
-  Cluster M and in street photos; the mapped roads show the same plan in all 24.
+      sides of it a one-way lane at street level with brick islands, a crossing and a
+      barrier, open to the storey below the deck. Seen in the user's own video of
+      Cluster M and in street photos; the mapped roads show the same plan in all 24.
 - [x] Red spaces with yellow lines between pale concrete aisles, recycling bins under
-  the ramp.
+      the ramp.
 - [ ] Where exactly cars turn into the lower storey is mapped by hand in the source
-  and set to the same two places in every cluster here.
+      and set to the same two places in every cluster here.
 
 ## The metro
 

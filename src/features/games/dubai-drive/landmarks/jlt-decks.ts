@@ -29,6 +29,7 @@ import {
   turned,
 } from "./coat";
 import { DeckTop, GAP, TOP } from "./deck-paint";
+import { bayFurniture, canopies } from "./jlt-canopies";
 import { type Board, shopFront, shopNames } from "./jlt-shops";
 import type { Point } from "./kit";
 
@@ -951,6 +952,8 @@ export function jltDeck(deck: Deck) {
   }
   m.fine = false;
 
+  canopies(m, deck);
+  bayFurniture(m, deck);
   const group = m.build();
   group.add(
     top.build(deck),
