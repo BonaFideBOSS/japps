@@ -114,6 +114,7 @@ export function DubaiDrive() {
       if (chosen) created.controls.goTo(chosen, true);
       wanted.current.pose = undefined;
       if (racing) {
+        canvas.current?.scrollIntoView({ block: "center" });
         const { benchReport, runBench } = await import("./bench");
         const results = await runBench(created, map, (leg) =>
           setReport(`Test drive: ${leg}…`),

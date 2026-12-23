@@ -19,16 +19,30 @@ export interface PackedPicture {
 
 const { abs, max, min } = Math;
 
-/** Half the size, every pixel the mean of four. */
-export function halve(p: Uint8Array | Uint8ClampedArray, w: number, h: number) {
+/**
+ * Half the size, every pixel the mean of four. `light` averages colours as
+ * light and not as stored: see-through leaves would otherwise turn dark.
+ */
+export function halve(
+  p: Uint8Array | Uint8ClampedArray,
+  w: number,
+  h: number,
+  light = false,
+) {
   const [u, v] = [max(w >> 1, 1), max(h >> 1, 1)];
   const [dx, dy] = [w > 1 ? 4 : 0, h > 1 ? w * 4 : 0];
   const out = new Uint8Array(u * v * 4);
   for (let y = 0, o = 0; y < v; y++)
     for (let x = 0; x < u; x++) {
       const i = (y * 2 * w + x * 2) * 4;
-      for (let c = i; c < i + 4; c++)
-        out[o++] = (p[c] + p[c + dx] + p[c + dy] + p[c + dx + dy] + 2) >> 2;
+      for (let c = i; c < i + 4; c++) {
+        const [a, b, d, e] = [p[c], p[c + dx], p[c + dy], p[c + dx + dy]];
+        // Stored colours are close to the square root of light.
+        out[o++] =
+          light && c < i + 3
+            ? Math.sqrt((a * a + b * b + d * d + e * e) / 4) + 0.5
+            : (a + b + d + e + 2) >> 2;
+      }
     }
   return out;
 }
@@ -259,6 +273,8 @@ export function compress(
   height: number,
   packing: Packing,
   alpha: boolean,
+  /** The card decodes these colours to light before it blends them. */
+  light = false,
 ): PackedPicture | null {
   if (!packing || !packs(packing, alpha)) return null;
   const levels: Level[] = [];
@@ -270,7 +286,7 @@ export function compress(
       height: h,
     });
     if (w === 1 && h === 1) break;
-    p = halve(p, w, h);
+    p = halve(p, w, h, light);
     w = max(w >> 1, 1);
     h = max(h >> 1, 1);
   }

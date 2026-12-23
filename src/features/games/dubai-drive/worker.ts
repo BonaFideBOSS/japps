@@ -115,6 +115,7 @@ function shrink(
   alpha: boolean,
   wide = 1024,
   high = wide,
+  light = false,
 ): Picture {
   if (!packs(packing, alpha) || typeof OffscreenCanvas === "undefined")
     return image;
@@ -130,7 +131,7 @@ function shrink(
       for (let c = 0; c < 3; c++)
         data[i + c] = (data[i + c] * data[i + 3]) / 255;
   image.close();
-  return compress(data, wide, high, packing, alpha) as PackedPicture;
+  return compress(data, wide, high, packing, alpha, light) as PackedPicture;
 }
 
 const pack = (
@@ -182,7 +183,9 @@ async function run(
   const name = `${r.i}_${r.j}`;
   if (r.type === "pack") {
     const image = r.image ?? (await picture(`${r.base}/${r.file}`));
-    return shrink(image, r.packing ?? null, !!r.alpha, r.wide, r.high);
+    // Drawings go to the card as colours, the files of the map as numbers.
+    const { alpha, wide, high } = r;
+    return shrink(image, r.packing ?? null, !!alpha, wide, high, !!r.image);
   }
   if (r.type === "street") {
     const [h, packed] = await Promise.all([

@@ -2032,6 +2032,14 @@ export class World {
     return base + reliefAt(block.relief, u, v, i * BLOCK, j * BLOCK);
   }
 
+  /** Whether any of the picture is on the screen; if not, it is not drawn. */
+  get showing() {
+    return this.onScreen;
+  }
+  get closed() {
+    return this.disposed;
+  }
+
   /** Resolves once everything around the camera is in place. */
   async settled(limit: number) {
     const end = performance.now() + limit;

@@ -161,6 +161,19 @@ test("packed pictures keep their colours, alpha and all smaller sizes", () => {
   assert.ok(worst <= 1, `alpha is off by ${worst}`);
 });
 
+test("half see-through leaves stay as bright in every smaller size", () => {
+  // Every other pixel is a leaf of one green, already dimmed by its alpha.
+  const n = 32;
+  const p = new Uint8Array(n * n * 4);
+  for (let i = 0; i < n * n; i++)
+    if ((i + (i >> 5)) % 2) p.set([90, 140, 60, 255], i * 4);
+  const [, , , , last] = compress(p, n, n, "bc", true, true).levels;
+  const alpha = last.data[0] / 255;
+  const [, green] = readBC(last.data, 8)(0, 0);
+  const light = (green / 255) ** 2.2 / alpha;
+  assert.ok(Math.abs(light / (140 / 255) ** 2.2 - 1) < 0.15, `${light}`);
+});
+
 test("pictures stay plain where the device cannot read blocks", () => {
   const p = picture(8);
   assert.equal(compress(p, 8, 8, null, false), null);

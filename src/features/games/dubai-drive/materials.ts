@@ -65,7 +65,7 @@ vec3 seaLight(vec3 sea, vec3 V, vec3 n, float dist) {
   float thin = clamp(dot(n.xz, -normalize(uSun.xz + 1e-4)) * 2.2, 0., 1.) * max(dot(V, uSun), 0.);
   vec3 c = sea * (.42 + .8 * max(uSun.y, 0.)) * (1. + thin * 1.3) * uDay * (1. - fres) + s * fres;
   // Glitter: sharp sparks close by, a broad shining path far away.
-  float tight = mix(1500., 130., calm_), spark = pow(max(dot(normalize(R), uSun), 0.), tight) * mix(26., 2.4, calm_);
+  float tight = mix(520., 130., calm_), spark = pow(max(dot(normalize(R), uSun), 0.), tight) * mix(14., 2.6, calm_);
   return c + uSunColor * spark * (1. - uNight);
 }
 `;

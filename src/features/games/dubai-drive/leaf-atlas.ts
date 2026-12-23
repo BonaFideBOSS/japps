@@ -261,7 +261,7 @@ function paint(ctx: CanvasRenderingContext2D) {
             random() * 6.3,
             13 + random() * 5,
             7.5,
-            `rgb(${206 * tone},${40 * tone},${118 * tone})`,
+            `rgb(${222 * tone},${46 * tone},${158 * tone})`,
             0.14,
           );
         }

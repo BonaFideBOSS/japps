@@ -419,7 +419,7 @@ function bougainvillea() {
       each: 13,
       size: [0.42, 0.95],
       arts: [ART.bougainvillea],
-      tint: [0.86, 0.86, 0.86],
+      tint: [1.5, 1.5, 1.5],
       lift: 0.2,
     },
     seeded(29),
@@ -968,7 +968,9 @@ const petals =
 const leafColor = (stored: string) => /* glsl */ `
 ${stored}
 diffuseColor.rgb *= mix(vec3(.84, .92, 1.), vec3(1.16, 1.04, .86), vTone) * mix(.84, 1.14, fract(vTone * 7.3));
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(.36))) * vec3(1.12, 1., .8), .1 + .18 * fract(vTone * 3.7));
+// Dust greys the leaves, but petals are fresh and keep their colour.
+float petal_ = smoothstep(.02, .1, diffuseColor.r - diffuseColor.g) * smoothstep(.0, .05, diffuseColor.b - diffuseColor.g);
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(.36))) * vec3(1.12, 1., .8), (.1 + .18 * fract(vTone * 3.7)) * (1. - petal_));
 diffuseColor.a *= vThere;
 gGlow = diffuseColor.rgb * vec3(1., .66, .34) * uNight * .09 * gFar;`;
 

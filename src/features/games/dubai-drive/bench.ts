@@ -167,8 +167,17 @@ export async function runBench(
 ) {
   const meter = world.meter;
   const results: LegResult[] = [];
+  /** The game draws nothing while out of view, and there is nothing to measure. */
+  const shown = async (name: string) => {
+    if (world.showing) return;
+    onLeg("scroll the game into view to go on");
+    while (!world.showing && !world.closed)
+      await new Promise((done) => setTimeout(done, 200));
+    onLeg(name);
+  };
   for (const [name, from, to, speed] of LEGS) {
     onLeg(name);
+    await shown(name);
     const a = toWorld(from[0], from[1], index.origin);
     const b = toWorld(to[0], to[1], index.origin);
     const heading =
@@ -182,7 +191,12 @@ export async function runBench(
     const codes: number[] = [];
     let [draws, triangles, late, since, scale] = [0, 0, 0, 0, 1];
     let [last, gone, frames] = [performance.now(), 0, 0];
-    while (gone < length) {
+    while (gone < length && !world.closed) {
+      if (!world.showing) {
+        await shown(name);
+        last = performance.now();
+        frames = 0;
+      }
       const now = await new Promise<number>(requestAnimationFrame);
       const gap = Math.max(now - last, 0);
       last = now;
