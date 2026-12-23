@@ -3,25 +3,32 @@
 Everything runs in the browser. No picture of a real place is used as a texture:
 surfaces, leaves and signs are drawn by code when the game starts.
 
-## Levels
+## One slider
 
-`quality.ts` holds every number that costs time or memory. "Auto" picks a level
-from the graphics card, and the player can choose another one in the side panel.
+`quality.ts` turns one number into everything that costs time or memory: 0 is
+"Performance", 1 is "Quality". "Auto" picks the number from the graphics card.
+Moving the slider changes the standing city at once. Only a world that started
+below 17 %, on a weak device, is made anew when much more is asked for.
 
-|                                | Low    | Medium           | High           | Ultra    |
-| ------------------------------ | ------ | ---------------- | -------------- | -------- |
-| Meant for                      | phones | tablets, laptops | gaming laptops | desktops |
-| Most pixels drawn              | 0.95 M | 1.6 M            | 2.8 M          | 5.2 M    |
-| Shadow maps                    | 2      | 2                | 3              | 3        |
-| Corner shadows, glow, HDR      | no     | yes              | yes            | yes      |
-| Live reflections of the city   | no     | 64 px            | 128 px         | 256 px   |
-| Trees with every leaf up to    | 38 m   | 55 m             | 80 m           | 130 m    |
-| Real balconies and signs up to | 90 m   | 140 m            | 200 m          | 280 m    |
+|                                      | 0 %    | 33 %  | 67 %   | 100 %  |
+| ------------------------------------ | ------ | ----- | ------ | ------ |
+| Most pixels drawn                    | 0.95 M | 1.9 M | 3.7 M  | 8.3 M  |
+| Trees with every leaf up to          | 45 m   | 80 m  | 150 m  | 260 m  |
+| Kerbs, signs and furniture up to     | 150 m  | 230 m | 380 m  | 620 m  |
+| Real balconies and shop fronts up to | 100 m  | 180 m | 280 m  | 420 m  |
+| Real buildings up to                 | 1.4 km | 2 km  | 2.9 km | 4 km   |
+| Live reflections of the city         | none   | 64 px | 128 px | 256 px |
+
+Distances are taken through the air, so they also hold for a view from above.
+Parts of landmarks go by their size on the screen: they vanish at a few pixels.
+`extent` in `layers.ts` gives that size; things drawn many times over, such as
+the 275 m of the Dubai Fountain, count as a whole.
 
 `governor.ts` watches every frame. When frames come late, or the graphics card is
 busy for more than about 15 ms, it goes down a ladder: resolution first, then
 reflections, then corner shadows and distances. It climbs back when there is
-room. A frame at 60 per second lasts 16.7 ms, so a few stay free for driving.
+room. With a quality the player chose, only the resolution gives way, by 22 % at
+most. A frame at 60 per second lasts 16.7 ms, so a few stay free for driving.
 
 ## One frame
 
@@ -40,7 +47,8 @@ room. A frame at 60 per second lasts 16.7 ms, so a few stay free for driving.
 - Ground pictures and drawings are packed by the workers into the blocks that
   graphics cards read (`compress.ts`): a quarter to an eighth of the memory.
 - A distant plant is one quad with a photograph of its own mesh, taken from the
-  right one of eight sides and lit by the sun of the moment (`foliage.ts`).
+  right one of eight sides, level or from an angle above, and lit by the sun of
+  the moment (`foliage.ts`).
 - Bridges, roads and houses come in pieces; what is out of view is not drawn.
 - Furniture, railings and small parts of landmarks vanish by distance.
 - Tiles are asked for where the viewer will be in a few seconds.
@@ -53,7 +61,8 @@ graphics card, draw calls, triangles, memory and gaps in streaming.
 
 ## Results
 
-Before and after the realism update of December 2026, driving the same line at
+Before and after the realism update of December 2026, with its fixed levels Medium
+(like 33 %) and High (like 67 %, with shorter distances than now), driving the same line at
 eye level. Middle values per frame, including shadow maps and reflections.
 
 | Drive                                      | Draw calls | Triangles        | Slowest 1 % of frames |

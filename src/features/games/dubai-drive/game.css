@@ -158,6 +158,14 @@
   font-size: 12px;
   font-weight: 650;
 }
+.dubai-quality [data-slot="slider-track"] {
+  height: 5px;
+  background: #ffffff33;
+}
+.dubai-quality [data-slot="slider-thumb"] {
+  width: 17px;
+  height: 17px;
+}
 .dubai-quality small {
   color: #a99cbb;
   font-size: 11px;
@@ -274,7 +282,7 @@
     gap: 8px;
     padding: 10px 14px;
   }
-  .play-panel-fullscreen .dubai-search {
+  .play-panel-fullscreen :is(.dubai-search, .dubai-quality) {
     grid-column: 1 / -1;
   }
   .play-panel-fullscreen .game-toolbar:has(.dubai-search) .game-setting {
