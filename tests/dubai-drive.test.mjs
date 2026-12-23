@@ -60,6 +60,20 @@ function tile(i, j) {
   const packed = unpack(file(`tiles/${i}_${j}.bin`));
   return { packed, ground, built: buildTile(packed, ground) };
 }
+/** Puts the pieces of a mesh together again. */
+function whole(pieces) {
+  const all = { position: [], index: [], extra: {} };
+  for (const { position, index, extra } of pieces) {
+    const from = all.position.length / 3;
+    for (const v of index) all.index.push(v + from);
+    for (const v of position) all.position.push(v);
+    for (const [name, [data, size]] of Object.entries(extra)) {
+      all.extra[name] ??= [[], size];
+      for (const v of data) all.extra[name][0].push(v);
+    }
+  }
+  return all;
+}
 const downtown = tile(...cell(0, 0));
 
 test("coordinates match surveyed positions and survive a round trip", () => {
@@ -116,7 +130,7 @@ test("the Burj Khalifa stands at the origin and is 828 m tall", () => {
   const { built, ground } = tile(i, j);
   const cx = map.x0 + (i + 0.5) * grid.TILE;
   const cz = map.z0 + (j + 0.5) * grid.TILE;
-  const p = built.buildings.position;
+  const p = whole(built.buildings).position;
   let top = 0;
   for (let k = 0; k < p.length; k += 3)
     if (Math.hypot(p[k] + cx, p[k + 2] + cz) < 90)
@@ -126,7 +140,7 @@ test("the Burj Khalifa stands at the origin and is 828 m tall", () => {
 });
 
 test("building walls face outwards and roofs face up", () => {
-  const { position: p, index, extra } = downtown.built.buildings;
+  const { position: p, index, extra } = whole(downtown.built.buildings);
   const color = extra.aColor[0];
   // Signed volume is positive only when faces point away from the inside.
   let volume = 0;
@@ -151,7 +165,7 @@ test("building walls face outwards and roofs face up", () => {
 });
 
 test("roads face up, follow the ground and bridges rise above it", () => {
-  const { position: p, index } = downtown.built.roads;
+  const { position: p, index } = whole(downtown.built.roads);
   let up = 0;
   for (let t = 0; t < index.length; t += 3) {
     const [a, b, c] = [index[t] * 3, index[t + 1] * 3, index[t + 2] * 3];
@@ -207,9 +221,10 @@ test("every fifth tile decodes into finite geometry", () => {
   for (let k = 0; k < map.tiles.length; k += 5) {
     const { packed, built } = tile(...map.tiles[k]);
     for (const mesh of [
-      built.buildings,
-      built.roads,
+      ...built.buildings,
+      ...built.roads,
       ...built.structures,
+      ...built.rails,
       ...built.trims,
     ])
       if (mesh) {
@@ -218,7 +233,7 @@ test("every fifth tile decodes into finite geometry", () => {
         assert.ok(mesh.index.every((v) => v < count));
       }
     assert.equal(built.names.length * 5, built.labels.length);
-    assert.equal((packed.arrays.r_n?.length ?? 0) > 0, built.roads !== null);
+    assert.equal((packed.arrays.r_n?.length ?? 0) > 0, built.roads.length > 0);
   }
 });
 
@@ -513,8 +528,10 @@ test("no two faces share the same place, which would flicker", () => {
   const { built } = tile(...cell(-14849, 14066));
   for (const [name, { position, index }] of [
     ...built.structures,
+    ...built.rails,
     ...built.trims,
     ...downtown.built.structures,
+    ...downtown.built.rails,
   ].entries()) {
     const seen = new Set();
     let twice = 0;

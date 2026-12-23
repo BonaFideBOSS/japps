@@ -234,6 +234,8 @@ interface Tile {
   close: { mesh: THREE.Mesh; reach: number; rise: number }[];
   /** Plant stand-ins; bushes are left out first with distance. */
   woods: { mesh: THREE.InstancedMesh; counts: number[] }[];
+  /** Finely shaped roads; further away the coarse ones of the block do. */
+  lanes: THREE.Mesh[];
   data: TileData;
   paint: THREE.Texture | null;
   surface: THREE.Texture | null;
@@ -1046,13 +1048,17 @@ export class World {
       group.add(mesh);
       return mesh;
     };
-    add(tile.buildings, this.materials.building);
+    for (const data of tile.buildings) add(data, this.materials.building);
     for (const data of tile.structures) add(data, this.materials.street);
-    for (const data of tile.trims) {
-      const mesh = add(data, this.materials.street, "small");
-      mesh?.geometry.computeBoundingSphere();
-      if (mesh) close.push({ mesh, reach: 260, rise: 0 });
-    }
+    for (const [parts, reach] of [
+      [tile.rails, 650],
+      [tile.trims, 240],
+    ] as const)
+      for (const data of parts) {
+        const mesh = add(data, this.materials.street, "small");
+        mesh?.geometry.computeBoundingSphere();
+        if (mesh) close.push({ mesh, reach, rise: 0 });
+      }
     for (const data of tile.tops) {
       const tops = add(data, this.materials.building, null);
       tops?.geometry.computeBoundingSphere();
@@ -1060,7 +1066,9 @@ export class World {
     }
     this.signs.add(key, x, z, tile);
     add(tile.walls, this.materials.structure, "small");
-    add(tile.roads, this.materials.road, null);
+    const lanes = tile.roads.flatMap(
+      (data) => add(data, this.materials.road, null) ?? [],
+    );
     const lids = add(tile.lids, this.materials.lid, null);
     if (lids) {
       lids.renderOrder = -50;
@@ -1257,6 +1265,7 @@ export class World {
       near,
       close,
       woods,
+      lanes,
       data: tile,
       paint: texture,
       surface: cover,
@@ -1450,6 +1459,9 @@ export class World {
     const { pose } = this.controls;
     const radius =
       this.quality.blockRadius * this.reach_ + Math.min(pose.altitude, 9000);
+    // From the street, houses hide most of what lies further away.
+    const low = pose.altitude < 45;
+    const lanes = this.laneReach();
     const wanted: { score: number; run: () => void }[] = [];
     let pending = this.raising ? 1 : 0;
     let ready = 0;
@@ -1497,7 +1509,8 @@ export class World {
         ready++;
         if (d > radius * 1.35) this.removeTile(key, state);
         else {
-          for (const o of state.near) o.visible = d < 1700;
+          for (const o of state.lanes) o.visible = d < lanes;
+          for (const o of state.near) o.visible = d < (low ? 1000 : 1700);
           for (const { mesh, reach, rise } of state.close) {
             const { center, radius } = mesh.geometry.boundingSphere ?? NOWHERE;
             const [cx, cz] = this.tileCentre(i, j);
@@ -1540,7 +1553,10 @@ export class World {
     // Far away, only buildings tall enough to see are worth drawing.
     for (const entry of this.skyline.values()) {
       const d = Math.max(entry.mesh.position.distanceTo(cam) - 2800, 0);
-      const least = d * (this.quality.level === "low" ? 0.0017 : 0.001);
+      // Boxes only begin where the real buildings end.
+      const least =
+        Math.max(d, this.quality.tileRadius * this.reach_ * 0.8) *
+        (low ? 0.0032 : this.quality.level === "low" ? 0.0017 : 0.001);
       let lo = 0;
       let hi = entry.tops.length;
       while (lo < hi) {
@@ -2031,6 +2047,12 @@ export class World {
 
   // ----- frame loop -----
 
+  /** Distance within which roads show their full shape. */
+  private laneReach() {
+    const most = this.quality.tileRadius * this.reach_ * 0.95;
+    return this.controls.pose.altitude < 45 ? Math.min(most, 1500) : most;
+  }
+
   /** Applies what the governor decided. */
   private ease() {
     const { effort } = this.governor;
@@ -2116,11 +2138,7 @@ export class World {
     camera.far = 140000 + pose.altitude * 4;
     camera.updateProjectionMatrix();
     this.clear.value = Math.sqrt(
-      Math.max(
-        (this.quality.tileRadius * this.reach_ * 0.95) ** 2 -
-          (pose.altitude * 0.8) ** 2,
-        0,
-      ),
+      Math.max(this.laneReach() ** 2 - (pose.altitude * 0.8) ** 2, 0),
     );
     shared.uTime.value = this.timer;
     setPlantTime(this.timer);

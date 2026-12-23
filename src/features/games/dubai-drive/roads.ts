@@ -44,15 +44,18 @@ const steel: Look = [168, 172, 174, METAL];
 export function roads(
   { arrays, meta }: Packed,
   ground: Ground,
+  /** Take parapets and gantries, and what only shows from close by. */
+  rails: Solid,
+  trim: Solid,
 ): { surface: Mesh; solid: Solid; lid: Mesh; streets: number[] } {
   const surface = new Mesh();
   const solid = new Solid();
   const lid = new Mesh();
   const streets: number[] = [];
   fills(arrays, ground, surface);
-  barriers(arrays, ground, solid);
+  barriers(arrays, ground, rails, trim);
   piers(arrays, ground, solid);
-  frames(arrays, ground, solid);
+  frames(arrays, ground, rails);
   if (!arrays.r_n) return { surface, solid, lid, streets };
   const { r_n, r_z, r_f, r_a, r_name, r_xr } = arrays;
   const streetNames = meta.streets as string[];
@@ -491,7 +494,12 @@ function rail(
 }
 
 /** Parapets on decks, guard rails, concrete barriers and handrails. */
-function barriers(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
+function barriers(
+  arrays: Packed["arrays"],
+  ground: Ground,
+  solid: Solid,
+  trim: Solid,
+) {
   const { e_n, e_k, e_z } = arrays;
   if (!e_n) return;
   const xy = decodeLines(arrays.e_xy, e_n, 0.04);
@@ -525,8 +533,8 @@ function barriers(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
       ];
       for (const sign of [1, -1]) sweep(solid, line, n, beam, steel, sign);
       posts(line, 4, (x, y, z, a) => {
-        solid.place(x, y, z, a);
-        solid.box(0.09, 0.95, 0.07, 0, -0.25, 0, steel);
+        trim.place(x, y, z, a);
+        trim.box(0.09, 0.95, 0.07, 0, -0.25, 0, steel);
       });
     } else if (kind === 4) {
       // The fence down the median of Sheikh Zayed Road.
@@ -542,9 +550,9 @@ function barriers(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
         pale,
       );
       posts(line, 2.75, (x, y, z, a) => {
-        solid.place(x, y, z, a);
-        solid.box(0.075, 2, 0.075, 0, 0.1, 0, steel);
-        solid.box(0.12, 0.11, 0.12, 0, 2.1, 0, steel);
+        trim.place(x, y, z, a);
+        trim.box(0.075, 2, 0.075, 0, 0.1, 0, steel);
+        trim.box(0.12, 0.11, 0.12, 0, 2.1, 0, steel);
       });
     } else {
       const rail: Look = [186, 190, 192, RAILING];

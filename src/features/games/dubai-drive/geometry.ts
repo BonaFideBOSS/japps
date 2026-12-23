@@ -16,15 +16,18 @@ export { occupied } from "./planting";
 export { buildMajorRoads } from "./roads";
 
 export interface TileData {
-  buildings: MeshData | null;
+  /** In pieces, so that what lies out of view need not be drawn. */
+  buildings: MeshData[];
   /** Parapet insides and roof plant. */
   tops: MeshData[];
   /** Shop boards and letters, see boards.ts. */
   signs: Float32Array;
   signNames: string[];
-  roads: MeshData | null;
+  roads: MeshData[];
   /** Bridges, walls and railings in pieces that can be left out of view. */
   structures: MeshData[];
+  /** Parapets, guard rails and gantries, lost from sight before the bridges. */
+  rails: MeshData[];
   /** Posts and benches that only show from nearby. */
   trims: MeshData[];
   /** Garden walls. */
@@ -52,8 +55,8 @@ export function buildTile(data: Packed, ground: Ground): TileData {
   const { arrays, meta } = data;
   // Streets run beneath raised decks, houses and people stand on them.
   const street = ground.bare ?? ground;
-  const { surface, solid, lid, streets } = roads(data, street);
-  const trim = new Solid();
+  const [rails, trim] = [new Solid(), new Solid()];
+  const { surface, solid, lid, streets } = roads(data, street, rails, trim);
   lines(data, street, solid, trim);
 
   const points: Record<number, number[]> = {};
@@ -135,14 +138,15 @@ export function buildTile(data: Packed, ground: Ground): TileData {
   for (const [kind, list] of Object.entries(points))
     instances[Number(kind)] = new Float32Array(list);
   return {
-    buildings: shells.mesh.build("aWall", 4, "aColor"),
+    buildings: split(shells.mesh.build("aWall", 4, "aColor"), 18000),
     tops: shells.tops
       .map((m) => m.build("aWall", 4, "aColor"))
       .filter((m) => m !== null),
     signs: new Float32Array(shells.signs),
     signNames: shells.names,
-    roads: splitRoad(surface.build("aRoad", 5, "aCode")),
-    structures: split(solid.build(), 40000),
+    roads: split(splitRoad(surface.build("aRoad", 5, "aCode")), 20000),
+    structures: split(solid.build(), 30000),
+    rails: split(rails.build(), 12000),
     trims: split(trim.build(), 9000),
     walls: walls.build("aWall", 4, "aColor"),
     lids: lid.build("aNone", 1),
