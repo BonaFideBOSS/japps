@@ -40,6 +40,8 @@ export interface Quality {
   streets: number;
   /** Distance up to which facades have real balconies and signs. */
   fit: number;
+  /** Share of the usual distance at which railings and trimmings show. */
+  reach: number;
 }
 
 const tiers: Record<Level, Omit<Quality, "level">> = {
@@ -61,6 +63,7 @@ const tiers: Record<Level, Omit<Quality, "level">> = {
     leaves: 38,
     streets: 130,
     fit: 90,
+    reach: 0.4,
   },
   medium: {
     blockRadius: 16000,
@@ -80,6 +83,7 @@ const tiers: Record<Level, Omit<Quality, "level">> = {
     leaves: 55,
     streets: 170,
     fit: 140,
+    reach: 0.6,
   },
   high: {
     blockRadius: 21000,
@@ -99,6 +103,7 @@ const tiers: Record<Level, Omit<Quality, "level">> = {
     leaves: 80,
     streets: 220,
     fit: 200,
+    reach: 0.75,
   },
   ultra: {
     blockRadius: 25000,
@@ -118,6 +123,7 @@ const tiers: Record<Level, Omit<Quality, "level">> = {
     leaves: 130,
     streets: 300,
     fit: 280,
+    reach: 1,
   },
 };
 

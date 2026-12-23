@@ -1,8 +1,10 @@
 // One material for every hand-made model that needs more than a single paint.
 // Colour, finish and window pattern travel with the vertices, so a landmark is
 // one or two draw calls whatever it is made of.
+
 import * as THREE from "three";
 import { mirror } from "../facade";
+import { thrift } from "../layers";
 import { patch } from "../shaders";
 import type { Point } from "./kit";
 
@@ -514,7 +516,7 @@ export class Model {
     if (this.close.length) {
       const lod = new THREE.LOD();
       lod.addLevel(bake(this.close), 0);
-      lod.addLevel(new THREE.Object3D(), this.reach);
+      lod.addLevel(new THREE.Object3D(), this.reach * thrift.reach);
       group.add(lod);
     }
     return group;

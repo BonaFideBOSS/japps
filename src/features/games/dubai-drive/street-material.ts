@@ -155,11 +155,16 @@ else if (code < 3.5 || code > 31.5 && code < 32.5) {
   c *= 1. - .3 * smoothstep(.12, .2, q.y) * broad.g;
   c *= 1. - .65 * gap;
 } else if (code < 5.5) {
-  c *= (.84 + .26 * broad.r) * (.92 + .16 * mid.g) * (1. + (fine.r - .5) * .22 * fineOn);
+  // Cast concrete, read along the wall and up it: cloudy tones, pores and the
+  // faint lines of the boards it was poured between.
+  vec4 cloud_ = noise4(q * vec2(.13, .45) + 7.), blot = noise4(q * vec2(1.1, 1.6)), pore = noise4(q * 61.);
+  c *= (.82 + .3 * cloud_.r) * (.9 + .2 * blot.g) * (1. + (pore.r - .5) * .24 * fineOn);
+  c *= 1. - .3 * smoothstep(.86, .97, pore.g) * fineOn;
   float e = abs(fract(q.x / 6. + .5) - .5) * 6.;
   c *= 1. - .5 * joint(e, .012, dq.x);
-  // Rain streaks.
-  c *= 1. - .16 * smoothstep(.55, .9, noise4(vec2(q.x * 2.3, q.y * .09)).r);
+  // Rain washes dust down in streaks, tyres and sand darken the foot.
+  c *= 1. - .2 * smoothstep(.55, .9, noise4(vec2(q.x * 2.3, q.y * .09)).r);
+  c = mix(c, c * vec3(.74, .68, .6), .5 * smoothstep(.5, .0, q.y) * blot.r * step(0., q.y));
 } else if (code < 6.5) {
   // Retaining walls of stone-coloured precast panels with a fluted field.
   vec2 size = vec2(2.4, 1.6), k = q / size, f = fract(k);
@@ -167,7 +172,7 @@ else if (code < 3.5 || code > 31.5 && code < 32.5) {
   float d = min(e.x, e.y);
   float field = smoothstep(.12, .15, d);
   float rib = stripe(q.x / .16, .55, dq.x / .16);
-  c *= (.88 + .2 * hash12(floor(k))) * (.88 + .22 * mid.r) * (1. + (fine.r - .5) * .25 * fineOn);
+  c *= (.88 + .2 * hash12(floor(k))) * (.88 + .22 * noise4(q * 1.2).r) * (1. + (noise4(q * 58.).r - .5) * .25 * fineOn);
   c *= 1. - field * .26 * (1. - rib) * smoothstep(.12, .03, dq.x);
   c *= 1. - .6 * joint(d, .014, max(dq.x, dq.y));
 } else if (code < 7.5) {

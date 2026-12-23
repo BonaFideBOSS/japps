@@ -28,7 +28,7 @@ import {
   raiseLandmark,
   setLandmarkNight,
 } from "./landmarks";
-import { casts, LIT, REFLECTED, shadowLayers } from "./layers";
+import { casts, LIT, REFLECTED, shadowLayers, thrift } from "./layers";
 import {
   buildingMaterial,
   fitRange,
@@ -388,7 +388,14 @@ export class World {
   private shadowsStale = [true, true, true];
   private stale() {
     this.shadowsStale.fill(true);
+    this.shifted = true;
   }
+  /**
+   * The city stands still. Working out anew where its thousands of parts are
+   * is left to the frames in which something was put up or taken away.
+   */
+  private shifted = true;
+  private sinceShift = 0;
   private sunDirection = new THREE.Vector3(0, 1, 0);
 
   static async create(
@@ -404,6 +411,8 @@ export class World {
     const quality = qualityOf(level ?? levelHere());
     // Materials are made with the world, so this comes first.
     shading.lampSides = quality.level !== "low";
+    thrift.reach = quality.reach;
+    thrift.tinyShadows = quality.level !== "low";
     const world = new World(
       canvas,
       overlay,
@@ -541,6 +550,7 @@ export class World {
           weight: size,
         })),
     ];
+    this.scene.matrixWorldAutoUpdate = false;
     this.addHorizon();
     // Leave cores for the page, the browser and later the physics.
     const helpers = Math.min(
@@ -861,6 +871,7 @@ export class World {
         mesh.updateMatrix();
         mesh.layers.enable(REFLECTED);
         this.scene.add(mesh);
+        this.shifted = true;
         this.skyline.set(key, { mesh, tops, geometry, tile });
         const block = this.blocks.get(`${ci >> 1}_${cj >> 1}`);
         if (typeof block === "object") this.settleSkyline(key, block.heights);
@@ -1041,6 +1052,7 @@ export class World {
       const y = lift ? this.bareTerrain(x, z) : this.terrain(x, z);
       if (y !== null) mark.position.y = y + (lift ?? 0);
     }
+    this.shifted = true;
   }
 
   private removeBlock(key: string, block: Block) {
@@ -1073,7 +1085,7 @@ export class World {
     const add = (
       data: MeshData | null,
       material: THREE.Material,
-      cast: "large" | "small" | null = "large",
+      cast: "large" | "tiny" | null = "large",
     ) => {
       if (!data) return null;
       const mesh = new THREE.Mesh(toGeometry(data), material);
@@ -1089,9 +1101,9 @@ export class World {
       [tile.trims, 240],
     ] as const)
       for (const data of parts) {
-        const mesh = add(data, this.materials.street, "small");
+        const mesh = add(data, this.materials.street, "tiny");
         mesh?.geometry.computeBoundingSphere();
-        if (mesh) close.push({ mesh, reach, rise: 0 });
+        if (mesh) close.push({ mesh, reach: reach * thrift.reach, rise: 0 });
       }
     for (const data of tile.tops) {
       const tops = add(data, this.materials.building, null);
@@ -1099,7 +1111,7 @@ export class World {
       if (tops) close.push({ mesh: tops, reach: 150, rise: 5 });
     }
     this.signs.add(key, x, z, tile);
-    add(tile.walls, this.materials.structure, "small");
+    add(tile.walls, this.materials.structure, "tiny");
     const lanes = tile.roads.flatMap(
       (data) => add(data, this.materials.road, null) ?? [],
     );
@@ -1126,7 +1138,7 @@ export class World {
         mesh.setMatrixAt(k, matrix.compose(at, turn, size));
       }
       mesh.computeBoundingSphere();
-      casts(mesh, "small");
+      casts(mesh, "tiny");
       group.add(mesh);
       return mesh;
     };
@@ -1214,20 +1226,34 @@ export class World {
     }
     for (const [kind, name] of EDGING) {
       const p = tile.points[kind];
-      const row = instance(
-        this.foliage.edging[name],
-        this.foliage.edgingMaterial,
-        (p?.length ?? 0) / 5,
-        (k) => {
-          at.fromArray(p, k * 5);
-          turn.setFromAxisAngle(up, p[k * 5 + 3]);
-          size.set(1, p[k * 5 + 4], p[k * 5 + 4]);
-        },
-      );
-      if (!row) continue;
-      row.receiveShadow = true;
-      row.castShadow = name === "hedge";
-      near.push(row);
+      if (!p) continue;
+      // Hedges are drawn whole, so only those of nearby squares.
+      const cells = new Map<number, number[]>();
+      for (let q = 0; q < p.length; q += 5) {
+        const cell =
+          Math.floor((p[q] + TILE / 2) / 500) * 8 +
+          Math.floor((p[q + 2] + TILE / 2) / 500);
+        const list = cells.get(cell) ?? [];
+        cells.set(cell, list);
+        list.push(q);
+      }
+      for (const list of cells.values()) {
+        const row = instance(
+          this.foliage.edging[name],
+          this.foliage.edgingMaterial,
+          list.length,
+          (k) => {
+            const q = list[k];
+            at.fromArray(p, q);
+            turn.setFromAxisAngle(up, p[q + 3]);
+            size.set(1, p[q + 4], p[q + 4]);
+          },
+        );
+        if (!row) continue;
+        row.receiveShadow = true;
+        row.castShadow &&= name === "hedge";
+        close.push({ mesh: row, reach: 480 * thrift.reach, rise: 2 });
+      }
     }
     for (const [kind, p] of Object.entries(tile.points)) {
       const geometry = this.props[Number(kind)];
@@ -1546,7 +1572,10 @@ export class World {
           for (const o of state.lanes) o.visible = d < lanes;
           for (const o of state.near) o.visible = d < (low ? 1000 : 1700);
           for (const { mesh, reach, rise } of state.close) {
-            const { center, radius } = mesh.geometry.boundingSphere ?? NOWHERE;
+            const { center, radius } =
+              (mesh instanceof THREE.InstancedMesh
+                ? mesh.boundingSphere
+                : mesh.geometry.boundingSphere) ?? NOWHERE;
             const [cx, cz] = this.tileCentre(i, j);
             mesh.visible =
               Math.hypot(center.x + cx - pose.x, center.z + cz - pose.z) <
@@ -1582,15 +1611,16 @@ export class World {
 
     this.settleLeaves();
     const cam = this.camera.position;
+    const small = 0.0024 / thrift.reach;
     for (const { mesh, centre, radius } of this.parts)
-      mesh.visible = radius > centre.distanceTo(cam) * 0.0024;
+      mesh.visible = radius > centre.distanceTo(cam) * small;
     // Far away, only buildings tall enough to see are worth drawing.
     for (const entry of this.skyline.values()) {
       const d = Math.max(entry.mesh.position.distanceTo(cam) - 2800, 0);
       // Boxes only begin where the real buildings end.
       const least =
         Math.max(d, this.quality.tileRadius * this.reach_ * 0.8) *
-        (low ? 0.0032 : this.quality.level === "low" ? 0.0017 : 0.001);
+        (low ? 0.0024 / thrift.reach : 0.001 / Math.min(thrift.reach * 2, 1));
       let lo = 0;
       let hi = entry.tops.length;
       while (lo < hi) {
@@ -1661,6 +1691,7 @@ export class World {
       mesh.updateMatrixWorld(true);
       return mesh;
     };
+    this.shifted = true;
     const mesh = make(result.street, this.materials.street);
     if (mesh) casts(mesh, "small");
     let text: THREE.Mesh | null = null;
@@ -1767,6 +1798,7 @@ export class World {
       mesh.instanceMatrix.needsUpdate = true;
     }
     this.shadowsStale[2] = true;
+    this.shifted = true;
   }
   /**
    * Loose rock on the slopes of the mountains around the viewer: x and z from
@@ -1889,6 +1921,7 @@ export class World {
       group.add(light);
     }
     this.plots++;
+    this.shifted = true;
     tile.group.add(group);
     group.updateMatrixWorld(true);
     this.shadowsStale[0] = true;
@@ -2037,7 +2070,7 @@ export class World {
     shared.uHorizon.value.set(s.horizon);
     this.sun.color.set(s.sun);
     this.sun.intensity = s.power;
-    this.fill.color.set(s.sky).lerp(new THREE.Color("#ffffff"), 0.66);
+    this.fill.color.set(s.sky).lerp(new THREE.Color("#ffffff"), 0.78);
     shared.uSunColor.value.set(s.sun);
     shared.uDay.value = time === "day" ? 1 : time === "sunset" ? 0.5 : 0.03;
     shared.uAir.value.x = s.haze;
@@ -2197,6 +2230,12 @@ export class World {
     }
     this.signs.paint();
     const begun = performance.now();
+    this.sinceShift += dt;
+    if (this.shifted || this.sinceShift > 2) {
+      this.shifted = false;
+      this.sinceShift = 0;
+      this.scene.updateMatrixWorld();
+    }
     const { info } = this.renderer;
     info.autoReset = false;
     info.reset();

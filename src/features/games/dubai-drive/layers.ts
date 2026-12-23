@@ -21,11 +21,21 @@ const CLOSE = 6;
 const roles = {
   large: [WIDE, STREET, CLOSE],
   small: [STREET, CLOSE],
+  /** Hedges, railings and bins: weak devices spare themselves these. */
+  tiny: [STREET, CLOSE],
   standIn: [WIDE, STREET],
   leaves: [CLOSE],
 };
 
+/** How much each device shows of small things, set with the world. */
+export const thrift = {
+  /** Share of the distance at which fine parts disappear. */
+  reach: 1,
+  tinyShadows: true,
+};
+
 export function casts(object: THREE.Object3D, role: keyof typeof roles) {
+  if (role === "tiny" && !thrift.tinyShadows) return;
   object.castShadow = true;
   for (const layer of roles[role]) object.layers.enable(layer);
 }
