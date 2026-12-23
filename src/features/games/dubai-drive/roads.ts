@@ -189,10 +189,11 @@ function fills(arrays: Packed["arrays"], ground: Ground, surface: Mesh) {
   const { f_xy, f_n, f_r } = arrays;
   if (!f_r) return;
   const xy = decodeLines(f_xy, f_n, 0.04);
-  const code = [FILL, 0, 0, 0];
   let at = 0;
   let ring = 0;
-  for (const rings of f_r) {
+  for (const entry of f_r) {
+    const rings = entry & 127;
+    const code = [FILL, entry & 128, 0, 0]; // 128: paving blocks
     const holes: number[] = [];
     let count = 0;
     for (let r = 0; r < rings; r++, ring++) {

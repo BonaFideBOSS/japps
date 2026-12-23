@@ -18,6 +18,7 @@ import nature
 import looks
 import plots
 from blocks import tone
+import sites
 from common import *
 
 OUT = PUBLIC / "tiles"
@@ -562,8 +563,10 @@ stall = shapely.STRtree(stall)
 bad[stall.query(gp, predicate="dwithin", distance=2.9)[0]] = True
 P[12] = np.column_stack([px[~bad], py[~bad]]).tolist()
 log("mapped trees", mapped_trees, "vegetation trees", (~bad).sum())
+SITE = sites.cleared()
 for kd, c in P.items():
     c = np.array(c)
+    c = c[~shapely.contains_xy(SITE, c[:, :2])]
     if kd < 2:
         in_bay = np.zeros(len(c), bool)
         in_bay[stall.query(shapely.points(c), predicate="dwithin", distance=2.2)[0]] = True
@@ -594,7 +597,8 @@ placed = np.vstack([nature.furnish(aland[0], aland[1], g, ndvi, sd, rings, rl[ok
 del ndvi
 in_bay = np.zeros(len(placed), bool)
 in_bay[stall.query(shapely.points(placed[:, :2]), predicate="dwithin", distance=2.2)[0]] = True
-placed = placed[~in_bay | (placed[:, 2] == nature.SHADE)]
+placed = placed[(~in_bay | (placed[:, 2] == nature.SHADE)) & ~shapely.contains_xy(SITE, placed[:, :2])]
+placed = np.vstack([placed, sites.plants()])
 placed = placed[shapely.contains_xy(border, placed[:, 0], placed[:, 1]) & ~shapely.contains_xy(decks.region(), placed[:, 0], placed[:, 1])]
 tx, ty = tile_of(placed[:, 0], placed[:, 1])
 o = np.lexsort((ty, tx))

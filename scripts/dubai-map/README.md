@@ -28,6 +28,7 @@ done
 | `looks.py`, `plots.py`                  | Used by `tiles.py`: facades, podiums, garden walls, streets    |
 | `blocks.py`, `tiles.py`, `roadtiles.py` | The packed files in `public/dubai`                             |
 | `relief.py`                             | Where dunes and rock are sculpted; run it after `blocks.py`    |
+| `sites.py`, `sites/`                    | Places modelled as a whole, their plants and what they replace |
 | `nature.py`                             | Planting and park furniture placed by rule for `tiles.py`      |
 
 ## Accuracy

@@ -35,6 +35,19 @@ data, look guessed from the type and age of the building.
 - [ ] Where exactly cars turn into the lower storey is mapped by hand in the source
       and set to the same two places in every cluster here.
 
+## DIAC Park and University of Birmingham, Dubai International Academic City
+
+- [x] The campus is missing in the map data. It is modelled on its mapped plot (way
+      1133600372) from 12 photos supplied by the user: wings, membrane roofs, central hall,
+      towers, forecourt.
+- [x] Paths, lawns and car parks lie on the mapped ways; they are footpaths of paving
+      blocks now, no longer asphalt. Courts, playgrounds, terraces and pavilions are not
+      mapped: their places were judged from the user's aerial photos (straightened to plan)
+      and a satellite view, to about 1 to 5 m.
+- [x] The site is level; the terrain model sloped by five metres there.
+- [ ] Guessed: north-east part of the campus (research centre of the RTA), storey heights
+      by counting, plants one by one, lamp positions, desert shrubs by a rule.
+
 ## The metro
 
 - [x] Red and Green Line: one unbroken viaduct each, two tracks 4.3 m apart, tunnels

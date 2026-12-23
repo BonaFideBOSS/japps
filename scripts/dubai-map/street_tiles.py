@@ -19,6 +19,7 @@ import shapely
 
 import carparks
 import decks
+import sites
 from common import *
 
 T0 = time.time()
@@ -176,6 +177,10 @@ _other = ((kind <= 6) | (kind >= 20)) & ~link  # streets and railways
 _true = carparks.real(lots, LN[_other], np.maximum(width[_other].mean(1), 8), blds)
 np.save(CACHE / "not_parking.npy", np.array([shapely.to_wkb(q) for q in lots[~_true]], dtype=object), allow_pickle=True)
 lots = lots[_true]
+# Car parks crossed by lanes of paving blocks are paved the same way.
+PAVED = shapely.union_all(LN[(flag & 128 > 0) & (kind == 8)])
+SITE = sites.cleared()  # models stand here; nothing of the map's own
+SITE_LAMPS = sites.lamps()
 ltree = shapely.STRtree(lots)
 SPARE = carparks.leftover(lots, *_around, kind[_lane] >= 6, blds[shapely.area(blds) > 8])
 log("spare bays", len(SPARE))
@@ -545,7 +550,7 @@ def tile(t):
     drop = [shapely.polygons([e - v * 1.2 - u * h, e - v * 1.2 + u * h, e + v * 1.25 + u * h, e + v * 1.25 - u * h]) for e, v, u, h, *_ in crossings]
     void = shapely.union_all([*ramps, *trench])
     cyc = [shapely.buffer(LN[i], 1.6, cap_style="flat") for i in ids if kind[i] == 11 and top[i] < 0.02]
-    keepout = shapely.union_all([solid, void] + [shapely.buffer(LN[i], width[i, 0] / 2 + 0.4, cap_style="flat") for i in ids if kind[i] in (21, 23) and low[i] > -0.02 and top[i] < 0.02])
+    keepout = shapely.union_all([solid, void, SITE] + [shapely.buffer(LN[i], width[i, 0] / 2 + 0.4, cap_style="flat") for i in ids if kind[i] in (21, 23) and low[i] > -0.02 and top[i] < 0.02])
     P = shapely.difference(shapely.union_all([P, *small]), shapely.union_all([keepout, M]))
     P = P.buffer(-0.28, join_style="mitre").buffer(0.28, join_style="mitre", mitre_limit=2)
     M = shapely.difference(M, keepout).buffer(-0.15, join_style="mitre").buffer(0.15, join_style="mitre", mitre_limit=2)
@@ -970,6 +975,11 @@ def tile(t):
                 used[n] = True
                 add(STALLS, p, a)
     props = carparks.apart(props, STALLS, BAYS)
+    if room.intersects(SITE):
+        props = [q for q in props if not SITE.contains(shapely.points(q[1], q[2]))]
+    for q, a in SITE_LAMPS:
+        if mine(q):
+            add(LAMP0, q, a)
     np.save(SPOTS / f"{t[0]}_{t[1]}.npy", np.array([q[:5] for q in props if q[0] in (STALLS, BAYS)]).reshape(-1, 5))
 
     # --- decks: barriers, piers and signs over the road -----------------------------------------------------------
@@ -1177,10 +1187,12 @@ def tile(t):
     left = left.buffer(-0.05, join_style="mitre").buffer(0.17, join_style="mitre", mitre_limit=1.5)
     left = shapely.intersection(left, A)
     d = collections.defaultdict(list)
-    for c, v in squares(left):
+    stone = shapely.union_all([shapely.intersection(q, room) for q in lots[ltree.query(room, predicate="intersects")] if PAVED.dwithin(q, 0.1)]
+                              + [shapely.buffer(LN[i], width[i].mean() / 2 + 3, cap_style="flat") for i in road if flag[i] & 128])
+    for c, v, blocks in [(*q, 0) for q in squares(shapely.difference(left, stone))] + [(*q, 128) for q in squares(shapely.intersection(left, stone))]:
         rr = rings(v)
         if rr:
-            d["f_r"].append(len(rr))
+            d["f_r"].append(len(rr) + blocks)
             for r in rr:
                 d["f_n"].append(len(r))
                 d["f_xy"].append(r)

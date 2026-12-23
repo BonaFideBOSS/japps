@@ -356,7 +356,7 @@ for i in range(N):
     look = []
     for a, b in zip(keep[:-1], keep[1:]):
         m = (a + b) / 2
-        f, x = int(flag[i]) & 7 | bool(R["ring"][i]), 0  # lanes of a roundabout are parted in white
+        f, x = int(flag[i]) & 0x87 | bool(R["ring"][i]), 0  # lanes of a roundabout are parted in white
         if any(p <= m <= q for p, q in ze):
             f |= 8
         elif any(p <= m <= q for p, q in bl):

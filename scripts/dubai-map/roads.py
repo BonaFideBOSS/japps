@@ -5,6 +5,7 @@ import heapq
 import numpy as np
 import shapely
 
+import sites
 from common import *
 
 ROAD = {"motorway": 0, "trunk": 1, "primary": 2, "secondary": 3, "tertiary": 4, "residential": 5,
@@ -21,8 +22,8 @@ LANES = {0: 5, 1: 4, 2: 3, 3: 3, 4: 2}
 LINK_LANES = {0: 2, 1: 2, 2: 2, 3: 1, 4: 1}
 LANE, SHOULDER = 3.65, {0: 3.8, 1: 2.2, 2: 1.1, 3: 0.9, 4: 0.7}
 
-rows, g = load("segment", ["subtype", "class", "subclass", "names", "road_flags", "rail_flags", "level_rules", "width_rules",
-                           "access_restrictions", "connectors", "geometry"])
+rows, g = load("segment", ["id", "subtype", "class", "subclass", "names", "road_flags", "rail_flags", "level_rules", "width_rules",
+                           "access_restrictions", "connectors", "sources", "geometry"])
 print("segments", len(rows))
 emirate = dubai()
 
@@ -36,6 +37,9 @@ def spans(rules, key):
 seg = []
 for at_row, (r, line) in enumerate(zip(rows, g)):
     if r["subtype"] == "water" or line.geom_type != "LineString":
+        continue
+    ways = sites.made_of(r["sources"], r["id"])
+    if ways <= sites.WAYS:  # paths that the model of a site draws itself
         continue
     rail = r["subtype"] == "rail"
     if rail and r["class"] not in RAIL:
@@ -63,7 +67,7 @@ for at_row, (r, line) in enumerate(zip(rows, g)):
         w = float(np.clip(v, 2, 30))
     seg.append(dict(row=at_row, lanes=lanes, line=line, kind=kind, link="is_link" in every, oneway=oneway, w=w,
                     build="is_under_construction" in every, zebra=r["subclass"] == "crosswalk",
-                    steps=r["class"] == "steps", levels=levels, tunnels=tunnels,
+                    steps=r["class"] == "steps", blocks=bool(ways & sites.BLOCKS), levels=levels, tunnels=tunnels,
                     con=[(q["connector_id"], q["at"]) for q in r["connectors"] or []], name=english(r["names"])))
 print("kept", len(seg))
 del rows, g
@@ -477,7 +481,7 @@ clear_streets(P)
 start = np.r_[0, np.cumsum([len(p) for p in P])]
 names = sorted({s["name"] for s in seg})
 lookup = {n: i for i, n in enumerate(names)}
-flag = np.array([s["oneway"] * 1 + s["link"] * 2 + s["build"] * 4 + s["zebra"] * 8 + s["steps"] * 16 for s in seg])
+flag = np.array([s["oneway"] * 1 + s["link"] * 2 + s["build"] * 4 + s["zebra"] * 8 + s["steps"] * 16 + s["blocks"] * 128 for s in seg])
 link_to = np.full((len(seg), 2, 2), -1)
 for (i, e), o in through.items():
     link_to[i, e] = o

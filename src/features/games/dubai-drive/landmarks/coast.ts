@@ -1,5 +1,6 @@
 // Landmarks along the coast, the creek and the southern districts.
 import type * as THREE from "three";
+import { academicCity } from "./academic-city";
 import { addressBeach } from "./address-beach";
 import { ainDubai } from "./ain-dubai";
 import { SEEF_LANE, SEEF_SHORE, seefLane, seefShore } from "./al-seef";
@@ -9,11 +10,14 @@ import { atlantis } from "./atlantis";
 import { atlantisRoyal } from "./atlantis-royal";
 import { beachHotel } from "./beach-hotel";
 import { beachPavilions, THE_BEACH } from "./beach-pavilions";
+import { birminghamCampus } from "./birmingham-campus";
 import { BLUEWATERS, bluewatersFunnels } from "./bluewaters";
 import { burjAlArab } from "./burj-al-arab";
 import { cayanTower } from "./cayan";
 import { bankOnTheCreek, creekClubhouse } from "./creek";
 import { hisnTower, roundTower, squareTower } from "./creek-towers";
+import { diacPark } from "./diac-park";
+import { diacPlay } from "./diac-play";
 import { etihadMuseum } from "./etihad-museum";
 import { hyattRegency } from "./hyatt-regency";
 import { infinityBridge } from "./infinity-bridge";
@@ -64,6 +68,9 @@ import { uptownTower } from "./uptown-tower";
 import { fahidiTowers, madinatTowers } from "./wind-towers";
 
 type Placed = [THREE.Group, number, number];
+
+/** Middle of the ring road in Dubai International Academic City. */
+const DIAC: Point = [15000, 7260];
 
 export function coastLandmarks(
   footprints: Record<string, Point[]>,
@@ -189,5 +196,9 @@ export function coastLandmarks(
   for (const row of karamaRows)
     put("Karama Shopping Complex", () => karamaBlocks(row), ...row.at);
   for (const [name, build, at] of souks) put(name, build, ...at);
+  put("DIAC Park", diacPark, ...DIAC);
+  put("DIAC Park courts", diacPlay, ...DIAC);
+  put("University of Birmingham Dubai", birminghamCampus, ...DIAC);
+  put("Dubai International Academic City", academicCity, ...DIAC);
   return list;
 }

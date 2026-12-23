@@ -1,0 +1,65 @@
+"""Places modelled as a whole: what the map leaves out there, and what the models add to it.
+
+sites/<name>.json holds plants, lamps and cleared ground in metres from the middle of
+the site (x east, z south); sites/index.json says where each site lies, which mapped
+ways its model draws itself, and which streets and car parks are paved with blocks.
+"""
+import json
+from pathlib import Path
+
+import numpy as np
+import shapely
+
+HERE = Path(__file__).parent / "sites"
+SITES = json.loads((HERE / "index.json").read_text())
+WAYS = {w for s in SITES for w in s["ways"]}  # drawn by the model
+BLOCKS = {w for s in SITES for w in s["blocks"]}  # paved with grey blocks
+
+
+def made_of(sources, segment):
+    """OpenStreetMap ways a road was made from, or the start of its own id where it comes from elsewhere."""
+    return {int(q["record_id"][1:].split("@")[0]) for q in sources or [] if (q["record_id"] or "").startswith("w") and not q["property"]} or {segment[:8]}
+
+
+def _parts(key):
+    for s in SITES:
+        for name in s["files"]:
+            f = HERE / f"{name}.json"
+            if f.exists():
+                yield s["origin"], json.loads(f.read_text()).get(key) or []
+
+
+def _shrubs(every=34.8, kind=48):
+    """Low desert shrubs on open sand, one to so many square metres, never two at one spot."""
+    rng = np.random.default_rng(11)
+    for n, (o, v) in enumerate(_parts("sand")):
+        for ring in v:
+            q = shapely.make_valid(shapely.Polygon([(o[0] + x, -(o[1] + z)) for x, z in ring]))
+            x0, y0, x1, y1 = q.bounds
+            step = every ** 0.5
+            gx, gy = np.meshgrid(np.arange(x0, x1, step), np.arange(y0, y1, step))
+            p = np.column_stack([gx.ravel(), gy.ravel()])
+            p += rng.random(p.shape) * step * 0.85
+            p = p[shapely.contains_xy(q, p)]
+            yield np.column_stack([p, np.full(len(p), kind), 0.7 + 0.8 * rng.random(len(p)) ** 2])
+
+
+def plants():
+    """x, y (north), kind, turn and size of every plant, from [x, z, kind, size, turn]; the last two may be left out."""
+    out = [(o[0] + p[0], -(o[1] + p[1]), *p[2:5], *[np.nan] * (5 - len(p))) for o, v in _parts("plants") for p in v]
+    out = np.vstack([np.array(out, float).reshape(-1, 5), *[np.column_stack([q, np.full(len(q), np.nan)]) for q in _shrubs()]])
+    r = np.random.default_rng(7).random((len(out), 2))
+    size = np.where(np.isfinite(out[:, 3]), out[:, 3], np.where(np.isin(out[:, 2], (13, 45, 47, 48)), 1, 0.75 + 0.4 * r[:, 1]))
+    turn = np.where(np.isfinite(out[:, 4]), out[:, 4], r[:, 0] * 2 * np.pi) % (2 * np.pi)
+    return np.column_stack([out[:, :3], turn, size])
+
+
+def lamps():
+    return [(np.array([o[0] + p[0], -(o[1] + p[1])]), p[2]) for o, v in _parts("lamps") for p in v]
+
+
+def cleared():
+    """Ground where the map places no plants or furniture of its own."""
+    rings = [[(o[0] + x, -(o[1] + z)) for x, z in ring] for o, v in _parts("clear") for ring in v]
+    rings += [[(s["origin"][0] + x, -(s["origin"][1] + z)) for x, z in ring] for s in SITES for ring in s["clear"]]
+    return shapely.make_valid(shapely.union_all([shapely.make_valid(shapely.Polygon(r)) for r in rings]))
