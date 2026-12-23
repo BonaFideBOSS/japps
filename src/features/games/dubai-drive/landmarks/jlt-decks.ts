@@ -4,11 +4,16 @@ import * as THREE from "three";
 import {
   DECK,
   type Deck,
+  GATE,
+  GATES,
   island,
+  LANE,
   onDeck,
   PIT,
   PIT_DEPTH,
   RAMP,
+  streetBelow,
+  WAY,
 } from "../decks";
 import { deckBays } from "../parking";
 import {
@@ -30,6 +35,9 @@ import type { Point } from "./kit";
 const CONCRETE = paint("#d8cebd", 0.12);
 const SHADE = paint("#a79d8d");
 const KERB = paint("#b6b0a4");
+const PILLAR = paint("#cdb893");
+/** Inside of the storeys below, where little light falls. */
+const GLOOM = paint("#4a4640");
 const STEEL = metal("#a9a59b");
 const BLACK = metal("#33322f");
 const POT = paint("#cbc8bf");
@@ -440,7 +448,7 @@ function totem(deck: Deck, y: number) {
     if (s < 0) board.rotation.y = Math.PI;
     group.add(board);
   }
-  group.position.set(0, y, deck.foot - 3);
+  group.position.set(deck.half - 1.2, y, deck.foot - 1.5);
   return group;
 }
 
@@ -513,6 +521,125 @@ function closedSide(m: Model, a: Point, b: Point, out: Point, rail: boolean) {
       m.box([p[0], 0.3, p[1]], [0.07, 0.86, 0.07], STEEL);
     }
   } else wall(m, a, b, 1.05, 1.13, 0.4, KERB);
+  m.fine = false;
+}
+
+/**
+ * The lane between the ramp and a hall: one way, at street level, with brick
+ * islands along the hall and a crossing and barrier where it meets the street.
+ */
+function serviceLane(
+  m: Model,
+  top: DeckTop,
+  deck: Deck,
+  s: number,
+  end: number,
+) {
+  const { half, foot } = deck;
+  const flat = (y: number) => (x: number, z: number) =>
+    -DECK + streetBelow(deck, x, z) + y;
+  const strip = (x0: number, z0: number, x1: number, z1: number): Point[] => [
+    [s * x0, z0],
+    [s * x1, z0],
+    [s * x1, z1],
+    [s * x0, z1],
+  ];
+  // The deck closes the gap above its inner end; people look down from there.
+  const lid = strip(WAY + 0.17, RAMP - 0.4, half, LANE);
+  top.add(lid, () => 0.11, TOP.brick);
+  m.plate({ y: -0.95, p: lid }, SHADE);
+  wall(m, [s * WAY, LANE], [s * half, LANE], -1.05, 1, 0.34, CONCRETE);
+  wall(m, [s * WAY, LANE], [s * half, LANE], 1, 1.08, 0.44, KERB);
+  wall(m, [s * WAY, RAMP], [s * (half + 1), RAMP], -DECK - 1, -0.9, 0.3, GLOOM);
+  top.add(strip(WAY - 2.5, RAMP, half + 0.2, LANE), flat(0.055), TOP.under);
+  top.add(strip(WAY + 0.1, LANE, half + 0.2, end), flat(0.06), TOP.asphalt);
+  top.add(strip(WAY - 2.5, LANE, WAY + 0.1, foot - 24), flat(0.055), TOP.under);
+  // Islands with rounded ends leave the ways into the hall free.
+  const stops = [
+    LANE + 3,
+    ...GATES.flatMap((g) => [g - GATE, g + GATE]),
+    foot - 3,
+  ];
+  for (let i = 0; i < stops.length; i += 2) {
+    const [z0, z1] = [stops[i], stops[i + 1]];
+    if (z1 - z0 < 2.5) continue;
+    const ring: Point[] = [[s * (half - 0.2), z0]];
+    for (let k = 0; k <= 5; k++) {
+      const a = (k / 5) * (Math.PI / 2);
+      ring.push([s * (half - 0.7 - Math.sin(a)), z0 + 1.2 * (1 - Math.cos(a))]);
+    }
+    for (let k = 0; k <= 5; k++) {
+      const a = (k / 5) * (Math.PI / 2);
+      ring.push([s * (half - 0.7 - Math.cos(a)), z1 - 1.2 * (1 - Math.sin(a))]);
+    }
+    ring.push([s * (half - 0.2), z1]);
+    const y = flat(0.2)(s * half, z1);
+    m.solid(ring, y - 0.8, y, KERB, KERB);
+    top.add(grow(ring, -0.16), () => y + 0.01, TOP.brick);
+  }
+  m.fine = true;
+  m.at(0, flat(0)(0, foot), 0, 0, () => {
+    // The arm reaches across from the island beside the hall.
+    barrier(m, s * (half - 1), foot - 5.6, s > 0 ? Math.PI : 0);
+    bollards(
+      m,
+      [s * (WAY + 0.7), foot - 1.6],
+      [s * (WAY + 0.7), foot + 2.4],
+      1.3,
+    );
+  });
+  m.fine = false;
+}
+
+/** Front of a parking storey towards the lane, open where cars turn in. */
+function laneSide(m: Model, x: number, z1: number) {
+  const s = Math.sign(x);
+  wall(m, [x, LANE], [x, z1], -1.15, 1.05, 0.34, CONCRETE);
+  wall(m, [x, LANE], [x, z1], 1.05, 1.13, 0.44, KERB);
+  const posts = [LANE + 0.3];
+  for (const g of GATES) posts.push(g - GATE - 0.4, g + GATE + 0.4);
+  posts.push(z1 - 0.35);
+  for (let i = 0; i < posts.length; i++) {
+    const [a, b] = [posts[i], posts[i + 1]];
+    if (a > z1) break;
+    m.box([x, -DECK - 1, a], [0.7, DECK, 0.7], PILLAR);
+    // A black and yellow guard at the height of a bumper.
+    m.box([x - s * 0.36, -DECK + 0.3, a], [0.03, 1.1, 0.3], BLACK);
+    if (b === undefined || i % 2) continue;
+    const count = Math.max(Math.round((b - a) / 5.6), 1);
+    const step = (b - a) / count;
+    for (let k = 0; k < count; k++) {
+      const [p, q] = [a + k * step, a + (k + 1) * step];
+      if (k) m.box([x, -DECK - 1, p], [0.6, DECK, 0.6], PILLAR);
+      // Some bays are closed with white panels, the others have a low wall.
+      const shut = (i / 2 + k) % 3 === 1;
+      wall(
+        m,
+        [x + s * 0.05, p + 0.5],
+        [x + s * 0.05, q - 0.5],
+        -DECK - 1,
+        shut ? -1.7 : -DECK + 0.85,
+        0.14,
+        CONCRETE,
+      );
+    }
+  }
+}
+
+/** Bins for glass, paper and plastic under the ramp, with their sign. */
+function recycling(m: Model, x: number, y: number, z: number) {
+  m.fine = true;
+  m.at(x, y, z, -Math.PI / 2, () => {
+    m.box([0, 0, 0], [3, 1.75, 0.5], paint("#17605a", 0.1));
+    for (let k = -1; k <= 1; k++) {
+      m.box([k, 0.22, 0.26], [0.78, 0.95, 0.03], paint("#c3d64a", 0.1));
+      m.box([k, 1.28, 0.26], [0.5, 0.26, 0.03], BLACK);
+    }
+    m.box([0, 1.85, 0.2], [2.7, 0.95, 0.06], paint("#1f7a4c", 0.15));
+    m.box([0, 2.45, 0.24], [1.9, 0.14, 0.02], paint("#eef3ec", 0.15));
+    m.box([-4.2, 0, 0.1], [1, 1.35, 0.8], paint("#8f9593"));
+    m.box([-4.2, 0.75, 0.52], [0.6, 0.35, 0.03], paint("#2f8f86", 0.2));
+  });
   m.fine = false;
 }
 
@@ -623,15 +750,17 @@ export function jltDeck(deck: Deck) {
 
   // ----- the ramp from the street -----
   const run = foot - RAMP;
-  const tilt = Math.atan(DECK / run);
-  const slope = (_x: number, z: number) => -((z - RAMP) / run) * DECK;
+  const tilt = Math.atan((DECK - streetBelow(deck, 0, foot)) / run);
+  // The ramp comes down to the street, which may lie higher than the middle.
+  const fall = DECK - streetBelow(deck, 0, foot);
+  const slope = (_x: number, z: number) => -((z - RAMP) / run) * fall;
   const end = foot + 5;
   top.add(
     [
-      [-half, RAMP - 0.3],
-      [half, RAMP - 0.3],
-      [half, end],
-      [-half, end],
+      [-WAY, RAMP - 0.3],
+      [WAY, RAMP - 0.3],
+      [WAY, end],
+      [-WAY, end],
     ],
     (x, z) => slope(x, Math.max(z, RAMP)),
     TOP.asphalt,
@@ -669,20 +798,32 @@ export function jltDeck(deck: Deck) {
       TOP.brick,
     );
   };
-  strip(-1.4, 1.4, RAMP + 6, foot - 0.5);
+  strip(-1, 1, RAMP + 6, foot - 0.5);
+  // Beyond this point the space below the ramp is too low to stand in.
+  const shut = foot - (run * 1.9) / DECK;
+  along(0, WAY * 2, RAMP, shut, -0.72, -0.66, SHADE);
   for (const s of [-1, 1]) {
-    const [a, b] = [s * (half - 2), s * (half - 0.3)];
+    const [a, b] = [s * (WAY - 1.9), s * (WAY - 0.15)];
     strip(Math.min(a, b), Math.max(a, b), RAMP + 1, foot - 0.5);
-    along(
-      s * (half - 0.16),
-      0.3,
-      RAMP - 0.2,
-      foot - 1,
-      -DECK - 1,
-      0.95,
-      CONCRETE,
-    );
+    const edge = s * WAY;
+    along(edge, 0.34, RAMP - 0.2, foot - 1, -0.72, 0.95, CONCRETE);
+    along(edge, 0.44, RAMP - 0.2, foot - 1, 0.95, 1.03, KERB);
+    along(edge, 0.3, shut, foot - 1, -DECK - 1, -0.7, CONCRETE);
+    along(s * (WAY - 2.6), 0.2, RAMP, shut, -DECK - 1, -0.7, GLOOM);
+    for (let z = LANE + 1; z < shut; z += 6.4)
+      m.box(
+        [edge, -DECK - 0.5, z],
+        [0.4, DECK - 0.1 + slope(0, z), 0.9],
+        CONCRETE,
+      );
+    serviceLane(m, top, deck, s, end);
   }
+  recycling(
+    m,
+    -WAY - 0.02,
+    -DECK + streetBelow(deck, -WAY, LANE + 14.6),
+    LANE + 14.6,
+  );
 
   // ----- the open storey underneath -----
   for (const box of deck.halls) {
@@ -694,7 +835,7 @@ export function jltDeck(deck: Deck) {
       99,
     );
     if (under.length < 3) continue;
-    top.add(under, () => -DECK + 0.05, TOP.under);
+    top.add(under, (x, z) => -DECK + streetBelow(deck, x, z) + 0.05, TOP.under);
     m.plate({ y: -0.95, p: under }, paint("#7d776d"));
     const [x0, x1] = [
       Math.min(...under.map((p) => p[0])),
@@ -751,6 +892,12 @@ export function jltDeck(deck: Deck) {
         Math.hypot(x - a[0], z - a[1]) + Math.hypot(u - b[0], v - b[1]) < 0.4,
     );
     if (shops) boards.push(...shopFront(m, a, b, out, shops.tenants));
+    else if (
+      Math.abs(Math.abs(mx) - half) < 1.5 &&
+      Math.abs(out[0]) > 0.9 &&
+      mz > RAMP
+    )
+      laneSide(m, Math.sign(mx) * half, Math.max(a[1], b[1]));
     else if (mz > 33 && l > 3) openSide(m, a, b, out);
     else closedSide(m, a, b, out, mz < -22);
   });
@@ -771,8 +918,10 @@ export function jltDeck(deck: Deck) {
       planter(m, s * (kerb + 9), -6.5, Math.PI / 2);
     }
     sign(m, s * (kerb + 7), 15.5, s > 0 ? 0.4 : -0.4, "#efece4", "#2d2c2a");
-    for (const z of [38, 54, foot - 6])
-      m.at(s * (half - 1.15), slope(0, z), z, 0, () => bellLamp(m, 0, 0, 0));
+    for (const z of [40, 60])
+      m.at(s * (WAY - 1), slope(0, z), z, 0, () =>
+        mast(m, 0, 0, s > 0 ? Math.PI : 0, 1),
+      );
     const near = half + 2;
     mast(m, s * (near + 24), GAP, 0, 2);
     mast(m, s * (near + 40), GAP, 0, 2);
@@ -781,7 +930,10 @@ export function jltDeck(deck: Deck) {
     sign(m, s * (near + 8.6), GAP, 0, "#2161ad", "#f4f3ee");
     bollards(m, [s * (kerb + 6.7), -3.4], [s * (kerb + 6.7), 3.4], 1.7);
   }
-  if (deck.name === "M") locker(m, -(half + 3.4), 30.6, 0.35);
+  for (const z of [38, 49, 60, 71])
+    if (z < foot - 4)
+      m.at(0, slope(0, z), z, Math.PI / 2, () => bellLamp(m, 0, 0, 0, 0.1));
+  if (deck.name === "M") locker(m, -(half - 2.1), LANE - 1.2, Math.PI);
   wayDown(m, top, pit);
   m.box([-PIT - 2.6, 0.12, -2], [1.1, 0.75, 5.5], CONCRETE);
   // By the lake: lamps and signs on the brick corners beside each way in.
@@ -800,7 +952,10 @@ export function jltDeck(deck: Deck) {
   m.fine = false;
 
   const group = m.build();
-  group.add(top.build(deck), totem(deck, slope(0, foot - 3) + 0.1));
+  group.add(
+    top.build(deck),
+    totem(deck, -DECK + streetBelow(deck, half, foot) + 0.1),
+  );
   if (boards.length) group.add(shopNames(boards));
   group.rotation.y = deck.turn;
   return group;

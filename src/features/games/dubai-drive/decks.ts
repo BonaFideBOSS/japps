@@ -6,6 +6,13 @@ import { deckData } from "./deck-data";
 export const DECK = 4.5;
 /** The ramp ends this far from the middle of the roundabout. */
 export const RAMP = 28;
+/** Half the width of the ramp between its walls. */
+export const WAY = 6.9;
+/** Beside the ramp a lane at street level leads under the deck from here. */
+export const LANE = 33;
+/** Where cars turn from that lane into the storey below, and half as wide. */
+export const GATES = [48, 65];
+export const GATE = 3.3;
 /** Half the width of the way down inside the roundabout, and its depth. */
 export const PIT = 4.2;
 export const PIT_DEPTH = 3.6;
@@ -20,9 +27,11 @@ export interface Deck {
   turn: number;
   /** Radius of the roundabout's centre line. */
   ring: number;
-  /** Half width and far end of the ramp. */
+  /** Half the gap between the two halls, and the far end of the ramp in it. */
   half: number;
   foot: number;
+  /** How the street below rises from the middle: per metre along x, along z, and a rest. */
+  rise: readonly number[];
   /** Outline without the ramp: x, z pairs in the deck's own axes. */
   edge: readonly number[];
   halls: readonly Box[];
@@ -40,6 +49,10 @@ export interface Deck {
   towers: readonly { name: string; box: Box }[];
 }
 export const decks: readonly Deck[] = deckData;
+
+/** Height of the street below a deck, from that at the deck's middle. */
+export const streetBelow = ({ rise: [a, b, c] }: Deck, x: number, z: number) =>
+  a * x + b * z + c;
 
 /** Radius of the island inside a roundabout. */
 export const island = (deck: Deck) => deck.ring - 4.1;
@@ -77,7 +90,10 @@ export function deckHeight(
     const [c, s] = [Math.cos(d.turn), Math.sin(d.turn)];
     const u = ex * c - ez * s;
     const v = ex * s + ez * c;
-    if (Math.abs(u) < d.half && v > RAMP - 0.5 && v < d.foot) {
+    const beside = Math.abs(u) > WAY;
+    if (Math.abs(u) < d.half && beside && v > RAMP - 0.5)
+      return v < LANE ? level(d.x, d.z) + DECK : level(x, z);
+    if (!beside && v > RAMP - 0.5 && v < d.foot) {
       const t = Math.min((d.foot - v) / (d.foot - RAMP), 1);
       const low = level(x, z);
       return low + (level(d.x, d.z) + DECK - low) * t;

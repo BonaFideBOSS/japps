@@ -1,7 +1,7 @@
 // Asphalt, car-park bays, red drop-off zones and arrows of a raised deck, drawn
 // from above onto one picture that covers the deck and its ramp.
 import * as THREE from "three";
-import { type Deck, island, RAMP } from "../decks";
+import { type Deck, GATES, island, LANE, RAMP, WAY } from "../decks";
 import { type Bay, deckBays, rearBays } from "../parking";
 import { packed } from "../pictures";
 import { patch } from "../shaders";
@@ -120,6 +120,43 @@ function bays(ctx: Ctx, list: Bay[], red: boolean) {
   }
 }
 
+/** The one-way lane at street level beside the ramp: in on +x, out on -x. */
+function lane(ctx: Ctx, deck: Deck, s: number) {
+  const { half, foot } = deck;
+  const [x0, x1] = [Math.min(s * WAY, s * half), Math.max(s * WAY, s * half)];
+  ctx.fillStyle = "#857e73";
+  ctx.fillRect(x0 - 2.6, LANE - 5, x1 - x0 + 5.2, foot - LANE + 10);
+  // Old paint and laitance worn away by tyres.
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x0, LANE, x1 - x0, foot - LANE + 5);
+  ctx.clip();
+  const seed = (i: number) => {
+    const v = Math.sin(i * 127.1) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  for (let i = 0; i < 420; i++) {
+    const [a, b, c] = [seed(i), seed(i + 700), seed(i + 1400)];
+    ctx.fillStyle = i % 4 ? "rgba(190,183,170,.26)" : "rgba(80,75,68,.13)";
+    ctx.fillRect(
+      s * (WAY + 0.9 + b * 4) - 0.1 - c * 0.7,
+      LANE + a * (foot - LANE),
+      0.2 + c * 1.4,
+      0.03 + 0.1 * b * c,
+    );
+  }
+  // Raised crossing where the lane meets the street.
+  for (let k = 0; k * 0.55 < half - WAY - 0.3; k++) {
+    ctx.fillStyle = k % 2 ? YELLOW : WHITE;
+    ctx.fillRect(s * (WAY + 0.45 + k * 0.55) - 0.2, foot - 3, 0.4, 5.6);
+  }
+  ctx.restore();
+  const middle = s * (WAY + (half - WAY - 1.6) / 2);
+  const ahead = s > 0 ? 0 : Math.PI;
+  for (const z of [LANE + 5, ...GATES.map((g) => g + 6)])
+    if (z < foot - 6) arrow(ctx, middle, z, ahead);
+}
+
 /** The gap between two rows of spaces back to back, along the first lane. */
 export const GAP = 38.95;
 
@@ -231,10 +268,14 @@ function draw(canvas: HTMLCanvasElement, deck: Deck, scale: number) {
     [52, -1],
     [66, -1],
   ]) {
-    const x = s * (1.7 + (deck.half - 3.7) / 2);
-    if (z < deck.foot - 3) arrow(ctx, x, z, s > 0 ? 0 : Math.PI);
+    if (z < deck.foot - 3) arrow(ctx, s * 2.95, z, s > 0 ? 0 : Math.PI);
   }
-  // Car parks over the two halls.
+  for (const s of [-1, 1]) lane(ctx, deck, s);
+  // Car parks over the two halls: pale worn concrete between the red spaces.
+  for (const [x0, , x1, z1] of deck.halls) {
+    ctx.fillStyle = "rgba(176,168,153,.62)";
+    ctx.fillRect(Math.min(x0, x1) - 2, 27.6, Math.abs(x1 - x0) + 4, z1 - 26);
+  }
   const rear = rearBays(deck);
   bays(ctx, deckBays(deck).slice(0, -rear.length || undefined), true);
   bays(ctx, rear, false);

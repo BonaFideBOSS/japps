@@ -51,3 +51,20 @@ def english(names):
     common = names.get("common") or []
     common = dict(common) if not isinstance(common, dict) else common
     return (common.get("en") or names.get("primary") or "").strip()
+
+
+_nodes = None
+
+
+def terrain_at(p):
+    """Height of the terrain just as the game draws it, see heightAt in grid.ts."""
+    global _nodes
+    if _nodes is None:
+        from scipy import ndimage as ndi
+        _nodes = ndi.uniform_filter(np.load(CACHE / "ground25.npy"), 2)[::2, ::2].round(1)  # as blocks.py
+    p = np.atleast_2d(p)
+    u, v = (p[:, 0] - X0) / STEP, (Y0 + NY * BLOCK - p[:, 1]) / STEP
+    i, j = np.floor(u).astype(int), np.floor(v).astype(int)
+    fx, fz = u - i, v - j
+    a, b, c, d = _nodes[j, i], _nodes[j, i + 1], _nodes[j + 1, i], _nodes[j + 1, i + 1]
+    return np.where(fx > fz, a + fx * (b - a) + fz * (d - b), a + fz * (c - a) + fx * (d - c))

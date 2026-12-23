@@ -154,13 +154,15 @@ MAMSHA = named("Al Mamsha Street", 22, area((25.0775, 55.1335), r=900))
 DOWNTOWN = shapely.difference(area((25.1950, 55.2770), r=950), SZR)
 BOULEVARD = named("Sheikh Mohammed bin Rashid Boulevard", 24, DOWNTOWN)
 BARSHA_HEIGHTS, BARSHA = area((25.0975, 55.1755), r=750), area((25.1140, 55.1950), r=900)
+CLUSTERS = shapely.buffer(decks.region(), 40)  # roads round the towers of JLT, seen in the user's own pictures
+FURJAN = area((25.0318, 55.1500), (25.0290, 55.1545), r=260)
 OLD = shapely.union_all([BUR_DUBAI, DEIRA, KARAMA, SATWA])
 CROWNS = shapely.union_all([named("Khalid Bin Waleed Road", 26, BUR_DUBAI), area((25.2689, 55.3069), r=120)])
 DECEMBER = named("2nd December Street", 26, SATWA)
 # Paving from ten upwards is drawn by its own part of street-material.ts.
-DISTRICT = [(MAMSHA, 14), (SZR, 12), (BUR_DUBAI, 11), (DEIRA, 10), (KARAMA, 13), (SATWA, 13), (DOWNTOWN, 15), (BARSHA_HEIGHTS, 17), (BARSHA, 11)]
+DISTRICT = [(MAMSHA, 14), (SZR, 12), (BUR_DUBAI, 11), (DEIRA, 10), (KARAMA, 13), (SATWA, 13), (DOWNTOWN, 15), (BARSHA_HEIGHTS, 17), (BARSHA, 11), (CLUSTERS, 17), (FURJAN, 13)]
 # Unpainted kerbs: district, kerb code, strip of plain paving behind it, see street.ts.
-KERBS = [(MAMSHA, 5, 3), (DOWNTOWN, 5, 4), (SZR, 4, 0), (named("Al Hisn Street", 14, BUR_DUBAI), 4, 2), (BUR_DUBAI, 2, 2), (DEIRA, 2, 1), (BARSHA_HEIGHTS, 2, 0), (BARSHA, 4, 2)]
+KERBS = [(MAMSHA, 5, 3), (DOWNTOWN, 5, 4), (SZR, 4, 0), (named("Al Hisn Street", 14, BUR_DUBAI), 4, 2), (BUR_DUBAI, 2, 2), (DEIRA, 2, 1), (BARSHA_HEIGHTS, 2, 0), (BARSHA, 4, 2), (CLUSTERS, 2, 0), (FURJAN, 2, 0)]
 for _g in [OLD, SZR, DOWNTOWN, BOULEVARD, MAMSHA, CROWNS, DECEMBER, RIGGA, DEIRA, BUR_DUBAI, *[q for q, _ in DISTRICT]]:
     shapely.prepare(_g)
 isin = lambda g, p: bool(shapely.contains_xy(g, p[0], p[1]))

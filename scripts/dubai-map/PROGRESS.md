@@ -24,6 +24,17 @@ data, look guessed from the type and age of the building.
 | P2       | Barsha Heights, Al Barsha 1                                                      | partly   | NPKnjDxwBvQ-2, wY91J5bbklY-2, BKvBDH0v66g-1                                                                   | tower looks, block walks                                                                                                                                                                                    | side streets                                                                               |
 | P2       | Quoz, Mirdif, International City, JVC, Discovery Gardens, Expo, Jebel Ali, Hatta | map only | none yet                                                                                                      | none                                                                                                                                                                                                        | everything above street plan and outlines                                                  |
 
+## Car parks of Jumeirah Lakes Towers
+
+- [x] Every cluster: a narrow ramp with a brick median and walled sides, and on both
+  sides of it a one-way lane at street level with brick islands, a crossing and a
+  barrier, open to the storey below the deck. Seen in the user's own video of
+  Cluster M and in street photos; the mapped roads show the same plan in all 24.
+- [x] Red spaces with yellow lines between pale concrete aisles, recycling bins under
+  the ramp.
+- [ ] Where exactly cars turn into the lower storey is mapped by hand in the source
+  and set to the same two places in every cluster here.
+
 ## The metro
 
 - [x] Red and Green Line: one unbroken viaduct each, two tracks 4.3 m apart, tunnels

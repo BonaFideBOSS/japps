@@ -22,9 +22,8 @@ const { buildTile, fitout, occupied, PLOT, tileGround } = await import(
 const { buildStreet } = await import(
   "../src/features/games/dubai-drive/street.ts"
 );
-const { DECK, decks, deckHeight, onDeck, PIT_DEPTH } = await import(
-  "../src/features/games/dubai-drive/decks.ts"
-);
+const { DECK, decks, deckHeight, GATE, GATES, LANE, onDeck, PIT_DEPTH, WAY } =
+  await import("../src/features/games/dubai-drive/decks.ts");
 const { deckBays, streetBays } = await import(
   "../src/features/games/dubai-drive/parking.ts"
 );
@@ -591,6 +590,25 @@ test("the decks of Jumeirah Lakes Towers rise from their ramps", () => {
         2 + DECK,
         `${name} beside the deck`,
       );
+  }
+});
+
+test("lanes at street level run beside every ramp into the storey below", () => {
+  for (const d of decks) {
+    const [c, s] = [Math.cos(d.turn), Math.sin(d.turn)];
+    const at = (u, v) =>
+      deckHeight(decks, d.x + u * c + v * s, d.z - u * s + v * c, () => 2);
+    const middle = (WAY + d.half) / 2;
+    for (const side of [-1, 1]) {
+      assert.equal(at(side * middle, LANE + 1), 2, `${d.name}: lane is level`);
+      assert.equal(at(side * middle, d.foot - 1), 2);
+      assert.equal(at(side * middle, LANE - 1), 2 + DECK, `${d.name}: deck`);
+    }
+    assert.ok(d.half - WAY > 5.5, `${d.name}: lane is too narrow`);
+    // Cars turn from the lane into the hall between the parked ones.
+    for (const { x, z } of deckBays(d, true))
+      if (Math.abs(x) < d.half + 5)
+        assert.ok(GATES.every((gate) => Math.abs(z - gate) > GATE + 1.2));
   }
 });
 

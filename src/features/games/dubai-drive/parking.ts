@@ -1,7 +1,7 @@
 // Every marked parking space as data: where its middle is, which way a parked
 // car's nose points and how much room it has. The painted lines are drawn from
 // the same numbers, so a car placed on a space always sits inside its lines.
-import { DECK, type Deck } from "./decks";
+import { DECK, type Deck, GATE, GATES } from "./decks";
 import type { Packed } from "./format";
 
 export interface Bay {
@@ -71,5 +71,10 @@ export const rearBays = (deck: Deck) => listed(deck.rear, DECK);
 /** Spaces on a raised deck, in its own axes; `under` gives the storey below. */
 export const deckBays = (deck: Deck, under = false) =>
   under
-    ? listed(deck.bays, 0.06)
+    ? // The ways in from the lanes beside the ramp stay free.
+      listed(deck.bays, 0.06).filter(
+        ({ x, z }) =>
+          Math.abs(x) > deck.half + 6.5 ||
+          !GATES.some((gate) => Math.abs(z - gate) < GATE + 1.3),
+      )
     : [...listed(deck.bays, DECK), ...rearBays(deck)];

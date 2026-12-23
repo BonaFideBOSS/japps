@@ -199,12 +199,19 @@ def plan():
         bays = [v for q in front for v in stalls(q, blocked, g, half)]
         rear = [v for q in loops for v in lakeside(q, blocked, g, float(r))]
         rnd = lambda q: [round(float(v), 1) for v in q]
+        # The street below is not quite level: how it rises along x and z, measured
+        # from the middle, as a plane that nowhere dips under the terrain.
+        spots = np.array([(u, v) for u in range(-60, 61, 6) for v in np.arange(RAMP, foot + 6, 4.0)])
+        rise = terrain_at(c + spots[:, :1] * lx + spots[:, 1:] * lz) - terrain_at(c)
+        plane = np.column_stack([spots, np.ones(len(spots))])
+        fit = np.linalg.lstsq(plane, rise, rcond=None)[0]
+        fit[2] += max((rise - plane @ fit).max(), 0)
         solid = shapely.union_all([*(local(bg[k]) for k in btree.query(near) if k not in towers), *(local(shapely.buffer(q, 5)) for q in wg[wtree.query(near)]),
                                    *(local(lines[i].buffer(R["width"][i].max() / 2 + 0.6)) for i in ltree.query(near, predicate="intersects"))])
         shops = arcade(np.array(g.exterior.coords), solid, world, shapely.LineString([(-half - 3, RAMP), (half + 3, RAMP)]))
         decks.append(dict(
             name=name, region=region, x=round(c[0] - X0, 1), z=round(TOP - c[1], 1), turn=round(float(turn), 4), ring=round(float(r), 1),
-            half=round(half, 1), foot=round(foot, 1), edge=rnd(np.array(g.exterior.coords)[:-1].ravel()),
+            half=round(half, 1), foot=round(foot, 1), rise=[round(float(v), 5) for v in fit], edge=rnd(np.array(g.exterior.coords)[:-1].ravel()),
             bays=[v for b in bays for v in b], halls=[rnd(q.bounds) for q in front], lots=[rnd(q.bounds) for q in loops], shops=shops, rear=[v for b in rear for v in b],
             towers=[dict(name=english(br[k]["names"]) or "", box=rnd(q.bounds)) for k, q in zip(towers, body)]))
     return decks
