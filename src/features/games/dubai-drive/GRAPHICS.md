@@ -51,6 +51,9 @@ most. A frame at 60 per second lasts 16.7 ms, so a few stay free for driving.
   the moment (`foliage.ts`).
 - Bridges, roads and houses come in pieces; what is out of view is not drawn.
 - Furniture, railings and small parts of landmarks vanish by distance.
+- The metro (`metro/`) is one small file of measured lines and places. Viaducts
+  always stand, a few triangles per metre; rails and handrails are made only near
+  the viewer. Stations of one kind share their golden shell.
 - Tiles are asked for where the viewer will be in a few seconds.
 
 ## Measuring

@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { mirror } from "../facade";
 import { patch } from "../shaders";
 import type { Point } from "./kit";
+import { museumGarden } from "./museum-garden";
 import { GLASS, GRASS, LAMP, METAL, STONE } from "./skin";
 import { circle, Solid } from "./solid";
 
@@ -150,22 +151,24 @@ gRough = mix(.38, .1, cut); gMetal = .5 * (1. - cut);`,
   return new THREE.Mesh(g, material);
 }
 
+const [long, wide, high] = [67, 37, 15.5];
+/** Point of the hill at angle `a`, from its foot (0) to its crown (1). */
+const at = (a: number, t: number) => {
+  const [c, s] = [Math.cos(a), Math.sin(a)];
+  // Superelliptic plan: full at the ends, with a crown wide enough for the ring.
+  const r = (Math.abs(c) ** 2.4 + Math.abs(s) ** 2.4) ** (-1 / 2.4);
+  const reach = 1 - t * 0.62;
+  const lift = Math.sin(t * Math.PI * 0.5) ** 1.25;
+  return new THREE.Vector3(
+    c * r * long * reach,
+    lift * high,
+    s * r * wide * reach,
+  );
+};
+
 /** Planted hill over the three-storey podium, terraced and cut by the entry. */
 function hill(skin: THREE.Material) {
   const solid = new Solid();
-  const [long, wide, high] = [67, 37, 15.5];
-  // Superelliptic plan: full at the ends, with a crown wide enough for the ring.
-  const at = (a: number, t: number) => {
-    const [c, s] = [Math.cos(a), Math.sin(a)];
-    const r = (Math.abs(c) ** 2.4 + Math.abs(s) ** 2.4) ** (-1 / 2.4);
-    const reach = 1 - t * 0.62;
-    const lift = Math.sin(t * Math.PI * 0.5) ** 1.25;
-    return new THREE.Vector3(
-      c * r * long * reach,
-      lift * high,
-      s * r * wide * reach,
-    );
-  };
   solid.finish({ kind: GRASS, a: "#5f7040" });
   solid.sheet(
     96,
@@ -275,7 +278,7 @@ export function museumOfTheFuture(skin: THREE.Material) {
   const texture = new THREE.TextureLoader().load("/dubai/museum.webp");
   texture.anisotropy = 8;
   texture.generateMipmaps = true;
-  group.add(steelRing(texture), hill(skin));
+  group.add(steelRing(texture), hill(skin), ...museumGarden(at).children);
   // The long side follows Sheikh Zayed Road; its front (-z) faces the road.
   group.rotation.y = Math.atan2(90, 100);
   return group;

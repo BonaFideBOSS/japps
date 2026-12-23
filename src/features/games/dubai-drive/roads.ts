@@ -164,7 +164,7 @@ export function roads(
     }
     if (level) continue;
     if (kind >= 20) {
-      rail(line, n, edge, kind, phase, extra, solid, ground);
+      rail(line, n, edge, kind, phase, extra, solid, lid, ground);
       continue;
     }
     deck(line, n, edge, along, kind, solid, ground);
@@ -419,6 +419,7 @@ function rail(
   half: number,
   mate: number,
   solid: Solid,
+  lid: Mesh,
   ground: Ground,
 ) {
   const monorail = kind === 22;
@@ -489,8 +490,7 @@ function rail(
     else flush();
   }
   flush();
-  const cut: Mesh = new Mesh();
-  if (line.some((p) => p[1] < 0)) trench(line, edge, solid, cut, ground);
+  if (line.some((p) => p[1] < 0)) trench(line, edge, solid, lid, ground);
 }
 
 /** Parapets on decks, guard rails, concrete barriers and handrails. */

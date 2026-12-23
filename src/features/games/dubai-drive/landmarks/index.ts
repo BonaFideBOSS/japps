@@ -129,14 +129,15 @@ function shade(group: THREE.Group) {
   });
 }
 
-/** Builds and returns the nearest landmark still waiting; null when all stand. */
+/** Builds and returns the nearest landmark still waiting; null if none is near enough. */
 export function raiseLandmark(groups: THREE.Group[], x: number, z: number) {
   let next = null as THREE.Group | null;
   let least = Number.POSITIVE_INFINITY;
   for (const group of groups) {
     if (!group.userData.raise) continue;
-    const { position: p } = group;
+    const { position: p, userData } = group;
     const d = (p.x - x) ** 2 + (p.z - z) ** 2;
+    if (userData.within && d > userData.within ** 2) continue;
     if (d < least) [next, least] = [group, d];
   }
   if (!next) return null;

@@ -6,7 +6,7 @@ Builds the static files in `public/dubai` that Dubai Drive streams in the browse
 python3 -m venv .venv && .venv/bin/pip install -r scripts/dubai-map/requirements.txt
 export DUBAI_WORK=/path/with/8GB/free
 cd scripts/dubai-map
-for step in download water terrain "imagery B02" "imagery B03" "imagery B04" "imagery B08" places heights roads signs blocks relief street decks quays street_tiles tiles; do
+for step in download water terrain "imagery B02" "imagery B03" "imagery B04" "imagery B08" places heights roads metro signs blocks relief street decks quays street_tiles tiles; do
   set -- $step; ../../.venv/bin/python $1.py $2 || break
 done
 ```
@@ -18,6 +18,7 @@ done
 | `heights.py`                            | Mapped building heights, and estimates where none is mapped    |
 | `places.py`, `facts.py`, `facts/`       | What businesses reveal, and checked facts about real buildings |
 | `roads.py`                              | Widths, lanes, curves, bridges and tunnels                     |
+| `metro.py`                              | Metro lines, piers, stations and footbridges (`metro.json`)    |
 | `street.py`                             | Junctions, signals, crossings, stop lines and lane markings    |
 | `street_tiles.py`                       | Kerbs, pavements, signs and furniture near the camera          |
 | `decks.py`                              | Raised parking decks of Jumeirah Lakes Towers                  |
@@ -41,6 +42,7 @@ done
 - Parking bays follow the mapped car parks and their lanes; car parks without mapped lanes are filled with rows by rule. Numbers and positions of single bays are not mapped. `parking.ts` hands out every bay as a position, direction and size, so parked cars can be placed without touching the map.
 - The decks of 24 clusters of Jumeirah Lakes Towers, ten of its towers and the McDonald's in front of Cluster M are modelled from street photos. Only Cluster M was seen up close: the others share its plan, fitted to their own mapped roundabout, car parks and towers.
 - The promenades along the Marina, the canal, the Creek and the lakes follow the mapped shore. Their bands of paving, railings and lamps copy what street pictures show in a few places and are repeated along the rest.
+- The metro follows its mapped tracks, drawn as one viaduct with evenly spaced tracks because the mapped pairs wobble. Station positions, outlines, footbridges and tunnel entrances are mapped; heights above the street, piers and ramps follow rules. All elevated stations share a few shells modelled from photographs. The entrances of Gold Souq, Salah Al Din and Dubai Investment Park, the hall of Terminal 3 and the wings of Expo City are guesses. The Blue Line is under construction and left out.
 - `PROGRESS.md` lists district by district what was compared with real pictures and what is still guessed.
 - The Burj Al Arab, Museum of the Future, Ain Dubai, Al Wasl dome, Cayan Tower, Emirates Towers, Address Downtown and Dubai Opera are modelled by hand on their mapped positions. The Dubai Fountain's rings are drawn by eye.
 

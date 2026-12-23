@@ -24,6 +24,21 @@ data, look guessed from the type and age of the building.
 | P2       | Barsha Heights, Al Barsha 1                                                      | partly   | NPKnjDxwBvQ-2, wY91J5bbklY-2, BKvBDH0v66g-1                                                                   | tower looks, block walks                                                                                                                                                                                    | side streets                                                                               |
 | P2       | Quoz, Mirdif, International City, JVC, Discovery Gardens, Expo, Jebel Ali, Hatta | map only | none yet                                                                                                      | none                                                                                                                                                                                                        | everything above street plan and outlines                                                  |
 
+## The metro
+
+- [x] Red and Green Line: one unbroken viaduct each, two tracks 4.3 m apart, tunnels
+      under Deira, Bur Dubai and Jumeirah Golf Estates, single tracks to the depots.
+- [x] Elevated stations: golden shell, finned glass, steel hoops, louvred concourse,
+      glazed footbridges and their towers. Seen in eight pictures supplied by the user
+      (aerial and track-level views, among them stations on Sheikh Zayed Road and an
+      RTA drawing).
+- [x] Underground entrances: hoods at BurJuman, Union, Sharaf DG, Baniyas Square and
+      Al Rigga. Seen in 5tK6zJx2oV8-1, aE_mJMh8YDg-2, LfOhPJsu718-2 and Rg23Wpy37wA-2.
+- [ ] Not seen in any picture: Gold Souq, Salah Al Din, Al Ras, Al Ghubaiba, the
+      Route 2020 stations and Terminal 3. Their entrances follow the others or general
+      descriptions.
+- [ ] No station has been compared at the same camera position yet.
+
 ## Evidence that could not be used
 
 - The videos themselves do not play in this environment, so only their public still

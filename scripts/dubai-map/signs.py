@@ -80,6 +80,9 @@ def main():
     H = np.load(CACHE / "heights.npz")
     use, area = H["use"], H["area"]
     shape = np.where(shapely.area(g) > 25, shapely.simplify(g, 0.22), g)
+    # Shops inside a metro station have no wall on the street.
+    metro = set(json.loads((CACHE / "metro_drop.json").read_text()))
+    shape[[r["id"] in metro for r in brows]] = shapely.Point()
     tree = shapely.STRtree(shape)
     line, width = streets(8)
     road = shapely.STRtree(line)

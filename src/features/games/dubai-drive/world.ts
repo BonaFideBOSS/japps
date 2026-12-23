@@ -52,6 +52,8 @@ import {
   skyMaterial,
 } from "./materials";
 import { hash } from "./mesh";
+import { buildMetro } from "./metro";
+import type { MetroMap } from "./metro/data";
 import { NearGround } from "./near-ground";
 import { outdoorGeometries } from "./outdoor";
 import { setPacker, toTexture } from "./pictures";
@@ -574,6 +576,7 @@ export class World {
     this.foliage.lighten();
     this.addHorizon();
     void this.loadSkyline();
+    void this.loadMetro();
     this.setTime("day");
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(canvas);
@@ -774,16 +777,17 @@ export class World {
   private unpack() {
     const data = this.arrived.shift();
     if (!data) {
-      // Quiet frames each add one hand-made landmark, the nearest first.
-      if (this.raising) {
+      // Quiet frames add hand-made landmarks, the nearest first, for as long
+      // as nobody would notice.
+      const start = performance.now();
+      while (this.raising && performance.now() - start < 3) {
         const { x, z } = this.controls.pose;
         const mark = raiseLandmark(this.landmarks, x, z);
         this.raising = mark !== null;
-        if (mark) {
-          mirrored(mark);
-          this.raised++;
-        }
-        if (mark) this.present(mark);
+        if (!mark) break;
+        mirrored(mark);
+        this.raised++;
+        this.present(mark);
       }
       return;
     }
@@ -816,6 +820,21 @@ export class World {
   }
 
   // ----- scenery that is always present -----
+
+  /** Lines, stations and footbridges of the metro join the landmarks. */
+  private async loadMetro() {
+    try {
+      const answer = await fetch(`${BASE}/metro.json`);
+      if (!answer.ok) throw new Error(answer.statusText);
+      const groups = buildMetro((await answer.json()) as MetroMap);
+      if (this.disposed) return;
+      this.landmarks.push(...groups);
+      this.scene.add(...groups);
+      this.raising = true;
+    } catch {
+      this.fail("Part of the map did not load. Check your connection.");
+    }
+  }
 
   private addHorizon() {
     const { nx, ny, x0, z0 } = this.index;
@@ -1088,7 +1107,8 @@ export class World {
     for (let k = 0; k < 4; k++)
       this.settleSkyline(`${bi * 2 + (k & 1)}_${bj * 2 + (k >> 1)}`, heights);
     for (const mark of this.landmarks) {
-      const { lift } = mark.userData;
+      const { lift, placed } = mark.userData;
+      if (placed) continue;
       const { x, z } = mark.position;
       const y = lift ? this.bareTerrain(x, z) : this.terrain(x, z);
       if (y !== null) mark.position.y = y + (lift ?? 0);
@@ -1559,6 +1579,11 @@ export class World {
     const low = pose.altitude < 45;
     const lanes = this.laneReach();
     const wanted: { score: number; run: () => void }[] = [];
+    // Some details are only made once somebody comes near them.
+    this.raising ||= this.landmarks.some(({ position: p, userData: u }) => {
+      if (!u.raise) return false;
+      return !u.within || Math.hypot(p.x - pose.x, p.z - pose.z) < u.within;
+    });
     let pending = this.raising ? 1 : 0;
     let ready = 0;
     for (const [key, kind] of this.blockKinds) {

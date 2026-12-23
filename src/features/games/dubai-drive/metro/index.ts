@@ -1,0 +1,116 @@
+// Turns metro.json into groups that the world raises one by one, the nearest
+// first. Everything stands at its measured height above the sea.
+
+import * as THREE from "three";
+import { footbridge } from "./bridge";
+import { type MetroMap, pieces, type Stretch } from "./data";
+import { pod } from "./entrance";
+import { expo } from "./expo";
+import { monorailStation } from "./monorail";
+import { station } from "./station";
+import { fittings, pier, portal, shield, trough } from "./viaduct";
+
+/** Metres within which each kind of thing is worth making. */
+const NEAR = { fittings: 1400, street: 4000, stations: 12000 };
+
+function waiting(
+  x: number,
+  z: number,
+  build: () => THREE.Group,
+  within?: number,
+) {
+  const group = new THREE.Group();
+  group.position.set(x, 0, z);
+  // World heights are measured, not taken from the terrain below.
+  group.userData.placed = true;
+  if (within) group.userData.within = within;
+  group.userData.raise = () => {
+    group.userData.raise = undefined;
+    const model = build();
+    group.position.y = model.position.y;
+    group.rotation.copy(model.rotation);
+    group.add(...model.children);
+  };
+  return group;
+}
+
+const middle = ({ points }: Stretch) => points[points.length >> 1];
+
+export function buildMetro(map: MetroMap): THREE.Group[] {
+  const groups: THREE.Group[] = [];
+  const spans: { x: number; z: number; piers: number[][] }[] = [];
+  for (const { p, twin } of map.lines) {
+    for (const piece of pieces(p, 1500)) {
+      const [x, z] = middle(piece);
+      const span = { x, z, piers: [] as number[][] };
+      spans.push(span);
+      groups.push(
+        waiting(x, z, () => {
+          const model = trough(piece, twin, x, z);
+          for (const q of span.piers) pier(model, q, x, z);
+          return model.build();
+        }),
+      );
+    }
+    if (twin === 2) continue;
+    for (const piece of pieces(p, 260)) {
+      const [x, z] = middle(piece);
+      groups.push(
+        waiting(
+          x,
+          z,
+          () => {
+            const model = fittings(piece, twin, x, z);
+            for (const q of map.piers)
+              if (Math.hypot(q[0] - x, q[1] - z) < 150) shield(model, q, x, z);
+            return model.fineOnly(560);
+          },
+          NEAR.fittings,
+        ),
+      );
+    }
+  }
+  for (const q of map.piers) {
+    let best = spans[0];
+    for (const s of spans)
+      if (
+        Math.hypot(s.x - q[0], s.z - q[1]) <
+        Math.hypot(best.x - q[0], best.z - q[1])
+      )
+        best = s;
+    best.piers.push(q);
+  }
+  for (const q of map.portals)
+    groups.push(waiting(q[0], q[1], () => portal(q)));
+  for (const site of map.stations) {
+    const [x, z, y] = site.at;
+    if (site.kind === "under") continue;
+    groups.push(
+      waiting(
+        x,
+        z,
+        () =>
+          site.kind === "expo"
+            ? expo(site)
+            : site.kind === "mono"
+              ? monorailStation(site)
+              : station(site),
+        NEAR.stations,
+      ),
+    );
+    if (site.tubes?.length) {
+      const [first] = site.tubes;
+      groups.push(
+        waiting(
+          first[0],
+          first[1],
+          () => footbridge(site.tubes ?? [], site.posts ?? [], y - 4.3),
+          NEAR.street,
+        ),
+      );
+    }
+  }
+  for (const q of map.pods)
+    groups.push(waiting(q[2], q[3], () => pod(q), NEAR.street));
+  return groups;
+}

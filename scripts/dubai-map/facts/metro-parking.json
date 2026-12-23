@@ -1,0 +1,21 @@
+{
+  "area": "Park and ride of the metro",
+  "buildings": [
+    {
+      "id": "c9d0e547",
+      "name": "Centrepoint park and ride",
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#cfcabf",
+      "source": "mapped as the multi-storey car park of the Red Line"
+    },
+    {
+      "id": "551a555f",
+      "name": "National Paints park and ride",
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#cfcabf",
+      "source": "mapped as the multi-storey car park of the former Jebel Ali station"
+    }
+  ]
+}

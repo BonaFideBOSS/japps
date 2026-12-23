@@ -20,6 +20,11 @@ const KIND = {
   leaf: 7,
   weave: 8,
   goods: 9,
+  shell: 10,
+  louvre: 11,
+  track: 12,
+  fins: 13,
+  chrome: 14,
 } as const;
 
 export interface Finish {
@@ -42,6 +47,8 @@ const plain =
 /** Matt paint, plaster or concrete; `glow` floods it with light at night. */
 export const paint = plain("paint");
 export const metal = plain("metal");
+/** Polished steel that shows the city around it. */
+export const chrome = plain("chrome");
 /** Stretched fabric: lets a little light through and shines at night. */
 export const fabric = plain("fabric");
 /** Light fittings and signs. */
@@ -86,6 +93,27 @@ export const goods = (
     h,
     mixed,
   );
+
+/**
+ * Metal panels of w by h metres on a curved roof; `slits` is the share of them
+ * that are narrow windows.
+ */
+export const panels = (
+  hex: string,
+  w: number,
+  h: number,
+  slits = 0,
+  glow = 0.4,
+) => sized(plain("shell")(hex, glow), w, h, slits);
+/** Aluminium slats h metres apart in lengths of w, some of them dark. */
+export const louvres = (hex: string, w: number, h: number, dark = 0) =>
+  sized({ ...plain("louvre")(hex), tint: [...rgb("#33383d"), 0] }, w, h, dark);
+/** Concrete track bed; `apart` metres between the middle and each track. */
+export const trackBed = (hex: string, apart: number) =>
+  sized(plain("track")(hex), apart, 1);
+/** Dark glass behind white fins h metres apart, with posts every w metres. */
+export const finned = (fin: string, glass: string, w: number, h: number) =>
+  sized({ ...plain("fins")(fin), tint: [...rgb(glass), 0] }, w, h);
 
 /**
  * Windows between slabs and piers. `pane` and `storey` are metres, `band` and
@@ -251,6 +279,57 @@ if (kind == 0.) {
   gGlow += base * vTint.a * (.3 * uDay + 1.15 * uNight);
   gGlow += .16 * cityMirror(reflect(V, N), vWorldP) * step(mixed, .3) * mix(1., .4, uNight);
   gRough = .4;
+} else if (kind == 10.) {
+  vec2 size = vGrid.xy * 12.75, q = vAt / size, cell = floor(q), f = fract(q), aa = fw / size;
+  float near = 1. - smoothstep(.15, .7, max(aa.x, aa.y));
+  float h1 = hash12(cell + 7.), h2 = hash12(cell * 1.7 + 3.);
+  base *= 1. + (h1 - .5) * .26 * near + .16 * (g1.r - .5);
+  base *= 1. - .4 * max(stripe(q.x, .025, aa.x), stripe(q.y, .05, aa.y));
+  // Slits come in loose groups that follow the panels.
+  float open = step(h2, vGrid.z * 2. * smoothstep(.3, .7, noise4(cell * .11).g));
+  open *= mix(.45, stripe(f.y - .5, .5, aa.y) * stripe(f.x - .5, .86, aa.x), near);
+  base = mix(base, vec3(.018, .026, .034), open);
+  gRough = mix(.4, .2, open); gMetal = mix(.55, 0., open);
+  gGlow += base * cityMirror(reflect(V, N), vWorldP) * .5 * (1. - open);
+  gGlow += base * vTint.a * flood * (1. - open) + open * vec3(1., .74, .42) * uNight * .55 * (.5 + h1);
+} else if (kind == 11.) {
+  vec2 size = vGrid.xy * 12.75; float row = floor(vAt.y / size.y);
+  float x = vAt.x / size.x + hash12(vec2(row, 5.)), aa = fw.y / size.y, near = 1. - smoothstep(.2, .7, aa);
+  float h1 = hash12(vec2(floor(x), row) + 2.);
+  base = mix(base * (.9 + .24 * (h1 - .5) * near + .1 * (g1.r - .5)), tint, step(h1, vGrid.z));
+  float up = fract(vAt.y / size.y);
+  base *= mix(.8, mix(.3, 1.08, smoothstep(.1, .1 + max(aa, .12), up)), near);
+  base *= 1. - .3 * stripe(x, .02, fw.x / size.x);
+  gRough = .5; gMetal = .3;
+  gGlow += base * cityMirror(reflect(V, N), vWorldP) * .25;
+} else if (kind == 12.) {
+  float apart = vGrid.x * 12.75, side = abs(abs(vAt.x) - apart), near = 1. - smoothstep(.1, .5, px);
+  // Two plinths carry the rails of each track; clips sit every 70 cm.
+  float plinth = smoothstep(.34 + fw.x, .34, abs(side - .7175));
+  float clip = stripe(vAt.y / .7, .3, fw.y / .7) * smoothstep(.2 + fw.x, .2, abs(side - .7175));
+  float rail = smoothstep(.045 + fw.x, .045, abs(side - .7175)) * mix(.12 / max(fw.x * 2., .12), 1., near);
+  base *= (.8 + .25 * g2.r) * (.86 + .14 * g1.r);
+  base = mix(base * .72, base * 1.02, plinth);
+  base = mix(base, vec3(.05, .042, .038), clip * .8 * near);
+  base = mix(base, vec3(.2, .15, .12), rail * .7);
+} else if (kind == 13.) {
+  vec2 size = vGrid.xy * 12.75, aa = fw / size;
+  float fin = stripe(vAt.y / size.y, .13, aa.y), post = stripe(vAt.x / size.x, .035, aa.x);
+  float solid = max(fin, post * .3), h1 = hash12(floor(vAt / size) + 11.);
+  float fr = .1 + .9 * pow(1. + clamp(dot(V, N), -1., 0.), 5.);
+  vec3 pane = tint * (.7 + .5 * h1);
+  gGlow += (1. - solid) * fr * cityMirror(reflect(V, N), vWorldP);
+  gGlow += (1. - solid) * uNight * vec3(1., .8, .54) * (.16 + .22 * h1);
+  base = mix(pane, base * (.9 + .1 * g1.r), solid);
+  gRough = mix(.25, .5, solid);
+} else if (kind == 14.) {
+  float fr = .82 + .18 * pow(1. + clamp(dot(V, N), -1., 0.), 5.);
+  vec3 R = reflect(V, N);
+  gGlow += base * fr * cityMirror(R, vWorldP) + uSunColor * pow(max(dot(R, uSun), 0.), 900.) * 12. * (1. - uNight);
+  // What lies below is paving in the shade of the thing itself.
+  gGlow += base * vec3(.2, .18, .15) * smoothstep(0., -.5, R.y) * uDay;
+  base *= .06;
+  gRough = .2;
 } else {
   // Leaves: clumps, twigs and the light between them.
   vec2 q = vWorldP.xz + vWorldP.y * vec2(.62, -.41);
@@ -408,6 +487,82 @@ export class Model {
     });
   }
 
+  /** Thin upright bar for railings: two crossed strips. */
+  blade([x, y, z]: Vec, w: number, h: number, turn: number, finish: Finish) {
+    const [c, s] = [(Math.cos(turn) * w) / 2, (-Math.sin(turn) * w) / 2];
+    const position: number[] = [];
+    const normal: number[] = [];
+    for (const [a, b] of [
+      [c, s],
+      [-s, c],
+    ])
+      for (const [i, j] of [
+        [-1, 0],
+        [1, 0],
+        [1, 1],
+        [-1, 1],
+      ]) {
+        position.push(x + a * i, y + h * j, z + b * i);
+        normal.push((-b / w) * 2, 0, (a / w) * 2);
+      }
+    return this.push({
+      position,
+      normal,
+      at: new Float32Array(16),
+      index: [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7],
+      finish,
+    });
+  }
+
+  /**
+   * A profile drawn along a path. Its points are metres to the right of the
+   * path and above it, listed so that the surface lies on their right: along
+   * the bottom towards the right, up, and back over the top.
+   */
+  run(
+    path: Vec[],
+    profile: Point[],
+    finish: Finish,
+    /** Points before and after the path, where it goes on elsewhere. */
+    [lead, tail]: (Vec | undefined)[] = [],
+  ) {
+    const right = path.map((_, i): Point => {
+      const [a, b, c] = [path[i - 1] ?? lead, path[i], path[i + 1] ?? tail];
+      const n = (p: Vec, q: Vec): Point => {
+        const l = Math.hypot(q[0] - p[0], q[2] - p[2]) || 1;
+        return [(p[2] - q[2]) / l, (q[0] - p[0]) / l];
+      };
+      const before = a ? n(a, b) : n(b, c);
+      const after = c ? n(b, c) : before;
+      const k =
+        1 / Math.max(1 + before[0] * after[0] + before[1] * after[1], 0.6);
+      return [(before[0] + after[0]) * k, (before[1] + after[1]) * k];
+    });
+    const position: number[] = [];
+    const normal: number[] = [];
+    const at: number[] = [];
+    const index: number[] = [];
+    let along = 0;
+    path.forEach(([x, y, z], i) => {
+      if (i) along += Math.hypot(x - path[i - 1][0], z - path[i - 1][2]);
+      const [rx, rz] = right[i];
+      for (let k = 1; k < profile.length; k++) {
+        const [p, q] = [profile[k - 1], profile[k]];
+        const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+        const [side, up] = [(q[1] - p[1]) / l, (p[0] - q[0]) / l];
+        const v = position.length / 3;
+        for (const [u, h] of [p, q]) {
+          position.push(x + rx * u, y + h, z + rz * u);
+          normal.push(rx * side, up, rz * side);
+          at.push(...(Math.abs(up) > 0.7 ? [u, along] : [along, h]));
+        }
+        const back = (profile.length - 1) * 2;
+        if (i) index.push(v - back, v, v + 1, v - back, v + 1, v - back + 1);
+      }
+    });
+    return this.push({ position, normal, at, index, finish });
+  }
+
   /** Walls through a stack of rings with equal corner counts, and a lid. */
   tower(storeys: Storey[], wall: Finish, lid: Finish | null) {
     const position: number[] = [];
@@ -508,6 +663,13 @@ export class Model {
       piece.normal = n;
     }
     return this;
+  }
+
+  /** Everything in one mesh that shows up to `reach` metres. */
+  fineOnly(reach: number) {
+    const group = new THREE.Group();
+    group.add(fading(bake([...this.far, ...this.close]), reach));
+    return group;
   }
 
   build() {

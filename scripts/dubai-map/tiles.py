@@ -60,6 +60,8 @@ SKIP |= {"6a5d01f6", "0cdaf599", "545334c9", "cb81398e", "81aeb4de", "49c58592",
          "dbbf016e", "da124449"}
 # Pier 7, Dubai Marina Mall and the two blocks of the JW Marriott beside it, see landmarks/marina-mall.ts and jw-marriott.ts.
 SKIP |= {"e82cff37", "7e2278bc", "5ae7731f", "1b311487"}
+# Metro stations, their footbridges' towers and entrances come from metro.py instead.
+METRO = set(json.loads((CACHE / "metro_drop.json").read_text()))
 # Houses on the lanes of the Gold Souk (first two) and of Al Seef: a garden wall round them would block the shops.
 OPEN_PLOT = {"e0866902", "16c01032", "c6400805", "3c420999", "d18d59ae"}
 ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
@@ -151,7 +153,7 @@ prow, pg = load("building_part", ["names", "height", "min_height", "num_floors",
                                   "facade_material", "building_id", "is_underground", "geometry"])
 part_of = collections.defaultdict(list)
 # Parts of a neighbour that stand where a hand-made model does would show through it.
-modelled = shapely.union_all(g[[r["id"][:8] in SKIP for r in rows]])
+modelled = shapely.union_all(g[[r["id"][:8] in SKIP or r["id"] in METRO for r in rows]])
 shapely.prepare(modelled)
 hidden = {k for k in np.flatnonzero(shapely.intersects(modelled, pg))
           if prow[k]["building_id"][:8] not in SKIP and shapely.area(shapely.intersection(modelled, pg[k])) > 0.7 * pg[k].area}
@@ -239,7 +241,7 @@ for k, r in enumerate(rows):
         footprints[r["id"][:8]] = [[round(x, 1), round(-y, 1)] for x, y in shapely.get_coordinates(shapely.simplify(g[k], 0.5))]
         continue
     known = facts.LOOK.get(r["id"][:8], {})
-    if known.get("remove") or (k in doubled and not known):
+    if known.get("remove") or r["id"] in METRO or (k in doubled and not known):
         stat["removed"] += 1
         continue
     r["kind"] = held.get(r["id"][:8], {}).get("kind", "")
@@ -331,11 +333,13 @@ irow, ig = load("infrastructure", ["class", "subtype", "names", "height", "geome
 icls = np.array([r["class"] or "" for r in irow])
 itype = shapely.get_type_id(ig)
 poly = (itype == 3) | (itype == 6)
-btree = shapely.STRtree(g)
+# Plants keep clear of buildings and of the metro's halls and towers.
+btree = shapely.STRtree(np.concatenate([g, shapely.from_wkt(json.loads((CACHE / "metro_bodies.json").read_text()))]))
 for want, st, dh in (("storage_tank", 9, 12), ("silo", 9, 18), ("pier", 7, 1.2), ("breakwater", 8, 1.8),
                      ("quay", 7, 1.6), ("water_tower", 9, 30), ("platform", 7, 1.0)):
     for k in np.flatnonzero((icls == want) & poly):
-        if st == 9 and len(btree.query(ig[k].centroid, predicate="within")):
+        under = btree.query(ig[k].centroid, predicate="within")
+        if st == 9 and len(under) or want == "platform" and shapely.area(ig[k]) > 600 and (under >= len(g)).any():
             continue
         B.append((ig[k], 0, irow[k]["height"] or dh, st, PALETTE[st][0], facts.PLAIN))
 for k in np.flatnonzero((np.isin(icls, ["storage_tank", "silo", "water_tower"])) & (itype == 0)):
@@ -453,7 +457,7 @@ for r2, g2 in [*aland, (irow, ig)]:
         elif r["class"] in ("runway", "taxiway") and y == 1:
             apoly.append(q.buffer(28 if r["class"] == "runway" else 11, cap_style="flat"))
             akind.append(17 if r["class"] == "runway" else 12)
-GROUNDS = [v for f in ("deck_grounds.json", "quays.json") for v in json.loads((CACHE / f).read_text())]
+GROUNDS = [v for f in ("deck_grounds.json", "quays.json", "metro_grounds.json") for v in json.loads((CACHE / f).read_text())]
 for kd, q in GROUNDS:
     if kd < 0:  # lines, see below
         continue
@@ -635,14 +639,16 @@ for r, q in zip(prw, plc):
 places = len(search)
 for r, q in zip(rows, shapely.centroid(g)):
     n = english(r["names"])
-    if n:
+    if n and r["id"] not in METRO:
         search.append((n, q.x, q.y, 9, 1.0))
 for r, q in zip(irow, ig):
     n = english(r["names"])
-    if n and r["class"] in ("pier", "bus_stop", "subway_station", "railway_station", "airport", "international_airport",
+    if n and r["class"] in ("pier", "bus_stop", "railway_station", "airport", "international_airport",
                             "bridge", "ferry_terminal", "artwork", "viewpoint", "bus_station", "viaduct", "fountain"):
         c = q.centroid
         search.append((n, c.x, c.y, 7 if "st" in r["class"] else 8, 0.95))
+for v in {v["name"]: v for v in json.loads((PUBLIC / "metro.json").read_text())["stations"]}.values():
+    search.append((v["name"] + " Metro Station", v["at"][0], -v["at"][1], 7, 1.0))
 seen, uniq = set(), []
 for s in sorted(search, key=lambda s: -s[4]):
     key = (s[0].lower(), round(s[1] / 60), round(s[2] / 60))
