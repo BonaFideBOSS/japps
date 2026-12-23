@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { DECK, decks } from "../decks";
-import { casts } from "../layers";
+import { casts, extent } from "../layers";
 import { addressDowntown } from "./address-downtown";
 import { alWaslDome } from "./al-wasl";
 import { arena } from "./arena";
@@ -122,12 +122,8 @@ export function buildLandmarks(
 function shade(group: THREE.Group) {
   group.traverse((o) => {
     if (o instanceof THREE.Mesh && !o.userData.ghost) {
-      o.geometry.computeBoundingSphere();
       const detail = o.parent instanceof THREE.LOD;
-      casts(
-        o,
-        !detail && o.geometry.boundingSphere.radius > 9 ? "large" : "small",
-      );
+      casts(o, !detail && extent(o).radius > 9 ? "large" : "small");
       o.receiveShadow = true;
     }
   });
@@ -160,3 +156,4 @@ export function setLandmarkNight(groups: THREE.Group[], night: number) {
       }
     });
 }
+export { refade } from "../layers";

@@ -115,6 +115,11 @@ export class LampLight {
     shared.uLamps.value = this.target.texture;
   }
 
+  adapt(quality: Quality) {
+    this.target.setSize(quality.lamps, quality.lamps);
+    this.known = "";
+  }
+
   /** `state` names what is lit; the map is drawn again when it changes. */
   update(scene: THREE.Scene, x: number, z: number, on: boolean, state: string) {
     const box = shared.uLampBox.value;

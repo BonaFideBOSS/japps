@@ -30,6 +30,15 @@ const labels: Record<number, string> = {
 
 export const kindLabel = (kind: number) => labels[kind] ?? "Place";
 
+const STATION =
+  /^[^,]*\b(metro|tram|bus|monorail|railway) (station|terminal)\b|\bairport\b/i;
+/**
+ * Whether a name floats over the city: buildings and stations do. The map data
+ * files many offices under transport as well; those are only found by search.
+ */
+export const floats = (kind: number, name: string) =>
+  kind === 9 || (kind === 7 && !name.includes(",") && STATION.test(name));
+
 /** Letters only, without accents, so "Zaabeel" finds "Za'abeel". */
 export function fold(text: string) {
   return text

@@ -2,7 +2,7 @@
 // so all boards of a market are a single draw call.
 
 import * as THREE from "three";
-import { thrift } from "../layers";
+import { fading } from "../layers";
 import type { Vec } from "./coat";
 import { mergeGeometries } from "./kit";
 
@@ -114,8 +114,5 @@ export function boardMesh(boards: Board[]) {
     ),
     signMaterial(),
   );
-  const lod = new THREE.LOD();
-  lod.addLevel(mesh, 0);
-  lod.addLevel(new THREE.Object3D(), 350 * thrift.reach);
-  return lod;
+  return fading(mesh, 350);
 }

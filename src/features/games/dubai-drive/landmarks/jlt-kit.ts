@@ -2,7 +2,7 @@
 // modelled as seen from its front: x to the right, y up, z towards the viewer.
 
 import * as THREE from "three";
-import { thrift } from "../layers";
+import { fading } from "../layers";
 import { type Finish, facade, lamp, type Model, metal, type Vec } from "./coat";
 import { lettering } from "./dubai-mall";
 import { mergeGeometries, type Point } from "./kit";
@@ -274,10 +274,7 @@ export function name(
       return g.rotateY(turn).translate(...at);
     }),
   );
-  const lod = new THREE.LOD();
-  lod.addLevel(new THREE.Mesh(words, mesh.material), 0);
-  lod.addLevel(new THREE.Object3D(), reach * thrift.reach);
-  return lod;
+  return fading(new THREE.Mesh(words, mesh.material), reach);
 }
 
 /**

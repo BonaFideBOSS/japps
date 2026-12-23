@@ -17,10 +17,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { BLOCK, type MapIndex, toLatLon, toWorld } from "./grid";
 import { landmarks, type Pose, parseView, viewOf } from "./places";
-import { type Choice, saveChoice, savedChoice } from "./quality";
+import { type Choice, saveChoice, savedChoice, shareHere } from "./quality";
 import {
   kindLabel,
   loadSearch,
@@ -46,7 +47,14 @@ export function DubaiDrive() {
   const [time, setTime] = useState<TimeOfDay>("day");
   const [labels, setLabels] = useState(true);
   /** Null until the saved setting has been read in the browser. */
-  const [graphics, setGraphics] = useState<Choice | null>(null);
+  const [graphics, setGraphics] = useState<{
+    choice: Choice;
+    /** What suits this device. */
+    auto: number;
+  } | null>(null);
+  /** Counts worlds: a very different quality needs one made anew. */
+  const [round, setRound] = useState(0);
+  const chosen = useRef<{ share: number; strict: boolean }>(null);
   const [report, setReport] = useState<string | null>(null);
   const lastPose = useRef<Pose | null>(null);
   const wanted = useRef<{ time: TimeOfDay; labels: boolean; pose?: Pose }>({
@@ -54,15 +62,44 @@ export function DubaiDrive() {
     labels: true,
   });
 
-  useEffect(() => setGraphics(savedChoice()), []);
+  useEffect(() => {
+    const [choice, auto] = [savedChoice(), shareHere()];
+    chosen.current = {
+      share: choice === "auto" ? auto : choice,
+      strict: choice !== "auto",
+    };
+    setGraphics({ choice, auto });
+    setRound(1);
+  }, []);
+
+  function setQuality(choice: Choice) {
+    if (!graphics) return;
+    const next = {
+      share: choice === "auto" ? graphics.auto : choice,
+      strict: choice !== "auto",
+    };
+    chosen.current = next;
+    saveChoice(choice);
+    setGraphics({ ...graphics, choice });
+    if (world.current?.setQuality(next.share, next.strict) === false) {
+      setReady(false);
+      setRound((n) => n + 1);
+    }
+  }
 
   useEffect(() => {
-    if (!graphics) return;
+    if (!round || !chosen.current) return;
     let live = true;
     const stop = new AbortController();
     let saved = "";
     const racing = location.hash === "#bench";
-    async function start(choice: Choice) {
+    async function start({
+      share,
+      strict,
+    }: {
+      share: number;
+      strict: boolean;
+    }) {
       const [{ World }, response] = await Promise.all([
         import("./world"),
         fetch("/dubai/map.json", { signal: stop.signal }),
@@ -99,7 +136,8 @@ export function DubaiDrive() {
             history.replaceState(history.state, "", view);
           saved = view;
         },
-        choice === "auto" ? undefined : choice,
+        share,
+        strict,
         racing,
       );
       if (!live) {
@@ -108,10 +146,18 @@ export function DubaiDrive() {
       }
       world.current = created;
       // Choices made while the city was still being prepared.
-      const { time, labels, pose: chosen } = wanted.current;
+      const { time, labels, pose: place } = wanted.current;
       if (time !== "day") created.setTime(time);
       created.setLabels(labels);
-      if (chosen) created.controls.goTo(chosen, true);
+      if (place) created.controls.goTo(place, true);
+      // The slider may have moved meanwhile, too.
+      const now = chosen.current;
+      if (
+        now &&
+        now.share !== share &&
+        !created.setQuality(now.share, now.strict)
+      )
+        setRound((n) => n + 1);
       wanted.current.pose = undefined;
       if (racing) {
         canvas.current?.scrollIntoView({ block: "center" });
@@ -124,12 +170,12 @@ export function DubaiDrive() {
           setReport(
             benchReport(
               results,
-              `Dubai Drive test, ${created.quality.level} graphics, ${width} x ${height} at ${devicePixelRatio}`,
+              `Dubai Drive test, quality ${Math.round(created.quality.share * 100)} %${strict ? "" : " (auto)"}, ${width} x ${height} at ${devicePixelRatio}`,
             ),
           );
       }
     }
-    start(graphics).catch((reason: unknown) => {
+    start(chosen.current).catch((reason: unknown) => {
       if (!live) return;
       setError(
         reason instanceof Error && /webgl/i.test(reason.message)
@@ -143,7 +189,7 @@ export function DubaiDrive() {
       world.current?.dispose();
       world.current = null;
     };
-  }, [graphics]);
+  }, [round]);
 
   function flyTo(pose: Pose) {
     wanted.current.pose = pose;
@@ -213,28 +259,11 @@ export function DubaiDrive() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="game-setting">
-              <label htmlFor="dubai-graphics">Graphics</label>
-              <Select
-                value={graphics ?? "auto"}
-                onValueChange={(value) => {
-                  saveChoice(value as Choice);
-                  setReady(false);
-                  setGraphics(value as Choice);
-                }}
-              >
-                <SelectTrigger id="dubai-graphics">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="auto">Auto</SelectItem>
-                  <SelectItem value="low">Low</SelectItem>
-                  <SelectItem value="medium">Medium</SelectItem>
-                  <SelectItem value="high">High</SelectItem>
-                  <SelectItem value="ultra">Ultra</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+            <QualitySlider
+              choice={graphics?.choice ?? "auto"}
+              auto={graphics?.auto ?? 0.5}
+              onChange={setQuality}
+            />
             <div className="dubai-toggle">
               <label htmlFor="dubai-labels">Place names</label>
               <Switch
@@ -290,16 +319,16 @@ export function DubaiDrive() {
       >
         <div className="play-area dubai-play-area">
           <div className="dubai-surface">
-            {/* A canvas keeps its first settings, so each level gets its own. */}
+            {/* A canvas keeps its first settings, so each world gets its own. */}
             <canvas
-              key={`view-${graphics}`}
+              key={`view-${round}`}
               ref={canvas}
               tabIndex={0}
               className="dubai-canvas"
               aria-label="3D map of Dubai. Use WASD or arrow keys to fly, E and Q to change height, and drag to look around."
             />
             <canvas
-              key={`names-${graphics}`}
+              key={`names-${round}`}
               ref={overlay}
               className="dubai-labels"
             />
@@ -358,6 +387,52 @@ export function DubaiDrive() {
         , Overture Maps, Microsoft and modified Copernicus Sentinel data 2026.
       </p>
     </>
+  );
+}
+
+/** From the smoothest to the most detailed picture, or as suits the device. */
+function QualitySlider({
+  choice,
+  auto,
+  onChange,
+}: {
+  choice: Choice;
+  auto: number;
+  onChange: (choice: Choice) => void;
+}) {
+  const set = Math.round((choice === "auto" ? auto : choice) * 100);
+  /** Where the thumb is while it is being dragged. */
+  const [held, setHeld] = useState<number | null>(null);
+  const value = held ?? set;
+  return (
+    <div className="dubai-quality">
+      <div>
+        <span id="dubai-quality">Graphics</span>
+        <Button
+          size="xs"
+          variant={choice === "auto" ? "default" : "outline"}
+          aria-pressed={choice === "auto"}
+          onClick={() => onChange("auto")}
+        >
+          Auto
+        </Button>
+      </div>
+      <Slider
+        aria-labelledby="dubai-quality"
+        aria-valuetext={`${value} percent quality${choice === "auto" && held === null ? ", automatic" : ""}`}
+        value={[value]}
+        step={5}
+        onValueChange={([next]) => setHeld(next)}
+        onValueCommit={([next]) => {
+          setHeld(null);
+          onChange(next / 100);
+        }}
+      />
+      <div aria-hidden="true">
+        <small>Performance</small>
+        <small>Quality</small>
+      </div>
+    </div>
   );
 }
 

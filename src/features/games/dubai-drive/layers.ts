@@ -1,6 +1,6 @@
 // Which pictures of the city an object appears in. Layer 0 is the view itself;
 // the others are small extra pictures that should stay cheap to draw.
-import type * as THREE from "three";
+import * as THREE from "three";
 
 /** Seen upside down in still water, see still-water.ts. */
 export const MIRRORED = 1;
@@ -27,9 +27,44 @@ const roles = {
   leaves: [CLOSE],
 };
 
+/**
+ * How large a mesh is, in its own coordinates. Things drawn many times over
+ * count as a whole: a fountain is 275 m wide, however thin its jets are.
+ */
+export function extent(mesh: THREE.Mesh): THREE.Sphere {
+  if (mesh instanceof THREE.InstancedMesh) {
+    if (!mesh.boundingSphere) mesh.computeBoundingSphere();
+    return mesh.boundingSphere as THREE.Sphere;
+  }
+  const { geometry } = mesh;
+  // Shapes that place themselves bring their own size.
+  if (!geometry.boundingSphere) geometry.computeBoundingSphere();
+  return geometry.boundingSphere as THREE.Sphere;
+}
+
+/** Details meant to be seen from afar gain little from showing even further. */
+const shownTo = (reach: number) =>
+  reach * Math.min(thrift.reach, 1 + 300 / reach);
+
+/** Shows an object up to `reach` metres, more or less with the quality. */
+export function fading(object: THREE.Object3D, reach: number) {
+  const lod = new THREE.LOD();
+  lod.userData.reach = reach;
+  lod.addLevel(object, 0);
+  lod.addLevel(new THREE.Object3D(), shownTo(reach));
+  return lod;
+}
+/** Applies a new quality to everything made by `fading`. */
+export function refade(root: THREE.Object3D) {
+  root.traverse((o) => {
+    if (o instanceof THREE.LOD && o.userData.reach)
+      o.levels[1].distance = shownTo(o.userData.reach);
+  });
+}
+
 /** How much each device shows of small things, set with the world. */
 export const thrift = {
-  /** Share of the distance at which fine parts disappear. */
+  /** Multiplies the distance at which fine parts disappear. */
   reach: 1,
   tinyShadows: true,
 };

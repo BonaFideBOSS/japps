@@ -35,6 +35,8 @@ export interface Foliage {
   farMaterial: THREE.MeshStandardMaterial;
   /** Draws the stand-ins into the shadow maps. */
   shadowMaterial: THREE.MeshDepthMaterial;
+  /** Triangles of one plant with all its leaves. */
+  weight: Record<Plant, number>;
   /** Swaps the leaf atlas for a packed copy once the workers made one. */
   lighten: () => void;
   dispose: () => void;
@@ -869,16 +871,40 @@ export const setPlantTime = (seconds: number) => {
   time.value = seconds;
 };
 
-/** Sides from which every plant is photographed, and one from above. */
+/** Share of the plants that is drawn; the rest is thinned out evenly. */
+export const plantShare = { value: 1 };
+
+/**
+ * Two numbers from 0 to 1 that belong to the place where a plant stands: its
+ * tone, and its turn to be left out. Exact in the shader and in the page.
+ */
+const placeGlsl = /* glsl */ `
+vec2 ownOf(vec2 root) {
+  vec2 cell = mod(floor(root * 2.), 1024.);
+  return fract(vec2(dot(cell, vec2(.61803399, .75487767)), dot(cell, vec2(.56984029, .32471796))));
+}`;
+export function isThinned(x: number, z: number) {
+  const cell = (v: number) => ((Math.floor(v * 2) % 1024) + 1024) % 1024;
+  return (cell(x) * 0.56984029 + cell(z) * 0.32471796) % 1 > plantShare.value;
+}
+
+/**
+ * Every plant is photographed from eight sides, level and again from an angle
+ * above, and once from straight above.
+ */
 const SIDES = 8;
-const VIEWS = SIDES + 1;
+const TILT = (35 * Math.PI) / 180;
+const VIEWS = SIDES * 2 + 1;
+/** Half the height of a photograph taken from an angle. */
+const tilted = (half: number, height: number) =>
+  (height / 2) * Math.cos(TILT) + half * Math.sin(TILT);
 
 const nearVertex = {
-  head: "varying float vTone, vThere; varying vec3 vPetal; uniform float uLeafRange, uWind, uSway;",
+  head: `varying float vTone, vThere; varying vec3 vPetal; uniform float uLeafRange, uWind, uSway;${placeGlsl}`,
   main: `vTone = .5; vPetal = vec3(1.); vThere = 1.;
 #ifdef USE_INSTANCING
 vec3 root = (modelMatrix * instanceMatrix[3]).xyz;
-vTone = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453);
+vTone = ownOf(root.xz).x;
 #ifdef EDGING
 // Beds change colour every few dozen metres, as the gardeners plant them.
 {
@@ -900,11 +926,11 @@ transformed.x += gust * .006 * reach * sin(uSway * 3.1 + position.y * 3. + posit
 
 /**
  * One quad per plant. It turns towards the viewer and shows the two nearest
- * of its photographs; from high above it lies flat and shows the one from there.
+ * of its photographs, level or tilted; from high above it lies flat.
  */
 const farVertex = {
   head: `varying vec4 vViews; varying float vNext; varying vec4 vSlot; uniform vec3 uFrames[${PLANTS.length}];
-varying float vTone, vThere; varying vec2 vTurn; varying vec3 vPetal; uniform float uLeafRange;
+varying float vTone, vThere; varying vec2 vTurn; varying vec3 vPetal; uniform float uLeafRange, uPlantShare;${placeGlsl}
 #ifdef SHADOW
 uniform vec3 uLight;
 #endif`,
@@ -914,8 +940,8 @@ float slot = instanceColor.r;
 #else
 float slot = 0.;
 #endif
-vTone = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453);
 vec3 root = (modelMatrix * instanceMatrix[3]).xyz;
+vec2 own_ = ownOf(root.xz); vTone = own_.x;
 {
   vec3 f = uFrames[int(slot + .5)];
   // Sine and cosine of the plant's own turn, and its size.
@@ -934,20 +960,26 @@ vec3 root = (modelMatrix * instanceMatrix[3]).xyz;
   float first = floor(turn);
   vNext = turn - first;
   vec2 p = position.xy;
-  float above = step(1.45, to.y / max(flat_, 1e-3));
+  // Slope of the view: 18 and 62 degrees part level, tilted and from above.
+  float slope = to.y / max(flat_, 1e-3), above = step(1.88, slope), tilt = step(.325, slope) * (1. - above);
   vec2 right = vec2(way.y, -way.x);
-  vec3 up = vec3(0., 1., 0.);
   if (above > .5) {
     transformed = vec3(axis.x * p.x * f.x + axis.y * (p.y * 2. - 1.) * f.x, f.z + f.y * .62, axis.y * p.x * f.x - axis.x * (p.y * 2. - 1.) * f.x) * size_;
-    vViews = vec4(${SIDES}., ${SIDES}., 0., 0.); vNext = 0.;
-  } else transformed = vec3(right.x * p.x * f.x, f.z + p.y * f.y, right.y * p.x * f.x) * size_;
-  if (above < .5) vViews = vec4(first, mod(first + 1., ${SIDES}.), 0., 0.);
+    vViews = vec4(${SIDES * 2}., ${SIDES * 2}., 0., 0.); vNext = 0.;
+  } else {
+    float half_ = mix(f.y * .5, f.y * ${(Math.cos(TILT) / 2).toFixed(5)} + f.x * ${Math.sin(TILT).toFixed(5)}, tilt);
+    float rise = (p.y * 2. - 1.) * half_, lean = -rise * tilt * ${Math.sin(TILT).toFixed(5)};
+    rise *= mix(1., ${Math.cos(TILT).toFixed(5)}, tilt);
+    transformed = vec3(right.x * p.x * f.x + way.x * lean, f.z + f.y * .5 + rise, right.y * p.x * f.x + way.y * lean) * size_;
+    vViews = vec4(first, mod(first + 1., ${SIDES}.), 0., 0.) + tilt * ${SIDES}.;
+  }
   vSlot = vec4(uv, slot, above);
   vTurn = axis;
 #ifndef SHADOW
   vThere = clamp((length(root - cameraPosition) - uLeafRange * .84) / (uLeafRange * .08), 0., 1.);
   if (vThere <= 0.) transformed *= 0.;
 #endif
+  if (own_.y > uPlantShare) transformed *= 0.;
 }`,
   /** The quad is already turned and scaled: only the plant's place is left. */
   place: "transformed + instanceMatrix[3].xyz",
@@ -1008,6 +1040,7 @@ function material(
   return patch(base, key, {
     uniforms: {
       uLeafRange: leafRange,
+      uPlantShare: plantShare,
       uWind: wind,
       uSway: time,
       uFrames: { value: frames.map(([, ...f]) => new THREE.Vector3(...f)) },
@@ -1103,23 +1136,30 @@ void main() { vec4 t = texture2D(map, vUv); if (t.a < .3) discard; gl_FragColor 
     frames.forEach(([plant, half, height, base], i) => {
       mesh.geometry = near[plant];
       for (let view = 0; view < VIEWS; view++) {
-        const above = view === SIDES;
+        const above = view === SIDES * 2;
+        const tilt = view < SIDES || above ? 0 : TILT;
         const a = (view / SIDES) * Math.PI * 2;
         const mid = base + height / 2;
         camera.left = -half;
         camera.right = half;
-        camera.top = above ? half : height / 2;
-        camera.bottom = above ? -half : -height / 2;
+        camera.top = above ? half : tilt ? tilted(half, height) : height / 2;
+        camera.bottom = -camera.top;
         camera.near = 0.1;
         camera.far = 60;
         if (above) camera.position.set(0, 30, 0);
-        else camera.position.set(Math.sin(a) * 30, mid, Math.cos(a) * 30);
+        else {
+          const out = 30 * Math.cos(tilt);
+          camera.position.set(
+            Math.sin(a) * out,
+            mid + 30 * Math.sin(tilt),
+            Math.cos(a) * out,
+          );
+        }
         camera.up.set(0, above ? 0 : 1, above ? -1 : 0);
         camera.lookAt(0, above ? 0 : mid, 0);
         camera.updateProjectionMatrix();
         picture.viewport.set(view * size, i * size, size, size);
-        picture.texture.generateMipmaps =
-          view === SIDES && i === frames.length - 1;
+        picture.texture.generateMipmaps = above && i === frames.length - 1;
         renderer.setRenderTarget(picture);
         renderer.render(scene, camera);
       }
@@ -1168,6 +1208,7 @@ export function buildFoliage(
       value: frames.map(([, ...f]) => new THREE.Vector3(...f)),
     };
     shader.uniforms.uLeafRange = leafRange;
+    shader.uniforms.uPlantShare = plantShare;
     shader.uniforms.uLight = shared.uLight;
     shader.uniforms.uPhotos = { value: photos.texture };
     shader.vertexShader = shader.vertexShader
@@ -1194,8 +1235,15 @@ gl_Position = projectionMatrix * mvPosition;`,
         "if (texture2D(uPhotos, frameAt(vViews.x)).a < .36) discard;",
       );
   };
+  const weight = Object.fromEntries(
+    Object.entries(near).map(([plant, g]) => [
+      plant,
+      (g.index?.count ?? 0) / 3,
+    ]),
+  ) as Record<Plant, number>;
   return {
     near,
+    weight,
     edging,
     far,
     nearMaterial,

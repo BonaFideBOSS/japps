@@ -4,7 +4,7 @@
 
 import * as THREE from "three";
 import { mirror } from "../facade";
-import { thrift } from "../layers";
+import { fading } from "../layers";
 import { patch } from "../shaders";
 import type { Point } from "./kit";
 
@@ -513,12 +513,7 @@ export class Model {
   build() {
     const group = new THREE.Group();
     if (this.far.length) group.add(bake(this.far));
-    if (this.close.length) {
-      const lod = new THREE.LOD();
-      lod.addLevel(bake(this.close), 0);
-      lod.addLevel(new THREE.Object3D(), this.reach * thrift.reach);
-      group.add(lod);
-    }
+    if (this.close.length) group.add(fading(bake(this.close), this.reach));
     return group;
   }
 }

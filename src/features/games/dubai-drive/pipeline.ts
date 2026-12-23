@@ -298,6 +298,21 @@ export class Pipeline {
     this.quad.frustumCulled = false;
   }
 
+  /** Takes on a new quality; the pictures are made again when next drawn. */
+  adapt(quality: Quality) {
+    const { target, passes } = this;
+    this.quality = quality;
+    if (target.samples !== quality.samples) {
+      target.samples = quality.samples;
+      target.dispose();
+    }
+    const rays = Math.max(quality.occlusion, 1);
+    if (passes.corner.defines.RAYS !== rays) {
+      passes.corner.defines.RAYS = rays;
+      passes.corner.needsUpdate = true;
+    }
+  }
+
   /** Materials compiled while this is bound fit the picture. */
   get picture() {
     return this.target;

@@ -23,6 +23,9 @@ export const LADDER: readonly Effort[] = [
   { scale: 0.5, corners: false, mirror: false, range: 0.62 },
 ];
 
+/** Rungs that only lower the resolution. */
+const KEEPING = 2;
+
 /** Milliseconds between frames that count as late, and as on time. */
 const LATE = 23;
 const EVEN = 17.8;
@@ -38,8 +41,26 @@ export class Governor {
   private since = -2;
   private patience = 4;
 
+  /**
+   * With a quality the player chose, nothing may vanish: only the resolution
+   * is lowered a little when frames run late.
+   */
+  strict = false;
+
   get effort() {
     return LADDER[this.rung];
+  }
+  private get lowest() {
+    return this.strict ? KEEPING : LADDER.length - 1;
+  }
+
+  /** Starts anew after a change of quality. */
+  reset(strict: boolean) {
+    this.strict = strict;
+    this.rung = 0;
+    this.patience = 4;
+    this.settle();
+    this.since = -2;
   }
 
   /**
@@ -54,10 +75,10 @@ export class Governor {
     this.since += gap / 1000;
     if (this.since < 1.2) return false;
     const late = this.pace > LATE || (card !== null && this.work > FULL * 1.25);
-    if (late && this.rung < LADDER.length - 1) {
+    if (late && this.rung < this.lowest) {
       // Far too slow: skip a rung.
       const jump = this.pace > 45 ? 2 : 1;
-      this.rung = Math.min(this.rung + jump, LADDER.length - 1);
+      this.rung = Math.min(this.rung + jump, this.lowest);
       return this.settle();
     }
     const room = this.pace < EVEN && (card === null || this.work < ROOMY);

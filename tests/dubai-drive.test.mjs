@@ -777,6 +777,10 @@ test("every hand-made model can be built from the outlines of the map", async ()
     const { buildLandmarks } = await import(
       "../src/features/games/dubai-drive/landmarks/index.ts"
     );
+    const { extent } = await import(
+      "../src/features/games/dubai-drive/layers.ts"
+    );
+    let many = 0;
     const skin = new THREE.MeshBasicMaterial();
     const groups = buildLandmarks(map.footprints, skin, [map.x0, map.z0]);
     assert.ok(groups.length > 130, `${groups.length} models`);
@@ -792,7 +796,38 @@ test("every hand-made model can be built from the outlines of the map", async ()
           if (!Number.isFinite(v)) assert.fail(`${where} has a broken corner`);
       });
       assert.ok(points > 0, `${where} is empty`);
+      // Small parts vanish with distance. What is drawn many times over must
+      // count as a whole, or a fountain would go when a single jet is small.
+      group.traverse((o) => {
+        if (!o.isMesh) return;
+        const spots = o.isInstancedMesh
+          ? Array.from({ length: o.count }, (_, k) =>
+              Array.from(
+                o.instanceMatrix.array.slice(k * 16 + 12, k * 16 + 15),
+              ),
+            )
+          : Object.values(o.geometry.attributes)
+              .filter((a) => a.isInstancedBufferAttribute)
+              .flatMap((a) =>
+                Array.from({ length: a.count }, (_, k) => [
+                  a.getX(k),
+                  0,
+                  a.getY(k),
+                ]),
+              );
+        const { center, radius } = extent(o);
+        for (const [x, y, z] of spots)
+          assert.ok(
+            Math.hypot(x - center.x, y - center.y, z - center.z) <= radius + 20,
+            `${where}: a part lies outside of its own size`,
+          );
+        if (spots.length) many++;
+      });
     }
+    assert.ok(
+      many >= 2,
+      "the fountain and the jets of City Walk were looked at",
+    );
   } finally {
     delete globalThis.document;
     delete globalThis.window;

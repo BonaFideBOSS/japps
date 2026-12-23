@@ -146,6 +146,23 @@
   font-size: 13px;
   font-weight: 650;
 }
+.dubai-quality {
+  display: grid;
+  gap: 9px;
+}
+.dubai-quality > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #c9bcd9;
+  font-size: 12px;
+  font-weight: 650;
+}
+.dubai-quality small {
+  color: #a99cbb;
+  font-size: 11px;
+  font-weight: 550;
+}
 .dubai-overview {
   position: relative;
   width: 100%;

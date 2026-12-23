@@ -10,9 +10,11 @@ import {
   buildFoliage,
   EDGING,
   type Foliage,
+  isThinned,
   leafRange,
   PLANTS,
   type Plant,
+  plantShare,
   setPlantTime,
   wind,
 } from "./foliage";
@@ -28,7 +30,15 @@ import {
   raiseLandmark,
   setLandmarkNight,
 } from "./landmarks";
-import { casts, LIT, REFLECTED, shadowLayers, thrift } from "./layers";
+import {
+  casts,
+  extent,
+  LIT,
+  REFLECTED,
+  refade,
+  shadowLayers,
+  thrift,
+} from "./layers";
 import {
   buildingMaterial,
   fitRange,
@@ -48,7 +58,7 @@ import { setPacker, toTexture } from "./pictures";
 import { Pipeline } from "./pipeline";
 import { landmarks, type Pose } from "./places";
 import { lampGeometries, mosqueGeometries, propGeometries } from "./props";
-import { guessLevel, type Level, type Quality, qualityOf } from "./quality";
+import { PLAIN, type Quality, qualityOf } from "./quality";
 import { CityReflection } from "./reflections";
 import {
   FINE,
@@ -60,6 +70,7 @@ import {
 } from "./relief";
 import { boulderGeometry, boulderMaterial } from "./rock";
 import { BOULDER } from "./rubble";
+import { floats } from "./search";
 import { noiseTexture, patch, shading, shared, waveTexture } from "./shaders";
 import { SignLayer } from "./signs";
 import {
@@ -97,25 +108,6 @@ const GROVE = 250;
 const NOWHERE = new THREE.Sphere();
 /** Squares that get real balconies, canopies and signs; PLOT in fitout.ts. */
 const PLOT = 250;
-
-/** What the browser tells about the device, for a first guess at the level. */
-function levelHere(): Level {
-  const gl = document.createElement("canvas").getContext("webgl2");
-  if (!gl) return "low";
-  const info = gl.getExtension("WEBGL_debug_renderer_info");
-  const level = guessLevel({
-    card: String(
-      gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "",
-    ),
-    touch: window.matchMedia("(pointer: coarse)").matches,
-    cores: navigator.hardwareConcurrency ?? 8,
-    memory: (navigator as { deviceMemory?: number }).deviceMemory ?? 0,
-    texture: gl.getParameter(gl.MAX_TEXTURE_SIZE),
-  });
-  // Browsers allow only a few open contexts.
-  gl.getExtension("WEBGL_lose_context")?.loseContext();
-  return level;
-}
 
 const suns: Record<
   TimeOfDay,
@@ -405,15 +397,19 @@ export class World {
     index: MapIndex,
     pose: Pose,
     onStatus: (status: Status) => void,
-    level?: Level,
+    /** 0 for the smoothest picture, 1 for the most detailed one. */
+    share: number,
+    /** The player chose that share, so nothing may be left out of it. */
+    strict: boolean,
     /** Count every byte on the graphics card, for the test drive. */
     measure = false,
   ) {
-    const quality = qualityOf(level ?? levelHere());
+    const quality = qualityOf(share);
     // Materials are made with the world, so this comes first.
-    shading.lampSides = quality.level !== "low";
+    const rich = share >= PLAIN;
+    shading.lampSides = rich;
     thrift.reach = quality.reach;
-    thrift.tinyShadows = quality.level !== "low";
+    thrift.tinyShadows = rich;
     const world = new World(
       canvas,
       overlay,
@@ -421,8 +417,10 @@ export class World {
       pose,
       onStatus,
       quality,
+      rich,
       measure,
     );
+    world.governor.reset(strict);
     await world.warmUp();
     return world;
   }
@@ -434,6 +432,8 @@ export class World {
     pose: Pose,
     private onStatus: (status: Status) => void,
     quality: Quality,
+    /** Made for the finer light; decided once, see PLAIN. */
+    private rich: boolean,
     measure: boolean,
   ) {
     this.quality = quality;
@@ -441,7 +441,7 @@ export class World {
     shared.uWaves.value = waveTexture();
     const wish = {
       alpha: false,
-      antialias: !quality.samples,
+      antialias: !rich,
       stencil: true,
       powerPreference: "high-performance",
     } as const;
@@ -453,11 +453,11 @@ export class World {
     this.renderer = new THREE.WebGLRenderer({
       canvas,
       ...(context && { context }),
-      antialias: !quality.samples,
+      antialias: !rich,
       stencil: true,
       powerPreference: "high-performance",
     });
-    if (quality.samples && Pipeline.fits(this.renderer))
+    if (rich && Pipeline.fits(this.renderer))
       this.pipeline = new Pipeline(this.renderer, quality);
     // With a real glow around bright things, lamps shrink to their true size.
     if (this.pipeline) {
@@ -474,10 +474,12 @@ export class World {
       : extensions.has("WEBGL_compressed_texture_etc")
         ? "etc"
         : null;
-    if (quality.mirror) this.city = new CityReflection(this.renderer, quality);
+    if (rich && quality.mirror)
+      this.city = new CityReflection(this.renderer, quality);
     this.detail = bakeDetail(this.renderer, quality.detail);
     this.foliage = buildFoliage(this.renderer, quality.foliage);
-    leafRange.value = this.quality.leaves;
+    leafRange.value = this.leafReach = quality.leaves;
+    plantShare.value = quality.trees;
     wind.value = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? 0
       : 1;
@@ -501,7 +503,7 @@ export class World {
     this.sky.renderOrder = 100;
     this.scene.add(this.sky, this.sun, this.sun.target);
     this.scene.add(this.wide, this.wide.target, this.fill);
-    if (quality.close) this.scene.add(this.close, this.close.target);
+    if (rich) this.scene.add(this.close, this.close.target);
     const lights = this.lights();
     for (const o of [this.sky, this.fill, ...lights]) {
       mirrored(o);
@@ -509,8 +511,6 @@ export class World {
     }
     lights.forEach((light, k) => {
       light.castShadow = true;
-      const size = k === 2 ? quality.close : quality.shadow;
-      light.shadow.mapSize.setScalar(size);
       light.shadow.bias = -0.0003;
       // The city stands still, so shadows are only redrawn after moving.
       light.shadow.autoUpdate = false;
@@ -570,6 +570,7 @@ export class World {
       setPacker((image, alpha) =>
         this.pack({ image, alpha, wide: 2048, high: 2048 }),
       );
+    this.sizeShadows();
     this.foliage.lighten();
     this.addHorizon();
     void this.loadSkyline();
@@ -588,7 +589,52 @@ export class World {
   /** Lights in the order of their shadow maps. */
   private lights() {
     const { sun, wide, close } = this;
-    return this.quality.close ? [sun, wide, close] : [sun, wide];
+    return this.rich ? [sun, wide, close] : [sun, wide];
+  }
+
+  /** Gives the shadow maps the width the quality asks for. */
+  private sizeShadows() {
+    this.lights().forEach(({ shadow, userData }, k) => {
+      const size = k === 2 ? this.quality.close : this.quality.shadow;
+      // Without a map of its own the closest light simply never counts.
+      if (!size) shadow.intensity = 0;
+      if (shadow.mapSize.x === size) return;
+      shadow.map?.depthTexture?.dispose();
+      shadow.map?.dispose();
+      shadow.map = null;
+      shadow.mapSize.setScalar(size || 1);
+      userData.drawn = false;
+      this.shadowSpots[k].x = -1e9;
+    });
+  }
+
+  /**
+   * Changes the quality while the city stands. False if this world was made
+   * without the finer light that is now asked for: then a new one is needed.
+   */
+  setQuality(share: number, strict: boolean) {
+    if (!this.rich && share >= PLAIN + 0.08) return false;
+    const before = this.quality;
+    const quality = qualityOf(share);
+    this.quality = quality;
+    thrift.reach = quality.reach;
+    for (const mark of this.landmarks) refade(mark);
+    plantShare.value = quality.trees;
+    this.pipeline?.adapt(quality);
+    this.lampLight.adapt(quality);
+    this.sizeShadows();
+    if (this.rich && quality.mirror !== before.mirror) {
+      this.city?.dispose();
+      this.city = quality.mirror
+        ? new CityReflection(this.renderer, quality)
+        : null;
+    }
+    this.governor.reset(strict);
+    this.ease();
+    this.leafSpot.x = -1e9;
+    this.sincePlan = 1;
+    this.stale();
+    return true;
   }
 
   /**
@@ -707,8 +753,7 @@ export class World {
       mark.updateMatrixWorld(true);
       mark.traverse((o) => {
         if (!(o instanceof THREE.Mesh) || o.parent instanceof THREE.LOD) return;
-        o.geometry.computeBoundingSphere();
-        const { center, radius } = o.geometry.boundingSphere;
+        const { center, radius } = extent(o);
         this.parts.push({
           mesh: o,
           centre: center.clone().applyMatrix4(o.matrixWorld),
@@ -1099,7 +1144,7 @@ export class World {
       for (const data of parts) {
         const mesh = add(data, this.materials.street, "tiny");
         mesh?.geometry.computeBoundingSphere();
-        if (mesh) close.push({ mesh, reach: reach * thrift.reach, rise: 0 });
+        if (mesh) close.push({ mesh, reach, rise: 0 });
       }
     for (const data of tile.tops) {
       const tops = add(data, this.materials.building, null);
@@ -1149,9 +1194,7 @@ export class World {
       if (!p) return;
       const size = plantSize(plant);
       const cells = new Map<number, number[]>();
-      for (let k = 0; k < (p.length / 5) * this.quality.trees; k++) {
-        // Thin evenly rather than by district.
-        const q = Math.floor(k / this.quality.trees) * 5;
+      for (let q = 0; q < p.length; q += 5) {
         const u = Math.floor((p[q] + TILE / 2) / GROVE);
         const v = Math.floor((p[q + 2] + TILE / 2) / GROVE);
         const cell = cells.get(v * 16 + u);
@@ -1248,7 +1291,7 @@ export class World {
         if (!row) continue;
         row.receiveShadow = true;
         row.castShadow &&= name === "hedge";
-        close.push({ mesh: row, reach: 480 * thrift.reach, rise: 2 });
+        close.push({ mesh: row, reach: 480, rise: 2 });
       }
     }
     for (const [kind, p] of Object.entries(tile.points)) {
@@ -1306,11 +1349,8 @@ export class World {
       kind: "place",
       weight: l[k * 5 + 4] / 100 + (l[k * 5 + 3] === 9 ? 0.6 : 0),
     }));
-    // Only the names of buildings and stations float over the city. Shops stay
-    // searchable and show their name on the shopfront.
-    const labels = all.filter(
-      (_, k) => l[k * 5 + 3] === 9 || l[k * 5 + 3] === 7,
-    );
+    // Shops and offices stay searchable; shops show their name on the front.
+    const labels = all.filter((label, k) => floats(l[k * 5 + 3], label.text));
     const texture = paint && this.texture(paint, true);
     const cover = surface && this.texture(surface, true);
     this.tiles.set(key, {
@@ -1566,7 +1606,8 @@ export class World {
         if (d > radius * 1.35) this.removeTile(key, state);
         else {
           for (const o of state.lanes) o.visible = d < lanes;
-          for (const o of state.near) o.visible = d < (low ? 1000 : 1700);
+          const lamps = (low ? 800 : 1300) * Math.max(thrift.reach, 0.8);
+          for (const o of state.near) o.visible = d < lamps;
           for (const { mesh, reach, rise } of state.close) {
             const { center, radius } =
               (mesh instanceof THREE.InstancedMesh
@@ -1575,7 +1616,7 @@ export class World {
             const [cx, cz] = this.tileCentre(i, j);
             mesh.visible =
               Math.hypot(center.x + cx - pose.x, center.z + cz - pose.z) <
-              radius + reach + pose.altitude * rise;
+              radius + reach * thrift.reach + pose.altitude * rise;
           }
           for (const { mesh, counts } of state.woods) {
             const { center, radius } = mesh.boundingSphere ?? NOWHERE;
@@ -1583,7 +1624,8 @@ export class World {
             const far =
               Math.hypot(center.x + cx - pose.x, center.z + cz - pose.z) -
               radius;
-            mesh.count = counts[far < 150 ? 2 : far < 700 ? 1 : 0];
+            const small = far < 260 * thrift.reach ? 2 : 1;
+            mesh.count = counts[far < 900 * thrift.reach ? small : 0];
           }
           if (d < this.quality.streets * 1.4 && this.streetKeys.has(key))
             this.settleStreets(key, i, j, state, wanted);
@@ -1616,7 +1658,7 @@ export class World {
       // Boxes only begin where the real buildings end.
       const least =
         Math.max(d, this.quality.tileRadius * this.reach_ * 0.8) *
-        (low ? 0.0024 / thrift.reach : 0.001 / Math.min(thrift.reach * 2, 1));
+        (low ? 0.0024 / thrift.reach : 0.001 / Math.min(thrift.reach, 1.6));
       let lo = 0;
       let hi = entry.tops.length;
       while (lo < hi) {
@@ -1719,7 +1761,9 @@ export class World {
    */
   private settleLeaves() {
     const { pose } = this.controls;
-    const range = leafRange.value;
+    const range = this.leafReach;
+    /** Triangles of leaves in every ten metres of distance. */
+    const spent = new Array(Math.ceil(range / 10) + 12).fill(0);
     const slack = 14 + this.speed * 0.5;
     const { x, z, tiles } = this.leafSpot;
     const moved = Math.hypot(pose.x - x, pose.z - z);
@@ -1729,9 +1773,14 @@ export class World {
       Grove["plant"],
       [Float32Array, number, number, number][]
     >();
-    const leaves = pose.altitude > range ? 0 : range + slack;
+    // Distances are taken through the air: from high up, less ground is near.
+    const across = (reach: number) =>
+      pose.altitude > reach
+        ? 0
+        : Math.sqrt(reach ** 2 - pose.altitude ** 2) + slack;
+    const leaves = across(range);
     // Boulders are few triangles each and shape the shore from further away.
-    const rocks = pose.altitude > 250 ? 0 : range * 1.4 + 60 + slack;
+    const rocks = across(range * 2 + 60);
     const most = Math.max(leaves, rocks);
     for (const [key, tile] of this.tiles) {
       if (typeof tile !== "object") continue;
@@ -1745,11 +1794,21 @@ export class World {
         if (Math.hypot(dx, dz) > reach) continue;
         const all = near.get(plant) ?? [];
         near.set(plant, all);
-        for (const q of list)
-          if (Math.hypot(p[q] + cx - pose.x, p[q + 2] + cz - pose.z) < reach)
-            all.push([p, q, cx, cz]);
+        const weight = plant === "boulder" ? 0 : this.foliage.weight[plant];
+        for (const q of list) {
+          const [px, pz] = [p[q] + cx, p[q + 2] + cz];
+          const d = Math.hypot(px - pose.x, pz - pose.z);
+          if (d >= reach || (weight && isThinned(px, pz))) continue;
+          all.push([p, q, cx, cz]);
+          spent[Math.floor(Math.hypot(d, pose.altitude) / 10)] += weight;
+        }
       }
     }
+    // In a dense park the leaves end sooner, before they cost too much.
+    let [sum, k] = [0, 0];
+    while (k < spent.length && sum + spent[k] <= this.quality.leafage)
+      sum += spent[k++];
+    leafRange.value = Math.min(this.leafReach, Math.max(k * 10, 30));
     const loose = pose.altitude < 60 ? this.scree(pose, 95 + slack) : null;
     if (loose) {
       const all = near.get("boulder") ?? [];
@@ -1779,7 +1838,7 @@ export class World {
         mesh.frustumCulled = false;
         mesh.receiveShadow = true;
         if (plant === "boulder") casts(mesh, "small");
-        else if (this.quality.close) casts(mesh, "leaves");
+        else if (this.rich) casts(mesh, "leaves");
         this.leafy.set(plant, mesh);
         this.scene.add(mesh);
       }
@@ -2140,10 +2199,14 @@ export class World {
     const { effort } = this.governor;
     if (this.pipeline) this.pipeline.corners = effort.corners;
     this.reach_ = effort.range;
-    leafRange.value = this.quality.leaves * effort.range;
+    this.leafReach = this.quality.leaves * effort.range;
+    leafRange.value = Math.min(leafRange.value, this.leafReach);
+    this.leafSpot.x = -1e9;
     fitRange.value = this.quality.fit * effort.range;
     this.resize();
   }
+  /** Distance up to which plants may show every leaf. */
+  private leafReach = 80;
   /** Share of the usual distances, lowered on struggling devices. */
   private reach_ = 1;
   private stillFor = 0;
@@ -2393,7 +2456,9 @@ export class World {
     const spots = lights.map((light, k) => {
       // Sizes step up so small altitude changes do not redraw the map.
       const half = 1.25 ** Math.ceil(Math.log(halves[k]) / Math.log(1.25));
-      if (k === 2) light.shadow.intensity = pose.altitude < 40 ? 1 : 0;
+      if (k === 2)
+        light.shadow.intensity =
+          pose.altitude < 40 && this.quality.close ? 1 : 0;
       const step = half * 0.12;
       const x = Math.round((pose.x + Math.sin(h) * half * 0.78 * flat) / step);
       const z = Math.round((pose.z - Math.cos(h) * half * 0.78 * flat) / step);

@@ -12,33 +12,43 @@ registerHooks({
 const game = "../src/features/games/dubai-drive";
 const { compress, halve } = await import(`${game}/compress.ts`);
 const { Governor, LADDER } = await import(`${game}/governor.ts`);
-const { guessLevel, LEVELS, qualityOf, savedChoice, saveChoice } = await import(
+const { guessShare, qualityOf, savedChoice, saveChoice } = await import(
   `${game}/quality.ts`
 );
+const { floats } = await import(`${game}/search.ts`);
 const { heap } = await import(`${game}/rubble.ts`);
 
 const device = { card: "", touch: false, cores: 8, memory: 8, texture: 16384 };
 
-test("devices start at a level they can hold", () => {
-  const guess = (more) => guessLevel({ ...device, ...more });
-  assert.equal(guess({ card: "NVIDIA GeForce RTX 3060" }), "high");
-  assert.equal(guess({ card: "ANGLE (Apple, Apple M2, OpenGL 4.1)" }), "high");
-  assert.equal(guess({ card: "ANGLE (Intel, Iris(R) Xe Graphics)" }), "medium");
-  assert.equal(guess({ card: "Google SwiftShader" }), "low");
-  assert.equal(guess({ card: "Apple GPU", touch: true, cores: 6 }), "medium");
-  assert.equal(
-    guess({ card: "Adreno (TM) 740", touch: true, cores: 8 }),
-    "medium",
-  );
-  assert.equal(guess({ card: "Mali-G57", touch: true, cores: 8 }), "low");
-  assert.equal(guess({ texture: 4096 }), "low");
+test("devices start with a quality they can hold", () => {
+  const guess = (more) => guessShare({ ...device, ...more });
+  const strong = [
+    "NVIDIA GeForce RTX 3060",
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+  ];
+  for (const card of strong) assert.equal(guess({ card }), 0.8, card);
+  assert.equal(guess({ card: "ANGLE (Apple, Apple M1, OpenGL 4.1)" }), 0.7);
+  assert.equal(guess({ card: "ANGLE (Intel, Iris(R) Xe Graphics)" }), 0.35);
+  assert.equal(guess({ card: "Google SwiftShader" }), 0);
+  const phone = { touch: true, cores: 8 };
+  assert.equal(guess({ ...phone, card: "Apple GPU", cores: 6 }), 0.35);
+  assert.equal(guess({ ...phone, card: "Adreno (TM) 740" }), 0.35);
+  assert.equal(guess({ ...phone, card: "Mali-G57" }), 0.05);
+  assert.equal(guess({ texture: 4096 }), 0);
 });
 
-test("each level asks for at least as much as the one below", () => {
-  const all = LEVELS.map(qualityOf);
-  for (const key of ["tileRadius", "shadow", "pixels", "mirror", "leaves"])
-    for (let i = 1; i < all.length; i++)
-      assert.ok(all[i][key] >= all[i - 1][key], `${all[i].level} ${key}`);
+test("moving the slider up never takes anything away", () => {
+  const all = Array.from({ length: 21 }, (_, i) => qualityOf(i / 20));
+  for (let i = 1; i < all.length; i++)
+    for (const [key, value] of Object.entries(all[i]))
+      if (typeof value === "number")
+        assert.ok(value >= all[i - 1][key], `${key} at ${all[i].share}`);
+  const [low, high] = [all[0], all.at(-1)];
+  for (const key of ["leaves", "streets", "fit", "reach", "pixels"])
+    assert.ok(high[key] > low[key] * 3, key);
+  assert.deepEqual({ ...qualityOf(-1), share: 0 }, low);
+  assert.deepEqual({ ...qualityOf(7), share: 1 }, high);
 });
 
 test("only known graphics settings are read back", () => {
@@ -49,10 +59,18 @@ test("only known graphics settings are read back", () => {
   };
   try {
     assert.equal(savedChoice(), "auto");
-    saveChoice("ultra");
-    assert.equal(savedChoice(), "ultra");
-    for (const key of store.keys()) store.set(key, "{broken");
+    saveChoice(0.85);
+    assert.equal(savedChoice(), 0.85);
+    saveChoice("auto");
     assert.equal(savedChoice(), "auto");
+    const [key] = store.keys();
+    // Names saved before there was a slider.
+    store.set(key, "high");
+    assert.equal(savedChoice(), 0.7);
+    for (const broken of ["{broken", "7", "-1", "NaN", "toString"]) {
+      store.set(key, broken);
+      assert.equal(savedChoice(), "auto", broken);
+    }
     globalThis.localStorage.getItem = () => {
       throw new Error("blocked");
     };
@@ -60,6 +78,15 @@ test("only known graphics settings are read back", () => {
   } finally {
     delete globalThis.localStorage;
   }
+});
+
+test("a quality the player chose only ever costs resolution", () => {
+  const g = new Governor();
+  g.reset(true);
+  for (let i = 0; i < 2000; i++) g.feed(80, 70);
+  assert.ok(g.rung > 0);
+  assert.ok(g.effort.scale >= 0.75);
+  assert.deepEqual({ ...g.effort, scale: 1 }, LADDER[0]);
 });
 
 test("the governor saves step by step and recovers when there is room", () => {
@@ -180,6 +207,19 @@ test("pictures stay plain where the device cannot read blocks", () => {
   assert.equal(compress(p, 8, 8, "etc", true), null);
   assert.equal(compress(p, 8, 8, "etc", false).levels[0].data.length, 32);
   assert.equal(halve(p, 8, 8).length, 4 * 4 * 4);
+});
+
+test("only buildings and stations have their names over the city", () => {
+  assert.ok(floats(9, "Burj Khalifa"));
+  assert.ok(floats(7, "Emirates Tower Metro Station"));
+  assert.ok(floats(7, "Business Bay 2 Bus Station"));
+  for (const name of [
+    "View On Website",
+    "Nepali Travel and Tourism L.L.C",
+    "Creek - Metro Station Green Line, Subwat Stn",
+  ])
+    assert.ok(!floats(7, name), name);
+  assert.ok(!floats(1, "Airport Road Cafe"));
 });
 
 test("boulders fill a breakwater and slope down to the water", () => {
