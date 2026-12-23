@@ -742,6 +742,11 @@ def write(item):
     out = {k: v for k, v in out.items() if v.size}
     meta = dict(streets=[str(R["names"][n]) for n in used], names=d.get("nt", []),
                 signs=d.get("st", []), big=d.get("wt", []))
+    # The renderer scatters no desert shrubs of its own where a site is modelled as a whole.
+    room = shapely.box(*(centre(t) - np.array(TILE / 2)), *(centre(t) + np.array(TILE / 2)))
+    kept = [q for q in shapely.get_parts(shapely.intersection(SITE, room).simplify(1)) if q.geom_type == "Polygon" and q.area > 20]
+    if kept:
+        meta["keep"] = [(rel(shapely.get_coordinates(q.exterior), t) / 10).round(1).ravel().tolist() for q in kept]
     return t, pack(OUT / f"{t[0]}_{t[1]}.bin", meta, out)
 
 

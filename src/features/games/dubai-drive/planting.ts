@@ -19,7 +19,7 @@ export type Busy = ((x: number, z: number) => number) & {
 };
 
 /** Marks which 2 m squares of a tile are built on, paved or in use. */
-export function occupied({ arrays }: Packed): Busy {
+export function occupied({ arrays, meta }: Packed): Busy {
   const map = new Uint8Array(CELLS * CELLS);
   const mark = (x: number, z: number, value: number) => {
     const i = Math.floor((x + TILE / 2) / CELL);
@@ -90,6 +90,9 @@ export function occupied({ arrays }: Packed): Busy {
       ring += a_rings[k];
     }
   }
+  // Ground of places modelled as a whole, which bring their own plants.
+  for (const ring of (meta.keep as number[][] | undefined) ?? [])
+    fill(Float32Array.from(ring), 0, [ring.length / 2], USED);
   if (r_n) {
     const xy = decodeLines(arrays.r_xy, r_n, 0.1);
     let at = 0;
