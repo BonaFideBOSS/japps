@@ -15,9 +15,19 @@ import {
   turned,
   type Vec,
 } from "../landmarks/coat";
+import { HEAD } from "./bridge";
 import type { Pod } from "./data";
+import { goldHall } from "./gold-hall";
+import { heritageHall } from "./heritage";
+import {
+  copperWedge,
+  flatCanopy,
+  hoodGate,
+  panelBlock,
+  stoneDoors,
+} from "./hoods";
 
-const GOLD = panels("#bd9566", 1.5, 0.9, 0.05, 0.55);
+const GOLD = panels("#bd9566", 1.5, 0.9, 0, 0.55);
 const FINS = finned("#d5d9da", "#1b242b", 2.4, 1.1);
 const FACETS = finned("#c9cdce", "#1c262d", 1.9, 1.9);
 const STEEL = metal("#c6cacb", 0.3);
@@ -120,13 +130,13 @@ function hood(
   const [bx] = point(back, 90);
   const door = Math.min(w * 0.55, 7);
   m.box([bx + 0.1, 0, 0], [0.5, Math.min(2.7, h * 0.5), door], ENTRY);
-  m.box([bx + 0.5, Math.min(2.75, h * 0.5), 0], [0.35, 0.7, door], SIGN);
+  const top = Math.min(2.7, h * 0.5);
+  m.box([bx + 0.3, top, 0], [0.5, 0.2, door + 0.5], STEEL);
+  for (const s of [1, -1])
+    m.box([bx + 0.3, 0, s * (door / 2 + 0.13)], [0.5, top, 0.24], STEEL);
+  m.box([bx + 0.42, top + 0.2, 0], [0.24, 0.5, door * 0.6], SIGN);
   m.fine = true;
-  m.box(
-    [bx + 0.72, Math.min(2.95, h * 0.5 + 0.2), 0],
-    [0.04, 0.28, door * 0.6],
-    LETTERS,
-  );
+  m.box([bx + 0.56, top + 0.33, 0], [0.04, 0.24, door * 0.4], LETTERS);
   for (let k = 0; k < 5; k++)
     m.add(
       new THREE.CylinderGeometry(0.14, 0.14, 1, 8).translate(
@@ -159,7 +169,7 @@ function box(l: number, w: number, h: number) {
 /** A long loaf over the escalators: full height at the bridge, lower at +x. */
 function egg(l: number, w: number, h: number) {
   const m = new Model(700);
-  const high = (t: number) => h * (1 - 0.42 * t ** 1.6) * Math.min(1, 0.72 + t);
+  const high = (t: number) => h * (1 - 0.42 * t ** 1.6) * Math.min(1, 0.86 + t);
   const wide = (t: number) => (w / 2) * (1 - 0.5 * Math.abs(2 * t - 1) ** 3.4);
   const at = (t: number, deg: number, grow = 0): Vec => {
     const a = (deg * Math.PI) / 180;
@@ -194,8 +204,12 @@ function egg(l: number, w: number, h: number) {
       6,
     );
   }
-  m.box([l / 2 + 0.05, 0, 0], [0.4, 2.7, w * 0.4], ENTRY);
-  m.box([l / 2 + 0.35, 2.75, 0], [0.3, 0.6, w * 0.4], SIGN);
+  const door = w * 0.42;
+  m.box([l / 2 + 0.05, 0, 0], [0.4, 2.7, door], ENTRY);
+  m.box([l / 2 + 0.15, 2.7, 0], [0.6, 0.2, door + 0.5], STEEL);
+  for (const s of [1, -1])
+    m.box([l / 2 + 0.15, 0, s * (door / 2 + 0.13)], [0.6, 2.7, 0.24], STEEL);
+  m.box([l / 2 + 0.3, 2.9, 0], [0.2, 0.5, door * 0.62], SIGN);
   return m;
 }
 
@@ -400,24 +414,29 @@ function tramStop(l: number, w: number) {
 
 export function pod([kind, , x, z, ground, turn, l, w, floor]: Pod) {
   const up = floor - ground;
-  const model =
-    kind === "shell"
-      ? hood(l, w, 8.4)
-      : kind === "narrow"
-        ? hood(l, w, Math.min(w * 0.72 + 1.2, 7))
-        : kind === "glass"
-          ? hood(l, w, 6, FACETS, 0.3, FACETS)
-          : kind === "egg"
-            ? egg(l, w, Math.max(up + 4.6, 8))
-            : kind === "box"
-              ? box(l, w, Math.max(up + 4.4, 5))
-              : kind === "old"
-                ? old(l, w)
-                : kind === "tram"
-                  ? tramStop(l, w)
-                  : kind === "kiosk"
-                    ? kiosk(l, w)
-                    : vent(l, w);
+  const top = up + HEAD;
+  const makers: Record<string, () => Model> = {
+    shell: () => hood(l, w, 8.4),
+    narrow: () => hood(l, w, Math.min(w * 0.72 + 1.2, 7)),
+    glass: () => hood(l, w, 6, FACETS, 0.3, FACETS),
+    egg: () => egg(l, w, Math.max(top + 1.6, 8)),
+    box: () => box(l, w, Math.max(top + 0.9, 5)),
+    old: () => old(l, w),
+    tram: () => tramStop(l, w),
+    kiosk: () => kiosk(l, w),
+    gold: () => goldHall(l, w),
+    hood: () => hoodGate(l, w),
+    grand: () => hoodGate(l, w, { grand: true }),
+    wedge: () => copperWedge(l, w),
+    canopy: () => flatCanopy(l, w),
+    canopyL: () => flatCanopy(l, w, -1),
+    block: () => panelBlock(l, w),
+    souk: () => stoneDoors(l, w),
+    heritage: () => heritageHall(l, w),
+    ras: () => heritageHall(l, w, { ras: true }),
+    signed: () => heritageHall(l, w, { sign: true }),
+  };
+  const model = (makers[kind] ?? (() => vent(l, w)))();
   const group = model.build();
   group.position.set(x, ground, z);
   group.rotation.y = turn;

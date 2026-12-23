@@ -18,13 +18,13 @@ const GLASS = finned("#c9cdce", "#26323a", 3, 0.62);
 const SILL = louvres("#a4a8a9", 3, 0.24);
 const FRAME = metal("#d3d6d7", 0.2);
 const WIDE = 2.7;
-/** Inside height above the walkway. */
+/** From the walkway to the top of the roof. */
 export const HEAD = 3.5;
 
 const arch = (r: number, lift: number): Point[] =>
   Array.from({ length: 9 }, (_, i): Point => {
     const a = (i / 8) * Math.PI;
-    return [Math.cos(a) * r, 2.35 + lift + Math.sin(a) * 1.25];
+    return [Math.cos(a) * r, 2.35 + lift + Math.sin(a) * 1];
   });
 
 export function footbridge(tubes: number[][], posts: number[], floor: number) {

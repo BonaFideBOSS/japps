@@ -17,10 +17,18 @@ import {
 } from "../landmarks/coat";
 import type { Point } from "../landmarks/kit";
 import { refade } from "../layers";
-import type { MetroStation } from "./data";
+import { around, type MetroStation, type Strip } from "./data";
 import { TRACK } from "./viaduct";
 
-const GOLD = panels("#bd9566", 1.9, 0.95, 0.1, 0.5);
+const GOLD = panels("#bd9566", 1.9, 0.95, 0, 0.5);
+/** Long narrow windows in the gold. */
+const SLOT = facade("#20282c", "#1d2c36", {
+  pane: 2.5,
+  storey: 0.6,
+  band: 0.04,
+  pier: 0.01,
+  depth: 0,
+});
 const FINS = finned("#dfe2e2", "#1b242b", 4.2, 1.1);
 const HALL = finned("#e3e5e4", "#2b3b45", 3.4, 2.2);
 const STEEL = metal("#c6cacb", 0.3);
@@ -148,6 +156,27 @@ function shell({ length, width, crest }: Shell) {
     );
   const left = (x: number) => 180 - hem(-x);
   cover(40, 18, hem, left, GOLD, [length, 40], 0.28);
+  // Single slots, spread over the gold in loose diagonal rows.
+  for (let row = 0; row < 15; row++)
+    for (let k = -10; k <= 10; k++) {
+      const pick = Math.sin(row * 12.99 + k * 78.23) * 43758.5;
+      const lot = pick - Math.floor(pick);
+      if (lot < 0.3) continue;
+      const x = k * 5.6 + (row % 5) * 1.35 - 2.7 + (lot - 0.65) * 1.6;
+      const deg = 14 + row * 10.8;
+      const [a, b] = [x - 1.25 / sx, x + 1.25 / sx];
+      const wide = 0.6 / (12.4 * sz) / rad;
+      if (deg < hem(a) + 5 || deg < hem(b) + 5) continue;
+      if (deg > left(a) - 5 || deg > left(b) - 5) continue;
+      if (a < 3 - reach(180 - deg) || b > reach(deg) - 3) continue;
+      m.sheet(
+        1,
+        1,
+        (u, v) => point(a + (b - a) * u, deg + (v - 0.5) * wide, 0.34),
+        SLOT,
+        [2.5, 0.6],
+      );
+    }
   cover(
     28,
     6,
@@ -322,17 +351,43 @@ function ribs({ length, width }: Shell, rail: number) {
   return m;
 }
 
-/** Concourse, columns and what stands on the street; y = 0 is the ground. */
-function base({ length, width }: Shell, rail: number) {
+/**
+ * Concourse, columns and what stands on the street; y = 0 is the ground.
+ * Streets pass below many stations: core and columns keep off them.
+ */
+function base({ length, width }: Shell, rail: number, clear: Strip[]) {
   const m = new Model(900);
   const [sx, sz] = [length / 118, width / 28.4];
   const floor = rail - 4.3;
   const low = rail - 3.9;
   // The core with stairs and lifts, glazed where people come in.
-  const core = rect(58 * sx, 13 * sz);
-  m.solid(core, -0.8, low, SLATS, GREY);
-  m.solid(rect(20, 13.8 * sz), -0.8, Math.min(4, low), ENTRY, GREY);
-  m.box([0, Math.min(4, low - 0.2), 0], [23, 0.35, 19 * sz], STEEL);
+  const part = ([a, b, c, d]: Strip, out = 0) =>
+    rect(b - a, d - c + out * 2).map(
+      ([x, z]): Point => [x + (a + b) / 2, z + (c + d) / 2],
+    );
+  const [deep, door] = [6.5 * sz, Math.min(4, low)];
+  const core: Strip = [-29 * sx, 29 * sx, -deep, deep];
+  for (const p of around(clear, core)) m.solid(part(p), -0.8, low, SLATS, GREY);
+  for (const p of around(clear, [-10, 10, -deep, deep], 5)) {
+    if (p[1] - p[0] < 6) continue;
+    m.solid(part(p, 0.4), -0.8, door, ENTRY, GREY);
+    // A canopy where nothing drives past.
+    if (p[1] - p[0] > 19 && !clear.some((s) => s[0] < 12 && s[1] > -12))
+      m.box([0, door - 0.2, 0], [23, 0.35, 19 * sz], STEEL);
+  }
+  /** Nearest place for a column beside x, z that no street takes. */
+  const footing = (x: number, z: number, side: number) => {
+    const open = (px: number, pz: number) =>
+      !clear.some(
+        ([a, b, c, d]) =>
+          px > a - 1.1 && px < b + 1.1 && pz > c - 1.1 && pz < d + 1.1,
+      );
+    for (const dx of [0, 2, -2, 4, -4, 6, -6])
+      for (const pz of [z, 6.4, 5.6, 8.4, 4.8, 4, 3.2, 2.4, 1.6])
+        if (open(x + dx, side * pz)) return [x + dx, side * pz];
+    return open(x, 0) ? [x, 0] : null;
+  };
+  const stood: number[][] = [];
   for (const s of [1, -1]) {
     // Walls beside the tracks reach out of both mouths.
     const deck = rail + 0.75;
@@ -362,19 +417,19 @@ function base({ length, width }: Shell, rail: number) {
         b,
       );
     }
-    for (const x of [33, 46, 56])
-      for (const z of [7.2, -7.2])
+    for (const at of [33, 46, 56])
+      for (const side of [1, -1]) {
+        const p = footing(s * at * sx, 7.2, side);
+        if (!p || stood.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 3))
+          continue;
+        stood.push(p);
         m.add(
-          new THREE.CylinderGeometry(
-            0.75,
-            0.75,
-            floor + 0.4,
-            12,
-            1,
-            true,
-          ).translate(s * x * sx, floor / 2 - 0.6, z),
+          new THREE.CylinderGeometry(0.75, 0.75, floor + 0.4, 12, 1, true)
+            // Top at the underside of the concourse, foot in the ground.
+            .translate(p[0], floor / 2 - 0.6, p[1]),
           GREY,
         );
+      }
     // Beam under the tracks, which here have no trough of their own.
     m.box([s * 38 * sx, floor - 0.6, 0], [40 * sx, 1.4, 11], GREY);
   }
@@ -420,7 +475,7 @@ export function station(site: MetroStation) {
   const top = shared(site.kind);
   top.position.y = y;
   const kind = SHELLS[site.kind] ?? SHELLS.leaf;
-  const bottom = base(kind, y - ground).build();
+  const bottom = base(kind, y - ground, site.clear ?? []).build();
   if (site.kind === "long")
     bottom.add(...ribs(kind, y - ground).build().children);
   bottom.position.y = ground;

@@ -2,11 +2,18 @@
 // first. Everything stands at its measured height above the sea.
 
 import * as THREE from "three";
+import { terminalOne, terminalThree } from "./airport";
 import { footbridge } from "./bridge";
+import { classic } from "./classic";
 import { type MetroMap, pieces, type Stretch } from "./data";
 import { pod } from "./entrance";
-import { expo } from "./expo";
+import { expoCity } from "./expo-city";
+import { gate } from "./gates";
+import { interchange } from "./interchange";
+import { gateOf, look } from "./looks";
 import { monorailStation } from "./monorail";
+import { ribbedBridge } from "./ribbed-bridge";
+import { route2020 } from "./route2020";
 import { station } from "./station";
 import { fittings, pier, portal, shield, trough } from "./viaduct";
 
@@ -53,13 +60,13 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
   const groups: THREE.Group[] = [];
   const spans: { x: number; z: number; piers: number[][] }[] = [];
   for (const { p, twin } of map.lines) {
-    for (const piece of pieces(p, 1500)) {
+    for (const piece of pieces(p, 900)) {
       const [x, z] = middle(piece);
       const span = { x, z, piers: [] as number[][] };
       spans.push(span);
       groups.push(
         waiting(x, z, () => {
-          const model = trough(piece, twin, x, z);
+          const model = trough(piece, twin, x, z, map.portals);
           for (const q of span.piers) pier(model, q, x, z);
           return model.build();
         }),
@@ -99,32 +106,60 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
   for (const site of map.stations) {
     const [x, z, y] = site.at;
     if (site.kind === "under") continue;
+    const style = look(site);
+    // The stations of the airport bring their own bridges.
+    const airport =
+      site.line === "red" &&
+      { 13: terminalThree, 14: terminalOne }[site.code as 13 | 14];
     groups.push(
       waiting(
         x,
         z,
         () =>
-          site.kind === "expo"
-            ? expo(site)
-            : site.kind === "mono"
-              ? monorailStation(site)
-              : station(site),
+          airport
+            ? airport(site)
+            : site.kind === "expo"
+              ? expoCity(site)
+              : site.kind === "inter"
+                ? interchange(site)
+                : site.kind === "mono"
+                  ? monorailStation(site)
+                  : site.kind === "long"
+                    ? route2020(site)
+                    : style
+                      ? classic(site, style.type, style)
+                      : station(site),
         NEAR.stations,
       ),
     );
-    if (site.tubes?.length) {
+    if (site.tubes?.length && !airport) {
       const [first] = site.tubes;
       groups.push(
         waiting(
           first[0],
           first[1],
-          () => footbridge(site.tubes ?? [], site.posts ?? [], y - 4.3),
+          () =>
+            (style ? ribbedBridge : footbridge)(
+              site.tubes ?? [],
+              site.posts ?? [],
+              site.floor ?? y - 5,
+            ),
           NEAR.street,
         ),
       );
     }
   }
   for (const q of map.pods)
-    groups.push(waiting(q[2], q[3], () => pod(q), NEAR.street));
+    groups.push(
+      waiting(
+        q[2],
+        q[3],
+        () => {
+          const kind = gateOf(q, map.stations);
+          return kind ? gate(kind, q) : pod(q);
+        },
+        NEAR.street,
+      ),
+    );
   return groups;
 }

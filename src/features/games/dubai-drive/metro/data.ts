@@ -8,14 +8,23 @@ export interface MetroLine {
   p: number[];
 }
 
+export type Strip = [number, number, number, number];
+
 export interface MetroStation {
   name: string;
   code: number;
   line: string;
-  kind: "leaf" | "wide" | "long" | "hall" | "expo" | "mono" | "under";
+  kind: "leaf" | "wide" | "long" | "hall" | "expo" | "inter" | "mono" | "under";
   /** x, z, top of rail, ground, heading. */
   at: [number, number, number, number, number];
   size?: [number, number];
+  /** Height of the footbridges' floor. */
+  floor?: number;
+  /**
+   * Streets below the station, in its own axes: from and to along the track,
+   * then from and to on its right.
+   */
+  clear?: Strip[];
   /** Footbridges as x, z pairs. */
   tubes?: number[][];
   /** Their supports: x, z, ground, heading. */
@@ -46,6 +55,52 @@ export interface MetroMap {
    * and 1 under a monorail.
    */
   piers: [number, number, number, number, number, number, number, number][];
+}
+
+/**
+ * What is left of a floor plan between the streets that cross it, as blocks
+ * that run from wall to wall. Gaps narrower than `least` stay empty.
+ */
+export function around(
+  clear: Strip[],
+  [x0, x1, z0, z1]: Strip,
+  least = 2.4,
+  edge = 0.6,
+): Strip[] {
+  const cuts = [x0, x1];
+  for (const [a, b] of clear)
+    for (const x of [a - edge, b + edge]) if (x > x0 && x < x1) cuts.push(x);
+  cuts.sort((a, b) => a - b);
+  const out: Strip[] = [];
+  for (let i = 1; i < cuts.length; i++) {
+    const [a, b] = [cuts[i - 1], cuts[i]];
+    if (b - a < 0.05) continue;
+    const mid = (a + b) / 2;
+    const busy = clear
+      .filter((s) => s[0] - edge < mid && s[1] + edge > mid)
+      .map((s) => [s[2] - edge, s[3] + edge])
+      .sort((p, q) => p[0] - q[0]);
+    let from = z0;
+    for (const [p, q] of [...busy, [z1, z1]]) {
+      const to = Math.min(p, z1);
+      if (to - from >= least) {
+        // One block as long as its sides run on.
+        const last = out.find(
+          (s) =>
+            Math.abs(s[1] - a) < 0.06 &&
+            Math.abs(s[2] - from) < 0.6 &&
+            Math.abs(s[3] - to) < 0.6,
+        );
+        if (last) {
+          last[1] = b;
+          last[2] = Math.max(last[2], from);
+          last[3] = Math.min(last[3], to);
+        } else out.push([a, b, from, to]);
+      }
+      from = Math.max(from, q);
+    }
+  }
+  return out;
 }
 
 /** Part of a line, with the points next to it so that parts meet flush. */

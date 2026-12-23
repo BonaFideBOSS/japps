@@ -10,7 +10,7 @@ import {
   panels,
   rect,
 } from "../landmarks/coat";
-import type { MetroStation } from "./data";
+import { around, type MetroStation, type Strip } from "./data";
 
 const SKIN = panels("#c9ccca", 3.2, 1.6, 0.05, 0.6);
 const BELLY = panels("#b8a98c", 3.2, 1.6, 0, 0.7);
@@ -25,7 +25,17 @@ export function expo(site: MetroStation) {
   const rail = y - ground;
   const m = new Model(900);
   // Hall along the tracks and the entrance halls across them.
-  m.solid(rect(116, 46), -0.6, rail - 1.6, STONE, LID);
+  // Streets run on below it, so on the ground it stands on what they leave.
+  const block = ([a, b, c, d]: Strip) =>
+    rect(b - a, d - c).map(([u, v]): [number, number] => [
+      u + (a + b) / 2,
+      v + (c + d) / 2,
+    ]);
+  const clear = site.clear ?? [];
+  const lid = rail - 2.6;
+  for (const p of around(clear, [-58, 58, -23, 23]))
+    m.solid(block(p), -0.6, lid, STONE, LID);
+  m.solid(rect(116, 46), lid, rail - 1.6, STONE, LID);
   m.solid(rect(110, 44), rail - 1.6, rail + 8.4, GLASS, LID);
   // Each track enters through a mouth of its own.
   for (const end of [1, -1])
@@ -33,7 +43,12 @@ export function expo(site: MetroStation) {
       m.box([end * 54.9, rail - 0.4, s * 16], [0.6, 5.6, 6.4], DARK);
   for (const s of [1, -1])
     m.at(0, 0, s * 44, 0, () => {
-      m.solid(rect(25, 42), -0.6, rail - 2, GLASS, LID);
+      const own = clear.map(
+        ([a, b, c, d]): Strip => [a, b, c - s * 44, d - s * 44],
+      );
+      for (const p of around(own, [-12.5, 12.5, -21, 21]))
+        m.solid(block(p), -0.6, rail - 3, GLASS, LID);
+      m.solid(rect(25, 42), rail - 3, rail - 2, GLASS, LID);
       m.solid(rect(27.5, 44), rail - 2, rail - 1.4, STEEL, LID);
     });
   // Wings: broad at the spine, swept back and rising towards the tips.

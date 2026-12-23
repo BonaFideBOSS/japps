@@ -48,12 +48,50 @@ const local =
   (cx: number, cz: number) =>
   ([x, z, y]: number[]): Vec => [x - cx, y, z - cz];
 
+/** Stretches of a line where `f`, which runs straight between points, is positive. */
+function clip(piece: number[][], f: (q: number[]) => number) {
+  const out: number[][][] = [];
+  let run: number[][] = [];
+  piece.forEach((b, i) => {
+    const a = piece[i - 1];
+    const [p, q] = [a ? f(a) : 0, f(b)];
+    if (a && p * q < 0) {
+      const t = p / (p - q);
+      run.push(a.map((v, k) => v + (b[k] - v) * t));
+    }
+    if (q >= 0) run.push(b);
+    else {
+      if (run.length > 1) out.push(run);
+      run = [];
+    }
+  });
+  if (run.length > 1) out.push(run);
+  return out;
+}
+
+/** The open cut of a line, from the street down to the mouth of its tunnel. */
+function openCut(piece: number[][], mouths: number[][]) {
+  return clip(piece, ([, , y, g]) => 0.6 - y + g).flatMap((run) => {
+    const far = ([x, z]: number[]) =>
+      Math.min(...run.map((q) => Math.hypot(q[0] - x, q[1] - z)));
+    const mouth = mouths.find((m) => far(m) < 60);
+    if (!mouth) return [];
+    const [mx, mz, , , turn] = mouth;
+    return clip(
+      run,
+      ([x, z]) => (mx - x) * Math.cos(turn) - (mz - z) * Math.sin(turn),
+    );
+  });
+}
+
 /** What is always there: trough, track bed and the walls of low ramps. */
 export function trough(
   { points: piece, before, after }: Stretch,
   twin: number,
   cx: number,
   cz: number,
+  /** Tunnel mouths, as in `MetroMap.portals`. */
+  mouths: number[][] = [],
 ) {
   const model = new Model();
   const out = twin ? 4.85 : 2.7;
@@ -122,6 +160,23 @@ export function trough(
     if (q[2] - q[3] < 4.4 && q[2] - q[3] > -1.5) low.push(q);
     else close();
   close();
+  if (twin)
+    for (const cut of openCut(piece, mouths))
+      for (const s of [1, -1]) {
+        // A parapet guards the open cut down to the tunnel.
+        const line: Point[] = [
+          [s * 5.25, -0.7],
+          [s * 5.6, -0.7],
+          [s * 5.6, 1],
+          [s * 5.25, 1],
+          [s * 5.25, -0.7],
+        ];
+        model.run(
+          cut.map(([x, z, , g]): Vec => [x - cx, g, z - cz]),
+          s > 0 ? line : line.reverse(),
+          CONCRETE,
+        );
+      }
   return model;
 }
 
@@ -291,7 +346,8 @@ export function shield(
 /** Concrete frame where a tunnel begins, and the dark behind it. */
 export function portal([x, z, y, ground, turn]: number[]) {
   const model = new Model();
-  const roof = y + 5.2;
+  // The lining of the tunnel is part of the road map; this frames its end.
+  const roof = y + 4.7;
   const high = Math.max(ground + 1.1 - roof, 1.2);
   model.box([0, roof, 0], [1, high, 12.4], CONCRETE);
   for (const s of [1, -1])
