@@ -298,14 +298,10 @@ export class Pipeline {
     this.quad.frustumCulled = false;
   }
 
-  /** Takes on a new quality; the pictures are made again when next drawn. */
+  /** Takes on a new quality; `resize` follows it. */
   adapt(quality: Quality) {
-    const { target, passes } = this;
+    const { passes } = this;
     this.quality = quality;
-    if (target.samples !== quality.samples) {
-      target.samples = quality.samples;
-      target.dispose();
-    }
     const rays = Math.max(quality.occlusion, 1);
     if (passes.corner.defines.RAYS !== rays) {
       passes.corner.defines.RAYS = rays;
@@ -318,7 +314,11 @@ export class Pipeline {
     return this.target;
   }
 
-  resize(width: number, height: number) {
+  resize(width: number, height: number, samples: number) {
+    if (this.target.samples !== samples) {
+      this.target.samples = samples;
+      this.target.dispose();
+    }
     if (width === this.width && height === this.height) return;
     this.width = width;
     this.height = height;

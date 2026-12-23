@@ -2172,14 +2172,24 @@ export class World {
     const { quality, pipeline } = this;
     const ratio = Math.min(devicePixelRatio, quality.ratio);
     // Never more pixels than the level allows, however large the screen is.
-    const most = Math.sqrt(quality.pixels / (width * height * ratio ** 2));
-    const scale = this.governor.effort.scale * Math.min(most, 1);
+    const most = Math.min(
+      Math.sqrt(quality.pixels / (width * height * ratio ** 2)),
+      1,
+    );
+    const scale = this.governor.effort.scale;
     // The pipeline draws small and sharpens on the way to a full-size screen;
     // without it the canvas itself shrinks.
-    this.renderer.setPixelRatio(pipeline ? ratio : ratio * scale);
+    this.renderer.setPixelRatio(pipeline ? ratio : ratio * most * scale);
     this.renderer.setSize(width, height, false);
     if (pipeline) {
-      pipeline.resize(Math.round(width * ratio), Math.round(height * ratio));
+      const dense = ratio * most;
+      // Where pixels are tiny, half the samples smooth edges just as well.
+      const samples = dense > 1.4 && quality.share < 0.9 ? 2 : quality.samples;
+      pipeline.resize(
+        Math.round(width * dense),
+        Math.round(height * dense),
+        samples,
+      );
       pipeline.scale = scale;
     }
     this.camera.aspect = width / height;
