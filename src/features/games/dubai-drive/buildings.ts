@@ -16,6 +16,7 @@ import {
   TILES,
 } from "./mesh";
 import { crown, roofscape, windTower } from "./roofs";
+import { heap } from "./rubble";
 import {
   along,
   inset,
@@ -35,6 +36,8 @@ export interface Shells {
   names: string[];
   /** Parapet insides and roof plant by squares of 500 m, drawn up close. */
   tops: Mesh[];
+  /** Boulders of breakwaters: x, y, z, turn, size. */
+  stones: number[];
 }
 
 const PLAIN = [0, 0, 0, 0];
@@ -377,6 +380,7 @@ export function buildings(
   mesh.look = PLAIN;
   mesh.fit = PLAIN;
   const boards = new Boards(data, ground, busy);
+  const stones: number[] = [];
   const sold = (run: Run) => boards.on(run).length > 0;
   for (const s of solids(data, ground, undefined, sold)) {
     boards.hang(s);
@@ -401,6 +405,12 @@ export function buildings(
       s.volumes[0].loops[0],
       s.volumes[0].loops[0].length / 2,
     );
+    if (style === 8) {
+      // Boulders make the slope; a lower core shows between them and from afar.
+      const [v] = s.volumes;
+      heap(v.loops[0], low, v.to, stones);
+      v.to *= 0.42;
+    }
     s.volumes.forEach((v, i) => {
       mesh.look = v.look === s.look[0] ? s.look : [v.look, ...s.look.slice(1)];
       // Flat roofs hide behind a parapet; towers end in a taller screen.
@@ -479,6 +489,7 @@ export function buildings(
     signs: boards.place,
     names: boards.names,
     tops: chunks,
+    stones,
   };
 }
 

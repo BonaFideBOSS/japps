@@ -6,6 +6,7 @@ import type { Packed } from "./format";
 import { type Ground, hash, Mesh, type MeshData, split } from "./mesh";
 import { occupied, plant } from "./planting";
 import { lines, roads, splitRoad } from "./roads";
+import { BOULDER } from "./rubble";
 import { ROAD, Solid } from "./solid";
 
 export { loft, type Ring } from "./buildings";
@@ -106,6 +107,7 @@ export function buildTile(data: Packed, ground: Ground): TileData {
     add(q[i + 2], q[i] / 10, q[i + 1] / 10, q[i + 3] / 100, q[i + 4] / 100);
 
   const shells = buildings(data, ground, busy);
+  if (shells.stones.length) points[BOULDER] = shells.stones;
   const walls = new Mesh();
   yardWalls(data, ground, walls);
   const solar: number[] = [];

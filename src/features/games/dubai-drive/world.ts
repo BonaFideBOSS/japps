@@ -40,6 +40,7 @@ import {
   skylineMaterial,
   skyMaterial,
 } from "./materials";
+import { hash } from "./mesh";
 import { NearGround } from "./near-ground";
 import { outdoorGeometries } from "./outdoor";
 import { Pipeline } from "./pipeline";
@@ -55,6 +56,8 @@ import {
   rim,
   strengthAt,
 } from "./relief";
+import { boulderGeometry, boulderMaterial } from "./rock";
+import { BOULDER } from "./rubble";
 import { noiseTexture, patch, shading, shared, waveTexture } from "./shaders";
 import { SignLayer } from "./signs";
 import {
@@ -189,7 +192,7 @@ interface Block {
 }
 /** Plants of one kind in a 250 m square. */
 interface Grove {
-  plant: Plant;
+  plant: Plant | "boulder";
   x: number;
   z: number;
   /** Offsets into the tile's plant list. */
@@ -204,6 +207,8 @@ interface Skyline {
   /** Tile of each box, 0 to 3 within the square. */
   tile: Uint8Array;
 }
+/** Everything that is gathered anew around the camera. */
+const LEAFY = [...PLANTS.map(([, plant]) => plant), "boulder"] as const;
 /** 0 for trees, 1 for large bushes, 2 for what is lost from sight first. */
 const plantSize = (plant: Plant) =>
   plant === "shrub" || plant === "scrub"
@@ -311,6 +316,7 @@ export class World {
       }),
     ),
     lid: lidMaterial(),
+    boulder: boulderMaterial(),
     rail: railMaterial(),
     prop: patch(
       new THREE.MeshStandardMaterial({
@@ -598,6 +604,7 @@ export class World {
       new THREE.InstancedBufferAttribute(new Float32Array(3), 3);
     show(this.foliage.edging.hedge, this.foliage.edgingMaterial, true);
     show(this.foliage.near.tree, this.foliage.nearMaterial, true);
+    show(this.boulder, m.boulder, true);
     show(wall, m.rail);
     show(wall, m.lid).receiveShadow = false;
     try {
@@ -1112,6 +1119,25 @@ export class World {
           z: z - TILE / 2 + (Math.floor(cell / 16) + 0.5) * GROVE,
         });
     });
+    const rocks = tile.points[BOULDER];
+    if (rocks) {
+      const cells = new Map<number, number[]>();
+      for (let q = 0; q < rocks.length; q += 5) {
+        const u = Math.floor((rocks[q] + TILE / 2) / GROVE);
+        const v = Math.floor((rocks[q + 2] + TILE / 2) / GROVE);
+        const cell = cells.get(v * 16 + u) ?? [];
+        cells.set(v * 16 + u, cell);
+        cell.push(q);
+      }
+      for (const [cell, list] of cells)
+        groves.push({
+          plant: "boulder",
+          list,
+          source: rocks,
+          x: x - TILE / 2 + ((cell % 16) + 0.5) * GROVE,
+          z: z - TILE / 2 + (Math.floor(cell / 16) + 0.5) * GROVE,
+        });
+    }
     const woods: Tile["woods"] = [];
     for (const sizes of stands) {
       const stand = sizes.flat();
@@ -1622,14 +1648,21 @@ export class World {
     const moved = Math.hypot(pose.x - x, pose.z - z);
     if (moved < slack * 0.6 && tiles === this.changes) return;
     this.leafSpot = { x: pose.x, z: pose.z, tiles: this.changes };
-    const near = new Map<Plant, [Float32Array, number, number, number][]>();
-    const reach = pose.altitude > range ? 0 : range + slack;
+    const near = new Map<
+      Grove["plant"],
+      [Float32Array, number, number, number][]
+    >();
+    const leaves = pose.altitude > range ? 0 : range + slack;
+    // Boulders are few triangles each and shape the shore from further away.
+    const rocks = pose.altitude > 250 ? 0 : range * 1.4 + 60 + slack;
+    const most = Math.max(leaves, rocks);
     for (const [key, tile] of this.tiles) {
       if (typeof tile !== "object") continue;
       const [i, j] = key.split("_").map(Number);
-      if (this.reach(i, j, TILE) > reach) continue;
+      if (this.reach(i, j, TILE) > most) continue;
       const [cx, cz] = this.tileCentre(i, j);
       for (const { plant, x, z, list, source: p } of tile.groves) {
+        const reach = plant === "boulder" ? rocks : leaves;
         const dx = Math.max(Math.abs(pose.x - x) - GROVE / 2, 0);
         const dz = Math.max(Math.abs(pose.z - z) - GROVE / 2, 0);
         if (Math.hypot(dx, dz) > reach) continue;
@@ -1640,26 +1673,36 @@ export class World {
             all.push([p, q, cx, cz]);
       }
     }
+    const loose = pose.altitude < 60 ? this.scree(pose, 95 + slack) : null;
+    if (loose) {
+      const all = near.get("boulder") ?? [];
+      near.set("boulder", all);
+      for (let q = 0; q < loose.length; q += 5)
+        all.push([loose, q, pose.x, pose.z]);
+    }
     const matrix = new THREE.Matrix4();
     const turn = new THREE.Quaternion();
     const up = new THREE.Vector3(0, 1, 0);
     const at = new THREE.Vector3();
     const size = new THREE.Vector3();
-    for (const [, plant] of PLANTS) {
+    for (const plant of LEAFY) {
       const all = near.get(plant) ?? [];
       let mesh = this.leafy.get(plant);
       if (all.length > (mesh?.instanceMatrix.count ?? 0)) {
         mesh?.removeFromParent();
         mesh?.dispose();
         mesh = new THREE.InstancedMesh(
-          this.foliage.near[plant],
-          this.foliage.nearMaterial,
+          plant === "boulder" ? this.boulder : this.foliage.near[plant],
+          plant === "boulder"
+            ? this.materials.boulder
+            : this.foliage.nearMaterial,
           Math.ceil(all.length * 1.5) + 8,
         );
         // It surrounds the camera, so it is always in view.
         mesh.frustumCulled = false;
         mesh.receiveShadow = true;
-        if (this.quality.close) casts(mesh, "leaves");
+        if (plant === "boulder") casts(mesh, "small");
+        else if (this.quality.close) casts(mesh, "leaves");
         this.leafy.set(plant, mesh);
         this.scene.add(mesh);
       }
@@ -1675,7 +1718,44 @@ export class World {
     }
     this.shadowsStale[2] = true;
   }
-  private leafy = new Map<Plant, THREE.InstancedMesh>();
+  /**
+   * Loose rock on the slopes of the mountains around the viewer: x and z from
+   * there, height, turn and size. The same stones lie there every time.
+   */
+  private scree(pose: Pose, range: number): Float32Array | null {
+    const { x0, z0 } = this.index;
+    const bi = Math.floor((pose.x - x0) / BLOCK);
+    const bj = Math.floor((pose.z - z0) / BLOCK);
+    const block = this.blocks.get(`${bi}_${bj}`);
+    if (typeof block !== "object" || !block.relief) return null;
+    const [ox, oz] = [x0 + bi * BLOCK, z0 + bj * BLOCK];
+    if (strengthAt(block.relief, pose.x - ox, pose.z - oz) > -0.4) return null;
+    const cell = 2.3;
+    const [i0, j0] = [Math.round(pose.x / cell), Math.round(pose.z / cell)];
+    const n = Math.ceil(range / cell);
+    const out: number[] = [];
+    for (let j = j0 - n; j <= j0 + n; j++)
+      for (let i = i0 - n; i <= i0 + n; i++) {
+        const [r, s, t] = [hash(i, j), hash(j, i + 11), hash(i + 5, j + 3)];
+        const fine = hash(i + 23, j + 41);
+        const x = (i + s) * cell;
+        const z = (j + t) * cell;
+        if (Math.hypot(x - pose.x, z - pose.z) > range) continue;
+        // Rocks gather in patches; most are the size of a football.
+        const patch = hash(Math.floor(i / 7), Math.floor(j / 7));
+        if (r > 0.25 + 0.6 * patch) continue;
+        const strength = strengthAt(block.relief, x - ox, z - oz);
+        if (strength > -0.4) continue;
+        const y = this.bareTerrain(x, z);
+        if (y === null) continue;
+        const size = 0.07 + 0.8 * fine ** 9 + 0.17 * t;
+        out.push(x - pose.x, y - size * 0.15, z - pose.z, r * 50, size);
+      }
+    return new Float32Array(out);
+  }
+
+  private leafy = new Map<Grove["plant"], THREE.InstancedMesh>();
+  private boulder = boulderGeometry();
   private leafSpot = { x: -1e9, z: 0, tiles: -1 };
   /** Counts tiles put up and taken down. */
   private changes = 0;
@@ -2303,6 +2383,7 @@ export class World {
     for (const g of Object.values(this.props)) g.dispose();
     for (const g of this.lamps) g.dispose();
     this.pool.dispose();
+    this.boulder.dispose();
     grids.clear();
     this.environment?.dispose();
     this.water.dispose();

@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { detailShader } from "./detail";
 import { mirror } from "./facade";
 import { reliefShader } from "./relief";
+import { threeSided } from "./rock";
 import {
   grade,
   graded,
@@ -28,16 +29,20 @@ uniform highp sampler2D uWaves;
 ${stillWater}
 vec2 slopeOf(vec2 p) { return texture2D(uWaves, p).rg - .502; }
 // Swell, wind waves and ripples, each turned and scaled so that no pattern
-// ever lines up. Mip-maps flatten each before it could shimmer.
+// ever lines up. Mip-maps flatten each before it could shimmer; calm_ tells
+// how much slope was lost that way, which widens the sun's glitter instead.
+float calm_ = 0.;
 vec3 waves(vec2 p, float t, float dist) {
   p += (noise4(p * .021).rg - .5) * 5.;
-  vec2 q = mat2(.82, .57, -.57, .82) * p, r = mat2(.36, -.93, .93, .36) * p, s = mat2(.7, .714, -.714, .7) * p;
+  vec2 q = mat2(.82, .57, -.57, .82) * p, r = mat2(.36, -.93, .93, .36) * p, s = mat2(.7, .714, -.714, .7) * p, u = mat2(-.51, .86, -.86, -.51) * p;
   // Gusts roughen patches; far out only a gentle swell remains visible.
-  float gust = .5 + noise4(p * .0061 + t * .01).r;
-  vec2 w = slopeOf(p * .0037 + vec2(t * .0021, t * .0013)) * .12 * smoothstep(6000., 900., dist);
-  w += slopeOf(q * .0191 + vec2(-t * .0061, t * .0043)) * .11 * smoothstep(2600., 250., dist) * gust;
-  w += slopeOf(r * .071 + vec2(t * .017, -t * .013)) * .2 * smoothstep(700., 60., dist) * gust;
-  w += slopeOf(s * .293 + vec2(t * .043, t * .031)) * .24 * smoothstep(110., 12., dist) * (.3 + gust);
+  float gust = .62 + .76 * noise4(p * .0061 + t * .01).r;
+  vec2 w = slopeOf(p * .0037 + vec2(t * .0021, t * .0013)) * .1 * smoothstep(6000., 900., dist);
+  w += slopeOf(q * .0191 + vec2(-t * .0061, t * .0043)) * .1 * smoothstep(2600., 250., dist) * gust;
+  w += slopeOf(r * .083 + vec2(t * .017, -t * .013)) * .15 * smoothstep(700., 60., dist) * gust;
+  w += slopeOf(s * .31 + vec2(t * .043, t * .031)) * .11 * smoothstep(160., 14., dist) * (.3 + gust);
+  w += slopeOf(u * 1.07 + vec2(-t * .09, t * .11)) * .075 * smoothstep(46., 5., dist) * (.3 + gust);
+  calm_ = smoothstep(5., 400., dist);
   return normalize(vec3(w.x, 1., w.y));
 }
 // The satellite sees what comes out of the water: turquoise over sand, blue
@@ -49,16 +54,19 @@ vec3 seaColor(vec3 photo) {
   return max(c, vec3(.004, .018, .026)) * (1. - .45 * smoothstep(.14, .4, l));
 }
 vec3 seaLight(vec3 sea, vec3 V, vec3 n, float dist) {
-  vec3 R = reflect(V, n); R.y = abs(R.y) + .015;
+  vec3 R = reflect(V, n); R.y = abs(R.y) + .01;
   // Unresolved waves tilt towards the viewer: the mirror weakens and shows
   // the bluer sky higher up.
-  float far_ = smoothstep(20., 1500., dist);
-  float fres = .02 + mix(.5, .4, far_) * pow(1. - clamp(dot(-V, n), .1, 1.) * .94, 5.);
-  R.y += .22 + .1 * far_;
+  float far_ = smoothstep(20., 1500., dist), facing = clamp(dot(-V, n), 0., 1.);
+  float fres = .02 + mix(.74, .5, far_) * pow(1. - mix(facing, max(facing, .2), .85), 5.);
+  R.y += .09 + .16 * far_;
   vec3 s = skyColor(normalize(R));
-  vec3 c = sea * (.4 + .75 * max(uSun.y, 0.)) * uDay + s * fres;
-  float glint = pow(max(dot(normalize(R), uSun), 0.), 340.) * 6.;
-  return c + uSunColor * glint * (1. - uNight);
+  // Light that went into the water comes out of the thin backs of the waves.
+  float thin = clamp(dot(n.xz, -normalize(uSun.xz + 1e-4)) * 2.2, 0., 1.) * max(dot(V, uSun), 0.);
+  vec3 c = sea * (.42 + .8 * max(uSun.y, 0.)) * (1. + thin * 1.3) * uDay * (1. - fres) + s * fres;
+  // Glitter: sharp sparks close by, a broad shining path far away.
+  float tight = mix(1500., 130., calm_), spark = pow(max(dot(normalize(R), uSun), 0.), tight) * mix(26., 2.4, calm_);
+  return c + uSunColor * spark * (1. - uNight);
 }
 `;
 
@@ -105,7 +113,7 @@ export interface GroundUniforms {
 const paving = /* glsl */ `
 vec2 pavers(vec2 p, vec2 size, float gap) {
   vec2 q = p / size; q.x += .5 * mod(floor(q.y), 2.);
-  vec2 w = fwidth(p) / size;
+  vec2 w = max(abs(detailDx) + abs(detailDy), vec2(1e-5)) / size;
   float joint = stripe(q.x, 1. - gap / size.x, w.x) * stripe(q.y, 1. - gap / size.y, w.y);
   return vec2(joint, mix(hash12(floor(q)), .5, smoothstep(.3, 1., max(w.x, w.y))));
 }
@@ -133,22 +141,25 @@ varying vec4 vGround; varying vec3 vWorldP; varying vec3 vRelief;
 uniform sampler2D uPhoto, uShore, uPaint, uSurface;
 uniform float uWet, uHasPaint;
 float wet = 0.; vec3 waveN = vec3(0., 1., 0.); vec2 bump = vec2(0.), slope = vec2(0.);
-${water}${reading}${mirror}${detailShader}${reliefShader}${paving}
+${water}${reading}${mirror}${detailShader}${threeSided}${reliefShader}${paving}
 // Turns a blurry map edge into a crisp, slightly ragged one.
 float edge(float v, float rag, float w) { return smoothstep(.5 - w, .5 + w, v + rag); }`,
     color: /* glsl */ `
 vec3 photo = readPhoto(texture2D(uPhoto, vGround.xy));
 vec3 seen = photo;
 vec2 gp = vWorldP.xz;
-detailDx = dFdx(gp); detailDy = dFdy(gp);
-float dist = length(vWorldP - cameraPosition);
-vec3 V = (vWorldP - cameraPosition) / dist;
+// Far from the middle of the map world coordinates are too coarse for grains
+// of sand, so close-up textures count from the corner of the 8 km square.
+vec2 lp = vGround.xy * 8000.;
+detailDx = dFdx(vRay.xz); detailDy = dFdy(vRay.xz);
+float dist = length(vRay);
+vec3 V = vRay / dist;
 float px = sqrt(abs(detailDx.x * detailDy.y - detailDx.y * detailDy.x)) + 1e-4;
 float light_ = dot(photo, vec3(.33));
 float shore = uWet > 1.5 ? (texture2D(uShore, vGround.xy).r - .502) * 80.5 : (uWet > .5 ? 40. : -40.);
 // The satellite's pixels along the shore are half water; paint them as sand.
 float brim = smoothstep(-38., -12., shore);
-photo = mix(photo, vec3(.5, .42, .31) * mix(1., clamp(light_ / .4, .6, 1.3), .5), brim * .85);
+photo = mix(photo, vec3(.52, .455, .36) * mix(1., clamp(light_ / .4, .6, 1.3), .5), brim * .85);
 light_ = dot(photo, vec3(.33));
 float leafy = smoothstep(.0, .02, photo.g - photo.r) * (1. - brim);
 // Shadows caught by the satellite would darken the street a second time.
@@ -176,11 +187,13 @@ if (wet < 1.) {
   // Open ground: loose pale sand over a packed crust full of small stones.
   float drift = max(max(dune, edge(cover.b, 0., .3)), smoothstep(.5, .68, g0.g * .6 + g1.b * .4) * .8) * (1. - rock);
   vec4 grit = vec4(0., 0., .5, .5), sand = grit;
-  if (drift < .99) grit = detail(0., gp, 3.);
-  if (drift > .01) sand = detail(1., gp, 3.);
-  vec4 broad = detail(4., gp + 40., 31.);
+  if (drift < .99) grit = detail(0., lp, 3.);
+  if (drift > .01) sand = detail(1., lp, 3.);
+  vec4 broad = detail(4., lp + 40., 31.);
   if (rock > .01) {
-    vec4 crag = detail(3., gp, 9.), slab = detail(3., gp * vec2(1., 1.3) + 9., 61.);
+    // Slopes are seen from the side as well, or the stone would smear down them.
+    vec3 lie = normalize(cross(dFdy(vRay), dFdx(vRay))), spot = vec3(lp.x, vWorldP.y, lp.y);
+    vec4 crag = threeSided(3., spot, vRay, lie, 9.), slab = threeSided(3., spot + 9., vRay, lie, 53.);
     grit = mix(grit, vec4(crag.rg * 1.3 + slab.rg, crag.b, crag.a * .55 + slab.a * .45), rock);
     // Tilted beds of rock.
     float bed = noise4(vec2(vWorldP.y * .75 + gp.x * .05 + (g0.r - .5) * 3., 7.)).r;
@@ -208,7 +221,7 @@ if (wet < 1.) {
   float lawn = edge(max(cover.r * (.72 + .28 * leafy), leafy * (.8 - cover.g)), rag, clamp(px * .4, .1, .5)) * (1. - hard);
   land = mix(land, tint * (.55 + .9 * loose.a), paint.a * (1. - green) * (1. - hard) * .9);
   if (lawn > .01) {
-    vec4 blade = detail(2., gp, 1.6), turf = detail(2., gp + 7., 9.);
+    vec4 blade = detail(2., lp, 1.6), turf = detail(2., lp + 7., 9.);
     vec3 grass = mix(vec3(.085, .118, .034), vec3(.165, .185, .07), clamp(g0.r * .7 + g1.g * .6 - .25 + (turf.a - .4) * .7, 0., 1.));
     grass *= mix(vec3(.5, .56, .5), vec3(1.5, 1.42, 1.2), smoothstep(.1, .85, blade.a)) * mix(1., .9 + .2 * step(.5, fract(gp.x * .13 + gp.y * .08)), green * smoothstep(.88, .92, paint.a));
     grass = mix(grass, grass * (.4 + seen / max(dot(seen, vec3(.3, .6, .1)), .02) * .6), .5);
@@ -218,7 +231,7 @@ if (wet < 1.) {
     bump = mix(bump, blade.rg * .75 + turf.rg * .25, lawn);
   }
   if (hard > .01) {
-    vec4 worn = detail(4., gp, 3.), stain = detail(4., gp + 3., 27.);
+    vec4 worn = detail(4., lp, 3.), stain = detail(4., lp + 3., 27.);
     // Forecourts differ from plot to plot; painted squares keep their colour.
     float pick = noise4(floor(gp / 70.) * 31.).r;
     vec3 base = pick < .4 ? vec3(.36, .31, .245) : pick < .75 ? vec3(.33, .315, .29) : vec3(.33, .235, .185);
@@ -227,7 +240,7 @@ if (wet < 1.) {
     float smooth_ = smoothstep(.12, .09, tint.r - tint.b) * step(.8, painted) * step(tint.r, .5);
     // Pale painted ground is a promenade of large slabs.
     pick = max(pick, step(.5, painted) * step(.4, tint.b));
-    vec2 slabs = pick < .5 ? pavers(gp, vec2(.2, .1), .006) : pavers(gp, vec2(.6, .4), .008);
+    vec2 slabs = pick < .5 ? pavers(lp, vec2(.2, .1), .006) : pavers(lp, vec2(.6, .4), .008);
     float block_ = 1. - smooth_;
     base *= mix(1., (.62 + .38 * slabs.x) * (.86 + .28 * slabs.y), block_);
     base *= (.6 + .8 * worn.a) * (.72 + .56 * stain.a);

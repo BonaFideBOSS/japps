@@ -16,7 +16,7 @@ interface Layer {
 }
 
 const placing = /* glsl */ `
-uniform sampler2D uPhoto, uSurface;
+uniform sampler2D uPhoto, uSurface, uShore; uniform float uWet;
 uniform vec4 uTileBox; // tile corner and block corner in the world
 uniform vec4 uPatch;   // first node of the height patch, cell size, cells per side
 uniform vec2 uSnap;
@@ -39,6 +39,11 @@ float groundAt(vec2 p) {
 vec2 coverAt(vec2 p) {
   vec2 t = (p - uTileBox.xy) / ${TILE}.;
   if (t.x < 0. || t.y < 0. || t.x > 1. || t.y > 1.) return vec2(0.);
+  // Nothing grows in the sea, however green the satellite saw it.
+  if (uWet > .5) {
+    float shore = uWet > 1.5 ? (textureLod(uShore, (p - uTileBox.zw) / ${BLOCK}., 0.).r - .502) * 80.5 : 40.;
+    if (shore > -18.) return vec2(0.);
+  }
   vec4 cover = textureLod(uSurface, t, 0.);
   vec3 photo = pow(textureLod(uPhoto, (p - uTileBox.zw) / ${BLOCK}., 0.).rgb, vec3(2.2));
   float leafy = smoothstep(.0, .02, photo.g - photo.r);
@@ -124,6 +129,8 @@ export class NearGround {
   private uniforms = {
     uPhoto: { value: null as THREE.Texture | null },
     uSurface: { value: null as THREE.Texture | null },
+    uShore: { value: null as THREE.Texture | null },
+    uWet: { value: 0 },
     uTileBox: { value: new THREE.Vector4() },
     uNodes: { value: new Float32Array(NODES * NODES) },
   };
@@ -207,7 +214,9 @@ export class NearGround {
     this.group.visible =
       altitude < 9 && !sculpted && !!heights && !!look?.uSurface.value;
     if (!this.group.visible || !heights || !look) return;
-    const { uPhoto, uSurface, uTileBox, uNodes } = this.uniforms;
+    const { uPhoto, uSurface, uShore, uWet, uTileBox, uNodes } = this.uniforms;
+    uShore.value = look.uShore.value;
+    uWet.value = look.uWet.value;
     uPhoto.value = look.uPhoto.value;
     uSurface.value = look.uSurface.value;
     const box = look.uCorner.value;

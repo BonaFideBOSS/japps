@@ -58,17 +58,17 @@ export function noiseTexture() {
 
 /** Tileable water: slopes in red and green, height in blue. */
 export function waveTexture() {
-  const size = 128;
+  const size = 256;
   const trains: number[][] = [];
   let s = 77;
   const random = () => {
     s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
     return s / 2 ** 32;
   };
-  for (let i = 0; i < 46; i++) {
+  for (let i = 0; i < 84; i++) {
     // Mostly downwind, with energy falling for shorter waves.
     const a = (random() - 0.5) * 2.4 + 0.6;
-    const k = 2 + random() ** 1.6 * 26;
+    const k = 2 + random() ** 1.7 * 44;
     const [kx, ky] = [Math.round(Math.cos(a) * k), Math.round(Math.sin(a) * k)];
     const n = Math.hypot(kx, ky) || 1;
     trains.push([kx, ky, random() * 6.28, 1 / n ** 1.25]);
@@ -86,7 +86,7 @@ export function waveTexture() {
         h += Math.sin(t) * a;
       }
       data.set(
-        [128 + dx * 26, 128 + dy * 26, 128 + h * 60, 255].map((v) =>
+        [128 + dx * 20, 128 + dy * 20, 128 + h * 50, 255].map((v) =>
           Math.min(Math.max(v, 0), 255),
         ),
         (y * size + x) * 4,
