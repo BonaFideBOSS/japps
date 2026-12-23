@@ -1,5 +1,7 @@
 // Streams the city around the camera and draws it.
 import * as THREE from "three";
+import { CardTimer } from "./card-timer";
+import type { Packing } from "./compress";
 import { FreeCamera } from "./controls";
 import { deckHeight, decks } from "./decks";
 import { bakeDetail } from "./detail";
@@ -15,15 +17,17 @@ import {
 } from "./foliage";
 import { fetchPacked } from "./format";
 import type { Fitout, MeshData, TileData } from "./geometry";
+import { Governor } from "./governor";
 import { BLOCK, heightAt, type MapIndex, STEP, TILE, toLatLon } from "./grid";
-import { SURFACE } from "./ground-paint";
 import { type Label, LabelLayer } from "./labels";
+import { LampLight, onlyFar } from "./lamp-light";
 import {
   buildLandmarks,
   coat,
   raiseLandmark,
   setLandmarkNight,
 } from "./landmarks";
+import { casts, LIT, REFLECTED, shadowLayers } from "./layers";
 import {
   buildingMaterial,
   fitRange,
@@ -38,8 +42,11 @@ import {
 } from "./materials";
 import { NearGround } from "./near-ground";
 import { outdoorGeometries } from "./outdoor";
+import { Pipeline } from "./pipeline";
 import { landmarks, type Pose } from "./places";
 import { lampGeometries, mosqueGeometries, propGeometries } from "./props";
+import { guessLevel, type Level, type Quality, qualityOf } from "./quality";
+import { CityReflection } from "./reflections";
 import {
   FINE,
   groundMesh,
@@ -48,7 +55,7 @@ import {
   rim,
   strengthAt,
 } from "./relief";
-import { haze, noiseTexture, patch, shared, waveTexture } from "./shaders";
+import { noiseTexture, patch, shading, shared, waveTexture } from "./shaders";
 import { SignLayer } from "./signs";
 import {
   mirrored,
@@ -60,6 +67,7 @@ import { CHUNK, lampCold, lampHeads, lampPools } from "./street";
 import { letteringMaterial, streetMaterial } from "./street-material";
 import type {
   BlockResult,
+  Picture,
   Request,
   Response,
   StreetResult,
@@ -85,48 +93,23 @@ const NOWHERE = new THREE.Sphere();
 /** Squares that get real balconies, canopies and signs; PLOT in fitout.ts. */
 const PLOT = 250;
 
-interface Quality {
-  blockRadius: number;
-  tileRadius: number;
-  paint: number;
-  shadow: number;
-  pixelRatio: number;
-  trees: number;
-  /** Distance up to which plants show every leaf. */
-  leaves: number;
-  /** Distance up to which kerbs and street furniture are shown. */
-  streets: number;
-  /** Distance up to which facades have real balconies and signs. */
-  fit: number;
-}
-
-function pickQuality(): Quality {
-  const small =
-    window.matchMedia("(pointer: coarse)").matches ||
-    (navigator.hardwareConcurrency ?? 8) <= 4;
-  return small
-    ? {
-        blockRadius: 12000,
-        tileRadius: 1500,
-        paint: 1024,
-        shadow: 1024,
-        pixelRatio: Math.min(devicePixelRatio, 1.5),
-        trees: 0.5,
-        leaves: 90,
-        streets: 140,
-        fit: 110,
-      }
-    : {
-        blockRadius: 21000,
-        tileRadius: 2700,
-        paint: 2048,
-        shadow: 2048,
-        pixelRatio: Math.min(devicePixelRatio, 1.5),
-        trees: 1,
-        leaves: 170,
-        streets: 220,
-        fit: 200,
-      };
+/** What the browser tells about the device, for a first guess at the level. */
+function levelHere(): Level {
+  const gl = document.createElement("canvas").getContext("webgl2");
+  if (!gl) return "low";
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const level = guessLevel({
+    card: String(
+      gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "",
+    ),
+    touch: window.matchMedia("(pointer: coarse)").matches,
+    cores: navigator.hardwareConcurrency ?? 8,
+    memory: (navigator as { deviceMemory?: number }).deviceMemory ?? 0,
+    texture: gl.getParameter(gl.MAX_TEXTURE_SIZE),
+  });
+  // Browsers allow only a few open contexts.
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return level;
 }
 
 const suns: Record<
@@ -143,19 +126,22 @@ const suns: Record<
     bounce: string;
     night: number;
     exposure: number;
+    /** Density of the dust in the air at sea level. */
+    haze: number;
   }
 > = {
   day: {
     elevation: 41,
     azimuth: 222,
-    sun: "#fff6ea",
-    power: 4.3,
-    sky: "#4a80bd",
-    horizon: "#d3dadd",
-    ambient: 1.35,
-    bounce: "#b9ab98",
+    sun: "#ffefd6",
+    power: 5.6,
+    sky: "#78a6da",
+    horizon: "#e3ebf0",
+    ambient: 1.05,
+    bounce: "#a88c66",
     night: 0,
-    exposure: 1.1,
+    exposure: 0.95,
+    haze: 6.5e-5,
   },
   sunset: {
     elevation: 7,
@@ -168,6 +154,7 @@ const suns: Record<
     bounce: "#a98570",
     night: 0.3,
     exposure: 1.05,
+    haze: 1.1e-4,
   },
   night: {
     elevation: 38,
@@ -180,6 +167,7 @@ const suns: Record<
     bounce: "#a86a30",
     night: 1,
     exposure: 1.5,
+    haze: 6e-5,
   },
 };
 
@@ -199,9 +187,8 @@ interface Block {
   tiles: Map<string, GroundTile>;
   textures: THREE.Texture[];
 }
-/** Plants of one kind in a 250 m square; the detailed mesh exists only nearby. */
+/** Plants of one kind in a 250 m square. */
 interface Grove {
-  mesh: THREE.InstancedMesh | null;
   plant: Plant;
   x: number;
   z: number;
@@ -209,6 +196,21 @@ interface Grove {
   list: number[];
   source: Float32Array;
 }
+/** Plain boxes for all buildings of a 4 km square, tallest first. */
+interface Skyline {
+  mesh: THREE.Mesh;
+  geometry: THREE.InstancedBufferGeometry;
+  tops: Uint16Array;
+  /** Tile of each box, 0 to 3 within the square. */
+  tile: Uint8Array;
+}
+/** 0 for trees, 1 for large bushes, 2 for what is lost from sight first. */
+const plantSize = (plant: Plant) =>
+  plant === "shrub" || plant === "scrub"
+    ? 2
+    : plant === "ball" || plant === "bougainvillea"
+      ? 1
+      : 0;
 /** Kerbs, signs and furniture of a 250 m square near the camera. */
 interface Street {
   mesh: THREE.Mesh | null;
@@ -225,6 +227,8 @@ interface Tile {
   /** Small things on roofs. */
   /** Small parts, shown up to `reach` metres, further from high up. */
   close: { mesh: THREE.Mesh; reach: number; rise: number }[];
+  /** Plant stand-ins; bushes are left out first with distance. */
+  woods: { mesh: THREE.InstancedMesh; counts: number[] }[];
   data: TileData;
   paint: THREE.Texture | null;
   surface: THREE.Texture | null;
@@ -234,16 +238,26 @@ interface Tile {
 export class World {
   camera = new THREE.PerspectiveCamera(58, 1, 0.5, 90000);
   controls: FreeCamera;
-  quality = pickQuality();
+  quality: Quality;
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private sun = new THREE.DirectionalLight();
   /** Casts the wide shadow cascade; adds no light of its own. */
   private wide = new THREE.DirectionalLight("#fff", 0);
+  /** Casts the sharpest one, a few dozen metres around the viewer. */
+  private close = new THREE.DirectionalLight("#fff", 0);
   private fill = new THREE.HemisphereLight();
   private sky: THREE.Mesh;
   private environment: THREE.WebGLRenderTarget | null = null;
-  private fog = new THREE.FogExp2("#dcd6c8", 4e-5);
+  private haze = new THREE.Color("#dcd6c8");
+  /** Null on weak devices, which draw straight to the screen. */
+  private pipeline: Pipeline | null = null;
+  private governor = new Governor();
+  private timer_: CardTimer;
+  private lampLight: LampLight;
+  /** The picture blocks this graphics card reads. */
+  private packing: Packing = null;
+  private city: CityReflection | null = null;
   private workers: Worker[] = [];
   private jobs = new Map<
     number,
@@ -254,14 +268,7 @@ export class World {
   private arrived: Response[] = [];
   private blocks = new Map<string, Block | "loading" | "failed">();
   private tiles = new Map<string, Tile | "loading" | "failed">();
-  private skyline = new Map<
-    string,
-    {
-      mesh: THREE.Mesh;
-      tops: Uint16Array;
-      geometry: THREE.InstancedBufferGeometry;
-    }
-  >();
+  private skyline = new Map<string, Skyline>();
   private blockKinds = new Map<string, "land" | "sea" | "mixed">();
   private tileKeys = new Set<string>();
   private roadKeys = new Set<string>();
@@ -275,30 +282,34 @@ export class World {
     /** The same surface for the coarse roads of the far view. */
     farRoad: roadMaterial(this.clear),
     street: streetMaterial(),
-    pool: new THREE.MeshBasicMaterial({
-      map: glowTexture(),
-      transparent: true,
-      opacity: 0.2,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      polygonOffset: true,
-      polygonOffsetFactor: 0,
-      polygonOffsetUnits: -40,
-      fog: false,
-    }),
+    pool: onlyFar(
+      new THREE.MeshBasicMaterial({
+        map: glowTexture(),
+        transparent: true,
+        opacity: 0.2,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        polygonOffset: true,
+        polygonOffsetFactor: 0,
+        polygonOffsetUnits: -40,
+        fog: false,
+      }),
+    ),
     /** Light of the shops on the pavement. */
-    spill: new THREE.MeshBasicMaterial({
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.36,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      side: THREE.DoubleSide,
-      polygonOffset: true,
-      polygonOffsetFactor: 0,
-      polygonOffsetUnits: -40,
-      fog: false,
-    }),
+    spill: onlyFar(
+      new THREE.MeshBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.36,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        polygonOffset: true,
+        polygonOffsetFactor: 0,
+        polygonOffsetUnits: -40,
+        fog: false,
+      }),
+    ),
     lid: lidMaterial(),
     rail: railMaterial(),
     prop: patch(
@@ -355,8 +366,10 @@ export class World {
   private night = 0;
   private mirrors: THREE.MeshStandardMaterial[] = [];
   /** Shadow cascades that no longer match the city. */
-  private shadowsStale = [true, true];
-  private shadowKeys = ["", ""];
+  private shadowsStale = [true, true, true];
+  private stale() {
+    this.shadowsStale.fill(true);
+  }
   private sunDirection = new THREE.Vector3(0, 1, 0);
 
   static async create(
@@ -365,8 +378,12 @@ export class World {
     index: MapIndex,
     pose: Pose,
     onStatus: (status: Status) => void,
+    level?: Level,
   ) {
-    const world = new World(canvas, overlay, index, pose, onStatus);
+    const quality = qualityOf(level ?? levelHere());
+    // Materials are made with the world, so this comes first.
+    shading.lampSides = quality.level !== "low";
+    const world = new World(canvas, overlay, index, pose, onStatus, quality);
     await world.warmUp();
     return world;
   }
@@ -377,20 +394,37 @@ export class World {
     private index: MapIndex,
     pose: Pose,
     private onStatus: (status: Status) => void,
+    quality: Quality,
   ) {
+    this.quality = quality;
     shared.uNoise.value = noiseTexture();
     shared.uWaves.value = waveTexture();
     this.renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: !quality.samples,
       stencil: true,
       powerPreference: "high-performance",
     });
-    this.detail = bakeDetail(
-      this.renderer,
-      window.matchMedia("(pointer: coarse)").matches ? 512 : 1024,
+    if (quality.samples && Pipeline.fits(this.renderer))
+      this.pipeline = new Pipeline(this.renderer, quality);
+    // With a real glow around bright things, lamps shrink to their true size.
+    if (this.pipeline) {
+      this.materials.lamp.size = 2.6;
+      this.materials.lamp.color.setScalar(7);
+    }
+    this.timer_ = new CardTimer(
+      this.renderer.getContext() as WebGL2RenderingContext,
     );
-    this.foliage = buildFoliage(this.renderer);
+    this.lampLight = new LampLight(this.renderer, quality);
+    const { extensions } = this.renderer;
+    this.packing = extensions.has("WEBGL_compressed_texture_s3tc")
+      ? "bc"
+      : extensions.has("WEBGL_compressed_texture_etc")
+        ? "etc"
+        : null;
+    if (quality.mirror) this.city = new CityReflection(this.renderer, quality);
+    this.detail = bakeDetail(this.renderer, quality.detail);
+    this.foliage = buildFoliage(this.renderer, quality.foliage);
     leafRange.value = this.quality.leaves;
     wind.value = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? 0
@@ -403,10 +437,8 @@ export class World {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
-    this.renderer.setPixelRatio(this.quality.pixelRatio);
     this.controls = new FreeCamera(canvas, pose);
     this.labelLayer = new LabelLayer(overlay);
-    this.scene.fog = this.fog;
 
     this.sky = new THREE.Mesh(
       new THREE.SphereGeometry(10, 48, 24),
@@ -417,14 +449,21 @@ export class World {
     this.sky.renderOrder = 100;
     this.scene.add(this.sky, this.sun, this.sun.target);
     this.scene.add(this.wide, this.wide.target, this.fill);
-    for (const o of [this.sky, this.sun, this.wide, this.fill]) mirrored(o);
-    for (const light of [this.sun, this.wide]) {
+    if (quality.close) this.scene.add(this.close, this.close.target);
+    const lights = this.lights();
+    for (const o of [this.sky, this.fill, ...lights]) {
+      mirrored(o);
+      o.layers.enable(REFLECTED);
+    }
+    lights.forEach((light, k) => {
       light.castShadow = true;
-      light.shadow.mapSize.setScalar(this.quality.shadow);
+      const size = k === 2 ? quality.close : quality.shadow;
+      light.shadow.mapSize.setScalar(size);
       light.shadow.bias = -0.0003;
       // The city stands still, so shadows are only redrawn after moving.
       light.shadow.autoUpdate = false;
-    }
+      shadowLayers(light.shadow.camera, k);
+    });
 
     for (const [i, j, kind] of index.blocks)
       this.blockKinds.set(`${i}_${j}`, kind);
@@ -461,7 +500,12 @@ export class World {
         })),
     ];
     this.addHorizon();
-    for (let i = 0; i < 2; i++) {
+    // Leave cores for the page, the browser and later the physics.
+    const helpers = Math.min(
+      Math.max(Math.floor((navigator.hardwareConcurrency ?? 4) / 3), 2),
+      4,
+    );
+    for (let i = 0; i < helpers; i++) {
       const worker = new Worker(new URL("./worker.ts", import.meta.url), {
         type: "module",
       });
@@ -480,6 +524,23 @@ export class World {
     this.watcher.observe(canvas);
     canvas.addEventListener("webglcontextlost", this.contextLost);
     this.resize();
+  }
+
+  /** Lights in the order of their shadow maps. */
+  private lights() {
+    const { sun, wide, close } = this;
+    return this.quality.close ? [sun, wide, close] : [sun, wide];
+  }
+
+  /**
+   * Compiles in the background what an object needs. The picture it is drawn
+   * into decides which shader that is.
+   */
+  private prepare(object: THREE.Object3D) {
+    this.renderer.setRenderTarget(this.pipeline?.picture ?? null);
+    const done = this.renderer.compileAsync(object, this.camera, this.scene);
+    this.renderer.setRenderTarget(null);
+    return done;
   }
 
   /**
@@ -540,8 +601,8 @@ export class World {
     show(wall, m.rail);
     show(wall, m.lid).receiveShadow = false;
     try {
-      await this.renderer.compileAsync(room, this.camera, this.scene);
-      await this.renderer.compileAsync(this.scene, this.camera);
+      await this.prepare(room);
+      await this.prepare(this.scene);
     } catch {
       // Compiling on first use still works, only less smoothly.
     }
@@ -580,13 +641,29 @@ export class World {
     });
     setLandmarkNight([mark], this.night);
     mark.visible = false;
-    void this.renderer
-      .compileAsync(mark, this.camera, this.scene)
-      .finally(() => {
-        mark.visible = true;
-        this.shadowsStale = [true, true];
+    void this.prepare(mark).finally(() => {
+      mark.visible = true;
+      this.stale();
+      mark.updateMatrixWorld(true);
+      mark.traverse((o) => {
+        if (!(o instanceof THREE.Mesh) || o.parent instanceof THREE.LOD) return;
+        o.geometry.computeBoundingSphere();
+        const { center, radius } = o.geometry.boundingSphere;
+        this.parts.push({
+          mesh: o,
+          centre: center.clone().applyMatrix4(o.matrixWorld),
+          radius,
+        });
       });
+    });
   }
+
+  /** Pieces of landmarks, left out when too small to be made out. */
+  private parts: {
+    mesh: THREE.Mesh;
+    centre: THREE.Vector3;
+    radius: number;
+  }[] = [];
 
   /** Hand over at most one finished piece per frame, so none feels heavy. */
   private unpack() {
@@ -667,36 +744,47 @@ export class World {
       unit.setIndex(
         Array.from(unit.index?.array ?? []).filter((_, i) => i < 18 || i >= 24),
       );
+      // Four tiles share one draw call.
+      const cells = new Map<string, [number, number][]>();
       let from = 0;
-      let batch = 0;
       for (const [i, j, count] of meta.tiles as number[][]) {
+        const key = `${i >> 1}_${j >> 1}`;
+        const cell = cells.get(key) ?? [];
+        cells.set(key, cell);
+        const part = (i & 1) + (j & 1) * 2;
+        for (let k = 0; k < count; k++) cell.push([from + k, part]);
+        from += count;
+      }
+      let batch = 0;
+      for (const [key, list] of cells) {
         // Hand the page back every few thousand buildings.
-        batch += count;
-        if (batch > 12000) {
+        batch += list.length;
+        if (batch > 9000) {
           batch = 0;
           await new Promise((done) => setTimeout(done));
           if (this.disposed) return;
         }
+        const count = list.length;
+        list.sort((a, b) => zh[total + b[0]] - zh[total + a[0]]);
         const box = new Float32Array(count * 4);
         const lift = new Float32Array(count * 4);
         const color = new Uint8Array(count * 4);
         const tops = new Uint16Array(count);
-        let high = 0;
-        for (let k = 0; k < count; k++) {
-          const q = from + k;
-          box.set(
-            [xy[q] / 10, xy[total + q] / 10, wd[q] / 10, wd[total + q] / 10],
-            k * 4,
-          );
-          lift.set(
-            [zh[q] / 10, zh[total + q] / 10, (r[q] / 255) * Math.PI, 3],
-            k * 4,
-          );
+        const tile = new Uint8Array(count);
+        list.forEach(([q, part], k) => {
+          // Files count from the middle of a tile, the mesh from that of four.
+          box[k * 4] = xy[q] / 10 + ((part & 1) - 0.5) * TILE;
+          box[k * 4 + 1] = xy[total + q] / 10 + ((part >> 1) - 0.5) * TILE;
+          box[k * 4 + 2] = wd[q] / 10;
+          box[k * 4 + 3] = wd[total + q] / 10;
+          lift[k * 4] = zh[q] / 10;
+          lift[k * 4 + 1] = Math.max(zh[total + q] / 10, 0.1);
+          lift[k * 4 + 2] = (r[q] / 255) * Math.PI;
+          lift[k * 4 + 3] = 3;
           color.set([c[q], c[total + q], c[total * 2 + q], s[q]], k * 4);
           tops[k] = zh[total + q] / 10;
-          high = Math.max(high, tops[k]);
-        }
-        from += count;
+          tile[k] = part;
+        });
         const geometry = new THREE.InstancedBufferGeometry();
         geometry.setAttribute("position", unit.getAttribute("position"));
         geometry.setAttribute("normal", unit.getAttribute("normal"));
@@ -714,21 +802,31 @@ export class World {
           new THREE.InstancedBufferAttribute(color, 4, true),
         );
         geometry.instanceCount = count;
+        const high = tops[0];
         geometry.boundingSphere = new THREE.Sphere(
           new THREE.Vector3(0, high / 2, 0),
-          1700 + high,
+          3100 + high,
         );
         const mesh = new THREE.Mesh(geometry, this.materials.skyline);
-        const [x, z] = this.tileCentre(i, j);
-        mesh.position.set(x, 0, z);
+        const [ci, cj] = key.split("_").map(Number);
+        mesh.position.set(
+          this.index.x0 + (ci + 0.5) * TILE * 2,
+          0,
+          this.index.z0 + (cj + 0.5) * TILE * 2,
+        );
         mesh.matrixAutoUpdate = false;
         mesh.updateMatrix();
+        mesh.layers.enable(REFLECTED);
         this.scene.add(mesh);
-        // The detailed version may have arrived first.
-        mesh.visible = typeof this.tiles.get(`${i}_${j}`) !== "object";
-        this.skyline.set(`${i}_${j}`, { mesh, tops, geometry });
-        const block = this.blocks.get(`${i >> 2}_${j >> 2}`);
-        if (typeof block === "object") this.settleSkyline(i, j, block.heights);
+        this.skyline.set(key, { mesh, tops, geometry, tile });
+        const block = this.blocks.get(`${ci >> 1}_${cj >> 1}`);
+        if (typeof block === "object") this.settleSkyline(key, block.heights);
+        // The detailed version of a tile may have arrived first.
+        for (let k = 0; k < 4; k++) {
+          const [i, j] = [ci * 2 + (k & 1), cj * 2 + (k >> 1)];
+          if (typeof this.tiles.get(`${i}_${j}`) === "object")
+            this.hideBoxes(i, j, true);
+        }
       }
       this.sincePlan = 1;
     } catch {
@@ -736,10 +834,11 @@ export class World {
     }
   }
 
-  /** Put the simple buildings of a tile on the real terrain. */
-  private settleSkyline(i: number, j: number, heights: Float32Array) {
-    const entry = this.skyline.get(`${i}_${j}`);
+  /** Put the simple buildings of a square on the real terrain. */
+  private settleSkyline(key: string, heights: Float32Array) {
+    const entry = this.skyline.get(key);
     if (!entry) return;
+    const [ci, cj] = key.split("_").map(Number);
     const box = entry.geometry.getAttribute("aBox");
     const lift = entry.geometry.getAttribute("aLift");
     let low = Infinity;
@@ -747,8 +846,8 @@ export class World {
     for (let k = 0; k < box.count; k++) {
       const y = heightAt(
         heights,
-        box.getX(k) + (i % 4) * TILE + TILE / 2,
-        box.getY(k) + (j % 4) * TILE + TILE / 2,
+        box.getX(k) + (ci & 1) * TILE * 2 + TILE,
+        box.getY(k) + (cj & 1) * TILE * 2 + TILE,
       );
       lift.setW(k, y);
       low = Math.min(low, y);
@@ -758,14 +857,57 @@ export class World {
     entry.geometry.boundingSphere?.center.setY((low + high) / 2);
   }
 
+  /** Boxes give way to the real buildings of a tile, except in reflections. */
+  private hideBoxes(i: number, j: number, hidden: boolean) {
+    const entry = this.skyline.get(`${i >> 1}_${j >> 1}`);
+    if (!entry) return;
+    const lift = entry.geometry.getAttribute("aLift");
+    const part = (i & 1) + (j & 1) * 2;
+    // A negative height marks a hidden box, see skylineMaterial.
+    for (let k = 0; k < lift.count; k++)
+      if (entry.tile[k] === part)
+        lift.setY(k, Math.abs(lift.getY(k)) * (hidden ? -1 : 1));
+    lift.needsUpdate = true;
+  }
+
   private tileCentre(i: number, j: number): [number, number] {
     return [this.index.x0 + (i + 0.5) * TILE, this.index.z0 + (j + 0.5) * TILE];
   }
 
   // ----- streaming -----
 
-  private texture(image: ImageBitmap, color: boolean) {
-    const texture = new THREE.Texture(image);
+  private texture(image: Picture, color: boolean) {
+    if ("levels" in image) {
+      const { packing, alpha, levels } = image;
+      const texture = new THREE.CompressedTexture(
+        levels,
+        levels[0].width,
+        levels[0].height,
+        packing === "etc"
+          ? THREE.RGB_ETC2_Format
+          : alpha
+            ? THREE.RGBA_S3TC_DXT5_Format
+            : THREE.RGB_S3TC_DXT1_Format,
+      );
+      texture.magFilter = THREE.LinearFilter;
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.anisotropy = 8;
+      texture.needsUpdate = true;
+      // The blocks live on the card now; the page need not keep them.
+      texture.onUpdate = () => {
+        texture.mipmaps = [];
+      };
+      return texture;
+    }
+    const plain = "pixels" in image;
+    const texture = plain
+      ? new THREE.DataTexture(image.pixels, image.size, image.size)
+      : new THREE.Texture(image);
+    if (plain) {
+      texture.magFilter = THREE.LinearFilter;
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.generateMipmaps = true;
+    }
     // The ground shader decodes sRGB itself, so blending stays predictable.
     texture.colorSpace = THREE.NoColorSpace;
     texture.flipY = false;
@@ -776,7 +918,9 @@ export class World {
       texture.minFilter = THREE.LinearFilter;
     }
     texture.needsUpdate = true;
-    texture.onUpdate = () => image.close();
+    texture.onUpdate = () => {
+      if (!plain) image.close();
+    };
     return texture;
   }
 
@@ -818,6 +962,7 @@ export class World {
         };
         const mesh = new THREE.Mesh(coarse, groundMaterial(uniforms));
         mesh.receiveShadow = true;
+        mesh.layers.enable(REFLECTED);
         group.add(mesh);
         tiles.set(`${i}_${j}`, {
           mesh,
@@ -833,6 +978,7 @@ export class World {
         toGeometry(result.roads),
         this.materials.farRoad,
       );
+      roads.layers.enable(REFLECTED);
       roads.position.set(BLOCK / 2, 0, BLOCK / 2);
       group.add(roads);
     }
@@ -844,9 +990,8 @@ export class World {
       tiles,
       textures: water ? [photo, water] : [photo],
     });
-    for (let tj = 0; tj < 4; tj++)
-      for (let ti = 0; ti < 4; ti++)
-        this.settleSkyline(bi * 4 + ti, bj * 4 + tj, heights);
+    for (let k = 0; k < 4; k++)
+      this.settleSkyline(`${bi * 2 + (k & 1)}_${bj * 2 + (k >> 1)}`, heights);
     for (const mark of this.landmarks) {
       const { lift } = mark.userData;
       const { x, z } = mark.position;
@@ -885,11 +1030,11 @@ export class World {
     const add = (
       data: MeshData | null,
       material: THREE.Material,
-      cast = true,
+      cast: "large" | "small" | null = "large",
     ) => {
       if (!data) return null;
       const mesh = new THREE.Mesh(toGeometry(data), material);
-      mesh.castShadow = cast;
+      if (cast) casts(mesh, cast);
       mesh.receiveShadow = true;
       group.add(mesh);
       return mesh;
@@ -897,19 +1042,19 @@ export class World {
     add(tile.buildings, this.materials.building);
     for (const data of tile.structures) add(data, this.materials.street);
     for (const data of tile.trims) {
-      const mesh = add(data, this.materials.street);
+      const mesh = add(data, this.materials.street, "small");
       mesh?.geometry.computeBoundingSphere();
       if (mesh) close.push({ mesh, reach: 260, rise: 0 });
     }
     for (const data of tile.tops) {
-      const tops = add(data, this.materials.building, false);
+      const tops = add(data, this.materials.building, null);
       tops?.geometry.computeBoundingSphere();
       if (tops) close.push({ mesh: tops, reach: 150, rise: 5 });
     }
     this.signs.add(key, x, z, tile);
-    add(tile.walls, this.materials.structure);
-    add(tile.roads, this.materials.road, false);
-    const lids = add(tile.lids, this.materials.lid, false);
+    add(tile.walls, this.materials.structure, "small");
+    add(tile.roads, this.materials.road, null);
+    const lids = add(tile.lids, this.materials.lid, null);
     if (lids) {
       lids.renderOrder = -50;
       lids.receiveShadow = false;
@@ -932,16 +1077,20 @@ export class World {
         mesh.setMatrixAt(k, matrix.compose(at, turn, size));
       }
       mesh.computeBoundingSphere();
-      mesh.castShadow = true;
+      casts(mesh, "small");
       group.add(mesh);
       return mesh;
     };
     const groves: Grove[] = [];
-    // Every stand-in of the tile goes into one mesh.
-    const stand: [Float32Array, number, number][] = [];
+    // Stand-ins of a square kilometre share one mesh, trees before bushes.
+    const stands = Array.from(
+      { length: 4 },
+      (): [Float32Array, number, number][][] => [[], [], []],
+    );
     PLANTS.forEach(([kind, plant], slot) => {
       const p = tile.points[kind];
       if (!p) return;
+      const size = plantSize(plant);
       const cells = new Map<number, number[]>();
       for (let k = 0; k < (p.length / 5) * this.quality.trees; k++) {
         // Thin evenly rather than by district.
@@ -951,11 +1100,11 @@ export class World {
         const cell = cells.get(v * 16 + u);
         if (cell) cell.push(q);
         else cells.set(v * 16 + u, [q]);
-        stand.push([p, q, slot]);
+        const part = (p[q] > 0 ? 1 : 0) + (p[q + 2] > 0 ? 2 : 0);
+        stands[part][size].push([p, q, slot]);
       }
       for (const [cell, list] of cells)
         groves.push({
-          mesh: null,
           plant,
           list,
           source: p,
@@ -963,18 +1112,21 @@ export class World {
           z: z - TILE / 2 + (Math.floor(cell / 16) + 0.5) * GROVE,
         });
     });
-    const plants = instance(
-      this.foliage.far,
-      this.foliage.farMaterial,
-      stand.length,
-      (k) => {
-        const [p, q] = stand[k];
-        at.fromArray(p, q);
-        turn.setFromAxisAngle(up, p[q + 3]);
-        size.setScalar(p[q + 4]);
-      },
-    );
-    if (plants) {
+    const woods: Tile["woods"] = [];
+    for (const sizes of stands) {
+      const stand = sizes.flat();
+      const plants = instance(
+        this.foliage.far,
+        this.foliage.farMaterial,
+        stand.length,
+        (k) => {
+          const [p, q] = stand[k];
+          at.fromArray(p, q);
+          turn.setFromAxisAngle(up, p[q + 3]);
+          size.setScalar(p[q + 4]);
+        },
+      );
+      if (!plants) continue;
       const slots = new Float32Array(stand.length * 3);
       stand.forEach(([, , slot], k) => {
         slots[k * 3] = slot;
@@ -982,8 +1134,15 @@ export class World {
       plants.instanceColor = new THREE.InstancedBufferAttribute(slots, 3);
       plants.customDepthMaterial = this.foliage.shadowMaterial;
       plants.receiveShadow = true;
+      plants.layers.set(0);
+      casts(plants, "standIn");
       // The quads grow to the size of each plant in the shader.
       if (plants.boundingSphere) plants.boundingSphere.radius += 14;
+      const tall = sizes[0].length;
+      woods.push({
+        mesh: plants,
+        counts: [tall, tall + sizes[1].length, stand.length],
+      });
     }
     for (const [kind, name] of EDGING) {
       const p = tile.points[kind];
@@ -1063,14 +1222,7 @@ export class World {
       (_, k) => l[k * 5 + 3] === 9 || l[k * 5 + 3] === 7,
     );
     const texture = paint && this.texture(paint, true);
-    const cover = surface && new THREE.DataTexture(surface, SURFACE, SURFACE);
-    if (cover) {
-      cover.magFilter = THREE.LinearFilter;
-      cover.minFilter = THREE.LinearMipmapLinearFilter;
-      cover.generateMipmaps = true;
-      cover.anisotropy = 4;
-      cover.needsUpdate = true;
-    }
+    const cover = surface && this.texture(surface, true);
     this.tiles.set(key, {
       group,
       streets: new Map(),
@@ -1078,6 +1230,7 @@ export class World {
       groves,
       near,
       close,
+      woods,
       data: tile,
       paint: texture,
       surface: cover,
@@ -1087,9 +1240,9 @@ export class World {
     for (const o of group.children)
       if (o instanceof THREE.Mesh && o.material === this.materials.building)
         mirrored(o);
-    const far = this.skyline.get(key);
-    if (far) far.mesh.visible = false;
-    this.shadowsStale = [true, true];
+    this.hideBoxes(i, j, true);
+    this.changes++;
+    this.stale();
   }
 
   /** Street lights of a tile: slim poles, their glow and light on the road. */
@@ -1170,9 +1323,21 @@ export class World {
         size.setScalar(pools[n * 5 + 3]);
       },
     );
-    if (pool)
+    if (pool) {
       for (let n = 0; n < pools.length / 5; n++)
         pool.setColorAt(n, pools[n * 5 + 4] ? white : amber);
+      // The same squares, seen from above, make the map of lamp light.
+      const light = new THREE.InstancedMesh(
+        this.pool,
+        this.lampLight.lamp,
+        pool.count,
+      );
+      light.instanceMatrix = pool.instanceMatrix;
+      light.instanceColor = pool.instanceColor;
+      light.boundingSphere = pool.boundingSphere;
+      light.layers.set(LIT);
+      group.add(light);
+    }
     for (const o of [points, pool]) {
       if (!o) continue;
       o.castShadow = false;
@@ -1223,23 +1388,42 @@ export class World {
     tile.paint?.dispose();
     tile.surface?.dispose();
     this.tiles.delete(key);
-    const far = this.skyline.get(key);
-    if (far) far.mesh.visible = true;
+    const [i, j] = key.split("_").map(Number);
+    this.hideBoxes(i, j, false);
+    this.changes++;
   }
 
-  /** Distance from the camera to the nearest point of a square cell. */
-  private reach(i: number, j: number, size: number) {
+  /**
+   * Distance from the camera to the nearest point of a square cell. With
+   * `ahead`, a place counts as near if the camera soon will be there.
+   */
+  private reach(i: number, j: number, size: number, ahead = false) {
     const x = this.index.x0 + i * size;
     const z = this.index.z0 + j * size;
     const { pose } = this.controls;
-    const dx = Math.max(x - pose.x, 0, pose.x - x - size);
-    const dz = Math.max(z - pose.z, 0, pose.z - z - size);
-    return Math.hypot(dx, dz, pose.altitude * 0.8);
+    const from = (px: number, pz: number) =>
+      Math.hypot(
+        Math.max(x - px, 0, px - x - size),
+        Math.max(z - pz, 0, pz - z - size),
+        pose.altitude * 0.8,
+      );
+    const here = from(pose.x, pose.z);
+    if (!ahead || this.speed < 6) return here;
+    const [ax, az] = this.soon();
+    return Math.min(here, from(ax, az) + 60);
+  }
+
+  /** Where the camera will be in a few seconds. */
+  private soon(): [number, number] {
+    const { pose } = this.controls;
+    const time = Math.min(3.5, 900 / Math.max(this.speed, 1));
+    return [pose.x + this.going.x * time, pose.z + this.going.z * time];
   }
 
   private plan() {
     const { pose } = this.controls;
-    const radius = this.quality.blockRadius + Math.min(pose.altitude, 9000);
+    const radius =
+      this.quality.blockRadius * this.reach_ + Math.min(pose.altitude, 9000);
     const wanted: { score: number; run: () => void }[] = [];
     let pending = this.raising ? 1 : 0;
     let ready = 0;
@@ -1280,11 +1464,12 @@ export class World {
     }
     for (const key of this.tileKeys) {
       const [i, j] = key.split("_").map(Number);
-      const d = this.reach(i, j, TILE);
+      const d = this.reach(i, j, TILE, true);
       const state = this.tiles.get(key);
+      const radius = this.quality.tileRadius * this.reach_;
       if (typeof state === "object") {
         ready++;
-        if (d > this.quality.tileRadius * 1.35) this.removeTile(key, state);
+        if (d > radius * 1.35) this.removeTile(key, state);
         else {
           for (const o of state.near) o.visible = d < 1700;
           for (const { mesh, reach, rise } of state.close) {
@@ -1294,13 +1479,19 @@ export class World {
               Math.hypot(center.x + cx - pose.x, center.z + cz - pose.z) <
               radius + reach + pose.altitude * rise;
           }
-          for (const grove of state.groves)
-            this.settleGrove(grove, state.group);
+          for (const { mesh, counts } of state.woods) {
+            const { center, radius } = mesh.boundingSphere ?? NOWHERE;
+            const [cx, cz] = this.tileCentre(i, j);
+            const far =
+              Math.hypot(center.x + cx - pose.x, center.z + cz - pose.z) -
+              radius;
+            mesh.count = counts[far < 150 ? 2 : far < 700 ? 1 : 0];
+          }
           if (d < this.quality.streets * 1.4 && this.streetKeys.has(key))
             this.settleStreets(key, i, j, state, wanted);
           this.settlePlots(state, i, j);
         }
-      } else if (d < this.quality.tileRadius) {
+      } else if (d < radius) {
         pending++;
         if (
           !state &&
@@ -1316,12 +1507,14 @@ export class World {
     for (const w of wanted.slice(0, Math.max(0, 5 - this.busy))) w.run();
     this.progress = ready + pending ? ready / (ready + pending) : 1;
 
-    // Far away, only buildings tall enough to see are worth drawing.
+    this.settleLeaves();
     const cam = this.camera.position;
+    for (const { mesh, centre, radius } of this.parts)
+      mesh.visible = radius > centre.distanceTo(cam) * 0.0024;
+    // Far away, only buildings tall enough to see are worth drawing.
     for (const entry of this.skyline.values()) {
-      if (!entry.mesh.visible) continue;
-      const d = Math.max(entry.mesh.position.distanceTo(cam) - 1400, 0);
-      const least = d * (this.quality.trees < 1 ? 0.0016 : 0.0009);
+      const d = Math.max(entry.mesh.position.distanceTo(cam) - 2800, 0);
+      const least = d * (this.quality.level === "low" ? 0.0017 : 0.001);
       let lo = 0;
       let hi = entry.tops.length;
       while (lo < hi) {
@@ -1345,14 +1538,19 @@ export class World {
     const { pose } = this.controls;
     const x0 = this.index.x0 + i * TILE;
     const z0 = this.index.z0 + j * TILE;
-    const near = this.quality.streets;
+    const near = this.quality.streets * this.reach_;
+    const [ax, az] = this.speed < 6 ? [pose.x, pose.z] : this.soon();
     const per = TILE / CHUNK;
     for (let square = 0; square < per * per; square++) {
       const x = x0 + ((square % per) + 0.5) * CHUNK;
       const z = z0 + (Math.floor(square / per) + 0.5) * CHUNK;
-      const dx = Math.max(Math.abs(pose.x - x) - CHUNK / 2, 0);
-      const dz = Math.max(Math.abs(pose.z - z) - CHUNK / 2, 0);
-      const d = Math.hypot(dx, dz, pose.altitude * 0.8);
+      const off = (px: number, pz: number) =>
+        Math.hypot(
+          Math.max(Math.abs(px - x) - CHUNK / 2, 0),
+          Math.max(Math.abs(pz - z) - CHUNK / 2, 0),
+          pose.altitude * 0.8,
+        );
+      const d = Math.min(off(pose.x, pose.z), off(ax, az) + 40);
       const street = tile.streets.get(square);
       if (street && street !== "loading" && d > near * 1.3) {
         this.dropStreet(street);
@@ -1388,7 +1586,7 @@ export class World {
       return mesh;
     };
     const mesh = make(result.street, this.materials.street);
-    if (mesh) mesh.castShadow = true;
+    if (mesh) casts(mesh, "small");
     let text: THREE.Mesh | null = null;
     if (result.text && result.letters) {
       const image = this.texture(result.letters, true);
@@ -1412,45 +1610,75 @@ export class World {
     }
   }
 
-  /** Bring in or drop the leafy version of one square. */
-  private settleGrove(grove: Grove, group: THREE.Group) {
+  /**
+   * Leafy versions of the plants around the camera, one mesh per kind. The
+   * list is gathered anew every few metres and holds only what is in range.
+   */
+  private settleLeaves() {
     const { pose } = this.controls;
-    const dx = Math.max(Math.abs(pose.x - grove.x) - GROVE / 2, 0);
-    const dz = Math.max(Math.abs(pose.z - grove.z) - GROVE / 2, 0);
-    const d = Math.hypot(dx, dz, pose.altitude);
-    if (grove.mesh && d > leafRange.value * 1.4) {
-      group.remove(grove.mesh);
-      grove.mesh.dispose();
-      grove.mesh = null;
+    const range = leafRange.value;
+    const slack = 14 + this.speed * 0.5;
+    const { x, z, tiles } = this.leafSpot;
+    const moved = Math.hypot(pose.x - x, pose.z - z);
+    if (moved < slack * 0.6 && tiles === this.changes) return;
+    this.leafSpot = { x: pose.x, z: pose.z, tiles: this.changes };
+    const near = new Map<Plant, [Float32Array, number, number, number][]>();
+    const reach = pose.altitude > range ? 0 : range + slack;
+    for (const [key, tile] of this.tiles) {
+      if (typeof tile !== "object") continue;
+      const [i, j] = key.split("_").map(Number);
+      if (this.reach(i, j, TILE) > reach) continue;
+      const [cx, cz] = this.tileCentre(i, j);
+      for (const { plant, x, z, list, source: p } of tile.groves) {
+        const dx = Math.max(Math.abs(pose.x - x) - GROVE / 2, 0);
+        const dz = Math.max(Math.abs(pose.z - z) - GROVE / 2, 0);
+        if (Math.hypot(dx, dz) > reach) continue;
+        const all = near.get(plant) ?? [];
+        near.set(plant, all);
+        for (const q of list)
+          if (Math.hypot(p[q] + cx - pose.x, p[q + 2] + cz - pose.z) < reach)
+            all.push([p, q, cx, cz]);
+      }
     }
-    if (grove.mesh || d > leafRange.value) return;
-    const { source: p, list, plant } = grove;
-    const mesh = new THREE.InstancedMesh(
-      this.foliage.near[plant],
-      this.foliage.nearMaterial,
-      list.length,
-    );
     const matrix = new THREE.Matrix4();
     const turn = new THREE.Quaternion();
     const up = new THREE.Vector3(0, 1, 0);
-    list.forEach((q, k) => {
-      turn.setFromAxisAngle(up, p[q + 3]);
-      mesh.setMatrixAt(
-        k,
-        matrix.compose(
-          new THREE.Vector3().fromArray(p, q),
-          turn,
-          new THREE.Vector3().setScalar(p[q + 4]),
-        ),
-      );
-    });
-    mesh.computeBoundingSphere();
-    mesh.receiveShadow = true;
-    mesh.matrixAutoUpdate = false;
-    grove.mesh = mesh;
-    group.add(mesh);
-    mesh.updateMatrixWorld(true);
+    const at = new THREE.Vector3();
+    const size = new THREE.Vector3();
+    for (const [, plant] of PLANTS) {
+      const all = near.get(plant) ?? [];
+      let mesh = this.leafy.get(plant);
+      if (all.length > (mesh?.instanceMatrix.count ?? 0)) {
+        mesh?.removeFromParent();
+        mesh?.dispose();
+        mesh = new THREE.InstancedMesh(
+          this.foliage.near[plant],
+          this.foliage.nearMaterial,
+          Math.ceil(all.length * 1.5) + 8,
+        );
+        // It surrounds the camera, so it is always in view.
+        mesh.frustumCulled = false;
+        mesh.receiveShadow = true;
+        if (this.quality.close) casts(mesh, "leaves");
+        this.leafy.set(plant, mesh);
+        this.scene.add(mesh);
+      }
+      if (!mesh) continue;
+      all.forEach(([p, q, cx, cz], k) => {
+        turn.setFromAxisAngle(up, p[q + 3]);
+        at.set(p[q] + cx, p[q + 1], p[q + 2] + cz);
+        mesh.setMatrixAt(k, matrix.compose(at, turn, size.setScalar(p[q + 4])));
+      });
+      mesh.count = all.length;
+      mesh.visible = all.length > 0;
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+    this.shadowsStale[2] = true;
   }
+  private leafy = new Map<Plant, THREE.InstancedMesh>();
+  private leafSpot = { x: -1e9, z: 0, tiles: -1 };
+  /** Counts tiles put up and taken down. */
+  private changes = 0;
 
   /** Bring in or drop balconies and shop fronts around the camera. */
   private settlePlots(tile: Tile, i: number, j: number) {
@@ -1514,7 +1742,7 @@ export class World {
     ] as const) {
       if (!data) continue;
       const mesh = new THREE.Mesh(toGeometry(data), material);
-      mesh.castShadow = material !== this.materials.rail;
+      if (material !== this.materials.rail) casts(mesh, "small");
       mesh.receiveShadow = true;
       mesh.matrixAutoUpdate = false;
       group.add(mesh);
@@ -1525,7 +1753,12 @@ export class World {
       mesh.userData.lamp = true;
       mesh.visible = this.night > 0;
       group.add(mesh);
+      const light = new THREE.Mesh(mesh.geometry, this.lampLight.shop);
+      light.layers.set(LIT);
+      light.matrixAutoUpdate = false;
+      group.add(light);
     }
+    this.plots++;
     tile.group.add(group);
     group.updateMatrixWorld(true);
     this.shadowsStale[0] = true;
@@ -1551,6 +1784,7 @@ export class World {
         i,
         j,
         water: kind === "mixed",
+        packing: this.packing,
         roads: this.roadKeys.has(key),
       },
       i + j,
@@ -1575,7 +1809,7 @@ export class World {
         if (this.disposed || typeof block !== "object") return;
         if (block.tiles.get(`${i}_${j}`) !== tile) return;
         tile.dense = groundGeometry(mesh, FINE).fine;
-        this.shadowsStale = [true, true];
+        this.stale();
       },
       () => {
         tile.dense = null;
@@ -1586,7 +1820,13 @@ export class World {
   private requestTile(key: string, i: number, j: number) {
     this.tiles.set(key, "loading");
     this.ask<TileResult>(
-      { type: "tile", i, j, size: this.quality.paint },
+      {
+        type: "tile",
+        i,
+        j,
+        size: this.quality.paint,
+        packing: this.packing,
+      },
       (i >> 2) + (j >> 2),
     ).then(
       (result) => {
@@ -1650,6 +1890,7 @@ export class World {
     shared.uNight.value = s.night;
     // The moon lights the night scene but should not be drawn as a sun.
     shared.uSun.value.copy(this.sunDirection);
+    shared.uLight.value.copy(this.sunDirection);
     if (time === "night") shared.uSun.value.set(0, -1, 0);
     shared.uSky.value.set(s.sky);
     shared.uHorizon.value.set(s.horizon);
@@ -1658,13 +1899,11 @@ export class World {
     this.fill.color.set(s.sky).lerp(new THREE.Color("#ffffff"), 0.66);
     shared.uSunColor.value.set(s.sun);
     shared.uDay.value = time === "day" ? 1 : time === "sunset" ? 0.5 : 0.03;
-    haze.uHazeDir.value.copy(shared.uSun.value);
-    haze.uHazeSun.value.set(s.sun).multiplyScalar(0.16 * (1 - s.night));
-    haze.uHazeSky.value.set(s.sky).lerp(new THREE.Color(s.horizon), 0.55);
+    shared.uAir.value.x = s.haze;
     this.fill.groundColor.set(s.bounce);
     this.fill.intensity = s.ambient;
-    this.fog.color.set(s.horizon);
-    this.scene.background = this.fog.color;
+    this.haze.set(s.horizon);
+    this.scene.background = this.haze;
     this.renderer.toneMappingExposure = s.exposure;
     setLandmarkNight(this.landmarks, s.night);
     this.scene.traverse((o) => {
@@ -1681,7 +1920,7 @@ export class World {
       m.envMap = this.environment.texture;
       m.envMapIntensity = time === "night" ? 0.3 : 0.6;
     }
-    this.shadowsStale = [true, true];
+    this.stale();
     pmrem.dispose();
   }
 
@@ -1693,46 +1932,36 @@ export class World {
   private resize() {
     const width = Math.max(this.canvas.clientWidth, 1);
     const height = Math.max(this.canvas.clientHeight, 1);
-    this.renderer.setPixelRatio(this.quality.pixelRatio * this.scale);
+    const { quality, pipeline } = this;
+    const ratio = Math.min(devicePixelRatio, quality.ratio);
+    // Never more pixels than the level allows, however large the screen is.
+    const most = Math.sqrt(quality.pixels / (width * height * ratio ** 2));
+    const scale = this.governor.effort.scale * Math.min(most, 1);
+    // The pipeline draws small and sharpens on the way to a full-size screen;
+    // without it the canvas itself shrinks.
+    this.renderer.setPixelRatio(pipeline ? ratio : ratio * scale);
     this.renderer.setSize(width, height, false);
+    if (pipeline) {
+      pipeline.resize(Math.round(width * ratio), Math.round(height * ratio));
+      pipeline.scale = scale;
+    }
     this.camera.aspect = width / height;
-    this.labelLayer.resize(width, height, this.quality.pixelRatio);
+    this.labelLayer.resize(width, height, ratio);
   }
 
   // ----- frame loop -----
 
-  /**
-   * Keep the picture smooth on any computer: when frames run late the
-   * resolution drops a step, then detail; it climbs back once there is room.
-   */
-  private govern(gap: number, dt: number) {
-    if (gap > 1500 || this.arrived.length) return;
-    this.pace += (gap - this.pace) * 0.06;
-    this.sinceStep += dt;
-    if (this.sinceStep < 1.2) return;
-    const slow = this.pace > 24;
-    const quick = this.pace < 17.6 && this.sinceStep > this.patience;
-    if (slow && this.scale > 0.5) this.scale = Math.max(this.scale * 0.84, 0.5);
-    else if (slow && !this.eased) {
-      this.eased = true;
-      this.quality.tileRadius *= 0.65;
-      this.quality.blockRadius *= 0.7;
-      leafRange.value *= 0.6;
-      fitRange.value *= 0.6;
-    } else if (quick && this.scale < 1) {
-      this.scale = Math.min(this.scale * 1.12, 1);
-      // A step up that soon fails is retried ever less often.
-      this.patience = Math.min(this.patience * 1.7, 60);
-    } else return;
-    this.sinceStep = 0;
-    this.pace = 19;
+  /** Applies what the governor decided. */
+  private ease() {
+    const { effort } = this.governor;
+    if (this.pipeline) this.pipeline.corners = effort.corners;
+    this.reach_ = effort.range;
+    leafRange.value = this.quality.leaves * effort.range;
+    fitRange.value = this.quality.fit * effort.range;
     this.resize();
   }
-  private pace = 17;
-  private scale = 1;
-  private eased = false;
-  private patience = 4;
-  private sinceStep = -2;
+  /** Share of the usual distances, lowered on struggling devices. */
+  private reach_ = 1;
   private stillFor = 0;
   private skipped = false;
   private lastPose = "";
@@ -1764,11 +1993,16 @@ export class World {
     }
     const idle = this.skipped;
     this.skipped = false;
-    if (this.lastFrame) {
-      // While idling, one drawn frame spans two refreshes.
-      const gap = (now - this.lastFrame) / (idle ? 2 : 1);
-      this.govern(gap, gap / 1000);
-    }
+    // While idling, one drawn frame spans two refreshes.
+    if (
+      this.lastFrame &&
+      !this.arrived.length &&
+      this.governor.feed(
+        (now - this.lastFrame) / (idle ? 2 : 1),
+        this.timer_.last,
+      )
+    )
+      this.ease();
     this.unpack();
     const dt = this.lastFrame
       ? Math.min((now - this.lastFrame) / 1000, 0.1)
@@ -1778,7 +2012,9 @@ export class World {
     this.sincePlan += dt;
     this.sinceStatus += dt;
     this.sinceShadow += dt;
+    const { x: wasX, z: wasZ } = this.controls.pose;
     this.controls.update(dt);
+    if (dt > 0) this.track(wasX, wasZ, dt);
     const key = this.poseKey();
     this.stillFor = key === this.lastPose ? this.stillFor + dt : 0;
     this.lastPose = key;
@@ -1801,11 +2037,11 @@ export class World {
     camera.updateProjectionMatrix();
     this.clear.value = Math.sqrt(
       Math.max(
-        (this.quality.tileRadius * 0.95) ** 2 - (pose.altitude * 0.8) ** 2,
+        (this.quality.tileRadius * this.reach_ * 0.95) ** 2 -
+          (pose.altitude * 0.8) ** 2,
         0,
       ),
     );
-    this.fog.density = 5.2e-5 / (1 + pose.altitude / 3500);
     shared.uTime.value = this.timer;
     setPlantTime(this.timer);
     this.placeSun(pose, y);
@@ -1817,7 +2053,11 @@ export class World {
       this.signs.choose(pose.x, pose.z, pose.altitude);
     }
     this.signs.paint();
-    this.renderer.render(this.scene, camera);
+    this.mirrorCity(pose);
+    this.timer_.begin();
+    if (this.pipeline) this.pipeline.render(this.scene, camera, this.night);
+    else this.renderer.render(this.scene, camera);
+    this.timer_.end();
     this.reflect(pose, key);
     this.drawLabels(pose);
     if (this.sinceStatus > 0.3) {
@@ -1825,6 +2065,28 @@ export class World {
       this.report(pose);
     }
   };
+
+  /** Extra pictures that light and glass read: lamps from above, the city. */
+  private mirrorCity(pose: Pose) {
+    const { scene, night, raised } = this;
+    this.lampLight.update(
+      scene,
+      pose.x,
+      pose.z,
+      night > 0.2 && pose.altitude < 700,
+      `${this.changes},${this.plots},${night}`,
+    );
+    // Loading comes first; a missing reflection is hardly noticed.
+    if (this.city && this.governor.effort.mirror && !this.arrived.length)
+      this.city.update(
+        scene,
+        this.camera.position,
+        `${this.changes >> 1},${night},${raised >> 4}`,
+        this.clear,
+      );
+  }
+  /** Squares of shop fronts put up so far. */
+  private plots = 0;
 
   private water = new StillWater();
   private reflected = "";
@@ -1836,7 +2098,7 @@ export class World {
     if (
       d > 450 ||
       pose.altitude > 260 ||
-      this.eased ||
+      this.reach_ < 0.7 ||
       level === null ||
       !waterInView(this.camera, 700)
     ) {
@@ -1844,12 +2106,26 @@ export class World {
       this.reflected = "";
       return;
     }
-    const state = `${key},${this.tiles.size},${this.night},${this.raised},${this.scale}`;
+    const state = `${key},${this.changes},${this.night},${this.raised}`;
     if (state === this.reflected || ++this.turn % 2) return;
     if (!this.water.ready(this.renderer, this.scene)) return;
     this.reflected = state;
     this.water.draw(this.renderer, this.scene, this.camera, level);
   }
+
+  /** Smooth speed over ground, which tells what to load next. */
+  private track(x: number, z: number, dt: number) {
+    const { pose } = this.controls;
+    const k = 1 - Math.exp(-dt * 4);
+    const [vx, vz] = [(pose.x - x) / dt, (pose.z - z) / dt];
+    // A jump across town is not a speed.
+    if (Math.hypot(vx, vz) > 12000) return;
+    this.going.x += (vx - this.going.x) * k;
+    this.going.z += (vz - this.going.z) * k;
+    this.speed = Math.hypot(this.going.x, this.going.z);
+  }
+  private going = { x: 0, z: 0 };
+  private speed = 0;
 
   /** Grass and stones belong to the tile under the camera. */
   private dressGround(pose: Pose) {
@@ -1894,49 +2170,66 @@ export class World {
   };
 
   /**
-   * Aim both cascades at the view. A map is redrawn only once the view has
+   * Aim the shadow maps at the view. A map is redrawn only once the view has
    * moved a good way or the city around it has changed, one map per frame.
    */
   private placeSun(pose: Pose, y: number) {
     const near = THREE.MathUtils.clamp(110 + pose.altitude * 0.85, 130, 1300);
-    const halves = [near, THREE.MathUtils.clamp(near * 5, 1300, 3400)];
+    // Speed blurs detail: the sharpest map grows and is redrawn less often.
+    const small = THREE.MathUtils.clamp(20 + this.speed * 0.9, 24, 56);
+    const halves = [
+      near,
+      THREE.MathUtils.clamp(near * 5, 1300, 3400),
+      small + pose.altitude,
+    ];
     const h = (pose.heading * Math.PI) / 180;
     // Look down and the shadows are needed below, not ahead.
     const flat = Math.cos((Math.min(pose.pitch, 0) * Math.PI) / 180);
-    const lights = [this.sun, this.wide];
-    for (let k = 0; k < 2; k++) {
-      const light = lights[k];
+    let pick = -1;
+    let most = 0;
+    const lights = this.lights();
+    const spots = lights.map((light, k) => {
       // Sizes step up so small altitude changes do not redraw the map.
       const half = 1.25 ** Math.ceil(Math.log(halves[k]) / Math.log(1.25));
+      if (k === 2) light.shadow.intensity = pose.altitude < 40 ? 1 : 0;
       const step = half * 0.12;
       const x = Math.round((pose.x + Math.sin(h) * half * 0.78 * flat) / step);
       const z = Math.round((pose.z - Math.cos(h) * half * 0.78 * flat) / step);
-      const key = `${x},${z},${half.toFixed()}`;
-      if (
-        key === this.shadowKeys[k] &&
-        !(this.shadowsStale[k] && this.sinceShadow > 0.3)
-      )
-        continue;
-      this.shadowKeys[k] = key;
-      this.shadowsStale[k] = false;
-      this.sinceShadow = 0;
-      light.target.position.set(x * step, y - pose.altitude, z * step);
-      light.position
-        .copy(light.target.position)
-        .addScaledVector(this.sunDirection, 4200);
-      light.target.updateMatrixWorld();
-      light.updateMatrixWorld();
-      const cam = light.shadow.camera;
-      cam.left = cam.bottom = -half;
-      cam.right = cam.top = half;
-      cam.near = 300;
-      cam.far = 8200;
-      cam.updateProjectionMatrix();
-      light.shadow.normalBias = (half / this.quality.shadow) * 2.6;
-      light.shadow.needsUpdate = true;
-      return;
-    }
+      const old = this.shadowSpots[k];
+      // The map furthest behind its place goes first.
+      let need = Math.max(Math.abs(x - old.x), Math.abs(z - old.z));
+      if (old.half !== half) need += 3;
+      if (this.shadowsStale[k] && this.sinceShadow > 0.3) need += 0.5;
+      if (need > most && light.shadow.intensity > 0) [most, pick] = [need, k];
+      return { x, z, half };
+    });
+    if (pick < 0) return;
+    const light = lights[pick];
+    const { x, z, half } = spots[pick];
+    const step = half * 0.12;
+    this.shadowSpots[pick] = spots[pick];
+    this.shadowsStale[pick] = false;
+    this.sinceShadow = 0;
+    light.target.position.set(x * step, y - pose.altitude, z * step);
+    light.position
+      .copy(light.target.position)
+      .addScaledVector(this.sunDirection, 4200);
+    light.target.updateMatrixWorld();
+    light.updateMatrixWorld();
+    const cam = light.shadow.camera;
+    cam.left = cam.bottom = -half;
+    cam.right = cam.top = half;
+    cam.near = 300;
+    cam.far = 8200;
+    cam.updateProjectionMatrix();
+    light.shadow.normalBias = (half / light.shadow.mapSize.x) * 2.6;
+    light.shadow.needsUpdate = true;
   }
+  private shadowSpots = Array.from({ length: 3 }, () => ({
+    x: -1e9,
+    z: 0,
+    half: 0,
+  }));
   private sinceShadow = 1;
 
   private drawLabels(pose: Pose) {
@@ -2013,6 +2306,10 @@ export class World {
     grids.clear();
     this.environment?.dispose();
     this.water.dispose();
+    for (const mesh of this.leafy.values()) mesh.dispose();
+    this.lampLight.dispose();
+    this.city?.dispose();
+    this.pipeline?.dispose();
     this.foliage.dispose();
     this.detail.dispose();
     this.nearGround.dispose();

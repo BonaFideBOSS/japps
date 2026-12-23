@@ -2,6 +2,7 @@
 // flat and mirror the towers around them. A small second picture of the
 // buildings, seen from below the surface, is drawn only while such water is near.
 import * as THREE from "three";
+import { MIRRORED } from "./layers";
 import { shared } from "./shaders";
 
 /** Middle lines as x, z, x, z, then half the width in metres and stillness. */
@@ -74,8 +75,7 @@ vec3 streaks(vec3 V, float up, vec3 n, vec2 p) {
 }
 `;
 
-/** Objects that show in the water carry this layer besides the usual one. */
-const MIRRORED = 1;
+/** Lets an object show in the water. */
 export function mirrored(object: THREE.Object3D) {
   // Parts that only show from nearby are lost in the ripples.
   if (object instanceof THREE.LOD) return;

@@ -7,7 +7,14 @@ import { patch } from "./shaders";
 
 /** What glass sees: the sky, a broken skyline and the ground. */
 export const mirror = /* glsl */ `
+uniform highp samplerCube uCity; uniform vec4 uCityAt;
 vec3 cityMirror(vec3 R, vec3 P) {
+  if (uCityAt.w > .5) {
+    // The live view was taken elsewhere: look at it as if painted on a dome.
+    vec3 o = P - uCityAt.xyz;
+    float b = dot(o, R), rr = max(dot(o, o) * 1.15, 90000.);
+    return textureLod(uCity, o + R * (sqrt(max(b * b - dot(o, o) + rr, 0.)) - b), 0.).rgb;
+  }
   vec2 d = R.xz / max(length(R.xz), 1e-3);
   float a = atan(d.y, d.x) * 6.5 + dot(P.xz, vec2(-d.y, d.x)) * .011;
   float k = floor(a);
@@ -591,7 +598,7 @@ if (style > 39.) {
   }
   if (uNight > 0.) {
     // Street lamps reach the lowest floors; the rest of a tower stays dark.
-    glint += face * vec3(1., .6, .27) * uNight * uNight * (.22 * exp(-v * .13) + .008) * (1. - gm);
+    glint += face * vec3(1., .6, .27) * uNight * uNight * (.22 * gFar * exp(-v * .13) + .008) * (1. - gm);
     // Some towers wear a lit crown or lines of light down their corners.
     float show = hash12(vec2(seed, 5.5)), hue = hash12(vec2(seed, 9.1));
     vec3 neon = hue < .45 ? vec3(1., .74, .42) : hue < .75 ? vec3(.8, .9, 1.) : hue < .9 ? vec3(.2, .38, 1.) : vec3(.55, .22, 1.);
@@ -687,25 +694,29 @@ export function skylineMaterial() {
 attribute vec4 aBox;   // x, z, half width, half depth
 attribute vec4 aLift;  // base, top, angle, ground
 attribute vec4 aColor;
+uniform float uWhole;
 const vec3 FAR[16] = vec3[16](${far.join(", ")});${varyings}`,
       vertexNormal: `
 float ca = cos(aLift.z), sa = sin(aLift.z);
 objectNormal = vec3(normal.x * ca - normal.z * sa, normal.y, normal.x * sa + normal.z * ca);`,
       vertexMain: `
 vec2 q = position.xz * aBox.zw;
-float y = aLift.w + mix(aLift.x - 1.5, aLift.y, position.y);
+float high = abs(aLift.y);
+float y = aLift.w + mix(aLift.x - 1.5, high, position.y);
 transformed = vec3(aBox.x + q.x * ca - q.y * sa, y, aBox.y + q.x * sa + q.y * ca);
 float side = abs(normal.x) > .5 ? aBox.w * 2. : aBox.z * 2.;
 float alongWall = abs(normal.x) > .5 ? q.y * -normal.x : q.x * normal.z;
-vWall = vec4(normal.y > .5 ? q : vec2(alongWall + side * .5, y - aLift.w), aLift.y, floor(fract(aBox.x * .37 + aBox.y * .71) * 255.));
+vWall = vec4(normal.y > .5 ? q : vec2(alongWall + side * .5, y - aLift.w), high, floor(fract(aBox.x * .37 + aBox.y * .71) * 255.));
 vColorB = aColor;
 // Look, bay, storey and balcony rail typical for each material family.
 int family = int(aColor.a * 255. + .5);
 vec3 way = FAR[min(family, 15)];
-float wide = side / max(floor(side / way.y + .5), 1.), tall = aLift.y / max(floor(aLift.y / way.z + .5), 1.);
+float wide = side / max(floor(side / way.y + .5), 1.), tall = high / max(floor(high / way.z + .5), 1.);
 vLook = vec4(way.x, 2. + 16., 0., 0.) / 255.;
 vFit = vec4(side * 50. + 2., wide * 1000., min(tall * 1000., 65000.), 0.) / 65535.;
 if (normal.y > .5) vColorB.a += 128. / 255.;
+// Boxes of tiles that are shown in full only appear in reflections.
+if (aLift.y < 0. && uWhole < .5) transformed *= 0.;
 vNormalW = objectNormal;
 vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
       fragmentHead,

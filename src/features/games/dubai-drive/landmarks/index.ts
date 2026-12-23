@@ -1,6 +1,8 @@
 // Every building whose shape cannot be described by extruding a footprint.
+
 import * as THREE from "three";
 import { DECK, decks } from "../decks";
+import { casts } from "../layers";
 import { addressDowntown } from "./address-downtown";
 import { alWaslDome } from "./al-wasl";
 import { arena } from "./arena";
@@ -120,7 +122,12 @@ export function buildLandmarks(
 function shade(group: THREE.Group) {
   group.traverse((o) => {
     if (o instanceof THREE.Mesh && !o.userData.ghost) {
-      o.castShadow = true;
+      o.geometry.computeBoundingSphere();
+      const detail = o.parent instanceof THREE.LOD;
+      casts(
+        o,
+        !detail && o.geometry.boundingSphere.radius > 9 ? "large" : "small",
+      );
       o.receiveShadow = true;
     }
   });

@@ -246,7 +246,7 @@ if (wet < 1.) {
   // Street lamps light the paved ground around them; open plots stay dim.
   float lamps = uHasPaint * smoothstep(.0, .5, textureLod(uSurface, vGround.zw, 4.).g);
   lamps *= .3 + 1.1 * smoothstep(.42, .66, noise4(gp * .021).g);
-  gGlow = land * vec3(1., .54, .2) * uNight * (.006 + .11 * lamps) * (1. - pool);
+  gGlow = land * vec3(1., .54, .2) * uNight * (.006 + .11 * lamps * gFar) * (1. - pool);
   if (pool > 0.) {
     waveN = waves(gp * 2., uTime, dist);
     vec2 tiles = pavers(gp + waveN.xz * .4, vec2(.3, .3), .03);

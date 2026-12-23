@@ -8,6 +8,8 @@ export const shared = {
   /** 0 by day, 1 at night. */
   uNight: { value: 0 },
   uSun: { value: new THREE.Vector3(0, 1, 0) },
+  /** Where the light that throws shadows comes from, sun or moon. */
+  uLight: { value: new THREE.Vector3(0, 1, 0) },
   uSunColor: { value: new THREE.Color("#fff1dc") },
   uSky: { value: new THREE.Color("#8fb8d8") },
   uHorizon: { value: new THREE.Color("#dcd6c8") },
@@ -21,6 +23,18 @@ export const shared = {
   uMirrorOn: { value: 0 },
   /** Close-up surface textures, see detail.ts. */
   uDetail: { value: null as THREE.Texture | null },
+  /** The surroundings as glass sees them, see reflections.ts. */
+  uCity: { value: null as THREE.Texture | null },
+  /** 1 while that view is drawn: it also shows what stands in for tiles. */
+  uWhole: { value: 0 },
+  /** Where that view was taken from, and whether there is one. */
+  uCityAt: { value: new THREE.Vector4(0, 0, 0, 0) },
+  /** Lamp light from above, see lamp-light.ts. */
+  uLamps: { value: null as THREE.Texture | null },
+  /** Middle x and z of that map, 1 / its width, and whether it is on. */
+  uLampBox: { value: new THREE.Vector4(0, 0, 1, 0) },
+  /** Haze: density at sea level and 1 / the height at which it thins out. */
+  uAir: { value: new THREE.Vector2(1e-4, 1 / 1100) },
 };
 
 /** Random texels; bilinear sampling turns them into cheap, mip-mapped noise. */
@@ -92,6 +106,7 @@ export const uniformsHead = /* glsl */ `
 uniform float uTime, uNight, uDay;
 uniform vec3 uSun, uSunColor, uSky, uHorizon;
 uniform highp sampler2D uNoise;
+uniform vec2 uAir;
 `;
 
 export const noise = /* glsl */ `
@@ -154,41 +169,117 @@ export const graded = /* glsl */ `
 #endif
 `;
 
-/** Distance haze: takes the colour of the sky behind it, brighter sunwards. */
-const hazeVertex = /* glsl */ `
-#ifdef USE_FOG
-  varying vec3 vHaze;
-#endif
-`;
-const hazeFragment = /* glsl */ `
-#ifdef USE_FOG
-{
-  float hd = length(vHaze);
-  vec3 hv = vHaze / max(hd, 1e-3);
-  float hs = pow(max(dot(hv, uHazeDir), 0.), 6.);
-  // Near haze scatters blue; the far distance fades into the horizon.
-  vec3 hf = 1. - exp(-hd * fogDensity * vec3(.72, .86, 1.08));
-  vec3 hc = mix(uHazeSky, fogColor, smoothstep(.1, .85, hf.g)) + uHazeSun * hs;
-  gl_FragColor.rgb = mix(gl_FragColor.rgb, hc, hf);
+/**
+ * Air between the eye and a point, `ray` metres away in the world: it takes
+ * light out, blue first, and puts in the colour of the sky behind the point.
+ */
+const air = /* glsl */ `
+vec3 airLeft(vec3 ray) {
+  float d = length(ray), y0 = max(cameraPosition.y, 0.) * uAir.y, dy = ray.y * uAir.y;
+  float thin = abs(dy) > .002 ? (exp(-y0) - exp(-max(y0 + dy, 0.))) / dy : exp(-y0);
+  return exp(-uAir.x * d * thin * vec3(.84, .95, 1.13));
 }
-#endif
+vec3 airLight(vec3 ray) {
+  vec3 v = normalize(ray);
+  return skyColor(normalize(vec3(v.x, max(v.y, 0.) + .012, v.z)));
+}
 `;
-/** Two cascades: light 0 is sharp, light 1 only lends its wider shadow map. */
+const airApplied = /* glsl */ `
+{
+  vec3 left_ = airLeft(vRay);
+  // How much of this pixel is ambient light: only that is dimmed in corners.
+#if defined(OPAQUE) && !defined(TONE_MAPPING)
+  vec3 soft_ = reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;
+  gl_FragColor.a = clamp(dot(soft_, vec3(1.)) / max(dot(gl_FragColor.rgb, vec3(1.)), 1e-4), 0., 1.) * left_.g;
+#endif
+  gl_FragColor.rgb = gl_FragColor.rgb * left_ + airLight(vRay) * (1. - left_);
+}
+${graded}`;
+
+/**
+ * Up to three shadow maps: light 0 covers the street, light 1 the district and
+ * light 2, on strong devices, the few metres around the viewer.
+ */
 const cascade = /* glsl */ `
 #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 1
+#define SHADE(k) getShadow(directionalShadowMap[k], directionalLightShadows[k].shadowMapSize, 1., directionalLightShadows[k].shadowBias, directionalLightShadows[k].shadowRadius, vDirectionalShadowCoord[k])
+float rimOf(vec3 c) { return max(abs(c.x - .5), abs(c.y - .5)); }
 float cascadeShadow() {
-  vec3 n = vDirectionalShadowCoord[0].xyz, f = vDirectionalShadowCoord[1].xyz;
-  float w = smoothstep(.44, .49, max(abs(n.x - .5), abs(n.y - .5)));
-  float s = 1.;
-  if (w < 1.) s = getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, 1., directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
+  vec3 n = vDirectionalShadowCoord[0].xyz;
+#if NUM_DIR_LIGHT_SHADOWS > 2
+  vec3 c = vDirectionalShadowCoord[2].xyz;
+  float q = directionalLightShadows[2].shadowIntensity > .5 ? smoothstep(.38, .48, rimOf(c)) : 1.;
+  float s = q < 1. ? SHADE(2) : 1.;
+  if (q <= 0.) return s;
+#else
+  float q = 1., s = 1.;
+#endif
+  float w = smoothstep(.44, .49, rimOf(n)), m = 1.;
+  if (w < 1.) m = SHADE(0);
   if (w > 0.) {
-    float gone = smoothstep(.42, .495, max(abs(f.x - .5), abs(f.y - .5)));
-    float g = getShadow(directionalShadowMap[1], directionalLightShadows[1].shadowMapSize, 1., directionalLightShadows[1].shadowBias, directionalLightShadows[1].shadowRadius, vDirectionalShadowCoord[1]);
-    s = mix(s, mix(g, 1., gone), w);
+    vec3 f = vDirectionalShadowCoord[1].xyz;
+    float gone = smoothstep(.42, .495, rimOf(f));
+    m = mix(m, mix(gone < 1. ? SHADE(1) : 1., 1., gone), w);
   }
-  return s;
+  return mix(s, m, q);
 }
 #endif
+`;
+
+/**
+ * Light from everywhere but the sun. The sky is brighter towards the sun and
+ * along the horizon, and the ground throws back warm light from below.
+ */
+const ambient = /* glsl */ `
+vec3 skyLight(HemisphereLight l, vec3 n) {
+  vec3 w = inverseTransformDirection(n, viewMatrix);
+  float up = w.y * .5 + .5, level = 1. - abs(w.y);
+  vec3 c = mix(l.groundColor, l.skyColor, smoothstep(0., 1., up));
+  float sunward = dot(w.xz, normalize(uSun.xz + 1e-4)) * step(0., uSun.y);
+  c += uSunColor * level * (.16 + .2 * sunward) * uDay * .8;
+  return c * (1. + .12 * sunward * level);
+}
+/** Rough surfaces still mirror the sky when seen at a flat angle. */
+vec3 skySheen(vec3 n, vec3 toEye, float rough) {
+  vec3 w = inverseTransformDirection(n, viewMatrix), v = inverseTransformDirection(toEye, viewMatrix);
+  float flat_ = pow(1. - clamp(dot(w, v), 0., 1.), 5.);
+  vec3 r = reflect(-v, w);
+  float f = .02 + flat_ * mix(.55, .16, rough);
+  vec3 s = mix(uHorizon, uSky, clamp(r.y * 1.6 + rough * .25, 0., 1.)) * (1. - uNight * .97) * uDay;
+  return s * f * smoothstep(-.25, .1, r.y);
+}
+`;
+
+/** Light of street lamps and shops at a point in the world with normal n. */
+export const lampShader = /* glsl */ `
+uniform sampler2D uLamps; uniform vec4 uLampBox;
+/** 1 where the lamp map tells the light, 0 beyond its rim. */
+float lampReach(vec3 p) {
+  if (uLampBox.w < .5) return 0.;
+  vec2 l = abs(p.xz - uLampBox.xy) * uLampBox.z;
+  return smoothstep(.5, .42, max(l.x, l.y));
+}
+vec3 lampLight(vec3 p, vec3 n) {
+  float cover = lampReach(p);
+  if (cover <= 0.) return vec3(0.);
+  vec2 l = (p.xz - uLampBox.xy) * uLampBox.z + .5;
+  l.y = 1. - l.y;
+  vec4 c = textureLod(uLamps, l, 0.);
+  float sum = dot(c.rgb, vec3(1.));
+  if (sum < .002) return vec3(0.);
+  // Lamps shine down: light ends a little above their heads.
+  float h = p.y - c.a / sum;
+  float below = smoothstep(13., 5., h) * smoothstep(-6., -2., h);
+  float facing = max(n.y, 0.) + (1. - abs(n.y)) * .42;
+#ifdef LAMP_SIDES
+  vec2 e = vec2(4. * uLampBox.z, 0.);
+  vec2 slope = vec2(dot(textureLod(uLamps, l + e.xy, 0.).rgb - textureLod(uLamps, l - e.xy, 0.).rgb, vec3(1.)),
+                    dot(textureLod(uLamps, l - e.yx, 0.).rgb - textureLod(uLamps, l + e.yx, 0.).rgb, vec3(1.)));
+  vec2 to = slope / (length(slope) + sum * .12);
+  facing += (1. - abs(n.y)) * .5 * clamp(dot(n.xz, to), -.8, 1.);
+#endif
+  return c.rgb * facing * below * cover;
+}
 `;
 const lights = THREE.ShaderChunk.lights_fragment_begin
   .replace("i < NUM_DIR_LIGHTS;", "i < 1;")
@@ -197,13 +288,13 @@ const lights = THREE.ShaderChunk.lights_fragment_begin
     `#if NUM_DIR_LIGHT_SHADOWS > 1
       directLight.color *= receiveShadow ? cascadeShadow() : 1.;
     #endif`,
-  );
+  )
+  .replace(/getHemisphereLightIrradiance\(/g, "skyLight(");
 
-/** Extra haze uniforms, merged into every fogged material. */
-export const haze = {
-  uHazeSun: { value: new THREE.Color(0, 0, 0) },
-  uHazeDir: { value: new THREE.Vector3(0, 1, 0) },
-  uHazeSky: { value: new THREE.Color("#9fb6c8") },
+/** Set before any material is made: weak devices skip the finer points. */
+export const shading = {
+  /** Walls look up from which side the lamp light comes. */
+  lampSides: true,
 };
 
 export interface Edits {
@@ -214,6 +305,15 @@ export interface Edits {
   color?: string;
   normal?: string;
   uniforms?: Record<string, THREE.IUniform>;
+  /** Extra light for leaves, which have no sheen of the sky either. */
+  leaves?: string;
+  /** Position in the tile, for instances that place themselves. */
+  place?: string;
+  /**
+   * Metres towards the sun at which shadows are looked up. Plants throw theirs
+   * from a flat picture, which must not fall on themselves.
+   */
+  lift?: string;
 }
 
 /**
@@ -226,33 +326,11 @@ export function patch<T extends THREE.MeshStandardMaterial>(
   edits: Edits = {},
 ) {
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, shared, haze, edits.uniforms);
-    shader.vertexShader = shader.vertexShader
-      .replace("#include <fog_pars_vertex>", hazeVertex)
-      .replace(
-        "#include <fog_vertex>",
-        `#ifdef USE_FOG
-  vHaze = mvPosition.xyz * mat3(viewMatrix);
-#endif`,
-      );
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        "#include <fog_pars_fragment>",
-        `#ifdef USE_FOG
-  varying vec3 vHaze; uniform vec3 fogColor, uHazeSun, uHazeDir, uHazeSky; uniform float fogDensity;
-#endif`,
-      )
-      .replace("#include <fog_fragment>", hazeFragment)
-      .replace("#include <tonemapping_fragment>", graded)
-      .replace("#include <lights_fragment_begin>", lights)
-      .replace(
-        "#include <shadowmap_pars_fragment>",
-        `#include <shadowmap_pars_fragment>\n${cascade}`,
-      );
+    Object.assign(shader.uniforms, shared, edits.uniforms);
     shader.vertexShader = shader.vertexShader
       .replace(
         "#include <common>",
-        `#include <common>\n${edits.vertexHead ?? ""}`,
+        `#include <common>\nvarying vec3 vRay;\n${edits.vertexHead ?? ""}`,
       )
       .replace(
         "#include <beginnormal_vertex>",
@@ -261,16 +339,47 @@ export function patch<T extends THREE.MeshStandardMaterial>(
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>\n${edits.vertexMain ?? ""}`,
+      )
+      .replace(
+        "#include <fog_vertex>",
+        "vRay = mvPosition.xyz * mat3(viewMatrix);",
       );
+    if (edits.lift)
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nuniform vec3 uLight;")
+        .replace(
+          "#include <shadowmap_vertex>",
+          `#include <shadowmap_vertex>
+#if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 1
+{
+  vec4 lifted = vec4(worldPosition.xyz + uLight * (${edits.lift}), 1.);
+  vDirectionalShadowCoord[0] = directionalShadowMatrix[0] * lifted;
+  vDirectionalShadowCoord[1] = directionalShadowMatrix[1] * lifted;
+}
+#endif`,
+        );
+    if (edits.place)
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          "#include <project_vertex>",
+          `vec4 mvPosition = modelViewMatrix * vec4(${edits.place}, 1.);
+gl_Position = projectionMatrix * mvPosition;`,
+        )
+        .replace(
+          "#include <worldpos_vertex>",
+          `vec4 worldPosition = modelMatrix * vec4(${edits.place}, 1.);`,
+        );
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
-        `#include <common>\n${uniformsHead}${noise}${sky}${grade}${edits.fragmentHead ?? ""}`,
+        `#include <common>\nvarying vec3 vRay;\n${shading.lampSides ? "#define LAMP_SIDES\n" : ""}${uniformsHead}${noise}${sky}${air}${grade}${lampShader}${edits.fragmentHead ?? ""}`,
       )
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
 float gRough = roughness, gMetal = metalness; vec3 gGlow = vec3(0.);
+// Share of the lamp light that has to be made up, beyond the lamp map.
+float gFar = 1. - lampReach(vRay + cameraPosition);
 ${edits.color ?? ""}`,
       )
       .replace(
@@ -287,8 +396,22 @@ ${edits.color ?? ""}`,
       )
       .replace(
         "#include <emissivemap_fragment>",
-        "#include <emissivemap_fragment>\ntotalEmissiveRadiance += gGlow;",
-      );
+        `#include <emissivemap_fragment>
+totalEmissiveRadiance += gGlow;
+if (uNight > .2) totalEmissiveRadiance += diffuseColor.rgb * lampLight(vRay + cameraPosition, inverseTransformDirection(normal, viewMatrix));`,
+      )
+      .replace("#include <lights_fragment_begin>", lights)
+      .replace(
+        "#include <lights_fragment_end>",
+        `#include <lights_fragment_end>
+${edits.leaves ?? "reflectedLight.indirectSpecular += skySheen(normal, geometryViewDir, roughnessFactor);"}`,
+      )
+      .replace(
+        "#include <shadowmap_pars_fragment>",
+        `#include <shadowmap_pars_fragment>\n${cascade}${ambient}`,
+      )
+      .replace("#include <fog_fragment>", "")
+      .replace("#include <tonemapping_fragment>", airApplied);
   };
   material.customProgramCacheKey = () => key;
   return material;

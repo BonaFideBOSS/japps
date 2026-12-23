@@ -147,7 +147,7 @@ if (drive || kind > 13.5 && kind < 14.5) {
   busy *= mix(.2 + .26 * pools * pools, .8, away);
   // The asphalt drinks the light; painted lines send it back.
   busy *= mix(.58, 1.1, smoothstep(.12, .4, c.g));
-  gGlow = vec3(1., .5, .15) * c * uNight * busy;
+  gGlow = vec3(1., .5, .15) * c * uNight * busy * gFar;
 } else {
   vec4 broad = noise4(lp * .06), fine = noise4(lp * 1.1), grit = noise4(lp * 17.);
   float n = broad.r * .45 + fine.r * .35 + grit.r * .35;
@@ -160,7 +160,7 @@ if (drive || kind > 13.5 && kind < 14.5) {
     c = vec3(.37, .335, .285) * (.75 + .35 * n) * (1. + (hash12(floor(b)) - .5) * .28 * near) * mix(1., .72 + .28 * gap, near);
     c = mix(c, vec3(.3, .285, .265), step(hw - .14, abs(x)));
     if (bit(flags, 16.) > .5) c *= .7 + .3 * stripe(s / .34, .7, ws / .34);
-    gGlow = vec3(1., .66, .34) * c * uNight * .3;
+    gGlow = vec3(1., .66, .34) * c * uNight * .3 * gFar;
   } else if (kind < 11.5) {
     // Cycle tracks: red asphalt, dashed centre line, white edges.
     c = asphalt(lp, px, grainN) * vec3(4.2, 1.6, 1.15);

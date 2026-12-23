@@ -1,30 +1,34 @@
 // Draws every leaf, frond, flower and bark the plants are made of.
 import * as THREE from "three";
 
-export const CELL = 512;
+// Drawn at this size; weak devices scale the whole sheet down.
+const CELL = 512;
 const COLS = 4;
-const ROWS = 3;
+const ROWS = 4;
 
 /** A region of the atlas in texture units: u, v, width, height. */
 const cell = (x: number, y: number, w = 1, h = 1) =>
   [x / COLS, y / ROWS, w / COLS, h / ROWS] as const;
 export const ART = {
   broad: cell(0, 0),
-  fine: cell(1, 0),
-  feather: cell(2, 0),
-  bougainvillea: cell(3, 0),
-  frond: cell(0, 1, 0.5),
-  plume: cell(0.5, 1, 0.5),
-  fan: cell(1, 1),
-  hedge: cell(2, 1),
-  boots: cell(3, 1, 0.25),
-  ringed: cell(3.25, 1, 0.25),
-  bark: cell(3.5, 1, 0.25),
-  thatch: cell(3.75, 1, 0.25),
-  flowers: cell(0, 2),
-  tuft: cell(1, 2),
-  grass: cell(2, 2),
-  dry: cell(3, 2),
+  broad2: cell(1, 0),
+  fine: cell(2, 0),
+  fine2: cell(3, 0),
+  feather: cell(0, 1),
+  bougainvillea: cell(1, 1),
+  fan: cell(2, 1),
+  hedge: cell(3, 1),
+  frond: cell(0, 2, 0.5),
+  plume: cell(0.5, 2, 0.5),
+  boots: cell(1, 2, 0.25),
+  ringed: cell(1.25, 2, 0.25),
+  bark: cell(1.5, 2, 0.25),
+  thatch: cell(1.75, 2, 0.25),
+  flowers: cell(2, 2),
+  tuft: cell(3, 2),
+  grass: cell(0, 3),
+  dry: cell(1, 3),
+  flower: cell(2, 3),
 };
 export type Art = readonly [number, number, number, number];
 
@@ -36,12 +40,15 @@ export function seeded(seed: number) {
   };
 }
 
-export function leafAtlas() {
+export function leafAtlas(size: number) {
   const canvas = document.createElement("canvas");
-  canvas.width = CELL * COLS;
-  canvas.height = CELL * ROWS;
-  const ctx = canvas.getContext("2d");
-  if (ctx) paint(ctx);
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (ctx) {
+    ctx.scale(size / (CELL * COLS), size / (CELL * ROWS));
+    paint(ctx);
+  }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.premultiplyAlpha = true;
@@ -61,6 +68,9 @@ function paint(ctx: CanvasRenderingContext2D) {
     draw();
     ctx.restore();
   };
+  const green = (tone: number, warm = 0) =>
+    `rgb(${tone * (0.9 + warm)},${tone},${tone * 0.7})`;
+  /** One leaf: two halves lit differently, a pale rib and its own shadow. */
   const leaf = (
     x: number,
     y: number,
@@ -73,194 +83,271 @@ function paint(ctx: CanvasRenderingContext2D) {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(a);
+    if (rib && w > 3) {
+      ctx.fillStyle = "rgba(14,18,6,.42)";
+      ctx.beginPath();
+      ctx.ellipse(l * 0.55, w * 0.55, l * 0.5, w * 0.8, 0, 0, Math.PI * 2);
+      ctx.globalCompositeOperation = "source-atop";
+      ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+    }
     ctx.fillStyle = color;
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(l * 0.4, -w, l, 0);
-    ctx.quadraticCurveTo(l * 0.4, w, 0, 0);
+    ctx.quadraticCurveTo(l * 0.42, -w, l, 0);
+    ctx.quadraticCurveTo(l * 0.42, w, 0, 0);
     ctx.fill();
     if (rib) {
-      ctx.strokeStyle = `rgba(255,255,220,${rib})`;
+      ctx.fillStyle = "rgba(16,24,4,.24)";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(l * 0.42, w, l, 0);
+      ctx.fill();
+      ctx.strokeStyle = `rgba(255,255,214,${rib})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.lineTo(l * 0.9, 0);
+      ctx.lineTo(l * 0.92, 0);
       ctx.stroke();
     }
     ctx.restore();
   };
-  const green = (tone: number) => `rgb(${tone * 0.94},${tone},${tone * 0.74})`;
 
-  /** A branch from the bottom centre with side twigs; `at` dresses them. */
-  const branch = (
-    count: number,
+  /**
+   * A bough from the bottom centre: a bent stem, twigs on both sides and
+   * smaller ones on those. `dress` puts leaves on every step of a twig.
+   */
+  const bough = (
+    twigs: number,
     reach: number,
-    droop: number,
-    at: (x: number, y: number, a: number, t: number, layer: number) => void,
+    sag: number,
+    dress: (x: number, y: number, a: number, t: number, layer: number) => void,
   ) => {
+    const lean = (random() - 0.5) * 60;
+    const stem = (t: number): [number, number] => [
+      256 + Math.sin(t * 2.6) * lean,
+      508 - t * 420,
+    ];
+    const grow = (
+      x: number,
+      y: number,
+      a: number,
+      length: number,
+      layer: number,
+      thick: number,
+      fork: boolean,
+    ) => {
+      const steps = Math.max(Math.round(length / 11), 2);
+      const side = Math.cos(a) > 0 ? 1 : -1;
+      const drop = sag * (0.4 + random() * 1.1);
+      ctx.strokeStyle = layer ? "#6b5b45" : "#40362a";
+      ctx.lineWidth = thick;
+      let [u, v, b] = [x, y, a];
+      const stops: number[][] = [];
+      ctx.beginPath();
+      ctx.moveTo(u, v);
+      for (let s = 0; s < steps; s++) {
+        u += Math.cos(b) * 11;
+        v += Math.sin(b) * 11;
+        b += side * drop + (random() - 0.5) * 0.3;
+        ctx.lineTo(u, v);
+        stops.push([u, v, b, (s + 1) / steps]);
+      }
+      ctx.stroke();
+      if (fork)
+        for (let k = 0; k < 2; k++) {
+          const [p, q, c, t] = stops[Math.floor(random() * steps * 0.7)];
+          const turn = (k ? 1 : -1) * (0.5 + random() * 0.5);
+          grow(p, q, c + turn, length * (0.55 - t * 0.2), layer, 1.4, false);
+        }
+      for (const [p, q, c, t] of stops) dress(p, q, c, t, layer);
+    };
     // Twigs at the back are drawn first and darker.
     for (let layer = 0; layer < 3; layer++)
-      for (let i = 0; i < count; i++) {
-        const t = (i + random()) / count;
+      for (let i = 0; i < twigs; i++) {
+        const t = 0.05 + ((i + random() * 0.9) / twigs) * 0.95;
         const side = (i + layer) % 2 ? 1 : -1;
-        let x = 256 + Math.sin(t * 5 + layer * 2) * 16;
-        let y = 505 - t * 400;
-        let a = -Math.PI / 2 + side * (0.35 + 0.85 * (1 - t) + random() * 0.35);
-        const length =
-          reach * (0.55 + 0.45 * Math.sin(Math.min(t * 2.6 + 0.35, 2.7)));
-        const steps = Math.ceil(length / 9);
-        ctx.strokeStyle = "#6a5a42";
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        const stops: number[][] = [];
-        for (let s = 0; s < steps; s++) {
-          x += Math.cos(a) * 9;
-          y += Math.sin(a) * 9;
-          a += side * droop + (random() - 0.5) * 0.16;
-          ctx.lineTo(x, y);
-          stops.push([x, y, a, s / steps]);
-        }
-        ctx.stroke();
-        for (const [u, v, b, s] of stops) at(u, v, b, s, layer);
+        const [x, y] = stem(t);
+        const a = -Math.PI / 2 + side * (0.25 + 0.95 * (1 - t * 0.75));
+        const swell = Math.sin(Math.min(0.5 + t * 2.3, 2.75));
+        grow(x, y, a, reach * (0.35 + 0.65 * swell), layer, 2.4, true);
       }
   };
 
-  inside(0, 0, 1, () => {
-    // Loose, irregular twigs: gaps between them break up the outline.
-    branch(7, 215, 0.03, (x, y, a, s, layer) => {
-      if (random() < 0.12 + 0.2 * (1 - s)) return;
-      for (let k = 0; k < 3; k++)
-        leaf(
-          x + (random() - 0.5) * 14,
-          y + (random() - 0.5) * 14,
-          a + (random() - 0.5) * 3.4,
-          24 + random() * 17,
-          7.5 + random() * 3.5,
-          green(104 + layer * 30 + random() * 74),
-        );
-    });
-  });
-  inside(1, 0, 1, () => {
-    branch(15, 235, 0.075, (x, y, a, _, layer) => {
-      for (let k = 0; k < 4; k++)
-        leaf(
-          x + (random() - 0.5) * 9,
-          y + (random() - 0.5) * 9,
-          a + (k % 2 ? 1 : -1) * (0.7 + random() * 0.7),
-          9 + random() * 7,
-          2.2,
-          green(122 + layer * 28 + random() * 60),
-          0,
-        );
-    });
-  });
-  inside(2, 0, 1, () => {
-    branch(12, 235, 0.03, (x, y, a, s, layer) => {
-      if (random() < 0.35) return;
-      // Each leaf is itself a tiny feather.
-      const b = a + (random() < 0.5 ? 1 : -1) * (0.5 + random() * 0.6);
-      const color = green(112 + layer * 34 + random() * 45);
-      for (let k = 0; k < 8; k++)
+  /** Dense foliage of ficus and neem, in two different pictures. */
+  for (const col of [0, 1])
+    inside(col, 0, 1, () =>
+      bough(5, 205, 0.02, (x, y, a, t, layer) => {
+        if (random() < 0.1) return;
+        for (const side of [-1, 1])
+          leaf(
+            x + (random() - 0.5) * 9,
+            y + (random() - 0.5) * 9,
+            a + side * (0.45 + random() * 0.75),
+            (25 + random() * 15) * (1 - t * 0.2),
+            6.5 + random() * 3,
+            green(84 + layer * 40 + random() * 62, random() * 0.12),
+          );
+      }),
+    );
+  /** Ghaf: thin hanging twigs with rows of tiny leaflets. */
+  for (const col of [2, 3])
+    inside(col, 0, 1, () =>
+      bough(7, 225, 0.055, (x, y, a, _, layer) => {
+        if (random() < 0.24) return;
+        const b = a + (random() < 0.5 ? 1 : -1) * (0.5 + random() * 0.7);
+        const color = green(96 + layer * 36 + random() * 58, 0.05);
+        for (let k = 0; k < 6; k++)
+          for (const side of [-1, 1])
+            leaf(
+              x + Math.cos(b) * k * 5.4,
+              y + Math.sin(b) * k * 5.4,
+              b + side * (0.9 + random() * 0.4),
+              8.5 + random() * 3,
+              2.1,
+              color,
+              0,
+            );
+      }),
+    );
+  inside(0, 1, 1, () =>
+    bough(6, 235, 0.03, (x, y, a, t, layer) => {
+      if (random() < 0.3) return;
+      // Flame tree: each leaf is itself a feather.
+      const b = a + (random() < 0.5 ? 1 : -1) * (0.4 + random() * 0.7);
+      const color = green(100 + layer * 40 + random() * 50, 0.08);
+      for (let k = 0; k < 9; k++)
         for (const side of [-1, 1])
           leaf(
             x + Math.cos(b) * k * 5,
             y + Math.sin(b) * k * 5,
             b + side * 1.1,
-            9 - k * 0.5,
+            10 - k * 0.6,
             1.9,
             color,
             0,
           );
-      if (layer === 2 && s > 0.7 && random() < 0.3)
-        for (let k = 0; k < 5; k++)
+      if (layer === 2 && t > 0.75 && random() < 0.2)
+        for (let k = 0; k < 6; k++)
           leaf(
             x,
             y,
             random() * 6.3,
             13,
             5.5,
-            `rgb(${225 + random() * 30},${62 + random() * 44},34)`,
+            `rgb(${215 + random() * 40},${58 + random() * 40},30)`,
           );
-    });
-  });
-  inside(3, 0, 1, () => {
-    branch(12, 225, 0.05, (x, y, a, s, layer) => {
-      if (s < 0.45 || random() < 0.12)
-        leaf(
-          x,
-          y,
-          a + (random() - 0.5) * 2,
-          17,
-          6,
-          `rgb(${66 + layer * 16},${92 + layer * 18},${40 + layer * 8})`,
-        );
-      if (s > 0.12)
-        for (let k = 0; k < 3; k++) {
-          const tone = 0.62 + layer * 0.15 + random() * 0.22;
+    }),
+  );
+  inside(1, 1, 1, () =>
+    bough(6, 215, 0.05, (x, y, a, s, layer) => {
+      if (s < 0.4 || random() < 0.16)
+        for (const side of [-1, 1])
           leaf(
-            x + (random() - 0.5) * 16,
-            y + (random() - 0.5) * 16,
+            x,
+            y,
+            a + side * (0.5 + random() * 0.6),
+            19,
+            6.4,
+            green(70 + layer * 26 + random() * 40),
+          );
+      if (s > 0.2)
+        for (let k = 0; k < 3; k++) {
+          // Three papery petals to a flower.
+          const tone = 0.55 + layer * 0.17 + random() * 0.26;
+          leaf(
+            x + (random() - 0.5) * 18,
+            y + (random() - 0.5) * 18,
             random() * 6.3,
             13 + random() * 5,
-            7,
-            `rgb(${196 * tone},${44 * tone},${122 * tone})`,
+            7.5,
+            `rgb(${206 * tone},${40 * tone},${118 * tone})`,
+            0.14,
+          );
+        }
+    }),
+  );
+
+  // Fronds, base at the bottom. Date palms are stiff and grey-green with
+  // narrow leaflets in a V, royal palms long and soft with gaps between.
+  const frond = (soft: boolean) => {
+    const n = soft ? 60 : 74;
+    for (let pass = 0; pass < 2; pass++)
+      for (let i = 0; i < n; i++) {
+        const t = (i + pass * 0.5) / n;
+        const y = 486 - t * 470;
+        const swell = Math.min(Math.sin(Math.min(t * 3.4 + 0.2, 1.57)), 1);
+        const l = 121 * swell * (1 - t ** 2.6 * (soft ? 0.55 : 0.72));
+        for (const side of [-1, 1]) {
+          if (random() < 0.05) continue;
+          const tone = 92 + pass * 44 + random() * 66;
+          const up = (soft ? 0.42 : 0.62) + (random() - 0.5) * 0.3 + t * 0.35;
+          leaf(
+            128,
+            y,
+            side > 0 ? -up : Math.PI + up,
+            Math.min(l / Math.cos(up), 150) * (0.86 + random() * 0.18),
+            soft ? 4.6 : 3.5,
+            green(tone, 0.04),
             0.12,
           );
         }
-    });
-  });
-
-  // Fronds, base at the bottom. Date palms are stiff and grey-green, royal
-  // and coconut palms long and soft.
-  const frond = (soft: boolean) => {
-    ctx.strokeStyle = "rgb(178,172,112)";
-    ctx.lineWidth = 6;
+      }
+    const g = ctx.createLinearGradient(0, 512, 0, 10);
+    g.addColorStop(0, "rgb(186,168,112)");
+    g.addColorStop(1, "rgb(150,160,92)");
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 5;
     ctx.beginPath();
     ctx.moveTo(128, 512);
-    ctx.lineTo(128, 10);
+    ctx.lineTo(128, 12);
     ctx.stroke();
-    const n = soft ? 70 : 78;
-    for (let i = 0; i < n; i++) {
-      const t = i / n;
-      const y = (soft ? 455 : 480) - t * (soft ? 440 : 466);
-      const l =
-        (soft ? 124 : 118) *
-        Math.sin(Math.min(t * 3 + (soft ? 0.3 : 0.12), 1.57)) *
-        (1 - t ** 3 * (soft ? 0.5 : 0.78));
-      for (const side of [-1, 1]) {
-        const tone = 128 + random() * 82;
-        const up = soft ? 0.35 : 0.72 + random() * 0.25;
-        leaf(
-          128,
-          y,
-          side > 0 ? -up : Math.PI + up,
-          l / Math.cos(up) / (soft ? 1 : 1.12),
-          soft ? 6.4 : 4.4,
-          green(tone),
-          0.14,
-        );
-      }
-    }
   };
-  inside(0, 1, 0.5, () => frond(false));
-  inside(0.5, 1, 0.5, () => frond(true));
-  inside(1, 1, 1, () => {
-    // Washingtonia: a wide pleated fan on a long stalk.
-    ctx.strokeStyle = "rgb(150,140,84)";
-    ctx.lineWidth = 9;
+  inside(0, 2, 0.5, () => frond(false));
+  inside(0.5, 2, 0.5, () => frond(true));
+  inside(2, 1, 1, () => {
+    // Washingtonia: a pleated fan that splits into ribbons, on a long stalk.
+    ctx.strokeStyle = "rgb(150,136,82)";
+    ctx.lineWidth = 8;
     ctx.beginPath();
     ctx.moveTo(256, 512);
-    ctx.lineTo(256, 268);
+    ctx.lineTo(256, 250);
     ctx.stroke();
+    const rays = 38;
     for (let pass = 0; pass < 2; pass++)
-      for (let i = 0; i < 34; i++) {
-        const a = -Math.PI / 2 + ((i + pass * 0.5) / 33 - 0.5) * 4.5;
-        const l = 232 - Math.abs(a + Math.PI / 2) * 26 + random() * 14;
-        leaf(256, 270, a, l, 15, green(118 + pass * 34 + random() * 48), 0.3);
+      for (let i = pass; i < rays; i += 1) {
+        const q = i / (rays - 1) - 0.5;
+        const a = -Math.PI / 2 + q * 4.3;
+        const l = (238 - Math.abs(q) * 62) * (0.86 + random() * 0.14);
+        const tone = (i + pass) % 2 ? 158 : 104;
+        const w = pass ? 5.5 : 9.5;
+        // The last third hangs loose.
+        const bend = (random() - 0.5) * 0.3 + q * 0.25;
+        const [cx, cy] = [
+          256 + Math.cos(a) * l * 0.62,
+          250 + Math.sin(a) * l * 0.62,
+        ];
+        const [tx, ty] = [
+          cx + Math.cos(a + bend) * l * 0.38,
+          cy + Math.sin(a + bend) * l * 0.38,
+        ];
+        ctx.fillStyle = green(tone + random() * 34, 0.06);
+        const [nx, ny] = [-Math.sin(a) * w, Math.cos(a) * w];
+        ctx.beginPath();
+        ctx.moveTo(256, 250);
+        ctx.lineTo(cx + nx, cy + ny);
+        ctx.lineTo(tx, ty);
+        ctx.lineTo(cx - nx, cy - ny);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,250,206,.2)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(256, 250);
+        ctx.lineTo(cx, cy);
+        ctx.stroke();
       }
   });
-  inside(2, 1, 1, () => {
+  inside(3, 1, 1, () => {
     // A clipped hedge seen face on: dense, with dark gaps.
     ctx.fillStyle = "rgb(46,52,34)";
     ctx.fillRect(0, 0, CELL, CELL);
@@ -278,7 +365,7 @@ function paint(ctx: CanvasRenderingContext2D) {
     }
   });
   const strip = (x: number, draw: () => void) =>
-    inside(3 + x / 4, 1, 0.25, draw);
+    inside(1 + x / 4, 2, 0.25, draw);
   strip(0, () => {
     // Date palm: cut leaf bases, overlapping like roof tiles.
     ctx.fillStyle = "#5f4d38";
@@ -348,7 +435,7 @@ function paint(ctx: CanvasRenderingContext2D) {
       ctx.stroke();
     }
   });
-  inside(0, 2, 1, () => {
+  inside(2, 2, 1, () => {
     // Petunias from above; the petals stay near white so beds can be tinted.
     ctx.fillStyle = "rgb(38,56,26)";
     ctx.fillRect(0, 0, CELL, CELL);
@@ -395,7 +482,7 @@ function paint(ctx: CanvasRenderingContext2D) {
       ctx.fill();
     }
   };
-  inside(1, 2, 1, () => {
+  inside(3, 2, 1, () => {
     // Desert shrub: many thin grey-green stems with specks of leaf.
     for (let i = 0; i < 130; i++) {
       const a = -Math.PI / 2 + (random() - 0.5) * 2.7;
@@ -420,10 +507,10 @@ function paint(ctx: CanvasRenderingContext2D) {
         );
     }
   });
-  inside(2, 2, 1, () =>
+  inside(0, 3, 1, () =>
     blades(230, 430, 430, 5, () => green(130 + random() * 110)),
   );
-  inside(3, 2, 1, () =>
+  inside(1, 3, 1, () =>
     blades(150, 170, 490, 3.2, () => {
       const tone = 140 + random() * 90;
       return `rgb(${tone},${tone * 0.88},${tone * 0.6})`;

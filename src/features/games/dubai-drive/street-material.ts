@@ -270,11 +270,11 @@ else if (code < 3.5 || code > 31.5 && code < 32.5) {
 }
 if (alpha < .06) discard;
 diffuseColor = vec4(c, alpha);
-float lit = .22;
+float lit = .22 * gFar;
 if (code > 8.5 && code < 9.5) {
   // Promenade lamps stand every 26 m along the walk, see quays.ts.
   float d = abs(fract((q.x - 6.5) / 26. + .5) - .5) * 26.;
-  lit = .035 + .3 * exp(-d * d * .032);
+  lit = max(lit, .035 + .3 * exp(-d * d * .032));
 }
 gGlow += code > 19.5 && code < 29.5 || code > 30.5 && code < 31.5 ? vec3(0.) : vec3(1., .8, .58) * c * uNight * lit;`,
       normal: `if (abs(grainN.x) + abs(grainN.y) > 0.) normal = normalize(normal + (viewMatrix * vec4(grainN.x, 0., grainN.y, 0.)).xyz);`,

@@ -1,9 +1,9 @@
 // Trees, palms, hedges and flowers. Each plant has a detailed mesh for close
-// up and a six-triangle stand-in, photographed from that same mesh, for
-// everything further away. All stand-ins of a tile share one draw call.
+// up. Further away a single quad shows a photograph of that same mesh, taken
+// from the right one of eight sides and lit anew by the sun.
 import * as THREE from "three";
 import { ART, type Art, leafAtlas, seeded } from "./leaf-atlas";
-import { patch } from "./shaders";
+import { patch, shared } from "./shaders";
 
 /** Point kinds of the map tiles that are plants with a far stand-in. */
 export const PLANTS = [
@@ -119,16 +119,21 @@ interface Crown {
   each: number;
   /** Half width and length of one spray of leaves. */
   size: [number, number];
-  art: Art;
+  arts: Art[];
   tint: number[];
   /** How far sprays hang (negative) or reach up (positive). */
   lift: number;
   squash?: number;
 }
 
-/** Sprays of leaves that grow outwards from a cluster of round boughs. */
+/** Share of the full number of leaves, lower on weak devices. */
+let fullness = 1;
+
+/**
+ * Sprays of leaves around a cluster of round boughs. Most lie on the outside
+ * like shingles and carry the shape; the rest stick out through them.
+ */
 function crown(cards: Cards, c: Crown, random: () => number) {
-  const [u, v, w, h] = c.art;
   const centre = [0, 0, 0];
   let low = Infinity;
   let high = -Infinity;
@@ -140,35 +145,46 @@ function crown(cards: Cards, c: Crown, random: () => number) {
     high = Math.max(high, y + r);
   }
   const flat = c.squash ?? 0.8;
+  const each = Math.round(c.each * fullness);
+  // Fewer sprays are larger, so the crown stays as full.
+  const grow = fullness ** -0.4;
   for (const [bx, by, bz, r] of c.boughs)
-    for (let i = 0; i < c.each; i++) {
-      const t = (i + 0.5) / c.each;
-      const y = 1 - 1.8 * t;
+    for (let i = 0; i < each; i++) {
+      const y = 1 - 1.75 * ((i + 0.5) / each);
       const ring = Math.sqrt(Math.max(1 - y * y, 0));
       const a = i * 2.39996 + bx * 3;
       const out = new THREE.Vector3(Math.cos(a) * ring, y, Math.sin(a) * ring);
-      const depth = 0.25 + random() * 0.45;
-      const size = 0.75 + random() * 0.5;
-      const root = [
-        bx + out.x * r * depth,
-        by + out.y * r * depth * flat,
-        bz + out.z * r * depth,
-      ];
-      const up = out
-        .clone()
-        .add(
-          new THREE.Vector3(
-            (random() - 0.5) * 1.1,
-            (random() - 0.5) * 0.8 + c.lift,
-            (random() - 0.5) * 1.1,
-          ),
-        )
-        .normalize();
-      const side = new THREE.Vector3(random() - 0.5, random() - 0.5, random())
-        .cross(up)
-        .normalize();
+      const shingle = i % 4 !== 1;
+      const depth = shingle ? 0.66 + random() * 0.34 : 0.2 + random() * 0.45;
+      const size = (0.72 + random() * 0.56) * grow;
       const [half, length] = [c.size[0] * size, c.size[1] * size];
-      // Inner and lower leaves sit in the shade of the others.
+      const up = new THREE.Vector3(
+        (random() - 0.5) * 1.5,
+        (random() - 0.5) * 0.7 + c.lift,
+        (random() - 0.5) * 1.5,
+      );
+      let side: THREE.Vector3;
+      if (shingle) {
+        up.addScaledVector(out, -up.dot(out)).normalize();
+        up.addScaledVector(out, 0.35 + random() * 0.35).normalize();
+        side = up.clone().cross(out);
+        if (side.lengthSq() < 0.01) side.set(1, 0, 0);
+        side.normalize();
+      } else {
+        up.add(out).normalize();
+        side = new THREE.Vector3(random() - 0.5, random() - 0.5, random())
+          .cross(up)
+          .normalize();
+      }
+      const back = shingle ? 0.42 : 0;
+      const root = [
+        bx + out.x * r * depth - up.x * length * back,
+        by + out.y * r * depth * flat - up.y * length * back,
+        bz + out.z * r * depth - up.z * length * back,
+      ];
+      const [u, v, w, h] = c.arts[i % c.arts.length];
+      const flip = random() < 0.5 ? -1 : 1;
+      const tone = 0.84 + random() * 0.32;
       const first = cards.count;
       for (const [p, q] of [
         [-1, 0],
@@ -181,18 +197,29 @@ function crown(cards: Cards, c: Crown, random: () => number) {
           root[1] + side.y * p * half + up.y * q * length,
           root[2] + side.z * p * half + up.z * q * length,
         ];
+        // Leaves deep inside, or below others, get little of the sky.
+        let inside = 0;
+        for (const [x, z, d, k] of c.boughs)
+          inside = Math.max(
+            inside,
+            1 - Math.hypot(at[0] - x, (at[1] - z) / flat, at[2] - d) / k,
+          );
+        const rise = Math.min(Math.max((at[1] - low) / (high - low), 0), 1);
         const light =
-          (0.42 +
-            0.58 * Math.min(Math.max((at[1] - low) / (high - low), 0), 1)) *
-          (q ? 1 : 0.55 + 0.25 * depth);
+          (0.44 + 0.56 * rise) * (1 - 0.62 * inside) * (q ? 1 : 0.72) * tone;
+        // Round boughs on a round crown: both show in the light.
+        const [nx, ny, nz] = [at[0] - bx, (at[1] - by) / flat, at[2] - bz];
+        const l = Math.hypot(nx, ny, nz) || 1;
+        const [mx, my, mz] = [0, 1, 2].map((k) => at[k] - centre[k]);
+        const m = Math.hypot(mx, my, mz) || 1;
         cards.point(
           at,
           [
-            at[0] - centre[0] + side.y * 0.3,
-            (at[1] - centre[1]) * 1.2 + r * 0.55,
-            at[2] - centre[2] + up.y * 0.2,
+            (nx / l) * 0.75 + (mx / m) * 0.6,
+            (ny / l) * 0.75 + (my / m) * 0.6 + 0.28,
+            (nz / l) * 0.75 + (mz / m) * 0.6,
           ],
-          [u + w * (0.01 + 0.49 * (p + 1)), v + h * (0.995 - 0.985 * q)],
+          [u + w * (0.5 + 0.49 * p * flip), v + h * (0.995 - 0.985 * q)],
           c.tint.map((k) => k * light),
         );
       }
@@ -259,10 +286,10 @@ function tree() {
     cards,
     {
       boughs,
-      each: 34,
-      size: [0.5, 1.05],
-      art: ART.broad,
-      tint: [0.2, 0.25, 0.105],
+      each: 48,
+      size: [0.52, 1],
+      arts: [ART.broad, ART.broad2],
+      tint: [0.27, 0.34, 0.13],
       lift: 0.15,
     },
     random,
@@ -304,10 +331,10 @@ function ghaf() {
     cards,
     {
       boughs,
-      each: 20,
-      size: [0.66, 1.35],
-      art: ART.fine,
-      tint: [0.255, 0.29, 0.165],
+      each: 34,
+      size: [0.62, 1.25],
+      arts: [ART.fine, ART.fine2],
+      tint: [0.4, 0.44, 0.24],
       lift: -0.65,
       squash: 0.6,
     },
@@ -341,10 +368,10 @@ function flame() {
     cards,
     {
       boughs,
-      each: 19,
-      size: [0.72, 1.4],
-      art: ART.feather,
-      tint: [0.27, 0.33, 0.13],
+      each: 32,
+      size: [0.68, 1.3],
+      arts: [ART.feather],
+      tint: [0.34, 0.42, 0.15],
       lift: 0.2,
       squash: 0.4,
     },
@@ -366,8 +393,8 @@ function shrub() {
       ],
       each: 17,
       size: [0.3, 0.6],
-      art: ART.broad,
-      tint: [0.21, 0.27, 0.11],
+      arts: [ART.broad, ART.broad2],
+      tint: [0.28, 0.36, 0.13],
       lift: 0.35,
     },
     seeded(23),
@@ -388,7 +415,7 @@ function bougainvillea() {
       ],
       each: 13,
       size: [0.42, 0.95],
-      art: ART.bougainvillea,
+      arts: [ART.bougainvillea],
       tint: [0.86, 0.86, 0.86],
       lift: 0.2,
     },
@@ -452,7 +479,7 @@ function ball() {
       boughs: [[0, 1.95, 0, 0.98]],
       each: 46,
       size: [0.13, 0.26],
-      art: ART.broad,
+      arts: [ART.broad, ART.broad2],
       tint: [0.2, 0.27, 0.1],
       lift: 0,
       squash: 1,
@@ -504,6 +531,8 @@ interface Leafage {
   fold: number;
   /** Fronds this far down the crown are dry. */
   dead: number;
+  /** Leaflets stand out on all sides of the rib, not just two. */
+  bushy?: boolean;
 }
 
 function fronds(
@@ -519,51 +548,58 @@ function fronds(
     const t = i / (l.count - 1);
     const [dx, dz] = [Math.cos(a), Math.sin(a)];
     const length = l.length * (0.86 + random() * 0.22 - (1 - t) * 0.12);
-    const tone = (0.6 + 0.4 * (1 - t)) * (0.86 + random() * 0.28);
+    const tone = (0.55 + 0.45 * (1 - t)) * (0.84 + random() * 0.32);
     const color = (t > l.dead ? [0.42, 0.33, 0.19] : l.tint).map(
       (k) => k * tone,
     );
-    let [x, y, z] = [x0 + dx * 0.14, y0 - 0.1 + (1 - t) * 0.35, dz * 0.14];
-    let pitch = l.rise[0] + (l.rise[1] - l.rise[0]) * t ** 0.85;
     const steps = 5;
     const twist = (random() - 0.5) * 0.9;
-    let last = -1;
-    for (let s = 0; s <= steps; s++) {
-      const k = s / steps;
-      const first = cards.count;
-      const lean = twist * k;
-      for (const side of [-1, 0, 1]) {
-        const lift = side ? l.fold * l.half * (1 - 0.4 * k) : 0;
-        cards.point(
-          [
-            x - dz * l.half * side,
-            y + lift + side * lean * l.half * 0.5,
-            z + dx * l.half * side,
-          ],
-          [
-            dx * 0.45 + dz * side * 0.4,
-            0.95 - t * 0.35,
-            dz * 0.45 - dx * side * 0.4,
-          ],
-          [u + w * (0.5 + 0.485 * side), v + h * (0.998 - 0.99 * k)],
-          color.map((q) => q * (0.72 + 0.28 * k)),
-        );
-      }
-      if (last >= 0)
-        for (const o of [0, 1])
-          cards.index.push(
-            last + o,
-            last + o + 1,
-            first + o,
-            last + o + 1,
-            first + o + 1,
-            first + o,
+    const start = l.rise[0] + (l.rise[1] - l.rise[0]) * t ** 0.85;
+    for (const plane of l.bushy ? [0, 1] : [0]) {
+      let [x, y, z] = [x0 + dx * 0.14, y0 - 0.1 + (1 - t) * 0.35, dz * 0.14];
+      let pitch = start;
+      let last = -1;
+      for (let s = 0; s <= steps; s++) {
+        const k = s / steps;
+        const first = cards.count;
+        // The second plane stands upright on the rib.
+        const roll = plane * 1.25 + twist * k * 0.5;
+        const [c, e] = [Math.cos(roll), Math.sin(roll)];
+        const half = l.half * (plane ? 0.7 : 1);
+        for (const side of [-1, 0, 1]) {
+          const lift = side ? l.fold * half * (1 - 0.4 * k) : 0;
+          cards.point(
+            [
+              x - dz * half * side * c,
+              y + lift + half * side * e,
+              z + dx * half * side * c,
+            ],
+            [
+              dx * 0.45 + dz * side * 0.5,
+              0.95 - t * 0.45,
+              dz * 0.45 - dx * side * 0.5,
+            ],
+            [u + w * (0.5 + 0.485 * side), v + h * (0.998 - 0.99 * k)],
+            // The heart of the crown is dark.
+            color.map((q) => q * (0.5 + 0.5 * Math.min(k * 1.8, 1))),
           );
-      last = first;
-      x += dx * Math.cos(pitch) * (length / steps);
-      z += dz * Math.cos(pitch) * (length / steps);
-      y += Math.sin(pitch) * (length / steps);
-      pitch -= l.bend * (0.7 + 0.5 * t) * (0.5 + k);
+        }
+        if (last >= 0)
+          for (const o of [0, 1])
+            cards.index.push(
+              last + o,
+              last + o + 1,
+              first + o,
+              last + o + 1,
+              first + o + 1,
+              first + o,
+            );
+        last = first;
+        x += dx * Math.cos(pitch) * (length / steps);
+        z += dz * Math.cos(pitch) * (length / steps);
+        y += Math.sin(pitch) * (length / steps);
+        pitch -= l.bend * (0.7 + 0.5 * t) * (0.5 + k);
+      }
     }
   }
 }
@@ -596,7 +632,7 @@ function palm() {
       length: 3.5,
       half: 0.44,
       art: ART.frond,
-      tint: [0.235, 0.275, 0.16],
+      tint: [0.34, 0.38, 0.21],
       rise: [1.42, -0.55],
       bend: 0.2,
       fold: 0.5,
@@ -639,15 +675,16 @@ function royal() {
     0.03,
     8.9,
     {
-      count: 17,
-      length: 3.6,
-      half: 0.62,
+      count: 19,
+      length: 3.7,
+      half: 0.66,
       art: ART.plume,
-      tint: [0.2, 0.27, 0.1],
+      tint: [0.29, 0.38, 0.13],
       rise: [1.3, -0.1],
       bend: 0.31,
       fold: -0.12,
       dead: 2,
+      bushy: true,
     },
     seeded(43),
   );
@@ -673,21 +710,22 @@ function washingtonia() {
   limb(
     cards,
     [
-      [0.14, 8, 0.04, 0.42],
-      [0.15, 8.7, 0.04, 0.4],
-      [0.16, 9.5, 0.04, 0.16],
+      [0.14, 7.7, 0.04, 0.18],
+      [0.15, 8.15, 0.04, 0.4],
+      [0.15, 8.9, 0.04, 0.34],
+      [0.16, 9.6, 0.04, 0.12],
     ],
     ART.thatch,
-    [0.7, 0.64, 0.54],
+    [0.62, 0.55, 0.45],
     9,
     2,
   );
   const [u, v, w, h] = ART.fan;
-  const count = 34;
+  const count = 40;
   for (let i = 0; i < count; i++) {
     const t = i / (count - 1);
-    const a = i * 2.39996;
-    const rise = 1.35 - t * 2.05;
+    const a = i * 2.39996 + random() * 0.4;
+    const rise = 1.4 - t * 2.15;
     const dir = new THREE.Vector3(
       Math.cos(a) * Math.cos(rise),
       Math.sin(rise),
@@ -695,30 +733,35 @@ function washingtonia() {
     );
     const side = new THREE.Vector3(-Math.sin(a), 0, Math.cos(a));
     const face = side.clone().cross(dir);
-    const length = 1.75 + random() * 0.3;
-    const tone = (0.62 + 0.38 * (1 - t)) * (0.85 + random() * 0.3);
-    const tint = t > 0.9 ? [0.42, 0.33, 0.18] : [0.22, 0.27, 0.12];
+    const length = 1.75 + random() * 0.35;
+    const tone = (0.55 + 0.45 * (1 - t)) * (0.82 + random() * 0.36);
+    const tint = t > 0.88 ? [0.42, 0.33, 0.18] : [0.31, 0.38, 0.16];
     const first = cards.count;
-    for (const [p, q] of [
-      [-1, 0],
-      [1, 0],
-      [1, 1],
-      [-1, 1],
-    ]) {
-      // Outer halves of the fan sag.
-      const sag = q ? -0.32 : 0;
-      cards.point(
-        [
-          0.16 + dir.x * q * length + side.x * p * 0.85,
-          9.35 + dir.y * q * length + sag + face.y * 0.05,
-          0.04 + dir.z * q * length + side.z * p * 0.85,
-        ],
-        [dir.x + side.x * p * 0.3, 0.8 + dir.y * 0.5, dir.z + side.z * p * 0.3],
-        [u + w * (0.01 + 0.49 * (p + 1)), v + h * (1 - 0.99 * q)],
-        tint.map((k) => k * tone * (q ? 1 : 0.7)),
-      );
-    }
-    cards.quad(first);
+    // Fans are cupped along the middle and their tips hang.
+    for (const q of [0, 0.5, 1])
+      for (const p of [-1, 0, 1]) {
+        const cup = (p ? 0.12 : -0.1) * q;
+        const sag = -0.5 * Math.max(q - 0.4, 0) ** 1.4;
+        cards.point(
+          [
+            0.16 + dir.x * q * length + side.x * p * 0.8 + face.x * cup,
+            9.35 + dir.y * q * length + sag + face.y * cup,
+            0.04 + dir.z * q * length + side.z * p * 0.8 + face.z * cup,
+          ],
+          [
+            dir.x * 0.8 + side.x * p * 0.5,
+            0.75 + dir.y * 0.5,
+            dir.z * 0.8 + side.z * p * 0.5,
+          ],
+          [u + w * (0.5 + 0.49 * p), v + h * (1 - 0.99 * q)],
+          tint.map((k) => k * tone * (0.45 + 0.55 * q)),
+        );
+      }
+    for (const row of [0, 3])
+      for (const col of [0, 1]) {
+        const k = first + row + col;
+        cards.index.push(k, k + 1, k + 3, k + 1, k + 4, k + 3);
+      }
   }
   return cards.build();
 }
@@ -815,7 +858,7 @@ function flowers() {
 }
 
 /** Plants closer than this show every leaf; set per device. */
-export const leafRange = { value: 170 };
+export const leafRange = { value: 80 };
 /** 1 moves the leaves, 0 holds them still for people who prefer that. */
 export const wind = { value: 1 };
 const time = { value: 0 };
@@ -823,9 +866,13 @@ export const setPlantTime = (seconds: number) => {
   time.value = seconds;
 };
 
+/** Sides from which every plant is photographed, and one from above. */
+const SIDES = 8;
+const VIEWS = SIDES + 1;
+
 const nearVertex = {
-  head: "varying float vTone; varying vec3 vPetal; uniform float uLeafRange, uWind, uSway;",
-  main: `vTone = .5; vPetal = vec3(1.);
+  head: "varying float vTone, vThere; varying vec3 vPetal; uniform float uLeafRange, uWind, uSway;",
+  main: `vTone = .5; vPetal = vec3(1.); vThere = 1.;
 #ifdef USE_INSTANCING
 vec3 root = (modelMatrix * instanceMatrix[3]).xyz;
 vTone = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453);
@@ -836,7 +883,9 @@ vTone = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453
   vPetal = bed < .3 ? vec3(.78, .012, .05) : bed < .52 ? vec3(.95) : bed < .74 ? vec3(.36, .06, .42) : bed < .88 ? vec3(.9, .16, .32) : vec3(.95, .42, .02);
 }
 #else
-if (distance(root, cameraPosition) > uLeafRange * (.9 + .1 * vTone)) transformed *= 0.;
+// The photograph fades in first, then the leaves fade out.
+vThere = clamp((uLeafRange - distance(root, cameraPosition)) / (uLeafRange * .08), 0., 1.);
+if (vThere <= 0.) transformed *= 0.;
 #endif
 float reach = length(position.xz);
 float gust = uWind * (.6 + .4 * sin(uSway * .37 + root.x * .02 + root.z * .013));
@@ -845,12 +894,18 @@ transformed.y += gust * .011 * reach * sin(uSway * 2.3 + root.z + reach * 1.7 + 
 transformed.x += gust * .006 * reach * sin(uSway * 3.1 + position.y * 3. + position.z * 4. + root.x);
 #endif`,
 };
+
+/**
+ * One quad per plant. It turns towards the viewer and shows the two nearest
+ * of its photographs; from high above it lies flat and shows the one from there.
+ */
 const farVertex = {
-  head: `varying vec3 vPetal; uniform vec3 uFrames[${PLANTS.length}];
-varying float vTone; uniform float uLeafRange;`,
-  // Unit quads take the size and picture of their plant, whose number travels
-  // in the instance colour.
-  main: `vPetal = vec3(1.);
+  head: `varying vec4 vViews; varying float vNext; varying vec4 vSlot; uniform vec3 uFrames[${PLANTS.length}];
+varying float vTone, vThere; varying vec2 vTurn; varying vec3 vPetal; uniform float uLeafRange;
+#ifdef SHADOW
+uniform vec3 uLight;
+#endif`,
+  main: `vPetal = vec3(1.); vThere = 1.;
 #ifdef USE_INSTANCING_COLOR
 float slot = instanceColor.r;
 #else
@@ -860,120 +915,222 @@ vTone = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453
 vec3 root = (modelMatrix * instanceMatrix[3]).xyz;
 {
   vec3 f = uFrames[int(slot + .5)];
-  transformed = vec3(position.x * f.x, f.z + position.y * f.y, position.z * f.x);
-  vMapUv = vec2((slot + uv.x) / ${PLANTS.length}., uv.y);
-}
+  // Sine and cosine of the plant's own turn, and its size.
+  vec2 axis = instanceMatrix[0].xz; float size_ = max(length(axis), 1e-4); axis /= size_;
+#ifdef SHADOW
+  vec3 to = uLight * 100.;
+#else
+  vec3 to = cameraPosition - root - vec3(0., f.y * .5 * size_, 0.);
+#endif
+  float flat_ = length(to.xz);
+  vec2 way = to.xz / max(flat_, 1e-3);
+  // The viewer's direction as the plant sees it.
+  vec2 own = vec2(dot(way, axis), dot(way, vec2(-axis.y, axis.x)));
+  float turn = atan(own.x, own.y) / 6.2831853 * ${SIDES}.;
+  turn = mod(turn + ${SIDES}., ${SIDES}.);
+  float first = floor(turn);
+  vNext = turn - first;
+  vec2 p = position.xy;
+  float above = step(1.45, to.y / max(flat_, 1e-3));
+  vec2 right = vec2(way.y, -way.x);
+  vec3 up = vec3(0., 1., 0.);
+  if (above > .5) {
+    transformed = vec3(axis.x * p.x * f.x + axis.y * (p.y * 2. - 1.) * f.x, f.z + f.y * .62, axis.y * p.x * f.x - axis.x * (p.y * 2. - 1.) * f.x) * size_;
+    vViews = vec4(${SIDES}., ${SIDES}., 0., 0.); vNext = 0.;
+  } else transformed = vec3(right.x * p.x * f.x, f.z + p.y * f.y, right.y * p.x * f.x) * size_;
+  if (above < .5) vViews = vec4(first, mod(first + 1., ${SIDES}.), 0., 0.);
+  vSlot = vec4(uv, slot, above);
+  vTurn = axis;
 #ifndef SHADOW
-vColor.rgb = vec3(1.);
-if (distance(root, cameraPosition) <= uLeafRange * (.9 + .1 * vTone)) transformed *= 0.;
-#endif`,
+  vThere = clamp((length(root - cameraPosition) - uLeafRange * .84) / (uLeafRange * .08), 0., 1.);
+  if (vThere <= 0.) transformed *= 0.;
+#endif
+}`,
+  /** The quad is already turned and scaled: only the plant's place is left. */
+  place: "transformed + instanceMatrix[3].xyz",
 };
+
+const photo = /* glsl */ `
+vec2 frameAt(float view) {
+  // Half a texel of rim keeps neighbours out of each other.
+  vec2 q = clamp(vSlot.xy, .004, .996);
+  return vec2((view + q.x) / ${VIEWS}., (vSlot.z + q.y) / ${PLANTS.length}.);
+}`;
 
 /** Petals are the only near-white thing in the atlas. */
 const petals =
   "diffuseColor.rgb *= mix(vec3(1.), vPetal, smoothstep(.22, .4, min(diffuseColor.r, diffuseColor.b)));";
 
-/** Leaves let light through, and never turn dark because a card faces away. */
+/** Dust and age: no two plants of a row are the same green. */
 const leafColor = (stored: string) => /* glsl */ `
-diffuseColor.rgb /= max(diffuseColor.a, .08);
 ${stored}
-diffuseColor.a = clamp(diffuseColor.a * 1.45, 0., 1.);
-diffuseColor.rgb *= mix(vec3(.86, .92, 1.), vec3(1.1, 1.04, .9), vTone) * mix(.86, 1.12, fract(vTone * 7.3));
+diffuseColor.rgb *= mix(vec3(.84, .92, 1.), vec3(1.16, 1.04, .86), vTone) * mix(.84, 1.14, fract(vTone * 7.3));
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(.36))) * vec3(1.12, 1., .8), .1 + .18 * fract(vTone * 3.7));
+diffuseColor.a *= vThere;
+gGlow = diffuseColor.rgb * vec3(1., .66, .34) * uNight * .09 * gFar;`;
+
+/** Sun behind a leaf shines through it, yellower than it reflects. */
+const through = /* glsl */ `
 {
-  vec3 toSun = (viewMatrix * vec4(uSun, 0.)).xyz;
-  float behind = pow(max(dot(normalize(-vViewPosition), toSun), 0.), 3.);
-  gGlow = diffuseColor.rgb * uSunColor * uDay * (.07 + .5 * behind) * vec3(1.1, 1.15, .6);
-  gGlow += diffuseColor.rgb * vec3(1., .66, .34) * uNight * .09;
+  float back = max(-dot(normal, directLight.direction), 0.) * .5 + .5 * pow(max(dot(geometryViewDir, -directLight.direction), 0.), 4.);
+  // Wood and dead leaves are browner and let nothing through.
+  back *= smoothstep(-.01, .02, diffuseColor.g - diffuseColor.r);
+  reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1.25, 1.2, .5) * directLight.color * back * .2;
+  // Waxy leaves glint a little, but only those that face the viewer.
+  reflectedLight.directSpecular *= .1 * smoothstep(.1, .5, dot(normal, geometryViewDir));
 }`;
 
 function material(
-  map: THREE.Texture,
   key: string,
-  close: boolean,
-  edging = false,
+  kind: "near" | "edging" | "far",
+  map: THREE.Texture,
+  extra: Record<string, THREE.IUniform> = {},
 ) {
+  const far = kind === "far";
   const base = new THREE.MeshStandardMaterial({
-    map,
-    vertexColors: true,
-    alphaTest: 0.42,
+    map: far ? null : map,
+    vertexColors: !far,
+    alphaTest: 0.4,
     // With multisampling the edges of leaves are smooth, not stepped.
-    alphaToCoverage: close,
-    roughness: 0.8,
+    alphaToCoverage: true,
+    roughness: 0.62,
     side: THREE.DoubleSide,
   });
-  const vertex = close ? nearVertex : farVertex;
+  const vertex = far ? farVertex : nearVertex;
   return patch(base, key, {
     uniforms: {
       uLeafRange: leafRange,
       uWind: wind,
       uSway: time,
       uFrames: { value: frames.map(([, ...f]) => new THREE.Vector3(...f)) },
+      ...extra,
     },
-    vertexHead: `${edging ? "#define EDGING\n" : ""}${vertex.head}`,
+    leaves: through,
+    vertexHead: `${kind === "edging" ? "#define EDGING\n" : ""}${vertex.head}`,
     vertexMain: vertex.main,
-    fragmentHead: "varying float vTone; varying vec3 vPetal;",
-    // The photographs are stored with a square-root curve.
+    place: far ? farVertex.place : undefined,
+    lift: kind === "edging" ? undefined : "5.4",
+    fragmentHead: far
+      ? `varying vec4 vViews, vSlot; varying vec2 vTurn; varying float vTone, vThere, vNext; varying vec3 vPetal;
+uniform sampler2D uPhotos, uFaces; vec3 faced;${photo}`
+      : "varying float vTone, vThere; varying vec3 vPetal;",
     color: leafColor(
-      edging ? petals : close ? "" : "diffuseColor.rgb *= diffuseColor.rgb;",
+      far
+        ? `vec2 a_ = frameAt(vViews.x), b_ = frameAt(vViews.y);
+vec4 t_ = mix(texture2D(uPhotos, a_), texture2D(uPhotos, b_), vNext);
+vec3 n_ = mix(texture2D(uFaces, a_).rgb, texture2D(uFaces, b_).rgb, vNext) / max(t_.a, .05) * 2. - 1.;
+faced = normalize(vec3(n_.x * vTurn.x - n_.z * vTurn.y, n_.y, n_.x * vTurn.y + n_.z * vTurn.x) + vec3(0., 1e-3, 0.));
+// The photographs are stored with a square-root curve.
+diffuseColor.rgb = t_.rgb / max(t_.a, .05); diffuseColor.rgb *= diffuseColor.rgb * .9;
+diffuseColor.a = clamp(t_.a * 1.5, 0., 1.);`
+        : `diffuseColor.rgb /= max(diffuseColor.a, .08);
+diffuseColor.a = clamp(diffuseColor.a * 1.45, 0., 1.);
+${kind === "edging" ? petals : ""}`,
     ),
-    normal: "normal = normalize(vNormal);",
+    normal: far
+      ? "normal = normalize((viewMatrix * vec4(faced, 0.)).xyz);"
+      : "normal = normalize(vNormal);",
   });
 }
 
 /** Half width, height and base of each plant's photograph. */
 const frames: [Plant, number, number, number][] = [
-  ["tree", 3.9, 7.6, -0.2],
-  ["palm", 3.8, 10.4, -0.2],
-  ["shrub", 1.6, 1.8, -0.2],
-  ["ghaf", 4.6, 6.2, -0.2],
-  ["flame", 5, 7, -0.2],
-  ["washingtonia", 2.2, 11.8, -0.2],
-  ["royal", 3.8, 12.2, -0.2],
+  ["tree", 3.9, 7.8, -0.2],
+  ["palm", 3.9, 10.6, -0.2],
+  ["shrub", 1.6, 1.9, -0.2],
+  ["ghaf", 4.7, 6.4, -0.2],
+  ["flame", 5, 7.2, -0.2],
+  ["washingtonia", 2.2, 11.9, -0.2],
+  ["royal", 3.9, 12.4, -0.2],
   ["ball", 1.2, 3.2, -0.2],
-  ["bougainvillea", 2, 2.7, -0.2],
+  ["bougainvillea", 2, 2.8, -0.2],
   ["scrub", 0.95, 1.05, -0.05],
 ];
 
-/** Two crossed side views and one from above, in units of the frame. */
-function standIn() {
-  const cards = new Cards();
-  const white = [1, 1, 1];
-  for (let i = 0; i < 2; i++) {
-    const [dx, dz] = i ? [0, 1] : [1, 0];
-    const first = cards.count;
-    for (const [p, q] of [
-      [-1, 0],
-      [1, 0],
-      [1, 1],
-      [-1, 1],
-    ])
-      cards.point(
-        [dx * p, q, dz * p],
-        [dx * p + dz * 0.4, 0.9, dz * p + dx * 0.4],
-        [(p + 1) / 2, q * 0.5],
-        white,
-      );
-    cards.quad(first);
+/** Photographs of all plants: colour, and which way each spot faces. */
+function photograph(
+  renderer: THREE.WebGLRenderer,
+  near: Record<Plant, THREE.BufferGeometry>,
+  leaves: THREE.Texture,
+  size: number,
+) {
+  const target = () =>
+    new THREE.WebGLRenderTarget(size * VIEWS, size * frames.length, {
+      generateMipmaps: true,
+      minFilter: THREE.LinearMipmapLinearFilter,
+      colorSpace: THREE.NoColorSpace,
+      anisotropy: 2,
+    });
+  const [photos, faces] = [target(), target()];
+  const flat = new THREE.ShaderMaterial({
+    side: THREE.DoubleSide,
+    uniforms: { map: { value: leaves }, uFace: { value: 0 } },
+    vertexShader: `varying vec2 vUv; varying vec3 vC, vN; attribute vec3 color;
+void main() { vUv = uv; vC = color; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `varying vec2 vUv; varying vec3 vC, vN; uniform sampler2D map; uniform float uFace;
+void main() { vec4 t = texture2D(map, vUv); if (t.a < .3) discard; gl_FragColor = vec4(uFace > .5 ? normalize(vN) * .5 + .5 : sqrt(t.rgb / t.a * vC), 1.); }`,
+  });
+  const scene = new THREE.Scene();
+  const mesh = new THREE.Mesh<THREE.BufferGeometry, THREE.Material>(
+    near.tree,
+    flat,
+  );
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+  const camera = new THREE.OrthographicCamera();
+  const before = {
+    target: renderer.getRenderTarget(),
+    color: renderer.getClearColor(new THREE.Color()),
+    alpha: renderer.getClearAlpha(),
+    auto: renderer.autoClear,
+  };
+  renderer.setClearColor(0, 0);
+  renderer.autoClear = false;
+  for (const [k, picture] of [photos, faces].entries()) {
+    flat.uniforms.uFace.value = k;
+    renderer.setRenderTarget(picture);
+    renderer.clear();
+    // Only the very last photograph needs to build the smaller sizes.
+    picture.texture.generateMipmaps = false;
+    frames.forEach(([plant, half, height, base], i) => {
+      mesh.geometry = near[plant];
+      for (let view = 0; view < VIEWS; view++) {
+        const above = view === SIDES;
+        const a = (view / SIDES) * Math.PI * 2;
+        const mid = base + height / 2;
+        camera.left = -half;
+        camera.right = half;
+        camera.top = above ? half : height / 2;
+        camera.bottom = above ? -half : -height / 2;
+        camera.near = 0.1;
+        camera.far = 60;
+        if (above) camera.position.set(0, 30, 0);
+        else camera.position.set(Math.sin(a) * 30, mid, Math.cos(a) * 30);
+        camera.up.set(0, above ? 0 : 1, above ? -1 : 0);
+        camera.lookAt(0, above ? 0 : mid, 0);
+        camera.updateProjectionMatrix();
+        picture.viewport.set(view * size, i * size, size, size);
+        picture.texture.generateMipmaps =
+          view === SIDES && i === frames.length - 1;
+        renderer.setRenderTarget(picture);
+        renderer.render(scene, camera);
+      }
+    });
   }
-  const first = cards.count;
-  for (const [p, q] of [
-    [-1, -1],
-    [1, -1],
-    [1, 1],
-    [-1, 1],
-  ])
-    cards.point(
-      [p, 0.6, q],
-      [p * 0.45, 1, q * 0.45],
-      [(p + 1) / 2, 0.5 + ((1 - q) / 2) * 0.5],
-      white,
-    );
-  cards.quad(first);
-  return cards.build();
+  renderer.setRenderTarget(before.target);
+  renderer.setClearColor(before.color, before.alpha);
+  renderer.autoClear = before.auto;
+  flat.dispose();
+  return { photos, faces };
 }
 
-export function buildFoliage(renderer: THREE.WebGLRenderer): Foliage {
-  const leaves = leafAtlas();
+export function buildFoliage(
+  renderer: THREE.WebGLRenderer,
+  /** Width of the leaf atlas and of one photograph; share of all leaves. */
+  { atlas, photo: size, full }: { atlas: number; photo: number; full: number },
+): Foliage {
+  fullness = full;
+  const leaves = leafAtlas(atlas);
   const near: Record<Plant, THREE.BufferGeometry> = {
     tree: tree(),
     palm: palm(),
@@ -987,69 +1144,15 @@ export function buildFoliage(renderer: THREE.WebGLRenderer): Foliage {
     scrub: scrub(),
   };
   const edging = { hedge: hedge(), flowers: flowers() };
-  const nearMaterial = material(leaves, "dubai-leaves", true);
-  const edgingMaterial = material(leaves, "dubai-edging", true, true);
-
-  // Photograph each plant from the side and from above.
-  const size = 256;
-  const target = new THREE.WebGLRenderTarget(size * frames.length, size * 2, {
-    generateMipmaps: true,
-    minFilter: THREE.LinearMipmapLinearFilter,
-    colorSpace: THREE.NoColorSpace,
+  const nearMaterial = material("dubai-leaves", "near", leaves);
+  const edgingMaterial = material("dubai-edging", "edging", leaves);
+  const { photos, faces } = photograph(renderer, near, leaves, size);
+  const far = new THREE.PlaneGeometry(2, 1).translate(0, 0.5, 0);
+  const farMaterial = material("dubai-leaves-far", "far", leaves, {
+    uPhotos: { value: photos.texture },
+    uFaces: { value: faces.texture },
   });
-  const flat = new THREE.ShaderMaterial({
-    side: THREE.DoubleSide,
-    uniforms: { map: { value: leaves } },
-    vertexShader: `varying vec2 vUv; varying vec3 vC; attribute vec3 color;
-void main() { vUv = uv; vC = color; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: `varying vec2 vUv; varying vec3 vC; uniform sampler2D map;
-void main() { vec4 t = texture2D(map, vUv); if (t.a < .3) discard; gl_FragColor = vec4(sqrt(t.rgb / t.a * vC), 1.); }`,
-  });
-  const scene = new THREE.Scene();
-  const mesh = new THREE.Mesh<THREE.BufferGeometry, THREE.Material>(
-    near.tree,
-    flat,
-  );
-  scene.add(mesh);
-  const camera = new THREE.OrthographicCamera();
-  const before = {
-    target: renderer.getRenderTarget(),
-    color: renderer.getClearColor(new THREE.Color()),
-    alpha: renderer.getClearAlpha(),
-    auto: renderer.autoClear,
-  };
-  renderer.setRenderTarget(target);
-  renderer.setClearColor(0, 0);
-  renderer.clear();
-  renderer.autoClear = false;
-  frames.forEach(([plant, half, height, base], i) => {
-    mesh.geometry = near[plant];
-    for (const above of [0, 1]) {
-      camera.left = -half;
-      camera.right = half;
-      camera.top = above ? half : height / 2;
-      camera.bottom = above ? -half : -height / 2;
-      camera.near = 0.1;
-      camera.far = 60;
-      camera.position.set(0, above ? 30 : base + height / 2, above ? 0 : 30);
-      camera.up.set(0, above ? 0 : 1, above ? -1 : 0);
-      camera.lookAt(0, above ? 0 : base + height / 2, 0);
-      camera.updateProjectionMatrix();
-      target.viewport.set(i * size, above * size, size, size);
-      renderer.setRenderTarget(target);
-      renderer.render(scene, camera);
-    }
-  });
-  renderer.setRenderTarget(before.target);
-  renderer.setClearColor(before.color, before.alpha);
-  renderer.autoClear = before.auto;
-  flat.dispose();
-
-  const far = standIn();
-  const farMaterial = material(target.texture, "dubai-leaves-far", false);
   const shadowMaterial = new THREE.MeshDepthMaterial({
-    map: target.texture,
-    alphaTest: 0.42,
     side: THREE.DoubleSide,
   });
   shadowMaterial.onBeforeCompile = (shader) => {
@@ -1057,6 +1160,8 @@ void main() { vec4 t = texture2D(map, vUv); if (t.a < .3) discard; gl_FragColor 
       value: frames.map(([, ...f]) => new THREE.Vector3(...f)),
     };
     shader.uniforms.uLeafRange = leafRange;
+    shader.uniforms.uLight = shared.uLight;
+    shader.uniforms.uPhotos = { value: photos.texture };
     shader.vertexShader = shader.vertexShader
       .replace(
         "#include <common>",
@@ -1065,6 +1170,20 @@ void main() { vec4 t = texture2D(map, vUv); if (t.a < .3) discard; gl_FragColor 
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>\n${farVertex.main}`,
+      )
+      .replace(
+        "#include <project_vertex>",
+        `vec4 mvPosition = modelViewMatrix * vec4(${farVertex.place}, 1.);
+gl_Position = projectionMatrix * mvPosition;`,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>\nvarying vec4 vViews, vSlot; varying float vNext; uniform sampler2D uPhotos;${photo}`,
+      )
+      .replace(
+        "#include <map_fragment>",
+        "if (texture2D(uPhotos, frameAt(vViews.x)).a < .36) discard;",
       );
   };
   return {
@@ -1079,7 +1198,8 @@ void main() { vec4 t = texture2D(map, vUv); if (t.a < .3) discard; gl_FragColor 
       const all = [...Object.values(near), ...Object.values(edging), far];
       for (const g of all) g.dispose();
       leaves.dispose();
-      target.dispose();
+      photos.dispose();
+      faces.dispose();
       nearMaterial.dispose();
       edgingMaterial.dispose();
       farMaterial.dispose();

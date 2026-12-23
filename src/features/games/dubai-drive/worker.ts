@@ -1,4 +1,6 @@
 /// <reference lib="webworker" />
+
+import { compress, type PackedPicture, type Packing, packs } from "./compress";
 import { fetchPacked, gunzip, type Packed } from "./format";
 import {
   buildMajorRoads,
@@ -11,7 +13,7 @@ import {
   tileGround,
 } from "./geometry";
 import { decodeHeights, decodeRelief } from "./grid";
-import { paintGround, paintSurface } from "./ground-paint";
+import { paintGround, paintSurface, SURFACE } from "./ground-paint";
 import { FINE, groundMesh, type ReliefMesh } from "./relief";
 import { buildStreet, drawLettering } from "./street";
 
@@ -25,6 +27,8 @@ export type Request = {
   size?: number;
   water?: boolean;
   roads?: boolean;
+  /** Picture blocks this device reads. */
+  packing?: Packing;
   /** Which 250 m square of the tile, for street detail. */
   square?: number;
   /** Corner of a fit-out square inside its tile. */
@@ -32,11 +36,15 @@ export type Request = {
   z?: number;
 };
 
+/** A picture for the graphics card: packed, plain pixels or an image. */
+export type Picture =
+  PackedPicture | { pixels: Uint8Array; size: number } | ImageBitmap;
+
 export type BlockResult = {
   heights: Float32Array;
   /** Dune and rock strength per terrain node. */
   relief: Int8Array | null;
-  photo: ImageBitmap;
+  photo: Picture;
   water: ImageBitmap | null;
   roads: MeshData | null;
 };
@@ -48,8 +56,8 @@ export type StreetResult = {
 };
 export type TileResult = {
   tile: TileData;
-  paint: ImageBitmap | null;
-  surface: Uint8Array | null;
+  paint: Picture | null;
+  surface: Picture | null;
 };
 export type Response =
   | {
@@ -87,6 +95,30 @@ async function picture(url: string) {
     premultiplyAlpha: "none",
   });
 }
+
+/** The satellite picture, scaled to a size that can be packed. */
+async function photograph(url: string, packing: Packing) {
+  const image = await picture(url);
+  if (!packs(packing, false) || typeof OffscreenCanvas === "undefined")
+    return image;
+  const size = 1024;
+  const ctx = new OffscreenCanvas(size, size).getContext("2d", {
+    willReadFrequently: true,
+  });
+  if (!ctx) return image;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(image, 0, 0, size, size);
+  image.close();
+  const { data } = ctx.getImageData(0, 0, size, size);
+  return compress(data, size, size, packing, false) as PackedPicture;
+}
+
+const pack = (
+  pixels: Uint8Array | null,
+  size: number,
+  packing: Packing,
+): Picture | null =>
+  pixels && (compress(pixels, size, size, packing, true) ?? { pixels, size });
 
 /** Street files stay unpacked while their squares are being built. */
 const streets = new Map<string, Promise<Packed>>();
@@ -162,7 +194,7 @@ async function run(
   if (r.type === "block") {
     const [h, photo, water, packed] = await Promise.all([
       terrain(r.base, r.i, r.j),
-      picture(`${r.base}/ground/${name}.webp`),
+      photograph(`${r.base}/ground/${name}.webp`, r.packing ?? null),
       r.water ? picture(`${r.base}/ground/${name}w.webp`) : null,
       r.roads ? fetchPacked(`${r.base}/roads/${name}.bin`) : null,
     ]);
@@ -179,11 +211,12 @@ async function run(
     fetchPacked(`${r.base}/tiles/${name}.bin`),
   ]);
   const tile = buildTile(packed, tileGround(h.heights, r.i, r.j, h.relief));
+  const packing = r.packing ?? null;
   const paint = r.size ? paintGround(packed, r.size, tile.beds) : null;
   return {
     tile,
-    paint: paint?.transferToImageBitmap() ?? null,
-    surface: paintSurface(packed, tile.beds),
+    paint: pack(paint, r.size ?? 0, packing),
+    surface: pack(paintSurface(packed, tile.beds), SURFACE, packing),
   };
 }
 
