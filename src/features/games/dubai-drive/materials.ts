@@ -214,7 +214,7 @@ if (wet < 1.) {
   float scrub = smoothstep(.72, .8, g1.g * .55 + g2.r * .45) * smoothstep(60., 140., dist) * smoothstep(1.5, .5, px) * (1. - beach) * (1. - cover.g);
   land = mix(land, vec3(.12, .115, .06), scrub * .45);
 
-  vec3 tint = pow(paint.rgb / max(paint.a, .001), vec3(2.2));
+  vec3 tint = pow(paint.rgb, vec3(2.2));
   float green = smoothstep(.0, .05, tint.g - max(tint.r, tint.b)) * paint.a;
   float pool = smoothstep(.08, .2, tint.b - tint.r) * smoothstep(.95, .99, paint.a);
   float rag = (g2.b - .5) * .12 + (g1.r - .5) * .1;

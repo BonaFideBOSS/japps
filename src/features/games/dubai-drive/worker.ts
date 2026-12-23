@@ -1,6 +1,13 @@
 /// <reference lib="webworker" />
 
-import { compress, type PackedPicture, type Packing, packs } from "./compress";
+import {
+  compress,
+  compressSpread,
+  type PackedPicture,
+  type Packing,
+  packs,
+  spread,
+} from "./compress";
 import { fetchPacked, gunzip, type Packed } from "./format";
 import {
   buildMajorRoads,
@@ -141,6 +148,17 @@ const pack = (
 ): Picture | null =>
   pixels && (compress(pixels, size, size, packing, true) ?? { pixels, size });
 
+/** Paint over the ground is see-through in places. */
+const packPaint = (
+  pixels: Uint8Array | null,
+  size: number,
+  packing: Packing,
+): Picture | null => {
+  if (!pixels) return null;
+  const levels = spread(pixels, size, size);
+  return compressSpread(levels, packing) ?? { pixels: levels[0].p, size };
+};
+
 /** Street files stay unpacked while their squares are being built. */
 const streets = new Map<string, Promise<Packed>>();
 function streetFile(base: string, name: string) {
@@ -246,7 +264,7 @@ async function run(
   const paint = r.size ? paintGround(packed, r.size, tile.beds) : null;
   return {
     tile,
-    paint: pack(paint, r.size ?? 0, packing),
+    paint: packPaint(paint, r.size ?? 0, packing),
     surface: pack(paintSurface(packed, tile.beds), SURFACE, packing),
   };
 }

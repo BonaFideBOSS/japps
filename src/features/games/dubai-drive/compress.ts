@@ -47,6 +47,55 @@ export function halve(
   return out;
 }
 
+/**
+ * All sizes of a picture whose colours are not multiplied by its alpha. Faint
+ * pixels take the colour around them: colour and alpha are packed apart, and
+ * where they disagree a faint edge would otherwise turn into a bright one.
+ */
+export function spread(
+  pixels: Uint8Array | Uint8ClampedArray,
+  width: number,
+  height: number,
+) {
+  const levels = [{ p: new Uint8Array(pixels), w: width, h: height }];
+  for (;;) {
+    const { p, w, h } = levels[levels.length - 1];
+    if (w === 1 && h === 1) break;
+    const [u, v] = [max(w >> 1, 1), max(h >> 1, 1)];
+    const [dx, dy] = [w > 1 ? 4 : 0, h > 1 ? w * 4 : 0];
+    const out = new Uint8Array(u * v * 4);
+    for (let y = 0, o = 0; y < v; y++)
+      for (let x = 0; x < u; x++, o += 4) {
+        const a = (y * 2 * w + x * 2) * 4;
+        const [b, c, d] = [a + dx, a + dy, a + dx + dy];
+        const [i, j, k, l] = [p[a + 3], p[b + 3], p[c + 3], p[d + 3]];
+        const sum = i + j + k + l;
+        if (!sum) continue;
+        for (let q = 0; q < 3; q++)
+          out[o + q] =
+            (p[a + q] * i + p[b + q] * j + p[c + q] * k + p[d + q] * l) / sum +
+            0.5;
+        // Never quite empty while anything below is not.
+        out[o + 3] = max((sum + 2) >> 2, 1);
+      }
+    levels.push({ p: out, w: u, h: v });
+  }
+  for (let n = levels.length - 2; n >= 0; n--) {
+    const { p, w, h } = levels[n];
+    const { p: from, w: u } = levels[n + 1];
+    for (let y = 0, i = 0; y < h; y++)
+      for (let x = 0; x < w; x++, i += 4) {
+        // Barely covered pixels only know their colour roughly.
+        if (p[i + 3] > 40) continue;
+        const j = ((h > 1 ? y >> 1 : 0) * u + (w > 1 ? x >> 1 : 0)) * 4;
+        p[i] = from[j];
+        p[i + 1] = from[j + 1];
+        p[i + 2] = from[j + 2];
+      }
+  }
+  return levels;
+}
+
 const block = new Uint8Array(64);
 /** Copies one block; pixels beyond the edge repeat the last ones. */
 function fetchBlock(
@@ -292,3 +341,20 @@ export function compress(
   }
   return { packing, alpha, levels };
 }
+
+/** Packs what `spread` made. */
+export const compressSpread = (
+  levels: ReturnType<typeof spread>,
+  packing: Packing,
+): PackedPicture | null =>
+  packing && packs(packing, true)
+    ? {
+        packing,
+        alpha: true,
+        levels: levels.map(({ p, w, h }) => ({
+          data: encode(p, w, h, packing, true),
+          width: w,
+          height: h,
+        })),
+      }
+    : null;

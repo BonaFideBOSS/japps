@@ -10,7 +10,9 @@ registerHooks({
   },
 });
 const game = "../src/features/games/dubai-drive";
-const { compress, halve } = await import(`${game}/compress.ts`);
+const { compress, compressSpread, halve, spread } = await import(
+  `${game}/compress.ts`
+);
 const { Governor, LADDER } = await import(`${game}/governor.ts`);
 const { guessShare, qualityOf, savedChoice, saveChoice } = await import(
   `${game}/quality.ts`
@@ -237,4 +239,27 @@ test("boulders fill a breakwater and slope down to the water", () => {
   }
   const mean = (list) => list.reduce((a, b) => a + b, 0) / list.length;
   assert.ok(mean(core) > mean(rim) + 0.8);
+});
+
+test("the faint edge of painted ground keeps the colour of the paint", () => {
+  const n = 16;
+  const p = new Uint8Array(n * n * 4);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const i = (y * n + x) * 4;
+      // Sand-coloured paint fades out towards the right.
+      const a = Math.max(255 - x * 32, 0);
+      if (a) p.set([190, 180, 162, a], i);
+    }
+  const levels = spread(p, n, n);
+  assert.equal(levels.length, 5);
+  for (const { p: q } of levels)
+    for (let i = 0; i < q.length; i += 4) {
+      assert.ok(Math.abs(q[i] - 190) < 4, `red ${q[i]}`);
+      assert.ok(Math.abs(q[i + 2] - 162) < 4, `blue ${q[i + 2]}`);
+    }
+  assert.equal(levels[0].p[3], 255);
+  assert.equal(levels[0].p[(n - 1) * 4 + 3], 0);
+  assert.equal(compressSpread(levels, "bc").levels.length, 5);
+  assert.equal(compressSpread(levels, "etc"), null);
 });

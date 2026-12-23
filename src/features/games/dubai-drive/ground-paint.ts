@@ -165,7 +165,7 @@ function strips(ctx: Pen, beds: Beds, colors: [string, string]) {
   ctx.lineCap = "round";
 }
 
-/** Colours to lay over the photo, already dimmed by alpha: how strongly. */
+/** Colours to lay over the photo; alpha says how strongly. */
 export function paintGround(
   data: Packed,
   size: number,
@@ -183,15 +183,7 @@ export function paintGround(
     (kind) => (kind <= 1 ? 0.8 : 3.4), // highways run straight into the sand
   );
   strips(ctx, beds, ["rgba(98,122,60,.95)", "rgba(150,118,88,.7)"]);
-  const out = new Uint8Array(ctx.getImageData(0, 0, size, size).data.buffer);
-  for (let i = 0; i < out.length; i += 4) {
-    const a = out[i + 3];
-    if (a === 255) continue;
-    out[i] = (out[i] * a) / 255;
-    out[i + 1] = (out[i + 1] * a) / 255;
-    out[i + 2] = (out[i + 2] * a) / 255;
-  }
-  return out;
+  return new Uint8Array(ctx.getImageData(0, 0, size, size).data.buffer);
 }
 
 /**
