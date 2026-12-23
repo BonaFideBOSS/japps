@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, ExternalLink, Search } from "lucide-react";
+import { ArrowDown, ArrowUp, Copy, ExternalLink, Search } from "lucide-react";
 import {
   type PointerEvent as ReactPointerEvent,
   useEffect,
@@ -20,6 +20,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { BLOCK, type MapIndex, toLatLon, toWorld } from "./grid";
 import { landmarks, type Pose, parseView, viewOf } from "./places";
+import { type Choice, saveChoice, savedChoice } from "./quality";
 import {
   kindLabel,
   loadSearch,
@@ -44,16 +45,24 @@ export function DubaiDrive() {
   const [place, setPlace] = useState("burj-khalifa");
   const [time, setTime] = useState<TimeOfDay>("day");
   const [labels, setLabels] = useState(true);
+  /** Null until the saved setting has been read in the browser. */
+  const [graphics, setGraphics] = useState<Choice | null>(null);
+  const [report, setReport] = useState<string | null>(null);
+  const lastPose = useRef<Pose | null>(null);
   const wanted = useRef<{ time: TimeOfDay; labels: boolean; pose?: Pose }>({
     time: "day",
     labels: true,
   });
 
+  useEffect(() => setGraphics(savedChoice()), []);
+
   useEffect(() => {
+    if (!graphics) return;
     let live = true;
     const stop = new AbortController();
     let saved = "";
-    async function start() {
+    const racing = location.hash === "#bench";
+    async function start(choice: Choice) {
       const [{ World }, response] = await Promise.all([
         import("./world"),
         fetch("/dubai/map.json", { signal: stop.signal }),
@@ -63,9 +72,11 @@ export function DubaiDrive() {
       if (!live || !canvas.current || !overlay.current) return;
       setIndex(map);
       const shared = parseView(location.hash);
-      const pose: Pose = shared
-        ? { ...shared, ...toWorld(shared.lat, shared.lon, map.origin) }
-        : viewOf(landmarks[0]);
+      const pose: Pose =
+        lastPose.current ??
+        (shared
+          ? { ...shared, ...toWorld(shared.lat, shared.lon, map.origin) }
+          : viewOf(landmarks[0]));
       const created = await World.create(
         canvas.current,
         overlay.current,
@@ -73,12 +84,14 @@ export function DubaiDrive() {
         pose,
         (next) => {
           if (!live) return;
+          lastPose.current = next.pose;
           setStatus(next);
           setError(next.error);
           if (next.loaded > 0.97) setReady(true);
           // Keep the address shareable, once the camera has settled.
           const view = `#at=${next.lat.toFixed(5)},${next.lon.toFixed(5)},${next.pose.altitude.toFixed(0)},${next.pose.heading.toFixed(0)},${next.pose.pitch.toFixed(0)}`;
           if (
+            !racing &&
             view === saved &&
             location.hash !== view &&
             created.controls.moved
@@ -86,6 +99,8 @@ export function DubaiDrive() {
             history.replaceState(history.state, "", view);
           saved = view;
         },
+        choice === "auto" ? undefined : choice,
+        racing,
       );
       if (!live) {
         created.dispose();
@@ -97,8 +112,23 @@ export function DubaiDrive() {
       if (time !== "day") created.setTime(time);
       created.setLabels(labels);
       if (chosen) created.controls.goTo(chosen, true);
+      wanted.current.pose = undefined;
+      if (racing) {
+        const { benchReport, runBench } = await import("./bench");
+        const results = await runBench(created, map, (leg) =>
+          setReport(`Test drive: ${leg}…`),
+        );
+        const { width, height } = created.controls.size;
+        if (live)
+          setReport(
+            benchReport(
+              results,
+              `Dubai Drive test, ${created.quality.level} graphics, ${width} x ${height} at ${devicePixelRatio}`,
+            ),
+          );
+      }
     }
-    start().catch((reason: unknown) => {
+    start(graphics).catch((reason: unknown) => {
       if (!live) return;
       setError(
         reason instanceof Error && /webgl/i.test(reason.message)
@@ -112,7 +142,7 @@ export function DubaiDrive() {
       world.current?.dispose();
       world.current = null;
     };
-  }, []);
+  }, [graphics]);
 
   function flyTo(pose: Pose) {
     wanted.current.pose = pose;
@@ -182,6 +212,28 @@ export function DubaiDrive() {
                 </SelectContent>
               </Select>
             </div>
+            <div className="game-setting">
+              <label htmlFor="dubai-graphics">Graphics</label>
+              <Select
+                value={graphics ?? "auto"}
+                onValueChange={(value) => {
+                  saveChoice(value as Choice);
+                  setReady(false);
+                  setGraphics(value as Choice);
+                }}
+              >
+                <SelectTrigger id="dubai-graphics">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="auto">Auto</SelectItem>
+                  <SelectItem value="low">Low</SelectItem>
+                  <SelectItem value="medium">Medium</SelectItem>
+                  <SelectItem value="high">High</SelectItem>
+                  <SelectItem value="ultra">Ultra</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
             <div className="dubai-toggle">
               <label htmlFor="dubai-labels">Place names</label>
               <Switch
@@ -237,13 +289,19 @@ export function DubaiDrive() {
       >
         <div className="play-area dubai-play-area">
           <div className="dubai-surface">
+            {/* A canvas keeps its first settings, so each level gets its own. */}
             <canvas
+              key={`view-${graphics}`}
               ref={canvas}
               tabIndex={0}
               className="dubai-canvas"
               aria-label="3D map of Dubai. Use WASD or arrow keys to fly, E and Q to change height, and drag to look around."
             />
-            <canvas ref={overlay} className="dubai-labels" />
+            <canvas
+              key={`names-${graphics}`}
+              ref={overlay}
+              className="dubai-labels"
+            />
             <div className="dubai-hud" role="status">
               {error ? (
                 <strong>{error}</strong>
@@ -272,6 +330,18 @@ export function DubaiDrive() {
               </span>
             )}
             <TouchControls world={world} />
+            {report && (
+              <div className="dubai-report">
+                <pre>{report}</pre>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => void navigator.clipboard.writeText(report)}
+                >
+                  <Copy /> Copy
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </PlayPanel>

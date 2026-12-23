@@ -55,6 +55,12 @@ export class FreeCamera {
     element.addEventListener("contextmenu", (e) => e.preventDefault(), on);
   }
 
+  /** Size of the picture on the page. */
+  get size() {
+    const { clientWidth: width, clientHeight: height } = this.element;
+    return { width, height };
+  }
+
   dispose() {
     this.stop.abort();
   }

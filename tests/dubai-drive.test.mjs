@@ -466,12 +466,12 @@ test("every building left out of the tiles has a hand-made model", () => {
 });
 
 test("walls face outwards and plants keep off roads and buildings", () => {
-  const { buildings, points } = downtown.built;
-  const [normal] = buildings.extra.normal;
-  const { position, index } = buildings;
+  const { points } = downtown.built;
+  const { position, index, extra } = whole(downtown.built.buildings);
+  const [normal] = extra.normal;
   let agree = 0;
   for (let i = 0; i < index.length; i += 3) {
-    const [a, b, c] = index.subarray(i, i + 3);
+    const [a, b, c] = index.slice(i, i + 3);
     const e = (p, q) =>
       [0, 1, 2].map((k) => position[q * 3 + k] - position[p * 3 + k]);
     const [u, v] = [e(a, b), e(a, c)];

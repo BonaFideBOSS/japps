@@ -1,5 +1,6 @@
 // Streams the city around the camera and draws it.
 import * as THREE from "three";
+import { MemoryMeter } from "./bench";
 import { CardTimer } from "./card-timer";
 import type { Packing } from "./compress";
 import { FreeCamera } from "./controls";
@@ -261,6 +262,16 @@ export class World {
   private pipeline: Pipeline | null = null;
   private governor = new Governor();
   private timer_: CardTimer;
+  meter: MemoryMeter | null = null;
+  /** What the last frame took, for the test drive. */
+  figures = {
+    code: 0,
+    card: null as number | null,
+    draws: 0,
+    triangles: 0,
+    scale: 1,
+    ready: false,
+  };
   private lampLight: LampLight;
   /** The picture blocks this graphics card reads. */
   private packing: Packing = null;
@@ -387,11 +398,21 @@ export class World {
     pose: Pose,
     onStatus: (status: Status) => void,
     level?: Level,
+    /** Count every byte on the graphics card, for the test drive. */
+    measure = false,
   ) {
     const quality = qualityOf(level ?? levelHere());
     // Materials are made with the world, so this comes first.
     shading.lampSides = quality.level !== "low";
-    const world = new World(canvas, overlay, index, pose, onStatus, quality);
+    const world = new World(
+      canvas,
+      overlay,
+      index,
+      pose,
+      onStatus,
+      quality,
+      measure,
+    );
     await world.warmUp();
     return world;
   }
@@ -403,12 +424,25 @@ export class World {
     pose: Pose,
     private onStatus: (status: Status) => void,
     quality: Quality,
+    measure: boolean,
   ) {
     this.quality = quality;
     shared.uNoise.value = noiseTexture();
     shared.uWaves.value = waveTexture();
+    const wish = {
+      alpha: false,
+      antialias: !quality.samples,
+      stencil: true,
+      powerPreference: "high-performance",
+    } as const;
+    // The meter must be there before the first byte is.
+    const context = measure
+      ? (canvas.getContext("webgl2", wish) as WebGL2RenderingContext | null)
+      : null;
+    if (context) this.meter = new MemoryMeter(context);
     this.renderer = new THREE.WebGLRenderer({
       canvas,
+      ...(context && { context }),
       antialias: !quality.samples,
       stencil: true,
       powerPreference: "high-performance",
@@ -1969,6 +2003,17 @@ export class World {
     return base + reliefAt(block.relief, u, v, i * BLOCK, j * BLOCK);
   }
 
+  /** Resolves once everything around the camera is in place. */
+  async settled(limit: number) {
+    const end = performance.now() + limit;
+    let calm = 0;
+    while (calm < 4 && performance.now() < end) {
+      await new Promise((done) => setTimeout(done, 200));
+      const quiet = this.progress > 0.995 && !this.busy && !this.arrived.length;
+      calm = quiet ? calm + 1 : 0;
+    }
+  }
+
   setLabels(visible: boolean) {
     this.labelLayer.visible = visible;
   }
@@ -2151,12 +2196,24 @@ export class World {
       this.signs.choose(pose.x, pose.z, pose.altitude);
     }
     this.signs.paint();
+    const begun = performance.now();
+    const { info } = this.renderer;
+    info.autoReset = false;
+    info.reset();
     this.mirrorCity(pose);
     this.timer_.begin();
     if (this.pipeline) this.pipeline.render(this.scene, camera, this.night);
     else this.renderer.render(this.scene, camera);
     this.timer_.end();
     this.reflect(pose, key);
+    this.figures = {
+      code: performance.now() - begun,
+      card: this.timer_.last,
+      draws: info.render.calls,
+      triangles: info.render.triangles,
+      scale: this.governor.effort.scale,
+      ready: this.progress > 0.99,
+    };
     this.drawLabels(pose);
     if (this.sinceStatus > 0.3) {
       this.sinceStatus = 0;
@@ -2416,6 +2473,8 @@ export class World {
     shared.uNoise.value?.dispose();
     shared.uWaves.value?.dispose();
     this.renderer.dispose();
+    // Frees the graphics memory now, not when the page happens to tidy up.
+    this.renderer.forceContextLoss();
   }
 }
 

@@ -275,3 +275,25 @@
     display: none;
   }
 }
+/* Result of the test drive, opened with #bench in the address. */
+.dubai-report {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  max-width: calc(100% - 28px);
+  max-height: calc(100% - 90px);
+  overflow: auto;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #211a30ee;
+  color: #fff;
+}
+.dubai-report pre {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
