@@ -1095,6 +1095,13 @@ def tile(t):
                     q = shapely.points(rails[m][1].mean(0))
                     if any(o[0] == FENCE and shapely.distance(shapely.linestrings(o[1]), q) < 1 for o in rails[:before]):
                         rails.pop(m)
+                # A concrete wall parts the main carriageway from the service road beside it (user's photos, 2022 and 2024).
+                far = kerb(c[:, :2], -n, 26)
+                strip_ = kerb(c[:, :2] - n * (far + 0.1)[:, None], -n, 30) + 0.1
+                walled = (far < w + 5) & (strip_ > 0.9) & (strip_ < 9)
+                for run_ in np.split(np.arange(len(c)), np.flatnonzero(np.diff(walled)) + 1):
+                    if walled[run_[0]] and len(run_) > 2:
+                        fence(c[run_, :2] - n[run_] * (far[run_] + 0.45)[:, None], c[run_, 2], JERSEY, clear)
                 continue
             off = np.where(d < w + 4, d, w) + (np.clip(gapw / 2, 0.3, 1.6) if thin else 0.75)
             e = c[:, :2] + n * off[:, None]

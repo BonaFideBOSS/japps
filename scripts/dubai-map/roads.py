@@ -26,6 +26,8 @@ TIGHT = 2.8  # the narrowest lane that is still drawn where mapped carriageways 
 
 def paved(s):
     """Width of a road by its lanes and class, before its neighbours are looked at."""
+    if s.get("set"):
+        return s["set"]
     f, b = s["lanes"][:2]
     n, k = f + b, s["kind"]
     if s["link"] and k <= 4:
@@ -107,8 +109,11 @@ for at_row, (r, line) in enumerate(zip(rows, g)):
             part[-1][1] = b
         else:
             part.append([a, b, one, got, ramp])
+    cuts, blocked = sites.paved_part(ways, line)
     for q, (_, _, one, got, ramp) in zip(known.divide(base, [q[1] for q in part[:-1]]), part):
-        seg.append({**q, "oneway": one, "lanes": got, "link": ramp})
+        for v in known.divide(q, [(f - q["span"][0]) / (q["span"][1] - q["span"][0]) for f in cuts if q["span"][0] + 0.01 < f < q["span"][1] - 0.01]):
+            seg.append({**v, "oneway": one, "lanes": got, "link": ramp, "set": next((sites.WIDTHS[w] for w in ways & set(sites.WIDTHS)), None),
+                        "blocks": blocked(sum(v["span"]) / 2) if blocked else v["blocks"]})
 print("roads", len(seg), "km by source", {k: round(v / 1000) for k, v in osm.count.items()})
 del rows, g, osm
 print("usual lanes", known.fill(seg))

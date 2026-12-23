@@ -16,6 +16,23 @@ WAYS = {w for s in SITES for w in s["ways"]}  # drawn by the model
 BLOCKS = {w for s in SITES for w in s["blocks"]}  # paved with grey blocks
 
 
+WIDTHS = {int(w): v for s in SITES for w, v in s["widths"].items()}  # kerb to kerb, measured on pictures
+
+
+def paved_part(ways, line):
+    """Where a ring road changes between asphalt and blocks: fractions of its length, and a test for one of them.
+    Angles run clockwise from east round the middle of the site."""
+    for s in SITES:
+        b = s["blocked"]
+        if b["way"] in ways:
+            f = np.linspace(0, 1, max(int(line.length / 2), 2) + 1)
+            p = shapely.get_coordinates(shapely.line_interpolate_point(line, f, normalized=True)) - [s["origin"][0] + b["middle"][0], -(s["origin"][1] + b["middle"][1])]
+            a = np.degrees(np.arctan2(-p[:, 1], p[:, 0]))
+            on = np.any([(a - lo) % 360 < hi - lo for lo, hi in b["arcs"]], 0)
+            return f[1:][np.diff(on)].tolist(), lambda v: bool(on[int(round(v * (len(f) - 1)))])
+    return [], None
+
+
 def made_of(sources, segment):
     """OpenStreetMap ways a road was made from, or the start of its own id where it comes from elsewhere."""
     return {int(q["record_id"][1:].split("@")[0]) for q in sources or [] if (q["record_id"] or "").startswith("w") and not q["property"]} or {segment[:8]}
