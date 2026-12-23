@@ -627,14 +627,14 @@ function piers(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
         [1.02, -0.5],
         [1.02, start],
       ];
-      for (let i = 1; i <= 5; i++) {
-        const t = i / 5;
+      for (let i = 1; i <= 3; i++) {
+        const t = i / 3;
         flare.push([
           1.02 + (wide - 1.02) * t ** 2.2,
           start + (top - start) * t,
         ]);
       }
-      solid.turned(flare, 16, pale);
+      solid.turned(flare, 11, pale);
       continue;
     }
     const r = Math.min(0.62 + half * 0.1, 1);
@@ -645,13 +645,13 @@ function piers(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
         [r, -0.5],
         [r, start],
       ],
-      12,
+      10,
       concrete,
     );
     // The cap grows out of the column and widens across the road only.
-    const sides = 12;
+    const sides = 10;
     const grow = Math.max(cap - r, 0);
-    const levels = [0, 0.45, 1].map(
+    const levels = [0, 1].map(
       (t) => [grow * t ** 1.5, start + (top - start) * t] as const,
     );
     for (let l = 1; l < levels.length; l++) {
