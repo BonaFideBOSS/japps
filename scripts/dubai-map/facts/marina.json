@@ -1831,12 +1831,12 @@
     {
       "id": "4509903c",
       "name": "Uptown Tower",
-      "floors": 81,
-      "height": 340,
+      "floors": 77,
+      "height": 333.4,
       "style": "glass",
       "look": "curtain",
       "glass": "silver",
-      "source": "81 storeys, 340 m, faceted glass (web listing; CTBUH gives 77 and 333 m); seen in DubaiStreetsWalker yc2A0y0Kp7M-1 (far, hazy): pale silver faceted shaft, narrow waist with sloped facets, square flat top",
+      "source": "CTBUH: 77 floors, 333.4 m (the developer says 81 and 340); modelled in landmarks/uptown-tower.ts; seen in DubaiStreetsWalker yc2A0y0Kp7M-1 (far, hazy): pale silver faceted shaft, narrow waist with sloped facets, square flat top",
       "trim": "#f2f0ea",
       "crown": "flat"
     },
@@ -2656,8 +2656,8 @@
     {
       "id": "0e758378",
       "name": "Uptown Tower podium",
-      "height": 16,
-      "source": "the base around the tower that is mapped inside it; height estimated"
+      "remove": true,
+      "source": "modelled in landmarks/uptown-site.ts"
     },
     {
       "id": "55e8de53",

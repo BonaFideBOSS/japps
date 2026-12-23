@@ -26,7 +26,7 @@ done
 | `metro.py`                              | Metro lines, piers, stations and footbridges (`metro.json`)    |
 | `street.py`                             | Junctions, signals, crossings, stop lines and lane markings    |
 | `street_tiles.py`                       | Kerbs, pavements, signs and furniture near the camera          |
-| `decks.py`                              | Raised parking decks of Jumeirah Lakes Towers                  |
+| `decks.py`                              | Raised parking decks of Jumeirah Lakes Towers, ways to them    |
 | `quays.py`                              | Promenades of the Marina, the canal, the Creek and the lakes   |
 | `carparks.py`                           | Parking bays where a car park has no mapped lanes              |
 | `signs.py`                              | Street-level businesses, placed on the wall facing a street    |
@@ -35,6 +35,12 @@ done
 | `relief.py`                             | Where dunes and rock are sculpted; run it after `blocks.py`    |
 | `sites.py`, `sites/`                    | Places modelled as a whole, their plants and what they replace |
 | `nature.py`                             | Planting and park furniture placed by rule for `tiles.py`      |
+
+A site file `sites/<name>.json` with its own `origin` holds rings and points in metres, x east and
+z south: `ways` the model draws itself, `blocks` paved with grey blocks, `widths` measured on
+pictures, `clear` ground without plants and furniture of the map, `own` ground without its walls,
+pools and lawns, and `plants` and `lamps` to add. `tiles.py 39_14 38_15` renews single tiles once
+`street_tiles.py` has run for them.
 
 ## Accuracy
 

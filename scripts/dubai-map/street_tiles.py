@@ -96,7 +96,7 @@ itags = [dict(irow[k]["source_tags"] or []) for k in keep]
 icls, ig = icls[keep], ig[keep]
 del irow
 ipoint = shapely.get_type_id(ig) == 0
-ixy = np.where(ipoint[:, None], shapely.get_coordinates(shapely.centroid(ig)), np.nan)
+ixy = decks.settle(np.where(ipoint[:, None], shapely.get_coordinates(shapely.centroid(ig)), np.nan))
 sealed = ("sand", "unpaved", "ground", "gravel", "fine_gravel", "compacted", "dirt")
 lots = [shapely.make_valid(ig[k]) for k in np.flatnonzero((icls == "parking") & np.isin(shapely.get_type_id(ig), (3, 6)))
         if itags[k].get("parking") in (None, "surface", "street_side", "lane") and not itags[k].get("building")
@@ -157,6 +157,7 @@ DOWNTOWN = shapely.difference(area((25.1950, 55.2770), r=950), SZR)
 BOULEVARD = named("Sheikh Mohammed bin Rashid Boulevard", 24, DOWNTOWN)
 BARSHA_HEIGHTS, BARSHA = area((25.0975, 55.1755), r=750), area((25.1140, 55.1950), r=900)
 CLUSTERS = shapely.buffer(decks.region(), 40)  # roads round the towers of JLT, seen in the user's own pictures
+FORECOURTS = decks.forecourts()  # between their ramps and the street: red islands with black and white kerbs
 FURJAN = area((25.0318, 55.1500), (25.0290, 55.1545), r=260)
 outline = lambda *at: shapely.polygons([PROJ(lon, lat) for lat, lon in at])
 INTERNATIONAL = outline((25.1752, 55.4000), (25.1751, 55.4095), (25.1726, 55.4141), (25.1712, 55.4160), (25.1640, 55.4205), (25.1628, 55.4250),
@@ -173,7 +174,7 @@ ACADEMIC = area((25.1316, 55.4231), r=1100)  # plain warm-grey blocks and unpain
 # Paving from ten upwards is drawn by its own part of street-material.ts.
 DISTRICT = [(MAMSHA, 14), (SZR, 12), (BUR_DUBAI, 11), (DEIRA, 10), (KARAMA, 13), (SATWA, 13), (DOWNTOWN, 15), (BARSHA_HEIGHTS, 17), (BARSHA, 11), (CLUSTERS, 17), (FURJAN, 13), (INTERNATIONAL, 13), (ACADEMIC, 17)]
 # Unpainted kerbs: district, kerb code, strip of plain paving behind it, see street.ts.
-KERBS = [(MAMSHA, 5, 3), (DOWNTOWN, 5, 4), (SZR, -4, 0), (named("Al Hisn Street", 14, BUR_DUBAI), 4, 2), (BUR_DUBAI, 2, 2), (DEIRA, 2, 1), (BARSHA_HEIGHTS, 2, 0), (BARSHA, 4, 2), (CLUSTERS, -2, 0), (FURJAN, -2, 0), (ACADEMIC, -2, 0)]  # below zero: not painted at crossings either
+KERBS = [(MAMSHA, 5, 3), (DOWNTOWN, 5, 4), (SZR, -4, 0), (named("Al Hisn Street", 14, BUR_DUBAI), 4, 2), (BUR_DUBAI, 2, 2), (DEIRA, 2, 1), (BARSHA_HEIGHTS, 2, 0), (BARSHA, 4, 2), (FORECOURTS, 3, 0), (CLUSTERS, -2, 0), (FURJAN, -2, 0), (ACADEMIC, -2, 0)]  # below zero: not painted at crossings either
 for _g in [OLD, SZR, DOWNTOWN, BOULEVARD, MAMSHA, CROWNS, DECEMBER, RIGGA, DEIRA, BUR_DUBAI, *[q for q, _ in DISTRICT]]:
     shapely.prepare(_g)
 isin = lambda g, p: bool(shapely.contains_xy(g, p[0], p[1]))
@@ -193,7 +194,9 @@ SITE = sites.cleared()  # models stand here; nothing of the map's own
 SITE_LAMPS = sites.lamps()
 ltree = shapely.STRtree(lots)
 SPARE = carparks.leftover(lots, *_around, kind[_lane] >= 6, blds[shapely.area(blds) > 8])
-log("spare bays", len(SPARE))
+SQUARE, KERBSIDE = carparks.strips(lots, SPARE, *_around, kind[_lane] >= 6, blds[shapely.area(blds) > 8])
+SPARE = np.vstack([SPARE, SQUARE])
+log("spare bays", len(SPARE), "in single rows", len(SQUARE), "along the kerb", len(KERBSIDE))
 
 
 def zone(table, x, y, other):
@@ -547,6 +550,10 @@ def tile(t):
         median.append((q, mean > 1.9 or round_, round_))
     M = shapely.union_all([q for q, green, _ in median if green])
     small = [q for q, green, _ in median if not green]
+    if not M.is_empty and shapely.intersects(M, FORECOURTS):
+        red = [v if q.area > shapely.difference(v, decks.region()).area * 0.6 else q for v in polygons(M) for q in [shapely.intersection(v, FORECOURTS)]]
+        small += polygons(np.array(red))
+        M = shapely.difference(M, shapely.union_all(red))
     crossings = []
     zeb = []
     for i in road:
@@ -572,7 +579,7 @@ def tile(t):
     P = P.buffer(-0.28, join_style="mitre").buffer(0.28, join_style="mitre", mitre_limit=2)
     M = shapely.difference(M, keepout).buffer(-0.15, join_style="mitre").buffer(0.15, join_style="mitre", mitre_limit=2)
     P, M = (shapely.intersection(shapely.difference(q, A), room) for q in (P, M))
-    P = shapely.MultiPolygon([q for q in polygons(P) if q.area > 9])  # no lone slabs between buildings
+    P = shapely.MultiPolygon([q for q in polygons(P) if q.area > 9 or q.area > 2 and shapely.intersects(FORECOURTS, q)])  # no lone slabs between buildings
     walk = shapely.union_all([P, M])
     shapely.prepare(walk)
     ramped = [k for k, (e, v, *_) in enumerate(crossings) if shapely.contains_xy(walk, *(e + v * 0.6))]
@@ -1002,6 +1009,9 @@ def tile(t):
                     continue
                 used[n] = True
                 add(STALLS, p, a)
+    for q in KERBSIDE[(np.abs(KERBSIDE[:, 0] - cx) <= TILE / 2 + 9) & (np.abs(KERBSIDE[:, 1] - cy) <= TILE / 2 + 9)]:
+        if mine(q[:2]):
+            add(BAYS, q[:2], turn(q[2:]), 0, True, False)
     props = carparks.apart(props, STALLS, BAYS)
     if room.intersects(SITE):
         props = [q for q in props if not SITE.contains(shapely.points(q[1], q[2]))]
@@ -1150,6 +1160,8 @@ def tile(t):
         pole_r, pole_l = p + r * (dr + 0.9), p - r * (dl + 0.7)
         if z < 0.02 and (shapely.distance(A, shapely.points(pole_r)) < 0.3 or (type_ == 0 and shapely.distance(A, shapely.points(pole_l)) < 0.3)):
             continue
+        if any(shapely.dwithin(FORECOURTS, shapely.points(q), 1) for q in (pole_r, pole_l)):  # no post in the lanes of a deck
+            continue
         placed.append((p, u))
         mid = p + r * ((dr - dl) / 2 + 0.1)
         reach = (dr + dl) / 2 + 0.8
@@ -1180,10 +1192,18 @@ def tile(t):
         under = lambda x, y: shapely.contains_xy(roof, x, y)
         rails = [(k, q[:, :2], q[:, 2]) for k, c, z in rails for q in decks.outside(np.column_stack([c, z]))]
         cut = [(k, q, h) for k, c, h in zip(kc, kxy, kchunk) for q in decks.outside(np.asarray(c))]
+        # Tips of islands that are left over where the lanes of a deck part at once: part of the asphalt.
+        scraps = shapely.union_all([q for q in polygons(P) if q.area < 7 and shapely.dwithin(q, roof, 0.2) and shapely.intersects(FORECOURTS, q)])
+        P = shapely.difference(P, scraps)
+        gaps = polygons(shapely.difference(shapely.intersection(FORECOURTS.buffer(-4), roof.buffer(6)), shapely.union_all([A, P, M, roof, scraps])))
+        A = shapely.union_all([A, scraps, *[q for q in gaps if q.area < 7 and shapely.dwithin(q, roof, 0.4)]], grid_size=0.001)
+        cut = [v for v in cut if scraps.is_empty or not shapely.dwithin(shapely.linestrings(v[1]), scraps, 0.3)]
         kc, kxy, kchunk = ([v[n] for v in cut] for n in range(3))
         kn = [len(q) for q in kxy]
         feet = [(k, q) for k, c in feet for q in decks.outside(c)]
-        props = [v for v in props if not under(v[1], v[2])]
+        # The model has its own barriers beside each ramp: none of the map's closes a lane there.
+        mouths = decks.mouths()
+        props = [v for v in props if not under(v[1], v[2]) and not (v[0] in (LIFT, GATE, BOLLARD, BLOCKS) and shapely.contains_xy(mouths, v[1], v[2]))]
         piers, frames = ([v for v in q if not under(v[0], v[1])] for q in (piers, frames))
     # --- cut to squares and pack ----------------------------------------------------------------------------------------
     cells = shapely.box(*np.array([(x0 + a * CELL, y1 - (c + 1) * CELL, x0 + (a + 1) * CELL, y1 - c * CELL) for c in range(40) for a in range(40)]).T)
@@ -1220,6 +1240,8 @@ def tile(t):
     painted = shapely.union_all([q for q in PIECES(t, room)], grid_size=0.001)
     left = shapely.difference(A, painted)
     left = left.buffer(-0.05, join_style="mitre").buffer(0.17, join_style="mitre", mitre_limit=1.5)
+    if not roof.is_empty:  # ribbons end square to their road, so wedges stay open along the paving of the decks
+        left = shapely.union(left, shapely.intersection(roof.buffer(2.6), FORECOURTS))
     left = shapely.intersection(left, A)
     d = collections.defaultdict(list)
     stone = shapely.union_all([shapely.intersection(q, room) for q in lots[ltree.query(room, predicate="intersects")] if PAVED.dwithin(q, 0.1)]

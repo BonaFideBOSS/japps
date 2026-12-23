@@ -1,6 +1,8 @@
 // Landmarks along the coast, the creek and the southern districts.
 import type * as THREE from "three";
 import { academicCity } from "./academic-city";
+import { academicParts } from "./academic-core";
+import { BITS_PORCH, bitsEntrance } from "./academic-core-bits";
 import { addressBeach } from "./address-beach";
 import { ainDubai } from "./ain-dubai";
 import { SEEF_LANE, SEEF_SHORE, seefLane, seefShore } from "./al-seef";
@@ -16,6 +18,7 @@ import { burjAlArab } from "./burj-al-arab";
 import { cayanTower } from "./cayan";
 import { bankOnTheCreek, creekClubhouse } from "./creek";
 import { hisnTower, roundTower, squareTower } from "./creek-towers";
+import { designDistrict } from "./design-district";
 import { diacPark } from "./diac-park";
 import { diacPlay } from "./diac-play";
 import { etihadMuseum } from "./etihad-museum";
@@ -69,13 +72,35 @@ import {
 } from "./marina-towers";
 import { mcDonalds } from "./mcdonalds";
 import { meydanGrandstand } from "./meydan";
+import { myriad } from "./myriad";
 import { NAIF_AT, naifMarket, OVALS_AT, ovalScreen } from "./old-fronts";
 import { clocktower, fahidiFort } from "./old-town";
 import { crescentWalk, ittihadPark } from "./palm-park";
 import { palmTower } from "./palm-tower";
+import { AVENUE, siliconAvenue, siliconHub } from "./silicon-hub";
+import { DIGITAL, digitalPark } from "./silicon-hub-digital";
+import {
+  CEDRE,
+  cedreCentre,
+  SHEIKHA_ALI,
+  SIT,
+  sheikhaAliMosque,
+  sitTower,
+  WAHA,
+  wahaMosque,
+} from "./silicon-hub-homes";
+import {
+  CENTRAL_PARK,
+  centralPark,
+  NORTH_PARK,
+  northPark,
+} from "./silicon-hub-parks";
+import { siliconMall } from "./silicon-mall";
 import { skiDubai } from "./ski-dubai";
 import { souks } from "./souks";
+import { theBlock } from "./the-block";
 import { toleranceBridge } from "./tolerance-bridge";
+import { uptownSite } from "./uptown-site";
 import { uptownTower } from "./uptown-tower";
 import { fahidiTowers, madinatTowers } from "./wind-towers";
 
@@ -208,6 +233,29 @@ export function coastLandmarks(
   for (const row of karamaRows)
     put("Karama Shopping Complex", () => karamaBlocks(row), ...row.at);
   for (const [name, build, at] of souks) put(name, build, ...at);
+  for (const [name, build] of academicParts) put(name, build, 13450, 9440);
+  put("Entrance of BITS Pilani", bitsEntrance, ...BITS_PORCH);
+  put("Headquarters of Dubai Silicon Oasis", siliconHub, 10860, 8120);
+  const oasis = (name: string, build: () => THREE.Group, [x, z]: Point) =>
+    put(name, build, 10860 + x, 8120 + z);
+  oasis("Avenue to the headquarters", siliconAvenue, AVENUE);
+  oasis("Dubai Digital Park", digitalPark, DIGITAL);
+  oasis("North Park", northPark, NORTH_PARK);
+  oasis("Cedre Shopping Centre", cedreCentre, CEDRE);
+  oasis("Al Waha Mosque", wahaMosque, WAHA);
+  oasis("Sheikha Ali Mosque", sheikhaAliMosque, SHEIKHA_ALI);
+  oasis("SIT Tower", sitTower, SIT);
+  oasis("Central Park", centralPark, CENTRAL_PARK);
+  put(
+    "Silicon Central Mall and the streets beside it",
+    siliconMall,
+    10145,
+    9515,
+  );
+  put("Dubai Design District", designDistrict, 2780, 1160);
+  put("The Block", theBlock, 2780, 1160);
+  put("Podium", uptownSite, -13400, 15110);
+  put("The Myriad", myriad, 14590, 7580);
   put("DIAC Park", diacPark, ...DIAC);
   put("DIAC Park courts", diacPlay, ...DIAC);
   put("University of Birmingham Dubai", birminghamCampus, ...DIAC);

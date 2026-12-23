@@ -5,6 +5,7 @@ import gc
 import gzip
 import json
 import re
+import sys
 import time
 
 import numpy as np
@@ -22,6 +23,8 @@ import sites
 from common import *
 
 OUT = PUBLIC / "tiles"
+# `tiles.py 39_14 38_15` renews only these tiles; everything else in public/dubai stays.
+WANT = [tuple(map(int, a.split("_"))) for a in sys.argv[1:]]
 TOP = Y0 + NY * BLOCK
 TX, TY = NX * 4, NY * 4
 rng = np.random.default_rng(7)
@@ -337,7 +340,7 @@ log(dict(stat))
 irow, ig = load("infrastructure", ["id", "class", "subtype", "names", "height", "geometry"])
 # Modelled by hand: the water feature of Expo City, the promenade on the Palm's crescent, the dock at Hatta Dam.
 for r in irow:
-    if english(r["names"]) == "Surreal - Water Feature" or r["id"][:8] in ("669fe06e", "a0a702cd"):
+    if english(r["names"]) == "Surreal - Water Feature" or r["id"][:8] in ("669fe06e", "a0a702cd", "33bfd113"):
         r["class"] = ""
 icls = np.array([r["class"] or "" for r in irow])
 itype = shapely.get_type_id(ig)
@@ -424,7 +427,7 @@ ndvi = nature.vegetation()
 # Packed by roadtiles.py from stages 6 and 7; the far view below keeps whole roads.
 R = dict(np.load(CACHE / "roads2.npz"))
 pts, start = R["pts"], R["start"]
-ROADS, R["names"] = roadtiles.collect(green=nature.greenness(ndvi, pts, start))
+ROADS, R["names"] = roadtiles.collect(WANT or None, green=nature.greenness(ndvi, pts, start))
 major = collections.defaultdict(lambda: collections.defaultdict(list))
 for k in np.flatnonzero((R["kind"] <= 3) | np.isin(R["kind"], (20, 21, 22))):
     p = pts[start[k]:start[k + 1]]
@@ -492,6 +495,9 @@ grid = [(i, j) for j in range(TY) for i in range(TX)]
 cells = shapely.box(*np.array([(X0 + i * TILE, TOP - (j + 1) * TILE, X0 + (i + 1) * TILE, TOP - j * TILE) for i, j in grid]).T)
 under = shapely.intersects(decks.region(), apoly)  # nothing painted on the street shows on a raised deck
 apoly[under] = shapely.difference(shapely.make_valid(apoly[under]), decks.region())
+OWN = sites.own()
+within = shapely.intersects(OWN, apoly)
+apoly[within] = shapely.difference(shapely.make_valid(apoly[within]), OWN)
 rank = np.argsort(-shapely.area(apoly))  # large areas first so details stay on top
 apoly, akind = shapely.simplify(apoly[rank], 0.4), akind[rank]
 hit = shapely.intersects(emirate, apoly)
@@ -515,14 +521,23 @@ LINE = {"wall": 0, "fence": 1, "hedge": 2, "power_line": 3, "city_wall": 0, "ret
         "guard_rail": 4, "pier": 5, "boardwalk": 5}
 cutter = shapely.STRtree(cells)
 drawn = [(LINE[icls[k]], ig[k]) for k in np.flatnonzero(np.isin(icls, list(LINE)))]
-drawn += [(-kd, shapely.from_wkt(q)) for kd, q in GROUNDS if kd < 0]
+# Places modelled as a whole bring their own quays and railings.
+SITE = sites.cleared()
+for kd, q in GROUNDS:
+    if kd < 0:
+        q = shapely.from_wkt(q)
+        q = shapely.difference(q, SITE) if shapely.intersects(q, SITE) else q
+        if not q.is_empty:
+            drawn.append((-kd, q))
 for kd, q in drawn:
     if q.geom_type.endswith("Polygon"):
         if kd == 5:
             continue
         q = q.boundary
+    if shapely.intersects(q, OWN):
+        q = shapely.difference(q, OWN)
     for ln in (q.geoms if q.geom_type.startswith("Multi") else [q]):
-        if ln.geom_type != "LineString":
+        if ln.geom_type != "LineString" or ln.is_empty:
             continue
         c = shapely.get_coordinates(shapely.simplify(ln, 0.25))
         for piece in (v for w in split(np.column_stack([c, np.zeros((len(c), 2))]), TILE) for v in (decks.outside(w) if kd != 3 else [w])):
@@ -583,7 +598,6 @@ stall = shapely.STRtree(stall)
 bad[stall.query(gp, predicate="dwithin", distance=2.9)[0]] = True
 P[12] = np.column_stack([px[~bad], py[~bad]]).tolist()
 log("mapped trees", mapped_trees, "vegetation trees", (~bad).sum())
-SITE = sites.cleared()
 for kd, c in P.items():
     c = np.array(c)
     c = c[~shapely.contains_xy(SITE, c[:, :2])]
@@ -702,14 +716,14 @@ for n, c in streets.items():
     m = c[np.hypot(*(c - np.median(c, 0)).T).argmin()]
     index.append((n, m[0], m[1], 11))
 index += [(n, x, y, kd) for n, x, y, kd, _ in uniq]
-pack(PUBLIC / "search.bin", {}, dict(
+WANT or pack(PUBLIC / "search.bin", {}, dict(
     xy=np.array([(round(i[1]), round(-i[2])) for i in index], "<i4").ravel(), k=np.array([i[3] for i in index], "u1"),
     t=np.frombuffer("\n".join(re.sub(r"\s+", " ", i[0])[:70] for i in index).encode(), "u1")))
 log("places", places, "unique labels", len(uniq), "streets", len(streets), "districts", len(districts))
 
 # --- write -----------------------------------------------------------------------------------------
 OUT.mkdir(parents=True, exist_ok=True)
-for f in OUT.glob("*.bin"):
+for f in () if WANT else OUT.glob("*.bin"):
     f.unlink()
 
 
@@ -752,7 +766,10 @@ def write(item):
 
 ground_blocks = {tuple(b[:2]) for b in json.load(open(CACHE / "blocks.json"))}
 with cf.ThreadPoolExecutor(4) as ex:
-    sizes = dict(ex.map(write, [(t, d) for t, d in tiles.items() if (t[0] >> 2, t[1] >> 2) in ground_blocks]))
+    sizes = dict(ex.map(write, [(t, d) for t, d in tiles.items() if (t[0] >> 2, t[1] >> 2) in ground_blocks and (not WANT or t in WANT)]))
+if WANT:
+    log("renewed", sizes)
+    sys.exit()
 (PUBLIC / "roads").mkdir(exist_ok=True)
 for f in (PUBLIC / "roads").glob("*.bin"):
     f.unlink()

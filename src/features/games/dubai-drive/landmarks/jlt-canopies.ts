@@ -1,7 +1,7 @@
 // Solar roofs over the parking rows of the raised decks of Jumeirah Lakes
 // Towers, and the locks and bollards that stand between the cars. Everything is
 // drawn in the deck's own axes with y = 0 on its surface.
-import { type Deck, onDeck } from "../decks";
+import { type Deck, hallAt, onDeck } from "../decks";
 import { type Bay, deckBays } from "../parking";
 import { type Model, metal, oval, paint, panels, type Vec } from "./coat";
 import { GAP } from "./deck-paint";
@@ -57,15 +57,18 @@ const spot = (turn: number, along: number, across: number): Point => [
 ];
 
 /** Lamps and signs that jlt-decks.ts plants among the spaces. */
-export function poles({ half, ring }: Deck): Point[] {
-  return [-1, 1].flatMap((s): Point[] => [
-    [s * (half + 26), GAP],
-    [s * (half + 42), GAP],
-    [s * (half + 10.6), GAP],
-    [s * (ring + 12.1), 24.5],
-    [s * (half + 7), 28.9],
-    [s * (half + 7), 32.6],
-  ]);
+export function poles(deck: Deck): Point[] {
+  return [-1, 1].flatMap((s): Point[] => {
+    const half = hallAt(deck, s);
+    return [
+      [s * (half + 26), GAP],
+      [s * (half + 42), GAP],
+      [s * (half + 10.6), GAP],
+      [s * (deck.ring + 12.1), 24.5],
+      [s * (half + 7), 28.9],
+      [s * (half + 7), 32.6],
+    ];
+  });
 }
 
 /** Spaces with a roof: not those by the lake, nor the ones next to a tower. */
@@ -74,7 +77,7 @@ const shaded = (deck: Deck) =>
     .slice(0, deck.bays.length / 3)
     .filter(({ x, z, turn }) => {
       const inward = Math.sin(turn) * Math.sign(x) < -0.7;
-      const beside = inward && Math.abs(x) < deck.half + 11;
+      const beside = inward && Math.abs(x) < hallAt(deck, x) + 11;
       return z > (beside ? 46 : 30);
     });
 
@@ -171,7 +174,9 @@ export function roofs(deck: Deck): Canopy[] {
     around(x0 - 0.5, z0 - 0.5, x1 + 0.5, z1 + 0.5),
   );
   // The ramp and its walls.
-  towers.push(around(-deck.half - 0.2, 27, deck.half + 0.2, deck.foot + 9));
+  towers.push(
+    around(-deck.half[0] - 0.2, 27, deck.half[1] + 0.2, deck.foot + 9),
+  );
 
   const free = (roof: Canopy) => {
     const plan = corners(roof);
@@ -570,7 +575,7 @@ export function bayFurniture(m: Model, deck: Deck) {
     if (h < 0.25) lock(m, bay, h < 0.15 ? 0 : h < 0.18 ? 1 : 2);
   });
   for (const s of [-1, 1]) {
-    const x = s * (deck.half + 7);
+    const x = s * (hallAt(deck, s) + 7);
     for (const [a, z] of [
       [-0.75, 28.5],
       [0.75, 28.4],

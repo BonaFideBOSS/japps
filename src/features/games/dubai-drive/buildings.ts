@@ -304,6 +304,8 @@ function roofOf(
 
 /** The crown code for a pyramid: on a villa, a roof with four tiled slopes. */
 const HIPPED = 8;
+/** The crown code for a roof known to be flat, which never gets tiles. */
+const FLAT = 1;
 
 /** Tiled hip roof with eaves for a villa with four corners. */
 function hip(mesh: Mesh, p: number[], y: number, seed: number, pale: boolean) {
@@ -445,7 +447,8 @@ export function buildings(
       const tiled =
         rect &&
         (s.crown === HIPPED ||
-          hash(seed, 6) < (v.look === Look.arabic ? 0.4 : 0.16));
+          (s.crown !== FLAT &&
+            hash(seed, 6) < (v.look === Look.arabic ? 0.4 : 0.16)));
       const y = low + v.to;
       wallsOf(
         mesh,

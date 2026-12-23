@@ -116,6 +116,65 @@ def leftover(lots, lanes, wide, minor, houses):
     return np.array(out).reshape(-1, 4)
 
 
+def strips(lots, spare, lanes, wide, minor, houses):
+    """One row of cars straight off the street, where a car park is too narrow for a lane of its own.
+    Returns nose-in bays and bays along the kerb, each as open end and the way across."""
+    square, along = [], []
+    ltree, htree = shapely.STRtree(lanes), shapely.STRtree(houses)
+    has = shapely.STRtree(shapely.points(spare[:, :2]))
+    for q in lots:
+        half = q.length / 2
+        w = (half - np.sqrt(max(half * half - 4 * q.area, 0))) / 2
+        if not 1.7 < w < 7.6 or len(has.query(q.buffer(1), predicate="contains")):
+            continue
+        near = ltree.query(q, predicate="dwithin", distance=16)
+        if not len(near) or shapely.length(shapely.intersection(lanes[near[minor[near]]], q)).sum() > 8:
+            continue  # bays follow the lanes inside
+        beside = [shapely.length(shapely.intersection(lanes[i], q.buffer(wide[i] / 2 + 3))) for i in near]
+        i = near[int(np.argmax(beside))]
+        if max(beside) < 5:
+            continue
+        ln, edge = lanes[i], wide[i] / 2 + 0.15
+        s = shapely.line_locate_point(ln, shapely.points(shapely.get_coordinates(q)))
+        s = np.arange(s.min() + 0.25, s.max(), 0.5)
+        p = shapely.get_coordinates(shapely.line_interpolate_point(ln, s))
+        t = shapely.get_coordinates(shapely.line_interpolate_point(ln, s + 0.5)) - shapely.get_coordinates(shapely.line_interpolate_point(ln, s - 0.5))
+        if len(s) < 5:
+            continue
+        t /= np.hypot(*t.T)[:, None] + 1e-9
+        c = shapely.get_coordinates(q.representative_point())[0]
+        k = int(np.hypot(*(p - c).T).argmin())
+        left = np.column_stack([-t[:, 1], t[:, 0]])
+        n = left if left[k] @ (c - p[k]) > 0 else -left
+        cut = shapely.intersection(shapely.linestrings(np.stack([p + n * wide[i] / 2, p + n * (wide[i] / 2 + 12)], 1)), q)
+        hit = ~shapely.is_empty(cut) & (shapely.length(cut) > 0)
+        if hit.sum() < 5:
+            continue
+        from_, deep = np.full(len(s), 99.0), np.zeros(len(s))
+        from_[hit] = shapely.distance(shapely.points(p[hit]), cut[hit])
+        deep[hit] = shapely.length(cut[hit])
+        nose = np.median(deep[hit]) >= 4.0
+        long, step = (WIDE, 5) if nose else (6.2, 13)
+        ok = hit & (from_ < edge + 3.5) & (deep > (3.6 if nose else 1.5))
+        others = shapely.union_all([shapely.buffer(lanes[j], wide[j] / 2, cap_style="flat") for j in near if j != i])
+        solid = shapely.union(shapely.union_all(houses[htree.query(q, predicate="dwithin", distance=6)]), others)
+        rows, m = [], 0
+        while m + step <= len(s):
+            if ok[m:m + step].all():
+                j = m + step // 2
+                e = from_[j] if from_[j] > edge + 1.5 else edge
+                a, u = p[j] + n[j] * e, np.array([n[j, 1], -n[j, 0]])
+                reach = DEEP if nose else 2.3
+                box = shapely.polygons([a - u * long / 2, a + u * long / 2, a + u * long / 2 + n[j] * reach, a - u * long / 2 + n[j] * reach])
+                if not shapely.intersects(shapely.buffer(box, -0.15), solid):
+                    rows.append((*(a if nose else a + u * long / 2), *n[j]))
+                    m += step
+                    continue
+            m += 1
+        (square if nose else along).extend(rows)
+    return np.array(square).reshape(-1, 4), np.array(along).reshape(-1, 4)
+
+
 def apart(props, stall, layby):
     """Drop bays that would make two parked cars touch: lay-bys win, then whichever came first."""
     order = sorted((k for k, q in enumerate(props) if q[0] in (stall, layby)), key=lambda k: props[k][0] != layby)

@@ -7,8 +7,10 @@ looked at in December 2026. Sizes were judged by eye, about 20 % either way.
 The game holds the static city only: no people, animals, cars, boats or trains.
 
 Status: no district is **matched** yet, which would mean every street compared at
-the same spot; **partly** = main traits follow the pictures; **map only** = shapes from open map
-data, look guessed from the type and age of the building.
+the same spot. Single places matched from the same camera positions: DMCC metro station,
+DIAC Park with the University of Birmingham, and the five places of the next section.
+**Partly** = main traits follow the pictures; **map only** = shapes from open map data, look
+guessed from the type and age of the building.
 
 | Priority | District                                                                         | Status   | Seen in (examples)                                                                                            | Changed because of it                                                                                                                                                                                       | Not seen, still guessed                                                                    |
 | -------- | -------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -20,9 +22,83 @@ data, look guessed from the type and age of the building.
 | P1       | Deira: Naif, Sabkha, Rigga, Baniyas, Gold Souk                                   | partly   | GUNZRRzjJ_8-3, KVNZ61EXDLo-1, WLaSL2Qd4vE-2, 374O2gyaW5E-1                                                    | roofs and shops of the Gold and Spice Souk, Naif Market, shop rows, paving, Clock Tower, watchtower                                                                                                         | names of most small shops, Al Muteena, Baniyas paving, many unnamed blocks                 |
 | P1       | Bur Dubai, Meena Bazaar, Al Seef                                                 | partly   | txePp8X6mmM-2, 6Vu9SxnfiMg-3, wqpILatE_O0-1                                                                   | street walls, watchtower, wind tower, roof of the Grand Souq, sails of Al Seef                                                                                                                              | Al Fahidi lanes, fort, museum, Al Ghubaiba bus station                                     |
 | P1       | Karama, Satwa                                                                    | partly   | Fyjx7PPxCGk-1, RIdg2Jy9Pu0-3                                                                                  | shopping complex, canopies, paving                                                                                                                                                                          | side streets                                                                               |
-| P1       | Palm Jumeirah, Jumeirah Road, Madinat                                            | map only | one video of the Palm                                                                                         | landmarks from public facts                                                                                                                                                                                 | street level                                                                               |
+| P1       | Palm Jumeirah, Jumeirah Road, Madinat                                            | partly   | DJBbOo6b68U-1, lHCwgbrbDlA-0, Jb1d55TPdA4-0, _-mUC2D_Hek-3; gBEsJKYMcEg-1 and 3, JQHOQg6T8hM-3, BQU-sjd6NwY-1 | monorail with its own stops, Al Ittihad Park, Golden Mile and Shoreline; brick zones, wave railing and lamps of Jumeirah Road; Madinat Jumeirah                                                             |
 | P2       | Barsha Heights, Al Barsha 1                                                      | partly   | NPKnjDxwBvQ-2, wY91J5bbklY-2, BKvBDH0v66g-1                                                                   | tower looks, block walks                                                                                                                                                                                    | side streets                                                                               |
-| P2       | Quoz, Mirdif, International City, JVC, Discovery Gardens, Expo, Jebel Ali, Hatta | map only | none yet                                                                                                      | none                                                                                                                                                                                                        | everything above street plan and outlines                                                  |
+| P2       | International City                                                               | partly   | kNwtwCmD5U0-2, np922T-o1XI-1 to 3, d33jQIWGjIw-1, GIcjf0ycsJ4-2                                               | country clusters with their fronts, end walls, badges, black and white kerbs, pink pavers                                                                                                                   |
+| P2       | Discovery Gardens, Al Furjan, Dubai Investment Park, Jebel Ali                   | partly   | K30nIYGwqgc-0, crtVufI6PfY-3, OtRWKagqk34-1; zHQ0pRYFwQE-0, AgcWeBbVDQ0-0, 1XWTNWegCHE-1                      | coloured strips of the blocks, car parks, clipped trees, staff housing, black and white kerbs                                                                                                               |
+| P2       | Mirdif, JVC                                                                      | partly   | N1orvB6xI2I-2, wwlusXAoa2M-0, dDfNvRIb4io-0; qwcVHPWZY8o-1 to 3, N7VLMGfbu4A-0, Qw_0xSlfSp0-2                 | open sand at the walls, Shorooq and Ghoroob, row houses and blocks of JVC, parks                                                                                                                            |
+| P2       | Expo City                                                                        | partly   | QOl7JPvD7xE-1 to 3, sl-ImfjUNJk-1 to 3, ptKHE2qLem8-1, LmWxkMI-BpM-1                                          | water feature, portals, shade roofs; most stills are from the fair of 2021 and 2022                                                                                                                         |
+| P2       | Hatta                                                                            | partly   | pj0NJZLunRc-3, 8YGGX4cCNIs-0 and 2, XOjbk2a5E40-0 to 3                                                        | fort roundabout, dam of loose rock, dock, town walls                                                                                                                                                        |
+| P2       | Al Quoz, Nad Al Sheba, Al Barari, Al Qudra, Lahbab and all places not named here | map only | none yet                                                                                                      | none                                                                                                                                                                                                        |
+
+## Five places from photo packs of the user, December 2026
+
+Ids are those of the packs. Pictures marked as historical in the packs were not used where newer ones differ.
+
+| Place, middle                             | Compared with                                                                    | Known differences and guesses                                                                                                                                                                                                                         |
+| ----------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The Myriad, 25.12868, 55.41905            | MYRIAD-001 to 004, 009 to 011, 013, 018, 022, 024; cameras of 022 and 023 solved | outer fronts of blocks D, F and G guessed; the street follows the map, 6 m nearer than in the aerials, so the red forecourt is 9 m deep instead of 12                                                                                                 |
+| Academic City, 25.11186, 55.40775         | ACADEMIC-001 to 018, 025, 026, 037 to 043, 046 (entrance of BITS Pilani)         | storeys of Blocks 5, 7, 8, 9, 11 and 12 give or take one; tenants of four signs only from map listings; Murdoch and De Montfort have moved away and carry no sign                                                                                     |
+| Dubai Silicon Oasis, 25.12384, 55.38208   | SILICON-001 to 026, 031, 032, 036 to 049, 055 to 066, 075, 079                   | mall heights within 1 to 2 m; east canopy and back walls guessed; typical looks for villas and blocks without a photo                                                                                                                                 |
+| Dubai Design District, 25.18667, 55.30197 | D3-004, 008 to 015, 025 to 031; satellite picture of 13 December 2026            | walls without a photo and most shop positions guessed; towers under construction from the length of their shadows; coloured canopies of D3-002 are gone in pictures of November 2026; Hai d3 kept because it is still mapped, no recent picture found |
+| Uptown Tower, 25.06069, 55.14157          | UPTOWN-001 to 008, 011, 013, 023 to 031, 037, 044; seven cameras solved          | tower within 1 to 2 m, depth of the podium up to 5 m; plaza after the developer's pictures of 2026                                                                                                                                                    |
+
+## Measured, 23 December 2026
+
+Every number compares the finished map files of this day with a source that was not used to make
+that part of the map, unless it says otherwise.
+
+### Roads
+
+| What                                     | Source                                                                                   | Result                                                                                                                                            |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Position                                 | thresholds of DXB and DWC in the UAE AIP (OMDB and OMDW, AD 2.12, AIRAC 2026-P14)        | seven of eight runway ends within 5.5 m; the east end of 12R/30L is 13 m short on the source map                                                  |
+| Position elsewhere                       | Sentinel-2 image of 13 December 2026 at 11 shores from Jebel Ali to Hatta                | 3 to 7 m, which is also the limit of the image                                                                                                    |
+| Scale                                    | projection                                                                               | at worst 92 mm per kilometre (Hatta), under 20 in the city                                                                                        |
+| Lane counts                              | OpenStreetMap, way by way (`lanecheck.py`; this only shows that the pipeline keeps them) | 98.6 % of 7,085 km by direction; motorway 98.3, trunk 96.7, primary 97.8, secondary 98.0, tertiary 99.0                                           |
+| Lane counts                              | counted in 20 dated photos                                                               | 17 agree, 2 undecided, 1 differs: Sheikh Zayed Road north-east before exit 47 (way 1559125376) has 6 on the map and 7 in a photo of November 2025 |
+| Lanes nobody mapped                      |                                                                                          | main roads 24 % of the length, other roads 91 %: the usual count of the class                                                                     |
+| Paved width per lane, shoulders included |                                                                                          | median 4.29 m on motorways, 4.19 trunk, 4.00 primary, 3.96 secondary, 4.00 tertiary. Under 3.65 m: 7, 13, 15, 20 and 10 % of the length           |
+| Room under road bridges                  | 5.5 m asked for by the RTA                                                               | 4.4 m or more at all but five of 3,037 crossings, 5.5 m at 93 %; the five lie between service roads                                               |
+
+Not measured: kerb radii, banking, gradients of real ramps, sign texts. Widths have no
+survey to compare with; the RTA design manual could not be read.
+
+### Buildings
+
+- About 375,000 stand in the map. 3,431 have a mapped height, 23,164 a mapped number of floors;
+  the rest is estimated. About 5,100 have looks, floors or heights from research.
+- Over 60 m: median error 0.0, mean 3.1 m against 179 heights of the CTBUH. That shows they
+  were copied well, as part of them comes from there. 15 to 60 m: median 9.8 m against 12
+  published heights, eleven of them too low here.
+- The estimate, tested on whole districts it had not seen: median error 1.0 m under 15 m,
+  9.4 m from 15 to 60 m, 38 m above.
+- Footprints: Al Wasl dome right; Concourse D right in length and 17 m too wide; the Opus 13 m too
+  long; The Link 28 m and the span of the Infinity Bridge 38 m too short.
+
+### Crossings
+
+- 17,244 stand where OpenStreetMap has one; none is added by rule. Whether they are painted,
+  raised or have signals comes from the map as well.
+- No list was kept of crossings compared with a photo, so take them as not inspected. Colour
+  zones and raised tables outside Jumeirah Road, Downtown and JLT follow the type of street.
+
+### Parking
+
+- 445,091 empty spaces: 350,672 in car parks and 94,419 along kerbs. Kerbside bays are placed by
+  rule wherever there is room and houses, not surveyed.
+- Of 2,275 car parks at street level, 61 have a number of spaces on the map: 5,839 real ones
+  against 6,375 here; the median car park matches, half of them lie between 80 and 126 %.
+- 152 car parks (9.5 % of the area) have no space: 51 are narrower than 7.4 m, 30 lie
+  under buildings, others are unpaved ground or yards.
+- A space is 2.5 by 4.8 m, the zoning rule says 2.5 by 5.5 m.
+
+### Never looked at in a picture
+
+- All but about 5,100 of the buildings, nearly every villa street and almost all car parks.
+- 199 pictures of the supplied lists could not be loaded (refused by the server). No picture was found
+  of Jumeirah Lakes Towers clusters N to Y at street level, nor of the ramps between Jebel
+  Ali and DMCC.
 
 ## Car parks of Jumeirah Lakes Towers
 
@@ -32,8 +108,13 @@ data, look guessed from the type and age of the building.
       Cluster M and in street photos; the mapped roads show the same plan in all 24.
 - [x] Red spaces with yellow lines between pale concrete aisles, recycling bins under
       the ramp.
-- [ ] Where exactly cars turn into the lower storey is mapped by hand in the source
-      and set to the same two places in every cluster here.
+- [x] The ways in are turned, and cars enter the lower storey, where the map draws them
+      in each cluster. The last 15 to 25 m of the mapped lanes are led to the ramp and the
+      lanes of the model; between them lie red islands with black and white kerbs, as
+      photographed at Cluster R.
+- [x] Nine outlines on the decks are left out as roofs over parking bays, not buildings.
+- [ ] Guessed: width of the lanes beside the ramps (6 to 7.5 m), length of the ramps (40 to
+      50 m), shape of the islands at their foot in all clusters but D and R.
 
 ## DIAC Park and University of Birmingham, Dubai International Academic City
 
@@ -51,16 +132,15 @@ data, look guessed from the type and age of the building.
 
 - [x] Red and Green Line: one unbroken viaduct each, two tracks 4.3 m apart, tunnels
       under Deira, Bur Dubai and Jumeirah Golf Estates, single tracks to the depots.
-- [x] Elevated stations: golden shell, finned glass, steel hoops, louvred concourse,
-      glazed footbridges and their towers. Seen in eight pictures supplied by the user
-      (aerial and track-level views, among them stations on Sheikh Zayed Road and an
-      RTA drawing).
-- [x] Underground entrances: hoods at BurJuman, Union, Sharaf DG, Baniyas Square and
-      Al Rigga. Seen in 5tK6zJx2oV8-1, aE_mJMh8YDg-2, LfOhPJsu718-2 and Rg23Wpy37wA-2.
-- [ ] Not seen in any picture: Gold Souq, Salah Al Din, Al Ras, Al Ghubaiba, the
-      Route 2020 stations and Terminal 3. Their entrances follow the others or general
-      descriptions.
-- [ ] No station has been compared at the same camera position yet.
+- [x] Stations of 2009 to 2011 in three body types with gold shells, pods, slatted and patterned
+      boxes; triple hall of Terminal 1 and Etisalat, half barrel of Terminal 3, Al Furjan and the other
+      stations of Route 2020, Expo City, heritage houses at Al Fahidi and Al Ghubaiba, new hall of
+      National Paints, monorail and tram stops. Seen in pictures supplied by the user, in KartaView
+      street photos, on transphoto.org and dubai-online.com. `metro/looks.ts` marks every guess.
+- [x] DMCC compared with three photos of the user from the same positions. No entrance stands on a
+      street any more; a test checks it.
+- [ ] Guessed: on which side of the line some entrances stand, the body of Life Pharmacy, the
+      marina side of DMCC. Gold Souq and the smaller underground halls were seen only in part.
 
 ## Evidence that could not be used
 

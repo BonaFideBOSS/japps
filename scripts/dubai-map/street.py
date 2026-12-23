@@ -11,6 +11,7 @@ import time
 import numpy as np
 import shapely
 
+import decks
 from common import *
 
 T0 = time.time()
@@ -76,7 +77,7 @@ for i in np.flatnonzero(D):
             ca.append(c["at"])
 del joints, surface
 ci, ca = np.array(ci), np.array(ca)
-cp = shapely.line_interpolate_point(src[row[ci]], ca, normalized=True)
+cp = decks.settle(shapely.line_interpolate_point(src[row[ci]], ca, normalized=True))
 cs = np.where(ca <= reach_of[ci, 0] + 1e-4, 0, np.where(ca >= reach_of[ci, 1] - 1e-4, LEN[ci], shapely.line_locate_point(LN[ci], cp)))
 del src
 arms = collections.defaultdict(list)
@@ -125,6 +126,7 @@ log("junctions", len(nodes))
 irow, ig = load("infrastructure", ["class", "source_tags", "geometry"])
 icls = np.array([r["class"] or "" for r in irow])
 itype = shapely.get_type_id(ig)
+ig[itype == 0] = decks.settle(ig[itype == 0])
 tags = lambda k: dict(irow[k]["source_tags"] or [])
 di = np.flatnonzero(D)
 dtree = shapely.STRtree(LN[di])

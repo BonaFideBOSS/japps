@@ -118,7 +118,7 @@ function limb(
   });
 }
 
-interface Crown {
+export interface Crown {
   /** Round boughs: x, y, z, radius. */
   boughs: number[][];
   each: number;
@@ -771,6 +771,14 @@ function washingtonia() {
   return cards.build();
 }
 
+/** Leaves of the same kind for hand-made models, round boughs of any shape. */
+export function foliageFor(crowns: Crown[], seed: number) {
+  const cards = new Cards();
+  const random = seeded(seed);
+  for (const c of crowns) crown(cards, c, random);
+  return cards.build();
+}
+
 /** Two metres of clipped hedge, with a few stray shoots along the top. */
 function hedge() {
   const cards = new Cards();
@@ -1074,6 +1082,36 @@ ${kind === "edging" ? petals : ""}`,
   });
 }
 
+/**
+ * What hand-made models need to carry leaves: materials of their own on the
+ * same pictures, so that a landmark never changes the plants of the city. Use
+ * them on instanced meshes, as the plants do; then no shader is compiled anew.
+ */
+export interface Greenery {
+  near: THREE.MeshStandardMaterial;
+  edging: THREE.MeshStandardMaterial;
+  far: THREE.MeshStandardMaterial;
+  shadow: THREE.MeshDepthMaterial;
+  /** The quad that shows a photograph, and two metres of bedding flowers. */
+  quad: THREE.BufferGeometry;
+  flowers: THREE.BufferGeometry;
+}
+let grown: Greenery | null = null;
+const waiting = new Set<(greenery: Greenery) => void>();
+/** Calls back with the leaves of the present world, now or once they exist. */
+export function whenGrown(dress: (greenery: Greenery) => void) {
+  if (grown) dress(grown);
+  else waiting.add(dress);
+}
+
+/** Landmarks mirror the sky and plants do not, whoever asks for it. */
+function matt(m: THREE.MeshStandardMaterial) {
+  return Object.defineProperty(m, "envMap", {
+    get: () => null,
+    set: () => {},
+  });
+}
+
 /** Half width, height and base of each plant's photograph. */
 const frames: [Plant, number, number, number][] = [
   ["tree", 3.9, 7.8, -0.2],
@@ -1235,6 +1273,24 @@ gl_Position = projectionMatrix * mvPosition;`,
         "if (texture2D(uPhotos, frameAt(vViews.x)).a < .36) discard;",
       );
   };
+  const greenery: Greenery = {
+    near: matt(material("dubai-leaves", "near", leaves)),
+    edging: matt(material("dubai-edging", "edging", leaves)),
+    far: matt(
+      material("dubai-leaves-far", "far", leaves, {
+        uPhotos: { value: photos.texture },
+        uFaces: { value: faces.texture },
+        // A model is not thinned out: it would have holes.
+        uPlantShare: { value: 1 },
+      }),
+    ),
+    shadow: shadowMaterial,
+    quad: far,
+    flowers: edging.flowers,
+  };
+  grown = greenery;
+  for (const dress of waiting) dress(greenery);
+  waiting.clear();
   const weight = Object.fromEntries(
     Object.entries(near).map(([plant, g]) => [
       plant,
@@ -1253,12 +1309,22 @@ gl_Position = projectionMatrix * mvPosition;`,
     lighten() {
       void packed(leaves.image as HTMLCanvasElement, true).then((small) => {
         if (!small) return;
-        for (const m of [nearMaterial, edgingMaterial]) m.map = small;
+        for (const m of [
+          nearMaterial,
+          edgingMaterial,
+          greenery.near,
+          greenery.edging,
+        ])
+          m.map = small;
         leaves.dispose();
         leaves = small;
       });
     },
     dispose() {
+      // The next world may already have grown leaves of its own.
+      if (grown === greenery) grown = null;
+      for (const m of [greenery.near, greenery.edging, greenery.far])
+        m.dispose();
       const all = [...Object.values(near), ...Object.values(edging), far];
       for (const g of all) g.dispose();
       leaves.dispose();

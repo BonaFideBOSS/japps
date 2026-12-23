@@ -4,147 +4,89 @@
     {
       "id": "4248bd95",
       "name": "The Myriad Dubai",
-      "floors": 7,
-      "height": 27,
-      "style": "apartment",
-      "look": "strips",
-      "wall": "#6f7275",
-      "trim": "#e39a3b",
-      "glass": "blue",
-      "crown": "flat",
-      "sign": "MYRIAD",
-      "source": "seen from the street by a player"
+      "remove": true,
+      "source": "replaced by the model in landmarks/myriad.ts, from aerial photographs MYRIAD-022 to -024"
     },
     {
       "id": "152242f5",
       "name": "The Myriad Dubai",
-      "floors": 7,
-      "height": 27,
-      "style": "apartment",
-      "look": "strips",
-      "wall": "#e4ded2",
-      "trim": "#e39a3b",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "seen from the street by a player"
+      "remove": true,
+      "source": "replaced by the model in landmarks/myriad.ts, from aerial photographs MYRIAD-022 to -024"
     },
     {
       "id": "ee2f1031",
       "name": "The Myriad Dubai",
-      "floors": 7,
-      "height": 27,
-      "style": "apartment",
-      "look": "strips",
-      "wall": "#6f7275",
-      "trim": "#e39a3b",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "seen from the street by a player"
+      "remove": true,
+      "source": "replaced by the model in landmarks/myriad.ts, from aerial photographs MYRIAD-022 to -024"
     },
     {
       "id": "bfc62162",
       "name": "The Myriad Dubai",
-      "floors": 7,
-      "height": 24,
-      "style": "apartment",
-      "look": "strips",
-      "wall": "#e4ded2",
-      "trim": "#e39a3b",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "seen from the street by a player"
+      "remove": true,
+      "source": "replaced by the model in landmarks/myriad.ts, from aerial photographs MYRIAD-022 to -024"
     },
     {
       "id": "c17d60d1",
       "name": "The Myriad Dubai",
-      "floors": 7,
-      "height": 24,
-      "style": "apartment",
-      "look": "strips",
-      "wall": "#6f7275",
-      "trim": "#e39a3b",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "seen from the street by a player"
+      "remove": true,
+      "source": "replaced by the model in landmarks/myriad.ts, from aerial photographs MYRIAD-022 to -024"
     },
     {
       "id": "a4faf136",
       "name": "The Myriad Dubai",
-      "floors": 7,
-      "height": 24,
-      "style": "apartment",
-      "look": "strips",
-      "wall": "#e4ded2",
-      "trim": "#e39a3b",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "seen from the street by a player"
+      "remove": true,
+      "source": "replaced by the model in landmarks/myriad.ts, from aerial photographs MYRIAD-022 to -024"
     },
     {
       "id": "6fd16bc6",
       "name": "The Myriad Dubai",
-      "floors": 7,
-      "height": 24,
-      "style": "apartment",
-      "look": "strips",
-      "wall": "#6f7275",
-      "trim": "#e39a3b",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "seen from the street by a player"
+      "remove": true,
+      "source": "replaced by the model in landmarks/myriad.ts, from aerial photographs MYRIAD-022 to -024"
     },
     {
       "id": "ec4747f4",
       "name": "The Myriad Dubai",
-      "floors": 7,
-      "height": 24,
-      "style": "apartment",
-      "look": "strips",
-      "wall": "#e4ded2",
-      "trim": "#e39a3b",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "seen from the street by a player"
+      "remove": true,
+      "source": "replaced by the model in landmarks/myriad.ts, from aerial photographs MYRIAD-022 to -024"
     },
     {
       "id": "9369c3dc",
       "name": "BITS Pilani Dubai Campus, main building",
       "style": "civic",
       "look": "punched",
-      "wall": "#e2cdb2",
+      "wall": "#f2d2b2",
       "glass": "clear",
       "crown": "flat",
-      "sign": "BITS PILANI",
       "source": "photo DIAC-046 and video still youtube IteyZDmZoIw (four storeys, cream render, windows in pairs, terracotta eaves and frames); satellite picture 2026",
       "floors": 4,
       "height": 17,
-      "trim": "#b98a55"
+      "trim": "#8a4b32"
     },
     {
       "id": "0ab3e9e5",
       "name": "BITS Pilani Library",
       "style": "civic",
       "look": "punched",
-      "wall": "#e2cdb2",
+      "wall": "#f2d2b2",
       "glass": "clear",
       "crown": "flat",
       "source": "photo DIAC-046 and video still youtube IteyZDmZoIw (four storeys, cream render, windows in pairs, terracotta eaves and frames); satellite picture 2026",
       "floors": 4,
       "height": 17,
-      "trim": "#b98a55"
+      "trim": "#8a4b32"
     },
     {
       "id": "5eeac2db",
       "name": "BITS Pilani Mechanical Block",
       "style": "civic",
       "look": "punched",
-      "wall": "#e2cdb2",
+      "wall": "#f2d2b2",
       "glass": "clear",
       "crown": "flat",
       "source": "photo DIAC-046 and video still youtube IteyZDmZoIw (four storeys, cream render, windows in pairs, terracotta eaves and frames); satellite picture 2026",
       "floors": 4,
       "height": 17,
-      "trim": "#b98a55"
+      "trim": "#8a4b32"
     },
     {
       "id": "f61ae24d",
@@ -219,23 +161,18 @@
     {
       "id": "c7bc3e16",
       "name": "Amity University Dubai",
-      "style": "civic",
-      "look": "school",
-      "wall": "#e2d5ba",
-      "glass": "blue",
-      "sign": "AMITY UNIVERSITY",
-      "source": "photo memory of the building"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "71024384",
-      "name": "De Montfort University Dubai (built for Heriot-Watt)",
+      "name": "Campus built for Heriot-Watt, De Montfort University until 2024",
       "style": "civic",
       "look": "ribbon",
       "wall": "#dfd0b2",
       "glass": "blue",
       "crown": "flat",
-      "sign": "DE MONTFORT UNIVERSITY",
-      "source": "Heriot-Watt left for Knowledge Park in 2021 (gulfnews.com); photo memory of the building"
+      "source": "Heriot-Watt left for Knowledge Park in 2021 (gulfnews.com), De Montfort for Internet City in September 2024 (dmu.ac.uk); photo memory of the building"
     },
     {
       "id": "a788d443",
@@ -254,129 +191,80 @@
     {
       "id": "94526f21",
       "name": "University of Dubai",
-      "style": "civic",
-      "look": "school",
-      "glass": "blue",
-      "sign": "UNIVERSITY OF DUBAI",
-      "source": "photo memory of the building"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core-dubai.ts"
     },
     {
       "id": "11b9cc31",
       "name": "Academic City Block 12 or 10",
-      "floors": 7,
-      "height": 28,
-      "style": "civic",
-      "look": "ribbon",
-      "wall": "#e1d3b5",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "same block type as its nine neighbours; university addresses stop at the 6th floor, the estimated 54 m is wrong"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "58c8cf34",
       "name": "Academic City Block 6 (American University in the Emirates)",
-      "style": "civic",
-      "look": "ribbon",
-      "wall": "#e1d3b5",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "photo memory of the building; block numbers from university addresses"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "7a8f9c66",
       "name": "Academic City Block 7 (American University in the Emirates)",
-      "style": "civic",
-      "look": "ribbon",
-      "wall": "#e1d3b5",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "photo memory of the building; block numbers from university addresses"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "4f9dd658",
       "name": "Academic City teaching block",
-      "style": "civic",
-      "look": "ribbon",
-      "wall": "#e1d3b5",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "photo memory of the building; block numbers from university addresses"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "92e4886e",
       "name": "Academic City teaching block",
-      "style": "civic",
-      "look": "ribbon",
-      "wall": "#e1d3b5",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "photo memory of the building; block numbers from university addresses"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "16ec30a6",
       "name": "Academic City teaching block",
-      "style": "civic",
-      "look": "ribbon",
-      "wall": "#e1d3b5",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "photo memory of the building; block numbers from university addresses"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "b186d31b",
       "name": "Academic City teaching block",
-      "style": "civic",
-      "look": "ribbon",
-      "wall": "#e1d3b5",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "photo memory of the building; block numbers from university addresses"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "284e063a",
       "name": "Academic City teaching block",
-      "style": "civic",
-      "look": "ribbon",
-      "wall": "#e1d3b5",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "photo memory of the building; block numbers from university addresses"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "f6def492",
       "name": "Academic City Block 5 (SP Jain)",
-      "style": "civic",
-      "look": "ribbon",
-      "wall": "#e1d3b5",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "photo memory of the building; block numbers from university addresses"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "62324edb",
       "name": "Academic City Block 11 (British University in Dubai)",
-      "style": "civic",
-      "look": "ribbon",
-      "wall": "#e1d3b5",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "photo memory of the building; block numbers from university addresses"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "54d28bd2",
       "name": "Academic City Building 9",
-      "style": "civic",
-      "wall": "#e1d3b5",
-      "source": "photo memory of the building; mapped single storey"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "90792b37",
       "name": "Academic City food court",
-      "floors": 2,
-      "height": 9,
-      "style": "commercial",
-      "wall": "#e1d3b5",
-      "source": "only cafes and shops inside, no upper floors in addresses"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "840976ca",
@@ -453,14 +341,8 @@
     {
       "id": "d9d8a341",
       "name": "Academic City Block 10",
-      "floors": 7,
-      "height": 28,
-      "style": "civic",
-      "look": "ribbon",
-      "wall": "#e1d3b5",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "university addresses in it reach the 6th floor (SZABIST 6th, Murdoch 4th)"
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
     },
     {
       "id": "e6ebc2c1",
@@ -468,36 +350,14 @@
       "style": "apartment",
       "look": "balcony_stacks",
       "wall": "#ece8e0",
-      "trim": "#e39a3b",
+      "trim": "#c8402e",
       "glass": "black",
       "crown": "flat",
-      "source": "photo memory of the building; Binghatti house style of white and orange (gulf press, broker pages), angular balconies"
-    },
-    {
-      "id": "d959e33e",
-      "name": "Binghatti Views",
-      "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#ece8e0",
-      "trim": "#e39a3b",
-      "glass": "black",
-      "crown": "flat",
-      "source": "photo memory of the building; Binghatti house style of white and orange (gulf press, broker pages), angular balconies"
+      "source": "bayut.com building guide: white angular balconies on every floor, single ones in red"
     },
     {
       "id": "79a1839a",
       "name": "Binghatti Horizons",
-      "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#ece8e0",
-      "trim": "#e39a3b",
-      "glass": "black",
-      "crown": "flat",
-      "source": "photo memory of the building; Binghatti house style of white and orange (gulf press, broker pages), angular balconies"
-    },
-    {
-      "id": "d5bca977",
-      "name": "Binghatti Gardens",
       "style": "apartment",
       "look": "balcony_stacks",
       "wall": "#ece8e0",
@@ -643,27 +503,6 @@
       "source": "residential twin of Palace Tower 1 (bayut.com building guide)"
     },
     {
-      "id": "5c9b0798",
-      "name": "SIT Tower",
-      "style": "glass",
-      "look": "curtain",
-      "wall": "#cfd6da",
-      "glass": "blue",
-      "sign": "SIT TOWER",
-      "source": "photo memory of the building"
-    },
-    {
-      "id": "dd1568d0",
-      "name": "Dubai Silicon Oasis Headquarters",
-      "style": "glass",
-      "look": "curtain",
-      "wall": "#c9cdd0",
-      "glass": "blue",
-      "crown": "flat",
-      "sign": "DUBAI SILICON OASIS",
-      "source": "photo memory of the building"
-    },
-    {
       "id": "ef926549",
       "name": "Arabian Gates",
       "floors": 14,
@@ -685,23 +524,10 @@
       "source": "neighbourhood shopping centre, ground and first floor; the estimated 25 m is wrong"
     },
     {
-      "id": "f6680a76",
-      "name": "Cedre Shopping Center",
-      "floors": 2,
-      "height": 10,
-      "style": "commercial",
-      "wall": "#e0d2b6",
-      "sign": "CEDRE",
-      "source": "neighbourhood shopping centre of the Cedre Villas; the estimated 24 m is wrong"
-    },
-    {
       "id": "0663e531",
       "name": "Silicon Central Mall",
-      "height": 16,
-      "style": "mall",
-      "wall": "#e8e5de",
-      "sign": "SILICON CENTRAL",
-      "source": "photo memory of the building (two shopping levels, opened 2021)"
+      "remove": true,
+      "source": "modelled in landmarks/silicon-mall.ts"
     },
     {
       "id": "fef5c217",
@@ -709,29 +535,6 @@
       "style": "mall",
       "sign": "UNION COOP",
       "source": "photo memory of the building"
-    },
-    {
-      "id": "92e1a7f6",
-      "name": "Premier Inn Dubai Silicon Oasis",
-      "look": "punched",
-      "wall": "#e9e4da",
-      "sign": "Premier Inn",
-      "source": "mapped name; chain sign"
-    },
-    {
-      "id": "590692d8",
-      "name": "Radisson RED Dubai Silicon Oasis",
-      "look": "strips",
-      "wall": "#e6dfd0",
-      "trim": "#c8402e",
-      "sign": "RADISSON RED",
-      "source": "mapped name; chain sign"
-    },
-    {
-      "id": "7f8d4140",
-      "name": "Radisson Blu Residence, Dubai Silicon Oasis",
-      "sign": "Radisson",
-      "source": "mapped name; chain sign"
     },
     {
       "id": "d440edfb",
@@ -792,78 +595,6 @@
       "floors": 13,
       "style": "apartment",
       "source": "bayut.com building guide: 13 floors"
-    },
-    {
-      "id": "cbc75b66",
-      "name": "Dubai Digital Park office block",
-      "style": "commercial",
-      "look": "strips",
-      "wall": "#e6dfd0",
-      "crown": "flat",
-      "source": "photo memory of the building: pale stone blocks with narrow windows"
-    },
-    {
-      "id": "6b9438e2",
-      "name": "Dubai Digital Park office block",
-      "style": "commercial",
-      "look": "strips",
-      "wall": "#e6dfd0",
-      "crown": "flat",
-      "source": "photo memory of the building: pale stone blocks with narrow windows"
-    },
-    {
-      "id": "636e8e65",
-      "name": "Dubai Digital Park office block",
-      "style": "commercial",
-      "look": "strips",
-      "wall": "#e6dfd0",
-      "crown": "flat",
-      "source": "photo memory of the building: pale stone blocks with narrow windows"
-    },
-    {
-      "id": "ec945934",
-      "name": "Dubai Digital Park office block",
-      "style": "commercial",
-      "look": "strips",
-      "wall": "#e6dfd0",
-      "crown": "flat",
-      "source": "photo memory of the building: pale stone blocks with narrow windows"
-    },
-    {
-      "id": "80d9b6d9",
-      "name": "Dubai Digital Park office block",
-      "style": "commercial",
-      "look": "strips",
-      "wall": "#e6dfd0",
-      "crown": "flat",
-      "source": "photo memory of the building: pale stone blocks with narrow windows"
-    },
-    {
-      "id": "dead8447",
-      "name": "Dubai Digital Park office block",
-      "style": "commercial",
-      "look": "strips",
-      "wall": "#e6dfd0",
-      "crown": "flat",
-      "source": "photo memory of the building: pale stone blocks with narrow windows"
-    },
-    {
-      "id": "5769336f",
-      "name": "Dubai Digital Park office block",
-      "style": "commercial",
-      "look": "strips",
-      "wall": "#e6dfd0",
-      "crown": "flat",
-      "source": "photo memory of the building: pale stone blocks with narrow windows"
-    },
-    {
-      "id": "57188099",
-      "name": "Dubai Digital Park office block",
-      "style": "commercial",
-      "look": "strips",
-      "wall": "#e6dfd0",
-      "crown": "flat",
-      "source": "photo memory of the building: pale stone blocks with narrow windows"
     },
     {
       "id": "7642e75b",

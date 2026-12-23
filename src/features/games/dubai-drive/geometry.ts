@@ -1,8 +1,10 @@
 // Turns decoded map tiles into triangle buffers. Runs inside the worker and
 // has no dependency on the renderer, so it can be tested on its own.
 import { buildings } from "./buildings";
+import { decksNear, takenByDeck } from "./decks";
 import { yardWalls } from "./fitout";
 import type { Packed } from "./format";
+import { TILE } from "./grid";
 import { type Ground, hash, Mesh, type MeshData, split } from "./mesh";
 import { occupied, plant } from "./planting";
 import { lines, ROAD_SIZE, roads, splitRoad } from "./roads";
@@ -60,10 +62,14 @@ export function buildTile(data: Packed, ground: Ground): TileData {
   lines(data, street, solid, trim);
 
   const points: Record<number, number[]> = {};
+  const [ox, oz] = ground.origin ?? [0, 0];
+  const raised = ground.origin ? decksNear(ox, oz, TILE) : [];
   const add = (k: number, x: number, z: number, turn: number, size: number) => {
     const y = ground(x, z);
-    // Raised decks bring their own planters: nothing sprouts from the asphalt.
+    // Raised decks bring their own planters: nothing sprouts from the asphalt
+    // on them or from the lanes that lead beneath them.
     if (Math.abs(y - street(x, z)) > 0.02) return;
+    if (takenByDeck(raised, x + ox, z + oz, 1)) return;
     points[k] ??= [];
     points[k].push(x, y, z, turn, size);
   };

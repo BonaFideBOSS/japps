@@ -11,7 +11,12 @@ import numpy as np
 import shapely
 
 HERE = Path(__file__).parent / "sites"
+# Places with several files are listed in index.json; a place with one file says there where it lies ("origin").
 SITES = json.loads((HERE / "index.json").read_text())
+SITES += [dict(q, name=f.stem, files=[f.stem]) for f in sorted(HERE.glob("*.json")) for q in [json.loads(f.read_text())] if isinstance(q, dict) and "origin" in q]
+for _s in SITES:
+    for _k, _v in dict(ways=[], blocks=[], widths={}, blocked=None, clear=[], level=None).items():
+        _s.setdefault(_k, _v)
 WAYS = {w for s in SITES for w in s["ways"]}  # drawn by the model
 BLOCKS = {w for s in SITES for w in s["blocks"]}  # paved with grey blocks
 
@@ -24,7 +29,7 @@ def paved_part(ways, line):
     Angles run clockwise from east round the middle of the site."""
     for s in SITES:
         b = s["blocked"]
-        if b["way"] in ways:
+        if b and b["way"] in ways:
             f = np.linspace(0, 1, max(int(line.length / 2), 2) + 1)
             p = shapely.get_coordinates(shapely.line_interpolate_point(line, f, normalized=True)) - [s["origin"][0] + b["middle"][0], -(s["origin"][1] + b["middle"][1])]
             a = np.degrees(np.arctan2(-p[:, 1], p[:, 0]))
@@ -78,5 +83,11 @@ def lamps():
 def cleared():
     """Ground where the map places no plants or furniture of its own."""
     rings = [[(o[0] + x, -(o[1] + z)) for x, z in ring] for o, v in _parts("clear") for ring in v]
-    rings += [[(s["origin"][0] + x, -(s["origin"][1] + z)) for x, z in ring] for s in SITES for ring in s["clear"]]
+    rings += [[(s["origin"][0] + x, -(s["origin"][1] + z)) for x, z in ring] for s in SITES if s["files"] != [s["name"]] for ring in s["clear"]]
+    return shapely.make_valid(shapely.union_all([shapely.make_valid(shapely.Polygon(r)) for r in rings]))
+
+
+def own():
+    """Ground whose walls, pools, lawns and parking areas the model brings itself."""
+    rings = [[(o[0] + x, -(o[1] + z)) for x, z in ring] for o, v in _parts("own") for ring in v]
     return shapely.make_valid(shapely.union_all([shapely.make_valid(shapely.Polygon(r)) for r in rings]))

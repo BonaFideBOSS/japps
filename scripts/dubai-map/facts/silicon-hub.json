@@ -1,0 +1,8600 @@
+{
+  "area": "Dubai Silicon Oasis: headquarters, Digital Park, parks, villas and apartment blocks",
+  "buildings": [
+    {
+      "id": "dd1568d0",
+      "name": "Dubai Silicon Oasis Headquarters",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "d33e51a5",
+      "name": "Headquarters, north-east lobby",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "104a4878",
+      "name": "Headquarters, south-west lobby",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "4dcbb092",
+      "name": "Headquarters, crown",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "ec945934",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "bb014243",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "cbc75b66",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "6b9438e2",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "f231edd1",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "281661f0",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "e4cb83b8",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "4a4b3a26",
+      "name": "Fitness First",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "80d9b6d9",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "dead8447",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "636e8e65",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "74a896ef",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "5769336f",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "4a79a3d8",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "368c371e",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "27765910",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "b033f182",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "66eba66f",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "bde69cc6",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "526d8d44",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "9d6890f5",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "cc6e2912",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "2e597139",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "4178c299",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "4e8cb9fb",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "d03d11aa",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "a57260fd",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "32f72264",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "0890cb86",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "a73909c5",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "869830c0",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "8fb84b80",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "590692d8",
+      "name": "RED Radisson Hotel DSO",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "57188099",
+      "name": "RED Radisson",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "d832a993",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "5f1fe77d",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "4158e2bb",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "06702e28",
+      "name": "Dubai Digital Park",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "ed9fee3e",
+      "name": "Al Waha Masjid",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "f6680a76",
+      "name": "Cedre Shopping Centre",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "0b88ef0e",
+      "name": "Shaikha Ali Mosque",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "5c9b0798",
+      "name": "SIT Tower",
+      "remove": true,
+      "source": "drawn by the model in landmarks/silicon-hub*.ts"
+    },
+    {
+      "id": "f89448fb",
+      "name": "Tower 1",
+      "floors": 26,
+      "height": 94,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#d9c6b2",
+      "trim": "#a7988a",
+      "glass": "clear",
+      "crown": "frame",
+      "source": "same towers as 3 and 4 on SILICON-036 and -062"
+    },
+    {
+      "id": "07bef8c9",
+      "name": "Tower 7",
+      "floors": 26,
+      "height": 94,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#d9c6b2",
+      "trim": "#a7988a",
+      "glass": "clear",
+      "crown": "frame",
+      "source": "same towers as 3 and 4 on SILICON-036 and -062"
+    },
+    {
+      "id": "867a817c",
+      "name": "Tower 6",
+      "floors": 26,
+      "height": 94,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#d9c6b2",
+      "trim": "#a7988a",
+      "glass": "clear",
+      "crown": "frame",
+      "source": "same towers as 3 and 4 on SILICON-036 and -062"
+    },
+    {
+      "id": "b43cf8cc",
+      "name": "Tower 5",
+      "floors": 26,
+      "height": 94,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#d9c6b2",
+      "trim": "#a7988a",
+      "glass": "clear",
+      "crown": "frame",
+      "source": "same towers as 3 and 4 on SILICON-036 and -062"
+    },
+    {
+      "id": "3976e649",
+      "name": "Sunshine Residence",
+      "floors": 12,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#e6e6e3",
+      "trim": "#dcd0b4",
+      "glass": "teal",
+      "crown": "frame",
+      "source": "SILICON-056: eight-sided, white frames, teal glass, pale yellow balconies, open frame on top"
+    },
+    {
+      "id": "92e1a7f6",
+      "name": "Premier Inn Dubai Silicon Oasis",
+      "look": "punched",
+      "wall": "#e6ddcb",
+      "glass": "green",
+      "sign": "Premier Inn",
+      "source": "SILICON-056: cream, punched windows, green glass corner"
+    },
+    {
+      "id": "616aa07f",
+      "name": "Offices beside Premier Inn",
+      "style": "glass",
+      "look": "ribbon",
+      "wall": "#e4e8ea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "SILICON-056: blue ribbon glass between white bands"
+    },
+    {
+      "id": "0e20fe95",
+      "name": "Altia",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#eef0ee",
+      "trim": "#8f9296",
+      "glass": "blue",
+      "crown": "flat",
+      "sign": "ALTIA",
+      "source": "SILICON-059: white, stacked balconies, blue-grey corner strips, nine floors"
+    },
+    {
+      "id": "d5bca977",
+      "name": "Binghatti Gardens",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#cf5a3a",
+      "trim": "#f2f0ea",
+      "glass": "black",
+      "crown": "flat",
+      "source": "SILICON-059: rust red balconies between white frames"
+    },
+    {
+      "id": "a5898430",
+      "name": "City Oasis 3",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2b98a",
+      "trim": "#c9c4b8",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "SILICON-059: sand-coloured block of ten floors with balconies"
+    },
+    {
+      "id": "d959e33e",
+      "name": "Binghatti Views",
+      "floors": 14,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#eeede9",
+      "trim": "#c8402e",
+      "glass": "black",
+      "crown": "stepped",
+      "source": "SILICON-059: white slanted balcony boxes with orange-red reveals, fourteen floors"
+    },
+    {
+      "id": "7f8d4140",
+      "name": "Radisson Blu Residence, Dubai Silicon Oasis",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#eceae4",
+      "trim": "#f2f0ea",
+      "glass": "black",
+      "crown": "flat",
+      "podium": 2,
+      "sign": "Radisson BLU",
+      "source": "SILICON-061: white frame, a balcony along every floor over a white podium"
+    },
+    {
+      "id": "d0adb794",
+      "name": "Community centre of the Semmer Villas",
+      "floors": 1,
+      "height": 6.5,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#e4d9bf",
+      "crown": "flat",
+      "source": "built with the Cedre centre on SILICON-065: cream arcades"
+    },
+    {
+      "id": "0d362f94",
+      "name": "Community centre of the Semmer Villas",
+      "floors": 2,
+      "height": 8.5,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#e4d9bf",
+      "crown": "flat",
+      "source": "built with the Cedre centre on SILICON-065: cream arcades"
+    },
+    {
+      "id": "9e4a5ebd",
+      "name": "Shade over parked cars at the Cedre centre",
+      "height": 3.2,
+      "style": "canopy",
+      "wall": "#ddd2ba",
+      "source": "lies on the stalls between the mapped aisles of the car park"
+    },
+    {
+      "id": "ec71b8c5",
+      "name": "Shade over parked cars at the Cedre centre",
+      "height": 3.2,
+      "style": "canopy",
+      "wall": "#ddd2ba",
+      "source": "lies on the stalls between the mapped aisles of the car park"
+    },
+    {
+      "id": "1469512d",
+      "name": "Shade over parked cars at the Cedre centre",
+      "height": 3.2,
+      "style": "canopy",
+      "wall": "#ddd2ba",
+      "source": "lies on the stalls between the mapped aisles of the car park"
+    },
+    {
+      "id": "b1189efd",
+      "name": "Shade over parked cars at the Cedre centre",
+      "height": 3.2,
+      "style": "canopy",
+      "wall": "#ddd2ba",
+      "source": "lies on the stalls between the mapped aisles of the car park"
+    },
+    {
+      "id": "f9d36a07",
+      "name": "Shops before Al Waha Mosque",
+      "floors": 1,
+      "height": 5,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#d9c7a4",
+      "crown": "flat",
+      "source": "pharmacy and grocery in one low row; the open yard of SILICON-063 lies behind it"
+    },
+    {
+      "id": "f8bc3410",
+      "name": "Shops beside Al Waha Mosque",
+      "floors": 1,
+      "height": 5.5,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#d9c7a4",
+      "crown": "flat",
+      "source": "mapped with one storey"
+    },
+    {
+      "id": "91266eca",
+      "name": "Annex of Al Waha Mosque",
+      "floors": 1,
+      "height": 6,
+      "style": "civic",
+      "look": "plain",
+      "wall": "#b98d58",
+      "crown": "flat",
+      "source": "SILICON-063: low building in the colour of the mosque on its right"
+    },
+    {
+      "id": "a000584d",
+      "name": "JADE Residence",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#b9ad84",
+      "trim": "#f2f0ea",
+      "glass": "green",
+      "crown": "flat",
+      "source": "Property Finder pictures of the building: khaki plaster between white uprights, stacked balconies, nine floors"
+    },
+    {
+      "id": "54f5ba79",
+      "name": "RAK Bank Offices",
+      "floors": 12,
+      "style": "commercial",
+      "look": "ribbon",
+      "wall": "#dcdad2",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "mapped as offices; typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "02962af5",
+      "name": "Lynx",
+      "floors": 12,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d8c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "549a026d",
+      "name": "City Tower 1",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6dcc8",
+      "trim": "#c9c4b8",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "0fd484e4",
+      "name": "Faraidooni Building",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c2a8",
+      "trim": "#f2f0ea",
+      "glass": "green",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "56f773a5",
+      "name": "Axis Gold 6",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#d8c3a0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "57163bba",
+      "name": "The Eighty Eight",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c2a8",
+      "trim": "#8a4b32",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "f2e89fc4",
+      "name": "Silicon Arch",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e0d0b0",
+      "trim": "#c9c4b8",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "52c093e2",
+      "name": "API Tower",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e9e2d4",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "224da101",
+      "name": "Al Hikma Residence",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d9c2a8",
+      "trim": "#c9c4b8",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "ebb54285",
+      "name": "Park Terrace",
+      "floors": 11,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#dcc9a6",
+      "trim": "#f2f0ea",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "8ca120a0",
+      "name": "Park Avenue",
+      "floors": 15,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#e0d0b0",
+      "trim": "#f2f0ea",
+      "glass": "green",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "80be65a2",
+      "name": "MM Towers",
+      "floors": 17,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcc9a6",
+      "trim": "#c9c4b8",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "53f2f702",
+      "name": "Palacio Tower",
+      "floors": 15,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6dcc8",
+      "trim": "#8a4b32",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "a2102a25",
+      "name": "Apricot Tower",
+      "floors": 15,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e9e2d4",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "6ad6fe8d",
+      "name": "Platinum Residence",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d8c3a0",
+      "trim": "#c9c4b8",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "a07bb65a",
+      "name": "Oasis Star",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e9e2d4",
+      "trim": "#8a4b32",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "9a5bb9ed",
+      "name": "Sunrise Building",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e6dcc8",
+      "trim": "#c9c4b8",
+      "glass": "green",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "7a97137b",
+      "name": "Silicon Building",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#d8c3a0",
+      "trim": "#c9c4b8",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "1f8603d5",
+      "name": "Al Nayli",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcc9a6",
+      "trim": "#f2f0ea",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "6af052a2",
+      "name": "Wasayf Building",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e9e2d4",
+      "trim": "#f2f0ea",
+      "glass": "green",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "46875668",
+      "name": "Oasis High Park",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#dcc9a6",
+      "trim": "#c9c4b8",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "50bd54ff",
+      "name": "Al Jawhara",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#dcc9a6",
+      "trim": "#f2f0ea",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "224237bf",
+      "name": "Art X Tower",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6dcc8",
+      "trim": "#c9c4b8",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "d907a866",
+      "name": "S P Oasis",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#d9c2a8",
+      "trim": "#8a4b32",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "888697f4",
+      "name": "Al Batha",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcc9a6",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "f5def6ed",
+      "name": "Saphire Residence",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d8c3a0",
+      "trim": "#f2f0ea",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "0949aab8",
+      "name": "Sanctuary Tower DSO",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#e0d0b0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "30f5f0ba",
+      "name": "Venezia Residence",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#dcc9a6",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "11d308d8",
+      "name": "Blue Star",
+      "floors": 11,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e0d0b0",
+      "trim": "#8a4b32",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "3db55bdd",
+      "name": "Blue Oasis Building",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#dcc9a6",
+      "trim": "#8a4b32",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "ea1091b9",
+      "name": "Azure Residences",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e9e2d4",
+      "trim": "#f2f0ea",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "19066cd2",
+      "name": "Cambridge Business Center",
+      "floors": 10,
+      "style": "commercial",
+      "look": "ribbon",
+      "wall": "#dcdad2",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "mapped as offices; typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "7c6f5be6",
+      "name": "Tulip Oasis 2",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#dcc9a6",
+      "trim": "#8a4b32",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "97fc15ec",
+      "name": "Al Khair Building",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcc9a6",
+      "trim": "#8a4b32",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "9a2effa8",
+      "name": "Adamas",
+      "floors": 8,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d8c3a0",
+      "trim": "#f2f0ea",
+      "glass": "green",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "77ae758b",
+      "name": "Al Waleed Oasis",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d8c3a0",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "a2e8729e",
+      "name": "Liwa Oasis 2",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e9e2d4",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "8870a1e2",
+      "name": "Liwa Oasis 1",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6dcc8",
+      "trim": "#f2f0ea",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "7a95eaef",
+      "name": "Al Asmawi Tower",
+      "floors": 8,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d8c3a0",
+      "trim": "#c9c4b8",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "8f81d415",
+      "name": "S Residence",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#e9e2d4",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "07048d42",
+      "name": "Al Liwan Bldg",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c2a8",
+      "trim": "#c9c4b8",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "b335a8ca",
+      "name": "Al Madar",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d8c3a0",
+      "trim": "#f2f0ea",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "cf3db2ef",
+      "name": "Al Waleed Oasis 2",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d8c3a0",
+      "trim": "#c9c4b8",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "bd22e3fb",
+      "name": "Ruby Residence",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6dcc8",
+      "trim": "#8a4b32",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "c3bd626f",
+      "name": "Nibras Oasis 1",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d9c2a8",
+      "trim": "#c9c4b8",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "6e2ace8a",
+      "name": "GRK RESIDENCY",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e0d0b0",
+      "trim": "#c9c4b8",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "6bf73a4d",
+      "name": "Dar Munira",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#d8c3a0",
+      "trim": "#c9c4b8",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "f1d67719",
+      "name": "Silicon Gates 2",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d8c3a0",
+      "trim": "#c9c4b8",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "e17ecfcd",
+      "name": "Al Falak Residence",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcc9a6",
+      "trim": "#c9c4b8",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "2ebc840c",
+      "name": "Silicon Gates 3",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d8c3a0",
+      "trim": "#f2f0ea",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "2e0088b2",
+      "name": "La Vista Residences 7",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e9e2d4",
+      "trim": "#8a4b32",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "241b4c47",
+      "name": "La vista 6",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e0d0b0",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "71cb2cfc",
+      "name": "Nibras Oasis 2",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e9e2d4",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "59ef26e9",
+      "name": "Telal 10",
+      "floors": 12,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#dcc9a6",
+      "trim": "#c9c4b8",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "44eeac61",
+      "name": "Belle Vie By Zimaya Properties",
+      "floors": 8,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dcc9a6",
+      "trim": "#f2f0ea",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "99a5dab1",
+      "name": "Latif Residence",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d9c2a8",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "545f12c7",
+      "name": "La Vista Residence 1",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#d9c2a8",
+      "trim": "#c9c4b8",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "0b3d36aa",
+      "name": "La Vista Residence 2",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d9c2a8",
+      "trim": "#c9c4b8",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "08266dbf",
+      "name": "Ocean Residencia",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c2a8",
+      "trim": "#c9c4b8",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "efa3fe83",
+      "name": "Amna Building",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e0d0b0",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "35fd89ca",
+      "name": "Imperial",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d9c2a8",
+      "trim": "#c9c4b8",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "925b3b53",
+      "name": "Al Manal Residence 1",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e0d0b0",
+      "trim": "#8a4b32",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "6e9b16b3",
+      "name": "Al Manal Residence 2",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e9e2d4",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "38db0700",
+      "name": "La Vista Residence 3",
+      "floors": 10,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e6dcc8",
+      "trim": "#f2f0ea",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "ef8830b8",
+      "name": "Silicon Star 2",
+      "floors": 9,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e0d0b0",
+      "trim": "#c9c4b8",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors"
+    },
+    {
+      "id": "ad79e03d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0ce60262",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "566212a5",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "940ab712",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f36d030f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d4b872ab",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "47b6023f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "23817413",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2428c6c7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3f02eea6",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "60e0915e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c6f7faaa",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "360f5a85",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5b74be59",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "116873c4",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5bec986d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "59903a2e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f9fd62ea",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "710c4fe3",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "27421eca",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "37c50743",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "918edcb5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "815a1b81",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a833070f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a4a87cd9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "01d539e9",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5babf3a3",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bedaded0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a76c3560",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a80587bc",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "61465f20",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b20d47c5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4ecb322a",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c45b0c11",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "46d40b2e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f650c3e1",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "679e1827",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bc9bf936",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a29b32d3",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "53bb2171",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f2a43970",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "81ce547b",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "22e77f0f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "695cbd41",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "914770f3",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "95d2e94d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "93e7aa11",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ac1683d7",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b62fa711",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4518c55e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5e19466f",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "62108d09",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b7c2d69e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b3d6f973",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e3f32db8",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a984dace",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c5ca1200",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ae3c787e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5ce3eb45",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bb8a1831",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fecd6e87",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "12c6fa11",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6adeb4d3",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5eeccd7a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a452a4b8",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2a9969a9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ce1677d6",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e671a98f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c6043c21",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "933863ea",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "375b9bcf",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "77a9e005",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a8ade6ff",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "13d86b64",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "df1a7db9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ff08cb98",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "48c33d5d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "403e12a0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8f3fd75c",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "04d85f9e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9c0cda20",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "042ea281",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a7a6697b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d328426c",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e6c00f2f",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ab934a23",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3c6bcbaa",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bf966770",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2e9e5f7e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e5fbad46",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "70495a5b",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "40bb6c8d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9b000389",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "aa98cfd8",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bf864118",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3012911f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a24b82c8",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "004e30ef",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "133e2cbb",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8953bba3",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "127e30ff",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "80f4c7ed",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e5c3da86",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "be2c6414",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "37b2e8c5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ca776d0a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "feced274",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5b4ae89e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9ef59f68",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8f466e26",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5de078b0",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0a5c6aed",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2029052a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0a02b799",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "035c04ff",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "65e69778",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "aece1e6f",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5ae59239",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "403a66ab",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e446ec01",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e829e350",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "89caef16",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8cb0ad9b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6d3bea3c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "963dcd2c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3e370997",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cd815b1a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "90e699b1",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a52ea240",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "10040f1f",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5f9859ed",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "67b94c2d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1ca0c2dc",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9353ecda",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a808e496",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "60ff8c2d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0b82607a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "213d1120",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2fe2fa43",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2066b6b8",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5090dc7c",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "890be1de",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "748fd1b1",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2e00f7ff",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8600d58d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5030baa7",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f90633cd",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ad864f78",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9e842e13",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bf79d788",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2a9adcfa",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b6b93330",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e42499c1",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6c9ab9bf",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f246c613",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d3bd31c5",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ddd66e3e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9261f462",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "243933bc",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f70822e3",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "13ae8f03",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "76314199",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dc20a909",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b7ee7722",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d3547a40",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "156b2427",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e42e1c1a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8ed41b62",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8d74a217",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b671ded1",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4134c558",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f05914a9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cfe0d524",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4aedb757",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "57f1423f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5c3ab1d5",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d955a4b6",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f790c298",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9afc9063",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3510900d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4b254e49",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e7c069c4",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "37d85af0",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "29c55d5a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "741c64bf",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a727dbf9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "51b96323",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9167e715",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "72709a37",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "57114ae9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e484b17b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d7eccd10",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e7cbdc06",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ef1a8db5",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dbc7e72b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a8673b8c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "df1ab240",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e971002d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fa5b4379",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "100c95ba",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0adb10ff",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "10590817",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4be11463",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e29af582",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b50f4eeb",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fef4a1b2",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "652ba30f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2b29719d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f3b2bcd7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1cea3448",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0e85a9db",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9d9f845b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b3db9727",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1b9408b9",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b4503a1d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9ef74fa3",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b096e939",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d7ce8e11",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dd254d0f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4137a9f7",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "773b16c4",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8a197715",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "69f615d0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f1252420",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e816b3a2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d2c28edb",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4543e0ff",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4348866c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9d2cd828",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "05fa5550",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "34644382",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1ea3b621",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "063bb9d9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "68732a70",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "63a6a00f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3edf891b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9216d6a9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d6e2fdf8",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fd762dc9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6f209929",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d29d1e0c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3e560fee",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4ca56621",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f20f8afb",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "29cfd231",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "723548e1",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "aad644b2",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "626aa535",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f0296c69",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "628e8405",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5b52bc8d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fa52411d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2d52ab49",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8efa7857",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4f48beb7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "94e08016",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9caafcef",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "566166f1",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "720ff74a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3fdc106e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ce9c7207",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "30823106",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "110c2235",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "13705ba6",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "68ecc974",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b0b570c6",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0517e054",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a163c1d1",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2d49a752",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fbad1823",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "89f6b94f",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4f8475d3",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0715e61c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6544cf9c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4341b6ed",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "072b9b64",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5e489977",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "414fc5e5",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "54c0f0f0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e9d1e2a9",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "200aa916",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ad9fc3d3",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "454f1b8e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1fd3ec9b",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5eb5ecee",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7d7afc66",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "755b5437",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "893d8940",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "12da555a",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6b09da6c",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f70381d6",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "11102382",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dea14e00",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fed94b48",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f286d63a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0d174c71",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "edae5c96",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "680ab167",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9480baa5",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fa0c7398",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d633c90b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6c0d525a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d1933ff6",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "df93e7f1",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "33528f03",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a834d534",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "313943fa",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5c5da01c",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fda52275",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "733987af",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "446d7ea1",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fbb78153",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5cfc27c5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c4994014",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3602c1bb",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "03ff5052",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f39f4501",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "28eea673",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fcd58b63",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "02b76aa0",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a8b97081",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "766e47ff",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "eae4b5d1",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "22d1f573",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c6f0a81a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c8509723",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e586dca0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "58a26b97",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bce69981",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e29fbf1a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "451552d5",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e501065c",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "169751e4",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7cb6c7ab",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4d407a10",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "76981310",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9ea80f03",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "10f9d373",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "237b647d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "940fbc00",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7cbfb6e7",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "53318a93",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6ef85517",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7d9fb289",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "391014cc",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "93bcd616",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "302c3c4e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "aa320eb5",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8d37de5d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7bf91bce",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "52992fa1",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f5b4cdf6",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "980db147",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6364fa72",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "45381bac",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "13335a90",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "59192a5b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b20d3554",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "30ef4e83",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9231d3ca",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "155572b6",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "19e93d43",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "39fd6faa",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4bbcef35",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "13015ee5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "56aeee19",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "561ad9da",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "42b04371",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4f573a8c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "af9e73f9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "002a6c3a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "06fa6da0",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a9578062",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "707813c4",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "23422d6d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bcbd6bbe",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7e19feba",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "04b6f83e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f90e0155",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c497ff20",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ca8ca575",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4de7b2ab",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3db3d672",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1d30f5de",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "61c3e798",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a5428833",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "deb48159",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4942cadb",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0fd8f94f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "372ce3bf",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "de3dba77",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f9826096",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a842ac88",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f85dd688",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c038628a",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6c7838e0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d5423a01",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4296630e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0572b3af",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "38c5d348",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4fc9f47a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cef4a352",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cf99aac0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c2c0d5e7",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2f230e3a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b9ce6537",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2fc64d35",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "44560e21",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7963b5dd",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0e272a00",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "74631ea4",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "464dfd46",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2ccd62e6",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c9a195f1",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e60d864e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3982b30b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "69ed9fbc",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cf6960b3",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "adc86851",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d015e89e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "464dc832",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5c3d6c5f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "33e3af90",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "615a265d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f7db6f5f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c4a20c5f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8425487b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e4b07f95",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6df7ba8b",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ab8a8ead",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d3e89f75",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b6c158b2",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5997d8a9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "52e5d9fe",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a674d1d4",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "146787e6",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "00a29346",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "25fc5fa4",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cd17e054",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6fe7e5af",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7d9aafa1",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d3d2c39a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8561505b",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d764a82b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6828fe2c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9bc5ab19",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "280a8ba9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6c6529e6",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cfc16219",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "45fa7deb",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5057fad5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "aa0d2fcb",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "93fb2674",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a6fab290",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2ca9b1db",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c44485ee",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4858f998",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0fba69ca",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d91e32d7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0bdf2a44",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "36e1e451",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "84e1f987",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6a4b8b0c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9ebe2de1",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4c881a26",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "26345f53",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c1c69e99",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b4ebb39a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "52cc14ee",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7f27765d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6692ef72",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e9035f7c",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3776ef47",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b9cb13b9",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a3148652",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e8b5e4b5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5584de66",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dfa21882",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c29d8ceb",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d4abc1fa",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "633cd166",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4d66bbd8",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "731407e9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "584c0ab4",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0b12a08f",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "84e76c82",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9e90be11",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "64c56ae8",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "160320b7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "42aa3938",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6c1e9201",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4ea1f67e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dae63879",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "889bed4e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0fcb4eb2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8e50aef2",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c87e27e0",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9ffc0d90",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b593f44d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b72a4831",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dd6d381a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bb5ce16b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "42ed863b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "53b9aa37",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9c98ea1c",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7cabad68",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0f4e32bf",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "44f89015",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e484fb0e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "28efca2d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b92c43bc",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "67981512",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3bac5b10",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c5a88c8a",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "12abe342",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8218ec13",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "aebd89d3",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c7c8fb67",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "adf9ab92",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f57231d0",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dd1abcb4",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f6a14951",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8ab4679b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a5f65fd0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "00d8d87b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b7a4ec70",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "56239688",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "98f72cf9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5731367b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "81b03f22",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f1093607",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "198e32da",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d567fec7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8f9d3255",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "63a8fb0a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "749ac674",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dd7ac26f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "15bff330",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0d58f3a2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7df80415",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "158a141c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f306d12e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "40ca87ca",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "70d7ad36",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "30c0359b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "99a2158e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bdf37206",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "102bb6a2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "420f41a9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "668863e5",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1ac92a79",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "09941c62",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "18643be3",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "baa3422b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "feed42b2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "62912608",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "099bbd9d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6e4774e1",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3d6fb8ac",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3db2b777",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "be3c44f6",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bab0c7b9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d543460b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bf99d059",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ad05abfe",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cdf58a5d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6a06338f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2ca8cd72",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "48934b3b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bfde9ecb",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b27d7453",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "558348a0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c8233f83",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f650c1ef",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cf723f18",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f794a6d2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "706effd3",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0235e931",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fd43ed9e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "715cbb3c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0f424235",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "788b1c04",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bd88aca4",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b9af3ca4",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bc29ae0f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "59f3f959",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "53495ed9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ce7f6796",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8716fcef",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6063b882",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8cf8aa65",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "31ef1f56",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "59ceb60b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "55bc688c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "efbed873",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c8e7338c",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "59762fc1",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cdafa7db",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7002bc84",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b1b72551",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f18f6f3c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "be5e2455",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6ff9d5a5",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "651c8559",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a24607ad",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "59fb3e25",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fd0ae07c",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e3e4dbec",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "78bb2d10",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9a838b11",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "73ea54bd",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "23f42344",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "997a4a6d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4878474c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7df62588",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e5d8c4b7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b668a57d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e3a9d108",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d6e50440",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "94b3369b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0436813a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "91355402",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6a8421ae",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3a0904f9",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "627b5e40",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4ca60ed7",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "504fb432",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a6f6776b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9f556fb4",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4e35f210",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "60f31115",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "18ec3973",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a427aa9d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "32068394",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "41368016",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "66a5a848",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2b6fa42f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "053c46e3",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bfc15de0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a0259ac4",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0251aa46",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d3810b2d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dc7304a4",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3331408a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6dd3ada7",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e9981456",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cb0271c2",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5e6593e7",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0adb6732",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7ff176d4",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "25139e15",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "da94fd31",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "efe4856b",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c67d9b49",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "792a3f59",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "573bf7cc",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7d7b37a1",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "98b480df",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "317c163e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8bebb5b2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a04f19cd",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9d9da477",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ea55db89",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fe14482f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "add7fdd9",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "18b074d3",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5e5430fa",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f24ef205",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "511a2652",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "23e9b591",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "592b4a9f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b8d63aaf",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4698ddb6",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d4c352c6",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a8bac5f5",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a452f5a8",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fc720eae",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d359f0cd",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "35c83887",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "911287d7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6f4f5613",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7b67cf7e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7be64c46",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "54e50b14",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b0a7f12b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "02e87324",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "388b4ca8",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "02bb26a7",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "95c7c868",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0f2e1762",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4e9fb5bf",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "042ec909",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e08772ef",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a4b60dbe",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c850c832",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5611634d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a457a913",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "20377179",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9e360873",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ae0710b4",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4f1a7cc3",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6a6fcc48",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7cea50f1",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "756a8d76",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6ab4a18f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3c43f913",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "16856530",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fe7772e6",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b2525ceb",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "eb37a48a",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fec2496b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "eb5162b8",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "acf4bee5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0cd7b4bf",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "360db038",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "353a6df4",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fa091ddb",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1409a22a",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "57c00b85",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "95343c99",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f0a86e23",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2fe1f719",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "341f10d5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ee3141c7",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7be938c5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5d5bb55b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5f7d7740",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dea26143",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fe6a593b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4073671e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c1bc2d8a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b17e0d37",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ec132c17",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3b800982",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fcc9a5b4",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b6128339",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c3fafc1f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c7e76532",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "005d784a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1d317f3c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "678962f9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bb722997",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "997f104b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d372bde6",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fa6a3ec4",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "580fed73",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "84ec7d8e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c772931c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fc3efa11",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ed8880c7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d46a70f2",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c92271dc",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "33e35a0d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "22fb1997",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "550cb369",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6915f501",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a87a9215",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b830cef7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f5556ac6",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6a2a8dc5",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2fea8a85",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c9c1e93b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0829b71e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e1874cf9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0fa9b84c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "126dd532",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "926f5358",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c65239a3",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "526b13e9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e02b048f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "caa7a733",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8d0fea31",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "83e5d3f4",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "97992e92",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "54734dac",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d8dae239",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ab54af4f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6a6e48e7",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "712edd47",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6a5ec154",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e4cf3005",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e6d6af1a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ed376ad6",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e0b5f9f5",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "75eac422",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dcd181fa",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "89094a0a",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "70daf24e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0968fcc2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b2dadc0f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6676887b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a8bdb6e6",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bb28d5ec",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "54f39968",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ba476c74",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5ba87f35",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9c128041",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3e8e1849",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cf753b17",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a3028d4a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "abd4af85",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2741abb3",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ac6cc72e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1dd6799d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "653d31e5",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d4379d90",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "19fb2549",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9fa0c33f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8d2fe741",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d1ac40af",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d40e9d88",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2b20129c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "420bde6f",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6b82be7b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1b388504",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "47d8742c",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "87786d7c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9682c061",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1df7f23a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "17860a32",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9ba1af85",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5aaccac2",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6a9db846",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "443c3a65",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0c5561fd",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b28e0e89",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7d2e8339",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fc83e9b8",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "31284412",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "23bad289",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c6bdf645",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6ae0a38a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "00d236b6",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7ad29ff9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "28fc4837",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "74627d34",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f990d67a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "13963ab8",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "68306b0f",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a5ba6afb",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1c8cc6c9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "63c6c317",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4f54ba91",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "39aca64b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d7127b72",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "511151d8",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1a696f46",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0999b6bc",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "117d19db",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d671cb68",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0a2ee75b",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "19f592d7",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dff57396",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f050a039",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a723c40b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f55b1d3a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a4bb7b67",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "03e4a5cd",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cdc1a735",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a463c9ed",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6557d450",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ca7ca39e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "614c555a",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7e0f3187",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d59df313",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c64bcb23",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6f498d45",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9968f297",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a5325e40",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9b3d77d3",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bcf86824",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "64ec6ea0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ab2e9ada",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "460b18b0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e9f4b569",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a438de9d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9939ce9a",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "18fac9b7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "153104b2",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e31650d5",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4511743d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "716f30c0",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "63429baf",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "53a2a1e3",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "acffee6e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4e0e55e1",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dcdd52ed",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4c62ac9c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6564f782",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "30311500",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "947e1952",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6553c848",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "112c4cef",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a4cb3089",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7b796c18",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0567bbbc",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cd257851",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fc54435b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7807e711",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d381bacf",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d949a5ab",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "277f4811",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9371a02f",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6e04a32f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fb625173",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3cfe26e9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "06b40bce",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6f238843",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ec9a0391",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d25829b9",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "20eb4c57",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0476947d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4be32a79",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f9c9486c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "52ba6b0d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9df47303",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ad00c934",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2455f223",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "71c62276",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0787e8d4",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "55d688c2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7a9df158",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "eab57ec9",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7bed0637",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "368cb3e2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "64998510",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "59856d1e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5a4faa03",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bd8452c4",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "09aa8dc6",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4c9197dd",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8817bc37",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f6df9645",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e71d8c87",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cfbec7fa",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6ebfcfb3",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "eac861cc",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f3eb8b39",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d3e47b6e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4fc741bd",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dfda3059",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "534a42e1",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "39e93bc8",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5353979a",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ff97b158",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8e54ebba",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "68abbf8a",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "acb794f8",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c62cf728",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7fd38df2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5923dad5",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "48ad21f0",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b523bf29",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "422b8c6f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b4d67855",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "62eba693",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2d884b45",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bfc25f22",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "64d26f85",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "891f6ae0",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "56c9b994",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a684e0d6",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "98e2dad9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b6643b13",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c1815670",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e5254045",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ab57f1f3",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6e90f831",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8a61f107",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "83a23027",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3473a142",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "960977b2",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d2d3fbaa",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "092cf9cf",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b60d5cc7",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "88b0836c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "95badf7d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "af968bdc",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f9a95714",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a92b1407",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "635a0b64",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "39939ff1",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e2d41f21",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "378c5d40",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "24186aaf",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a6a764c8",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "63bc84b5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e26318c3",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6bae576d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9aa9636e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "80c8cc81",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "eea55c82",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fff38b90",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d5401b12",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4060cf2e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "26806af8",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fd4353be",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4276d7ba",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "491026ff",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d82fb26e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "73e663ea",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5db0c2ee",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8d436426",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6546d4ca",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b4fb8de0",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8cbe908f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e2d96778",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4698f004",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dbedbbb7",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f60920c4",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "11208662",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "adb8d586",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "19a62434",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "53fff1b9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9d331a2d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "79adc179",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "eb1a7158",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e5970a95",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b20711b7",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7728fa62",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b098fa95",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a4b6c599",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "99070943",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a25fa714",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "704b39c2",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b8d7249f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e6c62576",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d5760c67",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "60e7c377",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2cfa2ab2",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e53ee06d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "373707d1",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "695190e3",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f6b4e2da",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e54bd689",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e7014ed2",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "62bd1428",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e27161f7",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0b88a883",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "37b634c1",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3d753797",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "16a208f8",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ad708f16",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "85c2ed25",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e14bcc76",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "070a4b1e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "22196514",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "cd3b9205",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1c519449",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8393430e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b1a6c488",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e8a5043e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "db3c5f46",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f660f960",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "25ccb5c2",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1d84bccc",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1fc53abe",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a84453ac",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e789d3f9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5f19f192",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b7652d83",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "538d6fe9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d2558f4f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d598f6bc",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c4c3e5ee",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "30e99031",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dab00f5d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3a5c4f7f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7cd593d3",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f0054656",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bbfe4b42",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f6ab5aa9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ae37202f",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "122c25ea",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "20e3b072",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a7c000fc",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ef51571d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "78c9a367",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3d9e4c10",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1ab431fc",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f3a89156",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b571414f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e190a58d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "300ae875",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bd49cde7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e552fcb0",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "97b08ea4",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b5d08c8f",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "99a238aa",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "978d0852",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "240bab65",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d5a9d4f6",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ebc84273",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ee40c8a7",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "28090b47",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dd26a3ac",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f50ab91c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4eb73aaa",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8148d409",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "01978bb3",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4c479cc4",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fe4aa196",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dc05e14f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "88e5fa94",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6f5b86a9",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4e0dd394",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fc67a945",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c02c5421",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0c2f0711",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "72b241fd",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d8ab6277",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bd8622bb",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7c261a4d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3cf3eb28",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a7bb4899",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1e2839ee",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3219dd46",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "56e9ace4",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f4451bbd",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "b6e0318c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "056a3658",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7990922b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "05fd504f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2e184a18",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f42357ec",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "26c9fba9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "999d86e5",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "25e43367",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6db11186",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ad928f7e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8c59db85",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6a7f4a15",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6d9dfd1f",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "94dee1ba",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1db18b93",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a5126031",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0722451a",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3f5202e1",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3c9ed293",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9c958442",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "69078399",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "00f99dc1",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "060f043e",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "589a5e85",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "f76c00b0",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "09b09172",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e1ae4343",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "885c126b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ac3415bd",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "9cd19b00",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "60ab9c24",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bd0d30a4",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d873c35b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "857de482",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a7db5c9e",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "89b8791f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "371175f9",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "faf6cd67",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "273a87a7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "915e3a88",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "c88779e8",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7ebdddde",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e9e6aad7",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8a6f8624",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "3a15a106",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "53b0423d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "778eac17",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "eca83d1d",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ed8c0796",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2db8087d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "fa68f953",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d0aca4e9",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "04372050",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "5385332f",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7a10a63b",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "ddf51fd2",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7eaa0b84",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "8c57cdb2",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "18493d65",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "36205878",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "06c859be",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "e33e082c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "dc8a824b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "28094b80",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "1e7d7df5",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "60a584f7",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "434202d1",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "d8814f10",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "0c97080c",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "7cd51b80",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2c0f0aff",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "6192126c",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "bb09fdcb",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "76de498b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "51ce7c96",
+      "wall": "#cdb9a2",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "db5bbc9b",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "968e5b5e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2cdc0009",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "010ffd92",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "a9ae021e",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "52152f1d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4144027d",
+      "wall": "#d8c7b1",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2244e24d",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "407d3857",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "4bba81c7",
+      "wall": "#d3c1ab",
+      "crown": "flat",
+      "source": "SILICON-060"
+    },
+    {
+      "id": "2a383616",
+      "name": "Nova Tower",
+      "floors": 12,
+      "height": 46,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#e6e7e8",
+      "trim": "#c9c4b8",
+      "glass": "blue",
+      "crown": "flat",
+      "sign": "NOVA TOWER",
+      "source": "bayut.com building guide, photos of the front and of a corner: pale metal panels, blue panes in a square grid, 11 storeys over the ground floor"
+    },
+    {
+      "id": "2c204609",
+      "name": "Le Presidium 1",
+      "floors": 12,
+      "height": 43,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#cdb48c",
+      "trim": "#dcd0b4",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com building guide: ground floor and 11 storeys, sand-coloured stone, glass balconies between solid corners"
+    },
+    {
+      "id": "89eb8076",
+      "name": "Le Presidium 2",
+      "floors": 12,
+      "height": 43,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#cdb48c",
+      "trim": "#dcd0b4",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "bayut.com building guide: twin of Le Presidium 1"
+    },
+    {
+      "id": "86552a64",
+      "name": "A.S.B. Tower",
+      "floors": 12,
+      "height": 46,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#b9714d",
+      "trim": "#8a4b32",
+      "glass": "black",
+      "crown": "slope",
+      "sign": "A.S.B. TOWER",
+      "source": "bayut.com building guide: terracotta panels, rows of small dark windows, balconies on the curved front, wall rising above the roof"
+    },
+    {
+      "id": "f202a43b",
+      "name": "Al Hathboor",
+      "floors": 12,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6dcc8",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "flat",
+      "source": "typical block of the district after SILICON-011, -020, -056 and -059; mapped number of floors; height from SILICON-036, taken from its roof",
+      "height": 45
+    }
+  ]
+}

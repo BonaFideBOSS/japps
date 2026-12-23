@@ -22,8 +22,20 @@ const { buildTile, fitout, occupied, PLOT, tileGround } = await import(
 const { buildStreet } = await import(
   "../src/features/games/dubai-drive/street.ts"
 );
-const { DECK, decks, deckHeight, GATE, GATES, LANE, onDeck, PIT_DEPTH, WAY } =
-  await import("../src/features/games/dubai-drive/decks.ts");
+const {
+  DECK,
+  decks,
+  deckHeight,
+  GATE,
+  gatesAt,
+  hallAt,
+  LANE,
+  laneAt,
+  onDeck,
+  PIT_DEPTH,
+  takenByDeck,
+  WAY,
+} = await import("../src/features/games/dubai-drive/decks.ts");
 const { deckBays, streetBays } = await import(
   "../src/features/games/dubai-drive/parking.ts"
 );
@@ -598,18 +610,139 @@ test("lanes at street level run beside every ramp into the storey below", () => 
     const [c, s] = [Math.cos(d.turn), Math.sin(d.turn)];
     const at = (u, v) =>
       deckHeight(decks, d.x + u * c + v * s, d.z - u * s + v * c, () => 2);
-    const middle = (WAY + d.half) / 2;
     for (const side of [-1, 1]) {
-      assert.equal(at(side * middle, LANE + 1), 2, `${d.name}: lane is level`);
-      assert.equal(at(side * middle, d.foot - 1), 2);
-      assert.equal(at(side * middle, LANE - 1), 2 + DECK, `${d.name}: deck`);
+      const middle = laneAt(d, side);
+      assert.equal(at(middle, LANE + 1), 2, `${d.name}: lane is level`);
+      assert.equal(at(middle, d.foot - 1), 2);
+      assert.equal(at(middle, LANE - 1), 2 + DECK, `${d.name}: deck`);
+      const wide = hallAt(d, side) - WAY;
+      assert.ok(wide > 5.5 && wide < 8, `${d.name}: lane of ${wide} m`);
     }
-    assert.ok(d.half - WAY > 5.5, `${d.name}: lane is too narrow`);
     // Cars turn from the lane into the hall between the parked ones.
     for (const { x, z } of deckBays(d, true))
-      if (Math.abs(x) < d.half + 5)
-        assert.ok(GATES.every((gate) => Math.abs(z - gate) > GATE + 1.2));
+      if (Math.abs(x) < hallAt(d, x) + 5)
+        assert.ok(
+          gatesAt(d, x).every((gate) => Math.abs(z - gate) > GATE + 1.2),
+        );
   }
+});
+
+test("the parking halls stand right beside the lanes, on both sides", () => {
+  for (const d of decks)
+    for (const side of [-1, 1]) {
+      const wall = side * hallAt(d, side);
+      const hall = d.halls.find((q) => (q[0] + q[2]) * side > 0);
+      assert.equal(side > 0 ? hall[0] : hall[2], wall, `${d.name}: a gap`);
+      // The side of the hall is one straight wall from the deck to its front.
+      let front = 0;
+      for (let i = 0; i < d.edge.length; i += 2) {
+        const j = (i + 2) % d.edge.length;
+        if (Math.abs(d.edge[i] - wall) < 0.15)
+          if (Math.abs(d.edge[j] - wall) < 0.15)
+            front = Math.max(front, d.edge[i + 1], d.edge[j + 1]);
+      }
+      const last = Math.max(...gatesAt(d, side)) + GATE;
+      assert.ok(front > last + 0.6, `${d.name}: no wall beyond the last gate`);
+      assert.ok(hall[3] - front < 4, `${d.name}: wall ends at ${front}`);
+      for (let v = LANE; v < front - 0.3; v += 1) {
+        assert.ok(onDeck(d, wall + side * 0.3, v), `${d.name}: pocket at ${v}`);
+        assert.ok(!onDeck(d, wall - side * 0.3, v), `${d.name}: hall in lane`);
+      }
+    }
+});
+
+/** Walks over the lines of a packed array: number and both ends of each step. */
+function* steps(xy, counts) {
+  let at = 0;
+  for (let k = 0; k < counts.length; k++) {
+    for (let i = at + 1; i < at + counts[k]; i++)
+      yield [k, xy[i * 2 - 2], xy[i * 2 - 1], xy[i * 2], xy[i * 2 + 1]];
+    at += counts[k];
+  }
+}
+
+/** The tiles around a deck, each with a function into the deck's own axes. */
+function around(d) {
+  const [c, s] = [Math.cos(d.turn), Math.sin(d.turn)];
+  const names = [-90, 90].flatMap((a) =>
+    [-90, 90].map(
+      (b) =>
+        `${Math.floor((d.x + a) / grid.TILE)}_${Math.floor((d.z + b) / grid.TILE)}`,
+    ),
+  );
+  return [...new Set(names)].map((name) => {
+    const [i, j] = name.split("_").map(Number);
+    const own = (x, z) => {
+      const ex = x + (i + 0.5) * grid.TILE - d.x;
+      const ez = z + (j + 0.5) * grid.TILE - d.z;
+      return [ex * c - ez * s, ex * s + ez * c];
+    };
+    return [name, own];
+  });
+}
+
+test("every ramp and lane of the decks runs on into a painted street", () => {
+  for (const d of decks) {
+    const lanes = [laneAt(d, -1), -3, 3, laneAt(d, 1)];
+    const paved = lanes.map(() => false);
+    const v = d.end + 0.7;
+    for (const [name, own] of around(d)) {
+      const { r_xy, r_n, r_a } = unpack(file(`tiles/${name}.bin`)).arrays;
+      const roads = decodeLines(r_xy, r_n, 0.1);
+      for (const [k, ax, az, bx, bz] of steps(roads, r_n)) {
+        if (r_a[k * 6] > 8) continue;
+        const [[u0, v0], [u1, v1]] = [own(ax, az), own(bx, bz)];
+        const [du, dv] = [u1 - u0, v1 - v0];
+        lanes.forEach((u, n) => {
+          const t = ((u - u0) * du + (v - v0) * dv) / (du * du + dv * dv || 1);
+          const at = Math.max(0, Math.min(1, t));
+          const off = Math.hypot(u - u0 - du * at, v - v0 - dv * at);
+          if (off < r_a[k * 6 + 2] / 16 + 0.1) paved[n] = true;
+        });
+      }
+      // No kerb runs across them, and no barrier of the map bars the way.
+      const { k_xy, k_n, p_k, p_xz } = unpack(
+        file(`street/${name}.bin`),
+      ).arrays;
+      const kerbs = decodeLines(k_xy, k_n, 0.04);
+      for (const [, ax, az, bx, bz] of steps(kerbs, k_n)) {
+        const [[u0, v0], [u1, v1]] = [own(ax, az), own(bx, bz)];
+        for (const lane of lanes) {
+          if (u0 > lane === u1 > lane) continue;
+          const z = v0 + ((v1 - v0) * (lane - u0)) / (u1 - u0);
+          assert.ok(
+            z < LANE - 5 || z > d.end + 1,
+            `${d.name}: a kerb across the lane at ${lane}, ${z}`,
+          );
+        }
+      }
+      p_k.forEach((k, n) => {
+        if (k !== 34 && k !== 35) return;
+        const [u, z] = own(p_xz[n * 2] / 25, p_xz[n * 2 + 1] / 25);
+        assert.ok(
+          Math.abs(u) > 16 || z < 0 || z > d.end + 12,
+          `${d.name}: a second barrier at ${u}, ${z}`,
+        );
+      });
+    }
+    assert.ok(
+      paved.every(Boolean),
+      `${d.name}: lanes that end at a kerb: ${paved}`,
+    );
+  }
+});
+
+test("no building of the map stands in the lanes or halls of a deck", () => {
+  for (const d of decks)
+    for (const [name, own] of around(d)) {
+      const { b_xy, b_n } = unpack(file(`tiles/${name}.bin`)).arrays;
+      for (const [, ax, az] of steps(decodeLines(b_xy, b_n, 0.1), b_n)) {
+        const [u, v] = own(ax, az);
+        const lane = Math.abs(u) < hallAt(d, u) && v > 28 && v < d.end;
+        assert.ok(!lane, `${d.name}: a building in the way at ${u}, ${v}`);
+        if (v > 34) assert.ok(!onDeck(d, u, v), `${d.name}: ${u}, ${v}`);
+      }
+    }
 });
 
 test("no street or planting is left beneath a raised deck", () => {
@@ -749,6 +882,8 @@ test("no plant or post placed by rule stands on a raised deck", () => {
       for (let k = 0; k < list.length; k += 5) {
         const [x, z] = [list[k], list[k + 2]];
         assert.ok(Math.abs(ground(x, z) - ground.bare(x, z)) < 0.05);
+        const [wx, wz] = [x + ground.origin[0], z + ground.origin[1]];
+        assert.ok(!takenByDeck(decks, wx, wz), `in a lane at ${wx}, ${wz}`);
         count++;
       }
     assert.ok(count > 1000, `${count} plants in ${i}_${j}`);

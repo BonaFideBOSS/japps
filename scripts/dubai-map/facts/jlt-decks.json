@@ -1,0 +1,59 @@
+{
+  "area": "Jumeirah Lakes Towers: outlines on the raised decks that are no buildings",
+  "buildings": [
+    {
+      "id": "451f82eb",
+      "name": "Roof on the deck of Cluster K",
+      "remove": true,
+      "source": "on the raised deck of Cluster K: found by a machine in pictures from above, without name, height or tenant; it covers a row of parking bays, where the user's video of Cluster M and gulfnews.com show roofs over the cars"
+    },
+    {
+      "id": "4b09aaed",
+      "name": "Roof on the deck of Cluster L",
+      "remove": true,
+      "source": "on the raised deck of Cluster L: found by a machine in pictures from above, without name, height or tenant; it covers a row of parking bays, where the user's video of Cluster M and gulfnews.com show roofs over the cars"
+    },
+    {
+      "id": "86aae9ad",
+      "name": "Roof on the deck of Cluster R",
+      "remove": true,
+      "source": "on the raised deck of Cluster R: found by a machine in pictures from above; KartaView 1155198 (2018) looks along the ramp past this spot and shows nothing above the parapet"
+    },
+    {
+      "id": "97e2635a",
+      "name": "Roof on the deck of Cluster P",
+      "remove": true,
+      "source": "on the raised deck of Cluster P: found by a machine in pictures from above, without name, height or tenant; it covers a row of parking bays, where the user's video of Cluster M and gulfnews.com show roofs over the cars"
+    },
+    {
+      "id": "12a686a5",
+      "name": "Roof on the deck of Cluster P",
+      "remove": true,
+      "source": "as 97e2635a; it covers the last row of bays, right behind a mapped lane of the deck"
+    },
+    {
+      "id": "9541e0ae",
+      "name": "Roof on the deck of Cluster Q",
+      "remove": true,
+      "source": "on the raised deck of Cluster Q: found by a machine in pictures from above, without name, height or tenant; it covers a row of parking bays, where the user's video of Cluster M and gulfnews.com show roofs over the cars"
+    },
+    {
+      "id": "6eee7b49",
+      "name": "Roof on the deck of Cluster E",
+      "remove": true,
+      "source": "on the raised deck of Cluster E: found by a machine in pictures from above, without name, height or tenant; it covers a row of parking bays, where the user's video of Cluster M and gulfnews.com show roofs over the cars"
+    },
+    {
+      "id": "6c85298e",
+      "name": "Roof on the deck of Cluster C",
+      "remove": true,
+      "source": "on the raised deck of Cluster C: found by a machine in pictures from above, without name, height or tenant; it covers a row of parking bays, where the user's video of Cluster M and gulfnews.com show roofs over the cars"
+    },
+    {
+      "id": "b98c1edf",
+      "name": "Roof on the deck of Cluster P",
+      "remove": true,
+      "source": "found by a machine on the carriageway of the roundabout of Cluster P"
+    }
+  ]
+}

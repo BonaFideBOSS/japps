@@ -1,7 +1,16 @@
 // Asphalt, car-park bays, red drop-off zones and arrows of a raised deck, drawn
 // from above onto one picture that covers the deck and its ramp.
 import * as THREE from "three";
-import { type Deck, GATES, island, LANE, RAMP, WAY } from "../decks";
+import {
+  type Deck,
+  gatesAt,
+  hallAt,
+  island,
+  LANE,
+  laneAt,
+  RAMP,
+  WAY,
+} from "../decks";
 import { type Bay, deckBays, rearBays } from "../parking";
 import { packed } from "../pictures";
 import { patch } from "../shaders";
@@ -122,10 +131,11 @@ function bays(ctx: Ctx, list: Bay[], red: boolean) {
 
 /** The one-way lane at street level beside the ramp: in on +x, out on -x. */
 function lane(ctx: Ctx, deck: Deck, s: number) {
-  const { half, foot } = deck;
+  const { foot } = deck;
+  const half = hallAt(deck, s);
   const [x0, x1] = [Math.min(s * WAY, s * half), Math.max(s * WAY, s * half)];
   ctx.fillStyle = "#857e73";
-  ctx.fillRect(x0 - 2.6, LANE - 5, x1 - x0 + 5.2, foot - LANE + 10);
+  ctx.fillRect(x0 - 2.6, LANE - 5, x1 - x0 + 5.2, foot - LANE + 5);
   // Old paint and laitance worn away by tyres.
   ctx.save();
   ctx.beginPath();
@@ -151,9 +161,9 @@ function lane(ctx: Ctx, deck: Deck, s: number) {
     ctx.fillRect(s * (WAY + 0.45 + k * 0.55) - 0.2, foot - 3, 0.4, 5.6);
   }
   ctx.restore();
-  const middle = s * (WAY + (half - WAY - 1.6) / 2);
+  const middle = laneAt(deck, s) - s * 0.8;
   const ahead = s > 0 ? 0 : Math.PI;
-  for (const z of [LANE + 5, ...GATES.map((g) => g + 6)])
+  for (const z of [LANE + 5, ...gatesAt(deck, s).map((g) => g + 6)])
     if (z < foot - 6) arrow(ctx, middle, z, ahead);
 }
 
@@ -257,7 +267,7 @@ function draw(canvas: HTMLCanvasElement, deck: Deck, scale: number) {
   ctx.beginPath();
   for (const s of [-1, 1]) {
     ctx.moveTo(s * 6.8, kerb - 0.2);
-    ctx.lineTo(s * (deck.half - 0.8), kerb - 3.5);
+    ctx.lineTo(s * (hallAt(deck, s) - 0.8), kerb - 3.5);
   }
   ctx.stroke();
   for (const [z, s] of [
@@ -270,7 +280,13 @@ function draw(canvas: HTMLCanvasElement, deck: Deck, scale: number) {
   ]) {
     if (z < deck.foot - 3) arrow(ctx, s * 2.95, z, s > 0 ? 0 : Math.PI);
   }
+  // Where the ramp and its lanes come out: worn in from the colour of the street.
+  const apron = ctx.createLinearGradient(0, deck.foot - 6, 0, deck.end);
+  apron.addColorStop(0, "rgba(82,79,76,0)");
+  apron.addColorStop(1, "rgba(82,79,76,1)");
   for (const s of [-1, 1]) lane(ctx, deck, s);
+  ctx.fillStyle = apron;
+  ctx.fillRect(-20, deck.foot - 6, 40, deck.end - deck.foot + 7);
   // Car parks over the two halls: pale worn concrete between the red spaces.
   for (const [x0, , x1, z1] of deck.halls) {
     ctx.fillStyle = "rgba(176,168,153,.62)";
@@ -281,15 +297,16 @@ function draw(canvas: HTMLCanvasElement, deck: Deck, scale: number) {
   bays(ctx, rear, false);
   for (const box of deck.halls) {
     const s = Math.sign(box[0] + box[2]);
-    const inner = Math.max(Math.min(Math.abs(box[0]), Math.abs(box[2])), 14);
+    const inner = hallAt(deck, s);
     const outer = Math.max(Math.abs(box[0]), Math.abs(box[2]));
+    const aisle = deck.aisles[s < 0 ? 0 : 1];
     for (const [u, turn] of [
       [inner + 14, (s * Math.PI) / 2],
       [outer - 14, (s * Math.PI) / 2],
     ])
       arrow(ctx, s * u, 30, turn);
-    arrow(ctx, s * (inner + 9), 41, Math.PI, 0);
-    arrow(ctx, s * (inner + 9), 57, Math.PI, 0);
+    arrow(ctx, s * aisle, 41, Math.PI, 0);
+    arrow(ctx, s * aisle, 57, Math.PI, 0);
     // Crossing at the way in, white and yellow.
     for (let i = 0; i < 9; i++) {
       ctx.fillStyle = i % 2 ? YELLOW : WHITE;

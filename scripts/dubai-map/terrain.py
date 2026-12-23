@@ -66,6 +66,8 @@ for r, q in zip(wrow, wg):
         ground[wet] = np.percentile(ground[wet], 50)
 # Sites that are level in reality: height, level within, back to the terrain at (metres from the middle).
 for s in sites.SITES:
+    if not s["level"]:
+        continue
     h, near, far = s["level"]
     d = np.hypot(X0 + (np.arange(sh25[1]) + 0.5) * 25 - s["origin"][0], (TOP - (np.arange(sh25[0]) + 0.5) * 25 + s["origin"][1])[:, None])
     t = np.clip((d - near) / (far - near), 0, 1)

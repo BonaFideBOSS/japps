@@ -152,3 +152,87 @@ test("Sheikh Zayed Road beside JLT has its mapped lanes", () => {
     assert.equal(best[1].lanes.trust, 3, name);
   }
 });
+
+/** Tile that holds a place, near enough for places well inside of it. */
+const tileOf = (lat, lon) => {
+  const [x, z] = world(lat, lon);
+  return [Math.floor((x - map.x0) / TILE), Math.floor((z - map.z0) / TILE)];
+};
+
+/** Heights of both roads wherever two streets cross at different levels. */
+function* passes(roads) {
+  const pieces = [];
+  const grid = new Map();
+  const cell = 60;
+  for (const { line, kind } of roads) {
+    if (kind > 6) continue;
+    for (let k = 1; k < line.length; k++) {
+      const [a, b] = [line[k - 1], line[k]];
+      const id = pieces.push([a, b]) - 1;
+      const steps = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 30) + 1;
+      const seen = new Set();
+      for (let s = 0; s <= steps; s++) {
+        const x = Math.floor((a[0] + ((b[0] - a[0]) * s) / steps) / cell);
+        const z = Math.floor((a[1] + ((b[1] - a[1]) * s) / steps) / cell);
+        for (const key of [`${x},${z}`, `${x + 1},${z}`, `${x},${z + 1}`])
+          if (!seen.has(key)) {
+            seen.add(key);
+            const list = grid.get(key) ?? [];
+            for (const other of list) {
+              const hit = cross(pieces[other], [a, b]);
+              if (hit) yield hit;
+            }
+            list.push(id);
+            grid.set(key, list);
+          }
+      }
+    }
+  }
+}
+
+function cross([a, b], [c, d]) {
+  const [ux, uz, vx, vz] = [b[0] - a[0], b[1] - a[1], d[0] - c[0], d[1] - c[1]];
+  const area = ux * vz - uz * vx;
+  // Ramps that leave a road at a narrow angle are no crossings.
+  if (Math.abs(area) <= 0.42 * Math.hypot(ux, uz) * Math.hypot(vx, vz)) return;
+  const s = ((c[0] - a[0]) * vz - (c[1] - a[1]) * vx) / area;
+  const t = ((c[0] - a[0]) * uz - (c[1] - a[1]) * ux) / area;
+  if (s <= 0 || s >= 1 || t <= 0 || t >= 1) return;
+  const [p, q] = [a[2] + (b[2] - a[2]) * s, c[2] + (d[2] - c[2]) * t];
+  return { room: Math.abs(p - q), at: [a[0] + ux * s, a[1] + uz * s] };
+}
+
+test("bridges leave room for the streets below", () => {
+  // Interchanges where decks once cut into the road under them.
+  const places = [
+    [25.1918, 55.293],
+    [25.2122, 55.406],
+    [25.0643, 55.1344],
+    [25.0772, 55.2109],
+    [25.2292, 55.2909],
+    [25.0026, 55.4063],
+  ];
+  let found = 0;
+  for (const [lat, lon] of places)
+    for (const { room, at } of passes(carriageways(...tileOf(lat, lon)))) {
+      if (room < 1) continue; // both at the same level: a junction
+      found++;
+      assert.ok(room > 5.3, `${room.toFixed(1)} m at ${at.map(Math.round)}`);
+    }
+  assert.ok(found > 60, `${found} crossings`);
+});
+
+test("garage ramps do not pull streets below ground", () => {
+  // The ring road of Dubai Digital Park, with a dozen garages beside it.
+  const [x, z] = world(25.1194, 55.3772);
+  let length = 0;
+  for (const { line, kind } of carriageways(...tileOf(25.1194, 55.3772))) {
+    if (kind > 6) continue;
+    for (const [px, pz, height] of line)
+      if (Math.hypot(px - x, pz - z) < 260) {
+        length++;
+        assert.ok(height > -0.4, `${height} m at ${px | 0},${pz | 0}`);
+      }
+  }
+  assert.ok(length > 20);
+});

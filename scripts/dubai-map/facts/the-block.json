@@ -1,0 +1,215 @@
+{
+  "area": "The Block, park by the canal in Dubai Design District, and Hai d3",
+  "buildings": [
+    {
+      "id": "c29b0555",
+      "name": "Steel frame by the court; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "46a77835",
+      "name": "Climbing stones by the promenade; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "cbf08e81",
+      "name": "Climbing stones by the promenade; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "04e6d82f",
+      "name": "Yellow frame over the timber steps; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "74aeeac4",
+      "name": "Climbing cube by the promenade; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "7c1bb428",
+      "name": "The ravine of stacked quay stones; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "f50f1f3a",
+      "name": "Open steel hall; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "fa82de23",
+      "name": "Stones by the entrance; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "6ec24cfc",
+      "name": "Stones by the entrance; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "c3cd549c",
+      "name": "Stones by the entrance; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "de8a7706",
+      "name": "Stones by the entrance; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "c10e179b",
+      "name": "Stones by the entrance; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "28cd73b0",
+      "name": "Entrance and showers; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "c93d0bfa",
+      "name": "Stones round the gym and the beach; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "7d9ec584",
+      "name": "Wall by the entrance; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "63bac609",
+      "name": "Stones by the entrance; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "f500228f",
+      "name": "Kiosk on the promenade; modelled in landmarks/the-block.ts",
+      "remove": true,
+      "source": "photos D3-015, D3-030, D3-031 and the park's own pictures"
+    },
+    {
+      "id": "e029ccd2",
+      "name": "Container house of Hai d3; modelled in landmarks/the-block-hai.ts",
+      "remove": true,
+      "source": "photos D3-016 to D3-053, outline of 2022"
+    },
+    {
+      "id": "c215f4ad",
+      "name": "Container house of Hai d3; modelled in landmarks/the-block-hai.ts",
+      "remove": true,
+      "source": "photos D3-016 to D3-053, outline of 2022"
+    },
+    {
+      "id": "ec757344",
+      "name": "Container house of Hai d3; modelled in landmarks/the-block-hai.ts",
+      "remove": true,
+      "source": "photos D3-016 to D3-053, outline of 2022"
+    },
+    {
+      "id": "fa709b42",
+      "name": "Container house of Hai d3; modelled in landmarks/the-block-hai.ts",
+      "remove": true,
+      "source": "photos D3-016 to D3-053, outline of 2022"
+    },
+    {
+      "id": "a5dac99f",
+      "name": "Container house of Hai d3; modelled in landmarks/the-block-hai.ts",
+      "remove": true,
+      "source": "photos D3-016 to D3-053, outline of 2022"
+    },
+    {
+      "id": "9a188090",
+      "name": "Container house of Hai d3; modelled in landmarks/the-block-hai.ts",
+      "remove": true,
+      "source": "photos D3-016 to D3-053, outline of 2022"
+    },
+    {
+      "id": "73aec6f8",
+      "name": "Container house of Hai d3; modelled in landmarks/the-block-hai.ts",
+      "remove": true,
+      "source": "photos D3-016 to D3-053, outline of 2022"
+    },
+    {
+      "id": "932e7762",
+      "name": "Container house of Hai d3; modelled in landmarks/the-block-hai.ts",
+      "remove": true,
+      "source": "photos D3-016 to D3-053, outline of 2022"
+    },
+    {
+      "id": "12a66559",
+      "name": "Container house of Hai d3; modelled in landmarks/the-block-hai.ts",
+      "remove": true,
+      "source": "photos D3-016 to D3-053, outline of 2022"
+    },
+    {
+      "id": "acb43485",
+      "name": "Long low row of Hai d3",
+      "floors": 1,
+      "height": 3.4,
+      "wall": "#e4e3dd",
+      "trim": "#2c3034",
+      "source": "photo D3-019 shows single storeys beside the houses; outline of 2022"
+    },
+    {
+      "id": "03336b0b",
+      "name": "Low house of Hai d3",
+      "floors": 1,
+      "height": 3.4,
+      "wall": "#e4e3dd",
+      "trim": "#2c3034",
+      "source": "photo D3-019 shows single storeys beside the houses; outline of 2022"
+    },
+    {
+      "id": "478855e3",
+      "name": "Low house of Hai d3",
+      "floors": 1,
+      "height": 3.4,
+      "wall": "#e4e3dd",
+      "trim": "#2c3034",
+      "source": "photo D3-019 shows single storeys beside the houses; outline of 2022"
+    },
+    {
+      "id": "de3b7e80",
+      "name": "Kiosk of Hai d3",
+      "floors": 1,
+      "height": 3.4,
+      "wall": "#e4e3dd",
+      "trim": "#2c3034",
+      "source": "photo D3-019 shows single storeys beside the houses; outline of 2022"
+    },
+    {
+      "id": "4a6ed9c5",
+      "name": "Gatehouse of Hai d3",
+      "floors": 1,
+      "height": 3.4,
+      "wall": "#e4e3dd",
+      "trim": "#2c3034",
+      "source": "photo D3-019 shows single storeys beside the houses; outline of 2022"
+    },
+    {
+      "id": "45ef32df",
+      "name": "Kiosk of Hai d3",
+      "floors": 1,
+      "height": 3.4,
+      "wall": "#e4e3dd",
+      "trim": "#2c3034",
+      "source": "photo D3-019 shows single storeys beside the houses; outline of 2022"
+    }
+  ]
+}

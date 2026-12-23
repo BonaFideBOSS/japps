@@ -10,8 +10,7 @@ export const RAMP = 28;
 export const WAY = 6.9;
 /** Beside the ramp a lane at street level leads under the deck from here. */
 export const LANE = 33;
-/** Where cars turn from that lane into the storey below, and half as wide. */
-export const GATES = [48, 65];
+/** Half the width of the ways from that lane into the storey below. */
 export const GATE = 3.3;
 /** Half the width of the way down inside the roundabout, and its depth. */
 export const PIT = 4.2;
@@ -27,9 +26,20 @@ export interface Deck {
   turn: number;
   /** Radius of the roundabout's centre line. */
   ring: number;
-  /** Half the gap between the two halls, and the far end of the ramp in it. */
-  half: number;
+  /** How far the halls stand from the middle on the left and on the right. */
+  half: readonly number[];
+  /** Where the ramp meets the street, and where the map's own streets begin. */
   foot: number;
+  end: number;
+  /**
+   * Whether the kerbed strips run on in those streets, from left to right: along
+   * the hall, beside, in and beside the ramp, along the other hall.
+   */
+  runs: readonly boolean[];
+  /** Lanes on the deck beside the ramp, left and right of the middle. */
+  aisles: readonly number[];
+  /** Middles of the ways into the storey below, along the lanes on both sides. */
+  gates: readonly (readonly number[])[];
   /** How the street below rises from the middle: per metre along x, along z, and a rest. */
   rise: readonly number[];
   /** Outline without the ramp: x, z pairs in the deck's own axes. */
@@ -50,6 +60,16 @@ export interface Deck {
 }
 export const decks: readonly Deck[] = deckData;
 
+/** Distance from the middle to the hall on the side of `x`. */
+export const hallAt = ({ half }: Deck, x: number) => half[x < 0 ? 0 : 1];
+
+/** Where cars turn into the storey below on the side of `x`. */
+export const gatesAt = ({ gates }: Deck, x: number) => gates[x < 0 ? 0 : 1];
+
+/** Middle of the lane at street level beside the ramp, on the side of `x`. */
+export const laneAt = (deck: Deck, x: number) =>
+  (Math.sign(x) * (WAY + hallAt(deck, x))) / 2;
+
 /** Height of the street below a deck, from that at the deck's middle. */
 export const streetBelow = ({ rise: [a, b, c] }: Deck, x: number, z: number) =>
   a * x + b * z + c;
@@ -68,6 +88,27 @@ export function onDeck({ edge }: Deck, x: number, z: number) {
       hit = !hit;
   }
   return hit;
+}
+
+/** Whether a deck, its ramp or the lanes beside it take up a place, with `room` around them. */
+export function takenByDeck(
+  list: readonly Deck[],
+  x: number,
+  z: number,
+  room = 0,
+) {
+  return list.some((d) => {
+    const [ex, ez] = [x - d.x, z - d.z];
+    if (Math.abs(ex) > 130 || Math.abs(ez) > 130) return false;
+    const [c, s] = [Math.cos(d.turn), Math.sin(d.turn)];
+    const u = ex * c - ez * s;
+    const v = ex * s + ez * c;
+    if (Math.abs(u) < hallAt(d, u) + room && v > RAMP - 1 && v < d.end + room)
+      return true;
+    return [-room, room].some((a) =>
+      [-room, room].some((b) => onDeck(d, u + a, v + b)),
+    );
+  });
 }
 
 /** Decks that may reach into a square of `size` metres around a point. */
@@ -91,7 +132,7 @@ export function deckHeight(
     const u = ex * c - ez * s;
     const v = ex * s + ez * c;
     const beside = Math.abs(u) > WAY;
-    if (Math.abs(u) < d.half && beside && v > RAMP - 0.5)
+    if (Math.abs(u) < hallAt(d, u) && beside && v > RAMP - 0.5)
       return v < LANE ? level(d.x, d.z) + DECK : level(x, z);
     if (!beside && v > RAMP - 0.5 && v < d.foot) {
       const t = Math.min((d.foot - v) / (d.foot - RAMP), 1);
