@@ -286,7 +286,7 @@ if (kind == 0.) {
   base *= 1. + (h1 - .5) * .26 * near + .16 * (g1.r - .5);
   base *= 1. - .4 * max(stripe(q.x, .025, aa.x), stripe(q.y, .05, aa.y));
   // Slits come in loose groups that follow the panels.
-  float open = step(h2, vGrid.z * 2. * smoothstep(.3, .7, noise4(cell * .11).g));
+  float open = step(h2 + 1e-3, vGrid.z * 2. * smoothstep(.3, .7, noise4(cell * .11).g));
   open *= mix(.45, stripe(f.y - .5, .5, aa.y) * stripe(f.x - .5, .86, aa.x), near);
   base = mix(base, vec3(.018, .026, .034), open);
   gRough = mix(.4, .2, open); gMetal = mix(.55, 0., open);
@@ -330,6 +330,25 @@ if (kind == 0.) {
   gGlow += base * vec3(.2, .18, .15) * smoothstep(0., -.5, R.y) * uDay;
   base *= .06;
   gRough = .2;
+} else if (kind == 15.) {
+  // Loose rock: rough stones of one size heaped up, dark between them.
+  float size = max(vGrid.x, .004) * 12.75;
+  vec2 q = (vWorldP.xz + vWorldP.y * vec2(.55, -.4)) / size, c, f, id, off = vec2(0.);
+  q += (noise4(q * 1.7).rg - .5) * .55 + (noise4(q * 7.).gb - .5) * .12;
+  c = floor(q); f = fract(q); id = c;
+  float near = 1. - smoothstep(.12, .7, max(fwidth(q.x), fwidth(q.y))), d1 = 9., d2 = 9.;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 g = vec2(i, j), r = g + vec2(hash12(c + g + 3.), hash12(c + g + 57.)) - f;
+    float d = max(abs(r.x) + .35 * abs(r.y), abs(r.y) + .2 * abs(r.x));
+    if (d < d1) { d2 = d1; d1 = d; id = c + g; off = r; } else if (d < d2) d2 = d;
+  }
+  float h1 = hash12(id + 11.), h2 = hash12(id * 1.3 + 5.);
+  vec3 lean = vec3(h1 - .5, 0., h2 - .5) * 1.1 - vec3(off.x, 0., off.y) * .9;
+  float gap = smoothstep(0., .1 + .2 * h1, d2 - d1);
+  base = mix(base, tint, step(.6, hash12(id + 29.)) * near + .4 * (1. - near)) * (.8 + .3 * g1.r);
+  base *= mix(.78, (.72 + .5 * h2) * mix(.36, 1., gap) * clamp(1. + dot(lean, uSun) * .8, .45, 1.5), near);
+  base *= .86 + .28 * mix(.5, noise4(vWorldP.xz * 5. + vWorldP.y * 3.).r, near);
+  gRough = .95;
 } else {
   // Leaves: clumps, twigs and the light between them.
   vec2 q = vWorldP.xz + vWorldP.y * vec2(.62, -.41);

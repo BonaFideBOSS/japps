@@ -13,7 +13,7 @@ import zlib
 import numpy as np
 
 import facts
-from common import PROJ, PUBLIC, project
+from common import PROJ, PUBLIC, english, load, project
 
 import shapely
 
@@ -44,6 +44,7 @@ WALLS = {
     "tower": ["dcdddb", "e6e3dc", "cfcac0", "c3c6c7", "b7b3aa", "e9e7e2", "a9a79f", "d8cdb9"],
     "villa": ["ece4d4", "e6d9c1", "f1ece1", "dccbad", "d6c4a4", "efe3cd", "e3d3b8", "f3f0ea"],
     "estate": ["dcc6a2", "e2d0b0", "d3b88f", "e6d9c0", "cfb490", "d9c7ab"],
+    "frond": ["ead9b8", "e8dcc0", "efe0bf", "e3cf9f"],
     "clay": ["c9a878", "d2b58a", "c49f6e", "dabf97"],
     "garden": ["d9b98c", "e2cba5", "cf9f74", "e6d5b4", "c98f6a", "dcc9a0"],
     "shed": ["d6d3cb", "c5c6c2", "ddd8cb", "b9c2c8", "cfc6b4", "e2e0da", "a8b4bc"],
@@ -68,7 +69,10 @@ class Town:
         self.name = [names[k] for k in near]
         self.zone = [zone[k] for k in near]
         p = shapely.points(x, y)
-        for shape, z in ((JBR, "jbr"), (OLD_TOWN, "oldtown")):
+        rows, shapes = load("land_use", ["names", "geometry"])
+        fronds = shapely.union_all([q for r, q in zip(rows, shapes) if re.match(r"Frond [A-P]|Canal Cove", english(r["names"]))])
+        for shape, z in ((JBR, "jbr"), (OLD_TOWN, "oldtown"), (fronds, "frond")):
+            shapely.prepare(shape)
             for k in np.flatnonzero(shapely.contains(shape, p)):
                 self.zone[k] = z
 
@@ -92,6 +96,11 @@ def guess(known, style, h, area, zone, name, key, kind, use):
     walls, glass, trim, crown, podium, look = None, "clear", 0, "flat", 0, "punched"
     if zone == "oldtown" and h < 30 and style in (0, 10):
         look, walls, trim = "arabic", "clay", 13
+    elif zone == "frond" and style == 0:  # cream villas under tiled hips, one in seven modern and white
+        if rs[0] < 0.85:
+            look, walls, trim, crown = "arabic", "frond", 14, "pyramid"
+        else:
+            look, walls, trim, glass = "ribbon", "villa", 1, "black" if rs[1] < 0.5 else "green"
     elif style == 0:  # villas
         look = "arabic" if rs[0] < (.45 if zone == "estate" else .22) else "punched"
         walls = "estate" if zone == "estate" else "villa"

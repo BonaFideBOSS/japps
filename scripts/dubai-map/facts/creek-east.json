@@ -127,7 +127,8 @@
       "wall": "#e9e4da",
       "look": "balcony_bands",
       "glass": "blue",
-      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge; height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12",
+      "height": 170.0
     },
     {
       "id": "f4d67817",
@@ -165,10 +166,10 @@
       "id": "2e77514d",
       "name": "D1 Tower",
       "floors": 80,
-      "height": 284,
+      "height": 278.0,
       "wall": "#eceeee",
       "glass": "blue",
-      "source": "80 floors, 284 m; colours and facade from general knowledge"
+      "source": "80 floors, 284 m; colours and facade from general knowledge; height published: https://www.skyscrapercenter.com/company/9706, read 2026-12"
     },
     {
       "id": "ddec4223",

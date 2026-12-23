@@ -1124,27 +1124,33 @@
       "name": "Park Point, Dubai Hills",
       "style": "apartment",
       "wall": "#e8e6e1",
-      "trim": "#8f9296",
+      "trim": "#b98a55",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "grid",
+      "glass": "black",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-point; white frames with terracotta panels"
     },
     {
       "id": "31f95c06",
       "name": "Park Point, Dubai Hills",
       "style": "apartment",
       "wall": "#e8e6e1",
-      "trim": "#8f9296",
+      "trim": "#b98a55",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "grid",
+      "glass": "black",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-point; white frames with terracotta panels"
     },
     {
       "id": "fc2a5b77",
       "name": "Park Point, Dubai Hills",
       "style": "apartment",
       "wall": "#e8e6e1",
-      "trim": "#8f9296",
+      "trim": "#b98a55",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "grid",
+      "glass": "black",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-point; white frames with terracotta panels"
     },
     {
       "id": "060aa816",
@@ -1160,9 +1166,11 @@
       "name": "Park Point, Dubai Hills",
       "style": "apartment",
       "wall": "#e8e6e1",
-      "trim": "#8f9296",
+      "trim": "#b98a55",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "grid",
+      "glass": "black",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-point; white frames with terracotta panels"
     },
     {
       "id": "a61f9315",
@@ -1195,10 +1203,12 @@
       "id": "26b1aea3",
       "name": "Park Heights Offices, Dubai Hills",
       "style": "glass",
-      "wall": "#d9d9d6",
+      "wall": "#4e545b",
       "trim": "#4b4e52",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "fins",
+      "glass": "blue",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-heights; dark metal frames over a two-storey stone base"
     },
     {
       "id": "bf68ef95",
@@ -1222,28 +1232,34 @@
       "id": "0df7d034",
       "name": "Park Heights, Dubai Hills",
       "style": "apartment",
-      "wall": "#e8e6e1",
-      "trim": "#8f9296",
-      "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "wall": "#d8ceb9",
+      "trim": "#c9c4b8",
+      "crown": "frame",
+      "look": "balcony_corners",
+      "glass": "black",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-heights; warm stone, not white"
     },
     {
       "id": "2663c7c4",
       "name": "Park Heights Offices, Dubai Hills",
       "style": "glass",
-      "wall": "#d9d9d6",
+      "wall": "#4e545b",
       "trim": "#4b4e52",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "fins",
+      "glass": "blue",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-heights; dark metal frames over a two-storey stone base"
     },
     {
       "id": "5141359e",
       "name": "Park Heights 2 Tower 1",
       "style": "apartment",
-      "wall": "#e8e6e1",
-      "trim": "#8f9296",
-      "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "wall": "#d8ceb9",
+      "trim": "#c9c4b8",
+      "crown": "frame",
+      "look": "balcony_corners",
+      "glass": "black",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-heights-2-tower-1; warm stone, not white"
     },
     {
       "id": "47412f3d",
@@ -1285,28 +1301,34 @@
       "id": "70bce662",
       "name": "Park Ridge, Dubai Hills",
       "style": "apartment",
-      "wall": "#e9e7e2",
+      "wall": "#e4e4e0",
       "trim": "#4b4e52",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "grid",
+      "glass": "blue",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-ridge"
     },
     {
       "id": "17340eff",
       "name": "Park Heights, Dubai Hills",
       "style": "apartment",
-      "wall": "#e8e6e1",
-      "trim": "#8f9296",
-      "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "wall": "#d8ceb9",
+      "trim": "#c9c4b8",
+      "crown": "frame",
+      "look": "balcony_corners",
+      "glass": "black",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-heights; warm stone, not white"
     },
     {
       "id": "fb110790",
       "name": "Collective 2, Dubai Hills",
       "style": "apartment",
-      "wall": "#e9e7e2",
-      "trim": "#4b4e52",
+      "wall": "#d9d8d2",
+      "trim": "#a7b3bb",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "grid",
+      "glass": "blue",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/collective-20-at-dubai-hills-estate"
     },
     {
       "id": "c26b3863",
@@ -1330,19 +1352,23 @@
       "id": "46b51056",
       "name": "Park Ridge, Dubai Hills",
       "style": "apartment",
-      "wall": "#e9e7e2",
+      "wall": "#e4e4e0",
       "trim": "#4b4e52",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "grid",
+      "glass": "blue",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-ridge"
     },
     {
       "id": "d3faeb0d",
       "name": "Park Ridge, Dubai Hills",
       "style": "apartment",
-      "wall": "#e9e7e2",
+      "wall": "#e4e4e0",
       "trim": "#4b4e52",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "grid",
+      "glass": "blue",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-ridge"
     },
     {
       "id": "b572db7b",
@@ -1366,10 +1392,12 @@
       "id": "437d1fcc",
       "name": "Park Ridge, Dubai Hills",
       "style": "apartment",
-      "wall": "#e9e7e2",
+      "wall": "#e4e4e0",
       "trim": "#4b4e52",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "grid",
+      "glass": "blue",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/park-ridge"
     },
     {
       "id": "6a53cf01",
@@ -1384,19 +1412,23 @@
       "id": "54f833b3",
       "name": "Collective 2, Dubai Hills",
       "style": "apartment",
-      "wall": "#e9e7e2",
-      "trim": "#4b4e52",
+      "wall": "#d9d8d2",
+      "trim": "#a7b3bb",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "grid",
+      "glass": "blue",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/collective-20-at-dubai-hills-estate"
     },
     {
       "id": "5809c51a",
       "name": "Golf Ville, Dubai Hills",
       "style": "apartment",
-      "wall": "#e9e7e2",
-      "trim": "#8f9296",
+      "wall": "#ddd8cc",
+      "trim": "#4b4e52",
       "crown": "flat",
-      "source": "Emaar's light Dubai Hills palette, from memory; floors as mapped"
+      "look": "balcony_stacks",
+      "glass": "black",
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/golfville"
     },
     {
       "id": "a0220ed9",
@@ -1461,7 +1493,8 @@
       "wall": "#f0efeb",
       "look": "balcony_bands",
       "glass": "blue",
-      "source": "white curved decks shaped like a superyacht; floors as mapped"
+      "source": "white curved decks shaped like a superyacht; floors as mapped; height published: https://www.skyscrapercenter.com/company/9706, read 2026-12",
+      "height": 77.0
     },
     {
       "id": "2779745f",
@@ -1469,7 +1502,8 @@
       "wall": "#f0efeb",
       "look": "balcony_bands",
       "glass": "blue",
-      "source": "white curved decks shaped like a superyacht; floors as mapped"
+      "source": "white curved decks shaped like a superyacht; floors as mapped; height published: https://www.skyscrapercenter.com/company/9706, read 2026-12",
+      "height": 49.0
     },
     {
       "id": "132d9f11",

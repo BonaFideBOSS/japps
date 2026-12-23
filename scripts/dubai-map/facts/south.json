@@ -620,9 +620,11 @@
       "style": "glass",
       "look": "curtain",
       "wall": "#d8d5cd",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "flat",
-      "source": "photo memory of the building; storeys as mapped"
+      "trim": "#dcd0b4",
+      "podium": 4,
+      "source": "storeys as mapped; photographs on propsearch.ae/dubai/the-galleries-1, bayut.com/buildings/the-galleries-1, cushwake.ae/en/guides/towers/the-galleries-1; 14 storeys, propsearch.ae/dubai/the-galleries-1; glass over a base of pale stone bands"
     },
     {
       "id": "1075ba7f",
@@ -630,9 +632,11 @@
       "style": "glass",
       "look": "curtain",
       "wall": "#d8d5cd",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "flat",
-      "source": "photo memory of the building; storeys as mapped"
+      "trim": "#dcd0b4",
+      "podium": 4,
+      "source": "storeys as mapped; photographs on propsearch.ae/dubai/the-galleries-2, bayut.com/buildings/the-galleries-2; 14 storeys, propsearch.ae/dubai/the-galleries-1; glass over a base of pale stone bands"
     },
     {
       "id": "7b0867a7",
@@ -640,9 +644,11 @@
       "style": "glass",
       "look": "curtain",
       "wall": "#d8d5cd",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "flat",
-      "source": "photo memory of the building; storeys as mapped"
+      "trim": "#dcd0b4",
+      "podium": 4,
+      "source": "storeys as mapped; photographs on propsearch.ae/dubai/the-galleries-3, bayut.com/buildings/the-galleries-3; 14 storeys, propsearch.ae/dubai/the-galleries-1; glass over a base of pale stone bands"
     },
     {
       "id": "5f3161ed",
@@ -650,27 +656,33 @@
       "style": "glass",
       "look": "curtain",
       "wall": "#d8d5cd",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "flat",
-      "source": "photo memory of the building; storeys as mapped"
+      "trim": "#dcd0b4",
+      "podium": 4,
+      "source": "storeys as mapped; photographs on propsearch.ae/dubai/the-galleries-4, bayut.com/buildings/the-galleries-4; 14 storeys, propsearch.ae/dubai/the-galleries-1; glass over a base of pale stone bands"
     },
     {
       "id": "3742c47d",
       "name": "JAFZA View 18",
       "style": "glass",
-      "look": "curtain",
-      "wall": "#c5ccd1",
-      "glass": "blue",
-      "source": "photo memory of the building; storeys as mapped"
+      "look": "ribbon",
+      "wall": "#cfd0c9",
+      "glass": "teal",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "storeys as mapped; photographs on propsearch.ae/dubai/jafza-view-18, propsearch.ae/dubai/jafza-view-towers"
     },
     {
       "id": "24447b96",
       "name": "JAFZA View 19",
       "style": "glass",
-      "look": "curtain",
-      "wall": "#c5ccd1",
-      "glass": "blue",
-      "source": "photo memory of the building; storeys as mapped"
+      "look": "ribbon",
+      "wall": "#cfd0c9",
+      "glass": "teal",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "storeys as mapped; photographs on propsearch.ae/dubai/jafza-view-19, propsearch.ae/dubai/jafza-view-towers"
     },
     {
       "id": "2192e5e5",

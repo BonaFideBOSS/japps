@@ -302,14 +302,25 @@ function roofOf(
   }
 }
 
+/** The crown code for a pyramid: on a villa, a roof with four tiled slopes. */
+const HIPPED = 8;
+
 /** Tiled hip roof with eaves for a villa with four corners. */
-function hip(mesh: Mesh, p: number[], y: number, seed: number) {
+function hip(mesh: Mesh, p: number[], y: number, seed: number, pale: boolean) {
   const out = inset(p, -0.55);
-  const tone = [
-    [178, 104, 72],
-    [164, 112, 84],
-    [150, 92, 66],
-  ][seed % 3];
+  const tone = (
+    pale
+      ? [
+          [197, 138, 108],
+          [188, 126, 96],
+          [176, 118, 92],
+        ]
+      : [
+          [178, 104, 72],
+          [164, 112, 84],
+          [150, 92, 66],
+        ]
+  )[seed % 3];
   const color = [...tone, TILES];
   const at = (i: number) => [out[i * 2], out[i * 2 + 1]];
   const len = (i: number, j: number) =>
@@ -432,7 +443,9 @@ export function buildings(
         v.loops[0].length === 8 &&
         area > 60;
       const tiled =
-        rect && hash(seed, 6) < (v.look === Look.arabic ? 0.4 : 0.16);
+        rect &&
+        (s.crown === HIPPED ||
+          hash(seed, 6) < (v.look === Look.arabic ? 0.4 : 0.16));
       const y = low + v.to;
       wallsOf(
         mesh,
@@ -454,7 +467,7 @@ export function buildings(
             seed,
           );
       const under = canopy || (!i && base > 2) ? low + v.from : null;
-      if (tiled) hip(mesh, v.loops[0], y, seed);
+      if (tiled) hip(mesh, v.loops[0], y, seed, s.crown === HIPPED);
       else roofOf(mesh, v.tops, y, turn, v.to, seed, s.roof, under);
       if (i < last || !solid || tiled) return;
       const flat = v.tops[0];

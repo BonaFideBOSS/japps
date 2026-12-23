@@ -253,6 +253,10 @@ for k, r in enumerate(rows):
         h = podium[k]
     use = str(H["use"][k])
     dress = lambda look, st, h: looks.complete(look, known, st, h, H["area"][k], town.zone[k], town.name[k], hash_id(r), use)
+    if town.zone[k] == "frond" and not known:  # tiled roofs need four corners, which nine in ten of these villas have
+        whole = shapely.oriented_envelope(g[k])
+        if shapely.area(g[k]) > 0.75 * shapely.area(whole):
+            g[k] = whole
     ps = part_of.get(r["id"], [])
     st = style_of(r, h, H["area"][k], use)
     if st == 4 and not known.get("height"):  # prayer halls are low, however tall the towers around them
@@ -330,9 +334,10 @@ for extra in facts.ADDED:
     st = STYLE[extra.get("style", "apartment")]
     B.append((extra["outline"], extra.get("base", 0), extra["height"], st, extra.get("wall", PALETTE[st][0]), facts.code(extra, {})))
 log(dict(stat))
-irow, ig = load("infrastructure", ["class", "subtype", "names", "height", "geometry"])
-for r in irow:  # modelled in landmarks/expo-water.ts
-    if english(r["names"]) == "Surreal - Water Feature":
+irow, ig = load("infrastructure", ["id", "class", "subtype", "names", "height", "geometry"])
+# Modelled by hand: the water feature of Expo City, the promenade on the Palm's crescent, the dock at Hatta Dam.
+for r in irow:
+    if english(r["names"]) == "Surreal - Water Feature" or r["id"][:8] in ("669fe06e", "a0a702cd"):
         r["class"] = ""
 icls = np.array([r["class"] or "" for r in irow])
 itype = shapely.get_type_id(ig)
@@ -459,7 +464,7 @@ for r2, g2 in [*aland, (irow, ig)]:
             apoly.append(q)
             akind.append(kd)
         elif r["class"] in ("runway", "taxiway") and y == 1:
-            apoly.append(q.buffer(28 if r["class"] == "runway" else 11, cap_style="flat"))
+            apoly.append(q.buffer(30 if r["class"] == "runway" else 12.5, cap_style="flat"))  # code F, 60 and 25 m
             akind.append(17 if r["class"] == "runway" else 12)
 GROUNDS = [v for f in ("deck_grounds.json", "quays.json", "metro_grounds.json") for v in json.loads((CACHE / f).read_text())]
 for kd, q in GROUNDS:
@@ -539,6 +544,11 @@ for r, q in zip(*aland[1]):
         P[0].append((q.x, q.y))
     elif r["class"] == "tree_row" and q.geom_type == "LineString":
         P[1] += [(c.x, c.y) for c in shapely.line_interpolate_point(q, np.arange(0, q.length, 8))]
+# Palms on both sides of the running track in Al Ittihad Park.
+track = shapely.linestrings(shapely.get_coordinates(next(q for r, q in zip(*load("segment", ["id", "geometry"])) if r["id"][:8] == "4e1f9785")))
+for side in (4.5, -4.5):
+    row_ = shapely.offset_curve(track, side)
+    P[1] += [(c.x, c.y) for c in shapely.line_interpolate_point(row_, np.arange(3, row_.length, 6))]
 mapped_trees = len(P[0]) + len(P[1])
 # Vegetation seen by the satellite, away from lawns, buildings and roads.
 v, u = nature.scatter(ndvi, lambda q: np.where(q > 0.3, np.clip((q - 0.2) * 1.7, 0, 0.7), 0), rng)
@@ -560,6 +570,9 @@ bad[i[dist < R["width"][ok].max(1)[j] / 2 + 1]] = True
 sd = np.load(CACHE / "sdf.npy", mmap_mode="r")
 bad |= sd[((TOP - py) / 5).astype(int), ((px - X0) / 5).astype(int)] > 124
 bad |= ~shapely.contains(emirate, gp)
+# Open ground around the fort at Hatta's roundabout, and the track itself.
+bad |= np.hypot(px - 86850, py - 41748) < 45
+bad |= shapely.dwithin(track, gp, 3.3)
 # No trunk stands in a parking bay or right in front of a car's nose.
 stall = shapely.points(spots[:, 1:3] + np.column_stack([np.sin(spots[:, 4]), -np.cos(spots[:, 4])]) * 2.4)
 stall = shapely.STRtree(stall)

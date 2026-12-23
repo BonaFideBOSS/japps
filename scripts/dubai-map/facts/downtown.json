@@ -25,7 +25,8 @@
       "look": "balcony_stacks",
       "wall": "#e4ddcf",
       "glass": "blue",
-      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+      "source": "Emaar tower; pale stone and blue glass from general knowledge; height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12",
+      "height": 193.3
     },
     {
       "id": "06e10998",
@@ -600,14 +601,14 @@
     {
       "id": "41a74ee7",
       "name": "Downtown Views I",
-      "floors": 59,
-      "height": 248,
+      "floors": 4,
+      "height": 14,
       "style": "apartment",
       "look": "balcony_stacks",
       "wall": "#e6e2d9",
       "glass": "blue",
       "podium": 4,
-      "source": "skyscrapercenter.com (247.9 m, 59 floors); Wikipedia list"
+      "source": "the outline is the podium; the tower of 248 m is a part of another outline (ad6956e1): skyscrapercenter.com"
     },
     {
       "id": "6e6e8167",
@@ -638,9 +639,11 @@
       "name": "Burj Views",
       "style": "apartment",
       "look": "balcony_stacks",
-      "wall": "#d9ccb4",
+      "wall": "#d9c9ad",
       "glass": "blue",
-      "source": "bayut.com (three towers on a shared podium); Emaar tower; pale stone and blue glass from general knowledge"
+      "trim": "#dcd0b4",
+      "crown": "stepped",
+      "source": "bayut.com (three towers on a shared podium); Emaar tower; photographs on bayut.com/buildings/burj-views, famproperties.com/downtown-dubai/burj-views"
     },
     {
       "id": "1beb9c85",

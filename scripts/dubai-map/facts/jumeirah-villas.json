@@ -1,0 +1,455 @@
+{
+  "area": "Madinat Jumeirah and Umm Suqeim",
+  "buildings": [
+    {
+      "id": "f34664f9",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "ba72c291",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "f7c6f72c",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "d5566703",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "51312158",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "6244e906",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "d2eebc93",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "6af0e707",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "8c1d9042",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "c3aa8961",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "b318345c",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "143fbf9f",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "2ab3ae5a",
+      "name": "Jumeirah Al Qasr",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "sand plaster, brown screens and crenellated walls: frames tD56upcohoI-0 and -1, A05FbLnyMqo-2"
+    },
+    {
+      "id": "1b2641a0",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "82a4d723",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "3f258bf5",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "4dd126f1",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "9d59e9e0",
+      "name": "Jumeirah Mina Al Salam",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "sand plaster, brown screens and crenellated walls: frames tD56upcohoI-0 and -1, A05FbLnyMqo-2"
+    },
+    {
+      "id": "530b37ef",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "b9e36ecc",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "0fdff274",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "3b96901c",
+      "name": "Souk Madinat Jumeirah",
+      "style": "commercial",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "sand plaster, brown screens and crenellated walls: frames tD56upcohoI-0 and -1, A05FbLnyMqo-2"
+    },
+    {
+      "id": "cd751b4b",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "0de2f2f5",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "73a858ad",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "cd3aef46",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "c092a9b1",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "ccb0ea5e",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "43de8794",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "7e6afea5",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "b04653eb",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "a8069bbf",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "acc55b5d",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "af6a3e78",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "a7820ab5",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "62e4ea16",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "8af43a65",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "ce27b363",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "2f1dec4f",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "16250c62",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "cceecee5",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "f4a63135",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "7df011e2",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "156b8d95",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    },
+    {
+      "id": "7921db65",
+      "name": "Dar Al Masyaf, Madinat Jumeirah",
+      "style": "villa",
+      "look": "arabic",
+      "wall": "#d6b98e",
+      "trim": "#6d5a48",
+      "crown": "flat",
+      "source": "summer houses along the canals in the same plaster: frames A05FbLnyMqo-0 (cover) and tD56upcohoI-2; name by place"
+    }
+  ]
+}

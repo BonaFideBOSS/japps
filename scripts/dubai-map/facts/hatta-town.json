@@ -1,0 +1,18 @@
+{
+  "area": "Hatta",
+  "buildings": [
+    {
+      "id": "d967860d",
+      "name": "Emirates Coop and shops, Hatta",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d8bd97",
+      "trim": "#dcd0b4",
+      "glass": "green",
+      "crown": "flat",
+      "source": "two storeys of dark green glass between broad sand-coloured piers beside the fort roundabout: frame 8YGGX4cCNIs-0; place found from the bearing in that frame, height by eye"
+    }
+  ]
+}

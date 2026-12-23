@@ -1422,10 +1422,13 @@
       "id": "290414d5",
       "name": "Miraclz",
       "style": "apartment",
-      "wall": "#ecebe7",
+      "wall": "#d5dde4",
       "glass": "blue",
       "look": "balcony_bands",
-      "source": "Danube white bands and blue glass, from memory; floors as mapped"
+      "trim": "#3b6ea5",
+      "crown": "flat",
+      "podium": 3,
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/miraclz-by-danube; black louvred base, blue glass between white bands"
     },
     {
       "id": "51a78549",
@@ -1474,7 +1477,12 @@
       "id": "a20dff7b",
       "name": "Holiday Inn & Suites Dubai Science Park by IHG",
       "sign": "HOLIDAY INN",
-      "source": "name on the building; floors as mapped where known"
+      "look": "punched",
+      "wall": "#c9bba2",
+      "trim": "#8a4b32",
+      "glass": "black",
+      "crown": "flat",
+      "source": "name on the building; floors as mapped where known; photographs on propsearch.ae/dubai/holiday-inn-dubai-science-park"
     },
     {
       "id": "c621ce80",

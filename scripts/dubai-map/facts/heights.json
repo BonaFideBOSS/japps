@@ -1,0 +1,59 @@
+{
+  "area": "Heights checked against published figures",
+  "buildings": [
+    {
+      "id": "1396b0d0",
+      "name": "Vida Creek Beach hotel",
+      "height": 46.0,
+      "source": "height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12"
+    },
+    {
+      "id": "d627e810",
+      "name": "Uniestate Sports Tower",
+      "height": 64.0,
+      "source": "height published: https://skyscrapercenter.com/company/6992, read 2026-12"
+    },
+    {
+      "id": "2ba3f1dd",
+      "name": "Airport building 18250",
+      "height": 10.1,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "05d72a74",
+      "name": "Airport building 1069",
+      "height": 24.4,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "8a988fdc",
+      "name": "Airport building 6657",
+      "height": 18.0,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "37f4e32d",
+      "name": "Airport building 18261",
+      "height": 17.1,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "a7ad1e77",
+      "name": "Airport building 18269/18288",
+      "height": 17.7,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "3ef19d8f",
+      "name": "Airport building 40677 (with aerial)",
+      "height": 18.3,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "908b89c0",
+      "name": "DWC fire station with tower",
+      "height": 21.9,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDW.pdf, read 2026-12"
+    }
+  ]
+}

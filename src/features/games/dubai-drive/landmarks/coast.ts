@@ -19,6 +19,16 @@ import { hisnTower, roundTower, squareTower } from "./creek-towers";
 import { diacPark } from "./diac-park";
 import { diacPlay } from "./diac-play";
 import { etihadMuseum } from "./etihad-museum";
+import {
+  DAM,
+  DOCK,
+  FORT,
+  hattaDam,
+  hattaDock,
+  hattaFort,
+  hattaLetters,
+  LETTERS,
+} from "./hatta";
 import { hyattRegency } from "./hyatt-regency";
 import { infinityBridge } from "./infinity-bridge";
 import {
@@ -45,6 +55,7 @@ import { jumeirahMosque } from "./jumeirah-mosque";
 import { JW_MARRIOTT, jwMarriott } from "./jw-marriott";
 import { karamaBlocks, karamaRows } from "./karama";
 import { centre, later, outline, type Point } from "./kit";
+import { CANALS, canalBoulders, SOUK_GATE, soukGate } from "./madinat";
 import { GATE, marinaGate } from "./marina-gate";
 import { MARINA_MALL, marinaMall, PIER_7, pierSeven } from "./marina-mall";
 import {
@@ -60,6 +71,7 @@ import { mcDonalds } from "./mcdonalds";
 import { meydanGrandstand } from "./meydan";
 import { NAIF_AT, naifMarket, OVALS_AT, ovalScreen } from "./old-fronts";
 import { clocktower, fahidiFort } from "./old-town";
+import { crescentWalk, ittihadPark } from "./palm-park";
 import { palmTower } from "./palm-tower";
 import { skiDubai } from "./ski-dubai";
 import { souks } from "./souks";
@@ -200,5 +212,14 @@ export function coastLandmarks(
   put("DIAC Park courts", diacPlay, ...DIAC);
   put("University of Birmingham Dubai", birminghamCampus, ...DIAC);
   put("Dubai International Academic City", academicCity, ...DIAC);
+  put("Hatta fort", hattaFort, ...FORT);
+  put("Hatta letters", hattaLetters, ...LETTERS);
+  put("Hatta Dam", hattaDam, ...DAM);
+  put("Hatta Dam dock", hattaDock, ...DOCK);
+  put("Souk Madinat gate", soukGate, ...SOUK_GATE);
+  put("Madinat canals", canalBoulders, ...CANALS);
+  for (const { at, build } of ittihadPark) put("Al Ittihad Park", build, ...at);
+  for (const { at, build } of crescentWalk)
+    put("Palm Jumeirah promenade", build, ...at);
   return list;
 }

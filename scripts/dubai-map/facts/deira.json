@@ -52,13 +52,15 @@
       "id": "938ca467",
       "name": "Hyatt Regency Dubai",
       "wall": "#d8c9ae",
-      "source": "colours and facade from general knowledge"
+      "source": "colours and facade from general knowledge; height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12",
+      "height": 107.9
     },
     {
       "id": "ad1c41ff",
       "name": "Dubai Hospital",
       "wall": "#efeae0",
-      "source": "colours and facade from general knowledge"
+      "source": "colours and facade from general knowledge; height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12",
+      "height": 64.3
     },
     {
       "id": "ddfd56ba",
@@ -185,22 +187,22 @@
     {
       "id": "e0edca72",
       "name": "Dubai Airport Concourse B",
-      "height": 30,
+      "height": 49.5,
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
       "wall": "#c9ced2",
-      "source": "Permasteelisa: end-wall glass up to 29 m; 30 m is the estimated height above the apron, Wikipedia gives 49.5 m with the levels below; colours and facade from general knowledge"
+      "source": "Permasteelisa: end-wall glass up to 29 m; 30 m is the estimated height above the apron, Wikipedia gives 49.5 m with the levels below; colours and facade from general knowledge; height published: https://en.wikipedia.org/wiki/Dubai_International_Terminal_3 (search extract), read 2026-12"
     },
     {
       "id": "27da931c",
       "name": "Dubai Airport Concourse A",
-      "height": 30,
+      "height": 40,
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
       "wall": "#c9ced2",
-      "source": "30 m estimated from its twin Concourse B, Wikipedia gives 40 m with the levels below; colours and facade from general knowledge"
+      "source": "30 m estimated from its twin Concourse B, Wikipedia gives 40 m with the levels below; colours and facade from general knowledge; height published: https://en.wikipedia.org/wiki/Dubai_International_Terminal_3 (search extract), read 2026-12"
     },
     {
       "id": "5636c773",
@@ -208,7 +210,8 @@
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
-      "source": "colours and facade from general knowledge"
+      "source": "colours and facade from general knowledge; height published: https://media.dubaiairports.ae/download/cb6d4011-5496-4930-aaf6-352d392cd049/concoursedfactfile.pdf, read 2026-12",
+      "height": 27
     },
     {
       "id": "578a85dc",

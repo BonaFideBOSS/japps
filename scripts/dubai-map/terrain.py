@@ -3,6 +3,7 @@ import glob
 
 import numpy as np
 import rasterio
+import rasterio.features
 import shapely
 from rasterio.transform import from_origin
 from rasterio.warp import Resampling, reproject
@@ -55,5 +56,12 @@ rough = dsm > 180  # keep Hatta's mountains crisp
 ground = np.where(rough, ndi.gaussian_filter(dsm, 0.8), ground)
 low_sea = sea & (ground < 12)
 ground = np.where(low_sea, 0.0, ground)
+# Reservoirs in the mountains are level; the surface model shows slopes across them.
+wrow, wg = load("water", ["id", "geometry"])
+for r, q in zip(wrow, wg):
+    if r["id"][:8] in ("613949b3", "3df3f088", "6e868b66"):  # behind Hatta Dam and its neighbours
+        wet = rasterio.features.rasterize([(q, 1)], out_shape=sh25, transform=tf25, dtype="uint8", all_touched=True) > 0
+        print("lake", r["id"][:8], "from", ground[wet].min(), "to", ground[wet].max(), "now", np.percentile(ground[wet], 50))
+        ground[wet] = np.percentile(ground[wet], 50)
 np.save(CACHE / "ground25.npy", ground.astype(np.float32))
 print("terrain", ground.min(), ground.max(), "burj", ground[int(TOP / 25), int(-X0 / 25)])

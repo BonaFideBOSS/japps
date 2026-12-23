@@ -92,7 +92,8 @@ export function DubaiDrive() {
     let live = true;
     const stop = new AbortController();
     let saved = "";
-    const racing = location.hash === "#bench";
+    const racing = /^#bench(=short)?$/.test(location.hash);
+    const short = location.hash.endsWith("short");
     async function start({
       share,
       strict,
@@ -161,18 +162,11 @@ export function DubaiDrive() {
       wanted.current.pose = undefined;
       if (racing) {
         canvas.current?.scrollIntoView({ block: "center" });
-        const { benchReport, runBench } = await import("./bench");
-        const results = await runBench(created, map, (leg) =>
-          setReport(`Test drive: ${leg}…`),
+        const { runBench } = await import("./bench");
+        const result = await runBench(created, map, short, (step) =>
+          setReport(`Test drive ${step}…`),
         );
-        const { width, height } = created.controls.size;
-        if (live)
-          setReport(
-            benchReport(
-              results,
-              `Dubai Drive test, quality ${Math.round(created.quality.share * 100)} %${strict ? "" : " (auto)"}, ${width} x ${height} at ${devicePixelRatio}`,
-            ),
-          );
+        if (live) setReport(result);
       }
     }
     start(chosen.current).catch((reason: unknown) => {
