@@ -93,14 +93,15 @@ def collect(want=None, green=None):
     M = np.load(CACHE / "roads2.npz")
     pts, start = R["pts"], R["start"]
     kind, flag, width, phase, lanes, extra, name = (R[k] for k in ("kind", "flag", "width", "phase", "lanes", "extra", "name"))
-    road = R["road"]
+    road, layout = R["road"], R["layout"]
+    sides = np.column_stack([R["pair"][:, 0] + 16 * R["trust"], R["pair"][:, 1]])
     far = pickle.load(open(CACHE / "street_tiles.pkl", "rb"))
     streets = Streets(pts, start, kind, width)
     d = collections.defaultdict(lambda: collections.defaultdict(list))
     border = dubai().buffer(120)
     shapely.prepare(border)
 
-    def emit(t, q, k, f, w0, w1, ph, ln, nm, source):
+    def emit(t, q, k, f, w0, w1, ph, ln, nm, source, side=(0, 0), grid=(0, 0, 0, 0)):
         cx, cy = X0 + (t[0] + 0.5) * TILE, TOP - (t[1] + 0.5) * TILE
         c = np.column_stack([q[:, 0] - cx, cy - q[:, 1], q[:, 2]])
         coarse = np.round(c * 10)
@@ -112,6 +113,8 @@ def collect(want=None, green=None):
         e["r_xr"].append(np.round((c - coarse / 10) * 100) if k <= 8 or k >= 20 else np.zeros_like(c))
         e["r_f"].append(q[:, 3])
         e["r_a"].append((k, f, min(round(w0 * 8), 255), min(round(w1 * 8), 255), round((ph % 9) * 28), ln))
+        e["r_l"].append(side)
+        e["r_g"].append(np.round(np.array(grid) * 100))
         e["r_name"].append(nm)
         e["r_v"].append(0 if green is None else green[source])
 
@@ -134,6 +137,7 @@ def collect(want=None, green=None):
         for q in [p] if (lo[i] == hi[i]).all() else split(p, TILE):
             L = np.hypot(*np.diff(q[:, :2], axis=0).T).sum()
             w = [width[i, 0] + (width[i, 1] - width[i, 0]) * v / total for v in (s, s + L)]
+            g = np.concatenate([layout[i, :2] + (layout[i, 2:] - layout[i, :2]) * v / total for v in (s, s + L)])
             at = s
             s += L
             if L < 0.04:
@@ -146,7 +150,7 @@ def collect(want=None, green=None):
                 rail = kind[i] >= 20
                 ramp = 10 <= kind[i] <= 12 and np.abs(p[:, 2]).max() > 0.02
                 for v in streets.clear(q) if ramp else decks.outside(q) if 4 <= kind[i] <= 12 else [q]:
-                    emit(t, v, kind[i], flag[i], *w, phase[i] if rail else phase[i] + at, lanes[i] + extra[i] * 16, name[i], road[i])
+                    emit(t, v, kind[i], flag[i], *w, phase[i] if rail else phase[i] + at, lanes[i] + extra[i] * 16, name[i], road[i], sides[i], g)
     for t, v in far.items():
         if want is not None and t not in want:
             continue
@@ -175,7 +179,7 @@ def pack_tile(d):
     many = lambda k, ty: np.concatenate(d[k]).astype(ty) if d.get(k) else np.zeros(0, ty)
     flat = lambda k, ty: np.array(d.get(k, ())).astype(ty).ravel()
     out = dict(r_xy=delta(d.get("r_xy")), r_z=many("r_z", "<i2"), r_f=many("r_f", "u1"), r_xr=many("r_xr", "i1").ravel(),
-               r_n=flat("r_n", "<u2"), r_a=flat("r_a", "u1"), r_name=flat("r_name", "<i4"), r_v=flat("r_v", "u1"),
+               r_n=flat("r_n", "<u2"), r_a=flat("r_a", "u1"), r_name=flat("r_name", "<i4"), r_v=flat("r_v", "u1"), r_l=flat("r_l", "u1"), r_g=flat("r_g", "<i2"),
                f_xy=delta(d.get("f_xy")), f_n=flat("f_n", "<u2"), f_r=flat("f_r", "u1"),
                e_xy=delta(d.get("e_xy")), e_z=many("e_z", "<i2"), e_n=flat("e_n", "<u2"), e_k=flat("e_k", "u1"),
                u=flat("u", "<i4"), v=flat("v", "<i4"), g=flat("g", "<i4"))

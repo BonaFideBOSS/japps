@@ -18,20 +18,63 @@ import {
   sweep,
 } from "./solid";
 
-/** Attributes hold four values at most, so distances to the ends go apart. */
+/** Across, along, half width, distance to both ends, lane coordinate, lane width. */
+export const ROAD_SIZE = 7;
+
+/** Attributes hold four values at most: distances to the ends and lanes go apart. */
 export function splitRoad(mesh: MeshData | null): MeshData | null {
   if (!mesh) return null;
   const [data] = mesh.extra.aRoad;
-  const count = data.length / 5;
+  const count = data.length / ROAD_SIZE;
   const road = new Float32Array(count * 3);
-  const trim = new Float32Array(count * 2);
+  const trim = new Float32Array(count * 4);
   for (let i = 0; i < count; i++) {
-    road.set(data.subarray(i * 5, i * 5 + 3), i * 3);
-    trim.set(data.subarray(i * 5 + 3, i * 5 + 5), i * 2);
+    const at = i * ROAD_SIZE;
+    road.set(data.subarray(at, at + 3), i * 3);
+    trim.set(data.subarray(at + 3, at + ROAD_SIZE), i * 4);
   }
   mesh.extra.aRoad = [road, 3];
-  mesh.extra.aTrim = [trim, 2];
+  mesh.extra.aTrim = [trim, 4];
   return mesh;
+}
+
+export interface Lanes {
+  /** Lanes in the direction the road is drawn, on its right-hand side. */
+  forward: number;
+  backward: number;
+  /** 3 mapped, 2 mapped total, 1 carried on along the road, 0 usual for the class. */
+  trust: number;
+  /** First lane from the right-hand edge and lane width, at both ends. */
+  right: [number, number];
+  width: [number, number];
+}
+
+/** Lanes of painted piece `k` of a tile, see lanes.py. Older tiles hold only a total. */
+export function lanesOf(arrays: Packed["arrays"], k: number): Lanes {
+  const { r_a, r_l, r_g } = arrays;
+  if (r_l && r_g)
+    return {
+      forward: r_l[k * 2] % 16,
+      trust: r_l[k * 2] >> 4,
+      backward: r_l[k * 2 + 1],
+      right: [r_g[k * 4] / 100, r_g[k * 4 + 2] / 100],
+      width: [r_g[k * 4 + 1] / 100, r_g[k * 4 + 3] / 100],
+    };
+  const [kind, flag, w0, w1] = r_a.subarray(k * 6, k * 6 + 4);
+  const ends = [w0 / 8, w1 / 8];
+  const total = r_a[k * 6 + 5] % 16;
+  // There a total of zero stood for a road of unknown lanes.
+  const half = Math.max(1, Math.floor((ends[0] + ends[1]) / 2 / 6.6));
+  const count = total || half * 2;
+  const spare = ends.map((w) => (total ? Math.max(w - count * 3.5, 0.5) : 0));
+  const share = kind <= 1 && flag & 1 ? 0.64 : 0.5;
+  return {
+    forward: total || (flag & 1 ? half * 2 : half),
+    backward: total || flag & 1 ? 0 : half,
+    trust: 0,
+    right: [spare[0] * share, spare[1] * share],
+    width: [(ends[0] - spare[0]) / count, (ends[1] - spare[1]) / count],
+  };
 }
 
 /** Plain asphalt without markings, see road-material.ts. */
@@ -67,7 +110,7 @@ export function roads(
     const w0 = r_a[k * 6 + 2] / 16;
     const w1 = r_a[k * 6 + 3] / 16;
     const phase = r_a[k * 6 + 4] / 28;
-    const lanes = r_a[k * 6 + 5] % 16;
+    const lanes = lanesOf(arrays, k);
     const extra = r_a[k * 6 + 5] >> 4;
     let line: number[][] = [];
     let level = true;
@@ -106,7 +149,19 @@ export function roads(
       }
     // Level junction areas are drawn once, by fills().
     if (level && kind <= 8 && extra & 1) continue;
-    const code = [kind, flag, lanes, kind >= 20 ? 0 : extra];
+    const code = [
+      kind,
+      flag,
+      lanes.forward + lanes.backward,
+      kind >= 20 ? 0 : (extra % 16) + lanes.forward * 16,
+    ];
+    /** Lane coordinate and lane width at `x` across and `s` along; 0 is the first lane line on the right. */
+    const lane = (x: number, half: number, s: number) => {
+      const t = s / total;
+      const right = lanes.right[0] + (lanes.right[1] - lanes.right[0]) * t;
+      const wide = lanes.width[0] + (lanes.width[1] - lanes.width[0]) * t || 1;
+      return [(x + half - right) / wide, wide];
+    };
     // Merging decks overlap; small steps keep the wider road steadily on top.
     const step = level || kind > 8 ? 0 : 0.012 * (8 - kind) + 0.003 * (k % 4);
     const lift = kind === 9 || kind === 12 ? ROAD - 0.02 : ROAD;
@@ -142,7 +197,7 @@ export function roads(
                 x,
                 ground(x, z) + lift,
                 z,
-                [u, phase + v, w, v, total - v],
+                [u, phase + v, w, v, total - v, ...lane(u, w, v)],
                 code,
               );
             for (let c = 2; c < piece.length; c++)
@@ -157,8 +212,9 @@ export function roads(
         [f, t],
       ] as const) {
         const data = [phase + u, q.w, u, total - u];
-        surface.vertex(q.lx, q.ly, q.lz, [-q.w, ...data], code);
-        surface.vertex(q.rx, q.ry, q.rz, [q.w, ...data], code);
+        const [l, r] = [lane(-q.w, q.w, u), lane(q.w, q.w, u)];
+        surface.vertex(q.lx, q.ly, q.lz, [-q.w, ...data, ...l], code);
+        surface.vertex(q.rx, q.ry, q.rz, [q.w, ...data, ...r], code);
       }
       surface.index.push(v, v + 2, v + 1, v + 1, v + 2, v + 3);
     }
@@ -211,7 +267,7 @@ function fills(arrays: Packed["arrays"], ground: Ground, surface: Mesh) {
           x,
           ground(x, z) + ROAD - 0.004,
           z,
-          [0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0, 1],
           code,
         );
         return surface.count - 1;
@@ -850,19 +906,19 @@ export function buildMajorRoads(
         p[0] + o[i][0] * w,
         y,
         p[2] + o[i][1] * w,
-        [-w, 0, w, 99, 99],
-        [a[k * 2], 1, 0, 0],
+        [-w, 0, w, 99, 99, 0, w],
+        [a[k * 2], 1, 2, 32],
       );
       mesh.vertex(
         p[0] - o[i][0] * w,
         y,
         p[2] - o[i][1] * w,
-        [w, 0, w, 99, 99],
-        [a[k * 2], 1, 0, 0],
+        [w, 0, w, 99, 99, 2, w],
+        [a[k * 2], 1, 2, 32],
       );
       if (i && line[i - 1][1] >= -0.1 && p[1] >= -0.1)
         mesh.index.push(v - 2, v, v - 1, v - 1, v, v + 1);
     }
   }
-  return splitRoad(mesh.build("aRoad", 5, "aCode"));
+  return splitRoad(mesh.build("aRoad", ROAD_SIZE, "aCode"));
 }

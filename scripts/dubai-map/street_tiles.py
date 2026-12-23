@@ -56,13 +56,14 @@ limit = np.zeros(N, int)
 v = t["speed_limits"].to_pylist()
 for i in np.flatnonzero(kind <= 8):
     for q in v[row[i]] or []:
-        if q["max_speed"] and not (q.get("when") or {}).get("mode"):
+        a, b = q.get("between") or (0, 1)
+        if q["max_speed"] and not (q.get("when") or {}).get("mode") and (a or 0) <= R["span"][i].mean() <= (1 if b is None else b):
             limit[i] = q["max_speed"]["value"]
 v = t["destinations"].to_pylist()
 goes = {}
 for i in np.flatnonzero((kind <= 3) & paved):
     d = v[row[i]]
-    if d:
+    if d and R["span"][i, 1] > 0.999:  # they are read at the end of the road
         goes[int(i)] = [([(l["value"], l["type"]) for l in q["labels"] or []], q["to_segment_id"]) for q in d]
 ARABIC = {"Abu Dhabi": "أبو ظبي", "Al Sharjah": "الشارقة", "Sharjah": "الشارقة", "Dubai": "دبي", "Al Ain": "العين", "Hatta": "حتا",
           "Ajman": "عجمان", "Jabal Ali": "جبل علي", "Jebel Ali": "جبل علي", "Deira": "ديرة", "Bur Dubai": "بر دبي", "Jumeira": "جميرا",
@@ -263,11 +264,18 @@ right = lambda u: np.array([u[1], -u[0]])
 turn = lambda v: float(np.arctan2(v[0], -v[1]))  # angle that points a model along v
 
 
-def lane_area(i, w):
-    """Left shoulder and lane width, as in road-material.ts."""
-    n = max(lanes[i], 1)
-    spare = max(w - n * 3.5, 0.5)
-    return spare * (0.36 if kind[i] <= 1 else 0.5), (w - spare) / n
+def lane_of(i, s, d, l):
+    """Middle of lane l, counted from the driver's left, for traffic along (1) or against (-1) road i:
+    metres to the right of its centre line as it is drawn, and the width of the lane."""
+    t = float(np.clip(s / LEN[i], 0, 1))
+    first, lw = R["layout"][i, 0] + (R["layout"][i, 1] - R["layout"][i, 0]) * t
+    f = R["pair"][i, 0]
+    return wide(i, s) / 2 - first - lw * ((f - 1 - l if d > 0 else f + l) + 0.5), lw
+
+
+def lanes_to(i, d):
+    """Lanes for traffic along (1) or against (-1) road i; a single shared lane serves both."""
+    return int(R["pair"][i, 0 if d > 0 else 1]) or (0 if oneway[i] else 1)
 
 
 def normals(c):
@@ -691,6 +699,13 @@ def tile(t):
             v = np.array(LN[n[0]].interpolate(LN[n[0]].project(shapely.points(q))).coords[0]) - q if len(n) else np.array([0, 1.0])
             wish.append((None, q, turn(v), lamp_at(q, LAMPX if fancy(q) else LAMP0)))
 
+    def arrow(i, v, d, l, code):
+        if not 3 < v < LEN[i] - 3 or any(a - 3 < v < b + 3 for a, b in net["blank"].get(i, ())) or any(abs(q[0] - v) < 6 for q in net["zebra"].get(i, ())):
+            return
+        p, a, z = at(i, v)
+        if mine(p):
+            add(ARROW, p + right(a) * lane_of(i, v, d, l)[0], turn(a * d), z, code)
+
     for i in road:
         k, w = kind[i], wide(i, LEN[i] / 2)
         for s, d, c in sig_on[i]:
@@ -698,28 +713,34 @@ def tile(t):
             if not mine(p):
                 continue
             u = u * d
-            put(i, s + d * 0.8, d, 0.9, MAST if w > 5.5 else POST, "back" if d > 0 else "fore", min(int(min(w * (0.5 if not oneway[i] else 0.82), 12) * 8), 255), max(lanes[i], 1))
+            put(i, s + d * 0.8, d, 0.9, MAST if w > 5.5 else POST, "back" if d > 0 else "fore", min(int(min(w * (0.5 if not oneway[i] else 0.82), 12) * 8), 255), max(lanes_to(i, d), 1))
             if oneway[i] and k <= 4:
                 put(i, s + d * 0.8, -d, 0.7, POST, "back" if d > 0 else "fore")
-            # Arrows show where each lane may go.
+            if R["turn"][i, 0 if d > 0 else 1].any():
+                continue  # mapped arrows, see below
+            # Otherwise the ways out of the junction tell where each lane may go.
             out = [(np.degrees(np.arctan2(np.sin(a - np.arctan2(u[1], u[0])), np.cos(a - np.arctan2(u[1], u[0]))))) for j, q, e, a, *_ in nodes[c] if not oneway[j] or e > 0]
             lefts, ahead, rights = any(40 < a < 150 for a in out), any(abs(a) <= 40 for a in out), any(-150 < a < -40 for a in out)
             # Dual carriageways cross in two halves: the far half offers the left turn.
             lefts = lefts or (oneway[i] and k <= 3)
-            n = max(lanes[i], 1) if oneway[i] else 1
-            sh, lw = lane_area(i, wide(i, s))
+            n = lanes_to(i, d)
             for l in range(n):  # from the left
                 if n == 1:
                     code = {(1, 1, 1): 4, (1, 1, 0): 4, (0, 1, 1): 5, (1, 0, 1): 6, (1, 0, 0): 2, (0, 0, 1): 3}.get((int(lefts), int(ahead), int(rights)), 1)
                 else:
                     code = 2 if l == 0 and lefts else 3 if l == n - 1 and rights else 1 if ahead else 2 if l < n / 2 and lefts else 3 if rights else 1
-                side_ = (w / 2 - sh - lw * (l + 0.5)) if oneway[i] else -w / 4
                 for back in (9, 34):
-                    v = s - d * back
-                    if not 3 < v < LEN[i] - 3 or any(a - 3 < v < b + 3 for a, b in net["blank"].get(i, ())) or any(abs(q[0] - v) < 6 for q in net["zebra"].get(i, ())):
-                        continue
-                    p, a, z = at(i, v)
-                    add(ARROW, p - right(a) * d * side_, turn(a * d), z, code)
+                    arrow(i, s - d * back, d, l, code)
+        # Arrows as mapped: one row before the end of the lanes, more rows further back.
+        for d in (1, -1):
+            codes = R["turn"][i, 0 if d > 0 else 1]
+            if not codes.any() or k > 7:
+                continue
+            gap = 70 if k <= 1 else 32
+            for back in np.arange(9, min(LEN[i] - 3, 3.2 * gap), gap):
+                for l in range(lanes_to(i, d)):
+                    if codes[l]:
+                        arrow(i, LEN[i] - back if d > 0 else back, d, l, int(codes[l]))
         for s, d, c in mark_on[i]:
             if mine(at(i, s)[0]):
                 put(i, s + d * 0.5, d, 0.6, STOP if c == "stop" else YIELD, "back" if d > 0 else "fore")
@@ -727,11 +748,10 @@ def tile(t):
         if limit[i] and (k <= 6 or limit[i] <= 30) and LEN[i] > 12 and limit[i] % 10 in (0, 5):
             if not (o[0] >= 0 and limit[o[0]] == limit[i]) and mine(at(i, 9)[0]):
                 put(i, 9, 1, 0.8, SPEED, "back", limit[i])
-                if k in (2, 3, 4) and LEN[i] > 40 and level(at(i, 14)[2]) and lanes[i]:
-                    sh, lw = lane_area(i, wide(i, 14))
+                if k in (2, 3, 4) and LEN[i] > 40 and level(at(i, 14)[2]) and oneway[i]:
                     p, u, _ = at(i, 14)
-                    for l in range(lanes[i]):
-                        add(NUMBER, p - right(u) * (wide(i, 14) / 2 - sh - lw * (l + 0.5)), turn(u), 0, limit[i])
+                    for l in range(lanes_to(i, 1)):
+                        add(NUMBER, p + right(u) * lane_of(i, 14, 1, l)[0], turn(u), 0, limit[i])
             if not oneway[i]:
                 o = through[i, 1]
                 if not (o[0] >= 0 and limit[o[0]] == limit[i]) and mine(at(i, LEN[i] - 9)[0]):
@@ -764,10 +784,8 @@ def tile(t):
                     v = s - d * 22
                     if 4 < v < LEN[i] - 4 and zlib_hash(str(row[i])) % 3 == 0:
                         p, a, z = at(i, v)
-                        n = max(lanes[i], 1)
-                        sh, lw = lane_area(i, w)
-                        for l in range(n if oneway[i] else 1):
-                            add(SLOW, p - right(a) * d * ((w / 2 - sh - lw * (l + 0.5)) if oneway[i] else -w / 4), turn(a * d), z)
+                        for l in range(lanes_to(i, d)):
+                            add(SLOW, p + right(a) * lane_of(i, v, d, l)[0], turn(a * d), z)
     seen_meter = {}
     for i, s in bays:
         if s - seen_meter.get(i, -99) > 60 and zone([(0, 0, 9000, 1), circle(25.080, 55.139, 1800, 1), circle(25.27, 55.31, 5000, 1)], *at(i, s)[0], 0):
@@ -821,8 +839,8 @@ def tile(t):
             bare = itags[k].get("shelter") == "no"
             station = "station" in str(itags[k].get("name:en") or itags[k].get("name") or "").lower() or len(STATIONS.query(shapely.points(q), predicate="dwithin", distance=60)) > 0
             put(i, s, sd, 0.8 if bare else 2.3, BUSPOLE if bare else SHELTER, "road", 0, int(station), english({"primary": itags[k].get("name:en") or itags[k].get("name") or ""}))
-            if LEN[i] > 30 and lanes[i]:
-                sh, lw = lane_area(i, wide(i, s))
+            if LEN[i] > 30 and oneway[i] and kind[i] <= 4:
+                lw = lane_of(i, s, 1, 0)[1]
                 add(BUS, p + right(u) * sd * (wide(i, s) / 2 - lw / 2 - 0.4), turn(u * (1 if sd > 0 else -1)))
             continue
         if gap > wide(i, s) / 2 + 0.45:

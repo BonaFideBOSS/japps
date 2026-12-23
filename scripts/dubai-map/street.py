@@ -23,6 +23,7 @@ def log(*a):
 R = dict(np.load(CACHE / "roads2.npz"))
 kind, flag, width, lanes = R["kind"].astype(int), R["flag"].astype(int), R["width"], R["lanes"].astype(int)
 start, pts, through, row = R["start"], R["pts"], R["through"], R["row"]
+reach_of = R["span"]  # the part of its source road that each road covers
 N = len(kind)
 XY = [pts[start[i]:start[i + 1], :2] for i in range(N)]
 S = [np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))] for c in XY]
@@ -56,17 +57,24 @@ def wide(i, s):
     return width[i, 0] + (width[i, 1] - width[i, 0]) * np.clip(s / LEN[i], 0, 1)
 
 
+def grid_at(i, s):
+    """First lane from the right-hand edge and lane width at distance s along road i."""
+    a, b = R["layout"][i]
+    return a + (b - a) * np.clip(s / LEN[i], 0, 1)
+
+
 # --- junctions --------------------------------------------------------------------
 cid, ci, ca = [], [], []
 for i in np.flatnonzero(D):
     for c in joints[row[i]] or []:
-        cid.append(c["connector_id"])
-        ci.append(i)
-        ca.append(c["at"])
+        if reach_of[i, 0] - 1e-6 <= c["at"] <= reach_of[i, 1] + 1e-6:
+            cid.append(c["connector_id"])
+            ci.append(i)
+            ca.append(c["at"])
 del joints, surface
 ci, ca = np.array(ci), np.array(ca)
 cp = shapely.line_interpolate_point(src[row[ci]], ca, normalized=True)
-cs = np.where(ca <= 1e-4, 0, np.where(ca >= 0.9999, LEN[ci], shapely.line_locate_point(LN[ci], cp)))
+cs = np.where(ca <= reach_of[ci, 0] + 1e-4, 0, np.where(ca >= reach_of[ci, 1] - 1e-4, LEN[ci], shapely.line_locate_point(LN[ci], cp)))
 del src
 arms = collections.defaultdict(list)
 for c, i, s in zip(cid, ci, cs):
@@ -338,7 +346,7 @@ for i in range(N):
     if not D[i]:
         PP.append(pts[start[i]:start[i + 1]])
         side, half = beside.get(i, (0, 0))
-        PM.append((i, kind[i], flag[i], *width[i], half, 0, side))
+        PM.append((i, kind[i], flag[i], *width[i], half, 0, side, *R["layout"][i].ravel()))
         continue
     clean = lambda v: float(np.clip(v, 0, LEN[i]))
     bl = [(clean(a), clean(b)) for a, b in blank.get(i, ())]
@@ -377,13 +385,13 @@ for i in range(N):
             joined.append(l)
     for a, b, f, x in joined:
         PP.append(part(i, a, b))
-        PM.append((i, kind[i], f, wide(i, a), wide(i, b), (run[i] + a) % 9, lanes[i], x))
+        PM.append((i, kind[i], f, wide(i, a), wide(i, b), (run[i] + a) % 9, lanes[i], x, *grid_at(i, a), *grid_at(i, b)))
 log("pieces", len(PP), "of", N)
 M = np.array(PM)
 near = np.array([where[c] for c in nodes])
 np.savez(CACHE / "street.npz", pts=np.vstack(PP), start=np.r_[0, np.cumsum([len(p) for p in PP])], road=M[:, 0].astype(int),
          kind=M[:, 1].astype(int), flag=M[:, 2].astype(int), width=M[:, 3:5], phase=M[:, 5], lanes=M[:, 6].astype(int),
-         extra=M[:, 7].astype(int), name=R["name"][M[:, 0].astype(int)], names=R["names"])
+         extra=M[:, 7].astype(int), layout=M[:, 8:12], pair=R["pair"][M[:, 0].astype(int)], trust=R["trust"][M[:, 0].astype(int)], name=R["name"][M[:, 0].astype(int)], names=R["names"])
 order = list(nodes)
 pickle.dump(dict(
     flag=flag, paved=D, run=run, stops=dict(stops), zebra=dict(zebra), blank=dict(blank), signals=signals, signs=signs,

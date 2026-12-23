@@ -75,6 +75,7 @@ const CELL = {
   rta: 19,
   limit: 20,
   number: 36,
+  turn: 52,
 };
 export const LIMITS = [
   5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 140,
@@ -675,7 +676,15 @@ function ground_(
     });
   };
   const paint: Look = [205, 204, 196, DECAL];
-  if (kind === 52) lay(-0.75, 0.75, -2.5, 2.5, paint, cell(CELL.arrow + m - 1));
+  if (kind === 52)
+    lay(
+      -0.75,
+      0.75,
+      -2.5,
+      2.5,
+      paint,
+      cell(m > 6 ? CELL.turn + m - 7 : CELL.arrow + m - 1),
+    );
   else if (kind === 53) lay(-1.25, 1.25, -1.7, 1.7, paint, cell(CELL.slow));
   else if (kind === 55) lay(-1.1, 1.1, -1.6, 1.6, paint, cell(CELL.bus));
   else if (kind === 54) {
@@ -1592,6 +1601,49 @@ export function drawAtlas(canvas: HTMLCanvasElement, size = 256) {
     bend(-1, true);
     bend(1, false);
   });
+  const back = (stem: boolean) => {
+    // U-turn: up on the right, round and down on the left.
+    c.strokeStyle = "#fff";
+    c.lineWidth = 12;
+    c.beginPath();
+    c.moveTo(66, stem ? 100 : 70);
+    c.lineTo(66, 38);
+    c.arc(47, 38, 19, 0, Math.PI, true);
+    c.lineTo(28, 56);
+    c.stroke();
+    shape(
+      [
+        [28, 84],
+        [10, 54],
+        [46, 54],
+      ],
+      "#fff",
+    );
+  };
+  on(CELL.turn, () => back(true));
+  on(CELL.turn + 1, () => {
+    back(true);
+    c.save();
+    c.translate(-14, -30);
+    bend(-1, false);
+    c.restore();
+  });
+  // A lane that ends: a long slanted arrow towards the lane beside it.
+  const merge = (d: number) => () =>
+    shape(
+      [
+        [28, 100],
+        [40, 100],
+        [66, 34],
+        [82, 40],
+        [80, 2],
+        [44, 26],
+        [54, 30],
+      ].map(([x, y]) => [50 + (x - 50) * d, y]),
+      "#fff",
+    );
+  on(CELL.turn + 2, merge(-1));
+  on(CELL.turn + 3, merge(1));
   on(CELL.slow, () => text("SLOW", 50, 92, 96, "#fff"));
   on(CELL.bus, () => text("BUS", 50, 92, 96, "#fff"));
   const iron = (round: boolean) => {

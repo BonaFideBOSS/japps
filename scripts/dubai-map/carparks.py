@@ -105,9 +105,9 @@ def leftover(lots, lanes, wide, minor, houses):
         inner = near[minor[near]]
         inner = inner[shapely.length(shapely.intersection(lanes[inner], q)) > 8]
         rows = shapely.union_all(shapely.buffer(lanes[inner], wide[inner] / 2 + 0.15 + DEEP + 0.1, cap_style="flat"))
-        rest = shapely.difference(ground, shapely.union(shapely.union(road, rows), shapely.boundary(q).buffer(0.05)))
+        rest = shapely.difference(ground, shapely.union_all([road, rows, shapely.boundary(q).buffer(0.05)], grid_size=0.001), grid_size=0.001)
         if len(inner):  # verges and corners beside marked rows stay clear
-            rest = shapely.intersection(shapely.buffer(shapely.buffer(rest, -5.2), 5.4), rest)
+            rest = shapely.intersection(shapely.buffer(shapely.buffer(rest, -5.2), 5.4), rest, grid_size=0.001)
         for part in shapely.get_parts(rest):
             if part.geom_type == "Polygon" and part.area > 50:
                 part = shapely.make_valid(part.simplify(0.15))

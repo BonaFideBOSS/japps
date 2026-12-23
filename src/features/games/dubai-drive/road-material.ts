@@ -52,16 +52,16 @@ export function roadMaterial(clear?: THREE.IUniform<number>) {
     {
       uniforms: clear ? { uClear: clear } : {},
       vertexHead: `
-attribute vec3 aRoad; attribute vec2 aTrim; attribute vec4 aCode;
-varying vec3 vRoad; varying vec4 vEnds; varying vec4 vCode;`,
-      vertexMain: `vRoad = aRoad; vEnds = vec4(aTrim, position.xz); vCode = floor(aCode * 255. + .5);`,
-      fragmentHead: `varying vec3 vRoad; varying vec4 vEnds; varying vec4 vCode;
+attribute vec3 aRoad; attribute vec4 aTrim; attribute vec4 aCode;
+varying vec3 vRoad; varying vec4 vEnds; varying vec2 vLane; varying vec4 vCode;`,
+      vertexMain: `vRoad = aRoad; vEnds = vec4(aTrim.xy, position.xz); vLane = aTrim.zw; vCode = floor(aCode * 255. + .5);`,
+      fragmentHead: `varying vec3 vRoad; varying vec4 vEnds; varying vec2 vLane; varying vec4 vCode;
 vec2 grainN = vec2(0.);
 float bit(float f, float b) { return mod(floor(f / b + .001), 2.); }
 float line(float x, float half_, float w) { return clamp((half_ - abs(x)) / max(w, 1e-3) + .5, 0., 1.) * min(1., half_ * 2. / max(w, 1e-3)); }
 ${asphalt}${blocks}${clear ? "uniform float uClear;" : ""}`,
       color: /* glsl */ `${clear ? "if (length((vViewPosition * mat3(viewMatrix)).xz) < uClear) discard;" : ""}
-float kind = floor(vCode.x + .5), flags = floor(vCode.y + .5), lanes = floor(vCode.z + .5), extra = floor(vCode.w + .5);
+float kind = floor(vCode.x + .5), flags = floor(vCode.y + .5), count = max(floor(vCode.z + .5), 1.), ahead = floor(vCode.w / 16. + .01), extra = mod(floor(vCode.w + .5), 16.);
 float x = vRoad.x, s = vRoad.y, hw = vRoad.z;
 vec2 lp = vEnds.zw;
 float px = max(length(dFdx(lp)), length(dFdy(lp)));
@@ -74,13 +74,10 @@ if (drive || kind > 13.5 && kind < 14.5) {
   c = stones ? blockPaving(lp, kind < 8.5 ? vec2(x + 40., s) : lp + 500., px, grainN) : asphalt(lp, px, grainN);
   if (kind < 8.5) {
     float oneway = bit(flags, 1.), isLink = bit(flags, 2.);
-    float w = hw * 2.;
-    // The same split into shoulders and lanes as in street_tiles.py; -x is the right-hand side.
-    float count = max(lanes, 1.), spare = max(w - count * 3.5, .5);
-    float onRight = spare * (kind < 1.5 ? .64 : .5), onLeft = spare - onRight;
-    float laneW = (w - spare) / count;
-    if (lanes < .5) { count = max(2., floor(w / 6.6) * 2.); laneW = w / count; onRight = onLeft = 0.; }
-    float k = (x + hw - onRight) / laneW;
+    // Lanes count from the right-hand edge, which is at -x; the first 'ahead' run forward.
+    float k = vLane.x, laneW = vLane.y;
+    float onRight = x + hw - k * laneW, onLeft = hw - x - (count - k) * laneW;
+    float middle = (k - ahead) * laneW; // across from the line between the two directions
     float inLane = fract(k), side = abs(inLane - .5);
     float ends = min(vEnds.x, vEnds.y);
     // Wear fades out towards junctions, where traffic turns every way.
@@ -109,7 +106,7 @@ if (drive || kind > 13.5 && kind < 14.5) {
     float paint = 0.; vec3 tint = vec3(.62, .615, .59);
     vec3 yellow = vec3(.66, .43, .055);
     float zebra = bit(flags, 8.);
-    bool dual = lanes < .5;
+    bool dual = ahead < count - .5;
     if (zebra > .5) {
       paint = stripe((x + hw) / 1.05 + .25, .5, wx / 1.05) * step(.12, ends) * step(abs(x), hw - .2);
     } else if (plain < .5) {
@@ -117,7 +114,8 @@ if (drive || kind > 13.5 && kind < 14.5) {
       if (!dual) {
         float dash = max(stripe((s + 1.5) / 9., .3334, ws / 9.), stopAhead);
         float d = (k - floor(k + .5)) * laneW;
-        float inner = step(.5, k) * step(k, count - .5);
+        // A lane that opens or ends gets its line once a car fits beside it.
+        float inner = step(.5, k) * step(k, count - .5) * step(1.6, hw - abs(x));
         paint = line(d, .06, wx) * inner * dash;
         if (kind < 4.5 && !stones) {
           float r = line(x + hw - max(onRight, .28), kind < 1.5 ? .1 : .07, wx) * (1. - bit(extra, 2.));
@@ -127,11 +125,11 @@ if (drive || kind > 13.5 && kind < 14.5) {
         }
       } else if (kind < 6.5 && hw > 2.7) {
         float dash = max(stripe((s + 1.5) / 9., .3334, ws / 9.), step(vEnds.y, 14.) * bit(flags, 16.));
-        float centre = kind < 3.5 ? line(abs(x) - .14, .055, wx) : line(x, .055, wx) * dash;
+        float centre = kind < 3.5 ? line(abs(middle) - .14, .055, wx) : line(middle, .055, wx) * dash;
         paint = centre; tint = yellow;
         if (count > 2.5) {
           float d = (k - floor(k + .5)) * laneW;
-          float inner = line(d, .055, wx) * step(.5, k) * step(k, count - .5) * step(laneW * .5, abs(x)) * dash;
+          float inner = line(d, .055, wx) * step(.5, k) * step(k, count - .5) * step(laneW * .5, abs(middle)) * step(1.6, hw - abs(x)) * dash;
           tint = mix(tint, vec3(.62, .615, .59), step(.001, inner)); paint = max(paint, inner);
         }
         if (kind < 4.5 && !stones) {
@@ -143,7 +141,7 @@ if (drive || kind > 13.5 && kind < 14.5) {
       float dashed = bit(flags, 64.);
       float cut = mix(1., stripe((x + hw) / .9, .62, wx / .9), dashed);
       float thick = mix(.22, .15, dashed);
-      float half_ = dual ? step(.12, -x) : 1., back = dual ? step(.12, x) : 1.;
+      float half_ = dual ? step(.12, -middle) : 1., back = dual ? step(.12, middle) : 1.;
       float bar = line(vEnds.y - .3, thick, ws) * bit(flags, 16.) * half_ + line(vEnds.x - .3, thick, ws) * bit(flags, 32.) * back;
       bar *= cut * step(abs(x), hw - .25);
       tint = mix(tint, vec3(.62, .615, .59), step(.001, bar)); paint = max(paint, bar);

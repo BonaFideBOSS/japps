@@ -6,7 +6,9 @@ Builds the static files in `public/dubai` that Dubai Drive streams in the browse
 python3 -m venv .venv && .venv/bin/pip install -r scripts/dubai-map/requirements.txt
 export DUBAI_WORK=/path/with/8GB/free
 cd scripts/dubai-map
-for step in download water terrain "imagery B02" "imagery B03" "imagery B04" "imagery B08" places heights roads metro signs blocks relief street decks quays street_tiles tiles; do
+# Raw road tags: https://download.geofabrik.de/asia/gcc-states.html, or the smaller
+# https://download.openstreetmap.fr/extracts/asia/united_arab_emirates-latest.osm.pbf
+for step in download "osm $PWD/uae.osm.pbf" water terrain "imagery B02" "imagery B03" "imagery B04" "imagery B08" places heights roads metro signs blocks relief street decks quays street_tiles tiles; do
   set -- $step; ../../.venv/bin/python $1.py $2 || break
 done
 ```
@@ -14,10 +16,13 @@ done
 | Stage                                   | Output                                                         |
 | --------------------------------------- | -------------------------------------------------------------- |
 | `download.py`                           | Raw open data for the emirate, including the Hatta exclave     |
+| `osm.py`                                | Lane, turn and direction tags of all roads from OpenStreetMap  |
 | `water.py`, `terrain.py`, `imagery.py`  | Shoreline distance field, bare-earth terrain, ground colour    |
 | `heights.py`                            | Mapped building heights, and estimates where none is mapped    |
 | `places.py`, `facts.py`, `facts/`       | What businesses reveal, and checked facts about real buildings |
 | `roads.py`                              | Widths, lanes, curves, bridges and tunnels                     |
+| `lanes.py`, `test_lanes.py`             | Rules for lanes, used by `roads.py`, and their tests           |
+| `lanecheck.py`                          | Compares the lanes in the finished tiles with OpenStreetMap    |
 | `metro.py`                              | Metro lines, piers, stations and footbridges (`metro.json`)    |
 | `street.py`                             | Junctions, signals, crossings, stop lines and lane markings    |
 | `street_tiles.py`                       | Kerbs, pavements, signs and furniture near the camera          |
@@ -39,7 +44,8 @@ done
 - Trees that were mapped stand where they were mapped. Street trees, medians, hedges, gardens and the undergrowth in parks are generated around them and keep clear of roads and buildings.
 - Beach parasols, goals, playgrounds, date-farm rows, graves and car-park shades are placed by rule inside the mapped areas; the real ones differ in number and position. The same holds for the shape of single dunes and rocks: the elevation model only says where and how high they are.
 - Shop boards carry the names of real businesses, but which wall and which shop window each one belongs to is estimated from its map point.
-- Bridges, crossings, signals, speed limits, bus stops, hydrants and the texts on direction signs are mapped. Lane counts are mapped on bridges only and carried along the same road; kerbs, pavements, paving patterns, lay-bys, lamp spacing, stop lines, turn arrows and sign positions follow rules.
+- Bridges, crossings, signals, speed limits, bus stops, hydrants and the texts on direction signs are mapped. Kerbs, pavements, paving patterns, lay-bys, lamp spacing, stop lines and sign positions follow rules.
+- Direction, lanes per direction and turn lanes come from the OpenStreetMap way each road was made of, matched by way id, and stay apart all the way into the tiles (`r_l`, `r_g`) together with how far they can be trusted: 3 mapped, 2 mapped total with an assumed split, 1 carried on along the road up to the next junction, 0 the usual count of that class. `lanecheck.py` reads the finished tiles and prints how many kilometres agree. Lane and shoulder widths are not mapped; where mapped lanes do not fit between mapped neighbours the place is listed in `cache/lane-review.json`. Turn arrows follow the mapped turn lanes, and the ways out of the junction where there are none.
 - Parking bays follow the mapped car parks and their lanes; car parks without mapped lanes are filled with rows by rule. Numbers and positions of single bays are not mapped. `parking.ts` hands out every bay as a position, direction and size, so parked cars can be placed without touching the map.
 - The decks of 24 clusters of Jumeirah Lakes Towers, ten of its towers and the McDonald's in front of Cluster M are modelled from street photos. Only Cluster M was seen up close: the others share its plan, fitted to their own mapped roundabout, car parks and towers.
 - The promenades along the Marina, the canal, the Creek and the lakes follow the mapped shore. Their bands of paving, railings and lamps copy what street pictures show in a few places and are repeated along the rest.

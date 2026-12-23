@@ -5,7 +5,7 @@ import { yardWalls } from "./fitout";
 import type { Packed } from "./format";
 import { type Ground, hash, Mesh, type MeshData, split } from "./mesh";
 import { occupied, plant } from "./planting";
-import { lines, roads, splitRoad } from "./roads";
+import { lines, ROAD_SIZE, roads, splitRoad } from "./roads";
 import { BOULDER } from "./rubble";
 import { ROAD, Solid } from "./solid";
 
@@ -144,7 +144,7 @@ export function buildTile(data: Packed, ground: Ground): TileData {
       .filter((m) => m !== null),
     signs: new Float32Array(shells.signs),
     signNames: shells.names,
-    roads: split(splitRoad(surface.build("aRoad", 5, "aCode")), 20000),
+    roads: split(splitRoad(surface.build("aRoad", ROAD_SIZE, "aCode")), 20000),
     structures: split(solid.build(), 30000),
     rails: split(rails.build(), 12000),
     trims: split(trim.build(), 9000),

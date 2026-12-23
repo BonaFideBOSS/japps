@@ -24,6 +24,8 @@ TILE = 2000
 X0, Y0 = -64000, -66000
 NX, NY = 20, 11
 STEP = 50  # terrain grid spacing
+# Height of a flyover one level up: 5.5 m, the clearance signposted on Dubai's main roads, and the girder.
+DECK = 7.0
 
 
 def project(geoms):

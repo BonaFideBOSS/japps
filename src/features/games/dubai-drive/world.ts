@@ -689,7 +689,7 @@ export class World {
     show(wall, m.building);
     show(wall, m.structure);
     show(cube, m.skyline).receiveShadow = false;
-    const lane = blank({ normal: 3, aRoad: 3, aTrim: 2, aCode: 4 });
+    const lane = blank({ normal: 3, aRoad: 3, aTrim: 4, aCode: 4 });
     show(lane, m.road);
     show(lane, m.farRoad);
     const furniture = blank({ normal: 4, aMat: 4, aUv: 2 });
