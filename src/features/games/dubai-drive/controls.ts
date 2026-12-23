@@ -1,4 +1,4 @@
-// Free camera: fly anywhere with keyboard, mouse, wheel or touch.
+// Free camera: keys, wheel and joystick move, the mouse or a swipe looks around.
 import type { Pose } from "./places";
 
 const keys: Record<string, [axis: "x" | "y" | "z", sign: number]> = {
@@ -15,6 +15,10 @@ const keys: Record<string, [axis: "x" | "y" | "z", sign: number]> = {
   KeyQ: ["y", -1],
   KeyC: ["y", -1],
 };
+
+/** Degrees of turning for each pixel that the mouse or a finger travels. */
+const MOUSE = 0.1;
+const TOUCH = 0.28;
 
 export const MIN_ALTITUDE = 1.7;
 export const MAX_ALTITUDE = 90000;
@@ -36,17 +40,20 @@ export class FreeCamera {
   private pinch = 0;
   private flight: { from: Pose; to: Pose; t: number; time: number } | null =
     null;
+  /** The mouse was only just taken. */
+  private fresh = false;
   private stop = new AbortController();
+  private element: HTMLElement;
 
-  constructor(
-    private element: HTMLElement,
-    pose: Pose,
-  ) {
+  constructor(element: HTMLElement, pose: Pose) {
+    this.element = element;
     this.pose = { ...pose };
     const on = { signal: this.stop.signal };
     element.addEventListener("keydown", this.keyDown, on);
     element.addEventListener("keyup", this.keyUp, on);
-    element.addEventListener("blur", this.release, on);
+    element.addEventListener("blur", this.leave, on);
+    window.addEventListener("keydown", this.firstKey, on);
+    document.addEventListener("pointerlockchange", this.lockChange, on);
     element.addEventListener("pointerdown", this.pointerDown, on);
     element.addEventListener("pointermove", this.pointerMove, on);
     for (const type of ["pointerup", "pointercancel"] as const)
@@ -63,7 +70,42 @@ export class FreeCamera {
 
   dispose() {
     this.stop.abort();
+    if (this.captured) document.exitPointerLock();
   }
+
+  /** Whether the mouse belongs to the game, so that moving it looks around. */
+  get captured() {
+    return document.pointerLockElement === this.element;
+  }
+
+  /**
+   * Takes the mouse until Escape gives it back. Browsers allow it only after a
+   * click or a key press; without it, dragging looks around as well.
+   */
+  private capture() {
+    if (this.captured || !this.element.requestPointerLock) return;
+    if (!window.matchMedia("(any-pointer: fine)").matches) return;
+    // Refused for a moment after Escape, and older browsers return nothing.
+    Promise.resolve(this.element.requestPointerLock()).catch(() => undefined);
+  }
+
+  private lockChange = () => {
+    // In fullscreen, Escape first gives the mouse back and then leaves.
+    const { keyboard } = navigator as Navigator & {
+      keyboard?: { lock?(keys: string[]): Promise<void>; unlock?(): void };
+    };
+    this.fresh = this.captured;
+    if (this.captured) {
+      this.pointers.clear();
+      if (document.fullscreenElement)
+        keyboard?.lock?.(["Escape"]).catch(() => undefined);
+    } else keyboard?.unlock?.();
+  };
+
+  private leave = () => {
+    this.release();
+    if (this.captured) document.exitPointerLock();
+  };
 
   /** Glide to a view, or jump when it is far away or motion is reduced. */
   goTo(to: Pose, instant: boolean) {
@@ -81,13 +123,35 @@ export class FreeCamera {
     this.boost = false;
   };
 
+  /**
+   * The letters steer at once, before the first click and after using the
+   * menus, unless something is being typed. Arrows still scroll the page.
+   */
+  private firstKey = (event: KeyboardEvent) => {
+    const at = document.activeElement;
+    if (at === this.element || event.defaultPrevented) return;
+    if (at?.closest("input, textarea, [role=combobox], [role=listbox]")) return;
+    if (!keys[event.code] || !event.code.startsWith("Key")) return;
+    const { top, bottom } = this.element.getBoundingClientRect();
+    if (bottom < 0 || top > window.innerHeight) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    this.element.focus({ preventScroll: true });
+    this.keyDown(event);
+  };
+
   private keyDown = (event: KeyboardEvent) => {
     this.boost = event.shiftKey;
+    if (event.code === "Escape" && this.captured) {
+      event.preventDefault();
+      document.exitPointerLock();
+      return;
+    }
     if (!keys[event.code] || event.ctrlKey || event.metaKey || event.altKey)
       return;
     event.preventDefault();
     this.held.add(event.code);
     this.flight = null;
+    if (!event.repeat) this.capture();
   };
 
   private keyUp = (event: KeyboardEvent) => {
@@ -96,14 +160,40 @@ export class FreeCamera {
   };
 
   private pointerDown = (event: PointerEvent) => {
+    if (this.captured) return;
     this.element.focus({ preventScroll: true });
     this.element.setPointerCapture(event.pointerId);
+    if (event.pointerType === "mouse" && event.button === 0) this.capture();
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     this.pinch = 0;
     this.flight = null;
   };
 
+  /** Turns the view as the hand moves: right looks right, up looks up. */
+  private look(dx: number, dy: number, turn: number) {
+    this.pose.heading = (this.pose.heading + dx * turn + 360) % 360;
+    this.pose.pitch = clamp(this.pose.pitch - dy * turn, -89, 89);
+    this.moved = true;
+  }
+
   private pointerMove = (event: PointerEvent) => {
+    if (this.captured) {
+      if (!event.movementX && !event.movementY) return;
+      if (this.fresh) {
+        // The first report can be the way of the cursor to the middle.
+        this.fresh = false;
+        return;
+      }
+      this.flight = null;
+      // Some systems report a wild jump now and then.
+      const most = window.innerWidth / 2;
+      this.look(
+        clamp(event.movementX, -most, most),
+        clamp(event.movementY, -most, most),
+        MOUSE,
+      );
+      return;
+    }
     const last = this.pointers.get(event.pointerId);
     if (!last) return;
     const dx = event.clientX - last.x;
@@ -111,11 +201,7 @@ export class FreeCamera {
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (this.pointers.size === 1) {
       if (event.buttons & 2) this.pan(dx, dy);
-      else {
-        const turn = event.pointerType === "touch" ? 0.22 : 0.16;
-        this.pose.heading = (this.pose.heading - dx * turn + 360) % 360;
-        this.pose.pitch = clamp(this.pose.pitch + dy * turn, -89, 89);
-      }
+      else this.look(dx, dy, event.pointerType === "touch" ? TOUCH : MOUSE);
     } else if (this.pointers.size === 2) {
       const [a, b] = [...this.pointers.values()];
       const spread = Math.hypot(a.x - b.x, a.y - b.y);
@@ -132,7 +218,7 @@ export class FreeCamera {
   };
 
   private wheel = (event: WheelEvent) => {
-    // Let the page scroll until the player has clicked into the map.
+    // Let the page scroll until the player is in the game.
     if (document.activeElement !== this.element) return;
     event.preventDefault();
     this.flight = null;

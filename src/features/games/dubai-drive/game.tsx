@@ -1,6 +1,13 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Copy, ExternalLink, Search } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Copy,
+  ExternalLink,
+  Mouse,
+  Search,
+} from "lucide-react";
 import {
   type PointerEvent as ReactPointerEvent,
   useEffect,
@@ -56,6 +63,8 @@ export function DubaiDrive() {
   const [round, setRound] = useState(0);
   const chosen = useRef<{ share: number; strict: boolean }>(null);
   const [report, setReport] = useState<string | null>(null);
+  /** Moving the mouse looks around, without a cursor. */
+  const [captured, setCaptured] = useState(false);
   const lastPose = useRef<Pose | null>(null);
   const wanted = useRef<{ time: TimeOfDay; labels: boolean; pose?: Pose }>({
     time: "day",
@@ -70,6 +79,16 @@ export function DubaiDrive() {
     };
     setGraphics({ choice, auto });
     setRound(1);
+  }, []);
+
+  useEffect(() => {
+    const change = () =>
+      setCaptured(
+        document.pointerLockElement !== null &&
+          document.pointerLockElement === canvas.current,
+      );
+    document.addEventListener("pointerlockchange", change);
+    return () => document.removeEventListener("pointerlockchange", change);
   }, []);
 
   function setQuality(choice: Choice) {
@@ -185,6 +204,12 @@ export function DubaiDrive() {
     };
   }, [round]);
 
+  /** After a choice in a menu the keys steer again, instead of the menu. */
+  function backToMap(event: Event) {
+    event.preventDefault();
+    canvas.current?.focus({ preventScroll: true });
+  }
+
   function flyTo(pose: Pose) {
     wanted.current.pose = pose;
     world.current?.controls.goTo(pose, reducedMotion());
@@ -224,7 +249,7 @@ export function DubaiDrive() {
                 <SelectTrigger id="dubai-place">
                   <SelectValue placeholder="Choose a landmark" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent onCloseAutoFocus={backToMap}>
                   {landmarks.map((l) => (
                     <SelectItem key={l.id} value={l.id}>
                       {l.name}
@@ -246,7 +271,7 @@ export function DubaiDrive() {
                 <SelectTrigger id="dubai-time">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent onCloseAutoFocus={backToMap}>
                   <SelectItem value="day">Day</SelectItem>
                   <SelectItem value="sunset">Sunset</SelectItem>
                   <SelectItem value="night">Night</SelectItem>
@@ -304,9 +329,14 @@ export function DubaiDrive() {
                 <ExternalLink size={15} /> Compare on Google Maps
               </a>
             )}
-            <p className="sidebar-hint">
-              Drag to look. WASD or arrow keys to fly, E and Q for up and down,
-              Shift to go faster, scroll to zoom.
+            <p className="sidebar-hint dubai-with-mouse">
+              Click the map, then move the mouse to look. WASD or arrow keys to
+              fly, E and Q for up and down, Shift to go faster, scroll to zoom.
+              Esc frees the mouse.
+            </p>
+            <p className="sidebar-hint dubai-with-touch">
+              Left thumb to fly, swipe to look, arrows for up and down, pinch to
+              zoom.
             </p>
           </>
         }
@@ -319,7 +349,7 @@ export function DubaiDrive() {
               ref={canvas}
               tabIndex={0}
               className="dubai-canvas"
-              aria-label="3D map of Dubai. Use WASD or arrow keys to fly, E and Q to change height, and drag to look around."
+              aria-label="3D map of Dubai. Use WASD or arrow keys to fly, and E and Q to change height. Click, then move the mouse to look around; Escape frees the mouse. On a touchscreen, swipe to look."
             />
             <canvas
               key={`names-${round}`}
@@ -351,6 +381,11 @@ export function DubaiDrive() {
                 style={{ rotate: `${-status.pose.heading}deg` }}
               >
                 N
+              </span>
+            )}
+            {status && !captured && !report && !error && (
+              <span className="dubai-capture dubai-with-mouse">
+                <Mouse size={16} aria-hidden="true" /> Click to look around
               </span>
             )}
             <TouchControls world={world} />
@@ -575,14 +610,19 @@ function OverviewMap({
   );
 }
 
+/** Radius of the joystick in pixels. */
+const STICK = 56;
+
 function TouchControls({ world }: { world: React.RefObject<World | null> }) {
+  /** Where the thumb came down; the joystick appears around it. */
+  const [base, setBase] = useState<{ x: number; y: number } | null>(null);
   const [knob, setKnob] = useState({ x: 0, y: 0 });
+  const down = useRef({ x: 0, y: 0 });
 
   function steer(event: ReactPointerEvent<HTMLDivElement>) {
     if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
-    const box = event.currentTarget.getBoundingClientRect();
-    let x = ((event.clientX - box.left) / box.width) * 2 - 1;
-    let y = ((event.clientY - box.top) / box.height) * 2 - 1;
+    let x = (event.clientX - down.current.x) / STICK;
+    let y = (event.clientY - down.current.y) / STICK;
     const length = Math.max(Math.hypot(x, y), 1);
     x /= length;
     y /= length;
@@ -594,6 +634,7 @@ function TouchControls({ world }: { world: React.RefObject<World | null> }) {
     }
   }
   function release() {
+    setBase(null);
     setKnob({ x: 0, y: 0 });
     const stick = world.current?.controls.stick;
     if (stick) stick.x = stick.z = 0;
@@ -613,16 +654,28 @@ function TouchControls({ world }: { world: React.RefObject<World | null> }) {
   return (
     <div className="dubai-touch">
       <div
-        className="dubai-stick"
+        className="dubai-thumb"
         aria-hidden="true"
         onPointerDown={(event) => {
+          if (base) return; // one thumb steers
           event.currentTarget.setPointerCapture(event.pointerId);
-          steer(event);
+          const box = event.currentTarget.getBoundingClientRect();
+          down.current = { x: event.clientX, y: event.clientY };
+          setBase({ x: event.clientX - box.left, y: event.clientY - box.top });
         }}
         onPointerMove={steer}
         onLostPointerCapture={release}
       >
-        <span style={{ translate: `${knob.x * 34}px ${knob.y * 34}px` }} />
+        <div
+          className="dubai-stick"
+          style={
+            base
+              ? { left: base.x - STICK, top: base.y - STICK, opacity: 1 }
+              : undefined
+          }
+        >
+          <span style={{ translate: `${knob.x * 34}px ${knob.y * 34}px` }} />
+        </div>
       </div>
       <div className="dubai-lift">
         <Button variant="outline" size="icon" aria-label="Fly up" {...lift(1)}>

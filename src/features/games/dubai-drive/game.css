@@ -19,10 +19,7 @@
 }
 .dubai-canvas {
   touch-action: none;
-  cursor: grab;
-}
-.dubai-canvas:active {
-  cursor: grabbing;
+  cursor: pointer;
 }
 .dubai-canvas:focus-visible {
   outline: none;
@@ -208,7 +205,26 @@
 .dubai-compare:hover {
   text-decoration: underline;
 }
-.dubai-touch {
+/* How to take the mouse; gone while it looks around. */
+.dubai-capture {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #211a30db;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dubai-touch,
+.dubai-with-touch {
   display: none;
 }
 .play-panel-fullscreen .dubai-surface {
@@ -220,15 +236,21 @@
   }
 }
 @media (pointer: coarse) {
-  .dubai-touch {
-    position: absolute;
-    inset: auto 14px 34px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    pointer-events: none;
+  .dubai-with-mouse {
+    display: none;
   }
-  .dubai-stick,
+  .dubai-with-touch {
+    display: block;
+  }
+  .dubai-touch {
+    display: contents;
+  }
+  /* The left thumb steers from anywhere in this corner. */
+  .dubai-thumb {
+    position: absolute;
+    inset: 40% 54% 0 0;
+  }
+  .dubai-thumb,
   .dubai-lift {
     pointer-events: auto;
     touch-action: none;
@@ -236,8 +258,13 @@
     -webkit-user-select: none;
   }
   .dubai-stick {
+    position: absolute;
+    left: 14px;
+    top: calc(100% - 146px);
     width: 112px;
     height: 112px;
+    opacity: 0.7;
+    pointer-events: none;
     display: grid;
     place-items: center;
     border-radius: 50%;
@@ -251,6 +278,9 @@
     background: #ffffffd9;
   }
   .dubai-lift {
+    position: absolute;
+    right: 14px;
+    bottom: 34px;
     display: grid;
     gap: 10px;
   }
