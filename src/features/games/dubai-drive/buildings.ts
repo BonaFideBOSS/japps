@@ -468,6 +468,7 @@ export function buildings(
           style,
           seed,
           trim,
+          v.tops.slice(1),
         );
     });
   }

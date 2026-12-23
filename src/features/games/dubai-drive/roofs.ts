@@ -25,6 +25,8 @@ export function roofscape(
   style: number,
   seed: number,
   stone: number[],
+  /** Outlines of courtyards, which stay open to the sky. */
+  yards: ArrayLike<number>[] = [],
 ) {
   if (area < 60) return;
   const ca = Math.cos(turn);
@@ -63,8 +65,19 @@ export function roofscape(
     ]) {
       const s = u + a * (w + margin);
       const t = v + b * (d + margin);
-      if (!inside(flat, outer, s * ca - t * sa, t * ca + s * sa)) return false;
+      const [x, z] = [s * ca - t * sa, t * ca + s * sa];
+      if (!inside(flat, outer, x, z)) return false;
+      for (const yard of yards)
+        if (inside(yard, yard.length / 2, x, z)) return false;
     }
+    // A corner of a courtyard may poke in between those of the box.
+    for (const yard of yards)
+      for (let i = 0; i < yard.length; i += 2) {
+        const s = yard[i] * ca + yard[i + 1] * sa;
+        const t = yard[i + 1] * ca - yard[i] * sa;
+        if (Math.abs(s - u) < w + margin && Math.abs(t - v) < d + margin)
+          return false;
+      }
     if (!lift)
       for (const [a, b, c, e] of taken)
         if (Math.abs(a - u) < c + w + 0.3 && Math.abs(b - v) < e + d + 0.3)
