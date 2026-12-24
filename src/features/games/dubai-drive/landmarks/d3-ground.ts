@@ -319,23 +319,7 @@ function point(m: Model) {
       paint("#e6e4de", 0.2),
     );
   pole(-482, 27, 14);
-  const cloth = (u: number, v: number): Vec => [
-    -482 - u * 3.4,
-    11.2 + v * 2.4 - u * 0.5,
-    27 + Math.sin(u * 5) * 0.28 + u * 0.7,
-  ];
-  for (const [u0, u1, v0, v1, look] of [
-    [0, 0.25, 0, 1, "#b3202a"],
-    [0.25, 1, 0.667, 1, "#15713a"],
-    [0.25, 1, 0.333, 0.667, "#eceae4"],
-    [0.25, 1, 0, 0.333, "#1b1b1c"],
-  ] as const)
-    m.sheet(
-      u0 ? 6 : 2,
-      1,
-      (u, v) => cloth(u0 + (u1 - u0) * u, v0 + (v1 - v0) * v),
-      fabric(look, 0.1),
-    );
+  m.flag([-482, 11.2, 27], 3.6, 2.4, "emirates");
   for (const [x, z] of [
     [-494, 31.5],
     [-471, 27],

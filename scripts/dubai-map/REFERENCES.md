@@ -1,0 +1,102 @@
+# Checklist of the material supplied by the project owner
+
+One line for everything received: photos, videos, sounds, screenshots and links. The pictures and recordings
+themselves are never part of the game or of this repository; they are only looked at or listened to.
+
+- `[x]` used, and the result is in the published version
+- `[~]` built, waits for the next update
+- `[ ]` not used yet, or only looked through
+
+"Used" means that the place was built or corrected after it. What still differs or is guessed stands in
+[PROGRESS.md](PROGRESS.md).
+
+## 21 to 23 December 2026
+
+- [x] 20 screenshots of Jumeirah Lakes Towers, 9 street photos of Cluster M, 2 of the McDonald's
+- [x] Video of the car park and roads of Cluster M
+- [x] 23 photos of metro stations (gold shells, Al Furjan and others)
+- [x] DIAC Park and University of Birmingham: photo pack and 2 photos
+- [x] The Myriad: photo pack
+- [x] Academic City: photo pack
+- [x] Dubai Silicon Oasis: photo pack
+- [x] Dubai Design District: photo pack
+- [x] Uptown Tower: photo pack
+- [x] Dubai Marina 1, roads and junctions: photo pack
+- [x] Dubai Marina 2, buildings and facades: photo pack
+- [x] Dubai Marina 3, waterfront and walkways: photo pack
+- [x] Dubai Marina 4, bridges and night views: photo pack
+- [x] Dubai Marina 5, tram and waterfront videos: photo pack
+
+## 24 December 2026
+
+- [x] Mall of the Emirates and surroundings: photo pack and screenshot
+- [ ] 20 screenshots of dubai360.com, measure for the realism of the whole map
+  - [ ] Atlantis The Palm from the air: hotel, gardens, stone breakwater with the red path, water
+  - [ ] Atlantis, terrace of the bridge suite: beach, pool, sunshades, facade details, monorail over the sea
+  - [ ] Al Sufouh Road from the air: villas, gardens, sand plots, One&Only, twin Al Kazim Towers
+  - [ ] Barsha Heights and The Greens from the air
+  - [ ] Palm Jumeirah and Palm interchange from the air
+  - [ ] Sheikh Zayed Road between Marina and JLT, Emirates Golf Club
+- [ ] 000 Sounds of Dubai: 18 recordings (water, wind, fountain; traffic, horns and boat engines are kept for later)
+- [ ] 001 Downtown, souk and lake at night: 85 pictures
+- [ ] 002 Downtown, souk and lake at night: 61 pictures
+- [ ] 003 Downtown, boulevard at night: 75 pictures
+- [ ] 004 Downtown, boulevard at night: 71 pictures
+- [ ] 005 Skyline and landmarks: 82 pictures (Museum of the Future, Palm, Atlantis The Royal, Burj Al Arab, Ain Dubai, interchanges, Expo City)
+- [ ] 006 Skyline and landmarks: 73 pictures
+- [ ] 007 Skyline and landmarks: 64 pictures (Marina, Palm, Ain Dubai by night)
+- [ ] 008 Skyline and landmarks: 44 pictures
+- [ ] 009 Downtown, mall surroundings: 75 pictures
+- [ ] 010 Downtown, mall surroundings: 83 pictures
+- [ ] 011 Downtown, mall surroundings: 66 pictures
+- [ ] 012 Downtown, parks and promenades: 80 pictures
+- [ ] 013 Downtown, parks and promenades: 79 pictures
+- [ ] 014 Aerial and city views: 83 pictures, places have to be checked
+- [ ] 015 Aerial and city views: 76 pictures, places have to be checked
+- [ ] 016 Aerial and city views: 56 pictures, places have to be checked
+- [ ] 017 Downtown in the evening: 83 pictures
+- [ ] 018 Downtown in the evening: 87 pictures
+- [ ] 019 Downtown in the evening: 91 pictures
+- [ ] 020 Downtown in the evening: 38 pictures
+- [ ] 021 Dubai Marina: 85 pictures (much of it shows JBR and The Beach)
+- [ ] 022 Dubai Marina: 74 pictures
+- [ ] 023 JBR, The Walk and the beach: 96 pictures
+- [ ] 024 JBR, The Walk and the beach: 83 pictures
+- [ ] 025 Bluewaters and its footbridge: 100 pictures
+- [ ] 026 Bluewaters: 87 pictures
+- [ ] 027 Marina and Bluewaters night: 102 pictures (Bluewaters and waterfront)
+- [ ] 028 Marina and Bluewaters night: 121 pictures (Bluewaters and waterfront, Bluewaters bridge and JBR shore)
+- [ ] 029 Marina and Bluewaters night: 104 pictures (Bluewaters retail promenade, Bluewaters bridge and JBR shore)
+- [ ] 030 Marina and Bluewaters night: 91 pictures (Marina and Bluewaters corridor, Bluewaters retail promenade)
+- [ ] 031 Aerial and city views, check location: 77 pictures (Dubai skyline - verify towers, Ain Dubai and JBR, Dubai Marina)
+- [ ] 032 Aerial and city views, check location: 2 pictures (Dubai Marina)
+- [ ] 033 Downtown, Fountain and Souk: 68 pictures (Downtown - Burj Khalifa and lake, Fountain bridge area)
+- [ ] 034 Downtown, Fountain and Souk: 75 pictures (Souk Al Bahar area, Fountain bridge area)
+- [ ] 035 Downtown, Fountain and Souk: 71 pictures (Dubai Fountain area, Souk Al Bahar area)
+- [ ] 036 Downtown, Fountain and Souk: 65 pictures (Dubai Fountain area)
+- [ ] 037 Downtown, Fountain and Souk: 49 pictures (Dubai Fountain area)
+- [ ] 038 Downtown, Park and Opera: 61 pictures (Dubai Mall waterfront approach)
+- [ ] 039 Downtown, Park and Opera: 59 pictures (Dubai Mall waterfront approach, Dubai Opera area)
+- [ ] 040 Downtown, Park and Opera: 67 pictures (Burj Park area, Dubai Opera area)
+- [ ] 041 Downtown, Park and Opera: 66 pictures (Burj Park area)
+- [ ] 042 Downtown, Park and Opera: 40 pictures (Burj Plaza area, Burj Park area)
+- [ ] 043 Dubai Marina: 57 pictures (Dubai Marina Walk)
+- [ ] 044 Dubai Marina: 57 pictures (Dubai Marina Walk)
+- [ ] 045 Dubai Marina: 58 pictures (Dubai Marina Walk)
+- [ ] 046 Dubai Marina: 62 pictures (Dubai Marina Walk, Marina to Old Dubai - verify transition)
+- [ ] 047 Dubai Marina: 34 pictures (Marina to Old Dubai - verify view, Marina to Old Dubai - verify transition)
+- [ ] 048 Al Fahidi: 64 pictures (Al Fahidi vicinity - verify street, Marina to Old Dubai - verify view)
+- [ ] 049 Al Fahidi: 64 pictures (Al Fahidi vicinity - verify street)
+- [ ] 050 Al Fahidi: 66 pictures (Al Fahidi vicinity - verify street)
+- [ ] 051 Al Fahidi: 10 pictures (Al Fahidi vicinity - verify street)
+- [ ] 052 Bur Dubai: 81 pictures (Old Dubai - verify route)
+- [ ] 053 Bur Dubai: 70 pictures (Old Dubai - verify route, Bur Dubai souk approach)
+- [ ] 054 Dubai Creek: 84 pictures (Dubai Creek abra station, Dubai Creek crossing)
+- [ ] 055 Dubai Creek: 23 pictures (Dubai Creek crossing)
+- [ ] 056 Deira and souks: 71 pictures (Deira - Old Baladiya and souks)
+- [ ] 057 Deira and souks: 24 pictures (Deira - Old Baladiya and souks)
+
+## Links
+
+- [x] youtube.com/@DubaiStreetsWalker and the JLT drives: only the public still pictures could be seen
+- [ ] dubai360.com: refuses automated visitors, used through the screenshots above

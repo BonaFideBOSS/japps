@@ -20,22 +20,25 @@
     },
     {
       "id": "1aaf7908",
-      "name": "Act One",
+      "name": "St. Regis Residences Tower 1",
       "style": "apartment",
       "look": "balcony_stacks",
       "wall": "#e4ddcf",
       "glass": "blue",
-      "source": "Emaar tower; pale stone and blue glass from general knowledge; height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12",
-      "height": 193.3
+      "source": "roof height published by CTBUH (top 269.3 m), due 2027; earlier taken for Act One, which stands at 62637798",
+      "height": 247.2,
+      "floors": 68
     },
     {
       "id": "06e10998",
-      "name": "Act Two",
+      "name": "St. Regis Residences Tower 2",
       "style": "apartment",
       "look": "balcony_stacks",
       "wall": "#e4ddcf",
       "glass": "blue",
-      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+      "source": "roof height published by CTBUH (top 179.5 m), due 2027; earlier taken for Act Two, which stands at 47f1758a",
+      "height": 159.7,
+      "floors": 44
     },
     {
       "id": "67d66fd6",
@@ -44,7 +47,9 @@
       "look": "balcony_stacks",
       "wall": "#e2d8c6",
       "glass": "blue",
-      "source": "height as mapped; pale stone and blue glass from general knowledge"
+      "source": "height as mapped; pale stone and blue glass from general knowledge",
+      "height": 245,
+      "floors": 65
     },
     {
       "id": "e062549a",
@@ -335,7 +340,8 @@
       "wall": "#dbcaa9",
       "glass": "blue",
       "sign": "RAMADA",
-      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+      "source": "Emaar tower; pale stone and blue glass from general knowledge",
+      "floors": 38
     },
     {
       "id": "c2739353",
@@ -368,7 +374,9 @@
       "trim": "#dcd0b4",
       "glass": "blue",
       "crown": "stepped",
-      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building"
+      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building",
+      "height": 85,
+      "floors": 29
     },
     {
       "id": "63140bca",
@@ -390,7 +398,9 @@
       "trim": "#dcd0b4",
       "glass": "blue",
       "crown": "stepped",
-      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building"
+      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building",
+      "height": 76,
+      "floors": 26
     },
     {
       "id": "6c0ef2fa",
@@ -576,7 +586,9 @@
       "glass": "black",
       "source": "Emaar tower; pale stone and blue glass from general knowledge; seen in DubaiStreetsWalker uzz_3n9UxTQ-1, eswa96zDfTk-2 (by its place right of the EDITION; beige frame in blocks of about 5 storeys, dark glazing, dark crown with white EMAAR letters at the roof edge, not over the door)",
       "trim": "#4b4e52",
-      "crown": "flat"
+      "crown": "flat",
+      "height": 199.5,
+      "floors": 57
     },
     {
       "id": "6d37ebec",
@@ -632,7 +644,9 @@
       "source": "appearance from general knowledge of the building; seen in DubaiStreetsWalker uzz_3n9UxTQ-1, eswa96zDfTk-2, KtxvVOOLA3E-2 (by its place between Boulevard Point and the EDITION; plain ochre stone base about 6 storeys high)",
       "trim": "#dcd0b4",
       "glass": "blue",
-      "crown": "stepped"
+      "crown": "stepped",
+      "height": 208,
+      "floors": 46
     },
     {
       "id": "3cf1790f",

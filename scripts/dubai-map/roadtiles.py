@@ -1,6 +1,7 @@
 """Packs the road pieces and far-view street parts of stages 6 and 7 for tiles.py."""
 import collections
 import pickle
+import zlib
 
 import numpy as np
 
@@ -86,6 +87,11 @@ class Streets:
         return out
 
 
+def signature(start):
+    """Tells one build of the roads from another."""
+    return zlib.crc32(start.tobytes())
+
+
 def collect(want=None, green=None):
     """Arrays of every tile (or only those in `want`), and the road names they refer to.
     `green` tells how planted the surroundings of each road are."""
@@ -151,6 +157,10 @@ def collect(want=None, green=None):
                 ramp = 10 <= kind[i] <= 12 and np.abs(p[:, 2]).max() > 0.02
                 for v in streets.clear(q) if ramp else decks.outside(q) if 4 <= kind[i] <= 12 else [q]:
                     emit(t, v, kind[i], flag[i], *w, phase[i] if rail else phase[i] + at, lanes[i] + extra[i] * 16, name[i], road[i], sides[i], g)
+    # Footpaths name their road by its number, which every build of the roads gives anew.
+    old = [t for t, v in far.items() if (want is None or t in want) and v.get("of") != signature(M["start"])]
+    if old:
+        raise SystemExit(f"{len(old)} tiles have streets of an older road network, renew them with street_tiles.py: " + " ".join(f"{i}_{j}" for i, j in old))
     for t, v in far.items():
         if want is not None and t not in want:
             continue

@@ -5,10 +5,11 @@ import {
   type Deck,
   gatesAt,
   hallAt,
+  hasLanes,
   island,
   LANE,
   laneAt,
-  RAMP,
+  rampAt,
   WAY,
 } from "../decks";
 import { type Bay, deckBays, rearBays } from "../parking";
@@ -16,9 +17,22 @@ import { patch } from "../shaders";
 import { hasCloseUp, plainTexture } from "./close-up";
 
 /** The picture's corner and size in the deck's own metres. */
-export const SHEET = { x: -84, z: -94, w: 168, d: 186 };
+const sheetOf = (deck: Deck) => ({
+  x: -84,
+  z: -98,
+  w: 168,
+  d: Math.ceil(deck.end) + 106,
+});
+
+/** Coats of newer asphalt, by eye from pictures of 2021: blue-grey ones. */
+const COATS: Record<string, { ring?: string; west?: string }> = {
+  K: { ring: "#4f5a66" },
+  T: { west: "#8b93a0" },
+  U: { west: "#8b93a0" },
+};
 
 const ASPHALT = "#6d6861";
+const ORANGE = "#b3682f";
 const RED = "#8f4b40";
 const YELLOW = "#cf9f4a";
 const WHITE = "#d9d5ca";
@@ -61,20 +75,25 @@ function arrow(ctx: Ctx, x: number, z: number, turn: number, bend = 0) {
 }
 
 /** Red ground with yellow stripes across it, as between two carriageways. */
-function hatch(ctx: Ctx, corners: [number, number][], slope: number) {
+function hatch(
+  ctx: Ctx,
+  corners: [number, number][],
+  slope: number,
+  ground: string,
+) {
   const path = new Path2D();
   for (const [x, z] of corners) path.lineTo(x, z);
   path.closePath();
-  ctx.fillStyle = RED;
+  ctx.fillStyle = ground;
   ctx.fill(path);
   ctx.save();
   ctx.clip(path);
   ctx.strokeStyle = YELLOW;
-  ctx.lineWidth = 0.28;
+  ctx.lineWidth = 0.14;
   ctx.beginPath();
-  for (let k = -40; k < 40; k++) {
-    ctx.moveTo(corners[0][0] + k * 0.85 - 30, corners[0][1] - 30 * slope);
-    ctx.lineTo(corners[0][0] + k * 0.85 + 30, corners[0][1] + 30 * slope);
+  for (let k = -25; k < 25; k++) {
+    ctx.moveTo(corners[0][0] + k * 1.5 - 30, corners[0][1] - 30 * slope);
+    ctx.lineTo(corners[0][0] + k * 1.5 + 30, corners[0][1] + 30 * slope);
   }
   ctx.stroke();
   ctx.restore();
@@ -167,28 +186,35 @@ function lane(ctx: Ctx, deck: Deck, s: number) {
     if (z < foot - 6) arrow(ctx, middle, z, ahead);
 }
 
-/** The gap between two rows of spaces back to back, along the first lane. */
-export const GAP = 38.95;
-
 function draw(canvas: HTMLCanvasElement, deck: Deck, scale: number) {
-  canvas.width = Math.round(SHEET.w * scale);
-  canvas.height = Math.round(SHEET.d * scale);
+  const sheet = sheetOf(deck);
+  canvas.width = Math.round(sheet.w * scale);
+  canvas.height = Math.round(sheet.d * scale);
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  ctx.setTransform(scale, 0, 0, scale, -SHEET.x * scale, -SHEET.z * scale);
+  ctx.setTransform(scale, 0, 0, scale, -sheet.x * scale, -sheet.z * scale);
   ctx.fillStyle = ASPHALT;
-  ctx.fillRect(SHEET.x, SHEET.z, SHEET.w, SHEET.d);
+  ctx.fillRect(sheet.x, sheet.z, sheet.w, sheet.d);
   // Joints of the concrete bays below show through the asphalt.
   ctx.strokeStyle = "rgba(60,56,50,.35)";
   ctx.lineWidth = 0.07;
   ctx.beginPath();
   for (let u = -80; u <= 80; u += 16) {
-    ctx.moveTo(u, SHEET.z);
-    ctx.lineTo(u, SHEET.z + SHEET.d);
-    ctx.moveTo(SHEET.x, u);
-    ctx.lineTo(SHEET.x + SHEET.w, u);
+    ctx.moveTo(u, sheet.z);
+    ctx.lineTo(u, sheet.z + sheet.d);
+    ctx.moveTo(sheet.x, u);
+    ctx.lineTo(sheet.x + sheet.w, u);
   }
   ctx.stroke();
+  const coat = COATS[deck.name] ?? {};
+  if (coat.ring) {
+    // The roundabout, the ramp and the lanes beside it.
+    ctx.fillStyle = coat.ring;
+    ctx.beginPath();
+    ctx.arc(0, 0, deck.ring + 4.1, 0, 7);
+    ctx.fill();
+    ctx.fillRect(-WAY, 18, WAY * 2, deck.foot - 18);
+  }
   // Worn patches and oil.
   for (let i = 0; i < 90; i++) {
     const [x, z] = [((i * 73) % 160) - 80, ((i * 47) % 170) - 86];
@@ -239,8 +265,8 @@ function draw(canvas: HTMLCanvasElement, deck: Deck, scale: number) {
   // Ways in to the small car parks by the lake: give-way line and arrows.
   for (const box of deck.lots) {
     const s = Math.sign(box[0] + box[2]);
-    const near = Math.min(Math.abs(box[0]), Math.abs(box[2]));
-    const [x, z] = [s * (near + 7.8), box[3] - 1.5];
+    const near = Math.max(Math.min(Math.abs(box[0]), Math.abs(box[2])), 18);
+    const [x, z] = [s * (near + 6.4), Math.max(box[3] - 1.5, -26)];
     ctx.strokeStyle = WHITE;
     ctx.lineWidth = 0.22;
     ctx.beginPath();
@@ -250,68 +276,80 @@ function draw(canvas: HTMLCanvasElement, deck: Deck, scale: number) {
     arrow(ctx, x - s * 1.6, z - 3.6, 0);
     arrow(ctx, x + s * 1.6, z - 4.6, Math.PI);
   }
-  // Between the two halves of the ramp, where they meet the ring.
+  // Between the two halves of the ramp, where they meet the ring, and on both
+  // sides, where the lanes to the car parks part from them.
   hatch(
     ctx,
     [
-      [-6.2, kerb - 0.6],
+      [-5.6, kerb - 0.6],
       [0, kerb + 0.5],
-      [6.2, kerb - 0.6],
-      [1.7, RAMP + 5],
-      [-1.7, RAMP + 5],
+      [5.6, kerb - 0.6],
+      [1.7, 34],
+      [-1.7, 34],
     ],
     0.6,
+    ORANGE,
   );
+  for (const s of [-1, 1])
+    hatch(
+      ctx,
+      [
+        [s * 8.6, kerb - 0.2],
+        [s * 12.2, kerb - 3.4],
+        [s * 18.4, 25.4],
+        [s * 9.4, 27.2],
+      ],
+      0.6 * s,
+      ORANGE,
+    );
   ctx.strokeStyle = WHITE;
   ctx.lineWidth = 0.35;
   ctx.beginPath();
   for (const s of [-1, 1]) {
-    ctx.moveTo(s * 6.8, kerb - 0.2);
-    ctx.lineTo(s * (hallAt(deck, s) - 0.8), kerb - 3.5);
+    ctx.moveTo(s * 13.2, kerb - 3.4);
+    ctx.lineTo(s * 19.4, kerb - 5.4);
   }
   ctx.stroke();
-  for (const [z, s] of [
-    [36, 1],
-    [52, 1],
-    [66, 1],
-    [36, -1],
-    [52, -1],
-    [66, -1],
-  ]) {
-    if (z < deck.foot - 3) arrow(ctx, s * 2.95, z, s > 0 ? 0 : Math.PI);
-  }
+  const from = rampAt(deck);
+  for (const z of [from + 8, from + 24, from + 38])
+    for (const s of [1, -1])
+      if (z < deck.foot - 3) arrow(ctx, s * 2.95, z, s > 0 ? 0 : Math.PI);
+  if (!hasLanes(deck))
+    for (const z of [34, 52, 70])
+      for (const s of [1, -1]) arrow(ctx, s * 2.95, z, s > 0 ? 0 : Math.PI);
   // Where the ramp and its lanes come out: worn in from the colour of the street.
   const apron = ctx.createLinearGradient(0, deck.foot - 6, 0, deck.end);
   apron.addColorStop(0, "rgba(82,79,76,0)");
   apron.addColorStop(1, "rgba(82,79,76,1)");
-  for (const s of [-1, 1]) lane(ctx, deck, s);
+  if (hasLanes(deck)) for (const s of [-1, 1]) lane(ctx, deck, s);
   ctx.fillStyle = apron;
   ctx.fillRect(-20, deck.foot - 6, 40, deck.end - deck.foot + 7);
   // Car parks over the two halls: pale worn concrete between the red spaces.
   for (const [x0, , x1, z1] of deck.halls) {
-    ctx.fillStyle = "rgba(176,168,153,.62)";
-    ctx.fillRect(Math.min(x0, x1) - 2, 27.6, Math.abs(x1 - x0) + 4, z1 - 26);
+    ctx.fillStyle =
+      x0 + x1 < 0 && coat.west ? coat.west : "rgba(176,168,153,.5)";
+    ctx.fillRect(Math.min(x0, x1) - 1, 28.8, Math.abs(x1 - x0) + 1.4, z1 - 28);
   }
   const rear = rearBays(deck);
   bays(ctx, deckBays(deck).slice(0, -rear.length || undefined), true);
-  bays(ctx, rear, false);
+  bays(ctx, rear, deck.look.rear === "red");
   for (const box of deck.halls) {
     const s = Math.sign(box[0] + box[2]);
-    const inner = hallAt(deck, s);
     const outer = Math.max(Math.abs(box[0]), Math.abs(box[2]));
     const aisle = deck.aisles[s < 0 ? 0 : 1];
-    for (const [u, turn] of [
-      [inner + 14, (s * Math.PI) / 2],
-      [outer - 14, (s * Math.PI) / 2],
-    ])
-      arrow(ctx, s * u, 30, turn);
-    arrow(ctx, s * aisle, 41, Math.PI, 0);
-    arrow(ctx, s * aisle, 57, Math.PI, 0);
-    // Crossing at the way in, white and yellow.
-    for (let i = 0; i < 9; i++) {
-      ctx.fillStyle = i % 2 ? YELLOW : WHITE;
-      ctx.fillRect(s * (inner + 5.6) - 1.4, 27.2 + i * 0.66, 2.8, 0.42);
-    }
+    const lanes = hasLanes(deck) ? [26, 43.6, 62.4] : [31, 48.6, 65.8, 82.8];
+    lanes.forEach((z, i) => {
+      for (const u of [outer * 0.45, outer * 0.75])
+        arrow(ctx, s * u, z, ((i % 2 ? -s : s) * Math.PI) / 2);
+    });
+    if (!hasLanes(deck)) continue;
+    // Red bays end in strips of pink blocks.
+    ctx.fillStyle = "#9a7266";
+    for (const z of [34.75, 52.9])
+      ctx.fillRect(s * (aisle + 4.5) - 0.9, z - 5, 1.8, 10);
+    ctx.fillRect(s * (aisle - 2.6) - 3.2, box[3] - 7.4, 6.4, 5.4);
+    arrow(ctx, s * (aisle + 1.3), 40, Math.PI, 0);
+    arrow(ctx, s * (aisle - 1.4), 50, 0, 0);
   }
 }
 
@@ -396,11 +434,12 @@ export class DeckTop {
 
   build(deck: Deck) {
     const g = new THREE.BufferGeometry();
+    const sheet = sheetOf(deck);
     const p = new Float32Array(this.position);
     const uv = new Float32Array((p.length / 3) * 2);
     for (let i = 0; i < uv.length / 2; i++) {
-      uv[i * 2] = (p[i * 3] - SHEET.x) / SHEET.w;
-      uv[i * 2 + 1] = (p[i * 3 + 2] - SHEET.z) / SHEET.d;
+      uv[i * 2] = (p[i * 3] - sheet.x) / sheet.w;
+      uv[i * 2 + 1] = (p[i * 3 + 2] - sheet.z) / sheet.d;
     }
     g.setAttribute("position", new THREE.BufferAttribute(p, 3));
     g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));

@@ -26,8 +26,8 @@ function parasol() {
       const a = (i / sides) * Math.PI * 2;
       return v(Math.cos(a) * r, y, Math.sin(a) * r);
     });
-  parts.push([sail([ring(0.02, 2.62), ring(1.55, 2.15)]), "#efe8d8"]);
-  parts.push([sail([ring(1.55, 2.15), ring(1.56, 2)]), "#e2d8c2"]);
+  parts.push([sail([ring(0.02, 2.62), ring(1.55, 2.15)]), "#efe8d8", 0.2]);
+  parts.push([sail([ring(1.55, 2.15), ring(1.56, 2)]), "#e2d8c2", 0.7]);
   parts.push([cylinder(0.03, 0.03, 2.6), "#7a5a3a"]);
   for (const x of [-1.05, 1.05]) {
     parts.push([block(0.66, 0.05, 1.95, x, 0.28, 0.1), "#8a6a48"]);
@@ -137,6 +137,7 @@ function playground() {
       [cloth(-7.4, 4, 5.2), cloth(-1.8, 3.4, 4.2), cloth(3.6, 4, 4.7)],
     ]),
     "#d8c39a",
+    1,
   ]);
   for (const [x, z, y] of [
     [-7.5, -4.1, 4.8],
@@ -171,7 +172,7 @@ function shade() {
       }),
     );
   }
-  parts.push([sail(rows), "#e9e2d0"]);
+  parts.push([sail(rows), "#e9e2d0", 0.6]);
   return merge(parts);
 }
 
@@ -188,7 +189,7 @@ export function outdoorGeometries(): Record<number, THREE.BufferGeometry> {
     55: shade(),
     56: merge([
       [cylinder(0.012, 0.012, 2.2), "#e8e8e0"],
-      [block(0.5, 0.34, 0.01, 0.25, 1.85), "#d23b2f"],
+      [block(0.5, 0.34, 0.01, 0.25, 1.85), "#d23b2f", 1],
     ]),
   };
 }

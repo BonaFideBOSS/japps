@@ -153,7 +153,7 @@ shapely.prepare(border)
 H = dict(np.load(CACHE / "heights.npz"))
 rows, g = load("building", ["id", "names", "height", "min_height", "num_floors", "subtype", "class", "facade_color",
                             "roof_shape", "has_parts", "sources", "geometry"])
-prow, pg = load("building_part", ["names", "height", "min_height", "num_floors", "facade_color", "roof_shape",
+prow, pg = load("building_part", ["id", "names", "height", "min_height", "num_floors", "facade_color", "roof_shape",
                                   "facade_material", "building_id", "is_underground", "geometry"])
 part_of = collections.defaultdict(list)
 # Parts of a neighbour that stand where a hand-made model does would show through it.
@@ -239,14 +239,25 @@ mosques = []
 kiosk = set(np.flatnonzero((shapely.area(g) < 400) & shapely.dwithin(decks.region(), g, 1)).tolist())
 town = looks.Town(H["x"], H["y"])
 doubled, podium = plots.stacked(rows, g, H["height"], H["known"])
+gone = []  # outlines that a hand-made model replaces: id, middle, area, height
+
+
+def replaced(k, r):
+    c = g[k].centroid
+    gone.append([r["id"][:8], round(c.x), round(-c.y), round(float(H["area"][k])), round(facts.LOOK.get(r["id"][:8], {}).get("height") or float(H["height"][k]))])
+
+
 for k, r in enumerate(rows):
     if r["id"][:8] in SKIP:
+        replaced(k, r)
         stat["landmark"] += 1
         footprints[r["id"][:8]] = [[round(x, 1), round(-y, 1)] for x, y in shapely.get_coordinates(shapely.simplify(g[k], 0.5))]
         continue
     known = facts.LOOK.get(r["id"][:8], {})
     if known.get("remove") or r["id"] in METRO or (k in doubled and not known):
         stat["removed"] += 1
+        if known.get("remove"):
+            replaced(k, r)
         continue
     r["kind"] = held.get(r["id"][:8], {}).get("kind", "")
     look = facts.code(known, r)
@@ -285,7 +296,8 @@ for k, r in enumerate(rows):
             pr = dict(prow[q], id=r["id"], subtype=r["subtype"], kind=r["kind"])
             pr["class"] = r["class"]
             raw = part_top(pr, h)
-            top = fit(raw)
+            # Facts may name a part by its own id, for towers of different height on one podium.
+            top = facts.LOOK.get(prow[q]["id"][:8], {}).get("height") or fit(raw)
             base = max(min(fit(pr["min_height"] or 0), top - 0.5), 0)
             # Only the highest part carries the crown and the sign.
             piece = look if raw > peak - 1 else (*look[:2], look[2] // 16 * 16, look[3])
@@ -337,6 +349,8 @@ for extra in facts.ADDED:
     st = STYLE[extra.get("style", "apartment")]
     B.append((extra["outline"], extra.get("base", 0), extra["height"], st, extra.get("wall", PALETTE[st][0]), facts.code(extra, {})))
 log(dict(stat))
+# A test makes sure that something stands in each of these places, see landmarks/bodies.ts.
+(sites.HERE.parent / "removed.json").write_text("[\n" + ",\n".join(json.dumps(v) for v in sorted(gone)) + "\n]\n")
 irow, ig = load("infrastructure", ["id", "class", "subtype", "names", "height", "geometry"])
 # Modelled by hand: the water feature of Expo City, the promenade on the Palm's crescent, the dock at Hatta Dam.
 for r in irow:
@@ -349,9 +363,13 @@ poly = (itype == 3) | (itype == 6)
 btree = shapely.STRtree(np.concatenate([g, shapely.from_wkt(json.loads((CACHE / "metro_bodies.json").read_text()))]))
 # Tram shelters bring their platforms along.
 TRAMS = shapely.STRtree(shapely.points([(p[2], -p[3]) for p in json.loads((PUBLIC / "metro.json").read_text())["pods"] if p[0] == "tram"]))
+OWN = sites.own()
+shapely.prepare(OWN)
 for want, st, dh in (("storage_tank", 9, 12), ("silo", 9, 18), ("pier", 7, 1.2), ("breakwater", 8, 1.8),
                      ("quay", 7, 1.6), ("water_tower", 9, 30), ("platform", 7, 1.0)):
     for k in np.flatnonzero((icls == want) & poly):
+        if want == "pier" and shapely.intersects(OWN, ig[k]) and shapely.area(shapely.intersection(shapely.make_valid(ig[k]), OWN)) > 0.5 * shapely.area(ig[k]):
+            continue  # a model brings its pontoons
         under = btree.query(ig[k].centroid, predicate="within")
         if want == "platform" and len(TRAMS.query(ig[k], predicate="dwithin", distance=20)):
             continue
@@ -474,6 +492,7 @@ for r2, g2 in [*aland, (irow, ig)]:
             apoly.append(q.buffer(30 if r["class"] == "runway" else 12.5, cap_style="flat"))  # code F, 60 and 25 m
             akind.append(17 if r["class"] == "runway" else 12)
 GROUNDS = [v for f in ("deck_grounds.json", "quays.json", "metro_grounds.json") for v in json.loads((CACHE / f).read_text())]
+GROUNDS += sites.painted()
 for kd, q in GROUNDS:
     if kd < 0:  # lines, see below
         continue
@@ -495,7 +514,6 @@ grid = [(i, j) for j in range(TY) for i in range(TX)]
 cells = shapely.box(*np.array([(X0 + i * TILE, TOP - (j + 1) * TILE, X0 + (i + 1) * TILE, TOP - j * TILE) for i, j in grid]).T)
 under = shapely.intersects(decks.region(), apoly)  # nothing painted on the street shows on a raised deck
 apoly[under] = shapely.difference(shapely.make_valid(apoly[under]), decks.region())
-OWN = sites.own()
 within = shapely.intersects(OWN, apoly)
 apoly[within] = shapely.difference(shapely.make_valid(apoly[within]), OWN)
 rank = np.argsort(-shapely.area(apoly))  # large areas first so details stay on top

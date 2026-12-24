@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { BLOCK, heightAt, STEP, TILE } from "./grid";
 import type { GroundUniforms } from "./materials";
 import { patch } from "./shaders";
+import { windShader } from "./wind";
 
 /** Terrain nodes along one side of the patch handed to the shader. */
 const NODES = 3;
@@ -51,7 +52,7 @@ vec2 coverAt(vec2 p) {
   return vec2(step(.52, lawn) * step(cover.g, .4), step(lawn, .3) * step(cover.g, .25) * step(cover.b, .3));
 }`;
 
-const place = (body: string) => /* glsl */ `
+const place = (body: string, after: string) => /* glsl */ `
 {
   int n = int(uPatch.w);
   vec2 c = vec2(gl_InstanceID % n, gl_InstanceID / n) - floor(uPatch.w * .5), id = uSnap + c;
@@ -63,6 +64,7 @@ const place = (body: string) => /* glsl */ `
   vShade = r1; vRoot = spot;
   ${body}
   transformed.xz = mat2(ca, sa, -sa, ca) * transformed.xz + root;
+  ${after}
   transformed.y += groundAt(spot);
 }`;
 
@@ -135,7 +137,7 @@ export class NearGround {
     uNodes: { value: new Float32Array(NODES * NODES) },
   };
 
-  constructor(wind: THREE.IUniform<number>) {
+  constructor() {
     const layer = (
       geometry: THREE.InstancedBufferGeometry,
       material: THREE.MeshStandardMaterial,
@@ -145,6 +147,7 @@ export class NearGround {
       body: string,
       color: string,
       normal: string,
+      after = "",
     ): Layer => {
       geometry.instanceCount = side * side;
       const own = {
@@ -152,9 +155,9 @@ export class NearGround {
         uSnap: { value: new THREE.Vector2() },
       };
       patch(material, `dubai-near-${name}`, {
-        uniforms: { ...this.uniforms, ...own, uWind: wind },
-        vertexHead: `uniform float uTime, uWind;\n${placing}`,
-        vertexMain: place(body),
+        uniforms: { ...this.uniforms, ...own },
+        vertexHead: `${windShader}${placing}`,
+        vertexMain: place(body, after),
         fragmentHead: "varying float vShade; varying vec2 vRoot;",
         color,
         normal,
@@ -178,7 +181,6 @@ export class NearGround {
   float tall = (.028 + .03 * r0) * cover.x * smoothstep(.0, .2, near_ - r2 * .8);
   transformed.y *= tall;
   transformed.xz *= step(.001, tall) * (.9 + .5 * r1);
-  transformed.x += position.y * .008 * uWind * sin(uTime * 1.9 + spot.x * .8 + spot.y * .5);
   vShade = position.y;`,
         `{
   float g = noise4(vRoot * .045).r * .7 + noise4(vRoot * .21).g * .6 - .25;
@@ -186,6 +188,11 @@ export class NearGround {
   diffuseColor.rgb = grass * mix(.55, 1.3, vShade) * (.8 + .4 * hash12(floor(vRoot * 60.)));
 }`,
         "normal = normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz);",
+        // Blades bow before a gust and tremble, one after the other downwind.
+        `if (uWind.w > 0. && tall > .001) {
+    float gust = gustAt(spot) * uWind.w, wave = (spot.x + spot.y) * 1.8 - uGust.w * 5.2;
+    transformed.xz += uWind.xy * position.y * position.y * tall * gust * (.32 + .26 * sin(wave + r0 * 2.) + .12 * sin(uGust.w * 17. + r1 * 40.));
+  }`,
       ),
       layer(
         stoneGeometry(),

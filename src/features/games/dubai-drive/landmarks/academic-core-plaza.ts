@@ -1085,11 +1085,11 @@ export function forecourt() {
           STEEL,
           5,
         );
-        m.sheet(
-          4,
-          1,
-          (u, v) => [u * 1.9, 7.9 + v * 1.2, Math.sin(u * 5 + i) * 0.22 * u],
-          fabric(["#e8e6df", "#31536b", "#a5403a"][i % 3], 0.1),
+        m.flag(
+          [0, 7.9, 0],
+          1.9,
+          1.2,
+          (["white", "blue", "red"] as const)[i % 3],
         );
       });
     }

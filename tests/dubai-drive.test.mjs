@@ -24,15 +24,18 @@ const { buildStreet } = await import(
 );
 const {
   DECK,
-  decks,
   deckHeight,
+  decks,
   GATE,
   gatesAt,
   hallAt,
+  hasLanes,
   LANE,
   laneAt,
+  lanesAt,
   onDeck,
   PIT_DEPTH,
+  rampAt,
   takenByDeck,
   WAY,
 } = await import("../src/features/games/dubai-drive/decks.ts");
@@ -470,6 +473,10 @@ test("every building left out of the tiles has a hand-made model", () => {
     "naifMarket,": "e4afaf84",
     "squareTower,": "463ded3d",
     "roundTower,": "92b07fcf",
+    difcGateDistrict: "caef1c98",
+    // Built from outlines of their own, see marina-north.ts.
+    marinaNorth:
+      "78c98e6d 00a17979 b91768c1 dcff1f35 3a897338 a13b5a2e 3717d805 4674530c 84090dac",
   }))
     for (const id of ids.split(" ")) placed[id] = model;
   for (const id of Object.keys(map.footprints))
@@ -576,17 +583,23 @@ test("names of buildings hang low on a wall, never on a roof", () => {
       assert.ok(top < 11, `${word} reaches ${top.toFixed(1)} m in ${name}`);
     });
   }
-  assert.ok(names > 100, `only ${names} names`);
+  // Most towers of the Marina and JLT are models now and carry their names themselves.
+  assert.ok(names > 60, `only ${names} names`);
 });
 
 test("the decks of Jumeirah Lakes Towers rise from their ramps", () => {
-  assert.equal(decks.length, 24);
+  // Every cluster but Z, which has been a building site for years.
+  assert.equal(decks.map((d) => d.name).join(""), "ABCDEFGHIJKLMNOPQRSTUVWXY");
   for (const d of decks) {
     const [c, s] = [Math.cos(d.turn), Math.sin(d.turn)];
     const at = (u, v) =>
       deckHeight(decks, d.x + u * c + v * s, d.z - u * s + v * c, () => 2);
     assert.ok(Math.abs(at(0, d.foot - 0.1) - 2) < 0.05, `${d.name} ramp foot`);
-    assert.ok(Math.abs(at(3, 28.1) - 2 - DECK) < 0.05, `${d.name} ramp top`);
+    const head = rampAt(d);
+    assert.ok(
+      Math.abs(at(3, head + 0.1) - 2 - DECK) < 0.05,
+      `${d.name} ramp top`,
+    );
     let last = at(3, d.foot - 0.1);
     for (let v = d.foot - 1; v > 24; v--) {
       assert.ok(at(3, v) - last < 0.2, `${d.name} has a step at ${v}`);
@@ -594,7 +607,7 @@ test("the decks of Jumeirah Lakes Towers rise from their ramps", () => {
     }
     assert.equal(at(d.ring, 0), 2 + DECK);
     assert.ok(at(0, d.ring - 6) < 2 + DECK - PIT_DEPTH * 0.8);
-    assert.equal(at(0, 125), 2);
+    assert.equal(at(0, d.end + 45), 2);
     // Each tower stands on the deck.
     for (const { box, name } of d.towers)
       assert.equal(
@@ -610,6 +623,26 @@ test("lanes at street level run beside every ramp into the storey below", () => 
     const [c, s] = [Math.cos(d.turn), Math.sin(d.turn)];
     const at = (u, v) =>
       deckHeight(decks, d.x + u * c + v * s, d.z - u * s + v * c, () => 2);
+    if (!hasLanes(d)) {
+      // Cluster I: the lanes lead through the front wall, under the deck.
+      const front = Math.max(...d.halls.map((q) => q[3]));
+      const [left, , , right] = lanesAt(d);
+      assert.deepEqual([Math.sign(left), Math.sign(right)], [-1, 1]);
+      for (const u of [left, right]) {
+        assert.ok(Math.abs(u) - 2.5 > hallAt(d, u) - 0.1, `${d.name}: wall`);
+        for (let v = front + 0.5; v < d.end + 8; v += 0.5)
+          assert.equal(at(u, v), 2, `${d.name}: lane is level at ${v}`);
+        for (let v = 30; v < front - 0.5; v += 1)
+          assert.equal(at(u, v), 2 + DECK, `${d.name}: deck at ${v}`);
+        // No car is parked where they come in.
+        for (const { x, z } of deckBays(d, true))
+          assert.ok(
+            Math.abs(x - u) > 3.5 || z < front - 12,
+            `${d.name}: a car in the way at ${x}, ${z}`,
+          );
+      }
+      continue;
+    }
     for (const side of [-1, 1]) {
       const middle = laneAt(d, side);
       assert.equal(at(middle, LANE + 1), 2, `${d.name}: lane is level`);
@@ -627,7 +660,7 @@ test("lanes at street level run beside every ramp into the storey below", () => 
   }
 });
 
-test("the parking halls stand right beside the lanes, on both sides", () => {
+test("the parking halls stand right beside the lanes or the ramp", () => {
   for (const d of decks)
     for (const side of [-1, 1]) {
       const wall = side * hallAt(d, side);
@@ -641,10 +674,11 @@ test("the parking halls stand right beside the lanes, on both sides", () => {
           if (Math.abs(d.edge[j] - wall) < 0.15)
             front = Math.max(front, d.edge[i + 1], d.edge[j + 1]);
       }
-      const last = Math.max(...gatesAt(d, side)) + GATE;
+      const from = hasLanes(d) ? LANE : rampAt(d) + 1;
+      const last = hasLanes(d) ? Math.max(...gatesAt(d, side)) + GATE : from;
       assert.ok(front > last + 0.6, `${d.name}: no wall beyond the last gate`);
       assert.ok(hall[3] - front < 4, `${d.name}: wall ends at ${front}`);
-      for (let v = LANE; v < front - 0.3; v += 1) {
+      for (let v = from; v < front - 0.3; v += 1) {
         assert.ok(onDeck(d, wall + side * 0.3, v), `${d.name}: pocket at ${v}`);
         assert.ok(!onDeck(d, wall - side * 0.3, v), `${d.name}: hall in lane`);
       }
@@ -683,7 +717,7 @@ function around(d) {
 
 test("every ramp and lane of the decks runs on into a painted street", () => {
   for (const d of decks) {
-    const lanes = [laneAt(d, -1), -3, 3, laneAt(d, 1)];
+    const lanes = lanesAt(d);
     const paved = lanes.map(() => false);
     const v = d.end + 0.7;
     for (const [name, own] of around(d)) {

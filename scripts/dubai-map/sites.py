@@ -87,7 +87,28 @@ def cleared():
     return shapely.make_valid(shapely.union_all([shapely.make_valid(shapely.Polygon(r)) for r in rings]))
 
 
+def rises():
+    """Heights of roads after pictures, see rise.py."""
+    return [(o, v) for o, r in _parts("rise") for v in r]
+
+
+def rings(key):
+    """All rings of the sites under one key, in map metres."""
+    return [shapely.make_valid(shapely.Polygon([(o[0] + x, -(o[1] + z)) for x, z in ring])) for o, v in _parts(key) for ring in v]
+
+
+def bare():
+    """Decks whose parapets, railings and piers a model brings itself."""
+    rings = [[(o[0] + x, -(o[1] + z)) for x, z in ring] for o, v in _parts("bare") for ring in v]
+    return shapely.make_valid(shapely.union_all([shapely.make_valid(shapely.Polygon(r)) for r in rings]))
+
+
 def own():
     """Ground whose walls, pools, lawns and parking areas the model brings itself."""
     rings = [[(o[0] + x, -(o[1] + z)) for x, z in ring] for o, v in _parts("own") for ring in v]
     return shapely.make_valid(shapely.union_all([shapely.make_valid(shapely.Polygon(r)) for r in rings]))
+
+
+def painted():
+    """Ground painted after pictures, "painted": [[kind, ring], ...] with the kinds of KIND in tiles.py (1 lawn, 2 garden, 6 sand, 13 stone)."""
+    return [(k, shapely.to_wkt(shapely.make_valid(shapely.Polygon([(o[0] + x, -(o[1] + z)) for x, z in ring])))) for o, v in _parts("painted") for k, ring in v]

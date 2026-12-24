@@ -1,6 +1,7 @@
 // Shader building blocks shared by every material: noise, sky, haze, tone
 // mapping and the two-cascade sun shadow.
 import * as THREE from "three";
+import { cloudShader, cloudSheet, windUniforms } from "./wind";
 
 /** Uniforms shared by every material and updated once per frame. */
 export const shared = {
@@ -35,6 +36,8 @@ export const shared = {
   uLampBox: { value: new THREE.Vector4(0, 0, 1, 0) },
   /** Haze: density at sea level and 1 / the height at which it thins out. */
   uAir: { value: new THREE.Vector2(1e-4, 1 / 1100) },
+  /** Wind, gusts and clouds, see wind.ts. */
+  ...windUniforms,
 };
 
 /** Random texels; bilinear sampling turns them into cheap, mip-mapped noise. */
@@ -56,7 +59,31 @@ export function noiseTexture() {
   return texture;
 }
 
-/** Tileable water: slopes in red and green, height in blue. */
+/**
+ * A net of foam that repeats every `size` pixels: 1 along the threads, falling
+ * to 0 in the middle of each hole, so that a threshold makes it thick or thin.
+ */
+function foamNet(size: number, cells: number, random: () => number) {
+  const spots = Float32Array.from({ length: cells * cells * 2 }, random);
+  const net = new Float32Array(size * size);
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const [u, v] = [(x / size) * cells, (y / size) * cells];
+      const [i, j] = [Math.floor(u), Math.floor(v)];
+      let [near, next] = [9, 9];
+      for (let b = j - 1; b <= j + 1; b++)
+        for (let a = i - 1; a <= i + 1; a++) {
+          const k = ((b + cells) % cells) * cells + ((a + cells) % cells);
+          const d = Math.hypot(a + spots[k * 2] - u, b + spots[k * 2 + 1] - v);
+          if (d < near) [near, next] = [d, near];
+          else if (d < next) next = d;
+        }
+      net[y * size + x] = Math.max(1 - (next - near) * 1.25, 0);
+    }
+  return net;
+}
+
+/** Tileable: slopes of water in red and green, clouds in blue, foam in alpha. */
 export function waveTexture() {
   const size = 256;
   const trains: number[][] = [];
@@ -73,22 +100,25 @@ export function waveTexture() {
     const n = Math.hypot(kx, ky) || 1;
     trains.push([kx, ky, random() * 6.28, 1 / n ** 1.25]);
   }
+  const clouds = cloudSheet(size, random);
+  const [wide, fine] = [foamNet(size, 9, random), foamNet(size, 23, random)];
   const data = new Uint8Array(size * size * 4);
   const turn = (Math.PI * 2) / size;
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++) {
-      let [dx, dy, h] = [0, 0, 0];
+      let [dx, dy] = [0, 0];
       for (const [kx, ky, p, a] of trains) {
-        const t = (kx * x + ky * y) * turn + p;
-        const c = Math.cos(t) * a;
+        const c = Math.cos((kx * x + ky * y) * turn + p) * a;
         dx += c * kx;
         dy += c * ky;
-        h += Math.sin(t) * a;
       }
       data.set(
-        [128 + dx * 20, 128 + dy * 20, 128 + h * 50, 255].map((v) =>
-          Math.min(Math.max(v, 0), 255),
-        ),
+        [
+          128 + dx * 20,
+          128 + dy * 20,
+          clouds[y * size + x] * 255,
+          (wide[y * size + x] * 0.62 + fine[y * size + x] * 0.38) * 255,
+        ].map((v) => Math.min(Math.max(v, 0), 255)),
         (y * size + x) * 4,
       );
     }
@@ -97,7 +127,7 @@ export function waveTexture() {
   texture.magFilter = THREE.LinearFilter;
   texture.minFilter = THREE.LinearMipmapLinearFilter;
   texture.generateMipmaps = true;
-  texture.anisotropy = 8;
+  texture.anisotropy = 4;
   texture.needsUpdate = true;
   return texture;
 }
@@ -284,12 +314,27 @@ vec3 lampLight(vec3 p, vec3 n) {
 const lights = THREE.ShaderChunk.lights_fragment_begin
   .replace("i < NUM_DIR_LIGHTS;", "i < 1;")
   .replace(
+    /getDirectionalLightInfo\([^;]*;/,
+    "$&\n    directLight.color *= gSunny;",
+  )
+  .replace(
     /directLight\.color \*= \( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap\[ i \][^;]*;/,
     `#if NUM_DIR_LIGHT_SHADOWS > 1
       directLight.color *= receiveShadow ? cascadeShadow() : 1.;
     #endif`,
   )
   .replace(/getHemisphereLightIrradiance\(/g, "skyLight(");
+
+/**
+ * Meshes that are drawn in one go come and go in a grain of single pixels. Below
+ * 1 so much of them is there already; above 2 so much is gone, which is just
+ * where something else comes at the same time, see quarter.ts.
+ */
+const dissolve = /* glsl */ `
+if (vColor.a != 1.) {
+  float grain = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
+  if (vColor.a < 1. ? grain >= vColor.a : grain < vColor.a - 2.) discard;
+}`;
 
 /** Set before any material is made: weak devices skip the finer points. */
 export const shading = {
@@ -314,6 +359,12 @@ export interface Edits {
    * from a flat picture, which must not fall on themselves.
    */
   lift?: string;
+  /**
+   * How far the wind moves this point, in the coordinates of the mesh. Shadow
+   * maps hold everything at rest, so shadows are looked up without it, unless
+   * the slider is at its top, where the shadows of leaves move as well.
+   */
+  sway?: string;
 }
 
 /** What each material was patched with, so that it can be made again elsewhere. */
@@ -331,20 +382,31 @@ export function patch<T extends THREE.MeshStandardMaterial>(
   key: string,
   edits: Edits = {},
 ) {
+  // Meshes drawn in one go each have a matrix of their own on top.
+  const own = (code = "") => code.replaceAll("modelMatrix", "placed");
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, shared, edits.uniforms);
     shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <batching_vertex>",
+        `#include <batching_vertex>
+#ifdef USE_BATCHING
+mat4 placed = modelMatrix * batchingMatrix;
+#else
+#define placed modelMatrix
+#endif`,
+      )
       .replace(
         "#include <common>",
         `#include <common>\nvarying vec3 vRay;\n${edits.vertexHead ?? ""}`,
       )
       .replace(
         "#include <beginnormal_vertex>",
-        `#include <beginnormal_vertex>\n${edits.vertexNormal ?? ""}`,
+        `#include <beginnormal_vertex>\n${own(edits.vertexNormal)}`,
       )
       .replace(
         "#include <begin_vertex>",
-        `#include <begin_vertex>\n${edits.vertexMain ?? ""}`,
+        `#include <begin_vertex>\n${own(edits.vertexMain)}`,
       )
       .replace(
         "#include <fog_vertex>",
@@ -375,17 +437,31 @@ gl_Position = projectionMatrix * mvPosition;`,
           "#include <worldpos_vertex>",
           `vec4 worldPosition = modelMatrix * vec4(${edits.place}, 1.);`,
         );
+    if (edits.sway)
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          edits.place
+            ? "vec4 mvPosition = modelViewMatrix"
+            : "#include <project_vertex>",
+          `vec3 sway_ = ${edits.sway}; transformed += sway_;\n$&`,
+        )
+        .replace(
+          "#include <logdepthbuf_vertex>",
+          "if (uMotion < 2.5) transformed -= sway_;\n#include <logdepthbuf_vertex>",
+        );
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
-        `#include <common>\nvarying vec3 vRay;\n${shading.lampSides ? "#define LAMP_SIDES\n" : ""}${uniformsHead}${noise}${sky}${air}${grade}${lampShader}${edits.fragmentHead ?? ""}`,
+        `#include <common>\nvarying vec3 vRay;\n${shading.lampSides ? "#define LAMP_SIDES\n" : ""}${uniformsHead}${noise}${sky}${cloudShader}${air}${grade}${lampShader}${edits.fragmentHead ?? ""}`,
       )
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
+${(shader as { batchingColor?: boolean }).batchingColor ? dissolve : ""}
 float gRough = roughness, gMetal = metalness; vec3 gGlow = vec3(0.);
 // Share of the lamp light that has to be made up, beyond the lamp map.
 float gFar = 1. - lampReach(vRay + cameraPosition);
+gSunny = cloudShade(vRay + cameraPosition);
 ${edits.color ?? ""}`,
       )
       .replace(

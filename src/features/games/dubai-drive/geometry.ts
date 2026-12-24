@@ -28,6 +28,8 @@ export interface TileData {
   roads: MeshData[];
   /** Bridges, walls and railings in pieces that can be left out of view. */
   structures: MeshData[];
+  /** What carries a road until the hand-made bridge at that point stands. */
+  girders: { data: MeshData; x: number; z: number }[];
   /** Parapets, guard rails and gantries, lost from sight before the bridges. */
   rails: MeshData[];
   /** Posts and benches that only show from nearby. */
@@ -58,7 +60,8 @@ export function buildTile(data: Packed, ground: Ground): TileData {
   // Streets run beneath raised decks, houses and people stand on them.
   const street = ground.bare ?? ground;
   const [rails, trim] = [new Solid(), new Solid()];
-  const { surface, solid, lid, streets } = roads(data, street, rails, trim);
+  const made = roads(data, street, rails, trim);
+  const { surface, solid, lid, streets } = made;
   lines(data, street, solid, trim);
 
   const points: Record<number, number[]> = {};
@@ -152,6 +155,10 @@ export function buildTile(data: Packed, ground: Ground): TileData {
     signNames: shells.names,
     roads: split(splitRoad(surface.build("aRoad", ROAD_SIZE, "aCode")), 20000),
     structures: split(solid.build(), 30000),
+    girders: made.girders.flatMap(({ solid, x, z }) => {
+      const data = solid.build();
+      return data ? [{ data, x, z }] : [];
+    }),
     rails: split(rails.build(), 12000),
     trims: split(trim.build(), 9000),
     walls: walls.build("aWall", 4, "aColor"),

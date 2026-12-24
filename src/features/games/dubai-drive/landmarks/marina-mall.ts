@@ -4,141 +4,158 @@ import * as THREE from "three";
 import {
   type Finish,
   facade,
-  grow,
   lamp,
   Model,
   metal,
   oval,
   paint,
+  paved,
   stone,
+  weave,
 } from "./coat";
 import { glowSkin, lit } from "./glow";
 import { grille } from "./grille";
 import { name, panel } from "./jlt-kit";
 import type { Point } from "./kit";
+import { arc } from "./marina-east-kit";
 import { Solid } from "./solid";
 
 export const PIER_7: Point = [-13675.4, 13388.6];
 
-/** Round tower of restaurants: drums of dark fins between glazed ring decks. */
+/**
+ * Round tower of restaurants, about 53 m: a drum of fins, six open ring decks,
+ * a crown of slats, and a shaft of glass and stone towards the mall. The height
+ * is measured on two photographs, the storeys are counted.
+ */
 export function pierSeven() {
   const m = new Model(900);
-  const dark = metal("#4b4c4d", 0.12);
+  const black = metal("#26282b", 0.08);
   const soffit = paint("#5b5a57", 0.4);
-  const cream = stone("#dcc8a2", 0.8);
-  const fin = metal("#77726c", 0.16);
-  const ring = (r: number, n = 56) => oval(r, r, n);
-  const inside = facade("#3c3d3e", "#55636a", {
+  const tan = paint("#cdac80", 0.4);
+  const fin = metal("#a9a59d", 0.2);
+  const ring = (r: number, n = 48) => oval(r, r, n);
+  const inside = facade("#33383c", "#2f4452", {
     pane: 1.9,
-    storey: 3.6,
+    storey: 4.9,
     band: 0.1,
-    pier: 0.04,
+    pier: 0.05,
     depth: 0.3,
   });
-  const glazing = facade("#8b9699", "#7fa3ad", {
-    pane: 2.05,
-    storey: 40,
-    band: 0,
-    pier: 0.03,
-    depth: 0.03,
-  });
-  /** Projecting deck with a slim edge that tapers towards the drum. */
-  const deck = (r: number, y: number, core: number) => {
+  const rail = metal("#8fa9ad", 0.1);
+  const [low, floor, decks] = [16.4, 4.9, 6];
+  const top = low + floor * decks;
+  m.solid(ring(12.4), -2, 7, tan, tan);
+  // Drum of upright fins over the entrance.
+  m.solid(ring(13.9), 7, low, inside, black);
+  m.tower(
+    [
+      { y: 6.6, p: ring(12) },
+      { y: 6.7, p: ring(15.2) },
+      { y: 7.3, p: ring(15.2) },
+    ],
+    soffit,
+    null,
+  );
+  for (let i = 0; i < 96; i++) {
+    const a = (i / 96) * Math.PI * 2;
+    m.box(
+      [Math.cos(a) * 14.8, 7.2, Math.sin(a) * 14.8],
+      [0.55, low - 7.4, 0.14],
+      fin,
+      -a,
+    );
+  }
+  // Rooms set back behind six decks with black edges and glass rails.
+  m.solid(ring(12.6), low, top, inside, black);
+  for (let k = 0; k < decks; k++) {
+    const y = low + floor * k;
+    const r = 17.9 - k * 0.12;
     m.tower(
       [
-        { y: y - 0.55, p: ring(core) },
-        { y: y - 0.12, p: ring(r - 0.5) },
-        { y: y, p: ring(r) },
-        { y: y + 0.55, p: ring(r) },
+        { y: y - 0.9, p: ring(13.4) },
+        { y: y - 0.35, p: ring(r - 0.25) },
+        { y: y - 0.3, p: ring(r) },
+        { y: y + 1.05, p: ring(r) },
+        { y: y + 1.06, p: ring(r - 0.3) },
+        { y: y + 0.3, p: ring(r - 0.32) },
       ],
-      soffit,
-      paint("#a49c90", 0.3),
+      black,
+      null,
     );
-    for (let i = 0; i < 28; i++) {
-      const a = (i / 28) * Math.PI * 2;
-      const l = (core + r) / 2 + 0.4;
+    m.plate({ y: y + 0.3, p: ring(r - 0.3) }, paint("#8f8579", 0.35));
+    m.tower(
+      [
+        { y: y + 1.05, p: ring(r - 0.1) },
+        { y: y + 1.75, p: ring(r - 0.05) },
+      ],
+      rail,
+      null,
+    );
+    m.fine = true;
+    for (let i = 0; i < 20; i++) {
+      const a = (i / 20) * Math.PI * 2;
       m.box(
-        [Math.cos(a) * l, y - 0.42, Math.sin(a) * l],
+        [Math.cos(a) * 15.6, y - 0.72, Math.sin(a) * 15.6],
         [0.3, 0.06, 0.3],
         lamp("#ffe0b0", 1),
       );
     }
-  };
-  const drum = (r: number, y0: number, y1: number, count: number) => {
-    m.solid(ring(r - 0.75), y0, y1, inside, dark);
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2;
-      m.box(
-        [Math.cos(a) * r, y0, Math.sin(a) * r],
-        [0.5, y1 - y0, 0.11],
-        fin,
-        -a,
-      );
-    }
-    for (const y of [y0 + 0.1, y1 - 0.35])
-      m.solid(ring(r + 0.3), y, y + 0.22, dark, dark);
-  };
-  /** Terrace rail: a band of glass that leans outwards. */
-  const rail = (r: number, y: number, h: number, lean: number) => {
+    m.fine = false;
+  }
+  // Crown: slats over glass, open to the sky under a ring at the top.
+  m.solid(ring(13.1), top - 0.4, top + 4.4, inside, black);
+  for (let i = 0; i < 80; i++) {
+    const a = (i / 80) * Math.PI * 2;
+    m.box(
+      [Math.cos(a) * 13.7, top + 0.4, Math.sin(a) * 13.7],
+      [0.5, 7.6, 0.12],
+      fin,
+      -a,
+    );
+  }
+  for (const y of [top + 4.4, top + 6.6])
     m.tower(
       [
-        { y, p: ring(r) },
-        { y: y + h, p: ring(r + lean) },
+        { y, p: ring(13.3) },
+        { y: y + 0.01, p: ring(13.9) },
+        { y: y + 0.35, p: ring(13.9) },
+        { y: y + 0.36, p: ring(13.3) },
       ],
-      glazing,
+      fin,
       null,
     );
-    m.tower(
-      [
-        { y: y + h, p: ring(r + lean) },
-        { y: y + h + 0.12, p: ring(r + lean + 0.05) },
-      ],
-      metal("#c9cdcd", 0.3),
-      null,
-    );
-  };
-  m.solid(ring(13), -2, 5.9, cream, cream);
-  // Doors and a black board in the pale foot.
-  for (const a of [-0.55, 0.9, 2.6, 4.2])
-    for (let i = -2; i <= 2; i++) {
-      const b = a + i * 0.16;
-      m.box(
-        [Math.cos(b) * 13.05, 0, Math.sin(b) * 13.05],
-        [0.12, 3.5, 2.02],
-        facade("#26282a", "#5d6c70", {
-          pane: 1,
-          storey: 3.5,
-          band: 0.04,
-          pier: 0.08,
-          depth: 0.05,
-        }),
-        -b,
-      );
-    }
-  deck(18.4, 6.4, 13);
-  drum(16.4, 6.95, 14.2, 132);
-  deck(17.6, 14.4, 15.6);
-  rail(17.3, 14.95, 3, 1);
-  m.solid(ring(14.2), 14.9, 18.6, inside, dark);
-  deck(17.2, 18.7, 14.2);
-  drum(15.2, 19.25, 22.3, 118);
-  deck(16.8, 22.4, 14.4);
-  rail(16.5, 22.95, 1.25, 0.25);
-  m.solid(ring(11), 22.9, 26, inside, dark);
-  deck(13.6, 26, 11);
-  m.at(-2, 26.5, 3, 0.4, () => {
-    m.box([0, 0, 0], [7, 1.7, 5], paint("#8f8b84"));
+  // Shaft on the south-east side: black glass in a white grid, then stone.
+  const grid = facade("#c3c9c9", "#1c2a33", {
+    pane: 1.75,
+    storey: 1.75,
+    band: 0.07,
+    pier: 0.07,
+    depth: 0.05,
   });
-  // Dark glazed bridge across the walk to the mall.
+  m.at(0, 0, 0, -Math.PI / 4, () => {
+    m.box([11.4, -2, 0], [9, top + 10.5, 25], grid);
+    m.box([19, -2, 0], [6.4, top + 8.6, 25.6], tan);
+    m.box([21.4, -2, 0], [2.4, top + 6, 20], tan);
+    for (const s of [-1, 1])
+      for (const x of [20.6, 21.6])
+        m.box([x, 9, s * 12.82], [0.35, top - 6, 0.1], paint("#4a3a26"));
+    m.box([16, 0, 0], [10, 6.4, 20], paint("#c9a87c", 0.6));
+    // Glass box in a white rim that juts out over the promenade.
+    m.box([26.4, 6.8, 5], [9, 4.6, 11], inside);
+    for (const y of [6.3, 11.4])
+      m.box([26.6, y, 5], [9.6, 0.5, 11.6], paint("#e2e2dc", 0.5));
+    for (const z of [0.6, 9.4]) m.box([29, -1, z], [1, 7.4, 1], tan);
+  });
+  // Dark glazed bridge across the walk to the mall, with a white rim.
   const to: Point = [-13628, 13358.5];
   const [dx, dz] = [to[0] - PIER_7[0], to[1] - PIER_7[1]];
   const far = Math.hypot(dx, dz) + 1.2;
   const turn = Math.atan2(-dz, dx);
   m.at(0, 0, 0, turn, () => {
-    const [x0, x1] = [15, far];
+    const [x0, x1] = [13, far];
     const w = x1 - x0;
     const c = (x0 + x1) / 2;
-    m.box([c, 6.1, 0], [w, 0.75, 5.6], dark);
+    m.box([c, 6.1, 0], [w, 0.75, 5.6], black);
     m.box(
       [c, 6.85, 0],
       [w, 3.7, 5],
@@ -150,7 +167,7 @@ export function pierSeven() {
         depth: 0.12,
       }),
     );
-    m.box([c, 10.55, 0], [w, 0.4, 5.5], dark);
+    m.box([c, 10.55, 0], [w, 0.4, 5.5], paint("#d9d9d4", 0.4));
     // The passage is lit all evening behind the glass.
     for (const s of [-1, 1])
       m.box([c, 9.4, s * 2.53], [w - 0.6, 0.55, 0.04], lamp("#ffc56a", 0.5));
@@ -158,32 +175,47 @@ export function pierSeven() {
       m.box([x, 6.05, 0], [0.35, 0.06, 0.35], lamp("#ffe9c6", 1));
   });
   const group = m.build();
-  // Restaurants behind the fins and the terrace glass glow after dark.
-  const glow = new Solid().finish(lit("#94602f", "#3c3d3e"));
-  for (const [r, y0, y1, gap] of [
-    [15.72, 8.2, 12.6, 5],
-    [14.28, 15.4, 17.9, 4],
-    [14.52, 19.9, 21.8, 3],
-    [11.08, 23.4, 25.2, 4],
-  ])
-    for (let i = 0; i < 60; i++) {
+  // Restaurants behind the decks glow after dark.
+  const glow = new Solid().finish(lit("#94602f", "#33383c"));
+  for (let k = 0; k < decks; k++)
+    for (let i = 0; i < 44; i++) {
       // Every few metres a dark bay, so the rooms can be told apart.
-      if (i % gap === 0) continue;
-      const [a, b] = [i, i + 0.92].map((k) => (k / 60) * Math.PI * 2);
-      const at = (t: number, y: number) =>
-        new THREE.Vector3(Math.cos(t) * r, y, Math.sin(t) * r);
-      glow.polygon([at(b, y0), at(a, y0), at(a, y1), at(b, y1)]);
+      if ((i + k) % 5 === 0) continue;
+      const [a, b] = [i, i + 0.92].map((q) => (q / 44) * Math.PI * 2);
+      const y = low + floor * k;
+      const at = (t: number, up: number) =>
+        new THREE.Vector3(Math.cos(t) * 12.68, up, Math.sin(t) * 12.68);
+      glow.polygon([
+        at(b, y + 1.2),
+        at(a, y + 1.2),
+        at(a, y + 3.6),
+        at(b, y + 3.6),
+      ]);
     }
+  // The crown shines magenta behind its slats.
+  glow.finish(lit("#a336c4", "#33383c"));
+  for (let i = 0; i < 40; i++) {
+    const [a, b] = [i, i + 1].map((q) => (q / 40) * Math.PI * 2);
+    const at = (t: number, up: number) =>
+      new THREE.Vector3(Math.cos(t) * 13.2, top + up, Math.sin(t) * 13.2);
+    glow.polygon([at(b, 0.6), at(a, 0.6), at(a, 4.2), at(b, 4.2)]);
+  }
   group.add(glow.build(glowSkin()));
-  // Name on the fins above the lowest deck, towards the promenade.
-  for (const [a, w] of [[Math.atan2(dz, dx) + 0.95, 7]])
+  // The name runs up the stone shaft, towards the promenade on both sides.
+  const [c, s] = [Math.SQRT1_2, Math.SQRT1_2];
+  for (const side of [-1, 1])
     group.add(
       name(
         "PIER 7",
-        w,
-        "#f4f3ee",
-        [[[Math.cos(a) * 16.95, 10.6, Math.sin(a) * 16.95], Math.PI / 2 - a]],
-        { bend: (x) => Math.sqrt(16.95 ** 2 - x * x) - 16.95 },
+        11,
+        "#6a4a2a",
+        [
+          [
+            [18.4 * c - side * 12.95 * s, 36, 18.4 * s + side * 12.95 * c],
+            side > 0 ? -Math.PI / 4 : (Math.PI * 3) / 4,
+          ],
+        ],
+        { down: true },
       ),
     );
   return group;
@@ -191,223 +223,306 @@ export function pierSeven() {
 
 export const MARINA_MALL: Point = [-13600, 13340];
 
-/**
- * Outline from the hotel round the water side to the street and back, without
- * the ground under the hotel. The first eleven walls face the water.
- */
-const OUTLINE: Point[] = [
-  [-13547.5, 13262.6],
-  [-13581.2, 13267.7],
-  [-13597.6, 13276.6],
-  [-13605.7, 13287.3],
-  [-13618.9, 13310.4],
-  [-13626, 13335.4],
-  [-13628.8, 13356.2],
-  [-13628, 13362],
-  [-13615.3, 13392.1],
-  [-13611.5, 13404.1],
-  [-13566.3, 13432.7],
-  [-13521.1, 13461.2],
-  [-13489.2, 13462.9],
-  [-13462.4, 13427.1],
-  [-13444.1, 13387.6],
-  [-13443.1, 13319.7],
-  [-13445, 13310.7],
-  [-13453.3, 13293.3],
-  [-13461.2, 13284.7],
-  [-13463.6, 13276.3],
-  [-13498.4, 13279.4],
-  [-13512.9, 13287.9],
+/** Middle and radius of the drum that faces Sheikh Zayed Road. */
+const DRUM: Point = [82, 13];
+const R = 59;
+const round = (heading: number, r = R): Point => {
+  const a = (heading * Math.PI) / 180;
+  return [DRUM[0] + Math.sin(a) * r, DRUM[1] - Math.cos(a) * r];
+};
+const sweep = (from: number, to: number, steps: number, r = R) =>
+  Array.from({ length: steps + 1 }, (_, i) =>
+    round(from + ((to - from) * i) / steps, r),
+  );
+/** Low wall along the promenade, with a terrace on top. */
+const QUAY: Point[] = [
+  [18.8, -72.3],
+  [2.4, -63.4],
+  [-5.7, -52.7],
+  [-18.9, -29.6],
+  [-26, -4.6],
+  [-28.8, 16.2],
+  [-28, 22],
 ];
-const WATER = OUTLINE.slice(0, 12);
-/** Street end, where a screen of fins hangs over the drive. */
-const STREET = OUTLINE.slice(13, 18);
-/** Ground floor: set back along the street, so the drive runs under it. */
-const GROUND: Point[] = [
-  ...OUTLINE.slice(0, 11),
-  [-13525, 13458.7],
-  [-13523, 13446],
-  [-13512, 13444],
-  [-13503, 13440],
-  [-13502, 13423],
-  [-13484, 13411],
-  [-13452.5, 13367],
-  [-13446.5, 13358],
-  [-13444.5, 13350],
-  [-13446.5, 13341],
-  [-13450.5, 13336],
-  [-13470, 13314.5],
-  [-13474, 13308],
-  [-13480, 13306.5],
-  [-13495, 13303],
-  [-13504, 13291.5],
-  [-13512.9, 13287.9],
+/** The front above the terrace curves inwards. */
+const FRONT = arc([24, -70], [-22, 17], -8, 16);
+const WEST: Point[] = [
+  [-28, 22],
+  [-15.3, 52.1],
+  [-11.5, 64.1],
+  [78.9, 121.2],
+  [98, 108],
 ];
-/** Columns between the lanes of the drive. */
-const COLUMNS: Point[] = [
-  [-13446.5, 13384],
-  [-13456, 13404],
-  [-13466, 13424.5],
-  [-13489, 13457],
-  [-13505, 13458],
-  [-13447.3, 13313.5],
-  [-13456.5, 13320.5],
-  [-13446.5, 13327.5],
+const EAST: Point[] = [
+  [155.9, 4],
+  [156.9, -20.3],
+  [155, -29.3],
+  [146.7, -46.7],
+  [138.8, -55.3],
+];
+const HOTEL: Point[] = [
+  [136.4, -63.7],
+  [124.8, -60.9],
+  [109.8, -59.5],
+  [101.6, -60.6],
+  [87.1, -52.1],
+  [52.5, -77.4],
 ];
 
-/** Sand walls with pierced screens and a glazed corner, 25 m high. */
+/** Sand walls round a curved terrace, and a drum of pierced screens. */
 export function marinaMall() {
   const m = new Model(700);
-  const sand = paint("#cdb797", 0.35);
-  const edge = paint("#bfa27c", 0.35);
-  const joint = paint("#b3946a", 0.3);
-  const local = (ring: Point[]) =>
-    ring.map(([x, z]): Point => [x - MARINA_MALL[0], z - MARINA_MALL[1]]);
-  const all = local(OUTLINE);
+  const sand = paint("#d0b78f", 0.35);
+  const edge = paint("#c0a279", 0.35);
+  const grey = metal("#a3a5a4", 0.15);
+  const roof = paint("#8f8c86", 0.2);
+  const lace = weave("#d3b27c", "#7d6039", 0.8, 0.3);
+  const TOP = 25.3;
+  const body = [...FRONT, ...WEST, ...sweep(165, 75, 10), ...EAST, ...HOTEL];
   // The car park lies on the roof, so the lid stays just below its lanes.
-  m.solid(all, 7.2, 25.3, sand, paint("#8f8c86", 0.2));
-  m.solid(local(GROUND), -1, 7.2, sand, sand);
-  m.plate({ y: 7.2, p: all }, paint("#bd9d72", 0.9));
-  // Shop glass along the drive.
-  m.tower(
-    [0.3, 5.2].map((y) => ({ y, p: grow(local(GROUND.slice(12, 21)), 0.12) })),
-    facade("#6d5c48", "#7d8a86", {
-      pane: 2.4,
-      storey: 4.9,
-      band: 0.05,
-      pier: 0.06,
-      depth: 0.1,
+  m.plate({ y: TOP, p: body }, roof);
+  const run = (path: Point[], y0: number, y1: number, finish: Finish) =>
+    m.sheet(
+      path.length - 1,
+      1,
+      (u, v) => {
+        const [x, z] = path[Math.round(u * (path.length - 1))];
+        return [x, y0 + (y1 - y0) * v, z];
+      },
+      finish,
+    );
+  /** Everything on one wall: x runs along it, z points away from it. */
+  const along = (a: Point, b: Point, build: (length: number) => void) => {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    m.at(
+      (a[0] + b[0]) / 2,
+      0,
+      (a[1] + b[1]) / 2,
+      Math.atan2(a[1] - b[1], b[0] - a[0]),
+      () => build(l),
+    );
+  };
+  // Plant rooms and rows of coolers behind the parapet.
+  const pale = paint("#d9d7cf", 0.1);
+  for (const [x, z, w, h, d, f] of [
+    [30, 62, 30, 4.6, 14, sand],
+    [44, -8, 26, 3.4, 9, pale],
+    [98, -30, 18, 5, 12, sand],
+    [12, 30, 12, 3, 8, pale],
+  ] as const)
+    m.box([x, TOP, z], [w, h, d], f, 0.6);
+  m.fine = true;
+  for (let i = 0; i < 12; i++)
+    m.box([4 + (i % 6) * 4.4, TOP, -2 + (i % 2) * 5], [2.6, 2, 2.6], grey, 0.6);
+  m.fine = false;
+  // Promenade wall of thin bricks under the restaurants' terrace.
+  run(QUAY, -2, 4.6, paved("#cdb594", 0.6, 0.2));
+  m.plate({ y: 4.6, p: [...QUAY, ...[...FRONT].reverse()] }, stone("#c9b796"));
+  run(
+    QUAY,
+    4.6,
+    5.7,
+    facade("#c3cdcb", "#93aeac", {
+      pane: 1.6,
+      storey: 1.1,
+      band: 0.04,
+      pier: 0.04,
+      depth: 0.02,
     }),
-    null,
   );
-  for (const [x, z] of local(COLUMNS)) {
-    m.box([x, -1, z], [1.5, 8.3, 1.5], paint("#bf9f78", 0.7), 0.4);
-    m.box([x, 7, z], [0.4, 0.15, 0.4], lamp("#ffe2b0", 1));
-  }
-  const screen = (step: number) => ({
-    step,
-    bar: step * 0.42,
+  // Curved front: shops, two floors of tall paired windows, a glass top floor.
+  run(FRONT, 4.6, 20.4, sand);
+  const bays = 8;
+  const at = (t: number): Point => {
+    const k = Math.min(Math.floor(t * 16), 15);
+    const [a, b] = [FRONT[k], FRONT[k + 1]];
+    const s = t * 16 - k;
+    return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];
+  };
+  const shop = facade("#3d342a", "#5f6a68", {
+    pane: 2.2,
+    storey: 4.4,
+    band: 0.06,
+    pier: 0.05,
+    depth: 0.3,
+  });
+  const tall = facade("#4b4a44", "#4f6a72", {
+    pane: 1.7,
+    storey: 3.9,
+    band: 0.1,
+    pier: 0.06,
+    depth: 0.2,
+  });
+  for (let i = 0; i < bays; i++)
+    along(at(i / bays), at((i + 1) / bays), (l) => {
+      panel(m, -l / 2 + 1.1, l / 2 - 1.1, 4.8, 9.2, 0.4, shop);
+      m.box([0, 9.2, 0.7], [l, 0.7, 1.6], sand);
+      m.box([0, 9.9, 1.4], [l, 1, 0.07], paint("#9db5b2"));
+      for (const s of [-1, 1]) {
+        panel(m, s * l * 0.22 - 1.7, s * l * 0.22 + 1.7, 10, 18.6, 0.4, tall);
+        m.box([s * l * 0.22, 14.1, 0.5], [3.4, 0.5, 0.4], edge);
+        m.box([(s * l) / 2, 4.6, 0.3], [1.5, 15.6, 0.9], sand);
+      }
+      m.box([0, 4.6, 0.3], [0.9, 15, 0.6], sand);
+      m.box([0, 19.6, 0.4], [l + 0.4, 1, 1.4], sand);
+      // A warm line under the ledge lights the terrace.
+      m.box([0, 9.1, 1], [l - 3, 0.08, 0.2], lamp("#ffd9a0", 1));
+      m.box([0, 20.6, -2.8], [l + 0.6, 4.4, 0.4], tall);
+      m.box([0, 25, -1.8], [l + 0.8, 1.7, 3.4], grey);
+    });
+  m.plate({ y: 20.6, p: [...FRONT, ...WEST.slice(0, 1), [20, -20]] }, roof);
+  // West corner by the bridge from Pier 7, and the lane to Marina Plaza.
+  const screen = {
+    step: 0.95,
+    bar: 0.4,
     finish: paint("#bfa27e", 0.45),
     back: "#5b452d",
-  });
-  const louvre = (x0: number, x1: number, y0: number, y1: number) =>
-    grille(m, [x0, x1], [y0, y1], 0.12, {
-      step: 0.3,
-      bar: 0.14,
-      finish: paint("#bfa685", 0.3),
-      back: "#6e573a",
-      level: true,
+  };
+  const louvre = {
+    step: 0.3,
+    bar: 0.14,
+    finish: paint("#bfa685", 0.3),
+    back: "#6e573a",
+    level: true,
+  };
+  WEST.slice(1).forEach((b, k) => {
+    along(WEST[k], b, (l) => {
+      m.box([0, -2, -0.3], [l, TOP + 2.8, 0.6], sand);
+      for (const y of [4.4, 11.6, 24.4])
+        m.box([0, y, 0.1], [l + 0.6, 0.7, 0.8], sand);
+      if (k === 3) {
+        // The corner to the road is wrapped in upright slats.
+        panel(
+          m,
+          -l / 2,
+          l / 2,
+          7,
+          26,
+          0.3,
+          facade("#bfa279", "#6e573a", {
+            pane: 0.9,
+            storey: 20,
+            band: 0,
+            pier: 0.4,
+            depth: 0.3,
+          }),
+        );
+        return;
+      }
+      if (l < 14) return;
+      const n = Math.max(Math.round(l / 24), 1);
+      const w = l / n;
+      for (let i = 0; i < n; i++) {
+        const c = -l / 2 + (i + 0.5) * w;
+        const half = Math.min(w / 2 - 2, 9);
+        // Seen from afar only the shade of the openings counts.
+        const shade = paint("#8f7a58", 0.35);
+        const open = k === 0 || i % 2 === 0;
+        if (open) panel(m, c - half, c + half, 13, 22.4, 0.06, shade);
+        panel(m, c - half, c + half, 2.4, 4, 0.06, shade);
+        m.fine = true;
+        if (open) grille(m, [c - half, c + half], [13, 22.4], 0.14, screen);
+        grille(m, [c - half, c + half], [2.4, 4], 0.14, louvre);
+        m.fine = false;
+      }
     });
-  const glass = facade("#b9b29c", "#9b9a62", {
-    pane: 2.6,
-    storey: 5.4,
-    band: 0.03,
-    pier: 0.04,
-    depth: 0.06,
   });
-  /** Everything on one wall: x runs along it, z points away from it. */
-  const along = (path: Point[], build: (length: number, k: number) => void) => {
-    for (let k = 0; k + 1 < path.length; k++) {
-      const [a, b] = [path[k], path[k + 1]];
-      const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      // Walls face away from the middle of the mall.
-      const n: Point = [(a[1] - b[1]) / l, (b[0] - a[0]) / l];
-      const centre: Point = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      const inside: Point = [-13530, 13350];
-      const s =
-        n[0] * (centre[0] - inside[0]) + n[1] * (centre[1] - inside[1]) < 0
-          ? -1
-          : 1;
-      m.at(
-        centre[0] - MARINA_MALL[0],
-        0,
-        centre[1] - MARINA_MALL[1],
-        Math.atan2(n[0] * s, n[1] * s),
-        () => build(l, k),
-      );
-    }
-  };
-  const framed = (
-    x0: number,
-    x1: number,
-    y0: number,
-    y1: number,
-    fill: Finish | ReturnType<typeof screen>,
-  ) => {
-    if ("step" in fill) grille(m, [x0, x1], [y0, y1], 0.14, fill);
-    else panel(m, x0, x1, y0, y1, 0.34, fill);
-    for (const [x, y, w, h] of [
-      [(x0 + x1) / 2, y0 - 0.35, x1 - x0 + 0.7, 0.35],
-      [(x0 + x1) / 2, y1, x1 - x0 + 0.7, 0.35],
-      [x0 - 0.18, y0, 0.35, y1 - y0],
-      [x1 + 0.18, y0, 0.35, y1 - y0],
-    ])
-      m.box([x, y, 0.2], [w, h, 0.55], edge);
-  };
-  along(WATER, (l, k) => {
-    // Courses that divide the wall, and a cap on top.
-    for (const [y, h, out] of [
-      [11.6, 0.7, 0.8],
-      [24.4, 0.9, 0.9],
-    ])
-      m.box([0, y, 0], [l + out, h, out], sand);
-    // Upright joints between the wall panels.
-    for (let x = -l / 2 + 6; x < l / 2 - 1; x += 6)
-      m.box([x, 0.2, 0], [0.05, 24, 0.05], joint);
-    const wide = l / 2 - 1.1;
-    if (l < 8) return;
-    if (k >= 1 && k <= 3) {
-      // The rounded corner by the hotel is glazed behind slim mullions.
-      framed(-wide - 0.8, wide + 0.8, 12.8, 23.6, glass);
+  // Outside stair down to the promenade.
+  along(WEST[0], WEST[1], (l) => {
+    for (let i = 0; i < 10; i++)
+      m.box([-l / 2 + 6 + i * 1.1, -1, 2.4], [1.1, 11.4 - i, 2.6], sand);
+  });
+  // North-east block with small square openings.
+  [...EAST, HOTEL[0]].slice(1).forEach((b, k) => {
+    along(EAST[k], b, (l) => {
       m.box(
-        [0, 12.3, 1],
-        [l, 1.2, 0.08],
-        facade("#aab7b4", "#8fb0ac", {
-          pane: 1.6,
-          storey: 1.2,
-          band: 0.05,
-          pier: 0.04,
-          depth: 0.02,
+        [0, -1, -0.3],
+        [l, 28, 0.6],
+        facade("#cfb48a", "#6a5233", {
+          pane: 1.7,
+          storey: 1.7,
+          band: 0.5,
+          pier: 0.5,
+          depth: 0.3,
         }),
       );
-      framed(-wide, wide, 5.2, 9.4, screen(0.62));
-      return;
-    }
-    const n = Math.max(Math.round(l / 24), 1);
-    const w = l / n;
-    for (let i = 0; i < n; i++) {
-      const c = -l / 2 + (i + 0.5) * w;
-      const half = Math.min(w / 2 - 1.6, 8.6);
-      if ((i + k) % 3 !== 2)
-        framed(c - half, c + half, 13.6, 22.6, screen(0.95));
-      else {
-        // Plain bay with one louvre high up.
-        louvre(c - 2.4, c + 2.4, 19.6, 21.6);
-      }
-      framed(c - half * 0.55, c + half * 0.55, 5.6, 9.2, screen(0.62));
-      louvre(c - half, c + half, 2.9, 4.4);
-    }
+      m.box([0, 27, 0], [l + 0.4, 1, 1.2], sand);
+      m.box([0, -1, 0.1], [l, 6.6, 0.4], sand);
+    });
   });
-  along(STREET, (l) => {
-    // Screen of grey upright fins, with a deep canopy at its foot.
-    panel(m, -l / 2, l / 2, 9, 25.4, 0.12, paint("#4d5052"));
-    const fins = Math.round(l / 0.62);
-    for (let i = 0; i <= fins; i++)
-      m.box(
-        [-l / 2 + (i * l) / fins, 8.4, 0.45],
-        [0.13, 17, 0.62],
-        metal("#a7a9a8", 0.2),
-      );
-    m.box([0, 25.2, 0.4], [l + 0.5, 0.5, 1.1], metal("#8d9090", 0.2));
-    m.box([0, 7.1, 1.4], [l + 1.6, 1.3, 3.6], paint("#c4ae8f", 0.4));
-    // Thin lines of light under it.
-    for (let x = -l / 2 + 2; x < l / 2 - 1.5; x += 3.4)
-      for (const z of [-3.4, 0.4, 2.4])
-        m.box(
-          [x + (z ? 1.6 : 0), 7.02, z],
-          [2, 0.06, 0.12],
-          lamp("#ffe2b0", 1),
-        );
-  });
-  return m.build();
+  // Drum: lattice with upright slots, floating over a glazed ground floor.
+  const [low, high, wide] = [9.4, 31, 34.4];
+  const slots = 46;
+  run(sweep(200, 60, 40), low, high, lace);
+  run(sweep(230, 40, 48, R - 0.4), high, wide, paint("#dcc397", 0.45));
+  run(sweep(40, 230, 48, R - 1.2), TOP, wide, sand);
+  run(sweep(172, 70, 24, R - 7), -1, low, shop);
+  m.tower(
+    [
+      { y: 7.4, p: sweep(0, 354, 59, R - 7.2) },
+      { y: 7.9, p: sweep(0, 354, 59, R + 5.4) },
+      { y: 8.6, p: sweep(0, 354, 59, R + 5.4) },
+      { y: 9.4, p: sweep(0, 354, 59, R - 0.2) },
+    ].map(({ y, p }) => ({
+      y,
+      // Only the side towards the road has the canopy.
+      p: p.map(
+        (q, i): Point => (i * 6 > 66 && i * 6 < 176 ? q : round(i * 6, R - 8)),
+      ),
+    })),
+    grey,
+    null,
+  );
+  for (let i = 0; i < slots; i++) {
+    const h = 62 + (i * 136) / slots;
+    const [x, z] = round(h, R + 0.06);
+    m.box(
+      [x, 13.4, z],
+      [1.05, 13.6, 0.16],
+      weave("#8f7347", "#17120c", 1, 0.1),
+      Math.PI - (h * Math.PI) / 180,
+    );
+    m.fine = true;
+    for (const s of [-0.62, 0.62]) {
+      const [u, v] = round(h + s, R + 0.1);
+      m.box([u, 13.2, v], [0.16, 14, 0.3], edge, Math.PI - (h * Math.PI) / 180);
+    }
+    m.fine = false;
+  }
+  for (let h = 76; h < 172; h += 12) {
+    const [x, z] = round(h, R + 1.4);
+    m.bar(
+      [
+        [x, -1, z],
+        [x, 7.6, z],
+      ],
+      0.75,
+      paint("#b9b4a8", 0.4),
+      12,
+    );
+    const [u, v] = round(h + 6, R - 2);
+    m.box([u, 7.3, v], [0.6, 0.1, 0.6], lamp("#ffe2b0", 1));
+  }
+  const group = m.build();
+  const bend = (r: number) => (x: number) => Math.sqrt(r * r - x * x) - r;
+  const sign = (
+    text: string,
+    w: number,
+    color: string,
+    h: number,
+    y: number,
+    r: number,
+  ) => {
+    const [x, z] = round(h, r);
+    group.add(
+      name(text, w, color, [[[x, y, z], Math.PI - (h * Math.PI) / 180]], {
+        bend: bend(r),
+        reach: 1500,
+      }),
+    );
+  };
+  sign("DUBAI MARINA MALL", 30, "#1f9a94", 140, 32.7, R + 0.1);
+  sign("REEL CINEMAS", 16, "#2c2a28", 82, 32.7, R + 0.1);
+  sign("EMAAR", 30, "#6b4a2c", 126, 37.6, R - 1);
+  return group;
 }

@@ -9,6 +9,8 @@ export interface Look extends Options {
   type: ClassicType;
   /** Main entrances on either side of the line, seen along its heading. */
   gates?: Partial<Record<Side, Gate | Gate[]>>;
+  /** Footbridges with a closed roof of pale sheets above their glass. */
+  link?: "pale";
 }
 
 /** By line and code. */
@@ -39,7 +41,8 @@ const LOOKS: Record<string, Look> = {
   // The shell is a guess as well.
   red29: { type: "street", gates: { right: "halfShell" } },
   red31: { type: "street", gates: { right: "halfShell" } },
-  red32: { type: "raised", gates: { left: "patternBox", right: "archPod" } },
+  // Towards the mall there are only a lift tower and an open stair.
+  red32: { type: "raised", gates: { right: "archPod" }, link: "pale" },
   red33: { type: "street", gates: { right: "halfShell" } },
   // Two shells face each other across the street on the land side.
   red34: {
@@ -103,6 +106,8 @@ const SMALL = 110;
  */
 export function gateOf(q: Pod, stations: MetroStation[]): Gate | undefined {
   const [kind, name, x, z, , , l, w] = q;
+  if (kind === "lift") return "liftTower";
+  if (kind === "stair") return "openStair";
   if (kind !== "egg" && kind !== "box") return;
   const site = stations.find((s) => s.name === name && look(s));
   if (!site) return;

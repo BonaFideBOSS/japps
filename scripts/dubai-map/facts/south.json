@@ -671,7 +671,8 @@
       "glass": "teal",
       "trim": "#f2f0ea",
       "crown": "flat",
-      "source": "storeys as mapped; photographs on propsearch.ae/dubai/jafza-view-18, propsearch.ae/dubai/jafza-view-towers"
+      "source": "storeys as mapped; photographs on propsearch.ae/dubai/jafza-view-18, propsearch.ae/dubai/jafza-view-towers",
+      "remove": true
     },
     {
       "id": "24447b96",
@@ -682,7 +683,8 @@
       "glass": "teal",
       "trim": "#f2f0ea",
       "crown": "flat",
-      "source": "storeys as mapped; photographs on propsearch.ae/dubai/jafza-view-19, propsearch.ae/dubai/jafza-view-towers"
+      "source": "storeys as mapped; photographs on propsearch.ae/dubai/jafza-view-19, propsearch.ae/dubai/jafza-view-towers",
+      "remove": true
     },
     {
       "id": "2192e5e5",

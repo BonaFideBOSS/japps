@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { patch } from "../shaders";
+import { sprayShader } from "../spray";
 import type { Point } from "./kit";
 import { type Finish, LAMP, METAL, STONE } from "./skin";
 import { circle, Solid } from "./solid";
@@ -204,15 +206,26 @@ function jets() {
     parts.push(...circle(r, count));
   const mesh = new THREE.InstancedMesh(
     new THREE.CylinderGeometry(0.03, 0.13, 1, 5, 1, true).translate(0, 0.5, 0),
-    new THREE.MeshStandardMaterial({
-      color: "#eef4f8",
-      transparent: true,
-      opacity: 0.6,
-      roughness: 0.4,
-      emissive: "#8a7bff",
-      emissiveIntensity: 0,
-      depthWrite: false,
-    }),
+    patch(
+      new THREE.MeshStandardMaterial({
+        color: "#eef4f8",
+        transparent: true,
+        opacity: 0.6,
+        roughness: 0.4,
+        emissive: "#8a7bff",
+        emissiveIntensity: 0,
+        depthWrite: false,
+      }),
+      "dubai-jets",
+      {
+        vertexHead: "varying vec3 vJet;",
+        vertexMain:
+          "vJet = vec3(position.xz, position.y * length(instanceMatrix[1].xyz));",
+        fragmentHead: `varying vec3 vJet;\n${sprayShader}`,
+        color:
+          "diffuseColor.a *= .15 + 1.4 * spray(vec2(atan(vJet.y, vJet.x), vJet.z), 1.5 - vJet.z);",
+      },
+    ),
     parts.length,
   );
   const m = new THREE.Matrix4();

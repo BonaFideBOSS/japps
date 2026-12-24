@@ -14,7 +14,7 @@ import {
   stone,
   type Vec,
 } from "./coat";
-import { mergeGeometries, type Point } from "./kit";
+import { adopt, mergeGeometries, type Point } from "./kit";
 
 /** Decimetres of terrain above the middle of the site, nodes 50 m apart. */
 interface Relief {
@@ -104,7 +104,7 @@ export function place(
     if (o instanceof THREE.Mesh) o.geometry.translate(-x, 0, -z);
   });
   const group = new THREE.Group();
-  group.add(...built.children);
+  adopt(group, built);
   group.position.set(x, 0, z);
   return group;
 }

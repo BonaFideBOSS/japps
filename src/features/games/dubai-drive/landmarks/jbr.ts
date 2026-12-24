@@ -97,13 +97,21 @@ export function alFattan() {
   const m = new Model(900);
   const ring = from(BASE, FATTAN);
   const pale = paint("#d8d2c6", 0.2);
-  const glass = facade("#c5cac8", "#3f6a86", {
+  const bands = facade("#cfd4d2", "#2f6a78", {
+    pane: 3.1,
+    storey: 4.35,
+    band: 0.3,
+    pier: 0.04,
+    depth: 0.9,
+  });
+  const smooth = facade("#7da0a8", "#2f7086", {
     pane: 1.55,
     storey: 4.35,
-    band: 0.27,
-    pier: 0.05,
-    depth: 0.14,
+    band: 0.05,
+    pier: 0.04,
+    depth: 0.05,
   });
+  const sail = paint("#dcdedb", 0.4);
   const dark = facade("#5e676c", "#35566c", {
     pane: 1.55,
     storey: 5.2,
@@ -136,26 +144,65 @@ export function alFattan() {
         }),
         pale,
       );
-      m.solid(plan(1), 38, 226, glass, pale);
-      for (const y of [84, 131, 178])
-        m.solid(plan(1.015), y, y + 1.5, pale, pale);
-      m.solid(plan(1.02), 225.2, 227, pale, pale);
-      m.solid(plan(0.72), 227, 233, dark, pale);
-      // The glass runs on above the roof and ends on a slant.
+      // Balconies up to two thirds, smooth glass above, a white belt between.
+      m.solid(plan(1), 38, 158, bands, pale);
+      m.solid(plan(1), 158, 203, smooth, pale);
+      m.solid(plan(1.012), 157.4, 159, pale, pale);
+      m.solid(plan(0.72), 203, 209, dark, pale);
+      // White sail over the glass: high towards the sea, low towards the land,
+      // thickest where it is highest.
       const top = plan(1);
-      m.sheet(
-        40,
-        1,
-        (u, v) => {
-          const [px, pz] = top[(40 - Math.round(u * 40)) % 40];
-          const along = (px * Math.cos(turn) - pz * Math.sin(turn)) / a;
-          return [px, 226.6 + v * (9.5 + 8.5 * along), pz];
-        },
-        glass,
+      const reach = Math.max(
+        ...top.map(([px, pz]) => -px * 0.744 - pz * 0.668),
+      );
+      const lift = (i: number) => {
+        const [px, pz] = top[i % 40];
+        return (-px * 0.744 - pz * 0.668) / reach;
+      };
+      for (const [k, look] of [
+        [0, smooth],
+        [1, sail],
+      ] as const)
+        m.sheet(
+          40,
+          1,
+          (u, v) => {
+            const i = 40 - Math.round(u * 40);
+            const t = lift(i);
+            const [px, pz] = top[i % 40];
+            const crest = 216 + 14 * t + 3 * t * t;
+            const edge = crest - 7 - 7 * Math.max(t + 0.4, 0);
+            const y = k ? edge + (crest - edge) * v : 203 + (edge - 203) * v;
+            return [px, y, pz];
+          },
+          look,
+        );
+      // Bright frames run up the narrow ends on the side of the land.
+      for (const s of [-1, 1]) {
+        const [ex, ez] = [Math.cos(turn) * a * s, -Math.sin(turn) * a * s];
+        m.box([ex * 0.99, 13, ez * 0.99], [2.2, 192, 5.4], pale, turn);
+      }
+      // Mast at the outer end of each tower, towards the sea: a blade that
+      // tapers to both ends.
+      const end = x > 0 ? 1 : -1;
+      const [mx, mz] = [0.68 * end - 0.42, -0.733 * end - 0.38];
+      const ml = Math.hypot(mx, mz);
+      const off = Math.max(...top.map(([px, pz]) => (px * mx + pz * mz) / ml));
+      const foot: Vec = [(mx / ml) * off, 0, (mz / ml) * off];
+      const blade = (y: number, w: number) => ({
+        y,
+        p: rect(w * 0.55, w, Math.atan2(-mz, mx)).map(
+          ([u, v]): Point => [u + foot[0], v + foot[2]],
+        ),
+      });
+      m.tower(
+        [blade(150, 0.4), blade(176, 1.7), blade(212, 2), blade(245, 0.25)],
+        paint("#dfe2e2", 0.5),
+        pale,
       );
       m.fine = true;
-      for (let y = 38 + 4.35; y < 225; y += 4.35) {
-        const [inner, outer] = [plan(1), grow(plan(1), 0.28)];
+      for (let y = 38 + 4.35; y < 157; y += 4.35) {
+        const [inner, outer] = [plan(1), grow(plan(1), 0.7)];
         m.tower(
           [
             { y, p: inner },

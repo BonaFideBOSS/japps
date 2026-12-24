@@ -36,6 +36,7 @@ import {
   type SearchIndex,
   searchPlaces,
 } from "./search";
+import { SoundSlider, useCitySound } from "./sound/sound-control";
 import type { Status, TimeOfDay, World } from "./world";
 import "./game.css";
 
@@ -65,6 +66,7 @@ export function DubaiDrive() {
   const [report, setReport] = useState<string | null>(null);
   /** Moving the mouse looks around, without a cursor. */
   const [captured, setCaptured] = useState(false);
+  const { note, listenTo, ...sound } = useCitySound(index);
   const lastPose = useRef<Pose | null>(null);
   const wanted = useRef<{ time: TimeOfDay; labels: boolean; pose?: Pose }>({
     time: "day",
@@ -165,6 +167,7 @@ export function DubaiDrive() {
         return;
       }
       world.current = created;
+      listenTo(created);
       // Choices made while the city was still being prepared.
       const { time, labels, pose: place } = wanted.current;
       if (time !== "day") created.setTime(time);
@@ -199,10 +202,11 @@ export function DubaiDrive() {
     return () => {
       live = false;
       stop.abort();
+      listenTo(null);
       world.current?.dispose();
       world.current = null;
     };
-  }, [round]);
+  }, [round, listenTo]);
 
   /** After a choice in a menu the keys steer again, instead of the menu. */
   function backToMap(event: Event) {
@@ -283,6 +287,7 @@ export function DubaiDrive() {
               auto={graphics?.auto ?? 0.5}
               onChange={setQuality}
             />
+            <SoundSlider {...sound} />
             <div className="dubai-toggle">
               <label htmlFor="dubai-labels">Place names</label>
               <Switch
@@ -331,8 +336,8 @@ export function DubaiDrive() {
             )}
             <p className="sidebar-hint dubai-with-mouse">
               Click the map, then move the mouse to look. WASD or arrow keys to
-              fly, E and Q for up and down, Shift to go faster, scroll to zoom.
-              Tab or Esc frees the mouse.
+              fly, E and Q for up and down, Shift to go faster, scroll to zoom,
+              M to mute. Tab or Esc frees the mouse.
             </p>
             <p className="sidebar-hint dubai-with-touch">
               Left thumb to fly, swipe to look, arrows for up and down, pinch to
@@ -391,6 +396,11 @@ export function DubaiDrive() {
               >
                 <Mouse size={16} aria-hidden="true" />
                 {captured ? "Tab frees the mouse" : "Click to look around"}
+              </span>
+            )}
+            {note > 0 && (
+              <span key={`note-${note}`} className="dubai-note" role="status">
+                {sound.muted ? "Sound off" : "Sound on"}
               </span>
             )}
             <TouchControls world={world} />

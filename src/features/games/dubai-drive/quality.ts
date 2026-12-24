@@ -43,8 +43,16 @@ export interface Quality {
   streets: number;
   /** Distance up to which facades have real balconies and signs. */
   fit: number;
+  /** Bytes that hand-made models may take; phones never get more than 52 MB. */
+  models: number;
   /** Multiplies the distances at which railings and other small parts show. */
   reach: number;
+  /**
+   * How much moves: 0 plants nearby, water, flags and thin clouds; 1 also
+   * distant plants, shadows of clouds and blown sand; 2 also heaped clouds and
+   * hot air; 3 also the shadows of leaves.
+   */
+  motion: number;
 }
 
 /** Four settings along the way from 0 to 1; the rest lies in between. */
@@ -68,7 +76,9 @@ const stops: Omit<Quality, "share">[] = [
     leafage: 0.12e6,
     streets: 150,
     fit: 100,
+    models: 45e6,
     reach: 0.5,
+    motion: 0,
   },
   {
     blockRadius: 17000,
@@ -89,7 +99,9 @@ const stops: Omit<Quality, "share">[] = [
     leafage: 0.3e6,
     streets: 230,
     fit: 180,
+    models: 70e6,
     reach: 0.95,
+    motion: 1,
   },
   {
     blockRadius: 24000,
@@ -110,7 +122,9 @@ const stops: Omit<Quality, "share">[] = [
     leafage: 0.8e6,
     streets: 380,
     fit: 280,
+    models: 128e6,
     reach: 1.6,
+    motion: 2,
   },
   {
     blockRadius: 30000,
@@ -131,7 +145,9 @@ const stops: Omit<Quality, "share">[] = [
     leafage: 2e6,
     streets: 620,
     fit: 420,
+    models: 140e6,
     reach: 2.6,
+    motion: 3,
   },
 ];
 
@@ -146,6 +162,7 @@ const SMOOTH = [
   "leafage",
   "streets",
   "fit",
+  "models",
   "reach",
 ] as const;
 

@@ -42,6 +42,51 @@ most. A frame at 60 per second lasts 16.7 ms, so a few stay free for driving.
    mapping and sharpening.
 5. `still-water.ts`: the towers upside down, only near the lakes and the Marina.
 
+## What moves
+
+`wind.ts` is the only wind: a north-westerly off the sea, about half as strong at
+night, calmer between tall buildings and stronger at the shore. It follows from
+the clock alone (`breeze`), and three trains of gusts, 60 to 150 m from front to
+front, travel with it (`gustAt`, the same function in shaders and in the page, so
+sounds can follow it too). Everything below is worked out by the graphics card
+from these few shared uniforms; nothing is computed or uploaded per object.
+
+| What                                            | Where                              | From |
+| ----------------------------------------------- | ---------------------------------- | ---- |
+| Stems bend, boughs and fronds swing, leaves     | `foliage.ts`                       | 0 %  |
+| flutter, up to the distance of leaves; grass    | `near-ground.ts`                   |      |
+| Pictures of distant plants lean as their plants | `foliage.ts`                       | 17 % |
+| Swell, chop and ripples in patches of gusts     | `materials.ts`                     | 0 %  |
+| Breakers, foam, wet sand, slapping at walls     | `surf.ts`                          | 0 %  |
+| High veils and one sheet of small clouds        | `materials.ts`                     | 0 %  |
+| Clouds heaped up in three slices                | `materials.ts`                     | 50 % |
+| Shadows of clouds                               | `wind.ts`                          | 17 % |
+| Sand blown over desert, beaches and roads       | `wind.ts`                          | 17 % |
+| Hot air trembling along the horizon at noon     | `pipeline.ts`                      | 50 % |
+| Shadows of leaves near the viewer               | `foliage.ts`                       | 83 % |
+| Flags: 46 mapped poles, and `Model.flag`        | `flags.ts`, `coat.ts`              | 0 %  |
+| Awnings, parasols and sails tremble             | `coat.ts`, `props.ts`              | 0 %  |
+| Fountains: `spray` and `falls`                  | `spray.ts`, `coat.ts`              | 0 %  |
+| Traffic signals, warning lights on towers       | `street-material.ts`, `beacons.ts` | 0 %  |
+| Ain Dubai: one turn in 38 minutes               | `coat.ts` (`onWheel`)              | 0 %  |
+
+`motion` in `quality.ts` holds the steps 0 to 3 behind the last column. They are
+one uniform, so moving the slider compiles nothing.
+
+- A plant's mesh carries `aSway`: how far its stem bends there, how long the bough
+  is, which bough and leaf it is, and how loosely the leaf hangs.
+- Shadow maps show everything at rest and are looked up as if it were, so shadows
+  neither jump nor swim. Only at the top of the slider the closest map is drawn
+  anew every third frame while nothing else needs one. Flags cast no shadow.
+- Breakers follow the distance to the shore that the map stores: they slow down
+  and draw together over sand that falls by 1 in 30, one every 4.6 seconds.
+- With `prefers-reduced-motion` nothing sways, and water, sky, fountains and lights
+  run at a third of their pace (`rest`).
+- The clock is the world's own: it stops with the frames when the page is hidden.
+- In a hand-made model use `fabric` for cloth held at its edges, `m.flag` for flags,
+  `spray` for jets and `falls` for water that runs down a sheet. They need no code
+  of their own, so the model still comes out of the worker.
+
 ## What keeps it light
 
 - Ground pictures and drawings are packed by the workers into the blocks that
@@ -58,21 +103,49 @@ most. A frame at 60 per second lasts 16.7 ms, so a few stay free for driving.
 
 ## Hand-made models
 
-Landmarks and the metro are code, up to a third of a second of it for a single
-model. `landmarks/worker.ts` runs it, the nearest model first, and hands over
-parcels (`parcel.ts`): numbers for the graphics card, and materials as the few
-settings and shader edits that make them up (`recipes` in `shaders.ts`). The page
-does not even load that code. `raiser.ts` asks for models and puts them up,
-`unpack.ts` puts them together again, and `dock.ts` sends the largest ones to the
-graphics card in helpings of 2 MB per frame before they come into view.
+Landmarks, whole districts and the metro are code: 1,300 models, 470 of them around
+Dubai Marina. All of them at once would be 600 MB, so they come and go.
+
+1. `public/dubai/bodies.json` holds a plain body for every model with something above
+   5 m: a few prisms with its height, outline and main surfaces. They stand from the
+   start, all in one draw call, wherever the model itself does not, so the skyline is
+   never empty. `node --experimental-strip-types scripts/dubai-map/bodies.mjs` measures
+   them on the finished models; run it after adding or changing one. A test says when
+   that was forgotten, and that something stands where the map leaves out an outline
+   (`scripts/dubai-map/removed.json`, written by `tiles.py`).
+2. `raiser.ts` ranks all models four times a second: large, near and in view first. Each
+   is built in two steps (`stage` in `layers.ts`): _early_ is what always shows, _late_ the
+   parts that `fading` and `m.fine` show nearby. Low and flat models are built within one
+   to two and a half kilometres, towers by the angle they fill (`sightOf`), unless their
+   `within` says otherwise. What is left behind goes again, and so does what matters
+   least once the models take more memory than `models` in `quality.ts` allows: from 45
+   to 140 MB, and never more than 52 MB on phones.
+3. One to three workers build them (`worker.ts`, `crew.ts`) and send parcels
+   (`parcel.ts`): numbers for the graphics card, and materials as the few settings and
+   shader edits that make them up (`recipes` in `shaders.ts`). Every parcel is complete,
+   so any worker can build any model. The page does not load that code, unless workers
+   or `OffscreenCanvas` are missing or fail: then a crew works on the page itself.
+4. `town.ts` puts them up. Everything in the materials of `coat.ts` and
+   `marina-walk-skin.ts` goes into the buffers of its quarter, a square of 4 km
+   (`quarter.ts`): one draw call for each, whatever it shows, shadows included. The
+   numbers live on the graphics card only, 28 bytes for a corner, since surfaces are kept
+   once in a table (`finishes.ts`). Signs and other pictures hang in the group of the
+   model as ordinary meshes (`unpack.ts`).
+5. Nothing larger than 2 MB goes to the graphics card in one frame (`quarter.ts`,
+   `dock.ts`). Once all of a model is there it takes the place of its body in a dissolve of
+   half a second in which each pixel shows one or the other.
 
 A model may use anything that `pack.ts` can describe: groups, meshes, levels made
 by `fading`, instanced meshes, standard materials changed by `patch`, pictures
 drawn on a canvas and `fileTexture`. Ground that is drawn anew when somebody comes
 near uses `hasCloseUp`. Whatever else a model does (its own `onBeforeRender`, live
-uniforms) makes `pack.ts` refuse it, and the page builds that one as it did before;
-the console says so and a test fails. The page also takes over when workers or
-`OffscreenCanvas` are missing or the worker fails (`yard.ts`).
+uniforms) makes `pack.ts` refuse it; a test fails, and in the game only its body
+stands. A model is built more than once, so it must not use up its own data. Parts that
+several models share and that hold close-up parts are kept under `keptAs`.
+
+A road on a hand-made bridge gets the girder of the map until the model stands: each
+such stretch is a small mesh of its own (`girders` in `geometry.ts`), and `bodies.json`
+says which model carries it: the nearest one with "bridge" in its name.
 
 ## Measuring
 
@@ -113,3 +186,25 @@ times cover the processor only, with drawing switched off. How long a real card
 takes has to be measured with `#bench` on real devices. In a software renderer,
 corner shadows, live reflections and the third shadow map each changed the frame
 time by less than the noise of about 4 %, and drawing at 78 % resolution saved 18 %.
+
+Hand-made models before and after they came in two steps, with drawing switched off,
+at 70 % on a computer and 35 % on a phone (Pixel 7 emulated, four times slower). Four
+cores were shared with other work, so the times are only good for comparison.
+
+| Air view over Dubai Marina                    | Computer        | Phone           |
+| --------------------------------------------- | --------------- | --------------- |
+| First picture until all 109 (87) towers stand | 63 s to 10-13 s | 84 s to 30-46 s |
+| Processor time of the workers until then      | 9 s to 2 s      | 6 s to 1.4 s    |
+| Draw calls                                    | 960 to 405      | 634 to 235      |
+| The same with all shadow maps drawn           | 1463 to 526     | 788 to 325      |
+| Memory of the models                          | 890 to 129 MB   | 809 to 52 MB    |
+
+| Marina to Downtown, 16 km at 100 m/s, computer | Before | After  |
+| ---------------------------------------------- | ------ | ------ |
+| Longest work of the page for a frame           | 179 ms | 110 ms |
+| Frames with more than 50 ms of it              | 274    | 24     |
+| Longest part of it for hand-made models        |        | 17 ms  |
+| Most memory for all buffers on the card        | 617 MB | 309 MB |
+| Most memory for hand-made models               |        | 142 MB |
+
+The longest work left is a new map tile being put up.

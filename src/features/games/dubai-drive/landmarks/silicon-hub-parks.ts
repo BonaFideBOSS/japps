@@ -9,6 +9,7 @@ import {
   oval,
   paint,
   paved,
+  spray,
   turned,
   type Vec,
 } from "./coat";
@@ -229,7 +230,7 @@ function fountain(m: Model) {
         ];
       }),
       0.03,
-      paint("#eef4f5", 0.7),
+      spray("#f2f7f8", 0.5),
       4,
     );
   }

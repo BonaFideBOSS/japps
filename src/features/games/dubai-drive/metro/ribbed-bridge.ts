@@ -2,7 +2,15 @@
 // outwards, dark glass behind close light ribs, on round piers with a broad
 // head. Links of a few metres are straight ribbed boxes.
 
-import { finned, Model, metal, oval, paint, type Vec } from "../landmarks/coat";
+import {
+  finned,
+  Model,
+  metal,
+  oval,
+  paint,
+  panels,
+  type Vec,
+} from "../landmarks/coat";
 import type { Point } from "../landmarks/kit";
 
 const GREY = paint("#898781", 0.18);
@@ -11,6 +19,8 @@ const SKIRT = metal("#868782", 0.2);
 const GLASS = finned("#8d9393", "#17212a", 1.5, 0.8);
 /** Overhead the ribs cross the bridge. */
 const ROOF = finned("#9a9f9f", "#4b575d", 3, 1.5);
+/** The other kind of roof: pale sheets with a seam at every second rib. */
+const SHEETS = panels("#b4b6b4", 3, 2.6, 0, 0.12);
 const RIB = metal("#94958f", 0.25);
 const RAIL = metal("#868782", 0.2);
 
@@ -43,8 +53,12 @@ export function ribbedBridge(
   tubes: number[][],
   posts: number[],
   floor: number,
+  /** Closed roof of pale sheets, which the ribs leave free. */
+  pale = false,
 ) {
   const m = new Model(650);
+  // Up to where the glass reaches on the half profile.
+  const sill = pale ? 4 : 5;
   const [cx, cz] = [tubes[0][0], tubes[0][1]];
   for (const tube of tubes) {
     const path: Vec[] = [];
@@ -60,8 +74,8 @@ export function ribbedBridge(
       const part = (from: number, to: number) =>
         right ? half.slice(from, to + 1) : half.slice(7 - to, 8 - from);
       m.run(path, part(0, 1), SKIRT);
-      m.run(path, part(1, 5), GLASS);
-      m.run(path, part(5, 7), ROOF);
+      m.run(path, part(1, sill), GLASS);
+      m.run(path, part(sill, 7), pale ? SHEETS : ROOF);
     }
     m.run(
       path,
@@ -96,6 +110,8 @@ export function ribbedBridge(
         );
     }
     const loop = [...side, ...mirror(side).slice(1)];
+    // On a closed roof the ribs end at its eaves.
+    const free = pale ? [side.slice(0, 6), mirror(side).slice(2)] : [loop];
     for (let i = 1; i < path.length; i++) {
       const [a, b] = [path[i - 1], path[i]];
       const [dx, dz] = [b[0] - a[0], b[2] - a[2]];
@@ -107,20 +123,21 @@ export function ribbedBridge(
         // Every rib is an angle: a face outwards and a web back to the glass.
         m.at(a[0] + dx * t, floor, a[2] + dz * t, Math.atan2(-dz, dx), () => {
           for (const web of [false, true])
-            m.sheet(
-              loop.length - 1,
-              1,
-              (u, v) => {
-                const [z, y] = loop[Math.round(u * (loop.length - 1))];
-                const out = web ? 0.2 * v : 0.2;
-                return [
-                  web ? 0 : v * 0.13,
-                  y + (y > 2.5 ? out : 0),
-                  z + Math.sign(z) * (y > 3.1 ? 0 : out),
-                ];
-              },
-              RIB,
-            );
+            for (const rib of free)
+              m.sheet(
+                rib.length - 1,
+                1,
+                (u, v) => {
+                  const [z, y] = rib[Math.round(u * (rib.length - 1))];
+                  const out = web ? 0.2 * v : 0.2;
+                  return [
+                    web ? 0 : v * 0.13,
+                    y + (y > 2.5 ? out : 0),
+                    z + Math.sign(z) * (y > 3.1 ? 0 : out),
+                  ];
+                },
+                RIB,
+              );
         });
       }
     }

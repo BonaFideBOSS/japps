@@ -17,6 +17,7 @@ import {
   weave,
 } from "../landmarks/coat";
 import type { Point } from "../landmarks/kit";
+import { keptAs } from "../layers";
 import type { Pod } from "./data";
 
 const { abs, hypot, max, min, sign } = Math;
@@ -370,7 +371,7 @@ export function tramPod(q: Pod, pods: Pod[], deck?: number) {
   const [, , x, z, ground, turn, l, w] = q;
   const faces = facing(q, pods);
   const size = [min(max(Math.round(l), 43), 46), Math.round(w * 2) / 2];
-  const key = [...size, faces, deck].join();
+  const key = keptAs([...size, faces, deck].join());
   let model = built.get(key);
   if (!model) {
     model = tramStop(size[0], size[1], faces, deck).build();

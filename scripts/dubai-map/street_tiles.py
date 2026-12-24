@@ -19,6 +19,7 @@ import shapely
 
 import carparks
 import decks
+import roadtiles
 import sites
 from common import *
 
@@ -64,7 +65,7 @@ goes = {}
 for i in np.flatnonzero((kind <= 3) & paved):
     d = v[row[i]]
     if d and R["span"][i, 1] > 0.999:  # they are read at the end of the road
-        goes[int(i)] = [([(l["value"], l["type"]) for l in q["labels"] or []], q["to_segment_id"]) for q in d]
+        goes[int(i)] = [([(NEW_NAMES.get(l["value"], (l["value"],))[0], l["type"]) for l in q["labels"] or []], q["to_segment_id"]) for q in d]
 ARABIC = {"Abu Dhabi": "أبو ظبي", "Al Sharjah": "الشارقة", "Sharjah": "الشارقة", "Dubai": "دبي", "Al Ain": "العين", "Hatta": "حتا",
           "Ajman": "عجمان", "Jabal Ali": "جبل علي", "Jebel Ali": "جبل علي", "Deira": "ديرة", "Bur Dubai": "بر دبي", "Jumeira": "جميرا",
           "Airport": "المطار", "Ariport": "المطار", "Burj Khalifa": "برج خليفة", "Dubai Mall": "دبي مول", "The Dubai Mall": "دبي مول"}
@@ -73,6 +74,9 @@ arabic_of = np.array([""] * N, dtype=object)
 
 def both(n):
     c = dict((n or {}).get("common") or [])
+    new = next((v for v in NEW_NAMES.values() if v[0] == english(n)), None)
+    if new:
+        return new
     return english(n), (c.get("ar") or "").strip() or ((n or {}).get("primary") or "" if re.search("[\u0600-\u06ff]", (n or {}).get("primary") or "") else "")
 
 
@@ -101,7 +105,10 @@ sealed = ("sand", "unpaved", "ground", "gravel", "fine_gravel", "compacted", "di
 lots = [shapely.make_valid(ig[k]) for k in np.flatnonzero((icls == "parking") & np.isin(shapely.get_type_id(ig), (3, 6)))
         if itags[k].get("parking") in (None, "surface", "street_side", "lane") and not itags[k].get("building")
         and itags[k].get("surface") not in sealed]
-lots = np.array(lots)
+# Bays seen in pictures that nobody has mapped: "parking" on asphalt, "bays" on paving blocks.
+STONE_BAYS = sites.rings("bays")
+lots = np.array([*lots, *sites.rings("parking"), *STONE_BAYS])
+STONE_BAYS = shapely.union_all(STONE_BAYS)
 ltree = shapely.STRtree(lots)
 blds = load("building", ["geometry"])[1]
 tall = np.load(CACHE / "heights.npz")["height"].astype(np.float32)
@@ -157,6 +164,7 @@ DOWNTOWN = shapely.difference(area((25.1950, 55.2770), r=950), SZR)
 BOULEVARD = named("Sheikh Mohammed bin Rashid Boulevard", 24, DOWNTOWN)
 BARSHA_HEIGHTS, BARSHA = area((25.0975, 55.1755), r=750), area((25.1140, 55.1950), r=900)
 CLUSTERS = shapely.buffer(decks.region(), 40)  # roads round the towers of JLT, seen in the user's own pictures
+RED_ISLANDS = shapely.union_all(sites.rings("islands"))  # the same kerbs and paving where photographs show them
 FORECOURTS = decks.forecourts()  # between their ramps and the street: red islands with black and white kerbs
 FURJAN = area((25.0318, 55.1500), (25.0290, 55.1545), r=260)
 outline = lambda *at: shapely.polygons([PROJ(lon, lat) for lat, lon in at])
@@ -165,14 +173,19 @@ INTERNATIONAL = outline((25.1752, 55.4000), (25.1751, 55.4095), (25.1726, 55.414
 # Older Mirdif has open sand between the asphalt and the garden walls instead of pavements.
 SANDY = outline((25.2316, 55.4109), (25.2316, 55.4252), (25.2287, 55.4252), (25.2233, 55.4226), (25.2211, 55.4236), (25.2162, 55.4274),
                 (25.2138, 55.4248), (25.2137, 55.4200), (25.2141, 55.4112), (25.2157, 55.4100), (25.2238, 55.4107))
+# Dubai Marina between King Salman Street and Sheikh Zayed Road, in the user's photographs: red-mauve blocks, black and white kerbs.
+MARINA = outline((25.0698, 55.1263), (25.0678, 55.1296), (25.0688, 55.1340), (25.0732, 55.1390), (25.0775, 55.1435), (25.0816, 55.1485), (25.0843, 55.1507),
+                 (25.0873, 55.1503), (25.0895, 55.1475), (25.0886, 55.1451), (25.0863, 55.1425), (25.0837, 55.1424), (25.0823, 55.1408), (25.0809, 55.1394),
+                 (25.0799, 55.1376), (25.0785, 55.1363), (25.0771, 55.1358), (25.0768, 55.1352), (25.0763, 55.1344), (25.0755, 55.1326), (25.0739, 55.1317),
+                 (25.0725, 55.1310), (25.0722, 55.1296), (25.0721, 55.1272))
 INVESTMENT_PARK = outline((25.0120, 55.1560), (25.0100, 55.1700), (24.9960, 55.1780), (24.9790, 55.1780), (24.9740, 55.1560), (24.9960, 55.1500))
-CHECKED = shapely.union_all([INTERNATIONAL, INVESTMENT_PARK])  # black and white kerbs on every street
+CHECKED = shapely.difference(shapely.union_all([INTERNATIONAL, INVESTMENT_PARK, MARINA]), shapely.union_all(sites.rings("plain")))  # black and white kerbs on every street
 OLD = shapely.union_all([BUR_DUBAI, DEIRA, KARAMA, SATWA])
 CROWNS = shapely.union_all([named("Khalid Bin Waleed Road", 26, BUR_DUBAI), area((25.2689, 55.3069), r=120)])
 DECEMBER = named("2nd December Street", 26, SATWA)
 ACADEMIC = area((25.1316, 55.4231), r=1100)  # plain warm-grey blocks and unpainted kerbs, still of December 2026
 # Paving from ten upwards is drawn by its own part of street-material.ts.
-DISTRICT = [(MAMSHA, 14), (SZR, 12), (BUR_DUBAI, 11), (DEIRA, 10), (KARAMA, 13), (SATWA, 13), (DOWNTOWN, 15), (BARSHA_HEIGHTS, 17), (BARSHA, 11), (CLUSTERS, 17), (FURJAN, 13), (INTERNATIONAL, 13), (ACADEMIC, 17)]
+DISTRICT = [(MAMSHA, 14), (MARINA, 17), (SZR, 12), (BUR_DUBAI, 11), (DEIRA, 10), (KARAMA, 13), (SATWA, 13), (DOWNTOWN, 15), (BARSHA_HEIGHTS, 17), (BARSHA, 11), (CLUSTERS, 17), (FURJAN, 13), (INTERNATIONAL, 13), (ACADEMIC, 17)]
 # Unpainted kerbs: district, kerb code, strip of plain paving behind it, see street.ts.
 KERBS = [(MAMSHA, 5, 3), (DOWNTOWN, 5, 4), (SZR, -4, 0), (named("Al Hisn Street", 14, BUR_DUBAI), 4, 2), (BUR_DUBAI, 2, 2), (DEIRA, 2, 1), (BARSHA_HEIGHTS, 2, 0), (BARSHA, 4, 2), (FORECOURTS, 3, 0), (CLUSTERS, -2, 0), (FURJAN, -2, 0), (ACADEMIC, -2, 0)]  # below zero: not painted at crossings either
 for _g in [OLD, SZR, DOWNTOWN, BOULEVARD, MAMSHA, CROWNS, DECEMBER, RIGGA, DEIRA, BUR_DUBAI, *[q for q, _ in DISTRICT]]:
@@ -192,6 +205,8 @@ lots = lots[_true]
 PAVED = shapely.union_all(LN[(flag & 128 > 0) & (kind == 8)])
 SITE = sites.cleared()  # models stand here; nothing of the map's own
 SITE_LAMPS = sites.lamps()
+BARE = sites.bare()  # decks whose parapets and piers a model brings itself
+shapely.prepare(BARE)
 ltree = shapely.STRtree(lots)
 SPARE = carparks.leftover(lots, *_around, kind[_lane] >= 6, blds[shapely.area(blds) > 8])
 SQUARE, KERBSIDE = carparks.strips(lots, SPARE, *_around, kind[_lane] >= 6, blds[shapely.area(blds) > 8])
@@ -550,8 +565,9 @@ def tile(t):
         median.append((q, mean > 1.9 or round_, round_))
     M = shapely.union_all([q for q, green, _ in median if green])
     small = [q for q, green, _ in median if not green]
-    if not M.is_empty and shapely.intersects(M, FORECOURTS):
-        red = [v if q.area > shapely.difference(v, decks.region()).area * 0.6 else q for v in polygons(M) for q in [shapely.intersection(v, FORECOURTS)]]
+    paved_ = shapely.union(FORECOURTS, RED_ISLANDS)
+    if not M.is_empty and shapely.intersects(M, paved_):
+        red = [v if q.area > shapely.difference(v, decks.region()).area * 0.6 else q for v in polygons(M) for q in [shapely.intersection(v, paved_)]]
         small += polygons(np.array(red))
         M = shapely.difference(M, shapely.union_all(red))
     crossings = []
@@ -1060,7 +1076,7 @@ def tile(t):
             if k <= 11:
                 for sd in (1, -1):
                     e = c[:, :2] + n * (sd * (w + (0.2 if k <= 8 else 0.05)))[:, None]
-                    fence(e, c[:, 2], PARAPET if k <= 8 else HANDRAIL, lambda q, h: h > 0.35 and not inside_other(i, q, h, -0.35))
+                    fence(e, c[:, 2], PARAPET if k <= 8 else HANDRAIL, lambda q, h: h > 0.35 and not shapely.contains_xy(BARE, *q) and not inside_other(i, q, h, -0.35))
             # Piers every 28 m where nothing runs underneath.
             gap = 30 if k >= 20 else 28
             mate = None
@@ -1084,7 +1100,7 @@ def tile(t):
                         continue
                     if len(htree.query(shapely.points(p), predicate="dwithin", distance=r)):
                         continue
-                    if mine(p):
+                    if mine(p) and not shapely.contains_xy(BARE, *p):
                         for q in spots:
                             piers.append((*q, z, turn(u), half * (0.42 if twin else 0.86), 2 if k >= 20 else 1 if k >= 9 else 0))
                     break
@@ -1244,7 +1260,7 @@ def tile(t):
         left = shapely.union(left, shapely.intersection(roof.buffer(2.6), FORECOURTS))
     left = shapely.intersection(left, A)
     d = collections.defaultdict(list)
-    stone = shapely.union_all([shapely.intersection(q, room) for q in lots[ltree.query(room, predicate="intersects")] if PAVED.dwithin(q, 0.1)]
+    stone = shapely.union_all([shapely.intersection(q, room) for q in lots[ltree.query(room, predicate="intersects")] if PAVED.dwithin(q, 0.1) or STONE_BAYS.contains(q.representative_point())]
                               + [shapely.buffer(LN[i], width[i].mean() / 2 + 3, cap_style="flat") for i in road if flag[i] & 128])
     for c, v, blocks in [(*q, 0) for q in squares(shapely.difference(left, stone))] + [(*q, 128) for q in squares(shapely.intersection(left, stone))]:
         rr = rings(v)
@@ -1388,13 +1404,14 @@ if __name__ == "__main__":
         want = sorted({(int((x - X0) // TILE), int((TOP - y) // TILE)) for x, y in c[shapely.contains_xy(emirate, c)]})
         want = [t for t in want if (t[0] >> 2, t[1] >> 2) in KEEP]
     log("tiles", len(want))
+    of = roadtiles.signature(start)
     total, stat = 0, collections.Counter()
     with mp.get_context("fork").Pool(min(int(os.environ.get("JOBS", 2)), len(want)), maxtasksperchild=40) as pool:
         for n, (t, far, size, st) in enumerate(pool.imap_unordered(safe, want, 1)):
             if far is None:
                 log("FAILED", t, size)
                 continue
-            done[t] = far
+            done[t] = dict(far, of=of)
             total += size
             stat += st
             if n % 60 == 59:

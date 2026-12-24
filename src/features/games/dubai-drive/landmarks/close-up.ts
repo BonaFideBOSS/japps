@@ -30,37 +30,54 @@ export function plainTexture(canvas: HTMLCanvasElement): THREE.Texture {
   return map;
 }
 
-/** Swaps pictures as the viewer comes and goes; `paint` makes the sharp one. */
-export function watch(
-  mesh: THREE.Mesh,
-  { spot, near, far, sharp: [fine, coarse] }: CloseUp,
-  paint: (scale: number) => Promise<THREE.Texture | null>,
-) {
-  const material = mesh.material as THREE.MeshStandardMaterial;
-  const small = material.map;
-  const scale = window.matchMedia("(pointer: coarse)").matches ? coarse : fine;
-  const middle = new THREE.Vector3();
-  let sharp: THREE.Texture | null = null;
-  let close = false;
-  const sharpen = async () => {
-    const next = await paint(scale);
+/** Swaps the pictures of a surface as the viewer comes and goes. */
+export class Watch {
+  private material: THREE.MeshStandardMaterial;
+  private small: THREE.Texture | null;
+  private sharp: THREE.Texture | null = null;
+  private middle: THREE.Vector3;
+  private close = false;
+  private paint: () => Promise<THREE.Texture | null>;
+  private plan: CloseUp;
+
+  /** `paint` makes the sharp picture, in so many points per metre. */
+  constructor(
+    mesh: THREE.Mesh,
+    plan: CloseUp,
+    paint: (scale: number) => Promise<THREE.Texture | null>,
+  ) {
+    const [fine, coarse] = plan.sharp;
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    this.material = mesh.material as THREE.MeshStandardMaterial;
+    this.small = this.material.map;
+    this.paint = () => paint(touch ? coarse : fine);
+    this.plan = plan;
+    mesh.updateWorldMatrix(true, false);
+    this.middle = new THREE.Vector3(...plan.spot).applyMatrix4(
+      mesh.matrixWorld,
+    );
+  }
+
+  look(eye: THREE.Vector3) {
+    const d = this.middle.distanceTo(eye);
+    if (!this.close && d < this.plan.near) {
+      this.close = true;
+      void this.sharpen();
+    } else if (this.close && d > this.plan.far) this.stop();
+  }
+
+  private async sharpen() {
+    const next = await this.paint();
     // The viewer may have driven on meanwhile.
-    if (!close || sharp) next?.dispose();
-    else if (next) material.map = sharp = next;
-  };
-  mesh.onBeforeRender = (_renderer, _scene, camera) => {
-    const d = middle
-      .set(...spot)
-      .applyMatrix4(mesh.matrixWorld)
-      .distanceTo(camera.position);
-    if (!close && d < near) {
-      close = true;
-      void sharpen();
-    } else if (close && d > far) {
-      close = false;
-      sharp?.dispose();
-      sharp = null;
-      material.map = small;
-    }
-  };
+    if (!this.close || this.sharp) next?.dispose();
+    else if (next) this.material.map = this.sharp = next;
+  }
+
+  /** Lets go of the sharp picture. */
+  stop() {
+    this.close = false;
+    this.sharp?.dispose();
+    this.sharp = null;
+    this.material.map = this.small;
+  }
 }

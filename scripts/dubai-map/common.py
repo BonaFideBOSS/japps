@@ -46,13 +46,18 @@ def load(name, columns=None):
     return table.drop(["geometry"]).to_pylist(), project(geoms)
 
 
+# Streets that carry new names on their signs, but not yet in the map.
+NEW_NAMES = {n: ("Garn Al Sabkha Street", "شارع قرن السبخة") for n in ("Al Jamayel Street", "شارع الجمايل")}
+
+
 def english(names):
     """Prefer the English name, then the primary one."""
     if not names:
         return ""
     common = names.get("common") or []
     common = dict(common) if not isinstance(common, dict) else common
-    return (common.get("en") or names.get("primary") or "").strip()
+    name = (common.get("en") or names.get("primary") or "").strip()
+    return NEW_NAMES[name][0] if name in NEW_NAMES else name
 
 
 _nodes = None

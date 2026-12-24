@@ -1,0 +1,31 @@
+{
+  "area": "outer-towers",
+  "buildings": [
+    {
+      "id": "daa025e4",
+      "remove": true
+    },
+    {
+      "id": "243923ff",
+      "remove": true
+    },
+    {
+      "id": "7091f633",
+      "remove": true
+    },
+    {
+      "id": "06548f57",
+      "remove": true
+    },
+    {
+      "id": "ca45e7e5",
+      "remove": true,
+      "source": "stands in the model of the solar tower"
+    },
+    {
+      "id": "96a56eae",
+      "remove": true,
+      "source": "stands in the model of the solar tower"
+    }
+  ]
+}

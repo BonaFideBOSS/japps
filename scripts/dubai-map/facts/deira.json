@@ -187,22 +187,22 @@
     {
       "id": "e0edca72",
       "name": "Dubai Airport Concourse B",
-      "height": 49.5,
+      "height": 30,
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
       "wall": "#c9ced2",
-      "source": "Permasteelisa: end-wall glass up to 29 m; 30 m is the estimated height above the apron, Wikipedia gives 49.5 m with the levels below; colours and facade from general knowledge; height published: https://en.wikipedia.org/wiki/Dubai_International_Terminal_3 (search extract), read 2026-12"
+      "source": "height above the apron: end-wall glass up to 29 m (Permasteelisa); the published 49.5 m include the levels below ground; colours and facade from general knowledge"
     },
     {
       "id": "27da931c",
       "name": "Dubai Airport Concourse A",
-      "height": 40,
+      "height": 30,
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
       "wall": "#c9ced2",
-      "source": "30 m estimated from its twin Concourse B, Wikipedia gives 40 m with the levels below; colours and facade from general knowledge; height published: https://en.wikipedia.org/wiki/Dubai_International_Terminal_3 (search extract), read 2026-12"
+      "source": "estimated from its twin Concourse B; the published 40 m include the levels below ground; colours and facade from general knowledge"
     },
     {
       "id": "5636c773",
@@ -211,7 +211,8 @@
       "look": "curtain",
       "glass": "blue",
       "source": "colours and facade from general knowledge; height published: https://media.dubaiairports.ae/download/cb6d4011-5496-4930-aaf6-352d392cd049/concoursedfactfile.pdf, read 2026-12",
-      "height": 27
+      "height": 27,
+      "remove": true
     },
     {
       "id": "578a85dc",
@@ -228,7 +229,9 @@
       "wall": "#cbb5a6",
       "trim": "#2f7f6f",
       "glass": "teal",
-      "source": "seen in DubaiStreetsWalker jxVTOTPYNBk-3: pink-beige panels, small arched windows, full-height teal glass strip, green steel cross-braced frame above the shops; matched by its place next to Deira Tower"
+      "source": "skyscrapercenter.com: 100 m, 22 floors",
+      "height": 100,
+      "floors": 22
     },
     {
       "id": "8bf22b5f",

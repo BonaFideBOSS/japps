@@ -2,6 +2,7 @@
 // first. Everything stands at its measured height above the sea.
 
 import * as THREE from "three";
+import { adopt } from "../landmarks/kit";
 import { terminalOne, terminalThree } from "./airport";
 import { footbridge } from "./bridge";
 import { classic } from "./classic";
@@ -26,32 +27,18 @@ function waiting(
   z: number,
   build: () => THREE.Group,
   within?: number,
-  /** Leaves memory again once the viewer is far away. */
-  passing = false,
 ) {
   const group = new THREE.Group();
   group.position.set(x, 0, z);
   // World heights are measured, not taken from the terrain below.
   group.userData.placed = true;
   if (within) group.userData.within = within;
-  const raise = () => {
-    group.userData.raise = undefined;
+  group.userData.raise = () => {
     const model = build();
     group.position.y = model.position.y;
     group.rotation.copy(model.rotation);
-    group.add(...model.children);
-    if (!passing) return;
-    // Made again when somebody comes back.
-    group.userData.drop = () => {
-      group.traverse((o) => {
-        if (o instanceof THREE.Mesh) o.geometry.dispose();
-      });
-      group.clear();
-      group.userData.drop = undefined;
-      group.userData.raise = raise;
-    };
+    adopt(group, model);
   };
-  group.userData.raise = raise;
   return group;
 }
 
@@ -89,7 +76,6 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
             return model.fineOnly(560);
           },
           NEAR.fittings,
-          true,
         ),
       );
     }
@@ -142,11 +128,18 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
           first[0],
           first[1],
           () =>
-            (style ? ribbedBridge : footbridge)(
-              site.tubes ?? [],
-              site.posts ?? [],
-              site.floor ?? y - 5,
-            ),
+            style
+              ? ribbedBridge(
+                  site.tubes ?? [],
+                  site.posts ?? [],
+                  site.floor ?? y - 5,
+                  style.link === "pale",
+                )
+              : footbridge(
+                  site.tubes ?? [],
+                  site.posts ?? [],
+                  site.floor ?? y - 5,
+                ),
           NEAR.street,
         ),
       );

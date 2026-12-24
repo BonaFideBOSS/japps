@@ -3,7 +3,7 @@
 import { decodeLines, type Packed } from "./format";
 import { TILE } from "./grid";
 import type { Beds } from "./ground-paint";
-import { hash } from "./mesh";
+import { hash } from "./hash";
 
 const CELL = 2;
 const CELLS = TILE / CELL;

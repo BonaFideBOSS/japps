@@ -1,6 +1,7 @@
 // Asphalt, lane markings and footpaths.
 import * as THREE from "three";
 import { patch } from "./shaders";
+import { sandShader, windShader } from "./wind";
 
 /** Asphalt at any distance: stones, wear, patches. Shared with car-park bays. */
 export const asphalt = /* glsl */ `
@@ -59,7 +60,7 @@ varying vec3 vRoad; varying vec4 vEnds; varying vec2 vLane; varying vec4 vCode;`
 vec2 grainN = vec2(0.);
 float bit(float f, float b) { return mod(floor(f / b + .001), 2.); }
 float line(float x, float half_, float w) { return clamp((half_ - abs(x)) / max(w, 1e-3) + .5, 0., 1.) * min(1., half_ * 2. / max(w, 1e-3)); }
-${asphalt}${blocks}${clear ? "uniform float uClear;" : ""}`,
+${asphalt}${blocks}${clear ? "" : `${windShader}${sandShader}`}${clear ? "uniform float uClear;" : ""}`,
       color: /* glsl */ `${clear ? "if (length((vViewPosition * mat3(viewMatrix)).xz) < uClear) discard;" : ""}
 float kind = floor(vCode.x + .5), flags = floor(vCode.y + .5), count = max(floor(vCode.z + .5), 1.), ahead = floor(vCode.w / 16. + .01), extra = mod(floor(vCode.w + .5), 16.);
 float x = vRoad.x, s = vRoad.y, hw = vRoad.z;
@@ -196,6 +197,7 @@ if (drive || kind > 13.5 && kind < 14.5) {
     c = mix(c, vec3(.32, .33, .35), r); gRough = mix(.9, .35, r);
   }
 }
+${clear ? "" : "if (uDust > .02) c = mix(c, vec3(.5, .385, .25), sandAt((vRay + cameraPosition).xz, px) * uDust * .5);"}
 diffuseColor.rgb = c;`,
       normal: `normal = normalize(normal + (viewMatrix * vec4(grainN.x, 0., grainN.y, 0.)).xyz);`,
     },

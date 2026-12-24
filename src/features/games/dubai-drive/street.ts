@@ -576,6 +576,21 @@ function furniture(
 ) {
   const { p_c, p_k, p_xz, p_y, p_a, p_m, p_t } = arrays;
   const [from, to] = range(p_c, c);
+  /**
+   * When a signal turns green: the approaches of a junction take turns, and
+   * each junction, known by the first of its signals, starts at another time.
+   */
+  const cycle = (i: number) => {
+    let first = i;
+    for (let k = 0; k < i && first === i; k++) {
+      if (p_k[k] < 10 || p_k[k] > 12) continue;
+      const [dx, dz] = [0, 1].map((e) => p_xz[k * 2 + e] - p_xz[i * 2 + e]);
+      if (Math.hypot(dx, dz) * 0.04 < 45) first = k;
+    }
+    const turned = (p_a[i] / 5000 + 0.6) % Math.PI;
+    const cross = Math.abs(turned - Math.PI / 2) >= 0.4;
+    return ((first * 7) % 16) * 16 + (cross ? 8 : 0);
+  };
   for (let i = from; i < to; i++) {
     const kind = p_k[i];
     const [x, z] = [p_xz[i * 2] * 0.04, p_xz[i * 2 + 1] * 0.04];
@@ -597,13 +612,13 @@ function furniture(
     }
     s.place(x, stand, z, angle);
     if (kind <= 9) lamp(s, kind);
-    else if (kind === 10) mast(s, m / 8, n, angle);
+    else if (kind === 10) mast(s, m / 8, n, cycle(i));
     else if (kind === 11) {
       s.tube([0, 0, 0], [0, 3.6, 0], 0.06, 0.055, 8, grey);
-      signal(s, 0, 2.5, 0.12, angle);
+      signal(s, 0, 2.5, 0.12, cycle(i));
     } else if (kind === 12) {
       s.tube([0, 0, 0], [0, 2.9, 0], 0.05, 0.05, 6, grey);
-      walkSignal(s);
+      walkSignal(s, cycle(i));
     } else if (kind === 27) {
       s.tube([0, 0, 0], [0, 2.75, 0], 0.035, 0.035, 6, grey);
       const w = 1.5;
@@ -776,11 +791,13 @@ function lens(
   }
 }
 
-/** A three-lamp head facing +z; one approach of a junction has green. */
-function signal(s: Solid, x: number, y: number, z: number, angle: number) {
+/**
+ * A three-lamp head facing +z. Its lenses carry their number, from green to red,
+ * on top of the cycle; street-material.ts lights them in turn.
+ */
+function signal(s: Solid, x: number, y: number, z: number, cycle: number) {
   s.box(0.6, 1.3, 0.03, x, y - 0.12, z, black);
   s.box(0.36, 1.06, 0.2, x, y, z + 0.02, black);
-  const go = Math.abs(((angle + 0.6) % Math.PI) - Math.PI / 2) < 0.4;
   const colors = [
     [40, 230, 120],
     [255, 176, 30],
@@ -788,22 +805,21 @@ function signal(s: Solid, x: number, y: number, z: number, angle: number) {
   ];
   colors.forEach(([r, g, b], i) => {
     const cy = y + 0.2 + i * 0.33;
-    const lit = (go ? 0 : 2) === i ? 1 : 0;
-    lens(s, x, cy, z + 0.235, [r, g, b, SIGNAL], 0.115, lit);
+    lens(s, x, cy, z + 0.235, [r, g, b, SIGNAL], 0.115, cycle + i);
     s.box(0.29, 0.02, 0.16, x, cy + 0.125, z + 0.29, black);
   });
 }
 
-function walkSignal(s: Solid) {
+function walkSignal(s: Solid, cycle: number) {
   s.box(0.32, 0.62, 0.16, 0, 2.2, 0.1, black);
-  lens(s, 0, 2.66, 0.185, [255, 46, 34, SIGNAL], 0.1, 1);
-  lens(s, 0, 2.37, 0.185, [40, 230, 120, SIGNAL], 0.1, 0);
+  lens(s, 0, 2.66, 0.185, [255, 46, 34, SIGNAL], 0.1, cycle + 3);
+  lens(s, 0, 2.37, 0.185, [40, 230, 120, SIGNAL], 0.1, cycle + 4);
   // Push button.
   s.box(0.12, 0.2, 0.08, 0, 1, 0.06, [214, 164, 44, PLAIN]);
 }
 
 /** Signals on a mast arm that reaches over the lanes, to the driver's left. */
-function mast(s: Solid, arm: number, lanes: number, angle: number) {
+function mast(s: Solid, arm: number, lanes: number, cycle: number) {
   s.turned(
     [
       [0.24, -0.1],
@@ -817,9 +833,9 @@ function mast(s: Solid, arm: number, lanes: number, angle: number) {
   );
   const reach = Math.max(arm, 2.2);
   s.tube([0, 5.9, 0], [-reach, 6.25, 0], 0.085, 0.05, 8, grey);
-  signal(s, -reach + 0.35, 5.35, 0.06, angle);
-  if (lanes > 2 && reach > 6) signal(s, -reach * 0.5, 5.25, 0.06, angle);
-  signal(s, -0.02, 2.75, 0.13, angle);
+  signal(s, -reach + 0.35, 5.35, 0.06, cycle);
+  if (lanes > 2 && reach > 6) signal(s, -reach * 0.5, 5.25, 0.06, cycle);
+  signal(s, -0.02, 2.75, 0.13, cycle);
 }
 
 /** Bars and lattice gates across an entrance, x from side to side. */

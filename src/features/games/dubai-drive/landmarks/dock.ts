@@ -6,7 +6,7 @@ import { extent } from "../layers";
 import { recipes } from "../shaders";
 
 /** Bytes per frame: well under a millisecond on most computers. */
-const HELPING = 2e6;
+export const HELPING = 2e6;
 /** Anything smaller goes along with the picture that first shows it. */
 const LARGE = 4e5;
 

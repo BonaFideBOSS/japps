@@ -2,6 +2,7 @@
 // floor like the inside of a bowl, and a crown of stone horns in the middle.
 // The ring follows the mapped outlines; the shapes are judged from frames.
 import {
+  falls,
   lamp,
   leaf,
   louvres,
@@ -35,10 +36,7 @@ const LINE = paved("#a4907a", 1.2, 0.6, 0.4);
 const RAIL = metal("#c3c7c9");
 /** Black pebbled wall whose ridges carry threads of water. */
 const WALL = { ...louvres("#2c2f42", 5, 0.42, 0.13), tint: [98, 108, 138, 0] };
-const FALL = {
-  ...louvres("#6f7993", 2.6, 0.3, 0.42),
-  tint: [214, 222, 235, 90],
-};
+const FALL = falls("#d6deeb", 0.35);
 
 const polar = (a: number, r: number, y: number): Vec => [
   Math.cos(a) * r,

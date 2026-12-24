@@ -34,7 +34,6 @@ import { soukBridge } from "./souk-bridge";
 import {
   alYaqoub,
   centuryTower,
-  difcGate,
   dusitThani,
   etisalatBall,
   gevora,
@@ -82,7 +81,6 @@ export function buildLandmarks(
   add("35ce9f81", (ring) => emiratesTower(ring, -1, 230, 280, 355, own));
   add("2e76739c", (ring) => dusitThani(ring, own));
   add("5f13cd7c", (ring) => tradeCentre(ring, own));
-  add("caef1c98", (ring) => difcGate(ring, own));
   add("a560d9aa", (ring) => roseRayhaan(ring, own));
   add("ce7f6dc2", (ring) => alYaqoub(ring, own));
   add("dd802a4b", (ring) => gevora(ring, own));

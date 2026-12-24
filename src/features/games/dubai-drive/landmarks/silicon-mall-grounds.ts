@@ -9,6 +9,7 @@ import {
   metal,
   paint,
   paved,
+  spray,
   turned,
   type Vec,
 } from "./coat";
@@ -293,7 +294,7 @@ const LEVEL = -1.1;
 function plaza(m: Model) {
   const dark = paint("#26292b", 0.02);
   const water = chrome("#7d8f86");
-  const jet = lamp("#dfeaf0", 0.35);
+  const jet = spray("#e6f0f5", 0.35);
   m.solid(
     [
       [5.4, -119.2],

@@ -476,7 +476,10 @@ if (style > 39.) {
     if (look == 13.) { on = .3; }
     vec3 lamp = mix(vec3(1., .66, .34), vec3(.92, .96, .94), look == 13. ? .6 : step(.55, hash12(cell * 1.7 + seed)));
     float glow = look == 13. ? open * (1. - h.y) * .6 : gm;
-    glint += lamp * glow * mix((1. - home) * .3, on, near * .6 + .4) * uNight * (look == 13. ? .8 : .4 + 1.5 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
+    // In one home of twenty a television is all the light there is.
+    vec3 screen = vec3(1.);
+    if (uNight > .5 && home * near > .3 && hd > .95) screen = vec3(.45, .66, 1.1) * (.25 + 1.3 * noise4(vec2(uTime * 1.9, he * 200.)).r);
+    glint += screen * lamp * glow * mix((1. - home) * .3, on, near * .6 + .4) * uNight * (look == 13. ? .8 : .4 + 1.5 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
     if (look == 18.) glint += gm * vec3(1., .74, .46) * uNight * .4;
   } else if (look == 26.) face *= .5 + .9 * g3.r;
   else if (look == 25.) { gRough = .42; gMetal = .35; face *= .8 + .3 * stripe(v / 2.4, .94, fw.y / 2.4); }

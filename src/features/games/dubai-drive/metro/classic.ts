@@ -19,7 +19,7 @@ import {
 } from "../landmarks/coat";
 import { lettering } from "../landmarks/dubai-mall";
 import type { Point } from "../landmarks/kit";
-import { refade } from "../layers";
+import { keptAs, refade } from "../layers";
 import { around, type MetroStation, type Strip } from "./data";
 import { TRACK } from "./viaduct";
 
@@ -1152,10 +1152,10 @@ function toBridge({ at, tubes }: MetroStation, shift: number) {
 const models = new Map<string, THREE.Group>();
 /** Stations of one kind share their geometry. */
 function shared(key: string, make: () => THREE.Group) {
-  let group = models.get(key);
+  let group = models.get(keptAs(key));
   if (!group) {
     group = make();
-    models.set(key, group);
+    models.set(keptAs(key), group);
   }
   const copy = group.clone();
   refade(copy); // the quality may have changed since the first was made

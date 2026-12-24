@@ -7,6 +7,7 @@ import {
   metal,
   oval,
   paint,
+  spray,
   turned,
   type Vec,
 } from "./coat";
@@ -393,7 +394,7 @@ export function burjAlArab() {
     m,
     [drive[0], 0.4, drive[1]],
     dome(1.4, 2.2, 5),
-    fabric("#dff1f8", 0.7),
+    spray("#eef8fb", 0.7),
     10,
   );
   return m.build();

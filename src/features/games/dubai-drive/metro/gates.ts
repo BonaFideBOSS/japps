@@ -18,8 +18,15 @@ import {
 import type { Point } from "../landmarks/kit";
 import { curve, slats } from "./classic";
 import type { Pod } from "./data";
+import { liftTower, openStair } from "./stairs";
 
-export type Gate = "archPod" | "halfShell" | "slatBox" | "patternBox";
+export type Gate =
+  | "archPod"
+  | "halfShell"
+  | "slatBox"
+  | "patternBox"
+  | "liftTower"
+  | "openStair";
 
 const GOLD = panels("#9c8562", 1.5, 1, 0, 0.45);
 const HOOP = metal("#92928c", 0.4);
@@ -517,7 +524,14 @@ export function patternBox(l: number, w: number, h: number) {
   return m;
 }
 
-const MAKE = { archPod, halfShell, slatBox, patternBox };
+const MAKE = {
+  archPod,
+  halfShell,
+  slatBox,
+  patternBox,
+  liftTower,
+  openStair,
+};
 
 /** Longest pod; a longer plot leaves room in front of the doors. */
 const POD = 22;

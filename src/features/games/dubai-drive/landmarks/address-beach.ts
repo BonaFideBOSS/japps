@@ -29,13 +29,29 @@ export function addressBeach(ring: Point[]) {
   };
   const gap = 14.5 / half;
   const white = paint("#eef0ef", 0.15);
-  const glass = facade("#e4e8e8", "#5f8fa6", {
-    pane: 3.3,
-    storey: 3.7,
-    band: 0.27,
-    pier: 0.05,
-    depth: 1.3,
-  });
+  // White frames of changing width on every storey, never above each other.
+  const frames = [4.6, 7.4, 5.8, 9.2].map((pane) =>
+    facade("#dfe5e8", "#2f5f86", {
+      pane,
+      storey: 3.7,
+      band: 0.17,
+      pier: 0.13,
+      depth: 1,
+    }),
+  );
+  const woven = (p: Point[], from: number, to: number) => {
+    const rows = Math.round((to - from) / 3.7);
+    const h = (to - from) / rows;
+    for (let i = 0; i < rows; i++)
+      m.tower(
+        [
+          { y: from + i * h, p },
+          { y: from + (i + 1) * h, p },
+        ],
+        frames[(i * 3 + (i >> 2)) % 4],
+        null,
+      );
+  };
   const smooth = facade("#cfd8da", "#4f8099", {
     pane: 1.7,
     storey: 3.7,
@@ -54,9 +70,10 @@ export function addressBeach(ring: Point[]) {
     white,
     white,
   );
-  m.solid(whole, 10.4, 48, glass, white);
+  woven(whole, 10.4, 48);
+  m.plate({ y: 48, p: whole }, white);
   m.solid(grow(whole, 0.5), 48, 50, white, white);
-  for (const p of towers) m.solid(p, 48, 255, glass, white);
+  for (const p of towers) woven(p, 48, 255);
   // Fins frame the opening on each inner face.
   for (const s of [-1, 1])
     for (const side of [-1, 1]) {
@@ -65,7 +82,8 @@ export function addressBeach(ring: Point[]) {
     }
   m.solid(grow(whole, 0.3), 254, 256.5, white, white);
   m.plate({ y: 254, p: grow(whole, 0.3) }, white);
-  m.solid(whole, 256.5, 286, smooth, white);
+  woven(whole, 256.5, 286);
+  m.plate({ y: 286, p: whole }, white);
   m.solid(grow(whole, 0.6), 286, 288, white, white);
   // Sky deck: the pool lies along the edge behind a clear screen.
   m.solid(slice(-0.86, 0.86, 0.9), 288, 295, smooth, white);

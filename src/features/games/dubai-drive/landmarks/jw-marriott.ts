@@ -1,5 +1,6 @@
-// JW Marriott Hotel Marina: a tan slab with a square gateway, 123 m, and a
-// lower hollow-fronted wing beside it. Sizes besides the height are estimates.
+// JW Marriott Hotel Marina: a tan slab with a square gateway, 165 m, and a
+// lower hollow-fronted wing beside it. The height is measured on two photographs
+// against the mapped length of the slab; columns are read off the same pictures.
 import {
   type Finish,
   facade,
@@ -10,7 +11,7 @@ import {
   paint,
   type Vec,
 } from "./coat";
-import { name } from "./jlt-kit";
+import { Faces, name } from "./jlt-kit";
 import type { Point } from "./kit";
 
 export const JW_MARRIOTT: Point = [-13573.6, 13219.9];
@@ -28,32 +29,86 @@ const WING: Point[] = [
   [-13490.3, 13280.1],
   [-13498.4, 13279.4],
 ];
-const F = 3.25;
+const F = 3.3;
+
+/**
+ * Columns of the long sides, in metres from the marina end: blue glass strips
+ * and stacks of balconies, above and below the change at about 68 m.
+ */
+const STRIPS: Point[] = [
+  [9.6, 12.4],
+  [14, 17.4],
+  [23.4, 26.3],
+  [27.6, 31.2],
+  [41.6, 44.2],
+  [45.9, 48.8],
+  [59.4, 61.8],
+  [63.2, 66],
+  [75.5, 78.2],
+  [80.3, 83],
+];
+const STACKS: Point[] = [
+  [5.4, 9.2],
+  [18.7, 22.8],
+  [32.6, 36.6],
+  [37, 41],
+  [50, 53.9],
+  [54.4, 58.2],
+  [67.7, 71],
+  [71.4, 74.8],
+  [84.5, 88.4],
+  [88.8, 92.6],
+];
 
 export function jwMarriott() {
-  const m = new Model(900);
-  const tan = paint("#c4a582", 0.3);
-  const wall = facade("#c4a582", "#4c6474", {
+  const m = new Model(1000);
+  const tan = paint("#c9a87e", 0.45);
+  const wall = facade("#c9a87e", "#4c6474", {
     pane: 4.1,
     storey: F,
     band: 0.42,
     pier: 0.52,
     depth: 0.4,
   });
-  const blue = facade("#a5b3ba", "#4a7898", {
-    pane: 1.1,
+  const blue = facade("#8fa3ad", "#33576e", {
+    pane: 1.4,
     storey: F,
     band: 0.1,
-    pier: 0.07,
+    pier: 0.06,
     depth: 0.08,
+  });
+  // Storeys of this height are nearly all lit after dark, as hotel rooms are.
+  const strip = facade("#8fa3ad", "#33576e", {
+    pane: 1.4,
+    storey: 4.55,
+    band: 0.1,
+    pier: 0.06,
+    depth: 0.08,
+  });
+  const crown = facade("#a9b8bc", "#6f93a0", {
+    pane: 1.4,
+    storey: 2.5,
+    band: 0.06,
+    pier: 0.05,
+    depth: 0.05,
   });
   const frame = paint("#d8d3c8", 0.5);
   const rail = metal("#8c7a62", 0.1);
+  const door = facade("#c9a87e", "#38474f", {
+    pane: 2,
+    storey: F,
+    band: 0.12,
+    pier: 0.1,
+    depth: 0.3,
+  });
   // Local x runs along the slab from its marina end, z towards the mall.
   const turn = Math.atan2(13219.9 - 13279.4, -13498.4 + 13573.6);
   const D = 17;
-  const [g0, g1, high] = [23, 40, 28];
-  const top = 121;
+  const L = 95.9;
+  const [g0, g1, high] = [21, 42, 36];
+  const block = 47;
+  const change = 68;
+  const top = 157;
   m.at(0, 0, 0, turn, () => {
     const slab = (
       [x0, x1]: Point,
@@ -66,17 +121,19 @@ export function jwMarriott() {
         [x1 - x0, y1 - y0, z1 - z0],
         finish,
       );
-    slab([0, g0], [-1, high], [0, D], wall);
-    slab([g1, 65], [-1, high], [0, D], wall);
-    slab([0, 65], [high, top], [0, D], wall);
-    // Dark glass joint, then the second, slightly lower slab.
-    slab([65, 69.5], [-1, top - 5], [2.5, D - 2.5], blue);
-    slab([69.5, 95.5], [-1, top - 9], [1.5, D], wall);
-    slab([0, 65], [top, top + 2], [0, 0.8], tan);
-    slab([0, 65], [top, top + 2], [D - 0.8, D], tan);
-    slab([0, 0.8], [top, top + 2], [0, D], tan);
-    slab([18, 48], [top - 0.2, top + 2.6], [5, 12], tan);
-    // Gateway: plain stone round a pale frame, eight storeys high.
+    slab([0.6, g0], [-2, high], [0.3, D - 0.3], tan);
+    slab([g1, L - 0.4], [-1, high], [0.3, D - 0.3], tan);
+    slab([0.6, L - 0.4], [high, top], [0.3, D - 0.3], tan);
+    // Glass wraps the marina end with a pale fin, and stands over the roof.
+    slab([-0.4, 0.8], [14, top], [0, D], blue);
+    slab([-1.4, -0.2], [14, top + 8], [D / 2 - 0.5, D / 2 + 0.5], frame);
+    slab([L - 0.8, L + 0.2], [-1, top], [0, D], blue);
+    slab([-0.4, L + 0.2], [top + 0.2, top + 8], [-0.1, 0.5], crown);
+    slab([-0.4, L + 0.2], [top + 0.2, top + 8], [D - 0.5, D + 0.1], crown);
+    slab([-0.4, 0.2], [top + 0.2, top + 8], [0, D], crown);
+    slab([L - 0.4, L + 0.2], [top + 0.2, top + 8], [0, D], crown);
+    slab([12, 60], [top - 0.2, top + 5], [5, 12], tan);
+    // Two sides: s points away from the middle of the slab.
     for (const [z, s] of [
       [0, -1],
       [D, 1],
@@ -92,41 +149,71 @@ export function jwMarriott() {
         slab(
           [x0, x1],
           [y0, y1],
-          s < 0 ? [z - out, z + 0.3] : [z - 0.3, z + out],
+          s < 0 ? [z - out, z + 0.4] : [z - 0.4, z + out],
           finish,
         );
-      face(g0 - 3.4, g0 - 1.2, -1, high + 11, 0.5, tan);
-      face(g1 + 1.2, g1 + 3.4, -1, high + 11, 0.5, tan);
-      face(g0 - 1.2, g1 + 1.2, high + 1.2, high + 11, 0.5, tan);
-      face(g0 - 1.2, g0, -1, high + 1.2, 1, frame);
-      face(g1, g1 + 1.2, -1, high + 1.2, 1, frame);
-      face(g0, g1, high, high + 1.2, 1, frame);
-      // Narrow blue strips run from the ground to the roof.
-      for (const x of [2.4, 11.2, 52.6, 61.4])
-        face(x - 1.3, x + 1.3, 0, top + 1, 0.45, blue);
-      for (const x of [27.4, 35.6])
-        face(x - 1.1, x + 1.1, high + 11.5, top + 1, 0.45, blue);
-      for (const x of [75.5, 88.5])
-        slab(
-          [x - 1.3, x + 1.3],
-          [0, top - 8],
-          s < 0 ? [1, 1.8] : [D - 0.3, D + 0.45],
-          blue,
-        );
+      face(-0.4, 3.8, 14, top, 0.1, blue);
+      face(93.2, L + 0.2, -1, top, 0.1, blue);
+      face(3.8, 93.2, top - 3.4, top + 0.2, 0.5, tan);
+      for (const [a, b] of STRIPS) {
+        const foot = a < 45 ? change : 3;
+        face(a, b, foot, top - 3.4, 0.05, strip);
+      }
+      // Dark rooms behind the balconies.
+      for (const [a, b] of STACKS) face(a, b, change, top - 3.4, 0.02, door);
+      for (const [a, b] of STACKS)
+        if (a > 45) face(a, b, 6, change, 0.02, door);
+      // Below the change the balconies stand where the strips were.
+      for (const [a, b] of STRIPS)
+        if (a < 40) face(a, b, block + 1, change - 3, 0.02, door);
+      // Plain block round the gateway, with three narrow stacks beside it.
+      face(3.8, g0, -2, block, 0.6, tan);
+      face(g0, g1 + 3.4, high + 1.2, block, 0.6, tan);
+      face(g1 + 1.4, g1 + 3.4, -1, block, 0.6, tan);
+      for (const x of [5.8, 9.9, 14.8]) face(x, x + 2.4, 15, 38, 0.65, door);
+      face(g0 - 0.1, g0 + 1.3, -1, high + 1.2, 1.1, frame);
+      face(g1 - 1.3, g1 + 0.1, -1, high + 1.2, 1.1, frame);
+      face(g0, g1, high - 0.2, high + 1.2, 1.1, frame);
+      if (s < 0) {
+        // Towards the road a dark joint parts the slab in two.
+        face(61.5, 66, -1, top + 2, 0.8, blue);
+        face(66, 93.2, top - 5.4, top + 0.4, 0.9, tan);
+      }
       m.fine = true;
-      // Small balconies between the strips.
-      for (const x of [6.8, 15.6, 19.8, 31.5, 44.2, 48.4, 57, 72.5, 82, 92])
-        for (let y = F * 3 + 0.9; y < top - F * 3; y += F) {
-          if (x > g0 - 4 && x < g1 + 4 && y < high + 12) continue;
-          const at = x > 69 && s < 0 ? 1.5 : z;
-          m.box([x, y, at + s * 0.55], [2.5, 0.22, 1.2], tan);
-          m.box([x, y + 0.22, at + s * 1.1], [2.5, 0.85, 0.07], rail);
+      const slabs = new Faces();
+      const bars = new Faces();
+      const balcony = (x0: number, x1: number, y: number) => {
+        // Listed left to right as seen from outside on either side.
+        const [a, b] = s > 0 ? [x0, x1] : [x1, x0];
+        const path: Point[] = [
+          [a, z],
+          [a, z + s * 1.2],
+          [b, z + s * 1.2],
+          [b, z],
+        ];
+        slabs.slab(path, y - 0.25, y, true);
+        bars.band(path, y + 0.05, y + 1);
+      };
+      for (let y = F; y < top - 5; y += F) {
+        if (y > change - 1 || y < block)
+          for (const [a, b] of STACKS) {
+            if (y < block && a < 45) continue;
+            balcony(a, b, y);
+          }
+        else if (y > block + 1) {
+          for (const [a, b] of STRIPS) if (a < 40) balcony(a, b, y);
+          for (const [a, b] of STACKS) if (a > 45) balcony(a, b, y);
         }
+        if (y > 15 && y < 37)
+          for (const x of [5.8, 9.9, 14.8]) balcony(x, x + 2.4, y);
+      }
+      slabs.into(m, tan);
+      bars.into(m, rail);
       m.fine = false;
     }
     // The way through: warm soffit with a few lamps.
     slab([g0, g1], [high - 0.08, high], [0.4, D - 0.4], paint("#e3cfae", 0.9));
-    for (const x of [26, 31.5, 37])
+    for (const x of [25, 31.5, 38])
       for (const z of [3.5, 8.5, 13.5])
         m.box([x, high - 0.16, z], [0.7, 0.08, 0.7], lamp("#ffe2b4", 1));
   });
@@ -134,7 +221,7 @@ export function jwMarriott() {
   const ring = WING.map(
     ([x, z]): Point => [x - JW_MARRIOTT[0], z - JW_MARRIOTT[1]],
   );
-  const H = 62;
+  const H = 70;
   // Its south side stands on columns: the hotel's drive passes below.
   m.solid(ring, 7, H, wall, tan);
   m.plate({ y: 7, p: ring }, paint("#e3cfae", 0.9));
@@ -188,6 +275,14 @@ export function jwMarriott() {
       }
     m.fine = false;
   }
+  // Two long balconies over the drive, and a low block with three tall panes.
+  const hollow = ring.slice(1, 7);
+  const ledge = grow(ring, 1.5).slice(1, 7);
+  for (const y of [11.5, 16.4]) {
+    const path: Point[] = [hollow[5], ...[...ledge].reverse(), hollow[0]];
+    new Faces().slab(path, y - 0.5, y, true).into(m, tan);
+    new Faces().band(path, y + 0.05, y + 1.05).into(m, rail);
+  }
   const group = m.build();
   const [c, s] = [Math.cos(turn), Math.sin(turn)];
   const at = (x: number, y: number, z: number): Vec => [
@@ -197,9 +292,9 @@ export function jwMarriott() {
   ];
   const mid = (g0 + g1) / 2;
   group.add(
-    name("EMAAR", 14, "#4a4540", [
-      [at(mid, high + 6, -0.58), turn + Math.PI],
-      [at(mid, high + 6, D + 0.58), turn],
+    name("EMAAR", 19, "#4a4540", [
+      [at(mid, high + 6.2, -0.72), turn + Math.PI],
+      [at(mid, high + 6.2, D + 0.72), turn],
     ]),
   );
   return group;

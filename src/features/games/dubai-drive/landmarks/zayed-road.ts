@@ -1,7 +1,7 @@
 // Well-known towers along Sheikh Zayed Road that boxes cannot describe.
 import * as THREE from "three";
 import type { Point } from "./kit";
-import { type Finish, GLASS, LAMP, METAL, SHOP, STONE, WINDOWS } from "./skin";
+import { type Finish, GLASS, METAL, SHOP, STONE, WINDOWS } from "./skin";
 import { chamfer, circle, grow, oblong, rect, Solid } from "./solid";
 
 const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -180,109 +180,6 @@ export function tradeCentre(ring: Point[], skin: THREE.Material) {
   solid
     .finish({ kind: METAL, a: "#e8e8e6" })
     .beam(v3(0, 149, 0), v3(0, 178, 0), 0.7, 8, 0.15);
-  return finish(solid, skin, angle);
-}
-
-/** The Gate at DIFC: a square arch of grey granite, 15 storeys high. */
-export function difcGate(ring: Point[], skin: THREE.Material) {
-  const solid = new Solid();
-  const { w, d, angle } = oblong(ring);
-  const high = 60;
-  const [half, open] = [14.2, 42];
-  const grid: Finish = {
-    kind: WINDOWS,
-    a: "#3d4d55",
-    b: "#b4aea3",
-    w: 3.1,
-    h: 3.9,
-    fw: 0.36,
-    fh: 0.36,
-  };
-  const plain: Finish = { kind: STONE, a: "#b4aea3", w: 1.55, h: 0.98 };
-  for (const s of [-1, 1]) {
-    // Faces of the arch, seen along the axis from the Emirates Towers.
-    const at = (u: number, v: number) => v3(u * -s, v, (s * -d) / 2);
-    const legs: [number, number, number, number][] = [
-      [-w / 2, -half, 0, open],
-      [half, w / 2, 0, open],
-      [-w / 2, w / 2, open, high - 4],
-    ];
-    solid.finish(grid);
-    for (const [u0, u1, y0, y1] of legs)
-      solid.figure(
-        [
-          [u0, y0],
-          [u1, y0],
-          [u1, y1],
-          [u0, y1],
-        ],
-        [],
-        at,
-      );
-    solid.finish(plain).figure(
-      [
-        [-w / 2, high - 4],
-        [w / 2, high - 4],
-        [w / 2, high],
-        [-w / 2, high],
-      ],
-      [],
-      at,
-    );
-    // Border around the opening.
-    const front = (u: number, v: number) => at(u, v).add(v3(0, 0, -s * 0.35));
-    for (const [u0, u1, y0, y1] of [
-      [-half - 2.4, -half, 0, open + 2.4],
-      [half, half + 2.4, 0, open + 2.4],
-      [-half, half, open, open + 2.4],
-    ])
-      solid.figure(
-        [
-          [u0, y0],
-          [u1, y0],
-          [u1, y1],
-          [u0, y1],
-        ],
-        [],
-        front,
-      );
-    const side = rect(half * 2, d + 0.7);
-    // Inside of the opening and the outer flank.
-    solid
-      .finish(grid)
-      .polygon(
-        [
-          v3(s * half, 0, (d / 2 + 0.35) * s),
-          v3(s * half, 0, (-d / 2 - 0.35) * s),
-          v3(s * half, open, (-d / 2 - 0.35) * s),
-          v3(s * half, open, (d / 2 + 0.35) * s),
-        ].reverse(),
-      );
-    solid.polygon([
-      v3((s * w) / 2, 0, (d / 2) * s),
-      v3((s * w) / 2, 0, (-d / 2) * s),
-      v3((s * w) / 2, high, (-d / 2) * s),
-      v3((s * w) / 2, high, (d / 2) * s),
-    ]);
-    if (s > 0) solid.finish(plain).cap(side, open, true);
-  }
-  solid
-    .finish({ kind: STONE, a: "#9c978d", w: 3, h: 3 })
-    .cap(rect(w, d), high - 1);
-  solid
-    .finish(plain)
-    .wall(rect(w * 0.6, d * 0.5), high - 1, high + 3, 2)
-    .cap(rect(w * 0.6, d * 0.5), high + 3);
-  // Steps through the arch.
-  for (const [k, y] of [
-    [6, 0.4],
-    [4, 0.8],
-  ])
-    solid.wall(grow(rect(w, d), k), -1.5, y, 2).cap(grow(rect(w, d), k), y);
-  solid
-    .finish({ kind: LAMP, a: "#d8d2c6", b: "#ffd9a0" })
-    .box(0.3, 0.3, d, -half + 0.4, open - 0.4, 0)
-    .box(0.3, 0.3, d, half - 0.4, open - 0.4, 0);
   return finish(solid, skin, angle);
 }
 

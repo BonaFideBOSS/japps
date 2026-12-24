@@ -2,8 +2,11 @@
 // the camera is built in street.ts.
 import * as THREE from "three";
 import { block, cylinder, merge, type Part } from "./landmarks/kit";
+import { patch } from "./shaders";
 import { Solid } from "./solid";
+import { sprayShader } from "./spray";
 import { lamp, lampHeads } from "./street";
+import { windShader } from "./wind";
 
 function pylon() {
   const parts: Part[] = [];
@@ -34,6 +37,37 @@ function pylon() {
   return merge(parts);
 }
 
+/** Matt paint in the colours of the vertices; cloth trembles, water falls. */
+export function propMaterial() {
+  return patch(
+    new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      flatShading: true,
+      roughness: 0.9,
+      side: THREE.DoubleSide,
+    }),
+    "dubai-prop",
+    {
+      vertexHead: `attribute float aLive; varying vec4 vLive;\n${windShader}`,
+      vertexMain: /* glsl */ `vLive = vec4(position, aLive);
+#ifdef USE_INSTANCING
+if (aLive > 0. && aLive < 1.5 && uWind.w > 0.) {
+  vec2 at = (modelMatrix * instanceMatrix * vec4(position, 1.)).xz;
+  // Along the side that faces up or forward, so that both faces keep together.
+  vec3 out_ = objectNormal * sign(dot(objectNormal, vec3(.31, 1., .53)));
+  transformed += out_ * aLive * gustAt(at) * (.035 * sin(uGust.w * 6.1 + dot(at, vec2(1.7, 1.1))) + .02 * sin(uGust.w * 9.7 + at.x * 3.1));
+}
+#endif`,
+      fragmentHead: `varying vec4 vLive;\n${sprayShader}`,
+      color: /* glsl */ `if (vLive.w > 1.5) {
+  float wet_ = spray(vec2(atan(vLive.z, vLive.x), vLive.y), 3.7 - vLive.y);
+  if (wet_ < .02) discard;
+  gRough = .3; gGlow = diffuseColor.rgb * (.25 * uDay + .22 * uNight) * wet_;
+}`,
+    },
+  );
+}
+
 /** One geometry per point kind used by the map tiles. */
 export function propGeometries(): Record<number, THREE.BufferGeometry> {
   return {
@@ -46,7 +80,9 @@ export function propGeometries(): Record<number, THREE.BufferGeometry> {
     7: merge([
       [cylinder(3, 3.2, 0.7, 0, 0, 0, 16), "#d9cfbd"],
       [cylinder(2.7, 2.7, 0.08, 0, 0.62, 0, 16), "#7cc3d3"],
-      [cylinder(0.2, 0.9, 2.6, 0, 0.6, 0, 8), "#dcecf0"],
+      // Falling water: a tall jet inside a crown that spreads.
+      [cylinder(0.1, 0.34, 3.1, 0, 0.6, 0, 8), "#eef6f8", 2],
+      [cylinder(0.5, 1.5, 1.5, 0, 0.6, 0, 12), "#e4eff2", 2],
     ]),
     8: merge([
       [cylinder(0.16, 0.11, 9.5), "#8b7a62"],

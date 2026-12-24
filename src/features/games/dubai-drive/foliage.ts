@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { ART, type Art, leafAtlas, seeded } from "./leaf-atlas";
 import { packed } from "./pictures";
 import { patch, shared } from "./shaders";
+import { windShader, windUniforms } from "./wind";
 
 /** Point kinds of the map tiles that are plants with a far stand-in. */
 export const PLANTS = [
@@ -35,6 +36,8 @@ export interface Foliage {
   farMaterial: THREE.MeshStandardMaterial;
   /** Draws the stand-ins into the shadow maps. */
   shadowMaterial: THREE.MeshDepthMaterial;
+  /** Draws leaves into the closest shadow map, moved by the wind. */
+  leafShadowMaterial: THREE.MeshDepthMaterial;
   /** Triangles of one plant with all its leaves. */
   weight: Record<Plant, number>;
   /** Swaps the leaf atlas for a packed copy once the workers made one. */
@@ -42,8 +45,22 @@ export interface Foliage {
   dispose: () => void;
 }
 
+/** Metres that a full byte stands for, see `aSway`. */
+const LEAN = 0.6;
+const LEVER = 5;
+
 /** Collects quads with hand-set normals and shading. */
 class Cards {
+  /**
+   * How the wind moves what is added next: which bough or frond it belongs to
+   * and which leaf of that, how many metres of it reach out from where it is
+   * held, and how loosely the leaf hangs.
+   */
+  bough = 0;
+  leaf = 0;
+  lever = 0;
+  loose = 0;
+  private sway: number[] = [];
   position: number[] = [];
   normal: number[] = [];
   uv: number[] = [];
@@ -58,13 +75,26 @@ class Cards {
     this.normal.push(n[0] / l, n[1] / l, n[2] / l);
     this.uv.push(...uv);
     this.color.push(...c);
+    this.sway.push(
+      0,
+      Math.min(this.lever / LEVER, 1) * 255,
+      (this.bough % 16) * 16 + (this.leaf % 16),
+      255 - this.loose * 255,
+    );
     return this.count - 1;
   }
   quad(a: number) {
     this.index.push(a, a + 1, a + 2, a, a + 2, a + 3);
   }
-  build() {
+  /** `give` is how far the wind bends a stem at the height `tall`, in metres. */
+  build(give = 0, tall = 1) {
     const g = new THREE.BufferGeometry();
+    for (let i = 0; i < this.count; i++) {
+      const bend = give * (Math.max(this.position[i * 3 + 1], 0) / tall) ** 2;
+      this.sway[i * 4] = Math.min(bend / LEAN, 1) * 255;
+    }
+    // In a shape without this a leaf hangs still: 0, 0, 0 and 1.
+    g.setAttribute("aSway", new THREE.Uint8BufferAttribute(this.sway, 4, true));
     const set = (name: string, data: number[], size: number) =>
       g.setAttribute(name, new THREE.Float32BufferAttribute(data, size));
     set("position", this.position, 3);
@@ -84,8 +114,11 @@ function limb(
   shade: number[],
   sides = 7,
   repeat = 3,
+  /** The tip moves with this many metres of a bough. */
+  lever = 0,
 ) {
   const first = cards.count;
+  cards.loose = 0;
   const [u, v, w, h] = art;
   let rise = 0;
   path.forEach(([x, y, z, r], k) => {
@@ -95,6 +128,7 @@ function limb(
         y - path[k - 1][1],
         z - path[k - 1][2],
       );
+    cards.lever = lever * (k / (path.length - 1)) ** 2;
     // Bark climbs up and down again inside its strip of the atlas.
     const t = (rise / repeat) % 2;
     for (let i = 0; i <= sides; i++) {
@@ -153,8 +187,12 @@ function crown(cards: Cards, c: Crown, random: () => number) {
   const each = Math.round(c.each * fullness);
   // Fewer sprays are larger, so the crown stays as full.
   const grow = fullness ** -0.4;
-  for (const [bx, by, bz, r] of c.boughs)
+  c.boughs.forEach(([bx, by, bz, r], bough) => {
+    cards.lever = reachOf(bx, by, bz);
     for (let i = 0; i < each; i++) {
+      // A bough swings as one; its sprays flutter each in its own time.
+      cards.bough = bough;
+      cards.leaf = i * 7;
       const y = 1 - 1.75 * ((i + 0.5) / each);
       const ring = Math.sqrt(Math.max(1 - y * y, 0));
       const a = i * 2.39996 + bx * 3;
@@ -217,6 +255,7 @@ function crown(cards: Cards, c: Crown, random: () => number) {
         const l = Math.hypot(nx, ny, nz) || 1;
         const [mx, my, mz] = [0, 1, 2].map((k) => at[k] - centre[k]);
         const m = Math.hypot(mx, my, mz) || 1;
+        cards.loose = q ? 1 : 0.15;
         cards.point(
           at,
           [
@@ -230,7 +269,10 @@ function crown(cards: Cards, c: Crown, random: () => number) {
       }
       cards.quad(first);
     }
+  });
 }
+/** Metres of a bough that give way to the wind. */
+const reachOf = (x: number, y: number, z: number) => Math.hypot(x, y, z) * 0.35;
 
 function branches(
   cards: Cards,
@@ -239,8 +281,9 @@ function branches(
   thick: number,
   shade: number[],
 ) {
-  for (const [x, y, z] of boughs) {
+  for (const [bough, [x, y, z]] of boughs.entries()) {
     const [dx, dy, dz] = [x * 0.85 - top[0], y - top[1], z * 0.85 - top[2]];
+    cards.bough = bough;
     limb(
       cards,
       [
@@ -256,9 +299,25 @@ function branches(
       ART.bark,
       shade,
       5,
+      3,
+      reachOf(x, y, z),
     );
   }
 }
+
+/** How far a usual wind bends the top of a stem and at what height that is. */
+const GIVE: Record<Plant, [give: number, tall: number]> = {
+  tree: [0.06, 6],
+  palm: [0.17, 7],
+  shrub: [0.015, 1],
+  ghaf: [0.05, 5],
+  flame: [0.07, 6],
+  washingtonia: [0.36, 10],
+  royal: [0.28, 10],
+  ball: [0.03, 2],
+  bougainvillea: [0.03, 1.5],
+  scrub: [0.02, 0.6],
+};
 
 const WOOD = [0.62, 0.6, 0.58];
 
@@ -299,7 +358,7 @@ function tree() {
     },
     random,
   );
-  return cards.build();
+  return cards.build(...GIVE.tree);
 }
 
 /** Ghaf: several leaning stems and a wide, thin, drooping crown. */
@@ -345,7 +404,7 @@ function ghaf() {
     },
     random,
   );
-  return cards.build();
+  return cards.build(...GIVE.ghaf);
 }
 
 /** Flame tree: a flat umbrella of feathery leaves. */
@@ -382,7 +441,7 @@ function flame() {
     },
     random,
   );
-  return cards.build();
+  return cards.build(...GIVE.flame);
 }
 
 function shrub() {
@@ -404,7 +463,7 @@ function shrub() {
     },
     seeded(23),
   );
-  return cards.build();
+  return cards.build(...GIVE.shrub);
 }
 
 function bougainvillea() {
@@ -426,7 +485,7 @@ function bougainvillea() {
     },
     seeded(29),
   );
-  return cards.build();
+  return cards.build(...GIVE.bougainvillea);
 }
 
 /** Ficus clipped into a ball on a short stem. */
@@ -491,7 +550,7 @@ function ball() {
     },
     seeded(37),
   );
-  return cards.build();
+  return cards.build(...GIVE.ball);
 }
 
 /** Dry desert bush: crossed fans of twigs. */
@@ -506,21 +565,24 @@ function scrub() {
     const [ox, oz] = [(random() - 0.5) * 0.4, (random() - 0.5) * 0.4];
     const [u, v, w, h] = i % 3 ? ART.tuft : ART.dry;
     const first = cards.count;
+    cards.leaf = i * 3;
     for (const [p, q] of [
       [-1, 0],
       [1, 0],
       [1, 1],
       [-1, 1],
-    ])
+    ]) {
+      cards.loose = q * 0.7;
       cards.point(
         [ox + c * p * half, -0.04 + q * tall, oz + s * p * half],
         [c * p * 0.5, 1, s * p * 0.5],
         [u + w * (0.01 + 0.49 * (p + 1)), v + h * (1 - 0.99 * q)],
         [0.42, 0.42, 0.36].map((k) => k * (q ? 1 : 0.6)),
       );
+    }
     cards.quad(first);
   }
-  return cards.build();
+  return cards.build(...GIVE.scrub);
 }
 
 interface Leafage {
@@ -560,6 +622,7 @@ function fronds(
     const steps = 5;
     const twist = (random() - 0.5) * 0.9;
     const start = l.rise[0] + (l.rise[1] - l.rise[0]) * t ** 0.85;
+    cards.bough = i;
     for (const plane of l.bushy ? [0, 1] : [0]) {
       let [x, y, z] = [x0 + dx * 0.14, y0 - 0.1 + (1 - t) * 0.35, dz * 0.14];
       let pitch = start;
@@ -571,8 +634,11 @@ function fronds(
         const roll = plane * 1.25 + twist * k * 0.5;
         const [c, e] = [Math.cos(roll), Math.sin(roll)];
         const half = l.half * (plane ? 0.7 : 1);
+        cards.lever = length * k ** 1.4;
+        cards.leaf = s * 5 + plane;
         for (const side of [-1, 0, 1]) {
           const lift = side ? l.fold * half * (1 - 0.4 * k) : 0;
+          cards.loose = side ? 0.35 + 0.5 * k : 0.2 * k;
           cards.point(
             [
               x - dz * half * side * c,
@@ -645,7 +711,7 @@ function palm() {
     },
     seeded(31),
   );
-  return cards.build();
+  return cards.build(...GIVE.palm);
 }
 
 function royal() {
@@ -693,7 +759,7 @@ function royal() {
     },
     seeded(43),
   );
-  return cards.build();
+  return cards.build(...GIVE.royal);
 }
 
 function washingtonia() {
@@ -742,9 +808,13 @@ function washingtonia() {
     const tone = (0.55 + 0.45 * (1 - t)) * (0.82 + random() * 0.36);
     const tint = t > 0.88 ? [0.42, 0.33, 0.18] : [0.31, 0.38, 0.16];
     const first = cards.count;
+    cards.bough = i;
     // Fans are cupped along the middle and their tips hang.
     for (const q of [0, 0.5, 1])
       for (const p of [-1, 0, 1]) {
+        cards.lever = q * length * 1.3;
+        cards.leaf = i + p * 3 + 3;
+        cards.loose = q * (p ? 0.9 : 0.6);
         const cup = (p ? 0.12 : -0.1) * q;
         const sag = -0.5 * Math.max(q - 0.4, 0) ** 1.4;
         cards.point(
@@ -768,7 +838,7 @@ function washingtonia() {
         cards.index.push(k, k + 1, k + 3, k + 1, k + 4, k + 3);
       }
   }
-  return cards.build();
+  return cards.build(...GIVE.washingtonia);
 }
 
 /** Leaves of the same kind for hand-made models, round boughs of any shape. */
@@ -832,7 +902,7 @@ function hedge() {
     [0, 1, 0],
     [1, 0.42],
   );
-  return cards.build();
+  return cards.build(0.012, 1);
 }
 
 /** Two metres of low bedding flowers, tinted per instance. */
@@ -849,6 +919,8 @@ function flowers() {
         edge <= 0
           ? -0.08
           : 0.2 + 0.05 * Math.sin(i * 5.3 + j * 2.1) + (edge > 0.9 ? 0.03 : 0);
+      cards.leaf = i * 5 + j * 3;
+      cards.loose = Math.min(Math.max(edge, 0), 1) * 0.35;
       cards.point(
         [(s - 0.5) * 2.04, y, (t - 0.5) * 1.15],
         [Math.sin(i * 3.1) * 0.3, 1, (t - 0.5) * 1.3],
@@ -872,13 +944,6 @@ function flowers() {
 
 /** Plants closer than this show every leaf; set per device. */
 export const leafRange = { value: 80 };
-/** 1 moves the leaves, 0 holds them still for people who prefer that. */
-export const wind = { value: 1 };
-const time = { value: 0 };
-export const setPlantTime = (seconds: number) => {
-  time.value = seconds;
-};
-
 /** Share of the plants that is drawn; the rest is thinned out evenly. */
 export const plantShare = { value: 1 };
 
@@ -907,9 +972,23 @@ const VIEWS = SIDES * 2 + 1;
 const tilted = (half: number, height: number) =>
   (height / 2) * Math.cos(TILT) + half * Math.sin(TILT);
 
+/**
+ * How a stem leans: with every gust it gives way and swings back, a little
+ * across the wind as well. `tone` gives each plant a time of its own.
+ */
+const leanGlsl = /* glsl */ `${windShader}
+vec4 leanTurn(float tone) {
+  float start = tone + uGust.w * mix(.24, .37, fract(tone * 7.));
+  return vec4(start, start * .83 + tone * 1.4, 0., 0.);
+}
+vec2 leanOf(float gust, vec4 swung) { return gust * vec2(.5 + .5 * swung.x, .28 * swung.y); }`;
+
+/** `aSway` holds lean, reach, bough and leaf, and hold, see `Cards`. */
 const nearVertex = {
-  head: `varying float vTone, vThere; varying vec3 vPetal; uniform float uLeafRange, uWind, uSway;${placeGlsl}`,
+  head: `attribute vec4 aSway;
+varying float vTone, vThere; varying vec3 vPetal; uniform float uLeafRange, uMotion;${placeGlsl}${leanGlsl}`,
   main: `vTone = .5; vPetal = vec3(1.); vThere = 1.;
+vec3 swing = vec3(0.);
 #ifdef USE_INSTANCING
 vec3 root = (modelMatrix * instanceMatrix[3]).xyz;
 vTone = ownOf(root.xz).x;
@@ -919,16 +998,29 @@ vTone = ownOf(root.xz).x;
   float bed = fract(sin(dot(floor(root.xz / 36.), vec2(41.3, 289.1))) * 9731.7);
   vPetal = bed < .3 ? vec3(.78, .012, .05) : bed < .52 ? vec3(.95) : bed < .74 ? vec3(.36, .06, .42) : bed < .88 ? vec3(.9, .16, .32) : vec3(.95, .42, .02);
 }
-#else
+#elif !defined(SHADOW)
 // The photograph fades in first, then the leaves fade out.
 vThere = clamp((uLeafRange - distance(root, cameraPosition)) / (uLeafRange * .08), 0., 1.);
 if (vThere <= 0.) transformed *= 0.;
 #endif
-float reach = length(position.xz);
-float gust = uWind * (.6 + .4 * sin(uSway * .37 + root.x * .02 + root.z * .013));
-transformed.xz += gust * vec2(.8, .6) * (.0011 * position.y * position.y * sin(uSway * 1.1 + root.x * .3 + root.z * .2));
-transformed.y += gust * .011 * reach * sin(uSway * 2.3 + root.z + reach * 1.7 + position.x * 2.);
-transformed.x += gust * .006 * reach * sin(uSway * 3.1 + position.y * 3. + position.z * 4. + root.x);
+if (uWind.w > 0. && vThere > 0.) {
+  float gust = gustAt(root.xz) * uWind.w, t = uGust.w;
+  // The wind as the plant sees it, which was turned when it was set.
+  vec2 axis = normalize(mat3(modelMatrix)[0].xz * instanceMatrix[0].x + mat3(modelMatrix)[2].xz * instanceMatrix[0].z + 1e-6);
+  vec2 to = vec2(dot(uWind.xy, axis), dot(uWind.xy, vec2(-axis.y, axis.x))), side = vec2(-to.y, to.x);
+  float code = aSway.z * 255., bough = floor(code / 16. + .01), leaf = code - bough * 16.;
+  float own = vTone + bough * .38, reach = aSway.y * ${LEVER}. * gust;
+  // Stem and bough in turns, then the leaves, two to four times a second.
+  vec4 slow = wave4(leanTurn(vTone) + vec4(0., 0., t * .54 + own, t * .43 + own * 1.7));
+  vec4 fast = wave4(vec4(t * vec3(2.4, 2.98, 3.39) + own * 3. + leaf * vec3(.3, .43, .49), t * .65 + own * 1.3));
+  vec3 flit = fast.xyz * gust * (1. - aSway.w);
+  vec2 lean = leanOf(gust, slow) * aSway.x * ${LEAN} + vec2(.42 + .58 * slow.z, .45 * slow.w) * reach * .034 + flit.xz * .02;
+  swing = vec3(to.x * lean.x + side.x * lean.y, reach * .024 * fast.w + flit.y * .016, to.y * lean.x + side.y * lean.y);
+#ifndef SHADOW
+  // They catch the light as they turn.
+  vColor.rgb *= 1. + .11 * flit.x;
+#endif
+}
 #endif`,
 };
 
@@ -937,12 +1029,18 @@ transformed.x += gust * .006 * reach * sin(uSway * 3.1 + position.y * 3. + posit
  * of its photographs, level or tilted; from high above it lies flat.
  */
 const farVertex = {
-  head: `varying vec4 vViews; varying float vNext; varying vec4 vSlot; uniform vec3 uFrames[${PLANTS.length}];
+  head: `varying vec4 vViews; varying float vNext; varying vec4 vSlot; uniform vec4 uFrames[${PLANTS.length}];
 varying float vTone, vThere; varying vec2 vTurn; varying vec3 vPetal; uniform float uLeafRange, uPlantShare;${placeGlsl}
 #ifdef SHADOW
 uniform vec3 uLight;
+#else
+${leanGlsl}
+uniform float uMotion;
 #endif`,
   main: `vPetal = vec3(1.); vThere = 1.;
+#ifndef SHADOW
+vec3 swing = vec3(0.);
+#endif
 #ifdef USE_INSTANCING_COLOR
 float slot = instanceColor.r;
 #else
@@ -951,7 +1049,7 @@ float slot = 0.;
 vec3 root = (modelMatrix * instanceMatrix[3]).xyz;
 vec2 own_ = ownOf(root.xz); vTone = own_.x;
 {
-  vec3 f = uFrames[int(slot + .5)];
+  vec4 f = uFrames[int(slot + .5)];
   // Sine and cosine of the plant's own turn, and its size.
   vec2 axis = instanceMatrix[0].xz; float size_ = max(length(axis), 1e-4); axis /= size_;
 #ifdef SHADOW
@@ -986,8 +1084,13 @@ vec2 own_ = ownOf(root.xz); vTone = own_.x;
 #ifndef SHADOW
   vThere = clamp((length(root - cameraPosition) - uLeafRange * .84) / (uLeafRange * .08), 0., 1.);
   if (vThere <= 0.) transformed *= 0.;
+  // The picture leans as its plant would, so none jumps where they change.
+  else if (uWind.w > 0. && uMotion > .5) {
+    vec2 lean = leanOf(gustAt(root.xz) * uWind.w, wave4(leanTurn(vTone))) * f.w * size_ * max(position.y, above * .8);
+    swing.xz = uWind.xy * lean.x + vec2(-uWind.y, uWind.x) * lean.y;
+  }
 #endif
-  if (own_.y > uPlantShare) transformed *= 0.;
+  if (own_.y > uPlantShare) { transformed *= 0.; }
 }`,
   /** The quad is already turned and scaled: only the plant's place is left. */
   place: "transformed + instanceMatrix[3].xyz",
@@ -1049,9 +1152,7 @@ function material(
     uniforms: {
       uLeafRange: leafRange,
       uPlantShare: plantShare,
-      uWind: wind,
-      uSway: time,
-      uFrames: { value: frames.map(([, ...f]) => new THREE.Vector3(...f)) },
+      uFrames: { value: framed() },
       ...extra,
     },
     leaves: through,
@@ -1059,6 +1160,7 @@ function material(
     vertexMain: vertex.main,
     place: far ? farVertex.place : undefined,
     lift: kind === "edging" ? undefined : "5.4",
+    sway: "swing",
     fragmentHead: far
       ? `varying vec4 vViews, vSlot; varying vec2 vTurn; varying float vTone, vThere, vNext; varying vec3 vPetal;
 uniform sampler2D uPhotos, uFaces; vec3 faced;${photo}`
@@ -1144,6 +1246,13 @@ const frames: [Plant, number, number, number][] = [
   ["bougainvillea", 2, 2.8, -0.2],
   ["scrub", 0.95, 1.05, -0.05],
 ];
+
+/** The same for shaders, and how far the wind bends the top of each. */
+const framed = () =>
+  frames.map(([plant, half, height, base]) => {
+    const [give, tall] = GIVE[plant];
+    return new THREE.Vector4(half, height, base, give * (height / tall) ** 2);
+  });
 
 /** Photographs of all plants: colour, and which way each spot faces. */
 function photograph(
@@ -1261,9 +1370,7 @@ export function buildFoliage(
     side: THREE.DoubleSide,
   });
   shadowMaterial.onBeforeCompile = (shader) => {
-    shader.uniforms.uFrames = {
-      value: frames.map(([, ...f]) => new THREE.Vector3(...f)),
-    };
+    shader.uniforms.uFrames = { value: framed() };
     shader.uniforms.uLeafRange = leafRange;
     shader.uniforms.uPlantShare = plantShare;
     shader.uniforms.uLight = shared.uLight;
@@ -1290,6 +1397,24 @@ gl_Position = projectionMatrix * mvPosition;`,
       .replace(
         "#include <map_fragment>",
         "if (texture2D(uPhotos, frameAt(vViews.x)).a < .36) discard;",
+      );
+  };
+  const leafShadowMaterial = new THREE.MeshDepthMaterial({
+    map: leaves,
+    alphaTest: 0.4,
+    side: THREE.DoubleSide,
+  });
+  leafShadowMaterial.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, windUniforms, { uLeafRange: leafRange });
+    // At rest unless the slider is at its top, see `sway` in shaders.ts.
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>\n#define SHADOW\n${nearVertex.head}`,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>\n${nearVertex.main}\nif (uMotion > 2.5) transformed += swing;`,
       );
   };
   const greenery: Greenery = {
@@ -1325,6 +1450,7 @@ gl_Position = projectionMatrix * mvPosition;`,
     edgingMaterial,
     farMaterial,
     shadowMaterial,
+    leafShadowMaterial,
     lighten() {
       void packed(leaves.image as HTMLCanvasElement, true).then((small) => {
         if (!small) return;
@@ -1335,6 +1461,7 @@ gl_Position = projectionMatrix * mvPosition;`,
           greenery.edging,
         ])
           m.map = small;
+        leafShadowMaterial.map = small;
         leaves.dispose();
         leaves = small;
       });
@@ -1353,6 +1480,7 @@ gl_Position = projectionMatrix * mvPosition;`,
       edgingMaterial.dispose();
       farMaterial.dispose();
       shadowMaterial.dispose();
+      leafShadowMaterial.dispose();
     },
   };
 }

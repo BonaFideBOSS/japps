@@ -856,6 +856,8 @@ for v in STOPS:
             if kind == "place":
                 look, dx, dy, deg, a, b = q
                 pods.append(dict(kind=look, at=v["at"] + [dx, dy], turn=np.radians(deg), size=(a, b), name=v["name"]))
+                if look in ("lift", "stair"):  # beside a footbridge, whose floor they reach
+                    pods[-1]["of"] = v
             else:
                 q, about = q if isinstance(q, list) else (q, 0)  # some outlines are entered from the narrow end
                 drop.add(named[q])
@@ -867,6 +869,9 @@ for v in STOPS:
 for q, v in zip(sites, STOPS):
     if "body" in q and q["kind"] not in ("long", "expo", "inter"):  # those bring their own
         bridge(q, v)
+for p in pods:
+    if v := p.pop("of", None):
+        p["site"] = next(q for q in sites if q["line"] == v["line"] and q["code"] == v["code"])
 print("stubs left out", spare)
 print("footbridges", sum(len(q.get("tubes", ())) for q in sites), "km", round(sum(np.hypot(*np.diff(c, axis=0).T).sum() for q in sites for c in q.get("tubes", ())) / 1000, 1),
       "pods", collections.Counter(p["kind"] for p in pods))

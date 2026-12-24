@@ -16,7 +16,7 @@ import {
   type Vec,
 } from "../landmarks/coat";
 import type { Point } from "../landmarks/kit";
-import { refade } from "../layers";
+import { keptAs, refade } from "../layers";
 import { around, type MetroStation, type Strip } from "./data";
 import { TRACK } from "./viaduct";
 
@@ -459,10 +459,10 @@ function base({ length, width }: Shell, rail: number, clear: Strip[]) {
 const shells = new Map<string, THREE.Group>();
 /** Shells of one kind share their geometry. */
 function shared(kind: string) {
-  let group = shells.get(kind);
+  let group = shells.get(keptAs(kind));
   if (!group) {
     group = shell(SHELLS[kind] ?? SHELLS.leaf).build();
-    shells.set(kind, group);
+    shells.set(keptAs(kind), group);
   }
   const copy = group.clone();
   refade(copy); // the quality may have changed since the first was made

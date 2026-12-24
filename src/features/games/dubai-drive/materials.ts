@@ -13,7 +13,9 @@ import {
   sky,
   uniformsHead,
 } from "./shaders";
-import { stillWater } from "./still-water";
+import { inland, stillWater } from "./still-water";
+import { surf } from "./surf";
+import { cloudShader, DECK, sandShader, windShader } from "./wind";
 
 export {
   buildingMaterial,
@@ -25,25 +27,36 @@ export { roadMaterial } from "./road-material";
 export { shared } from "./shaders";
 
 const water = /* glsl */ `
-uniform highp sampler2D uWaves;
-${stillWater}
-vec2 slopeOf(vec2 p) { return texture2D(uWaves, p).rg - .502; }
-// Swell, wind waves and ripples, each turned and scaled so that no pattern
-// ever lines up. Mip-maps flatten each before it could shimmer; calm_ tells
-// how much slope was lost that way, which widens the sun's glitter instead.
-float calm_ = 0.;
-vec3 waves(vec2 p, float t, float dist) {
-  p += (noise4(p * .021).rg - .5) * 5.;
-  vec2 q = mat2(.82, .57, -.57, .82) * p, r = mat2(.36, -.93, .93, .36) * p, s = mat2(.7, .714, -.714, .7) * p, u = mat2(-.51, .86, -.86, -.51) * p;
-  // Gusts roughen patches; far out only a gentle swell remains visible.
-  float gust = .62 + .76 * noise4(p * .0061 + t * .01).r;
-  vec2 w = slopeOf(p * .0037 + vec2(t * .0021, t * .0013)) * .1 * smoothstep(6000., 900., dist);
-  w += slopeOf(q * .0191 + vec2(-t * .0061, t * .0043)) * .1 * smoothstep(2600., 250., dist) * gust;
-  w += slopeOf(r * .083 + vec2(t * .017, -t * .013)) * .15 * smoothstep(700., 60., dist) * gust;
-  w += slopeOf(s * .31 + vec2(t * .043, t * .031)) * .11 * smoothstep(160., 14., dist) * (.3 + gust);
-  w += slopeOf(u * 1.07 + vec2(-t * .09, t * .11)) * .075 * smoothstep(46., 5., dist) * (.3 + gust);
+${windShader}${stillWater}
+/** Slopes of one train of waves, turned with it and turned back again. */
+vec2 layer(mat2 turn, vec2 p, vec2 gone) { return (texture2D(uWaves, turn * p - gone).rg - .502) * turn; }
+// Long swell from the open sea, then wind waves, chop and ripples: each runs
+// before the wind at the speed of water waves of its length, a little askew of
+// the others, so that no pattern ever lines up. Mip-maps flatten each before it
+// could shimmer; calm_ tells how much slope was lost that way, which widens the
+// sun's glitter instead. still is 1 on sheltered water, where only ripples run.
+float calm_ = 0., gust_ = .7;
+vec3 waves(vec2 p, float t, float dist, float still) {
+  vec4 rough = noise4(p * .021), broad = noise4(p * .0043 + 7.);
+  // Gusts darken patches of water as they pass; their edges are ragged.
+  gust_ = gustAt(p + (rough.ba - .5) * 40. + (broad.rg - .5) * 240.) * (.7 + .6 * rough.b) * (.6 + .8 * broad.b);
+  // Far out they run together.
+  gust_ = mix(gust_, .7, smoothstep(120., 1100., dist));
+  // Between buildings the water lies like glass until a gust gets down to it.
+  float open = 1. - still, lee = mix(1., .1 + .4 * gust_ * gust_, still);
+  // Bent this way and that, no train of waves is straight or shows its repeat.
+  vec2 bent = p + (broad.gb - .5) * 80. + (rough.rg - .5) * 9., near = p + (rough.rg - .5) * 9., w = vec2(0.);
+  if (open > 0.) {
+    vec2 s0 = vec2(.075, .101);
+    w += s0 * cos(dot(p, s0) - t * 1.11 + broad.r * 11. + rough.r * 1.6) * .34 * broad.b * smoothstep(2600., 300., dist) * open;
+    w += layer(mat2(.983, -.184, .184, .983), bent * .0037, vec2(.0191, .0131) * t) * .2 * broad.a * smoothstep(2600., 300., dist) * open;
+    w += layer(mat2(.986, .165, -.165, .986), bent * .0191, vec2(.041, .028) * t) * (.05 + .16 * gust_) * (.3 + 1.2 * broad.a) * smoothstep(800., 70., dist) * (.12 + .88 * open);
+  }
+  w += layer(mat2(.805, -.593, .593, .805), near * .083, vec2(.089, .061) * t) * lee * (.05 + .27 * gust_) * (.5 + rough.a) * smoothstep(420., 40., dist) * (.35 + .65 * open);
+  w += layer(mat2(.915, .404, -.404, .915), near * .31, vec2(.153, .105) * t) * lee * (.05 + .34 * gust_) * smoothstep(150., 14., dist);
+  w += layer(mat2(.55, -.835, .835, .55), p * 1.07, vec2(.31, .21) * t) * lee * (.05 + .3 * gust_) * smoothstep(46., 5., dist);
   calm_ = smoothstep(5., 400., dist);
-  return normalize(vec3(w.x, 1., w.y));
+  return normalize(vec3(-w.x, 1., -w.y));
 }
 // The satellite sees what comes out of the water: turquoise over sand, blue
 // off shore, green in the creek and the marina. Only its haze is taken out.
@@ -55,18 +68,18 @@ vec3 seaColor(vec3 photo) {
 }
 vec3 seaLight(vec3 sea, vec3 V, vec3 n, float dist) {
   vec3 R = reflect(V, n); R.y = abs(R.y) + .01;
-  // Unresolved waves tilt towards the viewer: the mirror weakens and shows
-  // the bluer sky higher up.
-  float far_ = smoothstep(20., 1500., dist), facing = clamp(dot(-V, n), 0., 1.);
-  float fres = .02 + mix(.74, .5, far_) * pow(1. - mix(facing, max(facing, .2), .85), 5.);
-  R.y += .09 + .16 * far_;
+  // Unresolved waves tilt towards the viewer: the mirror weakens and shows the
+  // bluer sky higher up, most where a gust has roughened the water.
+  float far_ = smoothstep(10., 700., dist), facing = clamp(dot(-V, n), 0., 1.), stir = min(gust_, 1.4);
+  float fres = .02 + mix(.76, .74 - .3 * stir, far_) * pow(1. - mix(facing, max(facing, .2), .85), 5.);
+  R.y += .05 + .06 * stir + (.04 + .2 * stir) * far_;
   vec3 s = skyColor(normalize(R));
   // Light that went into the water comes out of the thin backs of the waves.
   float thin = clamp(dot(n.xz, -normalize(uSun.xz + 1e-4)) * 2.2, 0., 1.) * max(dot(V, uSun), 0.);
-  vec3 c = sea * (.42 + .8 * max(uSun.y, 0.)) * (1. + thin * 1.3) * uDay * (1. - fres) + s * fres;
+  vec3 c = sea * (.42 + .8 * max(uSun.y, 0.) * gSunny) * (1. + thin * 1.3) * uDay * (1. - fres) + s * fres;
   // Glitter: sharp sparks close by, a broad shining path far away.
   float tight = mix(520., 130., calm_), spark = pow(max(dot(normalize(R), uSun), 0.), tight) * mix(14., 2.6, calm_);
-  return c + uSunColor * spark * (1. - uNight);
+  return c + uSunColor * spark * (1. - uNight) * gSunny;
 }
 `;
 
@@ -134,15 +147,17 @@ export function groundMaterial(uniforms: GroundUniforms) {
     uniforms: uniforms as unknown as Record<string, THREE.IUniform>,
     vertexHead: `
 attribute float aRelief; uniform vec4 uCorner;
-varying vec4 vGround; varying vec3 vWorldP; varying vec3 vRelief;`,
+varying vec4 vGround; varying vec3 vWorldP; varying vec3 vRelief; varying vec2 vCalm; uniform float uWet;
+${inland}`,
     vertexMain: `vGround = vec4(position.xz / 8000., (position.xz - uCorner.xy) / 2000.);
-vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz; vRelief = vec3(position.xz + uCorner.zw, aRelief);`,
+vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz; vRelief = vec3(position.xz + uCorner.zw, aRelief);
+vCalm = uWet > .5 ? inland(vWorldP.xz) : vec2(0.);`,
     fragmentHead: `
-varying vec4 vGround; varying vec3 vWorldP; varying vec3 vRelief;
+varying vec4 vGround; varying vec3 vWorldP; varying vec3 vRelief; varying vec2 vCalm;
 uniform sampler2D uPhoto, uShore, uPaint, uSurface;
 uniform float uWet, uHasPaint;
 float wet = 0.; vec3 waveN = vec3(0., 1., 0.); vec2 bump = vec2(0.), slope = vec2(0.);
-${water}${reading}${mirror}${detailShader}${threeSided}${reliefShader}${paving}
+${water}${surf}${sandShader}${reading}${mirror}${detailShader}${threeSided}${reliefShader}${paving}
 // Turns a blurry map edge into a crisp, slightly ragged one.
 float edge(float v, float rag, float w) { return smoothstep(.5 - w, .5 + w, v + rag); }`,
     color: /* glsl */ `
@@ -168,13 +183,18 @@ photo *= mix(max(1., .17 / max(light_, .02)), 1., max(leafy, smoothstep(.0, .03,
 vec4 cover = uHasPaint > .5 ? texture2D(uSurface, vGround.zw) : vec4(0., 0., 0., 1.);
 vec4 paint = uHasPaint > .5 ? texture2D(uPaint, vGround.zw) : vec4(0.);
 float beach = uHasPaint > .5 ? smoothstep(.05, .3, textureLod(uSurface, vGround.zw, 4.).b) : 0.;
-vec4 g0 = noise4(gp * .045), g1 = noise4(gp * .21), g2 = noise4(gp * 1.3);
-// The waterline breathes on beaches.
+vec4 g0 = noise4(gp * .045), g1 = vec4(.5), g2 = g1;
+// Open water has no use for the grain of the ground.
+if (shore < 45.) g1 = noise4(gp * .21);
+if (shore < 4.) g2 = noise4(gp * 1.3);
 float lagoon = 1. - smoothstep(330., 420., distance(gp, vec2(170., 170.)));
-float swash = shore + (sin(uTime * .55 + g0.r * 12.) * .9 + (g1.r - .5) * 2.2) * beach;
+edge_ = shore;
+if (shore > -8. && shore < 44. && uHasPaint > .5) surf(gp, shore, beach, 1. - max(vCalm.x, lagoon), uTime, px, g0, g1);
+float swash = edge_;
 wet = smoothstep(-.5, .5, swash / max(fwidth(swash), .15));
 
-if (wet < 1.) {
+// Sand shows through the last few metres of a wave.
+if (wet < 1. || beach > .02 && swash < 2.6) {
   float close = smoothstep(70., 8., dist);
   float dune = smoothstep(.1, 1.2, vRelief.z), rock = smoothstep(.1, 1., -vRelief.z);
   if (abs(vRelief.z) > .05) {
@@ -204,6 +224,11 @@ if (wet < 1.) {
   vec3 land = photo * mix(vec3(1.), vec3(1.07, 1.03, .98), drift);
   land *= (.45 + 1.1 * loose.a) * (.72 + .56 * broad.a) * (.88 + .24 * g0.b);
   bump = loose.rg * mix(.85, .8, drift);
+  // Sand on the move, in the open and on dry beaches.
+  float adrift = drift * max(uDust, beach) * (1. - leafy) * smoothstep(-4., -7., shore);
+  float blown = adrift > .1 ? sandAt(gp, px) * adrift : 0.;
+  land = mix(land, photo * 1.22 + .03, blown * .42);
+  bump *= 1. - blown * .5;
   float open = (1. - dune) * (1. - rock) * (1. - beach) * (1. - leafy);
   if (open > .01 && dist < 400.) {
     float ruts = max(tracks(gp, .4, 1.), tracks(gp, 1.9, 5.)) * open * (1. - cover.r) * (1. - cover.g);
@@ -251,18 +276,24 @@ if (wet < 1.) {
     bump = mix(bump, worn.rg * .5, hard);
   }
   land *= mix(1., cover.a, .85);
-  // Damp sand and the wash of the last wave.
-  float damp = smoothstep(-4.5, -.4, swash) * (1. - hard);
-  land *= 1. - .48 * damp;
+  // Damp as far up as the waves have run, and bubbles left where they turned.
+  float damp = smoothstep(-5.2 - g1.b * 1.6, -3.1, shore) * (1. - hard);
+  land *= 1. - (.36 + .16 * smoothstep(-1.2, 0., swash)) * damp;
   gRough = mix(1., .42, damp * beach);
-  land = mix(land, vec3(.6), smoothstep(-.9, -.2, swash) * smoothstep(.45, .7, g2.g * .6 + g1.b * .4) * beach * .5);
+  land = mix(land, vec3(.6), smoothstep(-.7, -.1, swash) * smoothstep(.5, .7, g2.g * .6 + g1.b * .4) * beach * .4);
   diffuseColor.rgb = land;
   // Street lamps light the paved ground around them; open plots stay dim.
   float lamps = uHasPaint * smoothstep(.0, .5, textureLod(uSurface, vGround.zw, 4.).g);
   lamps *= .3 + 1.1 * smoothstep(.42, .66, noise4(gp * .021).g);
   gGlow = land * vec3(1., .54, .2) * uNight * (.006 + .11 * lamps * gFar) * (1. - pool);
+  // For a moment the sand the water left mirrors the sky.
+  if (sheen_ * beach > .01) {
+    float glance = pow(1. - clamp(-V.y, 0., 1.), 4.) * sheen_ * beach * damp;
+    gGlow = mix(gGlow, skyColor(normalize(vec3(V.x, abs(V.y) + .05, V.z))), glance * .62);
+    diffuseColor.rgb *= 1. - glance * .62;
+  }
   if (pool > 0.) {
-    waveN = waves(gp * 2., uTime, dist);
+    waveN = waves(gp * 2., uTime, dist, 1.);
     vec2 tiles = pavers(gp + waveN.xz * .4, vec2(.3, .3), .03);
     vec3 basin = mix(vec3(.02, .24, .3), vec3(.07, .42, .46), g1.r * .4 + waveN.x * 1.6 + .3) * (.8 + .2 * tiles.x);
     gGlow = mix(gGlow, seaLight(basin, V, waveN, dist) + basin * uNight * .3, pool);
@@ -281,10 +312,15 @@ if (shore > -3.) {
   sea = min(sea, vec3(.16, .3, .32));
   // The lake below the Burj Khalifa has a painted turquoise floor.
   sea = mix(sea, mix(vec3(.035, .27, .3), vec3(.02, .2, .255), g0.r), lagoon);
-  vec2 calmer = inland(gp);
+  vec2 calmer = vCalm;
   sea = mix(sea, mix(vec3(.026, .085, .078), vec3(.016, .055, .046), calmer.y), min(calmer.x * 1.3, 1.) * (1. - lagoon));
-  if (dist < 9000.) waveN = mix(waves(gp, t, dist), waveN, 1. - smoothstep(-.5, 1.5, shore));
-  waveN = normalize(vec3(waveN.xz * (1. - .72 * calmer.x), waveN.y).xzy);
+  if (dist < 9000.) waveN = mix(waves(gp, t, dist, max(calmer.x, lagoon)), waveN, 1. - smoothstep(-.5, 1.5, shore));
+  waveN = normalize(vec3(waveN.xz * (1. - .5 * max(calmer.x, lagoon)), waveN.y).xzy);
+  if (abs(rise_) > .004) {
+    // The slope of a breaker lies across the shore, wherever that runs.
+    vec2 e = vec2(6. / 8000., 0.), out_ = vec2(texture2D(uShore, vGround.xy + e).r - texture2D(uShore, vGround.xy - e).r, texture2D(uShore, vGround.xy + e.yx).r - texture2D(uShore, vGround.xy - e.yx).r);
+    waveN = normalize(waveN - vec3(out_.x, 0., out_.y) / max(length(out_), 1e-3) * rise_);
+  }
   sea *= mix(.86 + .28 * noise4(gp * .0043 + 3.).g, 1., max(lagoon, calmer.x));
   // The Dubai Fountain: five rings and two long arcs of nozzles under the water.
   if (lagoon > .9 && wet > .5) {
@@ -299,14 +335,15 @@ if (shore > -3.) {
     if (bow.y > abs(bow.x) * .62) ring = min(ring, min(abs(length(bow) - 88.), abs(length(bow) - 118.)));
     float soft = .5 + fwidth(gp.x);
     sea = mix(sea, vec3(.012, .07, .085), (1. - smoothstep(.8, .8 + soft, ring)) * .85);
+    // Where the jets fall back the water is torn up and white, and the mirror breaks.
+    vec4 torn = noise4(gp * 1.9 + vec2(t * 1.3, -t)), drops = noise4(gp * 5.3 - vec2(t * 2.1, t * 1.7));
+    float stir = exp(-ring * .3);
+    waveN = normalize(waveN + vec3(torn.r - .5, 0., torn.g - .5) * stir * .55 + vec3(drops.r - .5, 0., drops.g - .5) * stir * .3);
+    sea = mix(sea, vec3(.55), smoothstep(.62, .85, torn.b * .5 + drops.b * .5 + stir * .2) * stir * .55);
   }
-  // Low breakers roll in and leave lace behind them.
-  float lace = smoothstep(.42, .72, noise4(gp * .9 + t * .05).r * .55 + noise4(gp * 2.7 - t * .07).g * .45);
-  float roll = fract(shore / 11. + t * .055 + (g0.r - .5) * 1.1);
-  float crest = smoothstep(.0, .06, roll) * smoothstep(.34, .06, roll) * smoothstep(24., 9., shore) * smoothstep(.35, .55, noise4(vec2(gp.x + gp.y, gp.x - gp.y) * .035 + floor(shore / 11.)).b);
-  float foam = max(smoothstep(1.7, .1, swash) * (.35 + .65 * lace), crest * (.3 + .7 * lace)) * beach;
-  sea = mix(sea, vec3(.68), foam * .8 * (1. - lagoon));
-  vec3 surface_ = seaLight(sea, V, waveN, dist);
+  sea = mix(sea, vec3(.7, .71, .7) * mix(1., froth_, smoothstep(2., .3, px)), foam_ * .9 * (1. - lagoon));
+  // Foam catches what light there is, at night that of the city and the moon.
+  vec3 surface_ = seaLight(sea, V, waveN, dist) + vec3(.03, .032, .036) * froth_ * foam_ * uNight * (1. - lagoon);
   float mirror = max(lagoon, calmer.x);
   if (mirror * wet > 0.) {
     // Still water between towers mirrors them, not the open sky.
@@ -318,7 +355,8 @@ if (shore > -3.) {
     if (uNight > .05) calm += streaks(V, abs(R.y), waveN, gp) * uNight * .5 * smoothstep(1., .55, abs(V.y) * 2.2);
     surface_ = mix(surface_, calm, mirror);
   }
-  float sheet = smoothstep(-.5, .5, swash / max(fwidth(swash), .15));
+  // The last of a wave is so thin that the sand shows through.
+  float sheet = smoothstep(-.5, .5, swash / max(fwidth(swash), .15)) * mix(1., .3 + .7 * max(smoothstep(0., 2.6, swash), foam_), beach);
   gGlow = mix(gGlow, surface_, sheet);
   diffuseColor.rgb *= 1. - sheet;
 }`,
@@ -359,7 +397,7 @@ export function skyMaterial() {
     vertexShader: `varying vec3 vDir;
 void main() { vDir = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }`,
     fragmentShader: `varying vec3 vDir;
-${uniformsHead}${noise}${sky}${grade}
+${uniformsHead}${noise}${sky}${cloudShader}${grade}
 float fbm(vec2 p) {
   return noise4(p).r * .5 + noise4(p * 2.1 + 7.).g * .25 + noise4(p * 4.3 + 3.).b * .14 + noise4(p * 8.9).r * .08 + noise4(p * 18.).g * .04;
 }
@@ -373,12 +411,56 @@ void main() {
   vec2 q = d.xz / (h + .12);
   q = mat2(.86, -.5, .5, .86) * q * vec2(1., 2.1);
   q += (noise4(q * .5 + 20.).rg - .5) * 1.6;
-  float veil = smoothstep(.56, .9, fbm(q * .8 + uTime * .0015)) * smoothstep(.03, .3, h) * smoothstep(.35, .65, noise4(q * .16 + 5.).r);
+  // They lie so high that they hardly move against the sky.
+  float veil = smoothstep(.03, .3, h) * smoothstep(.35, .65, noise4(q * .16 + 5.).r);
+  if (veil > 0.) veil *= smoothstep(.56, .9, fbm(q * .8 - uCloud.xy * 1.3e-4));
   vec3 cloud = mix(uHorizon, vec3(1.), .4) * (1. - uNight * .95) + uSunColor * pow(s, 5.) * .25 * up;
   c = mix(c, cloud, veil * .42);
-  // The city outshines all but the brightest stars.
-  vec2 st = d.xz / (abs(d.y) + .3) * 190.;
-  c += step(.9996, hash12(floor(st))) * uNight * uNight * .1 * smoothstep(.08, .35, h) * smoothstep(.5, .1, length(fract(st) - .5));
+  if (uNight > .2) {
+    // The city outshines all but the brightest stars.
+    vec2 st = d.xz / (abs(d.y) + .3) * 190.;
+    c += step(.9996, hash12(floor(st))) * uNight * uNight * .1 * smoothstep(.08, .35, h) * smoothstep(.5, .1, length(fract(st) - .5));
+  }
+  // The sheet of small clouds that also shades the ground, seen from below.
+  float low = ${DECK}. - cameraPosition.y;
+  if (d.y > 0. && low > 100. && uCloud.z > 0.) {
+    // Drawn closer together near the horizon than a level sheet would be, or
+    // the depth of the clouds would be lost.
+    vec2 reach = d.xz / (d.y + .1);
+    // Three slices one above the other, each smaller, heap up into a cloud: grey
+    // and flat below, white where the sun gets at it, torn and thin at the rim.
+    float many = uMotion < 1.5 ? 1. : 3.;
+    vec2 at = cameraPosition.xz + reach * low;
+    float body = cloudAt(at);
+    if (body > -1.4) {
+      vec2 e = at - uCloud.xy;
+      vec4 b = noise4(e * .0052), k = noise4(e * .0136 + b.rg * 1.3), h = noise4(e * .037 + k.rg * 1.6);
+      float torn = (b.r - .5) * 2.3 + (k.g - .5) * 1.5 + (h.b - .5) * .8 - 2. * smoothstep(-1., -1.4, body);
+      float whole = 0., far = exp(-uAir.x * length(reach) * low * .75);
+      vec3 lit = vec3(0.), sheet = mix(uHorizon, uSky, .25), sunlit = uSunColor * (.36 + .7 * pow(s, 10.));
+      // The side towards the sun is thinner there than here.
+      float side = clamp(.5 + (body - cloudAt(at + uLight.xz / max(uLight.y, .2) * 190.)) * .45, 0., 1.);
+      for (float i = 0.; i < many; i++) {
+        float n = (i < .5 ? body : cloudAt(at + reach * i * 60.)) + torn - i * (.35 + .25 * i);
+        float here = smoothstep(-.2, 1.5, n) * (1. - whole);
+        // Thick parts let little light down to the viewer.
+        float under = smoothstep(.5, 3.2, n) * (1. - .4 * i);
+        lit += here * (sheet * mix(.98, .62, under) + sunlit * mix(side, side * .35, under) * (1. + .25 * i));
+        whole += here;
+      }
+      lit = lit * mix(1., .06, uNight) + whole * vec3(.02, .014, .009) * step(.99, uNight);
+      c = mix(c, lit / max(whole, 1e-3), whole * .92 * far * smoothstep(.0, .05, d.y));
+    }
+  }
+  if (uNight > .99) {
+    // The moon, half a degree wide, with its dark seas.
+    vec3 m = cross(d, uLight);
+    float off = length(m) / .0052;
+    if (dot(d, uLight) > 0.) {
+      c += vec3(.92, .9, .82) * smoothstep(1.06, .94, off) * (1.1 - .5 * noise4(m.xz * 700. + 40.).r) * sqrt(max(1.05 - off * off, 0.));
+      c += vec3(.03, .034, .045) * exp(-off * .22);
+    }
+  }
   gl_FragColor = vec4(c, 1.);
   ${graded}
   #include <colorspace_fragment>

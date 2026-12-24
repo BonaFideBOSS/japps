@@ -54,6 +54,12 @@
       "name": "Roof on the deck of Cluster P",
       "remove": true,
       "source": "found by a machine on the carriageway of the roundabout of Cluster P"
+    },
+    {
+      "id": "b3f8d310",
+      "name": "Roof on the deck of Cluster I",
+      "remove": true,
+      "source": "on the raised deck of Cluster I: found by a machine in pictures from above, without name, height or tenant; it covers a row of parking bays that lies open on dated aerial pictures of 2021 to 2025"
     }
   ]
 }

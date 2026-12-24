@@ -3,7 +3,7 @@
   "buildings": [
     {
       "id": "bdebb008",
-      "name": "Marina First",
+      "name": "Marina Tower",
       "floors": 9,
       "height": 33,
       "style": "apartment",
@@ -22,7 +22,8 @@
           [16.6, 4.6, 5, "Hair Cut"],
           [21.3, 4, 8, "Collinear"]
         ]
-      }
+      },
+      "remove": true
     },
     {
       "id": "d16f17f6",
@@ -35,7 +36,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "cea203ae",
@@ -48,7 +50,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "e40f5d06",
@@ -61,7 +64,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "932e317f",
@@ -74,7 +78,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "e2c31ef8",
@@ -87,7 +92,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "d0172493",
@@ -100,7 +106,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "93e51a76",
@@ -113,7 +120,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "aacbfb32",
@@ -126,7 +134,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "9e702784",
@@ -139,7 +148,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "06bd20d4",
@@ -152,7 +162,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "92e6b628",
@@ -165,7 +176,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "16a57d22",
@@ -178,7 +190,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "c951d585",
@@ -191,7 +204,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "ebc1dfcb",
@@ -204,7 +218,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "5b4ac65a",
@@ -217,7 +232,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "d4677297",
@@ -230,7 +246,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "98a9ec33",
@@ -243,7 +260,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "d2d3e44f",
@@ -256,7 +274,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "4bcb5d65",
@@ -269,7 +288,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "71bd1ef8",
@@ -282,7 +302,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "322dca78",
@@ -295,7 +316,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "56334c1e",
@@ -308,7 +330,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "14d56406",
@@ -321,7 +344,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "3c9be828",
@@ -334,7 +358,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "38d300d8",
@@ -347,7 +372,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "eac94c9a",
@@ -360,7 +386,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "42f6a8b3",
@@ -373,7 +400,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "floors as mapped at the 3.2 m a floor CTBUH gives for JBR (the map uses 4.1); appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "148e518f",
@@ -384,7 +412,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "974f249c",
@@ -395,7 +424,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "c99837bd",
@@ -406,7 +436,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "814441a4",
@@ -417,7 +448,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "165b521a",
@@ -428,7 +460,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "c8d98180",
@@ -439,7 +472,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "88bf159e",
@@ -450,7 +484,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "a6dbfbab",
@@ -461,7 +496,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "stepped",
-      "source": "appearance recalled from photographs; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "ac85ae70",
@@ -474,7 +510,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "flat",
-      "source": "shops at street level under a raised plaza (ULI case study); height estimated; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "19a10199",
@@ -487,7 +524,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "flat",
-      "source": "shops at street level under a raised plaza (ULI case study); height estimated; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "dfc4f470",
@@ -500,7 +538,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "flat",
-      "source": "shops at street level under a raised plaza (ULI case study); height estimated; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "f2b1bd8c",
@@ -513,7 +552,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "flat",
-      "source": "shops at street level under a raised plaza (ULI case study); height estimated; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "a6be8f59",
@@ -526,7 +566,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "flat",
-      "source": "shops at street level under a raised plaza (ULI case study); height estimated; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "1963aae7",
@@ -539,7 +580,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "flat",
-      "source": "shops at street level under a raised plaza (ULI case study); height estimated; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "e91fd81b",
@@ -552,7 +594,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "flat",
-      "source": "shops at street level under a raised plaza (ULI case study); height estimated; glass and trim seen in DubaiStreetsWalker 1NvsxoDmXaQ-2, UgtRJzHB6TA-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "2667b669",
@@ -704,7 +747,13 @@
       "name": "Bla Bla",
       "height": 9,
       "style": "commercial",
-      "source": "beach club; height estimated"
+      "source": "beach club; height estimated",
+      "look": "panels",
+      "wall": "#d9d2c4",
+      "trim": "#8f9296",
+      "glass": "clear",
+      "crown": "flat",
+      "floors": 2
     },
     {
       "id": "d55ef1f4",
@@ -723,7 +772,8 @@
       "style": "glass",
       "look": "balcony_bands",
       "glass": "blue",
-      "source": "skyscrapercenter.com (CTBUH); glass curtain wall with balconies (architect's page, developer's brochure)"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "2bbb9f6f",
@@ -734,7 +784,8 @@
       "look": "curtain",
       "glass": "blue",
       "sign": "FIVE",
-      "source": "skyscrapercenter.com (CTBUH); glass and steel curtain wall (property portals)"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "759b2734",
@@ -754,7 +805,8 @@
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "2dc4d604",
@@ -762,13 +814,15 @@
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "f2393ed5",
       "name": "La Vie",
       "floors": 36,
-      "source": "woodsbagot.com"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "26769779",
@@ -779,7 +833,8 @@
       "look": "curtain",
       "glass": "blue",
       "crown": "spire",
-      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs"
+      "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs",
+      "remove": true
     },
     {
       "id": "3717d805",
@@ -791,7 +846,8 @@
       "wall": "#cdbb9f",
       "glass": "blue",
       "crown": "dome",
-      "source": "Wikipedia list of tallest buildings in Dubai; appearance recalled from photographs"
+      "source": "Wikipedia list of tallest buildings in Dubai; appearance recalled from photographs",
+      "remove": true
     },
     {
       "id": "78c98e6d",
@@ -804,7 +860,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "spire",
-      "source": "392 m, white cladding with blue glass (skyscraper.org, Wikipedia); appearance recalled from photographs"
+      "source": "392 m, white cladding with blue glass (skyscraper.org, Wikipedia); appearance recalled from photographs",
+      "remove": true
     },
     {
       "id": "84090dac",
@@ -816,7 +873,8 @@
       "wall": "#d6c9b2",
       "glass": "blue",
       "crown": "stepped",
-      "source": "Property Finder, Gulf News; appearance recalled from photographs"
+      "source": "Property Finder, Gulf News; appearance recalled from photographs",
+      "remove": true
     },
     {
       "id": "4674530c",
@@ -824,7 +882,8 @@
       "style": "apartment",
       "wall": "#c8ccce",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "appearance recalled from photographs",
+      "remove": true
     },
     {
       "id": "a13b5a2e",
@@ -834,7 +893,8 @@
       "wall": "#e8eaea",
       "trim": "#f2f0ea",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "appearance recalled from photographs",
+      "remove": true
     },
     {
       "id": "00a17979",
@@ -846,7 +906,8 @@
       "wall": "#b9c4cb",
       "glass": "blue",
       "crown": "slope",
-      "source": "Wikipedia list of tallest buildings in Dubai; appearance recalled from photographs"
+      "source": "Wikipedia list of tallest buildings in Dubai; appearance recalled from photographs",
+      "remove": true
     },
     {
       "id": "5d517af9",
@@ -854,7 +915,8 @@
       "floors": 73,
       "height": 280,
       "style": "apartment",
-      "source": "Wikipedia list of tallest buildings in Dubai"
+      "source": "Wikipedia list of tallest buildings in Dubai",
+      "remove": true
     },
     {
       "id": "e9888ba4",
@@ -862,7 +924,8 @@
       "floors": 76,
       "height": 288,
       "style": "apartment",
-      "source": "skyscrapercenter.com (CTBUH)"
+      "source": "skyscrapercenter.com (CTBUH)",
+      "remove": true
     },
     {
       "id": "2204e002",
@@ -871,7 +934,8 @@
       "wall": "#d8ccb8",
       "glass": "blue",
       "crown": "spire",
-      "source": "appearance recalled from photographs"
+      "source": "appearance recalled from photographs",
+      "remove": true
     },
     {
       "id": "d330e59f",
@@ -880,7 +944,8 @@
       "wall": "#d2bf9f",
       "glass": "blue",
       "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "source": "appearance recalled from photographs",
+      "remove": true
     },
     {
       "id": "635e4549",
@@ -888,7 +953,8 @@
       "floors": 55,
       "height": 208,
       "style": "apartment",
-      "source": "skyscrapercenter.com (CTBUH)"
+      "source": "skyscrapercenter.com (CTBUH)",
+      "remove": true
     },
     {
       "id": "e80ef47b",
@@ -897,7 +963,8 @@
       "height": 210,
       "style": "apartment",
       "glass": "blue",
-      "source": "skyscrapercenter.com (CTBUH)"
+      "source": "skyscrapercenter.com (CTBUH)",
+      "remove": true
     },
     {
       "id": "ced6990c",
@@ -908,7 +975,8 @@
       "look": "curtain",
       "glass": "blue",
       "crown": "frame",
-      "source": "mapped height and floors; appearance recalled from photographs"
+      "source": "mapped height and floors; appearance recalled from photographs",
+      "remove": true
     },
     {
       "id": "f0c501a8",
@@ -920,7 +988,8 @@
       "glass": "blue",
       "source": "skyscrapercenter.com (CTBUH); glass front with strong vertical lines (Aedas, luxhabitat.ae); seen in DubaiStreetsWalker RVnvDhAqt64-2, ckpVO90wrZE-2, ctOec8DuEv0-1, 0oofggIQLzs-2; open balcony bands beside blue glass strips; copper frames zigzag over several floors and glow orange at night",
       "wall": "#8f9a9c",
-      "trim": "#8a4b32"
+      "trim": "#8a4b32",
+      "remove": true
     },
     {
       "id": "9b9f32d6",
@@ -932,7 +1001,8 @@
       "glass": "blue",
       "source": "bhomes.com; glass front with strong vertical lines (luxhabitat.ae); seen in DubaiStreetsWalker RVnvDhAqt64-2, ckpVO90wrZE-2, ctOec8DuEv0-1, 0oofggIQLzs-2; open balcony bands beside blue glass strips; copper frames zigzag over several floors and glow orange at night; height published: https://awards-api.skyscrapercenter.com/company/21378, read 2026-12",
       "wall": "#8f9a9c",
-      "trim": "#8a4b32"
+      "trim": "#8a4b32",
+      "remove": true
     },
     {
       "id": "8f157bee",
@@ -944,7 +1014,8 @@
       "glass": "blue",
       "source": "skyscrapercenter.com (CTBUH); glass front with strong vertical lines (luxhabitat.ae); seen in DubaiStreetsWalker RVnvDhAqt64-2, ckpVO90wrZE-2, ctOec8DuEv0-1, 0oofggIQLzs-2; open balcony bands beside blue glass strips; copper frames zigzag over several floors and glow orange at night",
       "wall": "#8f9a9c",
-      "trim": "#8a4b32"
+      "trim": "#8a4b32",
+      "remove": true
     },
     {
       "id": "b91768c1",
@@ -979,43 +1050,48 @@
     },
     {
       "id": "a815bb3b",
-      "name": "Marina Shores",
+      "name": "shores, Dubai Marina west bank",
       "floors": 53,
       "height": 182,
       "style": "apartment",
-      "source": "53 floors, completion December 2026 (Emaar); metres from the floors"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "31383d09",
       "name": "LIV Lux",
       "floors": 48,
       "height": 164,
-      "source": "skyscrapercenter.com (CTBUH) estimate"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "5b218c92",
       "name": "Stella Maris",
       "floors": 54,
       "height": 209,
-      "source": "skyscrapercenter.com (CTBUH)"
+      "source": "skyscrapercenter.com (CTBUH)",
+      "remove": true
     },
     {
       "id": "a6a8a2f6",
-      "name": "Vida Dubai Marina & Yacht Club",
+      "name": "Dubai Marina Yacht Club",
       "floors": 57,
       "height": 230,
       "source": "skyscrapercenter.com (CTBUH); seen in DubaiStreetsWalker sT3JJXmiLcQ-3, A-EPGKmcgys-2, ugJCsf-lymc-2; base seen: white swooping slabs in 4-5 layers, black mesh band, green glass",
       "look": "balcony_bands",
       "wall": "#eceeed",
       "trim": "#1f2224",
-      "glass": "green"
+      "glass": "green",
+      "remove": true
     },
     {
       "id": "729d41f4",
       "name": "No.9",
       "floors": 36,
       "height": 123,
-      "source": "skyscrapercenter.com (CTBUH)"
+      "source": "skyscrapercenter.com (CTBUH)",
+      "remove": true
     },
     {
       "id": "b6c9356d",
@@ -1035,7 +1111,8 @@
       "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; seen in DubaiStreetsWalker KMYrPYWXQJ4-3, pBW_AvibjU0-2; matched by shape: unequal twins, each a blue glass wedge cut on the slant beside white balcony bands",
       "look": "balcony_bands",
       "trim": "#f2f0ea",
-      "crown": "slope"
+      "crown": "slope",
+      "remove": true
     },
     {
       "id": "f02652e8",
@@ -1048,7 +1125,8 @@
       "source": "skyscrapercenter.com (CTBUH); appearance recalled from photographs; seen in DubaiStreetsWalker KMYrPYWXQJ4-3, pBW_AvibjU0-2; matched by shape: unequal twins, each a blue glass wedge cut on the slant beside white balcony bands",
       "look": "balcony_bands",
       "trim": "#f2f0ea",
-      "crown": "slope"
+      "crown": "slope",
+      "remove": true
     },
     {
       "id": "5ae7731f",
@@ -1063,13 +1141,14 @@
     },
     {
       "id": "be1e6193",
-      "name": "InterContinental Dubai Marina",
+      "name": "Intercontinental Tower",
       "floors": 41,
       "height": 163,
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
-      "source": "skyscrapercenter.com (CTBUH) (Bay Central 3); appearance recalled from photographs"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "5c0271d1",
@@ -1077,7 +1156,8 @@
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "8904a907",
@@ -1085,26 +1165,29 @@
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "208809e4",
-      "name": "Marina Plaza",
+      "name": "SONO Windows & Doors",
       "style": "glass",
       "look": "fins",
       "glass": "bronze",
       "source": "28 office floors, glass front (Bayut, Engel & Voelkers); seen in DubaiStreetsWalker 613fTpu84t4-1, S6LNyCCl9P8-1, KaR90bSEp8U-2, VYmG1wCODN8-3; close vertical piers full height, dark bronze glass, EMAAR on the roof edge; matched by the sign and its place behind West Avenue; photograph commons.wikimedia.org, page id 167544580, 2016-08-10: roof at about 160 m by sight angle, give or take 12",
       "wall": "#9b9184",
       "crown": "flat",
-      "height": 160
+      "height": 160,
+      "remove": true
     },
     {
       "id": "31bafad6",
-      "name": "Marina Plaza podium",
+      "name": "Marina Plaza",
       "height": 20,
       "style": "commercial",
       "look": "parking",
-      "source": "parking and shops under the office tower; height estimated"
+      "source": "parking and shops under the office tower; height estimated",
+      "remove": true
     },
     {
       "id": "e82cff37",
@@ -1131,37 +1214,40 @@
     },
     {
       "id": "6326b361",
-      "name": "Marina Quays West",
+      "name": "Marina Quay West",
       "floors": 41,
       "height": 140,
       "style": "apartment",
-      "source": "skyscrapercenter.com (CTBUH) estimate"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "bb728d49",
-      "name": "Marina Quays North",
+      "name": "Marina Quay North",
       "floors": 11,
       "height": 40,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); seen in DubaiStreetsWalker bCULL-niN0A-3, bCULL-niN0A-1, ugJCsf-lymc-2; white balcony bands, green glass, upper floors overhang the water on a tapering white base with EMAAR on it",
+      "source": "landmarks/marina-west*.ts draws it",
       "look": "balcony_bands",
       "wall": "#ebe8df",
       "trim": "#f2f0ea",
       "glass": "green",
-      "crown": "flat"
+      "crown": "flat",
+      "remove": true
     },
     {
       "id": "00009dc9",
-      "name": "Marina Quays East",
+      "name": "Marina Quay East",
       "floors": 11,
       "height": 40,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); seen in DubaiStreetsWalker bCULL-niN0A-3, bCULL-niN0A-1, ugJCsf-lymc-2; white balcony bands, green glass, upper floors overhang the water on a tapering white base with EMAAR on it",
+      "source": "landmarks/marina-west*.ts draws it",
       "look": "balcony_bands",
       "wall": "#ebe8df",
       "trim": "#f2f0ea",
       "glass": "green",
-      "crown": "flat"
+      "crown": "flat",
+      "remove": true
     },
     {
       "id": "5825400a",
@@ -1169,10 +1255,11 @@
       "floors": 35,
       "height": 117,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); seen in DubaiStreetsWalker uXXFD2g4iaM-3, 2roX5Fvl1_c-3, 613fTpu84t4-2; one Emaar group, colours read for the group, not for each tower: beige-grey piers, curved dark blue glass bay, EMAAR near the top of two",
+      "source": "landmarks/marina-west*.ts draws it",
       "look": "balcony_corners",
       "wall": "#c8c0b0",
-      "glass": "blue"
+      "glass": "blue",
+      "remove": true
     },
     {
       "id": "8d3d56fd",
@@ -1180,10 +1267,11 @@
       "floors": 39,
       "height": 146.0,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); seen in DubaiStreetsWalker uXXFD2g4iaM-3, 2roX5Fvl1_c-3, 613fTpu84t4-2; one Emaar group, colours read for the group, not for each tower: beige-grey piers, curved dark blue glass bay, EMAAR near the top of two; height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12",
+      "source": "landmarks/marina-west*.ts draws it",
       "look": "balcony_corners",
       "wall": "#c8c0b0",
-      "glass": "blue"
+      "glass": "blue",
+      "remove": true
     },
     {
       "id": "89462979",
@@ -1191,10 +1279,11 @@
       "floors": 36,
       "height": 120,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); seen in DubaiStreetsWalker uXXFD2g4iaM-3, 2roX5Fvl1_c-3, 613fTpu84t4-2; one Emaar group, colours read for the group, not for each tower: beige-grey piers, curved dark blue glass bay, EMAAR near the top of two",
+      "source": "landmarks/marina-west*.ts draws it",
       "look": "balcony_corners",
       "wall": "#c8c0b0",
-      "glass": "blue"
+      "glass": "blue",
+      "remove": true
     },
     {
       "id": "7ea4b5d6",
@@ -1202,10 +1291,11 @@
       "floors": 23,
       "height": 79,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); seen in DubaiStreetsWalker uXXFD2g4iaM-3, 2roX5Fvl1_c-3, 613fTpu84t4-2; one Emaar group, colours read for the group, not for each tower: beige-grey piers, curved dark blue glass bay, EMAAR near the top of two",
+      "source": "landmarks/marina-west*.ts draws it",
       "look": "balcony_corners",
       "wall": "#c8c0b0",
-      "glass": "blue"
+      "glass": "blue",
+      "remove": true
     },
     {
       "id": "11e5bc50",
@@ -1213,10 +1303,11 @@
       "floors": 24,
       "height": 82,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); seen in DubaiStreetsWalker uXXFD2g4iaM-3, 2roX5Fvl1_c-3, 613fTpu84t4-2; one Emaar group, colours read for the group, not for each tower: beige-grey piers, curved dark blue glass bay, EMAAR near the top of two",
+      "source": "landmarks/marina-west*.ts draws it",
       "look": "balcony_corners",
       "wall": "#c8c0b0",
-      "glass": "blue"
+      "glass": "blue",
+      "remove": true
     },
     {
       "id": "f8a5e04d",
@@ -1224,42 +1315,47 @@
       "floors": 28,
       "height": 95,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); seen in DubaiStreetsWalker uXXFD2g4iaM-3, 2roX5Fvl1_c-3, 613fTpu84t4-2; one Emaar group, colours read for the group, not for each tower: beige-grey piers, curved dark blue glass bay, EMAAR near the top of two",
+      "source": "landmarks/marina-west*.ts draws it",
       "look": "balcony_corners",
       "wall": "#c8c0b0",
-      "glass": "blue"
+      "glass": "blue",
+      "remove": true
     },
     {
       "id": "33d82a70",
-      "name": "Fairfield Tower, Park Island",
+      "name": "Fairfield Tower",
       "floors": 35,
       "height": 117,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "228fb0d7",
-      "name": "Bonaire Tower, Park Island",
+      "name": "Bonaire Tower",
       "floors": 35,
       "height": 117,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "70450b9e",
-      "name": "Sanibel Tower, Park Island",
+      "name": "Sanibel Tower",
       "floors": 28,
       "height": 115.0,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "f5c7c65e",
-      "name": "Blakely Tower, Park Island",
+      "name": "Blakely Tower",
       "floors": 28,
       "height": 115.0,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "9debef33",
@@ -1267,7 +1363,8 @@
       "floors": 26,
       "height": 88,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "e58acc47",
@@ -1275,7 +1372,8 @@
       "floors": 21,
       "height": 72,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "a4639cfe",
@@ -1283,7 +1381,8 @@
       "floors": 30,
       "height": 101,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "ff718dc6",
@@ -1291,7 +1390,8 @@
       "floors": 19,
       "height": 66,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "17059167",
@@ -1299,7 +1399,8 @@
       "floors": 31,
       "height": 104,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "a4c68b2f",
@@ -1307,7 +1408,8 @@
       "floors": 27,
       "height": 91,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "74086c20",
@@ -1315,12 +1417,13 @@
       "floors": 29,
       "height": 98,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); seen in DubaiStreetsWalker uXXFD2g4iaM-3, 2roX5Fvl1_c-3, X5GKJMsF1Tk-1; matched by place: equal twins beside The Point; pale grey concrete, blue strip up the middle, blue half-barrel glass top, white 4-5 storey base",
+      "source": "landmarks/marina-west*.ts draws it",
       "look": "balcony_stacks",
       "wall": "#d3d1ca",
       "trim": "#3b6ea5",
       "glass": "blue",
-      "crown": "dome"
+      "crown": "dome",
+      "remove": true
     },
     {
       "id": "c0a65801",
@@ -1328,12 +1431,13 @@
       "floors": 29,
       "height": 98,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1); seen in DubaiStreetsWalker uXXFD2g4iaM-3, 2roX5Fvl1_c-3, X5GKJMsF1Tk-1; matched by place: equal twins beside The Point; pale grey concrete, blue strip up the middle, blue half-barrel glass top, white 4-5 storey base",
+      "source": "landmarks/marina-west*.ts draws it",
       "look": "balcony_stacks",
       "wall": "#d3d1ca",
       "trim": "#3b6ea5",
       "glass": "blue",
-      "crown": "dome"
+      "crown": "dome",
+      "remove": true
     },
     {
       "id": "40ebb6f7",
@@ -1341,7 +1445,8 @@
       "floors": 30,
       "height": 101,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "8c68d45a",
@@ -1349,7 +1454,8 @@
       "floors": 15,
       "height": 53,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "fc8d475b",
@@ -1357,7 +1463,8 @@
       "floors": 17,
       "height": 59,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "5ca3eb1f",
@@ -1365,7 +1472,8 @@
       "floors": 17,
       "height": 59,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "aabac746",
@@ -1373,7 +1481,8 @@
       "floors": 15,
       "height": 53,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "e0f74a44",
@@ -1381,7 +1490,8 @@
       "floors": 15,
       "height": 53,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "e9198cab",
@@ -1389,7 +1499,8 @@
       "floors": 15,
       "height": 53,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "c6d2a2e6",
@@ -1397,7 +1508,8 @@
       "floors": 20,
       "height": 69,
       "style": "apartment",
-      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)"
+      "source": "floors as mapped at 3.2 m each, the rate CTBUH gives for towers next door (the map uses 4.1)",
+      "remove": true
     },
     {
       "id": "7d4eb2e4",
@@ -1409,7 +1521,8 @@
       "look": "balcony_stacks",
       "wall": "#cfd2d0",
       "glass": "teal",
-      "crown": "flat"
+      "crown": "flat",
+      "remove": true
     },
     {
       "id": "01509dff",
@@ -1421,7 +1534,8 @@
       "look": "balcony_bands",
       "wall": "#d2c5ab",
       "glass": "green",
-      "crown": "slope"
+      "crown": "slope",
+      "remove": true
     },
     {
       "id": "04e09c04",
@@ -1433,71 +1547,79 @@
       "look": "balcony_stacks",
       "wall": "#d2c5ab",
       "glass": "green",
-      "crown": "flat"
+      "crown": "flat",
+      "remove": true
     },
     {
       "id": "0f18591a",
-      "name": "Al Mass Tower, Dubai Marina Towers",
+      "name": "Al Mass Tower",
       "style": "apartment",
       "look": "balcony_stacks",
       "wall": "#ddd4c3",
       "glass": "green",
-      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs; seen in DubaiStreetsWalker XBAOazWs2zg-2, RVnvDhAqt64-3, odeta1Wta9Q-3, MFBDvGHgbko-2; sand stone with pale green glass, not blue; base is 3-4 storeys of terraced sand houses with arched lattice windows; height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12",
-      "height": 138.0
+      "source": "landmarks/marina-west*.ts draws it",
+      "height": 138.0,
+      "remove": true
     },
     {
       "id": "67dafea4",
-      "name": "Al Mesk Tower, Dubai Marina Towers",
+      "name": "Mesk Tower",
       "style": "apartment",
       "look": "balcony_stacks",
       "wall": "#ddd4c3",
       "glass": "green",
-      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs; seen in DubaiStreetsWalker XBAOazWs2zg-2, RVnvDhAqt64-3, odeta1Wta9Q-3, MFBDvGHgbko-2; sand stone with pale green glass, not blue; base is 3-4 storeys of terraced sand houses with arched lattice windows",
-      "crown": "dome"
+      "source": "landmarks/marina-west*.ts draws it",
+      "crown": "dome",
+      "remove": true
     },
     {
       "id": "02d4266a",
-      "name": "Al Murjan Tower, Dubai Marina Towers",
+      "name": "Murjan Tower",
       "style": "apartment",
       "look": "balcony_stacks",
       "wall": "#ddd4c3",
       "glass": "green",
-      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs; seen in DubaiStreetsWalker XBAOazWs2zg-2, RVnvDhAqt64-3, odeta1Wta9Q-3, MFBDvGHgbko-2; sand stone with pale green glass, not blue; base is 3-4 storeys of terraced sand houses with arched lattice windows; height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12",
-      "height": 185.0
+      "source": "landmarks/marina-west*.ts draws it",
+      "height": 185.0,
+      "remove": true
     },
     {
       "id": "eeb27996",
-      "name": "Al Yass Tower, Dubai Marina Towers",
+      "name": "Al Yass Tower",
       "style": "apartment",
       "look": "balcony_stacks",
       "wall": "#ddd4c3",
       "glass": "green",
-      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs; seen in DubaiStreetsWalker XBAOazWs2zg-2, RVnvDhAqt64-3, odeta1Wta9Q-3, MFBDvGHgbko-2; sand stone with pale green glass, not blue; base is 3-4 storeys of terraced sand houses with arched lattice windows"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "d8306072",
-      "name": "Fairooz Tower, Dubai Marina Towers",
+      "name": "Fairooz Tower",
       "style": "apartment",
       "look": "balcony_stacks",
       "wall": "#ddd4c3",
       "glass": "green",
-      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs; seen in DubaiStreetsWalker XBAOazWs2zg-2, RVnvDhAqt64-3, odeta1Wta9Q-3, MFBDvGHgbko-2; sand stone with pale green glass, not blue; base is 3-4 storeys of terraced sand houses with arched lattice windows"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "36b18967",
-      "name": "Anbar Tower, Dubai Marina Towers",
+      "name": "Anbar Tower",
       "style": "apartment",
       "look": "balcony_stacks",
       "wall": "#ddd4c3",
       "glass": "green",
-      "source": "Emaar's first six towers, 2003 (multiplex.global); appearance recalled from photographs; seen in DubaiStreetsWalker XBAOazWs2zg-2, RVnvDhAqt64-3, odeta1Wta9Q-3, MFBDvGHgbko-2; sand stone with pale green glass, not blue; base is 3-4 storeys of terraced sand houses with arched lattice windows"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "468407a5",
       "name": "Marinascape Mall podium",
       "height": 20,
       "style": "commercial",
-      "source": "shops and parking under the Avant and Oceanic towers; height estimated"
+      "source": "shops and parking under the Avant and Oceanic towers; height estimated",
+      "remove": true
     },
     {
       "id": "abbd95aa",
@@ -1528,42 +1650,48 @@
       "name": "DAMAC Bay by Cavalli",
       "floors": 42,
       "height": 200,
-      "source": "three equal 200 m towers of 42 storeys (skyscrapercenter.com, Zawya)"
+      "source": "three equal 200 m towers of 42 storeys (skyscrapercenter.com, Zawya)",
+      "remove": true
     },
     {
       "id": "af9a48c0",
       "name": "DAMAC Bay by Cavalli",
       "floors": 42,
       "height": 200,
-      "source": "three equal 200 m towers of 42 storeys (skyscrapercenter.com, Zawya)"
+      "source": "three equal 200 m towers of 42 storeys (skyscrapercenter.com, Zawya)",
+      "remove": true
     },
     {
       "id": "fce3c15f",
       "name": "DAMAC Bay by Cavalli",
       "floors": 42,
       "height": 200,
-      "source": "three equal 200 m towers of 42 storeys (skyscrapercenter.com, Zawya)"
+      "source": "three equal 200 m towers of 42 storeys (skyscrapercenter.com, Zawya)",
+      "remove": true
     },
     {
       "id": "90382539",
       "name": "Grand Bleu Tower 1",
       "height": 198,
       "style": "apartment",
-      "source": "skyscrapercenter.com (CTBUH)"
+      "source": "skyscrapercenter.com (CTBUH)",
+      "remove": true
     },
     {
       "id": "56b68ed3",
       "name": "Grand Bleu Tower 2",
       "height": 138,
       "style": "apartment",
-      "source": "skyscrapercenter.com (CTBUH)"
+      "source": "skyscrapercenter.com (CTBUH)",
+      "remove": true
     },
     {
       "id": "06933c47",
       "name": "Palace Beach Residence, tall tower",
       "height": 164,
       "style": "apartment",
-      "source": "skyscrapercenter.com (CTBUH)"
+      "source": "skyscrapercenter.com (CTBUH)",
+      "remove": true
     },
     {
       "id": "82882ef8",
@@ -1571,7 +1699,8 @@
       "floors": 30,
       "height": 118,
       "style": "apartment",
-      "source": "skyscrapercenter.com (CTBUH)"
+      "source": "skyscrapercenter.com (CTBUH)",
+      "remove": true
     },
     {
       "id": "fa11792f",
@@ -1579,7 +1708,8 @@
       "floors": 30,
       "height": 112,
       "style": "apartment",
-      "source": "floors as mapped; metres from the floors at 3.75 m each, about what CTBUH gives for Palace Beach Residence next door"
+      "source": "floors as mapped; metres from the floors at 3.75 m each, about what CTBUH gives for Palace Beach Residence next door",
+      "remove": true
     },
     {
       "id": "4fbc9800",
@@ -1587,7 +1717,8 @@
       "floors": 23,
       "height": 89.0,
       "style": "apartment",
-      "source": "floors as mapped; metres from the floors at 3.75 m each, about what CTBUH gives for Palace Beach Residence next door; height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12"
+      "source": "floors as mapped; metres from the floors at 3.75 m each, about what CTBUH gives for Palace Beach Residence next door; height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12",
+      "remove": true
     },
     {
       "id": "09011b43",
@@ -1595,7 +1726,8 @@
       "floors": 44,
       "height": 165,
       "style": "apartment",
-      "source": "floors as mapped; metres from the floors at 3.75 m each, about what CTBUH gives for Palace Beach Residence next door"
+      "source": "floors as mapped; metres from the floors at 3.75 m each, about what CTBUH gives for Palace Beach Residence next door",
+      "remove": true
     },
     {
       "id": "f5aec93e",
@@ -1604,25 +1736,29 @@
       "height": 131,
       "style": "apartment",
       "source": "floors as mapped; metres from the floors at 3.75 m each, about what CTBUH gives for Palace Beach Residence next door",
-      "base": 0
+      "base": 0,
+      "remove": true
     },
     {
       "id": "8b358104",
       "name": "Marina Vista",
       "style": "apartment",
-      "source": "apartments (Emaar)"
+      "source": "apartments (Emaar)",
+      "remove": true
     },
     {
       "id": "14933bda",
       "name": "Beach Vista",
       "style": "apartment",
-      "source": "apartments (Emaar)"
+      "source": "apartments (Emaar)",
+      "remove": true
     },
     {
       "id": "9c2e6729",
       "name": "Sunrise Bay",
       "style": "apartment",
-      "source": "apartments (Emaar)"
+      "source": "apartments (Emaar)",
+      "remove": true
     },
     {
       "id": "6bcb3c6c",
@@ -1851,7 +1987,8 @@
       "trim": "#f2f0ea",
       "wall": "#e9e8e3",
       "crown": "spire",
-      "source": "skyscrapercenter.com (CTBUH); indigo glass in a silver-grey A-shaped frame by Atkins (Bayut, SkyscraperCity); photographs on propsearch.ae/dubai/indigo-tower, bayut.com/buildings/indigo-tower"
+      "source": "skyscrapercenter.com (CTBUH); indigo glass in a silver-grey A-shaped frame by Atkins (Bayut, SkyscraperCity); photographs on propsearch.ae/dubai/indigo-tower, bayut.com/buildings/indigo-tower",
+      "remove": true
     },
     {
       "id": "6a5d01f6",
@@ -1884,7 +2021,8 @@
       "wall": "#dbdfe2",
       "trim": "#f2f0ea",
       "crown": "crescent",
-      "source": "skyscrapercenter.com (CTBUH); curved glass like a sail, Pilkington Eclipse Advantage Arctic Blue (projects.pilkington.com, Wikipedia); photographs on bayut.com/buildings/armada-tower-1"
+      "source": "skyscrapercenter.com (CTBUH); curved glass like a sail, Pilkington Eclipse Advantage Arctic Blue (projects.pilkington.com, Wikipedia); photographs on bayut.com/buildings/armada-tower-1",
+      "remove": true
     },
     {
       "id": "ce0b39c5",
@@ -1892,7 +2030,8 @@
       "floors": 48,
       "height": 165,
       "style": "apartment",
-      "source": "skyscrapercenter.com (CTBUH); metres from the floors"
+      "source": "skyscrapercenter.com (CTBUH); metres from the floors",
+      "remove": true
     },
     {
       "id": "7f240dab",
@@ -1900,7 +2039,8 @@
       "floors": 48,
       "height": 165,
       "style": "apartment",
-      "source": "skyscrapercenter.com (CTBUH); metres from the floors"
+      "source": "skyscrapercenter.com (CTBUH); metres from the floors",
+      "remove": true
     },
     {
       "id": "e09a4e2a",
@@ -1912,7 +2052,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "frame",
-      "source": "skyscrapercenter.com (CTBUH); pictures on propsearch.ae/dubai/verde-by-sobha; design rendering, due end of 2026"
+      "source": "skyscrapercenter.com (CTBUH); pictures on propsearch.ae/dubai/verde-by-sobha; design rendering, due end of 2026",
+      "remove": true
     },
     {
       "id": "363f65d5",
@@ -1920,7 +2061,8 @@
       "floors": 40,
       "height": 138,
       "style": "apartment",
-      "source": "skyscrapercenter.com (CTBUH); metres from the floors"
+      "source": "skyscrapercenter.com (CTBUH); metres from the floors",
+      "remove": true
     },
     {
       "id": "d220f9aa",
@@ -1928,7 +2070,8 @@
       "floors": 40,
       "height": 138,
       "style": "apartment",
-      "source": "skyscrapercenter.com (CTBUH); metres from the floors"
+      "source": "skyscrapercenter.com (CTBUH); metres from the floors",
+      "remove": true
     },
     {
       "id": "581ed3c2",
@@ -1951,7 +2094,8 @@
       "name": "Fortune Executive Tower podium",
       "height": 15,
       "style": "commercial",
-      "source": "base of the office tower inside it; height estimated"
+      "source": "base of the office tower inside it; height estimated",
+      "remove": true
     },
     {
       "id": "9da331b2",
@@ -1959,10 +2103,12 @@
       "style": "apartment",
       "glass": "blue",
       "look": "grid",
-      "wall": "#cdcac2",
+      "wall": "#d6d6d0",
       "trim": "#c9c4b8",
       "crown": "stepped",
-      "source": "blue-tinted glass, concrete with light metal cladding, a balcony to every flat (aigentsrealty); photographs on propsearch.ae/dubai/lake-side-residence"
+      "source": "129 m, 36 storeys: skyscrapercenter.com (CTBUH); photographs on propsearch.ae/dubai/lake-side-residence: white grid, dark glass, step back at two thirds, comb of white posts on top",
+      "floors": 36,
+      "height": 129
     },
     {
       "id": "84c6fe07",
@@ -1973,7 +2119,8 @@
       "trim": "#c9c4b8",
       "glass": "teal",
       "crown": "flat",
-      "source": "flats (unit counts in listings); look unknown; photographs on propsearch.ae/dubai/wind-tower-1"
+      "source": "flats (unit counts in listings); look unknown; photographs on propsearch.ae/dubai/wind-tower-1",
+      "remove": true
     },
     {
       "id": "35d48075",
@@ -1984,7 +2131,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "flat",
-      "source": "flats (unit counts in listings); look unknown; photographs on propsearch.ae/dubai/wind-tower-2"
+      "source": "flats (unit counts in listings); look unknown; photographs on propsearch.ae/dubai/wind-tower-2",
+      "remove": true
     },
     {
       "id": "063896a7",
@@ -1995,7 +2143,8 @@
       "trim": "#dcd0b4",
       "glass": "blue",
       "crown": "stepped",
-      "source": "residential (DAMAC); look unknown; photographs on propsearch.ae/dubai/lake-view, bayut.com/buildings/lake-view-tower-jlt"
+      "source": "residential (DAMAC); look unknown; photographs on propsearch.ae/dubai/lake-view, bayut.com/buildings/lake-view-tower-jlt",
+      "remove": true
     },
     {
       "id": "4da2c6d3",
@@ -2017,7 +2166,8 @@
       "wall": "#d9b99c",
       "trim": "#dcd0b4",
       "glass": "green",
-      "crown": "flat"
+      "crown": "flat",
+      "remove": true
     },
     {
       "id": "53b854f2",
@@ -2028,7 +2178,8 @@
       "trim": "#f2f0ea",
       "glass": "teal",
       "crown": "slope",
-      "source": "turquoise and white facade, disc-shaped balconies on the lake side (Bayut, propertydigger); hex colours chosen to match; photographs on propsearch.ae/dubai/lake-terrace, bayut.com/buildings/lake-terrace"
+      "source": "turquoise and white facade, disc-shaped balconies on the lake side (Bayut, propertydigger); hex colours chosen to match; photographs on propsearch.ae/dubai/lake-terrace, bayut.com/buildings/lake-terrace",
+      "remove": true
     },
     {
       "id": "55b82c04",
@@ -2039,7 +2190,8 @@
       "trim": "#dcd0b4",
       "glass": "green",
       "crown": "flat",
-      "source": "residential (Tiger); look unknown; photographs on propsearch.ae/dubai/lake-city-tower, bayut.com/buildings/lake-city-tower"
+      "source": "residential (Tiger); look unknown; photographs on propsearch.ae/dubai/lake-city-tower, bayut.com/buildings/lake-city-tower",
+      "remove": true
     },
     {
       "id": "49c58592",
@@ -2071,7 +2223,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "slope",
-      "source": "offices (Bayut); look unknown; photographs on propsearch.ae/dubai/saba-1, bayut.com/buildings/saba-tower-1"
+      "source": "offices (Bayut); look unknown; photographs on propsearch.ae/dubai/saba-1, bayut.com/buildings/saba-tower-1",
+      "remove": true
     },
     {
       "id": "11405feb",
@@ -2082,7 +2235,8 @@
       "trim": "#b98a55",
       "glass": "bronze",
       "crown": "stepped",
-      "source": "residential, still off-plan (Gulf Today); look not set; pictures on propsearch.ae/dubai/hilton-residences-jlt; design rendering, still being built"
+      "source": "residential, still off-plan (Gulf Today); look not set; pictures on propsearch.ae/dubai/hilton-residences-jlt; design rendering, still being built",
+      "remove": true
     },
     {
       "id": "a4cbc81c",
@@ -2093,7 +2247,9 @@
       "trim": "#a7b3bb",
       "glass": "blue",
       "crown": "stepped",
-      "source": "glass colour unknown; seen in DubaiStreetsWalker 3WD75ToDDj4-2: blue-grey glass in dark horizontal strips, plain beige stone cap and one tall beige pier over the roof; photographs on propsearch.ae/dubai/hds-tower, bayut.com/buildings/hds-tower"
+      "source": "40 storeys (propsearch.ae/dubai/hds-tower); 134 m as mapped, CTBUH only has a figure computed from storeys; photographs on propsearch.ae, bayut.com: blue glass between pale blue bands, grey end walls, plain cap",
+      "floors": 40,
+      "height": 134
     },
     {
       "id": "545334c9",
@@ -2126,7 +2282,8 @@
       "glass": "black",
       "crown": "frame",
       "wall": "#5b6570",
-      "source": "offices (Cushman & Wakefield); look unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-2: mirror silver glass, thin steel fin ledge at every floor, curved plan, green glass lobby; KFC at its foot; photographs on propsearch.ae/dubai/platinum-tower, bayut.com/buildings/platinum-tower-jlt"
+      "source": "offices (Cushman & Wakefield); look unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-2: mirror silver glass, thin steel fin ledge at every floor, curved plan, green glass lobby; KFC at its foot; photographs on propsearch.ae/dubai/platinum-tower, bayut.com/buildings/platinum-tower-jlt",
+      "remove": true
     },
     {
       "id": "7af00cf9",
@@ -2137,18 +2294,21 @@
       "trim": "#f2f0ea",
       "glass": "black",
       "crown": "spire",
-      "source": "residential (Bayut); look unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-1: warm sand walls, one wide full-height strip of pale green glass in the middle, flat top; photographs on propsearch.ae/dubai/goldcrest-views-2, bayut.com/buildings/goldcrest-views-2"
+      "source": "residential (Bayut); look unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-1: warm sand walls, one wide full-height strip of pale green glass in the middle, flat top; photographs on propsearch.ae/dubai/goldcrest-views-2, bayut.com/buildings/goldcrest-views-2",
+      "remove": true
     },
     {
       "id": "2943d912",
       "name": "Mohammed Ibrahim Tower",
       "style": "apartment",
-      "source": "residential (Bayut); look unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-1: tan-pink stone, small balconies stacked all the way up, green glass column in the middle, three-step top with arched openings",
+      "source": "47 storeys; CTBUH estimates 175 m, a photograph from the lake (propsearch.ae, Cluster K) measured against its neighbours gives about 180 m; tan-pink stone, balconies stacked all the way up, stepped top with arches",
       "look": "balcony_stacks",
       "wall": "#c39a7a",
       "trim": "#8a4b32",
       "glass": "green",
-      "crown": "stepped"
+      "crown": "stepped",
+      "floors": 47,
+      "height": 180
     },
     {
       "id": "b9c76c0e",
@@ -2159,7 +2319,8 @@
       "trim": "#f2f0ea",
       "glass": "teal",
       "crown": "slope",
-      "source": "hotel and serviced apartments; look unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-1: off-white wall with small square windows on the left, a tall column of green glass bays on the right, dark BONNINGTON letters at about 3/4 height; photographs on propsearch.ae/dubai/voco-bonnington-dubai"
+      "source": "hotel and serviced apartments; look unknown; seen in DubaiStreetsWalker yc2A0y0Kp7M-1: off-white wall with small square windows on the left, a tall column of green glass bays on the right, dark BONNINGTON letters at about 3/4 height; photographs on propsearch.ae/dubai/voco-bonnington-dubai",
+      "remove": true
     },
     {
       "id": "bb28c838",
@@ -2170,7 +2331,8 @@
       "trim": "#4b4e52",
       "glass": "black",
       "crown": "stepped",
-      "source": "residential (map data); look unknown; photographs on propsearch.ae/dubai/mbl-royal; the Vue de Lac towers were cancelled, propsearch.ae/dubai/vue-de-lac-1; MBL Royal stands here, finished October 2024"
+      "source": "residential (map data); look unknown; photographs on propsearch.ae/dubai/mbl-royal; the Vue de Lac towers were cancelled, propsearch.ae/dubai/vue-de-lac-1; MBL Royal stands here, finished October 2024",
+      "remove": true
     },
     {
       "id": "de5d80da",
@@ -2181,7 +2343,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "frame",
-      "source": "residential (map data); look unknown; photographs on propsearch.ae/dubai/mbl-residence; the Vue de Lac towers were cancelled, propsearch.ae/dubai/vue-de-lac-2; MBL Residence stands here, finished January 2021"
+      "source": "residential (map data); look unknown; photographs on propsearch.ae/dubai/mbl-residence; the Vue de Lac towers were cancelled, propsearch.ae/dubai/vue-de-lac-2; MBL Residence stands here, finished January 2021",
+      "remove": true
     },
     {
       "id": "97c7f8c9",
@@ -2192,7 +2355,8 @@
       "look": "fins",
       "wall": "#dfe4e6",
       "crown": "frame",
-      "source": "offices, large blue-tinted glass areas and metallic cladding (aigentsrealty); photographs on propsearch.ae/dubai/reef-tower, cushwake.ae/en/guides/towers/reef-tower"
+      "source": "offices, large blue-tinted glass areas and metallic cladding (aigentsrealty); photographs on propsearch.ae/dubai/reef-tower, cushwake.ae/en/guides/towers/reef-tower",
+      "remove": true
     },
     {
       "id": "122cdfce",
@@ -2203,7 +2367,8 @@
       "wall": "#c2a271",
       "trim": "#dcd0b4",
       "crown": "dome",
-      "source": "residential, light blue double glazing (Bayut listings); photographs on propsearch.ae/dubai/o2-residence, bayut.com/buildings/o2-residence, famproperties.com/buildings/o2-residences"
+      "source": "residential, light blue double glazing (Bayut listings); photographs on propsearch.ae/dubai/o2-residence, bayut.com/buildings/o2-residence, famproperties.com/buildings/o2-residences",
+      "remove": true
     },
     {
       "id": "ce992aab",
@@ -2214,7 +2379,8 @@
       "look": "ribbon",
       "wall": "#dcddd9",
       "crown": "frame",
-      "source": "green glass core within a reflective metal-clad frame, flats inside (Bayut); photographs on propsearch.ae/dubai/madina-tower, bayut.com/buildings/madina-tower"
+      "source": "green glass core within a reflective metal-clad frame, flats inside (Bayut); photographs on propsearch.ae/dubai/madina-tower, bayut.com/buildings/madina-tower",
+      "remove": true
     },
     {
       "id": "e5b0ccce",
@@ -2225,7 +2391,8 @@
       "wall": "#dbdfe2",
       "trim": "#f2f0ea",
       "crown": "crescent",
-      "source": "curved glass like a sail, Pilkington Eclipse Advantage Arctic Blue (projects.pilkington.com, Wikipedia); photographs on bayut.com/buildings/armada-tower-2, cushwake.ae/en/guides/towers/armada-tower-2"
+      "source": "curved glass like a sail, Pilkington Eclipse Advantage Arctic Blue (projects.pilkington.com, Wikipedia); photographs on bayut.com/buildings/armada-tower-2, cushwake.ae/en/guides/towers/armada-tower-2",
+      "remove": true
     },
     {
       "id": "8f2d5e3c",
@@ -2236,7 +2403,8 @@
       "wall": "#dbdfe2",
       "trim": "#f2f0ea",
       "crown": "crescent",
-      "source": "curved glass like a sail, Pilkington Eclipse Advantage Arctic Blue (projects.pilkington.com, Wikipedia); photographs on propsearch.ae/dubai/armada-3, bayut.com/buildings/armada-tower-3"
+      "source": "curved glass like a sail, Pilkington Eclipse Advantage Arctic Blue (projects.pilkington.com, Wikipedia); photographs on propsearch.ae/dubai/armada-3, bayut.com/buildings/armada-tower-3",
+      "remove": true
     },
     {
       "id": "b728804f",
@@ -2247,7 +2415,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "flat",
-      "source": "residential (Bayut, CTBUH); look unknown; photographs on propsearch.ae/dubai/saba-3, bayut.com/buildings/saba-tower-3"
+      "source": "residential (Bayut, CTBUH); look unknown; photographs on propsearch.ae/dubai/saba-3, bayut.com/buildings/saba-tower-3",
+      "remove": true
     },
     {
       "id": "6c25f0b6",
@@ -2258,7 +2427,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "flat",
-      "source": "residential (Bayut); look unknown; photographs on propsearch.ae/dubai/saba-2, bayut.com/buildings/saba-tower-2"
+      "source": "residential (Bayut); look unknown; photographs on propsearch.ae/dubai/saba-2, bayut.com/buildings/saba-tower-2",
+      "remove": true
     },
     {
       "id": "3caab1c1",
@@ -2268,7 +2438,8 @@
       "wall": "#c9a874",
       "trim": "#b98a55",
       "glass": "blue",
-      "source": "residential (Bayut); look unknown; photographs on famproperties.com/jlt-jumeirah-lake-towers-dubai/dubai-gate-1"
+      "source": "residential (Bayut); look unknown; photographs on famproperties.com/jlt-jumeirah-lake-towers-dubai/dubai-gate-1",
+      "remove": true
     },
     {
       "id": "3c9e0422",
@@ -2291,7 +2462,8 @@
       "trim": "#a7b3bb",
       "crown": "slope",
       "source": "residential, floor-to-ceiling windows in Pilkington Eclipse Advantage Grey, a reflective grey glass (projects.pilkington.com); photographs on famproperties.com/buildings/mag-214, bayut.com/buildings/mag-214-tower; height published: https://www.skyscrapercenter.com/company/236, read 2026-12",
-      "height": 155.0
+      "height": 155.0,
+      "remove": true
     },
     {
       "id": "94243710",
@@ -2302,7 +2474,8 @@
       "trim": "#f2f0ea",
       "glass": "black",
       "crown": "stepped",
-      "source": "residential (Bayut); look unknown; photographs on propsearch.ae/dubai/green-lakes-1, bayut.com/buildings/green-lakes-1"
+      "source": "residential (Bayut); look unknown; photographs on propsearch.ae/dubai/green-lakes-1, bayut.com/buildings/green-lakes-1",
+      "remove": true
     },
     {
       "id": "f7a29a54",
@@ -2313,7 +2486,8 @@
       "trim": "#f2f0ea",
       "glass": "black",
       "crown": "stepped",
-      "source": "residential (Bayut); look unknown; photographs on propsearch.ae/dubai/green-lakes-2, bayut.com/buildings/green-lakes-2"
+      "source": "residential (Bayut); look unknown; photographs on propsearch.ae/dubai/green-lakes-2, bayut.com/buildings/green-lakes-2",
+      "remove": true
     },
     {
       "id": "68438f57",
@@ -2324,7 +2498,8 @@
       "trim": "#f2f0ea",
       "glass": "black",
       "crown": "stepped",
-      "source": "residential (Bayut); look unknown; photographs on propsearch.ae/dubai/green-lakes-3, bayut.com/buildings/green-lakes-3"
+      "source": "residential (Bayut); look unknown; photographs on propsearch.ae/dubai/green-lakes-3, bayut.com/buildings/green-lakes-3",
+      "remove": true
     },
     {
       "id": "8f877822",
@@ -2335,18 +2510,21 @@
       "trim": "#dcd0b4",
       "glass": "blue",
       "crown": "slope",
-      "source": "offices (Bayut); look unknown; photographs on propsearch.ae/dubai/fortune-executive-tower, bayut.com/buildings/fortune-executive-tower, cushwake.ae/en/guides/towers/fortune-executive"
+      "source": "offices (Bayut); look unknown; photographs on propsearch.ae/dubai/fortune-executive-tower, bayut.com/buildings/fortune-executive-tower, cushwake.ae/en/guides/towers/fortune-executive",
+      "remove": true
     },
     {
       "id": "499429e3",
       "name": "One Lake Plaza",
       "style": "glass",
       "look": "ribbon",
-      "wall": "#c4bfb2",
+      "wall": "#c9cfca",
       "trim": "#c9c4b8",
-      "glass": "green",
+      "glass": "teal",
       "crown": "slope",
-      "source": "offices (CTBUH, listings); look unknown; photographs on propsearch.ae/dubai/1-lake-plaza, bayut.com/buildings/one-lake-plaza, cushwake.ae/en/guides/towers/one-lake-plaza; photograph commons.wikimedia.org, page id 167544588, 167544595: grey-beige bands, green glass end"
+      "source": "134 m, 40 storeys: skyscrapercenter.com (CTBUH); offices; photographs on propsearch.ae/dubai/1-lake-plaza: pale green bands and teal glass, tan ledges on one narrow side",
+      "floors": 40,
+      "height": 134
     },
     {
       "id": "7c38fcf1",
@@ -2357,7 +2535,8 @@
       "trim": "#dcd0b4",
       "glass": "blue",
       "crown": "frame",
-      "source": "warm off-white cladding (dar.ae, architect); hex colour chosen to match; photographs on propsearch.ae/dubai/al-seef-2, bayut.com/buildings/al-seef-tower-2"
+      "source": "warm off-white cladding (dar.ae, architect); hex colour chosen to match; photographs on propsearch.ae/dubai/al-seef-2, bayut.com/buildings/al-seef-tower-2",
+      "remove": true
     },
     {
       "id": "ebf0dd17",
@@ -2368,7 +2547,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "frame",
-      "source": "warm off-white cladding (dar.ae, architect); hex colour chosen to match; photographs on propsearch.ae/dubai/al-seef-3"
+      "source": "warm off-white cladding (dar.ae, architect); hex colour chosen to match; photographs on propsearch.ae/dubai/al-seef-3",
+      "remove": true
     },
     {
       "id": "599fd660",
@@ -2381,7 +2561,8 @@
       "trim": "#dcd0b4",
       "glass": "blue",
       "crown": "flat",
-      "source": "35 floors, 160 m (CTBUH, Wikipedia); warm off-white cladding (dar.ae, architect), hex colour chosen to match; photographs on bayut.com/buildings/tamweel-tower"
+      "source": "35 floors, 160 m (CTBUH, Wikipedia); warm off-white cladding (dar.ae, architect), hex colour chosen to match; photographs on bayut.com/buildings/tamweel-tower",
+      "remove": true
     },
     {
       "id": "03a02d9d",
@@ -2392,7 +2573,8 @@
       "trim": "#8f9296",
       "glass": "blue",
       "crown": "stepped",
-      "source": "offices, aluminium and glass cladding (Zawya); colour unknown; photographs on propsearch.ae/dubai/jumeirah-business-center-2, bayut.com/buildings/jumeirah-business-centre-2"
+      "source": "offices, aluminium and glass cladding (Zawya); colour unknown; photographs on propsearch.ae/dubai/jumeirah-business-center-2, bayut.com/buildings/jumeirah-business-centre-2",
+      "remove": true
     },
     {
       "id": "36c1159c",
@@ -2403,7 +2585,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "crescent",
-      "source": "residential, long horizontal balconies as its landmark feature (Bayut); colours unknown; photographs on propsearch.ae/dubai/goldcrest-views, bayut.com/buildings/goldcrest-views-1"
+      "source": "residential, long horizontal balconies as its landmark feature (Bayut); colours unknown; photographs on propsearch.ae/dubai/goldcrest-views, bayut.com/buildings/goldcrest-views-1",
+      "remove": true
     },
     {
       "id": "5d9eb199",
@@ -2411,10 +2594,12 @@
       "style": "apartment",
       "glass": "blue",
       "look": "balcony_bands",
-      "wall": "#bcaa9d",
+      "wall": "#b9a49a",
       "trim": "#c9c4b8",
       "crown": "flat",
-      "source": "residential, light blue double glazing (Bayut listings); photographs on propsearch.ae/dubai/v3-tower, bayut.com/buildings/v3-tower"
+      "source": "155.75 m, 39 storeys: skyscrapercenter.com (CTBUH); photographs on propsearch.ae/dubai/v3-tower: pink-grey bands, blue glass at the corners",
+      "floors": 39,
+      "height": 155.75
     },
     {
       "id": "2cd5db75",
@@ -2425,7 +2610,8 @@
       "trim": "#8f9296",
       "glass": "silver",
       "crown": "stepped",
-      "source": "offices, aluminium and glass cladding (Zawya); colour unknown; photographs on propsearch.ae/dubai/jumeirah-business-center-5, bayut.com/buildings/jumeirah-business-centre-5"
+      "source": "offices, aluminium and glass cladding (Zawya); colour unknown; photographs on propsearch.ae/dubai/jumeirah-business-center-5, bayut.com/buildings/jumeirah-business-centre-5",
+      "remove": true
     },
     {
       "id": "b26731f4",
@@ -2436,7 +2622,8 @@
       "glass": "blue",
       "wall": "#e8e8e4",
       "crown": "crescent",
-      "source": "offices, reflective blue-green glass with white framing (Property Finder); photographs on propsearch.ae/dubai/tiffany-towers, bayut.com/buildings/tiffany-tower, cushwake.ae/en/guides/towers/tiffany-tower"
+      "source": "offices, reflective blue-green glass with white framing (Property Finder); photographs on propsearch.ae/dubai/tiffany-towers, bayut.com/buildings/tiffany-tower, cushwake.ae/en/guides/towers/tiffany-tower",
+      "remove": true
     },
     {
       "id": "285ca231",
@@ -2447,7 +2634,8 @@
       "wall": "#c3baa5",
       "trim": "#6d5a48",
       "crown": "flat",
-      "source": "offices and hotel apartments, blue-tinted glass (Bayut); photographs on propsearch.ae/dubai/liwa-heights"
+      "source": "offices and hotel apartments, blue-tinted glass (Bayut); photographs on propsearch.ae/dubai/liwa-heights",
+      "remove": true
     },
     {
       "id": "050817e0",
@@ -2458,7 +2646,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "flat",
-      "source": "residential (CTBUH); look unknown; photographs on propsearch.ae/dubai/jumeirah-bay-x1, bayut.com/buildings/jumeirah-bay-x-1"
+      "source": "residential (CTBUH); look unknown; photographs on propsearch.ae/dubai/jumeirah-bay-x1, bayut.com/buildings/jumeirah-bay-x-1",
+      "remove": true
     },
     {
       "id": "e1bcc7be",
@@ -2469,7 +2658,9 @@
       "wall": "#b4bfc6",
       "trim": "#f2f0ea",
       "crown": "flat",
-      "source": "offices, blue-tinted glass facade (skyloov); photographs on propsearch.ae/dubai/jumeirah-bay-x2, bayut.com/buildings/jumeirah-bay-x2, famproperties.com/buildings/jumairah-bay-tower-x2"
+      "source": "47 storeys (propsearch.ae/dubai/jumeirah-bay-x2, CTBUH); CTBUH gives 218 m, but in the user's picture MARINA-161 its top lies near 187 m, so the 192 m of the map stay; offices, blue-tinted glass; photographs on propsearch.ae, bayut.com, famproperties.com",
+      "floors": 47,
+      "height": 192
     },
     {
       "id": "c5971e21",
@@ -2480,7 +2671,8 @@
       "trim": "#f2f0ea",
       "glass": "teal",
       "crown": "frame",
-      "source": "offices (CTBUH); look unknown; photographs on propsearch.ae/dubai/jumeirah-bay-x3, bayut.com/buildings/jumeirah-bay-x3, cushwake.ae/en/guides/towers/jumeirah-bay-x3"
+      "source": "offices (CTBUH); look unknown; photographs on propsearch.ae/dubai/jumeirah-bay-x3, bayut.com/buildings/jumeirah-bay-x3, cushwake.ae/en/guides/towers/jumeirah-bay-x3",
+      "remove": true
     },
     {
       "id": "5c062423",
@@ -2491,7 +2683,8 @@
       "trim": "#1f2224",
       "glass": "black",
       "crown": "flat",
-      "source": "offices, aluminium and glass cladding (Zawya); colour unknown; photographs on propsearch.ae/dubai/jumeirah-business-center-3, bayut.com/buildings/jumeirah-business-centre-3"
+      "source": "offices, aluminium and glass cladding (Zawya); colour unknown; photographs on propsearch.ae/dubai/jumeirah-business-center-3, bayut.com/buildings/jumeirah-business-centre-3",
+      "remove": true
     },
     {
       "id": "253f3114",
@@ -2504,7 +2697,8 @@
       "trim": "#dcd0b4",
       "glass": "blue",
       "crown": "pyramid",
-      "source": "46 floors, 164.5 m, residential (Bayut, Wikipedia, FAM Properties); look unknown; photographs on propsearch.ae/dubai/lakeshore-tower, bayut.com/buildings/lake-shore-tower, famproperties.com/jlt-jumeirah-lake-towers-dubai/lake-shore"
+      "source": "46 floors, 164.5 m, residential (Bayut, Wikipedia, FAM Properties); look unknown; photographs on propsearch.ae/dubai/lakeshore-tower, bayut.com/buildings/lake-shore-tower, famproperties.com/jlt-jumeirah-lake-towers-dubai/lake-shore",
+      "remove": true
     },
     {
       "id": "63256e93",
@@ -2515,7 +2709,8 @@
       "trim": "#f2f0ea",
       "glass": "teal",
       "crown": "flat",
-      "source": "offices, glass facade (Cushman & Wakefield, Zawya); glass colour unknown; photographs on propsearch.ae/dubai/swiss-tower, famproperties.com/buildings/swiss-tower"
+      "source": "offices, glass facade (Cushman & Wakefield, Zawya); glass colour unknown; photographs on propsearch.ae/dubai/swiss-tower, famproperties.com/buildings/swiss-tower",
+      "remove": true
     },
     {
       "id": "1f2c02ca",
@@ -2528,15 +2723,21 @@
       "trim": "#a7b3bb",
       "glass": "blue",
       "crown": "flat",
-      "source": "46 storeys (trade press; Bayut says 49), metres from the floors; glass pods and balconies jutting from the facade (Architect and Interiors India, Gulf News); photographs on propsearch.ae/dubai/taj-jumeirah-lakes-towers"
+      "source": "46 storeys (trade press; Bayut says 49), metres from the floors; glass pods and balconies jutting from the facade (Architect and Interiors India, Gulf News); photographs on propsearch.ae/dubai/taj-jumeirah-lakes-towers",
+      "remove": true
     },
     {
       "id": "213df699",
       "name": "Banyan Tree Residences Hillside",
-      "floors": 31,
+      "floors": 32,
       "height": 130,
       "style": "apartment",
-      "source": "31 floors, 130 m (Bayut; other listings disagree)"
+      "source": "32 storeys (propsearch.ae/dubai/banyan-tree-residences, CTBUH), 130 m (Bayut); photographs there: grey piers, dark blue glass, white balconies round two corners, open metal horns on the roof",
+      "look": "balcony_stacks",
+      "wall": "#a9a59c",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "frame"
     },
     {
       "id": "16e5e08f",
@@ -2545,7 +2746,11 @@
       "height": 19,
       "style": "apartment",
       "crown": "flat",
-      "source": "one of six low-rise blocks; five storeys as given for the West Cluster (propertydigger.com); metres from the floors"
+      "source": "one of six low-rise blocks; five storeys as given for the West Cluster (propertydigger.com); metres from the floors",
+      "look": "balcony_stacks",
+      "wall": "#ebe7dd",
+      "trim": "#8f9296",
+      "glass": "blue"
     },
     {
       "id": "43ffbc12",
@@ -2554,7 +2759,11 @@
       "height": 19,
       "style": "apartment",
       "crown": "flat",
-      "source": "one of six low-rise blocks; five storeys as given for the West Cluster (propertydigger.com); metres from the floors"
+      "source": "one of six low-rise blocks; five storeys as given for the West Cluster (propertydigger.com); metres from the floors",
+      "look": "balcony_stacks",
+      "wall": "#ebe7dd",
+      "trim": "#8f9296",
+      "glass": "blue"
     },
     {
       "id": "215e63f9",
@@ -2563,7 +2772,11 @@
       "height": 19,
       "style": "apartment",
       "crown": "flat",
-      "source": "one of six low-rise blocks; five storeys as given for the West Cluster (propertydigger.com); metres from the floors"
+      "source": "one of six low-rise blocks; five storeys as given for the West Cluster (propertydigger.com); metres from the floors",
+      "look": "balcony_stacks",
+      "wall": "#ebe7dd",
+      "trim": "#8f9296",
+      "glass": "blue"
     },
     {
       "id": "aa28582b",
@@ -2572,7 +2785,11 @@
       "height": 19,
       "style": "apartment",
       "crown": "flat",
-      "source": "five storeys above ground (propertydigger.com); metres from the floors"
+      "source": "five storeys above ground (propertydigger.com); metres from the floors",
+      "look": "balcony_stacks",
+      "wall": "#ebe7dd",
+      "trim": "#8f9296",
+      "glass": "blue"
     },
     {
       "id": "b77c28dd",
@@ -2581,7 +2798,11 @@
       "height": 19,
       "style": "apartment",
       "crown": "flat",
-      "source": "five storeys above ground (propertydigger.com); metres from the floors"
+      "source": "five storeys above ground (propertydigger.com); metres from the floors",
+      "look": "balcony_stacks",
+      "wall": "#ebe7dd",
+      "trim": "#8f9296",
+      "glass": "blue"
     },
     {
       "id": "9c1765b4",
@@ -2590,7 +2811,11 @@
       "height": 19,
       "style": "apartment",
       "crown": "flat",
-      "source": "five storeys above ground (propertydigger.com); metres from the floors"
+      "source": "five storeys above ground (propertydigger.com); metres from the floors",
+      "look": "balcony_stacks",
+      "wall": "#ebe7dd",
+      "trim": "#8f9296",
+      "glass": "blue"
     },
     {
       "id": "49892b51",
@@ -2601,42 +2826,48 @@
     },
     {
       "id": "7e746941",
-      "name": "Marina View Towers podium",
+      "name": "viewBase",
       "height": 16,
-      "source": "the base around the tower that is mapped inside it; height estimated"
+      "source": "the base around the tower that is mapped inside it; height estimated",
+      "remove": true
     },
     {
       "id": "47ad3c9a",
-      "name": "West Avenue Tower podium",
+      "name": "West Avenue Tower",
       "height": 16,
       "source": "the base around the tower that is mapped inside it; height estimated; seen in DubaiStreetsWalker VYmG1wCODN8-3, KrYEC3bdde8-2; cream stone box, 2 rows of square openings with bronze lattice screens, WEST AVENUE and SELECT GROUP signs",
       "look": "panels",
       "wall": "#ecdfc6",
-      "trim": "#8a4b32"
+      "trim": "#8a4b32",
+      "remove": true
     },
     {
       "id": "941d1361",
       "name": "Marina Heights podium",
       "height": 16,
-      "source": "the base around the tower that is mapped inside it; height estimated"
+      "source": "the base around the tower that is mapped inside it; height estimated",
+      "remove": true
     },
     {
       "id": "813cef1f",
-      "name": "Marina Wharf 1 podium",
+      "name": "wharf1Base, Dubai Marina west bank",
       "height": 16,
-      "source": "the base around the tower that is mapped inside it; height estimated"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "316ecc17",
-      "name": "Marina Wharf 2 podium",
+      "name": "wharf2Base, Dubai Marina west bank",
       "height": 16,
-      "source": "the base around the tower that is mapped inside it; height estimated"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "c1a427cb",
-      "name": "The Waves 2 podium",
+      "name": "wavesBase",
       "height": 16,
-      "source": "the base around the tower that is mapped inside it; height estimated"
+      "source": "the base around the tower that is mapped inside it; height estimated",
+      "remove": true
     },
     {
       "id": "6d6b3156",
@@ -2645,13 +2876,15 @@
       "source": "the base around the tower that is mapped inside it; height estimated; seen in DubaiStreetsWalker 6CCJ6x5Ipo4-1; ...MENTS readable; ivory blocks, 3-4 storeys, small square windows, 2 m wall to the street",
       "look": "punched",
       "wall": "#e3e0d6",
-      "crown": "flat"
+      "crown": "flat",
+      "remove": true
     },
     {
       "id": "d8fed582",
-      "name": "Rove Dubai Marina podium",
+      "name": "roveBase",
       "height": 16,
-      "source": "the base around the tower that is mapped inside it; height estimated"
+      "source": "the base around the tower that is mapped inside it; height estimated",
+      "remove": true
     },
     {
       "id": "0e758378",
@@ -2663,11 +2896,12 @@
       "id": "55e8de53",
       "name": "Sheraton Jumeirah Beach Resort podium",
       "height": 9,
-      "source": "the base around the tower that is mapped inside it; height estimated; seen in DubaiStreetsWalker MLL8kkbUSsg-2, AIUjxMHzxNg-1",
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
       "style": "commercial",
       "look": "panels",
       "wall": "#77787a",
-      "crown": "flat"
+      "crown": "flat",
+      "remove": true
     },
     {
       "id": "7ecafc2a",
@@ -2684,7 +2918,8 @@
       "name": "Cavalli Tower",
       "height": 291,
       "style": "glass",
-      "source": "height from web search summaries (291-300 m)"
+      "source": "height from web search summaries (291-300 m)",
+      "remove": true
     },
     {
       "id": "e35bab26",
@@ -2727,7 +2962,8 @@
       "wall": "#e6dccb",
       "glass": "blue",
       "crown": "stepped",
-      "source": "seen in DubaiStreetsWalker MLL8kkbUSsg-2, AIUjxMHzxNg-1"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "b24556c6",
@@ -2738,7 +2974,8 @@
       "trim": "#f2f0ea",
       "glass": "green",
       "crown": "flat",
-      "source": "seen in DubaiStreetsWalker A3eht2EXQZU-1, xCSmruvw9R8-2, K4OiqbsqDVo-2, rDblnVjIcK0-1"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "789207e0",
@@ -2751,7 +2988,8 @@
       "trim": "#6d5a48",
       "glass": "green",
       "crown": "flat",
-      "source": "seen in DubaiStreetsWalker AJhahKownck-2, 4cA6ufjuV28-1, 6VbiOZjhWgs-2"
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts",
+      "remove": true
     },
     {
       "id": "68b3bc5c",
@@ -2900,7 +3138,8 @@
       "wall": "#e4e4e0",
       "glass": "black",
       "crown": "flat",
-      "source": "seen in DubaiStreetsWalker Y-Ij6CtTHSc-3; white curved front, 5-6 storeys, AZURE and a sail mark at the top"
+      "source": "seen in DubaiStreetsWalker Y-Ij6CtTHSc-3; white curved front, 5-6 storeys, AZURE and a sail mark at the top",
+      "remove": true
     },
     {
       "id": "d8116018",
@@ -2909,7 +3148,8 @@
       "wall": "#c9cbc4",
       "glass": "green",
       "crown": "dome",
-      "source": "seen in DubaiStreetsWalker uXXFD2g4iaM-3, 2roX5Fvl1_c-3; matched by place next to the Marina Wharf twins; stepped shoulders and a small pointed glass cap"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "53028cb9",
@@ -2919,16 +3159,18 @@
       "trim": "#4b4e52",
       "glass": "clear",
       "crown": "flat",
-      "source": "seen in DubaiStreetsWalker XBAOazWs2zg-2, ckpVO90wrZE-2, pwPZMCmEz4s-2; stacked cream boxes and dark brown frames with full glass, shops below"
+      "source": "seen in DubaiStreetsWalker XBAOazWs2zg-2, ckpVO90wrZE-2, pwPZMCmEz4s-2; stacked cream boxes and dark brown frames with full glass, shops below",
+      "remove": true
     },
     {
       "id": "e6d41295",
-      "name": "Barcelo Residences Dubai Marina",
+      "name": "Barceló Residences Dubai Marina",
       "look": "balcony_bands",
       "wall": "#e3e4e1",
       "glass": "blue",
       "crown": "flat",
-      "source": "seen in DubaiStreetsWalker 8ntfOdsFoZo-3; red roof sign on the low wing partly readable; the concave front fits; white balcony bands, white frame"
+      "source": "landmarks/marina-west*.ts draws it",
+      "remove": true
     },
     {
       "id": "803a9d9b",
@@ -2936,7 +3178,8 @@
       "style": "mosque",
       "wall": "#eee4cf",
       "crown": "dome",
-      "source": "seen in DubaiStreetsWalker aKIoFGPS_S0-3; only mosque on Marina Walk: ribbed central dome, two slim minarets, arcade of about 12 pointed arches on the water; flooded warm gold at night"
+      "source": "seen in DubaiStreetsWalker aKIoFGPS_S0-3; only mosque on Marina Walk: ribbed central dome, two slim minarets, arcade of about 12 pointed arches on the water; flooded warm gold at night",
+      "remove": true
     },
     {
       "id": "842687e2",
@@ -2945,7 +3188,8 @@
       "look": "curtain",
       "glass": "blue",
       "crown": "flat",
-      "source": "seen in DubaiStreetsWalker Hqfy0N5aWIc-1; LANDMARK readable; flat blue slab with a square hole near the top, base with wavy pale-gold ribs; far more than the 8 floors mapped, over 20 by eye"
+      "source": "seen in DubaiStreetsWalker Hqfy0N5aWIc-1; LANDMARK readable; flat blue slab with a square hole near the top, base with wavy pale-gold ribs; far more than the 8 floors mapped, over 20 by eye",
+      "remove": true
     },
     {
       "id": "65f75247",
@@ -2955,15 +3199,17 @@
       "trim": "#a7b3bb",
       "glass": "black",
       "crown": "flat",
-      "source": "seen in DubaiStreetsWalker 8qUItyisL-o-1, OwI3yqZ1f74-1, MyWJ1tqiEg4-1; black glass, blue light line up one corner, light grey panel base with timber pergola on it"
+      "source": "seen in DubaiStreetsWalker 8qUItyisL-o-1, OwI3yqZ1f74-1, MyWJ1tqiEg4-1; black glass, blue light line up one corner, light grey panel base with timber pergola on it",
+      "remove": true
     },
     {
       "id": "53dd1d25",
-      "name": "Radisson Blu Residence",
+      "name": "Radisson BLU Residence",
       "look": "balcony_bands",
       "wall": "#b9aea2",
       "glass": "blue",
-      "source": "seen in DubaiStreetsWalker KaR90bSEp8U-2, 8FpifiqLjRM-1, 6CCJ6x5Ipo4-2; matched by the shop signs Zaroob and Hascut: two-storey arcade on square stone columns, blue glass balcony fronts"
+      "source": "seen in DubaiStreetsWalker KaR90bSEp8U-2, 8FpifiqLjRM-1, 6CCJ6x5Ipo4-2; matched by the shop signs Zaroob and Hascut: two-storey arcade on square stone columns, blue glass balcony fronts",
+      "remove": true
     },
     {
       "id": "656aa093",
@@ -2971,7 +3217,8 @@
       "look": "balcony_bands",
       "wall": "#cdb693",
       "crown": "flat",
-      "source": "seen in DubaiStreetsWalker lrAgTyCAFBo-1, VYmG1wCODN8-1, 8qUItyisL-o-1; matched by Al Maya at its foot: tan wavy balcony bands"
+      "source": "seen in DubaiStreetsWalker lrAgTyCAFBo-1, VYmG1wCODN8-1, 8qUItyisL-o-1; matched by Al Maya at its foot: tan wavy balcony bands",
+      "remove": true
     },
     {
       "id": "a8506f37",
@@ -2981,7 +3228,8 @@
       "trim": "#4b4e52",
       "glass": "blue",
       "crown": "flat",
-      "source": "seen in DubaiStreetsWalker KMYrPYWXQJ4-2, MyWJ1tqiEg4-2, lrAgTyCAFBo-2; matched by the Karakeeb shop: white and dark grey stripes, rounded balcony corner; about 9 floors"
+      "source": "seen in DubaiStreetsWalker KMYrPYWXQJ4-2, MyWJ1tqiEg4-2, lrAgTyCAFBo-2; matched by the Karakeeb shop: white and dark grey stripes, rounded balcony corner; about 9 floors",
+      "remove": true
     },
     {
       "id": "0cdaf599",
@@ -3003,7 +3251,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "stepped",
-      "source": "seen in DubaiStreetsWalker yc2A0y0Kp7M-1, KE6x57BywbM-2: full-height white piers about 3 m apart with silver-green mirror glass between; photographs on propsearch.ae/dubai/gold-crest-executive, famproperties.com/buildings/goldcrest-executive, bayut.com/buildings/goldcrest-executive"
+      "source": "seen in DubaiStreetsWalker yc2A0y0Kp7M-1, KE6x57BywbM-2: full-height white piers about 3 m apart with silver-green mirror glass between; photographs on propsearch.ae/dubai/gold-crest-executive, famproperties.com/buildings/goldcrest-executive, bayut.com/buildings/goldcrest-executive",
+      "remove": true
     },
     {
       "id": "3e8dffd7",
@@ -3101,7 +3350,8 @@
       "wall": "#e5dac3",
       "trim": "#2f7f6f",
       "crown": "flat",
-      "source": "seen in DubaiStreetsWalker TiMDCgp581E-3: smooth cream wall, horseshoe openings two floors high, three rows of small round arches along the parking floors, narrow teal tile line under the parapet, dark brown letters"
+      "source": "seen in DubaiStreetsWalker TiMDCgp581E-3: smooth cream wall, horseshoe openings two floors high, three rows of small round arches along the parking floors, narrow teal tile line under the parapet, dark brown letters",
+      "remove": true
     },
     {
       "id": "3d3db8c5",

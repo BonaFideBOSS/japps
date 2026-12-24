@@ -22,7 +22,8 @@
       "glass": "blue",
       "crown": "frame",
       "trim": "#8f9296",
-      "source": "alabbargroup.com (Precinct buildings built with The Gate); photographs on propsearch.ae/dubai/the-gate-precinct-3, bayut.com/buildings/gate-precinct-building-3; stone with narrow upright windows on the short sides, glass on the long side, louvred roof edge"
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); photographs on propsearch.ae/dubai/the-gate-precinct-3, bayut.com/buildings/gate-precinct-building-3; stone with narrow upright windows on the short sides, glass on the long side, louvred roof edge",
+      "remove": true
     },
     {
       "id": "1fe0f386",
@@ -33,7 +34,8 @@
       "glass": "blue",
       "crown": "frame",
       "trim": "#8f9296",
-      "source": "alabbargroup.com (Precinct buildings built with The Gate); photographs on bayut.com/buildings/the-gate-precinct-4; stone with narrow upright windows on the short sides, glass on the long side, louvred roof edge"
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); photographs on bayut.com/buildings/the-gate-precinct-4; stone with narrow upright windows on the short sides, glass on the long side, louvred roof edge",
+      "remove": true
     },
     {
       "id": "87482190",
@@ -44,7 +46,8 @@
       "glass": "blue",
       "crown": "frame",
       "trim": "#8f9296",
-      "source": "alabbargroup.com (Precinct buildings built with The Gate); photographs on bayut.com/buildings/the-gate-precinct-5; stone with narrow upright windows on the short sides, glass on the long side, louvred roof edge"
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); photographs on bayut.com/buildings/the-gate-precinct-5; stone with narrow upright windows on the short sides, glass on the long side, louvred roof edge",
+      "remove": true
     },
     {
       "id": "42c4f2c4",
@@ -54,7 +57,8 @@
       "wall": "#bdb7ab",
       "glass": "blue",
       "crown": "flat",
-      "source": "alabbargroup.com (Precinct buildings built with The Gate); same grey stone as The Gate, general knowledge"
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); same grey stone as The Gate, general knowledge",
+      "remove": true
     },
     {
       "id": "718b8a8e",
@@ -64,7 +68,8 @@
       "wall": "#bdb7ab",
       "glass": "blue",
       "crown": "flat",
-      "source": "alabbargroup.com (Precinct buildings built with The Gate); same grey stone as The Gate, general knowledge"
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); same grey stone as The Gate, general knowledge",
+      "remove": true
     },
     {
       "id": "e5af270e",
@@ -75,7 +80,8 @@
       "glass": "blue",
       "crown": "frame",
       "trim": "#4b4e52",
-      "source": "alabbargroup.com (Precinct buildings built with The Gate); photographs on propsearch.ae/dubai/legatum-plaza"
+      "source": "alabbargroup.com (Precinct buildings built with The Gate); photographs on propsearch.ae/dubai/legatum-plaza",
+      "remove": true
     },
     {
       "id": "8b9272c4",
@@ -86,7 +92,8 @@
       "glass": "clear",
       "crown": "frame",
       "trim": "#4b4e52",
-      "source": "photographs on propsearch.ae/dubai/the-gate-village, propsearch.ae/dubai/gate-village-building-1, propsearch.ae/dubai/gate-village-building-7; hopkins.co.uk: ten buildings of four to ten storeys in natural stone on a five-storey podium"
+      "source": "photographs on propsearch.ae/dubai/the-gate-village, propsearch.ae/dubai/gate-village-building-1, propsearch.ae/dubai/gate-village-building-7; hopkins.co.uk: ten buildings of four to ten storeys in natural stone on a five-storey podium",
+      "remove": true
     },
     {
       "id": "b2640440",
@@ -98,7 +105,8 @@
       "wall": "#a7b2b9",
       "glass": "clear",
       "crown": "flat",
-      "source": "Foster + Partners glass office tower of 282 m; appearance from general knowledge of the building"
+      "source": "Foster + Partners glass office tower of 282 m; appearance from general knowledge of the building",
+      "remove": true
     },
     {
       "id": "fad05ffe",
@@ -109,7 +117,8 @@
       "glass": "black",
       "crown": "flat",
       "trim": "#b98a55",
-      "source": "fosterandpartners.com (326 m, light grey concrete fins, sun shades on the south face); photographs on propsearch.ae/dubai/the-index, bayut.com/buildings/index-tower, cushwake.ae/en/guides/towers/index-tower, famproperties.com/buildings/index-tower; tan stone fins and end walls"
+      "source": "fosterandpartners.com (326 m, light grey concrete fins, sun shades on the south face); photographs on propsearch.ae/dubai/the-index, bayut.com/buildings/index-tower, cushwake.ae/en/guides/towers/index-tower, famproperties.com/buildings/index-tower; tan stone fins and end walls",
+      "remove": true
     },
     {
       "id": "6cd5f01f",
@@ -118,7 +127,8 @@
       "style": "commercial",
       "look": "curtain",
       "wall": "#c4c4be",
-      "source": "low shopping podium between Index Tower and its neighbours; the guess of 88 m came from floor numbers in the tower"
+      "source": "low shopping podium between Index Tower and its neighbours; the guess of 88 m came from floor numbers in the tower",
+      "remove": true
     },
     {
       "id": "fb1fc383",
@@ -131,7 +141,8 @@
       "wall": "#48617a",
       "trim": "#f2f0ea",
       "crown": "crescent",
-      "source": "tradearabia.com (180 m roof, oval twin towers, curved glazed facade); photographs on propsearch.ae/dubai/park-towers, bayut.com/buildings/park-towers"
+      "source": "tradearabia.com (180 m roof, oval twin towers, curved glazed facade); photographs on propsearch.ae/dubai/park-towers, bayut.com/buildings/park-towers",
+      "remove": true
     },
     {
       "id": "9958ed88",
@@ -144,7 +155,8 @@
       "crown": "crescent",
       "wall": "#7fa0a3",
       "trim": "#4b4e52",
-      "source": "skyscrapercenter.com (135 m, 29 floors); cushwake.ae (twin towers with a glass bridge on floor 16); photographs on propsearch.ae/dubai/emirates-financial-towers, bayut.com/buildings/emirates-financial-towers, famproperties.com/difc-dubai/the-emirates-financial-towers"
+      "source": "skyscrapercenter.com (135 m, 29 floors); cushwake.ae (twin towers with a glass bridge on floor 16); photographs on propsearch.ae/dubai/emirates-financial-towers, bayut.com/buildings/emirates-financial-towers, famproperties.com/difc-dubai/the-emirates-financial-towers",
+      "remove": true
     },
     {
       "id": "1412f572",
@@ -157,7 +169,8 @@
       "wall": "#9fb0c0",
       "trim": "#a7b3bb",
       "crown": "slope",
-      "source": "Wikipedia (45 floors, 219.9 m); alabbargroup.com (unitised curtain wall); photographs on propsearch.ae/dubai/central-park-office-tower, bayut.com/buildings/central-park-office-tower; height published: https://www.skyscrapercenter.com/company/1809, read 2026-12"
+      "source": "Wikipedia (45 floors, 219.9 m); alabbargroup.com (unitised curtain wall); photographs on propsearch.ae/dubai/central-park-office-tower, bayut.com/buildings/central-park-office-tower; height published: https://www.skyscrapercenter.com/company/1809, read 2026-12",
+      "remove": true
     },
     {
       "id": "180cecf8",
@@ -170,7 +183,8 @@
       "wall": "#9fb0c0",
       "trim": "#a7b3bb",
       "crown": "slope",
-      "source": "Wikipedia (47 floors); alabbargroup.com (unitised curtain wall); height as mapped; photographs on propsearch.ae/dubai/central-park-residential-tower"
+      "source": "Wikipedia (47 floors); alabbargroup.com (unitised curtain wall); height as mapped; photographs on propsearch.ae/dubai/central-park-residential-tower",
+      "remove": true
     },
     {
       "id": "22ea4b94",
@@ -178,7 +192,8 @@
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
-      "source": "appearance from general knowledge of the building"
+      "source": "appearance from general knowledge of the building",
+      "remove": true
     },
     {
       "id": "bf02cf2e",
@@ -189,7 +204,8 @@
       "trim": "#dcd0b4",
       "glass": "silver",
       "crown": "frame",
-      "source": "photographs on propsearch.ae/dubai/burj-daman, famproperties.com/buildings/burj-daman, bayut.com/buildings/burj-daman"
+      "source": "photographs on propsearch.ae/dubai/burj-daman, famproperties.com/buildings/burj-daman, bayut.com/buildings/burj-daman",
+      "remove": true
     },
     {
       "id": "c133a855",
@@ -198,7 +214,8 @@
       "look": "punched",
       "wall": "#d4c5a8",
       "sign": "THE RITZ-CARLTON",
-      "source": "pale stone hotel around a court, appearance from general knowledge of the building"
+      "source": "pale stone hotel around a court, appearance from general knowledge of the building",
+      "remove": true
     },
     {
       "id": "aa2c29cf",
@@ -273,7 +290,8 @@
       "trim": "#6d5a48",
       "glass": "blue",
       "crown": "slope",
-      "source": "skyscrapercenter.com name; zawya.com (homes above nine office floors); photographs on propsearch.ae/dubai/difc-living-and-innovation-two"
+      "source": "skyscrapercenter.com name; zawya.com (homes above nine office floors); photographs on propsearch.ae/dubai/difc-living-and-innovation-two",
+      "remove": true
     },
     {
       "id": "45c0955d",
@@ -284,7 +302,8 @@
       "trim": "#c9c4b8",
       "glass": "blue",
       "crown": "stepped",
-      "source": "name from the businesses inside; photographs on propsearch.ae/dubai/innovation-one"
+      "source": "name from the businesses inside; photographs on propsearch.ae/dubai/innovation-one",
+      "remove": true
     },
     {
       "id": "333143b8",
@@ -297,7 +316,8 @@
       "glass": "blue",
       "crown": "spire",
       "trim": "#f2f0ea",
-      "source": "height and floors as mapped; photographs on propsearch.ae/dubai/millennium-tower"
+      "source": "height and floors as mapped; photographs on propsearch.ae/dubai/millennium-tower",
+      "remove": true
     },
     {
       "id": "7905bf61",
@@ -468,7 +488,8 @@
       "look": "curtain",
       "glass": "blue",
       "sign": "VOCO",
-      "source": "appearance from general knowledge of the building"
+      "source": "appearance from general knowledge of the building",
+      "remove": true
     },
     {
       "id": "1f5a6ed8",
@@ -605,7 +626,9 @@
       "wall": "#b4bdc6",
       "trim": "#a7b3bb",
       "crown": "crescent",
-      "source": "photographs on propsearch.ae/dubai/carlton-downtown-hotel, propsearch.ae/dubai/emirates-grand-hotel, bayut.com/buildings/the-carlton-downtown-hotel"
+      "source": "photographs on propsearch.ae/dubai/carlton-downtown-hotel, propsearch.ae/dubai/emirates-grand-hotel, bayut.com/buildings/the-carlton-downtown-hotel",
+      "height": 210,
+      "floors": 49
     },
     {
       "id": "4eda3040",
@@ -616,7 +639,9 @@
       "wall": "#b4bdc6",
       "trim": "#a7b3bb",
       "crown": "crescent",
-      "source": "photographs on propsearch.ae/dubai/emirates-grand-hotel"
+      "source": "photographs on propsearch.ae/dubai/emirates-grand-hotel",
+      "height": 210,
+      "floors": 49
     },
     {
       "id": "f7154921",
@@ -673,7 +698,8 @@
       "crown": "flat",
       "trim": "#dcd0b4",
       "glass": "black",
-      "source": "thenationalnews.com, khaleejtimes.com (a maze pattern runs up the facade); photographs on propsearch.ae/dubai/the-maze-tower, cushwake.ae/en/guides/towers/maze-tower, bayut.com/buildings/maze-tower; brown granite with a maze of balconies on both faces; photograph commons.wikimedia.org, page id 168259700, 2020-03-06: bronze-brown with pale bars in a maze pattern"
+      "source": "thenationalnews.com, khaleejtimes.com (a maze pattern runs up the facade); photographs on propsearch.ae/dubai/the-maze-tower, cushwake.ae/en/guides/towers/maze-tower, bayut.com/buildings/maze-tower; brown granite with a maze of balconies on both faces; photograph commons.wikimedia.org, page id 168259700, 2020-03-06: bronze-brown with pale bars in a maze pattern",
+      "remove": true
     },
     {
       "id": "63eee066",
@@ -918,19 +944,19 @@
       "id": "6db5b538",
       "name": "Visa Lounge",
       "remove": true,
-      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+      "source": "event stand at the Gate (mapped name), not a building"
     },
     {
       "id": "a67683e6",
       "name": "Network Lounge",
       "remove": true,
-      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+      "source": "event stand at the Gate (mapped name), not a building"
     },
     {
       "id": "324bf114",
       "name": "Network Lounge",
       "remove": true,
-      "source": "by its name a room or tent of the yearly 1 Billion Followers Summit (Emirates Towers, DIFC and Museum of the Future, mediaoffice.ae), drawn inside a building that is already there"
+      "source": "event stand at the Gate (mapped name), not a building"
     },
     {
       "id": "2905800b",

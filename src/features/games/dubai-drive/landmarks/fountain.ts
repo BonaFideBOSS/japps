@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { patch } from "../shaders";
+import { windShader } from "../wind";
 
 /** Kind of the clouds of spray; jets are 0 to 4. */
 const MIST = 5;
@@ -56,12 +57,11 @@ export function dubaiFountain() {
     roughness: 1,
   });
   patch(material, "dubai-fountain", {
-    vertexHead:
-      "uniform float uTime; attribute vec4 aJet; varying vec3 vJet; varying float vTall, vMist;",
+    vertexHead: `uniform float uTime; attribute vec4 aJet; varying vec3 vJet; varying float vTall, vMist;\n${windShader}`,
     vertexMain: /* glsl */ `
-// Five figures follow one another; each kind of ring keeps its own beat.
-float beat = uTime * .32 + aJet.z * 1.7;
-float wave = .5 + .5 * sin(uTime * 1.1 + aJet.w * 12.566 + aJet.z);
+// Without music the figures change slowly; each kind of ring keeps its own beat.
+float beat = uTime * .15 + aJet.z * 1.7;
+float wave = .5 + .5 * sin(uTime * .55 + aJet.w * 12.566 + aJet.z);
 float swell = smoothstep(-.35, .9, sin(beat));
 float tall = aJet.z < .5 ? 34. : aJet.z < 1.5 ? 22. : aJet.z < 2.5 ? 16. : 20.;
 tall *= swell * mix(.45, 1., wave);
@@ -72,8 +72,11 @@ tall = mix(tall, 7. + 9. * swell, vMist);
 vTall = tall;
 float wide = mix(1. + tall * .06, 27., vMist);
 vec3 right = normalize(vec3(viewMatrix[0][0], 0., viewMatrix[2][0]));
-float sway = sin(uTime * .8 + aJet.w * 6.283) * tall * .1 * step(2.5, aJet.z) * (1. - vMist);
+float sway = sin(uTime * .45 + aJet.w * 6.283) * tall * .1 * step(2.5, aJet.z) * (1. - vMist);
 transformed = vec3(aJet.x, .2, aJet.y) + right * (position.x * wide * mix(.3 + position.y * .9, 1., vMist) + sway * position.y * position.y) + vec3(0., position.y * tall, 0.);
+// The higher the water, the further the wind carries it off.
+vec2 off = uWind.xy * gustAt((modelMatrix * vec4(aJet.x, 0., aJet.y, 1.)).xz) * position.y * position.y * tall * mix(.09, .35, vMist);
+transformed.xz += off * mat2(modelMatrix[0].xz, modelMatrix[2].xz);
 vJet = vec3(uv, aJet.w);`,
     vertexNormal: "objectNormal = vec3(0., 1., 0.);",
     fragmentHead: "varying vec3 vJet; varying float vTall, vMist;",

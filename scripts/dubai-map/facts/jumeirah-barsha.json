@@ -1533,7 +1533,8 @@
       "id": "ce9a0749",
       "name": "Kempinski Hotel",
       "sign": "KEMPINSKI",
-      "source": "name on the building; floors as mapped where known"
+      "source": "name on the building; floors as mapped where known",
+      "remove": true
     },
     {
       "id": "3d9981cb",
@@ -1546,19 +1547,22 @@
       "trim": "#dcd0b4",
       "glass": "blue",
       "crown": "flat",
-      "podium": 5
+      "podium": 5,
+      "remove": true
     },
     {
       "id": "ca79f435",
       "name": "DoubleTree by Hilton Hotel and Residences Dubai Al Barsha",
       "sign": "DOUBLETREE BY HILTON",
-      "source": "name on the building; floors as mapped where known"
+      "source": "name on the building; floors as mapped where known",
+      "remove": true
     },
     {
       "id": "4f60d899",
       "name": "Citymax Hotel Al Barsha At The Mall",
       "sign": "CITYMAX",
-      "source": "name on the building; floors as mapped where known"
+      "source": "name on the building; floors as mapped where known",
+      "remove": true
     },
     {
       "id": "a106183b",
@@ -1570,19 +1574,22 @@
       "id": "b171c8ef",
       "name": "Hilton Garden Inn Dubai, Mall Avenue",
       "sign": "HILTON GARDEN INN",
-      "source": "name on the building; floors as mapped where known"
+      "source": "name on the building; floors as mapped where known",
+      "remove": true
     },
     {
       "id": "3a5081e4",
       "name": "Novotel Suites Mall of the Emirates",
       "sign": "NOVOTEL SUITES",
-      "source": "name on the building; floors as mapped where known"
+      "source": "name on the building; floors as mapped where known",
+      "remove": true
     },
     {
       "id": "040aa60e",
       "name": "Ibis Mall of the Emirates",
       "sign": "IBIS",
-      "source": "name on the building; floors as mapped where known"
+      "source": "name on the building; floors as mapped where known",
+      "remove": true
     },
     {
       "id": "c6e78970",
@@ -1594,7 +1601,8 @@
       "id": "5929e467",
       "name": "Millennium Al Barsha",
       "sign": "MILLENNIUM",
-      "source": "name on the building; floors as mapped where known"
+      "source": "name on the building; floors as mapped where known",
+      "remove": true
     },
     {
       "id": "60aa02cf",

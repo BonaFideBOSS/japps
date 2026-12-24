@@ -43,6 +43,27 @@ Ids are those of the packs. Pictures marked as historical in the packs were not 
 | Dubai Design District, 25.18667, 55.30197 | D3-004, 008 to 015, 025 to 031; satellite picture of 13 December 2026            | walls without a photo and most shop positions guessed; towers under construction from the length of their shadows; coloured canopies of D3-002 are gone in pictures of November 2026; Hai d3 kept because it is still mapped, no recent picture found |
 | Uptown Tower, 25.06069, 55.14157          | UPTOWN-001 to 008, 011, 013, 023 to 031, 037, 044; seven cameras solved          | tower within 1 to 2 m, depth of the podium up to 5 m; plaza after the developer's pictures of 2026                                                                                                                                                    |
 
+## Towers, waterfronts and a mall, 24 December 2026
+
+Compared with photo packs of the user (`MARINA-`, `MOE-`), one to several photos of nearly every tower on
+propsearch.ae, KartaView, stills of videos and the list of 931 towers of the CTBUH. "In the game" means
+from the photographer's place; everything else was held against its photo in a plain preview only.
+
+| Place                                | Built                                                                               | Compared in the game                                                                      | Guessed or missing                                                                                                                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dubai Marina, towers on all banks    | every named tower with its podium, the mall, Pier 7, Dubai Harbour                  | MARINA-005, 043, 048, 068, 073, 157, 170, views from the air, by day and night            | W Mina Seyahi and Vanguard invented; Pier 8 and Pelagos after their bare frames; sites under construction judged; backs of many podiums; about 45 small buildings without a picture |
+| Dubai Marina, streets and tram       | six canal bridges, four-way footbridge, tram bed, bays, kerbs                       | MARINA-097, 098, 102, KartaView 1377959153, video q5KjTD2sZR4                             | bridge heights and ramps (7 to 10 %, too steep, the map has no step between street and walk); Al Emreef and Braih bridges copied; depot missing                                     |
+| Dubai Marina, both walks             | quay, railing, paving, squares, pontoons without boats, two mosques                 | MARINA-002, 034, 045, 050, 078, 168, 170, 172, 175, clip 36432566                         | water-bus stations, playgrounds, kiosks, terraces; yacht club only in outline                                                                                                       |
+| JBR, The Beach, Bluewaters           | the six groups with their plazas, The Walk, hotels, footbridge                      | MARINA-006, 013, 016, 025, 127                                                            | 1/JBR after renderings; Amwaj 1 and 2, Shams 3 and some hotels without a close photo; murals of Amwaj missing                                                                       |
+| JLT, 25 cluster decks                | outlines and lake wings after the owner's parking plan                              | ramps of I, Q, R and X, lake front of E, the park from the air                            | podium heights, colours of six clusters, shop places give or take 20 m; skate park and the mound missing; a third of the lake at R to Y dry as in December 2026                     |
+| JLT, towers                          | 46 models of 51 towers, facts for the rest                                          | from the street, the lake and the air                                                     | MBL Royal's height; entrances and unseen sides; Taj, MBL Residence, Amesco, Orra measured on photos, about 5 %                                                                      |
+| DIFC and outer towers                | The Gate, Gate Village and Avenue, 25 towers, two control towers, Noor Energy       | about 20 places by day, three at night                                                    | levels of the promenades; blocks inside Gate Village; 13,000 of 70,000 mirrors                                                                                                      |
+| Business Bay                         | 158 outlines in 31 models, pontoons, water bus stations                             | AG Tower, The Lana, Exchange row, canal                                                   | heights of buildings under construction; footbridges over the canal missing; 27 entries without a photo                                                                             |
+| Mall of the Emirates and its streets | mall, Ski Dubai, Kempinski, Sheraton, basin, bus station of 2026, eleven neighbours | some 25 photos, among them MOE-017, 030, 034, 043, 045, 047, 050, and the user's own view | plant and skylights on the retail roof, reach of the solar roofs, two sides of the Sheraton; Ski Dubai's top measured at 75 to 82 m; nothing of the extension of 2025 is built      |
+
+Another 790 single buildings elsewhere got looks, storeys or heights from photos; Sobha One and two others that the
+map lacks were measured in the shadows of the satellite picture of 13 December 2026 (place about 8 m, height about 10 m).
+
 ## Measured, 23 December 2026
 
 Every number compares the finished map files of this day with a source that was not used to make
@@ -67,7 +88,7 @@ survey to compare with; the RTA design manual could not be read.
 ### Buildings
 
 - About 375,000 stand in the map. 3,431 have a mapped height, 23,164 a mapped number of floors;
-  the rest is estimated. About 5,100 have looks, floors or heights from research.
+  the rest is estimated. About 6,600 have looks, floors or heights from research.
 - Over 60 m: median error 0.0, mean 3.1 m against 179 heights of the CTBUH. That shows they
   were copied well, as part of them comes from there. 15 to 60 m: median 9.8 m against 12
   published heights, eleven of them too low here.
@@ -95,7 +116,7 @@ survey to compare with; the RTA design manual could not be read.
 
 ### Never looked at in a picture
 
-- All but about 5,100 of the buildings, nearly every villa street and almost all car parks.
+- All but about 6,600 of the buildings, nearly every villa street and almost all car parks.
 - 199 pictures of the supplied lists could not be loaded (refused by the server). No picture was found
   of Jumeirah Lakes Towers clusters N to Y at street level, nor of the ramps between Jebel
   Ali and DMCC.
@@ -158,7 +179,7 @@ each beach or slope looks, has not been compared with pictures of that place.
 
 ## Next
 
-1. JLT clusters N to Y, both car-park entries of each cluster.
+1. Lake sides and lower storeys of the JLT clusters, footbridges over the canal in Business Bay.
 2. Jumeirah Road, Al Wasl Road and Madinat at street level.
 3. DIFC inner streets and Business Bay streets.
 4. P2 districts, one street scene each, starting with Mirdif and JVC.

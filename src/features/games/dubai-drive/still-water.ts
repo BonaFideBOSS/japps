@@ -31,8 +31,8 @@ export const INLAND: readonly (readonly number[])[] = [
 
 const number = (v: number) => (Number.isInteger(v) ? `${v}.` : `${v}`);
 
-export const stillWater = /* glsl */ `
-uniform sampler2D uMirror; uniform mat4 uMirrorView; uniform float uMirrorOn;
+/** Worked out per corner of the ground: it changes over a hundred metres. */
+export const inland = /* glsl */ `
 const vec4 INLAND[${INLAND.length}] = vec4[${INLAND.length}](${INLAND.map(
   (s) => `vec4(${s.slice(0, 4).map(number).join()})`,
 ).join()});
@@ -51,6 +51,10 @@ vec2 inland(vec2 p) {
   }
   return vec2(still, lake);
 }
+`;
+
+export const stillWater = /* glsl */ `
+uniform sampler2D uMirror; uniform mat4 uMirrorView; uniform float uMirrorOn;
 /** The towers in the water; the waves of normal n pull the picture about. */
 vec4 towers(vec3 P, vec3 V, vec3 n) {
   vec4 q = uMirrorView * vec4(P, 1.);

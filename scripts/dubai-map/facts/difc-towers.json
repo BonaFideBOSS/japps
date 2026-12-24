@@ -1,0 +1,153 @@
+{
+  "area": "difc-towers",
+  "buildings": [
+    {
+      "id": "e13698d0",
+      "name": "The A-Tower",
+      "floors": 62,
+      "height": 231,
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "teal",
+      "wall": "#d5dcdc",
+      "trim": "#f2f0ea",
+      "crown": "spire",
+      "source": "CTBUH list (roof 231.3 m, masts to 334 m); picture on propsearch.ae/dubai/the-a-tower is a design drawing"
+    },
+    {
+      "id": "25db6163",
+      "name": "Saeed Tower 1",
+      "height": 150,
+      "floors": 34,
+      "source": "CTBUH list (150 m, 34 floors)"
+    },
+    {
+      "id": "e90b0909",
+      "name": "Al Wasl Tower",
+      "height": 79.5,
+      "floors": 22,
+      "source": "CTBUH list (79.5 m, 22 floors)"
+    },
+    {
+      "id": "b2c53639",
+      "remove": true
+    },
+    {
+      "id": "27858d44",
+      "remove": true
+    },
+    {
+      "id": "e066d4f1",
+      "remove": true
+    },
+    {
+      "id": "7074e2cf",
+      "remove": true
+    },
+    {
+      "id": "fafc2f74",
+      "remove": true
+    },
+    {
+      "id": "40b9c729",
+      "remove": true
+    },
+    {
+      "id": "44fc1b91",
+      "remove": true
+    },
+    {
+      "id": "85d416b9",
+      "remove": true
+    },
+    {
+      "id": "9817cb2d",
+      "remove": true
+    },
+    {
+      "id": "0b3f26ef",
+      "remove": true
+    },
+    {
+      "id": "89902297",
+      "remove": true
+    },
+    {
+      "id": "c69bc4f7",
+      "name": "Tesla ",
+      "remove": true,
+      "source": "event stand at the Gate (mapped name), not a building"
+    },
+    {
+      "id": "62a364ec",
+      "name": "Tesla ",
+      "remove": true,
+      "source": "event stand at the Gate (mapped name), not a building"
+    },
+    {
+      "id": "662d84e5",
+      "height": 5,
+      "floors": 1,
+      "look": "plain",
+      "source": "cross of 20 m over the car park ramps beside the Ritz-Carlton, a pavilion; height is a guess"
+    },
+    {
+      "id": "tdi-voco",
+      "name": "Voco Dubai (Nassima Royal Hotel)",
+      "add": true,
+      "lat": 25.223491,
+      "lon": 55.282268,
+      "width": 60.1,
+      "depth": 20.7,
+      "angle": 122.3,
+      "height": 224.7,
+      "floors": 60,
+      "crown": "spire",
+      "sign": "VOCO",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "wall": "#c9ced1",
+      "trim": "#f2f0ea",
+      "source": "mapped part of outline 89d629ea; height CTBUH list; looks from general knowledge"
+    },
+    {
+      "id": "tdi-nassima",
+      "name": "Nassima Tower",
+      "add": true,
+      "lat": 25.223706,
+      "lon": 55.282429,
+      "width": 60.1,
+      "depth": 20.7,
+      "angle": 122.3,
+      "height": 204,
+      "floors": 49,
+      "crown": "flat",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "wall": "#c9ced1",
+      "trim": "#f2f0ea",
+      "source": "mapped part of outline 89d629ea; height CTBUH list; looks from general knowledge"
+    },
+    {
+      "id": "tdi-voco-podium",
+      "name": "Podium of Voco and Nassima Tower",
+      "add": true,
+      "lat": 25.223591,
+      "lon": 55.282351,
+      "width": 64.6,
+      "depth": 56.6,
+      "angle": 122.3,
+      "height": 15,
+      "floors": 3,
+      "crown": "flat",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "wall": "#c9ced1",
+      "trim": "#f2f0ea",
+      "source": "mapped outline 89d629ea, podium of two storeys, 15 m"
+    }
+  ]
+}

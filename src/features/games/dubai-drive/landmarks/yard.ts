@@ -1,6 +1,7 @@
 // All hand-made models by number, whether they are built in the worker or, when
 // that does not work, on the page. Both count them in the same order.
 import type * as THREE from "three";
+import { stage } from "../layers";
 import type { MetroMap } from "../metro/data";
 import { buildMetro } from "../metro/index";
 import { buildLandmarks } from "./index";
@@ -59,21 +60,23 @@ export class Yard {
       }));
   }
 
-  build(id: number): THREE.Group {
+  /**
+   * Fills the group of a model: with all of it, or `early` with no more than
+   * what always shows, see `stage` in layers.ts.
+   */
+  build(id: number, early = false): THREE.Group {
     const group = this.groups[id];
-    group.userData.raise();
+    stage.early = early;
+    try {
+      group.userData.raise();
+    } finally {
+      stage.early = false;
+    }
     return group;
   }
 
-  /** Whether a model leaves memory again once the viewer is far away. */
-  passing(id: number): boolean {
-    return this.groups[id].userData.drop !== undefined;
-  }
-
-  /** Lets go of a model that has been handed over. */
+  /** Lets go of a model that has been handed over; it can be built again. */
   clear(id: number) {
-    const group = this.groups[id];
-    if (this.passing(id)) group.userData.drop();
-    else group.clear();
+    this.groups[id].clear();
   }
 }

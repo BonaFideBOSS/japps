@@ -1,5 +1,7 @@
 // A hand-made model on its way from the worker that built it to the page: plain
 // numbers and names, of which the large arrays change hands without a copy.
+// Every parcel is complete, so it does not matter which worker packed it.
+import type { PackedPicture } from "../compress";
 import type { CloseUp } from "./close-up";
 
 export type Numbers =
@@ -10,9 +12,12 @@ export type Numbers =
   | Int8Array<ArrayBuffer>
   | Int16Array<ArrayBuffer>;
 
+/** Models come in two steps, see `stage` in layers.ts. */
+export type Step = "early" | "late";
+
 /**
- * Things that several models share travel once and are known by their number
- * from then on. A name stands for something the page has of its own.
+ * A place in one of the lists of the parcel. A name stands for something the
+ * page has of its own.
  */
 export type Ref = number | string;
 
@@ -24,7 +29,6 @@ export interface Column {
   each: boolean;
 }
 export interface Shape {
-  id: number;
   /** Places in `Parcel.columns`, by the name of the attribute. */
   attributes: Record<string, number>;
   index: number | null;
@@ -32,16 +36,21 @@ export interface Shape {
   copies: number | null;
   /** Middle and radius. */
   sphere: number[];
+  /** What the numbers in `aPick` stand for, see finishes.ts. */
+  surfaces: Uint32Array<ArrayBuffer> | null;
 }
 export interface PictureData {
-  id: number;
+  /** The same for the same picture, whichever worker drew it. */
+  key: string;
   width: number;
   height: number;
-  pixels: Uint8Array<ArrayBuffer>;
+  /** Large opaque ones are packed on the way, see compress.ts. */
+  pixels: Uint8Array<ArrayBuffer> | PackedPicture;
   settings: Record<string, string | number | boolean>;
 }
 export interface Paint {
-  id: number;
+  /** The same for the same material, whichever worker made it. */
+  key: string;
   type: "MeshStandardMaterial" | "MeshBasicMaterial";
   /** Only what differs from a new material. */
   plain: Record<string, unknown>;
@@ -73,14 +82,29 @@ export interface Thing {
   /** Material for the shadow maps. */
   shadow?: Ref;
   copies?: { place: Column; color: Column | null; sphere: number[] };
-  closeUp?: { id: number; plan: CloseUp };
+  /** Number of the sharper picture among those of this parcel. */
+  closeUp?: { nth: number; plan: CloseUp };
 }
+
+/** Part of a model that is drawn together with its neighbours, see quarter.ts. */
+export interface Block {
+  shape: number;
+  /** One of `JOINED`. */
+  paint: string;
+  /** Matrix in the coordinates of the model. */
+  at: number[];
+  /** Metres up to which it shows, 0 for always; see `fading`. */
+  reach: number;
+}
+/** Names of the materials whose meshes are drawn together. */
+export const JOINED = ["coat", "walk"];
 
 export interface Parcel {
   /** Turn of the whole model, and its height if it was surveyed. */
   turn: number[];
   y: number;
   things: Thing[];
+  blocks: Block[];
   columns: Column[];
   shapes: Shape[];
   paints: Paint[];

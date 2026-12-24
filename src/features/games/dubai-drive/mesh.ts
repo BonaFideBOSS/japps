@@ -3,6 +3,8 @@ import { deckHeight, decksNear } from "./decks";
 import { heightAt, STEP, TILE } from "./grid";
 import { reliefAt } from "./relief";
 
+export { hash } from "./hash";
+
 export interface MeshData {
   position: Float32Array;
   index: Uint32Array;
@@ -228,12 +230,6 @@ export function inside(p: ArrayLike<number>, n: number, x: number, z: number) {
       hit = !hit;
   }
   return hit;
-}
-
-/** Repeatable pseudo-random number in [0, 1). */
-export function hash(x: number, z: number) {
-  const s = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453;
-  return s - Math.floor(s);
 }
 
 export const CANOPY = 6;

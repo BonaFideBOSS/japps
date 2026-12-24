@@ -1,10 +1,9 @@
 // Solar roofs over the parking rows of the raised decks of Jumeirah Lakes
 // Towers, and the locks and bollards that stand between the cars. Everything is
 // drawn in the deck's own axes with y = 0 on its surface.
-import { type Deck, hallAt, onDeck } from "../decks";
+import { type Deck, hasLanes, onDeck, rampAt } from "../decks";
 import { type Bay, deckBays } from "../parking";
 import { type Model, metal, oval, paint, panels, type Vec } from "./coat";
-import { GAP } from "./deck-paint";
 import type { Point } from "./kit";
 
 const STEEL = paint("#5f6965", 0.05);
@@ -13,6 +12,7 @@ const RIM = metal("#c6c9c8");
 const RAIL = metal("#aeb0ac");
 const CELLS = panels("#11151f", 1.13, 2.2);
 const BACK = paint("#e6dfd1", 0.05);
+const SHEETS = paint("#eceae4", 0.05);
 const PAD = paint("#b6b0a4");
 const DARK = paint("#2c2c2b");
 const YELLOW = paint("#e8b51c", 0.1);
@@ -56,30 +56,25 @@ const spot = (turn: number, along: number, across: number): Point => [
   along * Math.cos(turn) - across * Math.sin(turn),
 ];
 
-/** Lamps and signs that jlt-decks.ts plants among the spaces. */
+/** Tall lamps between the ends of the double rows, planted by jlt-decks.ts. */
 export function poles(deck: Deck): Point[] {
+  if (!hasLanes(deck))
+    return [40, 74, 108].flatMap((z): Point[] => [
+      [-62.4, z],
+      ...(z < 60 ? [[62.4, z] as Point] : []),
+    ]);
   return [-1, 1].flatMap((s): Point[] => {
-    const half = hallAt(deck, s);
+    const aisle = deck.aisles[s < 0 ? 0 : 1];
     return [
-      [s * (half + 26), GAP],
-      [s * (half + 42), GAP],
-      [s * (half + 10.6), GAP],
-      [s * (deck.ring + 12.1), 24.5],
-      [s * (half + 7), 28.9],
-      [s * (half + 7), 32.6],
+      [s * (aisle + 4.5), 34.75],
+      [s * (aisle + 4.5), 52.9],
     ];
   });
 }
 
-/** Spaces with a roof: not those by the lake, nor the ones next to a tower. */
-const shaded = (deck: Deck) =>
-  deckBays(deck)
-    .slice(0, deck.bays.length / 3)
-    .filter(({ x, z, turn }) => {
-      const inward = Math.sin(turn) * Math.sign(x) < -0.7;
-      const beside = inward && Math.abs(x) < hallAt(deck, x) + 11;
-      return z > (beside ? 46 : 30);
-    });
+/** Spaces with a roof, of one kind: solar panels or plain white sheets. */
+const shaded = (deck: Deck, kind: number) =>
+  deckBays(deck).filter((_, i) => deck.roofed[i] === kind);
 
 function rows(bays: Bay[]) {
   const lines = new Map<string, { row: Row; at: number[] }>();
@@ -165,8 +160,8 @@ const ground = ({ x, z, turn, width, length }: Bay, d = 0): Point[] =>
     d,
   );
 
-/** Every roof of a deck and where its posts stand. */
-export function roofs(deck: Deck): Canopy[] {
+/** Every roof of one kind on a deck and where its posts stand. */
+export function roofs(deck: Deck, kind = 1): Canopy[] {
   const done: Canopy[] = [];
   const all = deckBays(deck);
   const stand = poles(deck);
@@ -175,7 +170,12 @@ export function roofs(deck: Deck): Canopy[] {
   );
   // The ramp and its walls.
   towers.push(
-    around(-deck.half[0] - 0.2, 27, deck.half[1] + 0.2, deck.foot + 9),
+    around(
+      -deck.half[0] - 0.2,
+      rampAt(deck) - 1,
+      deck.half[1] + 0.2,
+      deck.foot + 9,
+    ),
   );
 
   const free = (roof: Canopy) => {
@@ -267,7 +267,7 @@ export function roofs(deck: Deck): Canopy[] {
     return true;
   };
 
-  const list = rows(shaded(deck)).sort(
+  const list = rows(shaded(deck, kind)).sort(
     (a, b) => b.to - b.from - (a.to - a.from),
   );
   const used = new Set<Row>();
@@ -342,7 +342,11 @@ export function roofs(deck: Deck): Canopy[] {
   return done;
 }
 
-function roof(m: Model, { x, z, turn, half, high, low, posts }: Canopy) {
+function roof(
+  m: Model,
+  { x, z, turn, half, high, low, posts }: Canopy,
+  solar: boolean,
+) {
   const wide = high + low;
   // Shorter roofs over a single row climb less.
   const climb = Math.min(HIGH - LOW, wide * 0.13);
@@ -366,7 +370,7 @@ function roof(m: Model, { x, z, turn, half, high, low, posts }: Canopy) {
         finish,
         [half * 2, wide],
       );
-    face(0.05, CELLS);
+    face(0.05, solar ? CELLS : SHEETS);
     m.sheet(
       1,
       1,
@@ -444,6 +448,10 @@ function roof(m: Model, { x, z, turn, half, high, low, posts }: Canopy) {
     const beams = Math.max(Math.round(wide / 1.15), 4);
     for (let i = 0; i < beams; i++)
       along(-high + 0.25 + ((wide - 0.5) * i) / (beams - 1), 0.02, 0.07, 0.14);
+    if (!solar) {
+      m.fine = was;
+      return;
+    }
     along(-high * 0.55, 0.17, 0.2, 0.06, TRAY);
     // Seams between the panels: rails below, a pale line above.
     const n = Math.max(Math.round((half * 2) / 1.13), 1);
@@ -499,9 +507,10 @@ function roof(m: Model, { x, z, turn, half, high, low, posts }: Canopy) {
   });
 }
 
-/** Solar roofs over the rows of parking spaces. */
+/** Roofs over the rows of parking spaces that have one. */
 export function canopies(m: Model, deck: Deck) {
-  for (const r of roofs(deck)) roof(m, r);
+  for (const r of roofs(deck)) roof(m, r, true);
+  for (const r of roofs(deck, 2)) roof(m, r, false);
 }
 
 /** Folding lock in a space: a hoop on a round foot, up or lying down. */
@@ -574,15 +583,15 @@ export function bayFurniture(m: Model, deck: Deck) {
       2 ** 32;
     if (h < 0.25) lock(m, bay, h < 0.15 ? 0 : h < 0.18 ? 1 : 2);
   });
-  for (const s of [-1, 1]) {
-    const x = s * (hallAt(deck, s) + 7);
-    for (const [a, z] of [
-      [-0.75, 28.5],
-      [0.75, 28.4],
-      [-0.55, 29.7],
-      [0, 33.1],
-    ])
-      if (onDeck(deck, x + s * a, z)) post(m, x + s * a, z);
-  }
+  if (hasLanes(deck))
+    for (const s of [-1, 1]) {
+      const x = s * (deck.aisles[s < 0 ? 0 : 1] - 4.4);
+      for (const [a, z] of [
+        [-0.5, 36.1],
+        [-1.9, 36],
+        [-3.2, 35.8],
+      ])
+        if (onDeck(deck, x + s * a, z)) post(m, x + s * a, z);
+    }
   m.fine = was;
 }

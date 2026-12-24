@@ -1,340 +1,416 @@
-// Puts up the hand-made models of the city, the nearest first. A worker builds
-// them; the page only stands the finished parts in their places. Where there is
-// no worker, or a model cannot travel, the page builds it as well.
+// Decides which hand-made models stand and who builds them. What is large, near
+// and in view comes first; what is far away, or no longer fits into memory, goes
+// again. Workers do the building, and only without them the page has to; what
+// becomes of the finished parts is told in town.ts.
 import * as THREE from "three";
-import { casts, extent, refade } from "../layers";
-import { fromBitmap, packed } from "../pictures";
-import { type CloseUp, closeUpOf, plainTexture, watch } from "./close-up";
-import type { Parcel } from "./parcel";
-import { Shelf } from "./unpack";
-import type { Answer, Order } from "./worker";
-import type { Place, Site, Yard } from "./yard";
+import type { Packing } from "../compress";
+import { shownTo, thrift } from "../layers";
+import type { Body } from "./bodies";
+import type { Answer, Order } from "./crew";
+import type { Parcel, Step } from "./parcel";
+import type { Place, Site } from "./yard";
 
-interface Mark {
+/** One step of a model: what always shows, or its close-up parts. */
+export interface Part {
+  mark: Mark;
+  step: Step;
+  /** "here" is on the page but not yet in the picture; "lost" never will be. */
+  state: "away" | "asked" | "here" | "up" | "lost";
+  /** Memory it takes, a guess until it has been built once. */
+  bytes: number;
+  /** Rank among all parts, 0 if nobody needs it now. */
+  worth: number;
+  /** There is room for it. */
+  wanted: boolean;
+}
+export interface Mark {
+  id: number;
+  /** Empty until something stands. */
   group: THREE.Group;
   place: Place;
-  state: "waiting" | "asked" | "standing";
-  /** Leaves memory again once the viewer is far away. */
-  passing: boolean;
+  /** What is known of the model before it is built, see bodies.ts. */
+  body: Body;
+  early: Part;
+  late: Part;
 }
 
-/** Models asked for ahead of time, so that the worker never waits for a frame. */
-const AHEAD = 3;
-/** Finished ones that may wait for a quiet frame before it takes a rest. */
-const PILE = 12;
+/** What the viewer sees, and how much may be kept in memory. */
+export interface View {
+  eye: THREE.Vector3;
+  /** Whether a ball can be in the picture. */
+  sees: (centre: THREE.Vector3, radius: number) => boolean;
+  /** Bytes that models may take, and that they do take. */
+  limit: number;
+  taken: number;
+}
 
 interface Wishes {
   site: Site;
   /** Share of all leaves the plants of this world have, see foliage.ts. */
   leaves: number;
+  /** The format this device packs pictures in. */
+  packing: Packing;
   /** Materials and shapes of the page that models are made with. */
   stock: Record<string, THREE.BufferGeometry | THREE.Material> & {
     structure: THREE.Material;
   };
+  /** Workers to be hired at most. */
+  crew: number;
   /** New places, still empty. */
-  onGroups: (groups: THREE.Group[]) => void;
+  onMarks: (marks: Mark[]) => void;
   onLost: () => void;
 }
 
+/** Orders that wait at each worker, so that it need not wait for a frame. */
+const AHEAD = 2;
+/** Finished parts that may wait for a quiet frame before the work rests. */
+const PILE = 24;
+/** Seconds after which workers with nothing to do are sent home. */
+const REST = 25;
+
+/** Somebody who builds: a worker, or the page itself. */
+class Hand {
+  /** Orders that were not answered yet. */
+  readonly orders = new Set<Order>();
+  post: (order: Order) => void = () => {};
+  stop: () => void = () => {};
+}
+
 export class Raiser {
-  /** Every model of the city, empty until its turn has come. */
-  readonly groups: THREE.Group[] = [];
-  private marks: Mark[] = [];
+  readonly marks: Mark[] = [];
   private wishes: Wishes;
-  private shelf: Shelf;
-  private worker: Worker | null = null;
-  private yard: Yard | null = null;
-  private arrived: (Answer & { type: "built" })[] = [];
-  /** Models that only the page can build. */
-  private stuck: number[] = [];
+  private hands: Hand[] = [];
+  /** The page itself, for what no worker can build. */
+  private home: Hand | null = null;
+  private arrived: { part: Part; parcel: Parcel }[] = [];
+  /** Parts that are needed but not there, the most important first. */
+  private queue: Part[] = [];
   private jobs = new Map<number, (image: ImageBitmap | null) => void>();
   private job = 0;
-  /** There is no worker, or not any more. */
+  /** No worker can work here. */
   private alone = false;
   /** All places are known. */
-  private complete = false;
+  complete = false;
   private closed = false;
+  private idle = 0;
 
   constructor(wishes: Wishes) {
     this.wishes = wishes;
-    this.shelf = new Shelf(wishes.stock, this.closeUp);
   }
 
   start() {
+    this.hire(this.wishes.crew);
+  }
+
+  // ----- who builds -----
+
+  /** Sees to it that so many are at work. */
+  private hire(count: number) {
     if (typeof Worker === "undefined" || typeof OffscreenCanvas === "undefined")
       return this.giveUp("no workers here");
-    try {
-      this.worker = new Worker(new URL("./worker.ts", import.meta.url), {
-        type: "module",
-      });
-      this.worker.onmessage = this.hear;
-      this.worker.onerror = () => this.giveUp("it could not start");
-      this.worker.onmessageerror = () => this.giveUp("it was not understood");
-      const { site, leaves } = this.wishes;
-      this.order({ type: "open", site, leaves });
-    } catch (error) {
-      this.giveUp(String(error));
-    }
+    while (!this.alone && this.hands.length < count)
+      try {
+        const worker = new Worker(new URL("./worker.ts", import.meta.url), {
+          type: "module",
+        });
+        const hand = new Hand();
+        hand.post = (order) => worker.postMessage(order);
+        hand.stop = () => worker.terminate();
+        worker.onmessage = ({ data }: MessageEvent<Answer>) =>
+          this.hear(hand, data);
+        worker.onerror = () => this.giveUp("a worker could not start");
+        worker.onmessageerror = () => this.giveUp("it was not understood");
+        this.hands.push(hand);
+        this.open(hand);
+      } catch (error) {
+        this.giveUp(String(error));
+      }
   }
 
-  private order(order: Order) {
-    this.worker?.postMessage(order);
+  private open(hand: Hand) {
+    const { site, leaves, packing } = this.wishes;
+    hand.post({ type: "open", site, packing, leaves } as Order);
   }
 
-  private hear = ({ data }: MessageEvent<Answer>) => {
-    if (data.type === "places") {
-      this.expect(data.places, data.from);
-      this.complete ||= data.last;
-    } else if (data.type === "built") this.arrived.push(data);
-    else if (data.type === "broken") this.keep(data.id, data.reason);
-    else if (data.type === "drawn") {
-      this.jobs.get(data.job)?.(data.image);
-      this.jobs.delete(data.job);
-    } else if (data.type === "lost") {
-      this.complete = true;
-      this.wishes.onLost();
-    } else this.giveUp(data.reason);
-  };
-
-  /** Whatever the worker still owed is built here from now on. */
+  /** Whatever the workers still owed is built here from now on. */
   private giveUp(reason: string) {
-    if (this.alone) return;
+    if (this.alone || this.closed) return;
     this.alone = true;
     console.warn(`Landmarks are built on the page: ${reason}`);
-    this.worker?.terminate();
-    this.worker = null;
-    for (const done of this.jobs.values()) done(null);
-    this.jobs.clear();
-    const here = new Set(this.arrived.map(({ id }) => id));
-    this.marks.forEach((mark, id) => {
-      if (mark.state === "asked" && !here.has(id)) mark.state = "waiting";
-    });
-    this.count();
-    void this.openYard();
+    const orders = this.hands.flatMap((hand) => [...hand.orders]);
+    for (const hand of this.hands) hand.stop();
+    this.hands = [this.atHome()];
+    for (const order of orders) this.order(this.hands[0], order);
   }
 
-  private keep(id: number, reason: string) {
-    console.warn(`${this.name(id)} is built on the page: ${reason}`);
-    this.stuck.push(id);
-    void this.openYard();
-  }
-
-  private name = (id: number) => this.marks[id].place.name || `Landmark ${id}`;
-
-  private opening = false;
-  /** Fetches the code of all models, which the page does without otherwise. */
-  private async openYard() {
-    if (this.opening) return;
-    this.opening = true;
-    const again = async <T>(work: () => Promise<T>) => {
-      for (let tries = 3; ; tries--)
-        try {
-          return await work();
-        } catch (error) {
-          if (tries <= 1 || this.closed) throw error;
-          await new Promise((done) => setTimeout(done, 4000));
-        }
+  private atHome() {
+    if (this.home) return this.home;
+    const hand = new Hand();
+    this.home = hand;
+    const waiting: Order[] = [];
+    hand.post = (order) => waiting.push(order);
+    this.open(hand);
+    // The code of all models, which the page does without otherwise.
+    const fetch = async (tries: number): Promise<typeof import("./crew")> => {
+      try {
+        return await import("./crew");
+      } catch (error) {
+        if (tries <= 1 || this.closed) throw error;
+        await new Promise((done) => setTimeout(done, 4000));
+        return fetch(tries - 1);
+      }
     };
-    try {
-      const { site, stock } = this.wishes;
-      const { Yard } = await again(() => import("./yard"));
-      if (this.closed) return;
-      const yard = new Yard(site, stock.structure);
-      this.yard = yard;
-      this.count();
-      await again(() => yard.addMetro(site.base));
-      this.count();
-    } catch {
-      if (!this.closed) this.abandon();
+    fetch(3).then(
+      ({ Crew }) => {
+        if (this.closed) return;
+        const crew = new Crew(this.wishes.stock, (answer) =>
+          this.hear(hand, answer),
+        );
+        hand.post = (order) => crew.hear(order);
+        waiting.forEach(hand.post);
+      },
+      () => {
+        if (this.closed) return;
+        for (const order of hand.orders)
+          if (order.type === "build") this.part(order).state = "lost";
+        this.complete = true;
+        this.wishes.onLost();
+      },
+    );
+    return hand;
+  }
+
+  private order(hand: Hand, order: Order) {
+    hand.orders.add(order);
+    hand.post(order);
+  }
+
+  private part = ({ id, step }: { id: number; step: Step }) =>
+    this.marks[id][step];
+
+  private hear(hand: Hand, answer: Answer) {
+    if (this.closed) return;
+    if (answer.type === "places") {
+      this.expect(answer.places, answer.from);
+      this.complete ||= answer.last;
+    } else if (answer.type === "lost") {
+      this.complete = true;
+      this.wishes.onLost();
+    } else if (answer.type === "unable") this.giveUp(answer.reason);
+    else {
+      const [done] = hand.orders;
+      hand.orders.delete(done);
+      if (answer.type === "drawn") {
+        this.jobs.get(answer.job)?.(answer.image);
+        this.jobs.delete(answer.job);
+      } else if (answer.type === "built")
+        this.arrived.push({ part: this.part(answer), parcel: answer.parcel });
+      else this.fail(this.part(answer), answer.reason, hand === this.home);
+      // Not only with the next frame, which may take its time while loading.
+      this.ask();
     }
   }
 
-  /** Without a worker the page finds out by itself what there is to build. */
-  private count() {
-    if (this.closed || !this.alone || !this.yard) return;
-    this.expect(this.yard.places(), 0);
-    this.complete = this.yard.complete;
-  }
-
-  /** The page could not load what it needs either, so these stay away. */
-  private abandon() {
-    const size = this.yard?.size ?? 0;
-    this.marks.forEach((mark, id) => {
-      if (id >= size && (this.alone || this.stuck.includes(id)))
-        mark.state = "standing";
-    });
-    this.stuck = this.stuck.filter((id) => id < size);
-    this.complete ||= this.alone;
-    this.wishes.onLost();
+  /** Lets the page try what a worker could not; one failure stops nothing. */
+  fail(part: Part, reason: string, atHome = false) {
+    const { mark, step } = part;
+    const name = mark.place.name || `Landmark ${mark.id}`;
+    if (atHome) {
+      console.error(`${name} could not be built: ${reason}`);
+      part.state = "lost";
+      return;
+    }
+    console.warn(`${name} is built on the page: ${reason}`);
+    part.state = "asked";
+    this.order(this.atHome(), { type: "build", id: mark.id, step });
   }
 
   private expect(places: Place[], from: number) {
-    const groups: THREE.Group[] = [];
-    // Some may be known already, from a worker that has failed since.
-    for (const place of places.slice(this.marks.length - from)) {
+    // Every worker tells the same; only what is new counts.
+    const fresh = places.slice(Math.max(this.marks.length - from, 0));
+    const marks = fresh.map((place, k) => {
       const group = new THREE.Group();
       group.name = place.name;
       group.position.set(...place.at);
-      this.marks.push({ group, place, state: "waiting", passing: false });
-      groups.push(group);
-    }
-    this.groups.push(...groups);
-    this.wishes.onGroups(groups);
-  }
-
-  /** The nearest model that is waited for, or -1; `size` are counted. */
-  private nearest(x: number, z: number, size = this.marks.length) {
-    let next = -1;
-    let least = Number.POSITIVE_INFINITY;
-    this.marks.forEach(({ state, place: { at, within } }, id) => {
-      if (state !== "waiting" || id >= size) return;
-      const d = (at[0] - x) ** 2 + (at[2] - z) ** 2;
-      if (d < least && d < within ** 2) [next, least] = [id, d];
-    });
-    return next;
-  }
-
-  /** Models that stand on the ground, wherever that turns out to be. */
-  get unplaced() {
-    return this.marks
-      .filter(({ place }) => !place.placed)
-      .map(({ group, place: { lift } }) => ({ group, lift }));
-  }
-
-  /** Keeps the worker busy with what is near. */
-  ask(x: number, z: number) {
-    const { length } = this.arrived;
-    if (!this.worker || length >= PILE) return;
-    let asked = -length - this.stuck.length;
-    for (const { state } of this.marks) if (state === "asked") asked++;
-    for (; asked < AHEAD; asked++) {
-      const id = this.nearest(x, z);
-      if (id < 0) return;
-      this.marks[id].state = "asked";
-      this.order({ type: "build", id });
-    }
-  }
-
-  /** Puts up one model that is ready; null if there is none. */
-  raise(x: number, z: number): THREE.Group | null {
-    const next = this.arrived.shift();
-    if (next) {
-      try {
-        const { parcel, passing } = next;
-        const things = this.shelf.open(parcel, passing);
-        return this.stand(next.id, things, parcel, passing);
-      } catch (error) {
-        this.keep(next.id, String(error));
-        return null;
-      }
-    }
-    const { yard } = this;
-    if (!yard) return null;
-    const odd = this.stuck.findIndex((id) => id < yard.size);
-    if (odd >= 0) return this.build(yard, this.stuck.splice(odd, 1)[0]);
-    const id = this.alone ? this.nearest(x, z, yard.size) : -1;
-    return id < 0 ? null : this.build(yard, id);
-  }
-
-  private build(yard: Yard, id: number) {
-    try {
-      const model = yard.build(id);
-      const passing = yard.passing(id);
-      model.traverse((o) => {
-        const closeUp = closeUpOf(o);
-        if (closeUp && o instanceof THREE.Mesh)
-          watch(o, closeUp.plan, async (scale) => {
-            const canvas = closeUp.draw(scale);
-            return (await packed(canvas, false)) ?? plainTexture(canvas);
-          });
-      });
-      const at = { turn: model.quaternion.toArray(), y: model.position.y };
-      const mark = this.stand(id, [...model.children], at, passing);
-      yard.clear(id);
+      const mark = { id: this.marks.length + k, group, place } as Mark;
+      mark.body = unknown;
+      for (const step of ["early", "late"] as const)
+        mark[step] = {
+          mark,
+          step,
+          state: "away",
+          bytes: unknown[step],
+          worth: 0,
+          wanted: false,
+        };
       return mark;
-    } catch (error) {
-      // One broken model must not stop the whole city.
-      console.error(`${this.name(id)} could not be built.`, error);
-      this.marks[id].state = "standing";
-      return null;
-    }
+    });
+    if (!marks.length) return;
+    this.marks.push(...marks);
+    this.wishes.onMarks(marks);
   }
 
-  private stand(
-    id: number,
-    things: THREE.Object3D[],
-    { turn, y }: Pick<Parcel, "turn" | "y">,
-    passing: boolean,
-  ) {
-    const mark = this.marks[id];
-    const { group, place } = mark;
-    if (things.length) group.add(...things);
-    group.quaternion.fromArray(turn);
-    if (place.placed) group.position.y = y;
-    // The quality may be another one than where the model was built.
-    refade(group);
-    shade(group);
-    mark.passing = passing;
-    mark.state = "standing";
-    return group;
+  // ----- what is needed -----
+
+  /** Puts down what is known of a model, see bodies.ts. */
+  tell(mark: Mark, body: Body) {
+    mark.body = body;
+    for (const step of ["early", "late"] as const)
+      if (mark[step].state === "away") mark[step].bytes = body[step];
   }
 
   /**
-   * Takes down what was left behind and says whether anything is still to be
-   * put up around a place.
+   * Ranks all parts as seen from a place. Returns what has to go, and whether
+   * anything is still missing in the picture.
    */
-  tend(x: number, z: number): boolean {
-    let wanted = !this.complete || this.stuck.length > 0;
+  plan({ eye, sees, limit, taken }: View): { drop: Part[]; missing: boolean } {
+    const near: Part[] = [];
+    let up = 0;
     for (const mark of this.marks) {
-      const { group, place, state, passing } = mark;
-      const d = Math.hypot(place.at[0] - x, place.at[2] - z);
-      if (state === "standing" && passing && d > place.within * 1.8) {
-        group.traverse((o) => {
-          if (o instanceof THREE.Mesh) o.geometry.dispose();
-        });
-        group.clear();
-        mark.state = "waiting";
-      } else if (state !== "standing" && d < place.within) wanted = true;
+      for (const part of [mark.early, mark.late]) {
+        part.worth = 0;
+        if (part.state === "up" || part.state === "here") up += part.bytes;
+      }
+      this.judge(mark, eye, sees);
+      if (mark.early.worth) near.push(mark.early);
+      if (mark.late.worth) near.push(mark.late);
     }
-    return wanted;
+    near.sort((a, b) => b.worth - a.worth);
+    // Buffers are never filled to the last byte.
+    let room = limit - Math.max(taken - up, 0);
+    const spare = limit * 0.1;
+    const drop: Part[] = [];
+    this.queue = [];
+    let missing = false;
+    for (const part of near) {
+      const { state, bytes } = part;
+      const there = state === "up" || state === "here";
+      room -= bytes;
+      part.wanted = room >= 0 || (there && room > -spare);
+      if (!part.wanted) continue;
+      if (state === "away") this.queue.push(part);
+      missing ||= state !== "up" && state !== "lost";
+    }
+    for (const { early, late } of this.marks)
+      for (const part of [early, late]) {
+        if (part.state !== "up" || (part.worth && part.wanted)) continue;
+        // Somebody who turns round at the border would see it come and go, so it
+        // stays a little longer, if there is room.
+        if (!part.worth && !this.beyond(part, eye) && room >= part.bytes)
+          room -= part.bytes;
+        else drop.push(part);
+      }
+    return { drop, missing: missing || !this.complete };
   }
 
-  private closeUp = (mesh: THREE.Mesh, id: number, plan: CloseUp) =>
-    watch(mesh, plan, async (scale) => {
-      if (!this.worker) return null;
-      const job = ++this.job;
-      const image = await new Promise<ImageBitmap | null>((done) => {
-        this.jobs.set(job, done);
-        this.order({ type: "draw", id, scale, job });
+  /** Metres up to which a part is worth having, from the rim of the model. */
+  private sight({ mark: { body, place }, step }: Part) {
+    if (step === "late") return shownTo(body.near) * 1.05 + 60;
+    return Math.min(sightOf(body), place.within);
+  }
+
+  private distance({ body, group, place }: Mark, eye: THREE.Vector3) {
+    // What was surveyed counts its heights from the sea.
+    middle.copy(group.position).setY(place.placed ? 0 : group.position.y);
+    middle.y += body.middle;
+    return Math.max(middle.distanceTo(eye) - body.radius * 0.8, 0);
+  }
+
+  private beyond(part: Part, eye: THREE.Vector3) {
+    return this.distance(part.mark, eye) > this.sight(part) * 1.25;
+  }
+
+  private judge(mark: Mark, eye: THREE.Vector3, sees: View["sees"]) {
+    const { body, early, late } = mark;
+    const d = this.distance(mark, eye);
+    const size = sizeOf(body) / (d + 20);
+    const seen = sees(middle, body.radius) ? 1 : 0.3;
+    if (body.early && d < this.sight(early)) early.worth = size * seen;
+    // Railings are small, however large the building that has them.
+    if (body.late && d < this.sight(late)) late.worth = size * seen * 0.12;
+  }
+
+  /** Keeps everybody busy with what matters most. */
+  ask(dt = 0) {
+    const { queue, hands } = this;
+    this.idle = queue.length ? 0 : this.idle + dt;
+    if (this.idle > REST && hands.length > 1 && !this.alone)
+      for (const hand of hands.slice(1))
+        if (!hand.orders.size) {
+          hand.stop();
+          hands.splice(hands.indexOf(hand), 1);
+        }
+    if (this.arrived.length >= PILE || !queue.length) return;
+    if (queue.length > AHEAD && !this.alone) this.hire(this.wishes.crew);
+    // The one with the least to do goes first.
+    for (let ahead = 0; ahead < AHEAD; ahead++)
+      for (const hand of this.hands) {
+        if (hand.orders.size > ahead) continue;
+        let part = queue.shift();
+        while (part && part.state !== "away") part = queue.shift();
+        if (!part) return;
+        part.state = "asked";
+        const { mark, step } = part;
+        this.order(hand, { type: "build", id: mark.id, step });
+      }
+  }
+
+  /** A part that is ready to be put up. */
+  next() {
+    const next = this.arrived.shift();
+    if (next) next.part.state = "here";
+    return next ?? null;
+  }
+
+  /** Has the ground drawn in more detail, `scale` points per metre. */
+  draw({ mark, step }: Part, nth: number, scale: number) {
+    const job = ++this.job;
+    return new Promise<ImageBitmap | null>((done) => {
+      this.jobs.set(job, done);
+      const [first] = this.hands.toSorted(
+        (a, b) => a.orders.size - b.orders.size,
+      );
+      const { id } = mark;
+      this.order(first ?? this.atHome(), {
+        ...{ type: "draw", id, step, nth, scale, job },
       });
-      return image && (await fromBitmap(image, false).catch(() => null));
     });
+  }
 
   dispose() {
     this.closed = true;
-    this.worker?.terminate();
-    this.worker = null;
+    for (const hand of this.hands) hand.stop();
+    this.hands = [];
     this.arrived = [];
-    this.shelf.dispose();
+    this.queue = [];
+    for (const done of this.jobs.values()) done(null);
+    this.jobs.clear();
   }
 }
 
-function shade(group: THREE.Group) {
-  group.traverse((o) => {
-    if (o instanceof THREE.Mesh && !o.userData.ghost) {
-      const detail = o.parent instanceof THREE.LOD;
-      casts(o, !detail && extent(o).radius > 9 ? "large" : "small");
-      o.receiveShadow = true;
-    }
-  });
+const middle = new THREE.Vector3();
+/**
+ * Metres up to which a model is built where its builder has not said so. Pavements
+ * and gardens are lost at one or two kilometres, whatever their size; towers go by
+ * the angle they fill. Where a body stands in, all of that comes a little later.
+ */
+export function sightOf(body: Body) {
+  const keen = 0.6 + 0.25 * thrift.reach;
+  const flat = Math.min(Math.max(body.radius * 20, 900), 2500) * keen;
+  const bare = !body.rows.length;
+  return Math.max(
+    flat * (bare ? 1 : 0.6),
+    sizeOf(body) * keen * (bare ? 60 : 34),
+  );
 }
-
-export function setLandmarkNight(groups: THREE.Group[], night: number) {
-  for (const group of groups)
-    group.traverse((o) => {
-      if (o instanceof THREE.Mesh) {
-        const m = o.material as THREE.MeshStandardMaterial;
-        m.emissiveIntensity = night * 0.5;
-      }
-    });
-}
+/** Metres that count: a tower more than a deck, however wide that is. */
+const sizeOf = ({ radius, middle: high }: Body) => Math.min(radius, high + 25);
+/** A model of which nothing is known. */
+const unknown: Body = {
+  radius: 40,
+  middle: 10,
+  near: 1100,
+  early: 2e5,
+  late: 3e5,
+  rows: [],
+};

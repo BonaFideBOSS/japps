@@ -4,8 +4,11 @@
 
 import * as THREE from "three";
 import { mirror } from "../facade";
-import { fading } from "../layers";
+import { FLAG, flagPictures, flagShader } from "../flags";
+import { fading, stage } from "../layers";
 import { patch } from "../shaders";
+import { sprayShader } from "../spray";
+import { windShader } from "../wind";
 import type { Point } from "./kit";
 
 /** How a surface answers light; the number travels in the colour's alpha. */
@@ -25,6 +28,10 @@ const KIND = {
   track: 12,
   fins: 13,
   chrome: 14,
+  /** Cloth on a pole; the wind turns and folds it, see `Model.flag`. */
+  flag: 16,
+  /** Falling water, up along the surface or, with a grid, across it. */
+  spray: 17,
 } as const;
 
 export interface Finish {
@@ -57,6 +64,10 @@ export const lamp = plain("lamp");
 export const tile = plain("tile");
 export const stone = plain("stone");
 export const leaf = plain("leaf");
+/** Jets of a fountain; the water rises and falls along them. */
+export const spray = plain("spray");
+/** Water that runs down a sheet along its first direction. */
+export const falls = (hex: string, glow = 0) => sized(spray(hex, glow), 1, 1);
 
 const sized = (f: Finish, w: number, h: number, c = 0, d = 0): Finish => ({
   ...f,
@@ -144,17 +155,70 @@ export const facade = (
 const varyings = /* glsl */ `
 varying vec4 vCoat; varying vec4 vTint; varying vec4 vGrid; varying vec2 vAt; varying vec3 vWorldP; varying vec3 vNormalW; varying float vUp;`;
 
+/** A wheel in the plane of x and y, turned by the graphics card alone. */
+interface Wheel {
+  /** Height of its middle and radians per second. */
+  hub: number;
+  rate: number;
+  /** Cabins that keep level: their number and distance from the middle. */
+  cabins?: number;
+  rim?: number;
+}
+const wheelShader = /* glsl */ `
+uniform float uHub, uRate, uCabins, uRim;
+mat2 wheel() { float a = uTime * uRate, c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
+vec3 ridden(vec3 p) {
+  vec2 q = p.xy - vec2(0., uHub);
+  if (uCabins < .5) return vec3(wheel() * q + vec2(0., uHub), p.z);
+  float part = 6.2831853 / uCabins, a = (floor(atan(q.y, q.x) / part) + .5) * part;
+  vec2 at = vec2(cos(a), sin(a)) * uRim;
+  return p + vec3(wheel() * at - at, 0.);
+}`;
+
 let shared: THREE.MeshStandardMaterial | null = null;
 export function coat() {
-  shared ??= patch(
+  shared ??= coating("dubai-coat");
+  return shared;
+}
+/** The same coat for things that ride on a wheel. */
+export const onWheel = (wheel: Wheel) => coating("dubai-coat-wheel", wheel);
+
+function coating(key: string, wheel?: Wheel) {
+  const { hub = 0, rate = 0, cabins = 0, rim = 0 } = wheel ?? {};
+  return patch(
     new THREE.MeshStandardMaterial({ side: THREE.DoubleSide }),
-    "dubai-coat",
+    key,
     {
-      vertexHead: `attribute vec4 aCoat; attribute vec4 aTint; attribute vec4 aGrid; attribute vec2 aAt;${varyings}`,
-      vertexMain: `vCoat = aCoat; vTint = aTint; vGrid = aGrid; vAt = aAt; vUp = position.y;
+      uniforms: wheel && {
+        uHub: { value: hub },
+        uRate: { value: rate },
+        uCabins: { value: cabins },
+        uRim: { value: rim },
+      },
+      vertexHead: `attribute vec4 aCoat; attribute vec4 aTint; attribute vec4 aGrid; attribute vec2 aAt;${varyings}\n${windShader}${flagShader}${wheel ? `uniform float uTime;${wheelShader}` : ""}`,
+      vertexNormal: /* glsl */ `
+float kind = floor(aCoat.a * 255. + .5); vec3 blown = position;
+if (kind == 16.) {
+  // At rest the cloth is flat; its hoist lies as far back as aAt says.
+  vec2 size = aGrid.xy * 63.75, at = aAt / size;
+  vec3 hoist = position - vec3(objectNormal.z, 0., -objectNormal.x) * aAt.x - vec3(0., aAt.y, 0.);
+  vec3 base = (modelMatrix * vec4(hoist, 1.)).xyz;
+  float own = fract(base.x * .37 + base.z * .61) * 6.283, gust = aloft(base.xz, base.y);
+  vec3 q = flagAt(at, size, gust, own), n = flagNormal(at, size, gust, own, q);
+  vec3 along = vec3(uWind.x, 0., uWind.y) * mat3(modelMatrix), side = vec3(-uWind.y, 0., uWind.x) * mat3(modelMatrix);
+  blown = hoist + along * q.x + vec3(0., q.y, 0.) + side * q.z;
+  objectNormal = along * n.x + vec3(0., n.y, 0.) + side * n.z;
+} else if (kind == 3. && uWind.w > 0.) {
+  // Awnings and sails tremble by a finger's breadth.
+  vec3 at = (modelMatrix * vec4(position, 1.)).xyz;
+  blown += objectNormal * gustAt(at.xz) * .02 * sin(uGust.w * 7.3 + dot(at, vec3(1.9, 1.1, 2.3))) * sin(uGust.w * 2.1 + dot(at, vec3(.7, 0., -.5)));
+}
+${wheel ? "blown = ridden(blown); if (uCabins < .5) objectNormal.xy = wheel() * objectNormal.xy;" : ""}`,
+      vertexMain: `transformed = blown;
+vCoat = aCoat; vTint = aTint; vGrid = aGrid; vAt = aAt; vUp = position.y;
 vNormalW = mat3(modelMatrix) * objectNormal;
 vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
-      fragmentHead: `${varyings}${mirror}`,
+      fragmentHead: `${varyings}${mirror}${flagPictures}${sprayShader}`,
       color: /* glsl */ `
 float kind = floor(vCoat.a * 255. + .5);
 vec3 base = pow(vCoat.rgb, vec3(2.2)), tint = pow(vTint.rgb, vec3(2.2));
@@ -349,6 +413,18 @@ if (kind == 0.) {
   base *= mix(.78, (.72 + .5 * h2) * mix(.36, 1., gap) * clamp(1. + dot(lean, uSun) * .8, .45, 1.5), near);
   base *= .86 + .28 * mix(.5, noise4(vWorldP.xz * 5. + vWorldP.y * 3.).r, near);
   gRough = .95;
+} else if (kind == 16.) {
+  vec2 size = vGrid.xy * 63.75;
+  base = flagColor(floor(vTint.r * 255. + .5), clamp(vAt / size, 0., 1.), size);
+  // The sun behind thin cloth shines through.
+  gGlow += base * (uSunColor * max(-dot(N, uSun), 0.) * .8 * uDay * gSunny + vTint.a * uNight);
+  gRough = .8;
+} else if (kind == 17.) {
+  float across = step(.001, vGrid.x), wet_ = spray(mix(vAt * vec2(3.1, 1.), vAt.yx * vec2(1.3, .8), across), mix(2., 5., across));
+  if (px < .4 && wet_ < .03) discard;
+  wet_ = mix(wet_, .5, smoothstep(.1, .4, px));
+  gGlow += base * (.22 * uDay * gSunny + uNight * vTint.a) * wet_;
+  gRough = .3;
 } else {
   // Leaves: clumps, twigs and the light between them.
   vec2 q = vWorldP.xz + vWorldP.y * vec2(.62, -.41);
@@ -359,7 +435,6 @@ if (kind == 0.) {
 diffuseColor.rgb = base;`,
     },
   );
-  return shared;
 }
 
 interface Piece {
@@ -387,6 +462,38 @@ const area = (ring: Point[]) => {
   return sum;
 };
 
+// The six sides of a box of one metre: the way each one faces, its corners
+// counter-clockwise as seen from outside, and how they are joined.
+const SIDES: number[] = [];
+const CORNERS: number[] = [];
+const JOINTS: number[] = [];
+for (const [a, b, c] of [
+  [0, 1, 2],
+  [1, 2, 0],
+  [2, 0, 1],
+])
+  for (const out of [1, -1]) {
+    const first = CORNERS.length / 3;
+    for (const [u, v] of [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+    ]) {
+      const [n, p] = [
+        [0, 0, 0],
+        [0, 0, 0],
+      ];
+      n[a] = out;
+      p[a] = out / 2;
+      p[b] = (u * out) / 2;
+      p[c] = v / 2;
+      SIDES.push(...n);
+      CORNERS.push(p[0], p[1] + 0.5, p[2]);
+    }
+    JOINTS.push(...[0, 1, 2, 0, 2, 3].map((k) => first + k));
+  }
+
 /** Collects shapes and bakes them into one mesh, plus one seen only up close. */
 export class Model {
   private far: Piece[] = [];
@@ -398,13 +505,20 @@ export class Model {
     this.reach = reach;
   }
 
+  /** Close-up parts are left out at first, see `stage`. */
+  private get spared() {
+    return this.fine && stage.early;
+  }
+
   private push(piece: Piece) {
+    if (this.spared) return this;
     (this.fine ? this.close : this.far).push(piece);
     return this;
   }
 
   /** Any three.js geometry; surface coordinates follow its faces. */
   add(geometry: THREE.BufferGeometry, finish: Finish) {
+    if (this.spared) return this;
     const p = geometry.getAttribute("position").array;
     const n = geometry.getAttribute("normal").array;
     const count = p.length / 3;
@@ -428,19 +542,44 @@ export class Model {
     return this.push({ position: p, normal: n, at, index, finish });
   }
 
+  /**
+   * A box standing on its foot, tilted about its width and then turned. Most of
+   * a model is boxes, so they are written down without a detour.
+   */
   box([x, y, z]: Vec, [w, h, d]: Vec, finish: Finish, turn = 0, tilt = 0) {
-    return this.add(
-      new THREE.BoxGeometry(w, h, d)
-        .translate(0, h / 2, 0)
-        .rotateX(tilt)
-        .rotateY(turn)
-        .translate(x, y, z),
-      finish,
-    );
+    if (this.spared) return this;
+    const [c, s] = [Math.cos(turn), Math.sin(turn)];
+    const [ct, st] = [Math.cos(tilt), Math.sin(tilt)];
+    const position: number[] = [];
+    const normal: number[] = [];
+    const at: number[] = [];
+    for (let f = 0; f < 72; f += 12) {
+      const [nu, nv, nw] = [SIDES[f], SIDES[f + 1], SIDES[f + 2]];
+      const ny = nv * ct - nw * st;
+      const nt = nv * st + nw * ct;
+      const [nx, nz] = [nu * c + nt * s, nt * c - nu * s];
+      const flat = Math.abs(ny) > 0.8;
+      const l = Math.sqrt(nx * nx + nz * nz) || 1;
+      for (let k = f; k < f + 12; k += 3) {
+        const u = CORNERS[k] * w;
+        const v = CORNERS[k + 1] * h;
+        const t = CORNERS[k + 2] * d;
+        const q = v * st + t * ct;
+        const px = u * c + q * s + x;
+        const py = v * ct - t * st + y;
+        const pz = q * c - u * s + z;
+        position.push(px, py, pz);
+        normal.push(nx, ny, nz);
+        if (flat) at.push(px, pz);
+        else at.push((px * nz - pz * nx) / l, py);
+      }
+    }
+    return this.push({ position, normal, at, index: JOINTS, finish });
   }
 
   /** Round bar through points, thinning from r0 to r1. */
   bar(points: Vec[], r0: number, finish: Finish, sides = 6, r1 = r0) {
+    if (this.spared) return this;
     const up = new THREE.Vector3(0, 1, 0);
     for (let i = 1; i < points.length; i++) {
       const a = new THREE.Vector3(...points[i - 1]);
@@ -471,6 +610,7 @@ export class Model {
     finish: Finish,
     size?: [number, number],
   ) {
+    if (this.spared) return this;
     const n = (cols + 1) * (rows + 1);
     const position = new Float32Array(n * 3);
     const uv = new Float32Array(n * 2);
@@ -506,8 +646,37 @@ export class Model {
     });
   }
 
+  /**
+   * A flag of w by h metres whose lower corner at the pole is `foot`. It is
+   * built flat, blown south-eastwards in a model turned by `turn`.
+   */
+  flag(
+    foot: Vec,
+    w: number,
+    h: number,
+    picture: keyof typeof FLAG,
+    glow = 0.2,
+    turn = 0,
+  ) {
+    const a = Math.PI / 4 + turn;
+    const n = w > 10 ? 28 : 14;
+    const [x, y, z] = foot;
+    return this.sheet(
+      n,
+      6,
+      (u, v) => [x + Math.cos(a) * u * w, y + v * h, z + Math.sin(a) * u * w],
+      {
+        color: [255, 255, 255, KIND.flag],
+        tint: [FLAG[picture], 0, 0, Math.round(glow * 255)],
+        grid: [Math.round(w * 4), Math.round(h * 4), 0, 0],
+      },
+      [w, h],
+    );
+  }
+
   /** Thin upright bar for railings: two crossed strips. */
   blade([x, y, z]: Vec, w: number, h: number, turn: number, finish: Finish) {
+    if (this.spared) return this;
     const [c, s] = [(Math.cos(turn) * w) / 2, (-Math.sin(turn) * w) / 2];
     const position: number[] = [];
     const normal: number[] = [];
@@ -545,6 +714,7 @@ export class Model {
     /** Points before and after the path, where it goes on elsewhere. */
     [lead, tail]: (Vec | undefined)[] = [],
   ) {
+    if (this.spared) return this;
     const right = path.map((_, i): Point => {
       const [a, b, c] = [path[i - 1] ?? lead, path[i], path[i + 1] ?? tail];
       const n = (p: Vec, q: Vec): Point => {
@@ -586,6 +756,7 @@ export class Model {
 
   /** Walls through a stack of rings with equal corner counts, and a lid. */
   tower(storeys: Storey[], wall: Finish, lid: Finish | null) {
+    if (this.spared) return this;
     const position: number[] = [];
     const normal: number[] = [];
     const at: number[] = [];
@@ -628,6 +799,7 @@ export class Model {
 
   /** A flat lid over a ring. */
   plate({ y, p }: Storey, finish: Finish) {
+    if (this.spared) return this;
     const t = THREE.ShapeUtils.triangulateShape(
       p.map(([x, z]) => new THREE.Vector2(x, z)),
       [],
@@ -689,19 +861,21 @@ export class Model {
   /** Everything in one mesh that shows up to `reach` metres. */
   fineOnly(reach: number) {
     const group = new THREE.Group();
+    if (stage.early) return group;
     group.add(fading(bake([...this.far, ...this.close]), reach));
     return group;
   }
 
-  build() {
+  build(material = coat()) {
     const group = new THREE.Group();
-    if (this.far.length) group.add(bake(this.far));
-    if (this.close.length) group.add(fading(bake(this.close), this.reach));
+    if (this.far.length) group.add(bake(this.far, material));
+    if (this.close.length)
+      group.add(fading(bake(this.close, material), this.reach));
     return group;
   }
 }
 
-function bake(pieces: Piece[]) {
+function bake(pieces: Piece[], material = coat()) {
   let [vertices, corners] = [0, 0];
   for (const q of pieces) {
     vertices += q.position.length / 3;
@@ -741,7 +915,7 @@ function bake(pieces: Piece[]) {
   g.setAttribute("aTint", new THREE.BufferAttribute(bytes[1], 4, true));
   g.setAttribute("aGrid", new THREE.BufferAttribute(bytes[2], 4, true));
   g.setIndex(new THREE.BufferAttribute(index, 1));
-  return new THREE.Mesh(g, coat());
+  return new THREE.Mesh(g, material);
 }
 
 /** Corner points of an oval, or of a rounder box as `power` grows past 2. */

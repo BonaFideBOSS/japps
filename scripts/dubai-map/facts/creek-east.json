@@ -7,7 +7,9 @@
       "wall": "#e9e4da",
       "look": "balcony_bands",
       "glass": "blue",
-      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+      "source": "skyscrapercenter.com: 225.8 m, roof 209 m, 55 floors; the shadow in the Sentinel-2 picture of 13 December 2026 shows it clearly lower than bfc23a6f: the map had the two the wrong way round",
+      "height": 226,
+      "floors": 55
     },
     {
       "id": "bfc23a6f",
@@ -15,7 +17,9 @@
       "wall": "#e9e4da",
       "look": "balcony_bands",
       "glass": "blue",
-      "source": "Dubai Creek Harbour by Emaar: colours and facade from general knowledge"
+      "source": "skyscrapercenter.com: 266 m, 66 floors; shadow in the Sentinel-2 picture of 13 December 2026: about 270 m",
+      "height": 266,
+      "floors": 66
     },
     {
       "id": "3b718a60",

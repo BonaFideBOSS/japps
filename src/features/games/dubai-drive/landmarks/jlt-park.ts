@@ -1,28 +1,23 @@
-// The shaded gym and playground in the park of Jumeirah Lakes Towers. The
-// outline is mapped; roof, masts and floor follow what walkers' videos show.
+// The shaded outdoor gym in the park of Jumeirah Lakes Towers. The outline is
+// mapped; roof, masts and floor follow what walkers' videos show.
 import * as THREE from "three";
 import { fabric, Model, metal, oval, paint } from "./coat";
 import type { Point } from "./kit";
 
 const FLOOR: Point[] = [
-  [5, -32],
-  [-8, -24],
-  [-10, -11],
-  [-6, -4],
-  [-10, 4],
-  [-15, 2],
-  [-22, 9],
-  [-26, 24],
-  [-12, 32],
-  [4, 26],
-  [12, 13],
-  [12, 0],
-  [22, -11],
-  [21, -26],
+  [-17.6, 15.1],
+  [-4.3, 17.0],
+  [8.7, 5.8],
+  [12.0, -8.3],
+  [6.4, -19.8],
+  [0.7, -21.3],
+  [-1.2, -12.7],
+  [-5.1, -2.9],
+  [-9.9, 4.9],
 ];
 const LOBES = [
-  [6.5, -18, 0.4],
-  [-7, 17, 1.3],
+  [-4.5, 6, 0.6],
+  [4.2, -8.5, 0.6],
 ] as const;
 
 const RED = paint("#96332d");
@@ -31,7 +26,8 @@ const LINE = paint("#e9e7e1");
 const ORANGE = metal("#cf4a24");
 const MAST = metal("#8d949e");
 const DARK = metal("#3a3d42");
-const ROOF = fabric("#a88470");
+/** Pale cloth that looks warm brown from below at dusk. */
+const ROOF = fabric("#ddcfbb");
 
 /** Tent held up in the middle: scalloped rim, steep towards the top. */
 function tent(m: Model, r: number, low: number, high: number) {
@@ -119,14 +115,14 @@ export function jltPark() {
   m.solid(FLOOR, -0.8, 0.07, paint("#b9b4aa"), RED);
   for (const [x, z, turn] of LOBES)
     m.at(x, 0, z, turn, () => {
-      tent(m, 16.5, 4.3, 11.5);
+      tent(m, 10.6, 4.1, 9.2);
       for (const s of [-1, 1])
-        m.at(0, 0, s * 15.4, s > 0 ? 0 : Math.PI, () => {
-          mast(m, 13, 9);
+        m.at(0, 0, s * 9.9, s > 0 ? 0 : Math.PI, () => {
+          mast(m, 10.4, 5.8);
           m.bar(
             [
-              [0, 13, -9],
-              [0, 11.4, -15.2],
+              [0, 10.4, -5.8],
+              [0, 9.1, -9.7],
             ],
             0.04,
             DARK,
@@ -134,41 +130,41 @@ export function jltPark() {
           );
         });
       m.fine = true;
-      m.plate({ y: 0.09, p: oval(6.5, 4.2, 24, 0.5) }, GREEN);
+      m.plate({ y: 0.09, p: oval(4.6, 3.2, 24, 0.5) }, GREEN);
       m.plate(
-        { y: 0.09, p: oval(3.4, 2.6, 20).map(([a, b]) => [a - 8, b - 6]) },
+        { y: 0.09, p: oval(3.4, 2.6, 20).map(([a, b]) => [a - 3.5, b - 5]) },
         GREEN,
       );
       // Ladder and arrow marks for sprints.
       for (let i = 0; i < 9; i++)
-        m.box([5 + i * 0.75, 0.05, 7.2], [0.15, 0.05, 1.5], LINE);
+        m.box([-2 + i * 0.6, 0.05, 5.6], [0.15, 0.05, 1.5], LINE);
       for (let i = 0; i < 5; i++)
         for (const s of [-1, 1])
           m.box(
-            [4 + i * 0.7, 0.05, 4.6 + s * 0.32],
+            [-1 + i * 0.7, 0.05, 3.9 + s * 0.32],
             [0.14, 0.05, 0.75],
             LINE,
             s * 0.7,
           );
       for (const [px, pz, a] of [
-        [-5, 5.5, 0.3],
-        [0.5, 8, -0.2],
-        [-8, -1, 1.2],
+        [-3.5, 3, 0.3],
+        [2.6, 1.2, -0.2],
+        [-2, -3.2, 1.2],
       ])
         m.at(px, 0.07, pz, a, () => frame(m));
       for (const [px, h] of [
-        [3, 0.5],
-        [3.95, 0.75],
-        [4.9, 1],
+        [1.2, 0.5],
+        [2.15, 0.75],
+        [3.1, 1],
       ])
-        m.box([px, 0.07, -6.5], [0.85, h, 0.85], paint("#b8262a"));
+        m.box([px, 0.07, -4.4], [0.85, h, 0.85], paint("#b8262a"));
       m.fine = false;
     });
   // Grey bar fence with two gates.
   m.fine = true;
   for (let i = 0; i < FLOOR.length; i++) {
     const [a, b] = [FLOOR[i], FLOOR[(i + 1) % FLOOR.length]];
-    if (i === 3 || i === 11) continue;
+    if (i === 1 || i === 6) continue;
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
     for (const y of [0.16, 1.1])
       m.bar(

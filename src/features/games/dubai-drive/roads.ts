@@ -82,7 +82,19 @@ const FILL = 14;
 const concrete: Look = [190, 184, 172, CONCRETE];
 const pale: Look = [204, 199, 188, CONCRETE];
 const sandstone: Look = [205, 183, 146, PANELS];
+/** Walls under ramps that rise.py marks as bare concrete. */
+const bare: Look = [193, 191, 185, PANELS];
 const steel: Look = [168, 172, 174, METAL];
+
+/** What carries a road until the hand-made bridge there stands. */
+export interface Girder {
+  solid: Solid;
+  /** A point of the road on it. */
+  x: number;
+  z: number;
+}
+/** Whether a hand-made bridge carries the road at a point, see rise.py. */
+const carried = (p: number[]) => (p[3] & 4) > 0;
 
 export function roads(
   { arrays, meta }: Packed,
@@ -90,7 +102,14 @@ export function roads(
   /** Take parapets and gantries, and what only shows from close by. */
   rails: Solid,
   trim: Solid,
-): { surface: Mesh; solid: Solid; lid: Mesh; streets: number[] } {
+): {
+  surface: Mesh;
+  solid: Solid;
+  lid: Mesh;
+  streets: number[];
+  girders: Girder[];
+} {
+  const girders: Girder[] = [];
   const surface = new Mesh();
   const solid = new Solid();
   const lid = new Mesh();
@@ -99,7 +118,7 @@ export function roads(
   barriers(arrays, ground, rails, trim);
   piers(arrays, ground, solid);
   frames(arrays, ground, rails);
-  if (!arrays.r_n) return { surface, solid, lid, streets };
+  if (!arrays.r_n) return { surface, solid, lid, streets, girders };
   const { r_n, r_z, r_f, r_a, r_name, r_xr } = arrays;
   const streetNames = meta.streets as string[];
   const xy = decodeLines(arrays.r_xy, r_n, 0.1);
@@ -220,13 +239,20 @@ export function roads(
     }
     if (level) continue;
     if (kind >= 20) {
-      rail(line, n, edge, kind, phase, extra, solid, lid, ground);
-      continue;
+      rail(line, n, edge, kind, phase, extra, solid);
+      if (line.some((p) => p[1] < 0)) trench(line, edge, solid, lid, ground);
+    } else deck(line, n, edge, along, kind, solid, ground);
+    if (line.some(carried)) {
+      const own = new Solid();
+      if (kind >= 20) rail(line, n, edge, kind, phase, extra, own, true);
+      else deck(line, n, edge, along, kind, own, ground, true);
+      const [x, , z] = line.filter(carried)[line.filter(carried).length >> 1];
+      if (own.count) girders.push({ solid: own, x, z });
     }
-    deck(line, n, edge, along, kind, solid, ground);
+    if (kind >= 20) continue;
     trench(line, edge, solid, lid, ground);
   }
-  return { surface, solid, lid, streets };
+  return { surface, solid, lid, streets, girders };
 }
 
 type Edge = {
@@ -312,6 +338,8 @@ function deck(
   kind: number,
   solid: Solid,
   ground: Ground,
+  /** Only where a hand-made bridge carries the road, or only elsewhere. */
+  own = false,
 ) {
   const foot = kind >= 10;
   const over = foot ? 0.1 : 0.42;
@@ -324,7 +352,9 @@ function deck(
   solid.place(0, 0, 0);
   for (let i = 1; i < line.length; i++) {
     if (!raised(i) && !raised(i - 1)) continue;
+    if ((carried(line[i - 1]) && carried(line[i])) !== own) continue;
     const span = bridge(i);
+    const cladding = line[i - 1][3] & 8 ? bare : sandstone;
     for (const side of [1, -1]) {
       const tip = (e: Edge, m: number[], out: number, y: number) => {
         const [x, z, top] = side > 0 ? [e.lx, e.lz, e.ly] : [e.rx, e.rz, e.ry];
@@ -378,7 +408,7 @@ function deck(
         [t, b[1] - c[1]],
         [s, a[1] - d[1]],
       ] as const;
-      const look = foot ? concrete : sandstone;
+      const look = foot ? concrete : cladding;
       if (side > 0) solid.face([d, c, b, a], look, uv);
       else solid.face([a, b, c, d], look, [uv[3], uv[2], uv[1], uv[0]]);
     }
@@ -401,8 +431,8 @@ function deck(
         [w, e.ry - gb],
         [0, e.ly - ga],
       ] as [number, number][];
-      if (span) solid.face(corners.reverse(), sandstone, uv.reverse());
-      else solid.face(corners, sandstone, uv);
+      if (span) solid.face(corners.reverse(), cladding, uv.reverse());
+      else solid.face(corners, cladding, uv);
     }
   }
 }
@@ -476,8 +506,8 @@ function rail(
   half: number,
   mate: number,
   solid: Solid,
-  lid: Mesh,
-  ground: Ground,
+  /** Only where a hand-made bridge carries the track, or only elsewhere. */
+  own = false,
 ) {
   const monorail = kind === 22;
   const shape = (from: number): [number, number][] =>
@@ -543,11 +573,10 @@ function rail(
     run = [];
   };
   for (let i = 0; i < line.length; i++) {
-    if (line[i][1] > 0.9) run.push(i);
+    if (line[i][1] > 0.9 && carried(line[i]) === own) run.push(i);
     else flush();
   }
   flush();
-  if (line.some((p) => p[1] < 0)) trench(line, edge, solid, lid, ground);
 }
 
 /** Parapets on decks, guard rails, concrete barriers and handrails. */

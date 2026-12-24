@@ -1,4 +1,5 @@
 // Landmarks along the coast, the creek and the southern districts.
+
 import type * as THREE from "three";
 import { academicCity } from "./academic-city";
 import { academicParts } from "./academic-core";
@@ -10,17 +11,45 @@ import { alifPavilion } from "./alif";
 import { almasTower } from "./almas";
 import { atlantis } from "./atlantis";
 import { atlantisRoyal } from "./atlantis-royal";
+import { bayCanal } from "./bay-canal";
+import { bayTowers } from "./bay-towers";
 import { beachHotel } from "./beach-hotel";
 import { beachPavilions, THE_BEACH } from "./beach-pavilions";
 import { birminghamCampus } from "./birmingham-campus";
 import { BLUEWATERS, bluewatersFunnels } from "./bluewaters";
 import { burjAlArab } from "./burj-al-arab";
-import { cayanTower } from "./cayan";
 import { bankOnTheCreek, creekClubhouse } from "./creek";
 import { hisnTower, roundTower, squareTower } from "./creek-towers";
 import { designDistrict } from "./design-district";
 import { diacPark } from "./diac-park";
 import { diacPlay } from "./diac-play";
+import {
+  AVENUE_SOUTH,
+  gateAvenueNorth,
+  gateAvenueSouth,
+  NORTH,
+} from "./difc-avenue";
+import {
+  GATE as DIFC_GATE,
+  difcGateDistrict,
+  difcGateVillage,
+  VILLAGE_AT,
+} from "./difc-gate";
+import { DIFC } from "./difc-kit";
+import {
+  CENTRE,
+  DAMAN,
+  difcCentre,
+  difcDaman,
+  difcRoadside,
+  difcSouth,
+  difcWest,
+  PARK_TOWERS,
+  ROAD_SIDE,
+  SOUTH,
+} from "./difc-towers";
+import { emiratesAround } from "./emirates-around";
+import { emiratesMall } from "./emirates-mall";
 import { etihadMuseum } from "./etihad-museum";
 import {
   DAM,
@@ -46,6 +75,26 @@ import {
   THE_BRIDGE,
   theBridge,
 } from "./jbr";
+import { BLUE_HOUSES, blueHouses } from "./jbr-blue";
+import { JBR_DECKS } from "./jbr-decks";
+import { JBR_HOTELS } from "./jbr-hotels";
+import { LINK, wharfLink } from "./jbr-link";
+import { RESIDENCE } from "./jbr-residence";
+import { RITZ, ritzRoofs } from "./jbr-ritz";
+import { JBR_WALK } from "./jbr-walk";
+import {
+  bareFrames,
+  bay360,
+  dogPark,
+  padelIslands,
+  paintedCourt,
+  parkGate,
+  ringSquare,
+  roundLawn,
+  runningTrack,
+  sailGround,
+  sandGround,
+} from "./jlt-cluster-grounds";
 import { dubaiArch, indigoIcon } from "./jlt-lake";
 import { blackBoxes, concorde } from "./jlt-lake-east";
 import { goldTower, mazaya, silverTower } from "./jlt-lake-mirrors";
@@ -54,27 +103,52 @@ import { dubaiGate, lagunaTower, meDoRe, preatoniTower } from "./jlt-north";
 import { jltPark } from "./jlt-park";
 import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
 import { hdsCentre, iconTower } from "./jlt-towers";
+import { jltTowers } from "./jlt-towers-list";
 import { jumeirahMosque } from "./jumeirah-mosque";
 import { JW_MARRIOTT, jwMarriott } from "./jw-marriott";
 import { karamaBlocks, karamaRows } from "./karama";
 import { centre, later, outline, type Point } from "./kit";
 import { CANALS, canalBoulders, SOUK_GATE, soukGate } from "./madinat";
+import { marinaEast } from "./marina-east";
 import { GATE, marinaGate } from "./marina-gate";
 import { MARINA_MALL, marinaMall, PIER_7, pierSeven } from "./marina-mall";
-import {
-  damacHeights,
-  eliteResidence,
-  grosvenorHouse,
-  marina23,
-  oceanHeights,
-  princessTower,
-  theTorch,
-} from "./marina-towers";
+import { marinaNorth } from "./marina-north";
+import { marinaRoads } from "./marina-streets";
+import { marinaWalk } from "./marina-walk";
+import { marinaWest } from "./marina-west";
 import { mcDonalds } from "./mcdonalds";
 import { meydanGrandstand } from "./meydan";
 import { myriad } from "./myriad";
 import { NAIF_AT, naifMarket, OVALS_AT, ovalScreen } from "./old-fronts";
 import { clocktower, fahidiFort } from "./old-town";
+import {
+  CONCOURSE_D,
+  concourseD,
+  DWC_TOWER,
+  DXB_TOWER,
+  dwcTower,
+  dxbTower,
+  NOOR,
+  noorEnergy,
+} from "./outer-airport";
+import {
+  BATTUTA,
+  CONTROL,
+  controlTower,
+  ibnBattutaGate,
+  JAFZA,
+  jafzaViews,
+  MILLENNIUM,
+  millenniumTower,
+  OPALZ,
+  OXFORD,
+  opalz,
+  oxfordGardens,
+  SIRAJ,
+  SKYZ,
+  sirajTower,
+  skyz,
+} from "./outer-towers";
 import { crescentWalk, ittihadPark } from "./palm-park";
 import { palmTower } from "./palm-tower";
 import { AVENUE, siliconAvenue, siliconHub } from "./silicon-hub";
@@ -96,7 +170,6 @@ import {
   northPark,
 } from "./silicon-hub-parks";
 import { siliconMall } from "./silicon-mall";
-import { skiDubai } from "./ski-dubai";
 import { souks } from "./souks";
 import { theBlock } from "./the-block";
 import { toleranceBridge } from "./tolerance-bridge";
@@ -141,54 +214,49 @@ export function coastLandmarks(
   add("Address Beach Resort", "c9537f4d", addressBeach);
   add("Jumeirah Beach Hotel", "d0f03cfd", beachHotel);
   add("Jumeirah Mosque", "61287b48", jumeirahMosque);
-  add("Cayan Tower", "3a897338", cayanTower);
   add("Ain Dubai", "1951ad83", ainDubai);
   put("Bluewaters funnels", bluewatersFunnels, ...BLUEWATERS);
+  put("Bluewaters Residences", blueHouses, ...BLUE_HOUSES);
+  put("Bluewaters footbridge", wharfLink, ...LINK);
+  put("Roofs of The Ritz-Carlton", ritzRoofs, ...RITZ);
+  for (const { name, at, build } of [
+    ...RESIDENCE,
+    ...JBR_DECKS,
+    ...JBR_HOTELS,
+    ...JBR_WALK,
+  ])
+    put(name, build, ...at);
   put("Al Fattan Marine Towers", alFattan, ...FATTAN);
   put("Sofitel portal", sofitelPortal, ...SOFITEL);
   put("Mövenpick bridge", movenpickBridge, ...MOVENPICK);
   put("The Bridge", theBridge, ...THE_BRIDGE);
   put("Screen footbridge", screenBridge, ...SCREEN_BRIDGE);
   put("The Beach", beachPavilions, ...THE_BEACH);
-  put("Marina Gate frames", marinaGate, ...GATE);
+  put("Marina Gate", marinaGate, ...GATE);
+  for (const [name, build, at] of marinaEast) put(name, build, ...at);
+  for (const { name, at, build } of marinaNorth) put(name, build, ...at);
   put("Pier 7", pierSeven, ...PIER_7);
   put("Dubai Marina Mall", marinaMall, ...MARINA_MALL);
   put("JW Marriott Marina", jwMarriott, ...JW_MARRIOTT);
   add("Etihad Museum", "dca58bd8", etihadMuseum);
   put("Atlantis The Royal", atlantisRoyal, -14781, 6516);
   put("Infinity Bridge", infinityBridge, 2053, -8650);
-  put("Ski Dubai", skiDubai, -7600, 8853);
-  put("JLT Park gym", jltPark, -12861, 13406);
-  add("Princess Tower", "3717d805", princessTower);
-  add("Elite Residence", "84090dac", eliteResidence);
-  add("The Torch", "4674530c", theTorch);
-  add("23 Marina", "78c98e6d", marina23);
-  add("Ocean Heights", "00a17979", oceanHeights);
-  add("Damac Heights", "a13b5a2e", damacHeights);
-  const grosvenor = (name: string, id: string, shaft: Point[], wing: number) =>
-    add(name, id, (ring) => grosvenorHouse(ring, shaft, wing));
-  grosvenor(
-    "Grosvenor House",
-    "b91768c1",
-    [
-      [4, -17],
-      [26, 2],
-      [7, 25],
-      [-15, 6],
-    ],
-    6,
-  );
-  grosvenor(
-    "Grosvenor House East",
-    "dcff1f35",
-    [
-      [3, -6],
-      [29, 17],
-      [10, 38],
-      [-16, 15],
-    ],
-    14,
-  );
+  for (const { name, at, build } of emiratesMall) put(name, build, ...at);
+  list.push(...emiratesAround());
+  put("JLT Park gym", jltPark, -12953.5, 13579.9);
+  put("JLT Lake D building site", bay360, -12690, 13270);
+  put("JLT padel courts on the lake", padelIslands, -13270, 14070);
+  put("JLT Cluster H frames", bareFrames, -13100, 14112);
+  put("JLT dog park of Cluster V", dogPark, -12300, 13232);
+  put("JLT playground of Clusters D and E", sailGround, -13436, 13974);
+  put("JLT Park round lawn", roundLawn, -12908.2, 13492);
+  put("JLT Park ring square north", ringSquare, -12864.7, 13360.3);
+  put("JLT Park ring square south", ringSquare, -13081.4, 13618.8);
+  put("JLT Park running track", runningTrack, -12910, 13560);
+  put("JLT Park painted court", paintedCourt, -13108.8, 13730.7);
+  put("JLT Park gate 1", parkGate, -12757, 13372);
+  put("JLT Park gate 2", parkGate, -12956, 13630);
+  put("JLT Park sand playground", sandGround, -12861.5, 13406.5);
   add("Almas Tower", "c1421988", almasTower);
   add("McDonald's JLT", "d78f2b6d", mcDonalds);
   add("Uptown Tower", "4509903c", uptownTower);
@@ -213,6 +281,7 @@ export function coastLandmarks(
   add("Mazaya Business Avenue BB1", "3149e347", mazaya);
   add("Mazaya Business Avenue BB2", "dbbf016e", mazaya);
   add("Mazaya Business Avenue AA1", "da124449", mazaya);
+  for (const { name, at, build } of jltTowers) put(name, build, ...at);
   add("National Bank of Dubai", "d0f42180", bankOnTheCreek);
   add("Creek Golf clubhouse", "0afe245c", creekClubhouse);
   add("Al Fahidi Fort", "4c21d0ec", fahidiFort);
@@ -266,8 +335,36 @@ export function coastLandmarks(
   put("Hatta Dam dock", hattaDock, ...DOCK);
   put("Souk Madinat gate", soukGate, ...SOUK_GATE);
   put("Madinat canals", canalBoulders, ...CANALS);
+  for (const [name, build, at] of bayTowers) put(name, build, ...at);
+  list.push(...bayCanal());
+  const financial = (name: string, build: () => THREE.Group, [x, z]: Point) =>
+    put(name, build, DIFC[0] + x, DIFC[1] + z);
+  financial("Park Towers and Index Tower", difcSouth, SOUTH);
+  financial("Central Park Towers", difcWest, PARK_TOWERS);
+  financial("The Maze Tower and Al Attar Tower", difcRoadside, ROAD_SIDE);
+  financial("ICD Brookfield Place", difcCentre, CENTRE);
+  financial("Burj Daman", difcDaman, DAMAN);
+  financial("The Gate", difcGateDistrict, DIFC_GATE);
+  financial("Gate Village", difcGateVillage, VILLAGE_AT);
+  financial("Gate Avenue", gateAvenueNorth, NORTH);
+  financial("Gate Avenue South", gateAvenueSouth, AVENUE_SOUTH);
+  put("Millennium Tower", millenniumTower, ...MILLENNIUM);
+  put("Opalz", opalz, ...OPALZ);
+  put("Oxford Gardens", oxfordGardens, ...OXFORD);
+  put("Skyz", skyz, ...SKYZ);
+  put("Siraj Tower", sirajTower, ...SIRAJ);
+  put("Control Tower", controlTower, ...CONTROL);
+  put("JAFZA View 18 and 19", jafzaViews, ...JAFZA);
+  put("Ibn Battuta Gate", ibnBattutaGate, ...BATTUTA);
+  put("Control tower of Dubai Airport", dxbTower, ...DXB_TOWER);
+  put("Control tower of Al Maktoum Airport", dwcTower, ...DWC_TOWER);
+  put("Dubai Airport Concourse D", concourseD, ...CONCOURSE_D);
+  put("Noor Energy 1", noorEnergy, ...NOOR);
   for (const { at, build } of ittihadPark) put("Al Ittihad Park", build, ...at);
   for (const { at, build } of crescentWalk)
     put("Palm Jumeirah promenade", build, ...at);
+  list.push(...marinaWalk());
+  for (const { name, at, build } of marinaRoads) put(name, build, ...at);
+  for (const [name, build, at] of marinaWest) put(name, build, ...at);
   return list;
 }

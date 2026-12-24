@@ -1,0 +1,38 @@
+{
+  "area": "jlt-towers",
+  "buildings": [
+    {
+      "id": "e0d06710",
+      "remove": true
+    },
+    {
+      "id": "82aa265e",
+      "remove": true,
+      "name": "Base of Viewz by Danube 2",
+      "source": "part of the model in landmarks/jlt-towers-canal.ts"
+    },
+    {
+      "id": "72dfdba5",
+      "remove": true,
+      "name": "Base of Viewz by Danube 1",
+      "source": "part of the model in landmarks/jlt-towers-canal.ts"
+    },
+    {
+      "id": "9b8436a8",
+      "remove": true,
+      "name": "Marriott Residences JLT",
+      "source": "model in landmarks/jlt-towers-canal.ts, as photographed in September 2026 (propsearch.ae/dubai/marriott-residences-jlt)"
+    },
+    {
+      "id": "7f1ccd16",
+      "name": "Diamondz by Danube",
+      "floors": 5,
+      "height": 20,
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#a59d90",
+      "crown": "flat",
+      "source": "building site, five raw storeys in September 2026 (propsearch.ae/dubai/diamondz-by-danube)"
+    }
+  ]
+}

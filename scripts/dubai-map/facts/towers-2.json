@@ -10,7 +10,8 @@
       "glass": "blue",
       "crown": "frame",
       "style": "glass",
-      "source": "photographs on propsearch.ae/dubai/amesco-tower"
+      "source": "photographs on propsearch.ae/dubai/amesco-tower",
+      "remove": true
     },
     {
       "id": "7c041897",
@@ -20,7 +21,8 @@
       "trim": "#c9c4b8",
       "glass": "blue",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/orra-the-embankment"
+      "source": "photographs on propsearch.ae/dubai/orra-the-embankment",
+      "remove": true
     },
     {
       "id": "5a047ab4",
@@ -31,7 +33,9 @@
       "glass": "black",
       "crown": "flat",
       "podium": 4,
-      "source": "photographs on propsearch.ae/dubai/pullman-jlt-hotel-residence"
+      "source": "143 m, 35 storeys: skyscrapercenter.com (CTBUH); photographs on propsearch.ae/dubai/pullman-jlt-hotel-residence",
+      "floors": 35,
+      "height": 143
     },
     {
       "id": "4981892c",
@@ -54,24 +58,6 @@
       "source": "photographs on bayut.com/buildings/vida-residence-1"
     },
     {
-      "name": "MBL Signature",
-      "add": true,
-      "lat": 25.0778,
-      "lon": 55.14745,
-      "width": 32,
-      "depth": 32,
-      "angle": 129,
-      "floors": 27,
-      "height": 96,
-      "style": "apartment",
-      "look": "balcony_bands",
-      "wall": "#c9b48f",
-      "trim": "#dcd0b4",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/mbl-signature; 27 storeys, propsearch.ae/dubai/mbl-signature; structure topped out and being glazed; placed on the empty plot of Cluster R in the map; plan size read off that plot"
-    },
-    {
       "id": "674bb14a",
       "name": "DT1",
       "look": "grid",
@@ -89,7 +75,8 @@
       "trim": "#6d5a48",
       "glass": "blue",
       "crown": "frame",
-      "source": "photographs on propsearch.ae/dubai/the-sterling"
+      "source": "photographs on propsearch.ae/dubai/the-sterling",
+      "remove": true
     },
     {
       "id": "86947ca8",
@@ -99,7 +86,8 @@
       "trim": "#6d5a48",
       "glass": "blue",
       "crown": "frame",
-      "source": "photographs on propsearch.ae/dubai/the-sterling"
+      "source": "photographs on propsearch.ae/dubai/the-sterling",
+      "remove": true
     },
     {
       "id": "5532c63d",
@@ -108,7 +96,8 @@
       "wall": "#b9bcbd",
       "trim": "#4b4e52",
       "glass": "teal",
-      "source": "photographs on famproperties.com/business-bay-dubai/damac-maison-cour-jardin"
+      "source": "photographs on famproperties.com/business-bay-dubai/damac-maison-cour-jardin",
+      "remove": true
     },
     {
       "id": "45ea4976",
@@ -119,7 +108,8 @@
       "glass": "green",
       "crown": "flat",
       "podium": 3,
-      "source": "photographs on propsearch.ae/dubai/damac-maison-majestine, bayut.com/buildings/damac-maison-majestine"
+      "source": "photographs on propsearch.ae/dubai/damac-maison-majestine, bayut.com/buildings/damac-maison-majestine",
+      "remove": true
     },
     {
       "id": "e0d2a044",
@@ -129,7 +119,8 @@
       "trim": "#c9c4b8",
       "glass": "black",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/polaris; bare concrete frame, work stopped"
+      "source": "photographs on propsearch.ae/dubai/polaris; bare concrete frame, work stopped",
+      "remove": true
     },
     {
       "id": "43579330",
@@ -140,7 +131,8 @@
       "glass": "blue",
       "crown": "crescent",
       "style": "glass",
-      "source": "photographs on propsearch.ae/dubai/park-lane-tower, bayut.com/buildings/park-lane-tower, cushwake.ae/en/guides/towers/park-lane-tower"
+      "source": "photographs on propsearch.ae/dubai/park-lane-tower, bayut.com/buildings/park-lane-tower, cushwake.ae/en/guides/towers/park-lane-tower",
+      "remove": true
     },
     {
       "id": "7e6132a8",
@@ -150,7 +142,8 @@
       "trim": "#f2f0ea",
       "glass": "black",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/west-bay-tower"
+      "source": "photographs on propsearch.ae/dubai/west-bay-tower",
+      "remove": true
     },
     {
       "id": "34a69973",
@@ -160,7 +153,9 @@
       "trim": "#6d5a48",
       "glass": "black",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/moon-tower, famproperties.com/buildings/moon-tower"
+      "source": "photographs on propsearch.ae/dubai/moon-tower, famproperties.com/buildings/moon-tower",
+      "height": 76,
+      "floors": 21
     },
     {
       "id": "6b5627f2",
@@ -170,7 +165,8 @@
       "trim": "#f2f0ea",
       "glass": "silver",
       "crown": "crescent",
-      "source": "photographs on propsearch.ae/dubai/jumeirah-living-business-bay"
+      "source": "photographs on propsearch.ae/dubai/jumeirah-living-business-bay",
+      "remove": true
     },
     {
       "id": "84a10bdc",
@@ -180,7 +176,8 @@
       "trim": "#f2f0ea",
       "glass": "bronze",
       "crown": "flat",
-      "source": "pictures on propsearch.ae/dubai/dg1-living; design rendering, being built, due April 2027"
+      "source": "pictures on propsearch.ae/dubai/dg1-living; design rendering, being built, due April 2027",
+      "remove": true
     },
     {
       "id": "9780ceed",
@@ -212,7 +209,8 @@
       "glass": "black",
       "crown": "flat",
       "podium": 3,
-      "source": "photographs on propsearch.ae/dubai/mama-shelter-dubai"
+      "source": "photographs on propsearch.ae/dubai/mama-shelter-dubai",
+      "remove": true
     },
     {
       "id": "698dae8e",
@@ -222,7 +220,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/elite-business-bay, bayut.com/buildings/elite-business-bay-residence"
+      "source": "photographs on propsearch.ae/dubai/elite-business-bay, bayut.com/buildings/elite-business-bay-residence",
+      "remove": true
     },
     {
       "id": "766bf4a5",
@@ -232,17 +231,20 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "frame",
-      "source": "photographs on propsearch.ae/dubai/sol-avenue, famproperties.com/buildings/sol-avenue"
+      "source": "photographs on propsearch.ae/dubai/sol-avenue, famproperties.com/buildings/sol-avenue",
+      "remove": true
     },
     {
       "id": "7ed3a8e9",
       "name": "Future Tower",
       "look": "balcony_bands",
-      "wall": "#dadbd8",
+      "wall": "#c9ccca",
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/future-tower"
+      "source": "photographs on propsearch.ae/dubai/future-tower",
+      "height": 108,
+      "podium": 4
     },
     {
       "id": "20fd772a",
@@ -322,7 +324,8 @@
       "trim": "#c9c4b8",
       "glass": "blue",
       "crown": "stepped",
-      "source": "photographs on propsearch.ae/dubai/damac-maison-the-voleo"
+      "source": "photographs on propsearch.ae/dubai/damac-maison-the-voleo",
+      "remove": true
     },
     {
       "id": "19e65ba5",
@@ -344,7 +347,8 @@
       "trim": "#dcd0b4",
       "glass": "blue",
       "crown": "crescent",
-      "source": "photographs on propsearch.ae/dubai/al-noor-tower-business-bay"
+      "source": "photographs on propsearch.ae/dubai/al-noor-tower-business-bay",
+      "remove": true
     },
     {
       "id": "4dd87f3d",
@@ -354,7 +358,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "slope",
-      "source": "photographs on propsearch.ae/dubai/the-bay"
+      "source": "photographs on propsearch.ae/dubai/the-bay",
+      "remove": true
     },
     {
       "id": "eb2c3249",
@@ -364,7 +369,8 @@
       "trim": "#c8402e",
       "glass": "blue",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/mag-318; red band with the name round the podium"
+      "source": "photographs on propsearch.ae/dubai/mag-318; red band with the name round the podium",
+      "remove": true
     },
     {
       "id": "5b1929b5",
@@ -374,7 +380,8 @@
       "trim": "#8f9296",
       "glass": "blue",
       "crown": "stepped",
-      "source": "photographs on propsearch.ae/dubai/saas-business-bay"
+      "source": "photographs on propsearch.ae/dubai/saas-business-bay",
+      "remove": true
     },
     {
       "id": "0ff8c3d6",
@@ -384,7 +391,8 @@
       "trim": "#6d5a48",
       "glass": "bronze",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/the-edge-business-bay; The Edge; design rendering, due end of 2026"
+      "source": "photographs on propsearch.ae/dubai/the-edge-business-bay; The Edge; design rendering, due end of 2026",
+      "remove": true
     },
     {
       "id": "08365531",
@@ -394,7 +402,8 @@
       "trim": "#6d5a48",
       "glass": "bronze",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/the-edge-business-bay; The Edge; design rendering, due end of 2026"
+      "source": "photographs on propsearch.ae/dubai/the-edge-business-bay; The Edge; design rendering, due end of 2026",
+      "remove": true
     },
     {
       "id": "dea43d32",
@@ -404,7 +413,8 @@
       "trim": "#c9c4b8",
       "glass": "blue",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/15-northside"
+      "source": "photographs on propsearch.ae/dubai/15-northside",
+      "remove": true
     },
     {
       "id": "3152ae97",
@@ -415,7 +425,8 @@
       "glass": "blue",
       "crown": "frame",
       "style": "glass",
-      "source": "photographs on propsearch.ae/dubai/marquise-square-tower"
+      "source": "photographs on propsearch.ae/dubai/marquise-square-tower",
+      "remove": true
     },
     {
       "id": "6688d4e2",
@@ -425,7 +436,9 @@
       "trim": "#dcd0b4",
       "glass": "green",
       "crown": "slope",
-      "source": "photographs on propsearch.ae/dubai/al-madar-scala-tower"
+      "source": "photographs on propsearch.ae/dubai/al-madar-scala-tower",
+      "height": 88,
+      "floors": 22
     },
     {
       "id": "2875390b",
@@ -445,7 +458,8 @@
       "trim": "#f2f0ea",
       "glass": "black",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/upside-business-bay"
+      "source": "photographs on propsearch.ae/dubai/upside-business-bay",
+      "remove": true
     },
     {
       "id": "d38a0011",
@@ -466,7 +480,8 @@
       "glass": "blue",
       "crown": "stepped",
       "style": "apartment",
-      "source": "photographs on propsearch.ae/dubai/urban-oasis-by-missoni"
+      "source": "photographs on propsearch.ae/dubai/urban-oasis-by-missoni",
+      "remove": true
     },
     {
       "id": "71804c6b",
@@ -476,7 +491,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "frame",
-      "source": "photographs on propsearch.ae/dubai/damac-maison-prive"
+      "source": "photographs on propsearch.ae/dubai/damac-maison-prive",
+      "remove": true
     },
     {
       "id": "8ce65f47",
@@ -487,7 +503,9 @@
       "glass": "blue",
       "crown": "flat",
       "style": "glass",
-      "source": "photographs on propsearch.ae/dubai/majestic-tower"
+      "source": "photographs on propsearch.ae/dubai/majestic-tower",
+      "height": 80,
+      "floors": 23
     },
     {
       "id": "492ec86b",
@@ -497,7 +515,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "stepped",
-      "source": "photographs on propsearch.ae/dubai/al-manara-tower-business-bay, cushwake.ae/en/guides/towers/al-manara-tower, famproperties.com/buildings/al-manara-tower"
+      "source": "photographs on propsearch.ae/dubai/al-manara-tower-business-bay, cushwake.ae/en/guides/towers/al-manara-tower, famproperties.com/buildings/al-manara-tower",
+      "remove": true
     },
     {
       "id": "6ee9cb52",
@@ -537,7 +556,9 @@
       "trim": "#dcd0b4",
       "glass": "teal",
       "crown": "stepped",
-      "source": "photographs on bayut.com/buildings/clayton-residency, famproperties.com/buildings/clayton-residency"
+      "source": "photographs on bayut.com/buildings/clayton-residency, famproperties.com/buildings/clayton-residency",
+      "height": 92,
+      "floors": 23
     },
     {
       "id": "41135dfc",
@@ -547,7 +568,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "stepped",
-      "source": "photographs on propsearch.ae/dubai/west-wharf"
+      "source": "photographs on propsearch.ae/dubai/west-wharf",
+      "remove": true
     },
     {
       "id": "a79d9da6",
@@ -557,7 +579,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "slope",
-      "source": "photographs on propsearch.ae/dubai/bayz-by-danube"
+      "source": "photographs on propsearch.ae/dubai/bayz-by-danube",
+      "remove": true
     },
     {
       "id": "f0fc2280",
@@ -567,7 +590,8 @@
       "trim": "#b98a55",
       "glass": "silver",
       "crown": "slope",
-      "source": "photographs on propsearch.ae/dubai/hilton-garden-inn-business-bay"
+      "source": "photographs on propsearch.ae/dubai/hilton-garden-inn-business-bay",
+      "remove": true
     },
     {
       "id": "335a2e05",
@@ -577,7 +601,8 @@
       "trim": "#b98a55",
       "glass": "silver",
       "crown": "slope",
-      "source": "photographs on propsearch.ae/dubai/holiday-inn-business-bay"
+      "source": "photographs on propsearch.ae/dubai/holiday-inn-business-bay",
+      "remove": true
     },
     {
       "id": "915d2696",
@@ -597,7 +622,8 @@
       "trim": "#d8b15a",
       "glass": "blue",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/ag-tower-business-bay, bayut.com/buildings/ag-tower"
+      "source": "photographs on propsearch.ae/dubai/ag-tower-business-bay, bayut.com/buildings/ag-tower",
+      "remove": true
     },
     {
       "id": "396869a7",
@@ -607,7 +633,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "stepped",
-      "source": "photographs on propsearch.ae/dubai/one-of-one-luxury-residences"
+      "source": "photographs on propsearch.ae/dubai/one-of-one-luxury-residences",
+      "remove": true
     },
     {
       "id": "d891844a",
@@ -685,12 +712,13 @@
       "id": "08e0b30d",
       "name": "Canal Central Hotel",
       "look": "curtain",
-      "wall": "#7d858c",
+      "wall": "#5b646c",
       "trim": "#8f9296",
-      "glass": "silver",
-      "crown": "flat",
+      "glass": "black",
+      "crown": "slope",
       "style": "glass",
-      "source": "photographs on famproperties.com/buildings/canal-central-hotel"
+      "source": "photographs on famproperties.com/buildings/canal-central-hotel",
+      "height": 89.4
     },
     {
       "id": "eb0e6398",
@@ -700,7 +728,8 @@
       "trim": "#dcd0b4",
       "glass": "black",
       "crown": "flat",
-      "source": "photographs on bayut.com/buildings/residence-22, famproperties.com/buildings/residence-22"
+      "source": "photographs on bayut.com/buildings/residence-22, famproperties.com/buildings/residence-22",
+      "remove": true
     },
     {
       "id": "2a0f8455",
@@ -710,7 +739,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "flat",
-      "source": "photographs on famproperties.com/business-bay-dubai/empire-heights, cushwake.ae/en/guides/towers/empire-heights"
+      "source": "photographs on famproperties.com/business-bay-dubai/empire-heights, cushwake.ae/en/guides/towers/empire-heights",
+      "remove": true
     },
     {
       "id": "1b9b6957",
@@ -740,7 +770,9 @@
       "trim": "#8a4b32",
       "glass": "green",
       "crown": "frame",
-      "source": "photographs on bayut.com/buildings/eni-coral-tower, famproperties.com/buildings/eni-coral-tower"
+      "source": "photographs on bayut.com/buildings/eni-coral-tower, famproperties.com/buildings/eni-coral-tower",
+      "height": 74,
+      "floors": 20
     },
     {
       "id": "b4989c2c",
@@ -750,7 +782,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "slope",
-      "source": "photographs on bayut.com/buildings/the-distinction"
+      "source": "photographs on bayut.com/buildings/the-distinction",
+      "remove": true
     },
     {
       "id": "c7247772",
@@ -760,7 +793,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "frame",
-      "source": "photographs on bayut.com/buildings/vera-residences"
+      "source": "photographs on bayut.com/buildings/vera-residences",
+      "remove": true
     },
     {
       "id": "4ed8660a",
@@ -770,7 +804,8 @@
       "trim": "#b98a55",
       "glass": "blue",
       "crown": "flat",
-      "source": "photographs on bayut.com/buildings/westburry-tower-2"
+      "source": "photographs on bayut.com/buildings/westburry-tower-2",
+      "remove": true
     },
     {
       "id": "54f355c5",
@@ -780,7 +815,9 @@
       "trim": "#dcd0b4",
       "glass": "blue",
       "crown": "stepped",
-      "source": "photographs on bayut.com/buildings/hamilton-residency, famproperties.com/buildings/hamilton-residency"
+      "source": "photographs on bayut.com/buildings/hamilton-residency, famproperties.com/buildings/hamilton-residency",
+      "height": 78,
+      "floors": 20
     },
     {
       "id": "683d0590",
@@ -790,17 +827,20 @@
       "trim": "#f2f0ea",
       "glass": "black",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/aykon-city"
+      "source": "photographs on propsearch.ae/dubai/aykon-city",
+      "remove": true
     },
     {
       "id": "9728a4de",
-      "name": "Manazel Al Safa Tower",
+      "name": "Al Tayer Tower",
       "look": "ribbon",
       "wall": "#b3bfca",
       "trim": "#c9c4b8",
       "glass": "blue",
       "crown": "stepped",
-      "source": "photographs on propsearch.ae/dubai/manazel-al-safa-tower"
+      "source": "photographs on propsearch.ae/dubai/manazel-al-safa-tower",
+      "height": 225,
+      "floors": 55
     },
     {
       "id": "0aadef21",
@@ -832,7 +872,8 @@
       "glass": "black",
       "crown": "flat",
       "style": "glass",
-      "source": "photographs on cushwake.ae/en/guides/towers/one-by-omniyat, famproperties.com/buildings/the-prism"
+      "source": "photographs on cushwake.ae/en/guides/towers/one-by-omniyat, famproperties.com/buildings/the-prism",
+      "remove": true
     },
     {
       "id": "71311441",
@@ -904,7 +945,8 @@
       "glass": "teal",
       "crown": "stepped",
       "style": "glass",
-      "source": "photographs on propsearch.ae/dubai/al-attar-tower, bayut.com/buildings/al-attar-tower"
+      "source": "photographs on propsearch.ae/dubai/al-attar-tower, bayut.com/buildings/al-attar-tower",
+      "remove": true
     },
     {
       "id": "436c8170",
@@ -1225,7 +1267,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/opalz-by-danube"
+      "source": "photographs on propsearch.ae/dubai/opalz-by-danube",
+      "remove": true
     },
     {
       "id": "3a5b9191",
@@ -1304,7 +1347,8 @@
       "trim": "#f2f0ea",
       "glass": "black",
       "crown": "flat",
-      "source": "photographs on propsearch.ae/dubai/oxford-gardens"
+      "source": "photographs on propsearch.ae/dubai/oxford-gardens",
+      "remove": true
     },
     {
       "id": "c2543ebe",
@@ -1447,7 +1491,8 @@
       "glass": "blue",
       "crown": "frame",
       "podium": 5,
-      "source": "photographs on propsearch.ae/dubai/skyz-by-danube"
+      "source": "photographs on propsearch.ae/dubai/skyz-by-danube",
+      "remove": true
     },
     {
       "id": "64f1c73a",
@@ -1457,7 +1502,8 @@
       "trim": "#f2f0ea",
       "glass": "blue",
       "crown": "spire",
-      "source": "photographs on propsearch.ae/dubai/siraj-tower"
+      "source": "photographs on propsearch.ae/dubai/siraj-tower",
+      "remove": true
     },
     {
       "id": "a4b37a10",
@@ -1510,7 +1556,8 @@
       "glass": "blue",
       "crown": "frame",
       "style": "glass",
-      "source": "photographs on propsearch.ae/dubai/control-tower"
+      "source": "photographs on propsearch.ae/dubai/control-tower",
+      "remove": true
     },
     {
       "id": "7d67bdd3",

@@ -43,8 +43,17 @@ export function extent(mesh: THREE.Mesh): THREE.Sphere {
 }
 
 /** Details meant to be seen from afar gain little from showing even further. */
-const shownTo = (reach: number) =>
+export const shownTo = (reach: number) =>
   reach * Math.min(thrift.reach, 1 + 300 / reach);
+
+/**
+ * What is being built: at first only what always shows, so that a model stands
+ * early. Its close-up parts, all that `fading` wraps, follow when somebody comes
+ * near; then the whole model is built again.
+ */
+export const stage = { early: false };
+/** The name under which a finished part is kept, as it differs by stage. */
+export const keptAs = (key: string) => (stage.early ? `${key} early` : key);
 
 /** Shows an object up to `reach` metres, more or less with the quality. */
 export function fading(object: THREE.Object3D, reach: number) {
@@ -68,6 +77,10 @@ export const thrift = {
   reach: 1,
   tinyShadows: true,
 };
+
+/** Layers of something drawn with its neighbours, which casts no matter what. */
+export const maskOf = (role: keyof typeof roles, ...more: number[]) =>
+  [0, ...roles[role], ...more].reduce((mask, layer) => mask | (1 << layer), 0);
 
 export function casts(object: THREE.Object3D, role: keyof typeof roles) {
   if (role === "tiny" && !thrift.tinyShadows) return;

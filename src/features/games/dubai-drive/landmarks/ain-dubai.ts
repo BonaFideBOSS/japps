@@ -4,6 +4,7 @@ import {
   lamp,
   Model,
   metal,
+  onWheel,
   oval,
   paint,
   rect,
@@ -14,10 +15,15 @@ import { longAxis, type Point } from "./kit";
 
 /**
  * Ain Dubai on Bluewaters Island, 250 m: a triangular-truss rim with 48 glass
- * cabins outside it, tension cables to the spindle and four tapered legs.
+ * cabins outside it, tension cables to the spindle and four tapered legs. One
+ * turn takes 38 minutes.
  */
 export function ainDubai(ring: Point[]) {
   const m = new Model(1500);
+  // What turns, and what rides on it.
+  const wheel = new Model(1500);
+  const cabins = new Model(1500);
+  const rate = (Math.PI * 2) / (38 * 60);
   const R = 117;
   const hub = 130;
   const white = paint("#f2f3f1", 0.16);
@@ -37,7 +43,7 @@ export function ainDubai(ring: Point[]) {
   ];
   const hoop = (r: number, z: number, thick: number, finish = steel) => {
     const n = 96;
-    m.bar(
+    wheel.bar(
       Array.from({ length: n + 1 }, (_, i) => on((i / n) * Math.PI * 2, r, z)),
       thick,
       finish,
@@ -54,18 +60,23 @@ export function ainDubai(ring: Point[]) {
     const a = (i / cells) * Math.PI * 2;
     const b = ((i + 0.5) / cells) * Math.PI * 2;
     const c = ((i + 1) / cells) * Math.PI * 2;
-    m.fine = i % 2 > 0;
+    wheel.fine = i % 2 > 0;
     for (const z of [-4.6, 4.6])
-      m.bar([on(a, R - 8, z), on(b, R, 0), on(c, R - 8, z)], 0.36, white, 4);
-    m.bar([on(a, R - 8, -4.6), on(a, R - 8, 4.6)], 0.36, white, 4);
+      wheel.bar(
+        [on(a, R - 8, z), on(b, R, 0), on(c, R - 8, z)],
+        0.36,
+        white,
+        4,
+      );
+    wheel.bar([on(a, R - 8, -4.6), on(a, R - 8, 4.6)], 0.36, white, 4);
   }
-  m.fine = false;
+  wheel.fine = false;
   // Cables fan from both ends of the spindle.
   for (let i = 0; i < 96; i++) {
     const a = ((i + (i % 2 ? 0.35 : 0)) / 96) * Math.PI * 2;
     const s = i % 2 ? 1 : -1;
     beamPath(
-      m,
+      wheel,
       [on(a + 0.25 * s, 5, s * 15), on(a, R - 8, s * 4.6)],
       0.13,
       white,
@@ -131,9 +142,9 @@ export function ainDubai(ring: Point[]) {
   for (let i = 0; i < 48; i++) {
     const a = ((i + 0.5) / 48) * Math.PI * 2;
     const [x, y] = on(a, R + 5.2, 0);
-    m.at(x, y, 0, Math.PI / 2, () => {
+    cabins.at(x, y, 0, Math.PI / 2, () => {
       const hull = (r: number, k: number) => oval(k, r, 14);
-      m.tower(
+      cabins.tower(
         [
           { y: -2.3, p: hull(1.2, 3) },
           { y: -1.5, p: hull(2.3, 4.6) },
@@ -141,7 +152,7 @@ export function ainDubai(ring: Point[]) {
         white,
         null,
       );
-      m.tower(
+      cabins.tower(
         [
           { y: -1.5, p: hull(2.35, 4.6) },
           { y: 0.6, p: hull(2.5, 4.8) },
@@ -150,7 +161,7 @@ export function ainDubai(ring: Point[]) {
         glass,
         null,
       );
-      m.tower(
+      cabins.tower(
         [
           { y: 1.7, p: hull(2, 4.1) },
           { y: 2.4, p: hull(0.9, 2.6) },
@@ -159,7 +170,7 @@ export function ainDubai(ring: Point[]) {
         white,
       );
     });
-    m.bar([on(a, R + 0.8, 0), on(a, R + 3.4, 0)], 0.9, white, 6);
+    wheel.bar([on(a, R + 0.8, 0), on(a, R + 3.4, 0)], 0.9, white, 6);
   }
   // The wheel turns through a sloping white block. On it two pods hang over
   // both sides of the rim and hold the drives; sizes are estimated.
@@ -231,6 +242,10 @@ export function ainDubai(ring: Point[]) {
   }
   m.box([south * 47.6, 1.1, 0], [0.5, 1, 31], white);
   const group = m.build();
+  group.add(
+    ...wheel.build(onWheel({ hub, rate })).children,
+    ...cabins.build(onWheel({ hub, rate, cabins: 48, rim: R + 5.2 })).children,
+  );
   group.add(
     name("AIN DUBAI", 26, "#9fabb3", [
       [[south * 47.9, 3.3, 0], (south * Math.PI) / 2],

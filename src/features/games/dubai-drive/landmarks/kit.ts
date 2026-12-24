@@ -6,10 +6,12 @@ import { patch } from "../shaders";
 
 export { mergeGeometries };
 
-export type Part = [THREE.BufferGeometry, string];
+/** A shape, its colour, and how it moves: 0 to 1 for cloth, 2 for water. */
+export type Part = [THREE.BufferGeometry, string, number?];
 
 export function merge(parts: Part[]) {
-  const list = parts.map(([geometry, hex]) => {
+  const lively = parts.some(([, , live]) => live);
+  const list = parts.map(([geometry, hex, live = 0]) => {
     const g = geometry.index ? geometry.toNonIndexed() : geometry;
     for (const name of Object.keys(g.attributes))
       if (name !== "position" && name !== "normal") g.deleteAttribute(name);
@@ -18,6 +20,11 @@ export function merge(parts: Part[]) {
     const data = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) color.toArray(data, i * 3);
     g.setAttribute("color", new THREE.BufferAttribute(data, 3));
+    if (lively)
+      g.setAttribute(
+        "aLive",
+        new THREE.BufferAttribute(new Float32Array(count).fill(live), 1),
+      );
     return g;
   });
   const merged = mergeGeometries(list);
@@ -143,14 +150,18 @@ export function longAxis(ring: Point[]): Point {
   return [best[0], best[1]];
 }
 
-/** An empty group that builds its model when the yard asks for it. */
+/** Hands over all children, of which there may be none, see `stage`. */
+export function adopt(group: THREE.Group, model: THREE.Object3D) {
+  for (const child of [...model.children]) group.add(child);
+}
+
+/** An empty group that builds its model whenever the yard asks for it. */
 export function later(build: () => THREE.Group) {
   const group = new THREE.Group();
   group.userData.raise = () => {
-    group.userData.raise = undefined;
     const model = build();
     group.rotation.copy(model.rotation);
-    group.add(...model.children);
+    adopt(group, model);
   };
   return group;
 }

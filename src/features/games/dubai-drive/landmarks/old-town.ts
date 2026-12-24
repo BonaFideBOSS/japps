@@ -1,5 +1,14 @@
 // Small monuments of Bur Dubai and Deira.
-import { type Finish, lamp, leaf, Model, oval, paint, paved } from "./coat";
+import {
+  type Finish,
+  lamp,
+  leaf,
+  Model,
+  oval,
+  paint,
+  paved,
+  spray,
+} from "./coat";
 import type { Point } from "./kit";
 
 /** Al Fahidi Fort, 1787: coral walls, a round tower and two square ones. */
@@ -143,7 +152,7 @@ export function clocktower() {
         [Math.cos(a) * r * 1.15, i % 2 ? 3.6 : 2.5, Math.sin(a) * r * 1.15],
       ],
       0.05,
-      lamp("#b79be0", 0.35),
+      spray("#d8ccf0", 0.35),
       5,
       0.16,
     );

@@ -84,7 +84,7 @@ export function etihadMuseum(ring: Point[]) {
     }
   });
   // Flagpole on the lawn beside Union House, with the flag of the Emirates.
-  m.at(-92, 0, 14, 0, () => {
+  m.at(-139, 0, 14.5, 0, () => {
     m.bar(
       [
         [0, 0, 0],
@@ -97,31 +97,9 @@ export function etihadMuseum(ring: Point[]) {
       0.6,
     );
     m.box([0, 121, 0], [1.4, 1.4, 1.4], paint("#d8b25c", 0.6));
-    const cloth = (u: number, v: number): Vec => [
-      0.7 + u * 38 * 0.96,
-      98 + v * 20 - u * u * 3.4,
-      Math.sin(u * 7.5 + v * 0.8) * 2.1 * u ** 0.6,
-    ];
-    const strip = (
-      u0: number,
-      u1: number,
-      v0: number,
-      v1: number,
-      color: string,
-    ) => {
-      m.sheet(
-        18,
-        2,
-        (u, v) => cloth(u0 + (u1 - u0) * u, v0 + (v1 - v0) * v),
-        paint(color, 0.8),
-      );
-    };
-    strip(0, 0.25, 0, 1, "#c8202f");
-    strip(0.25, 1, 2 / 3, 1, "#1d7a43");
-    strip(0.25, 1, 1 / 3, 2 / 3, "#f4f4f0");
-    strip(0.25, 1, 0, 1 / 3, "#16181a");
+    m.flag([0.8, 98, 0], 38, 20, "emirates", 0.45);
   });
-  m.box([-92, 0, 14], [6, 0.8, 6], stone("#d8cdb8", 0.8));
-  m.box([-92, 0.9, 17.2], [0.5, 0.4, 0.3], lamp("#ffffff", 1));
+  m.box([-139, 0, 14.5], [6, 0.8, 6], stone("#d8cdb8", 0.8));
+  m.box([-139, 0.9, 17.7], [0.5, 0.4, 0.3], lamp("#ffffff", 1));
   return m.build();
 }

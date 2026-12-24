@@ -49,16 +49,45 @@ export interface Deck {
   bays: readonly number[];
   /** The two small car parks behind the ring, by the lake. */
   lots: readonly Box[];
-  /** Walls with shops, and the name and trade of each bay's tenant. */
+  /** Lines of the rim over arcades of shops, and the name and trade of each bay's tenant. */
   shops: readonly {
+    line: readonly number[];
+    /** One list for every straight piece of the line. */
+    tenants: readonly (readonly (string | number)[])[];
+  }[];
+  /** Shop fronts on the deck, in the walls of the podiums. */
+  fronts: readonly {
     wall: readonly number[];
     tenants: readonly (string | number)[];
   }[];
+  /** For each of `bays`: 1 under a solar roof, 2 under plain white sheets. */
+  roofed: readonly number[];
+  /** Shop floors around the towers: left, by the lake or right, and their height. */
+  podiums: readonly { at: number; high: number; ring: readonly number[] }[];
+  /** Middles of the round stairs down to the lake. */
+  stairs: readonly (readonly number[])[];
+  /** Colours of the walls, names on the board, and the kind of bays by the lake. */
+  look: {
+    wall: string;
+    base: readonly string[];
+    names: readonly string[];
+    arabic: readonly string[];
+    rear: string;
+  };
+  /** Where the ramp reaches the deck, if further out than `RAMP`. */
+  ramp?: number;
+  /** Lanes that lead through the front walls into the storey below instead of beside the ramp. */
+  mouths?: readonly number[];
   /** Spaces of the car parks by the lake, listed like `bays`. */
   rear: readonly number[];
   towers: readonly { name: string; box: Box }[];
 }
 export const decks: readonly Deck[] = deckData;
+
+/** Distance from the middle of the roundabout to the top of the ramp. */
+export const rampAt = (deck: Deck) => deck.ramp ?? RAMP;
+/** Whether lanes at street level run beside the ramp, between the halls. */
+export const hasLanes = (deck: Deck) => deck.ramp === undefined;
 
 /** Distance from the middle to the hall on the side of `x`. */
 export const hallAt = ({ half }: Deck, x: number) => half[x < 0 ? 0 : 1];
@@ -69,6 +98,12 @@ export const gatesAt = ({ gates }: Deck, x: number) => gates[x < 0 ? 0 : 1];
 /** Middle of the lane at street level beside the ramp, on the side of `x`. */
 export const laneAt = (deck: Deck, x: number) =>
   (Math.sign(x) * (WAY + hallAt(deck, x))) / 2;
+
+/** Middles of all lanes at the foot of a ramp, from left to right. */
+export const lanesAt = (deck: Deck) => {
+  const [left, right] = deck.mouths ?? [laneAt(deck, -1), laneAt(deck, 1)];
+  return [left, -3, 3, right];
+};
 
 /** Height of the street below a deck, from that at the deck's middle. */
 export const streetBelow = ({ rise: [a, b, c] }: Deck, x: number, z: number) =>
@@ -99,11 +134,15 @@ export function takenByDeck(
 ) {
   return list.some((d) => {
     const [ex, ez] = [x - d.x, z - d.z];
-    if (Math.abs(ex) > 130 || Math.abs(ez) > 130) return false;
+    if (Math.abs(ex) > 150 || Math.abs(ez) > 150) return false;
     const [c, s] = [Math.cos(d.turn), Math.sin(d.turn)];
     const u = ex * c - ez * s;
     const v = ex * s + ez * c;
-    if (Math.abs(u) < hallAt(d, u) + room && v > RAMP - 1 && v < d.end + room)
+    if (
+      Math.abs(u) < hallAt(d, u) + room &&
+      v > rampAt(d) - 1 &&
+      v < d.end + room
+    )
       return true;
     return [-room, room].some((a) =>
       [-room, room].some((b) => onDeck(d, u + a, v + b)),
@@ -115,7 +154,7 @@ export function takenByDeck(
 export const decksNear = (x: number, z: number, size: number) =>
   decks.filter(
     (d) =>
-      Math.abs(d.x - x) < size / 2 + 130 && Math.abs(d.z - z) < size / 2 + 130,
+      Math.abs(d.x - x) < size / 2 + 150 && Math.abs(d.z - z) < size / 2 + 150,
   );
 
 /** Ground level with the decks on top of it; `level` is the bare ground. */
@@ -127,15 +166,16 @@ export function deckHeight(
 ) {
   for (const d of list) {
     const [ex, ez] = [x - d.x, z - d.z];
-    if (Math.abs(ex) > 130 || Math.abs(ez) > 130) continue;
+    if (Math.abs(ex) > 150 || Math.abs(ez) > 150) continue;
     const [c, s] = [Math.cos(d.turn), Math.sin(d.turn)];
     const u = ex * c - ez * s;
     const v = ex * s + ez * c;
     const beside = Math.abs(u) > WAY;
-    if (Math.abs(u) < hallAt(d, u) && beside && v > RAMP - 0.5)
+    const from = rampAt(d);
+    if (Math.abs(u) < hallAt(d, u) && beside && v > from - 0.5)
       return v < LANE ? level(d.x, d.z) + DECK : level(x, z);
-    if (!beside && v > RAMP - 0.5 && v < d.foot) {
-      const t = Math.min((d.foot - v) / (d.foot - RAMP), 1);
+    if (!beside && v > from - 0.5 && v < d.foot) {
+      const t = Math.min((d.foot - v) / (d.foot - from), 1);
       const low = level(x, z);
       return low + (level(d.x, d.z) + DECK - low) * t;
     }
