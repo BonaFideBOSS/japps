@@ -44,17 +44,17 @@ node --experimental-strip-types bodies.mjs # last, once all tiles and models are
 A site file `sites/<name>.json` with its own `origin` holds rings and points in metres, x east and
 z south. `tiles.py` and `street_tiles.py` read it, `roads.py` and `rise.py` what concerns roads:
 
-| Key                           | Meaning                                                                          |
-| ----------------------------- | -------------------------------------------------------------------------------- |
-| `ways`, `blocks`, `widths`    | ways the model draws itself, ways paved with grey blocks, widths from pictures   |
-| `rise`                        | bridges whose mapped tags are longer or lower than the real ones, see `rise.py`  |
-| `bare`                        | decks whose parapets and piers a model brings                                    |
+| Key                           | Meaning                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
+| `ways`, `blocks`, `widths`    | ways the model draws itself, ways paved with grey blocks, widths from pictures     |
+| `rise`                        | bridges whose mapped tags are longer or lower than the real ones, see `rise.py`    |
+| `bare`                        | decks whose parapets and piers a model brings                                      |
 | `bridged`                     | where a model has the bridge: raised footpaths of the map go, with rails and piers |
-| `low`                         | where mapped footbridges lie low over ponds, without rails and piers             |
-| `clear`, `own`                | ground without plants and furniture of the map; without its walls, pools, piers  |
-| `plants`, `lamps`, `sand`     | what to add, `sand` with low shrubs by rule                                      |
-| `painted`, `islands`, `plain` | lawns and paving, traffic islands, stretches with unpainted kerbs after pictures |
-| `parking`, `bays`             | parking strips nobody has mapped, on asphalt or on paving blocks                 |
+| `low`                         | where mapped footbridges lie low over ponds, without rails and piers               |
+| `clear`, `own`                | ground without plants and furniture of the map; without its walls, pools, piers    |
+| `plants`, `lamps`, `sand`     | what to add, `sand` with low shrubs by rule                                        |
+| `painted`, `islands`, `plain` | lawns and paving, traffic islands, stretches with unpainted kerbs after pictures   |
+| `parking`, `bays`             | parking strips nobody has mapped, on asphalt or on paving blocks                   |
 
 `street_tiles.py 39_14` and then `tiles.py 39_14` renew single tiles. After `roads.py`, `metro.py` or
 `rise.py` have run, all street tiles have to be built again, because footpaths name their road by its
