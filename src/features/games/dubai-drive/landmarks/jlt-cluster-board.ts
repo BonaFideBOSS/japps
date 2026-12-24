@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import type { Deck } from "../decks";
 import { type Model, paint } from "./coat";
+import { LETTERS, signBoard } from "./lit-sign";
 
 const BRONZE = "#a57f45";
 const NAVY = "#1f2a4d";
@@ -38,8 +39,62 @@ const traders = (deck: Deck) =>
     .filter(({ name }) => name && name.length < 20)
     .sort((a, b) => Number(a.trade > 5) - Number(b.trade > 5));
 
+const RENEWED = { long: 15, wall: 8.4, grey: "#77787c", blue: "#1f2fc4" };
+/**
+ * Cluster M had its board renewed by December 2026: a grey band over the way in
+ * with a heavy white M on blue, and plain framed panels where the shops were.
+ */
+function renewedBoard(m: Model, deck: Deck) {
+  const { long, wall, grey, blue } = RENEWED;
+  const pale = paint(deck.look.wall, 0.12);
+  m.box([wall / 2, -6.4, -0.14], [wall + 0.6, 6.45, 0.72], pale);
+  m.box([long / 2, -HIGH, 0.1], [long, HIGH, 0.44], paint(grey, 0.05));
+  const line = paint("#a9a6a0");
+  for (const y of [-2.45, -3.65, -4.85])
+    m.box([wall / 2, y, 0.235], [wall - 0.6, 0.05, 0.03], line);
+  for (let i = 0; i <= 3; i++)
+    m.box(
+      [0.3 + (i * (wall - 0.6)) / 3, -4.85, 0.235],
+      [0.05, 2.45, 0.03],
+      line,
+    );
+  const sharp = 60;
+  const [w, h] = [Math.round(long * sharp), Math.round(HIGH * sharp)];
+  const sign = signBoard(w, h, (ctx) => {
+    ctx.fillStyle = grey;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = blue;
+    ctx.fillRect(0, 0, h, h);
+    ctx.fillStyle = "#ffffff";
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "center";
+    ctx.font = `900 ${h * 0.88}px ${LETTERS}`;
+    ctx.fillText("M", h / 2, h * 0.81);
+    const rows = [
+      ["HDS Business Centre", "أيتش دي إس بزنيس سنتر"],
+      ["M2", "أم 2"],
+      ["Icon I", "ايقونة I"],
+    ];
+    rows.forEach(([english, arabic], i) => {
+      const y = h * (0.3 + i * 0.27);
+      ctx.font = `600 ${h * 0.2}px ${LETTERS}`;
+      ctx.direction = "ltr";
+      ctx.textAlign = "left";
+      ctx.fillText(english, h * 1.2, y);
+      ctx.direction = "rtl";
+      ctx.textAlign = "right";
+      ctx.fillText(arabic, w - h * 0.2, y);
+    });
+  });
+  return new THREE.Mesh(
+    new THREE.PlaneGeometry(long, HIGH).translate(long / 2, -HIGH / 2, 0.335),
+    sign,
+  );
+}
+
 /** The board stands in front of the wall z = 0, from x = 0 to the right. */
 export function clusterBoard(m: Model, deck: Deck) {
+  if (deck.name === "M") return renewedBoard(m, deck);
   // Cluster K only has its letter, on a plain white wall.
   const alone = deck.name === "K";
   const wide = alone ? HIGH : LONG;

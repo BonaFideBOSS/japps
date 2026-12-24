@@ -101,12 +101,15 @@ import {
   sailGround,
   sandGround,
 } from "./jlt-cluster-grounds";
+import { DIAMONDZ, diamondz } from "./jlt-diamondz";
 import { dubaiArch, indigoIcon } from "./jlt-lake";
 import { blackBoxes, concorde } from "./jlt-lake-east";
 import { goldTower, mazaya, silverTower } from "./jlt-lake-mirrors";
 import { alShera, globalLakeView } from "./jlt-lake-west";
-import { dubaiGate, lagunaTower, meDoRe, preatoniTower } from "./jlt-north";
+import { meDoRe } from "./jlt-me-do-re";
+import { dubaiGate, lagunaTower, preatoniTower } from "./jlt-north";
 import { jltPark } from "./jlt-park";
+import { jltPlazaParts } from "./jlt-plaza";
 import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
 import { hdsCentre, iconTower } from "./jlt-towers";
 import { jltTowers } from "./jlt-towers-list";
@@ -187,6 +190,7 @@ import { KAZIM, kazimTowers } from "./sky-kazim";
 import { souks } from "./souks";
 import { theBlock } from "./the-block";
 import { toleranceBridge } from "./tolerance-bridge";
+import { UPTOWN_RAW, uptownRaw } from "./uptown-raw";
 import { uptownSite } from "./uptown-site";
 import { uptownTower } from "./uptown-tower";
 import { madinatTowers } from "./wind-towers";
@@ -286,7 +290,8 @@ export function coastLandmarks(
   put("JLT Park gate 2", parkGate, -12956, 13630);
   put("JLT Park sand playground", sandGround, -12861.5, 13406.5);
   add("Almas Tower", "c1421988", almasTower);
-  add("McDonald's JLT", "d78f2b6d", mcDonalds);
+  put("McDonald's JLT", mcDonalds, -13602, 14723);
+  for (const { name, at, build } of jltPlazaParts) put(name, build, ...at);
   add("Uptown Tower", "4509903c", uptownTower);
   add("HDS Business Centre", "2f39e2ce", hdsCentre);
   add("Icon Tower 1", "190e7566", (ring) => iconTower(ring, "ICON-1"));
@@ -295,6 +300,7 @@ export function coastLandmarks(
   add("Laguna Tower", "56ebe2f4", lagunaTower);
   add("Me Do Re 1", "13b66e3c", meDoRe);
   add("Lake Point Tower", "0643a32e", lakePoint);
+  put("Diamondz by Danube", diamondz, ...DIAMONDZ);
   add("The Dome Tower", "b241a863", domeTower);
   add("Jumeirah Business Centre 4", "54ba7181", jumeirahCentre);
   add("Preatoni Tower", "e14d28ec", preatoniTower);
@@ -352,6 +358,7 @@ export function coastLandmarks(
   put("Dubai Design District", designDistrict, 2780, 1160);
   put("The Block", theBlock, 2780, 1160);
   put("Podium", uptownSite, -13400, 15110);
+  put("Uptown building sites", uptownRaw, ...UPTOWN_RAW);
   put("The Myriad", myriad, 14590, 7580);
   put("DIAC Park", diacPark, ...DIAC);
   put("DIAC Park courts", diacPlay, ...DIAC);

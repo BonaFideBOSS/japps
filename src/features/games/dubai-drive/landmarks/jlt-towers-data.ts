@@ -302,6 +302,20 @@ export const PLOTS = {
       ],
     ],
   },
+  lakeside: {
+    name: "Lakeside Residence",
+    at: [-13736.7, 14470.9],
+    rings: [
+      [
+        [-30.5, -1.8],
+        [-3.9, 22.1],
+        [3.2, 14.2],
+        [15.7, 0.5],
+        [21.1, -5.5],
+        [-5.5, -29.4],
+      ],
+    ],
+  },
   viewz: {
     name: "Viewz by Danube",
     at: [-13414.3, 14515.5],

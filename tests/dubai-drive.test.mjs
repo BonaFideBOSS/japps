@@ -482,6 +482,7 @@ test("every building left out of the tiles has a hand-made model", () => {
     "38f7b6b3": "atlantisRoyal,", // the sky bridge
     "5a859542": "meydanGrandstand,",
     "90f7d55b": "meydanGrandstand,", // its lower tiers
+    d78f2b6d: "mcDonalds,", // where the photos have it, 9 m from the map
   };
   for (const [model, ids] of Object.entries({
     "arena(own)": "21bf12b4",

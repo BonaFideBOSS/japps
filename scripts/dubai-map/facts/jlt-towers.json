@@ -32,7 +32,9 @@
       "look": "parking",
       "wall": "#a59d90",
       "crown": "flat",
-      "source": "building site, five raw storeys in September 2026 (propsearch.ae/dubai/diamondz-by-danube)"
-    }
+      "source": "building site, five raw storeys in September 2026 (propsearch.ae/dubai/diamondz-by-danube)",
+      "remove": true
+    },
+    { "id": "6651434d", "remove": true }
   ]
 }

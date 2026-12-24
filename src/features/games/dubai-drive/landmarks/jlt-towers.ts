@@ -110,14 +110,14 @@ function hydrant(m: Model, x: number, z: number) {
 export function hdsCentre(ring: Point[]) {
   const { turn, w, d } = facing(ring, NORTH_EAST);
   const m = new Model(900);
-  const silver = paint("#c6cacd", 0.1);
+  const silver = paint("#b4b9bf", 0.08);
   const pale = paint("#e3e5e4", 0.12);
   const dark = paint("#17191c");
-  const ribbon = facade("#c6cacd", "#357299", {
-    pane: 1.25,
+  const ribbon = facade("#b4b9bf", "#2f5870", {
+    pane: 2.5,
     storey: 4,
-    band: 0.52,
-    pier: 0.03,
+    band: 0.5,
+    pier: 0.014,
     depth: 0.12,
   });
   const lobby = facade("#23282b", "#33414a", {
@@ -366,14 +366,14 @@ const ICON = {
 export function iconTower(ring: Point[], word: string) {
   const { turn, w, d } = facing(ring, SOUTH_WEST);
   const m = new Model(900);
-  const clay = "#d2ac84";
+  const clay = "#a58d74";
   const beige = paint(clay, 0.12);
-  const light = paint("#e6d3b8", 0.15);
-  const deep = paint("#b8957a", 0.1);
-  const slabby = paint("#c79f84", 0.12);
-  const shade = paint("#7d6250", 0.1);
-  const rail = metal("#d9c9a8");
-  const glass = "#4c958f";
+  const light = paint("#ab947c", 0.12);
+  const deep = paint("#8a745f", 0.1);
+  const slabby = paint("#99816b", 0.12);
+  const shade = paint("#5d483b", 0.05);
+  const rail = metal("#b99b84");
+  const glass = "#96ddd0";
   const bands = facade(clay, glass, {
     pane: 1.4,
     storey: 3.55,
@@ -381,7 +381,7 @@ export function iconTower(ring: Point[], word: string) {
     pier: 0.04,
     depth: 0.3,
   });
-  const strip = facade("#d8cda6", "#45918f", {
+  const strip = facade("#a9b7ae", "#74c3c4", {
     pane: 1.15,
     storey: 1.775,
     band: 0.05,
@@ -389,23 +389,31 @@ export function iconTower(ring: Point[], word: string) {
     depth: 0.1,
   });
   const windows = facade(clay, glass, {
-    pane: 3.1,
+    pane: 2.45,
     storey: 3.55,
     band: 0.4,
-    pier: 0.36,
+    pier: 0.34,
     depth: 0.25,
   });
-  const doors = facade("#a98b72", "#33625f", {
+  const doors = facade("#8f6f5b", "#7cc4ba", {
     pane: 2.9,
     storey: 3.55,
     band: 0.12,
     pier: 0.24,
     depth: 0.5,
   });
+  /** Dark panes that turn the corner beside the short balconies. */
+  const corner = facade("#4a3c33", "#263f42", {
+    pane: 1.15,
+    storey: 1.775,
+    band: 0.06,
+    pier: 0.06,
+    depth: 0.12,
+  });
   const base = 6;
   const storey = 3.55;
   const roof = base + storey * 37;
-  const crown = 147;
+  const crown = 149.6;
   const half = d / 2 - 1.2;
   const flat = w * 0.365;
   /** Bowed long side: x runs from the door side (0) to the far end. */
@@ -442,7 +450,7 @@ export function iconTower(ring: Point[], word: string) {
     ...notch(half),
   ];
   // The last corner of the plan turns into the front notch.
-  m.solid(body, 4.5, crown, beige, paint("#b7a58c"));
+  m.solid(body, 4.5, crown, beige, paint("#a5927f"));
   const slabs = new Faces();
   const rails = new Faces();
   /** A balcony on every storey of the given ranges. */
@@ -503,25 +511,32 @@ export function iconTower(ring: Point[], word: string) {
       );
       stack(ICON.small, shelf(12, 16, 2, 1.7));
       rows([[0, 37]], (y0, y1) => {
-        wall(m, path(16.6, 20.8, 2, 0.06), y0, y1, windows);
+        wall(m, path(16.1, 21, 2, 0.06), y0, y1, windows);
         wall(m, path(20.9, 34.5, 6, 0.06), y0, y1, doors);
         wall(m, path(34.6, half * 2 - 0.8, 3, 0.06), y0, y1, windows);
       });
+      rows(ICON.split, (y0, y1) =>
+        wall(m, path(34.7, 37, 1, 0.1), y0, y1, corner),
+      );
       stack(ICON.wide, shelf(21.2, 34.8, 5, 2.1));
       stack(ICON.split, shelf(20.8, 27.4, 3, 2.1));
       stack(ICON.split, shelf(29.8, 34.8, 2, 1.7));
       stack([[1, 37]], shelf(35.6, half * 2 + 0.3, 2, 1), 0.5);
       balconies();
       // Curved glass gallery and louvres in the crown.
-      wall(m, path(1.5, 8, 3, 0.2), roof + 3.6, roof + 6, deep);
-      wall(m, path(9, 34, 8, 0.2), roof + 3.4, roof + 6.6, strip);
+      wall(m, path(3.4, 9.4, 3, 0.2), roof + 4.4, roof + 8.2, deep);
+      wall(m, path(9.4, 31.4, 8, 0.2), roof + 4.4, roof + 8.6, strip);
+      for (const x of [33, 36.4])
+        wall(m, path(x, x + 1.9, 1, 0.2), roof + 3.8, roof + 8.8, strip);
       slabs.slab(
         shelf(-0.3, half * 2, 12, 0.5),
         crown - 0.8,
         crown + 0.2,
         true,
       );
-      slabs.slab(shelf(-0.3, half * 2, 12, 0.35), roof + 0.6, roof + 1.2);
+      // Thin ledges run round the windows at the far end.
+      for (const y of every(base + storey, roof, storey))
+        slabs.band(path(34.9, half * 2, 3, 0.35), y - 0.14, y + 0.16);
       slabs.into(m, light);
       m.fine = true;
       // Dividing walls between the balconies and thin joints in the render.
@@ -612,7 +627,7 @@ export function iconTower(ring: Point[], word: string) {
       joints.into(m, deep);
       m.fine = false;
     });
-  m.solid(rect(w * 0.42, d * 0.4), crown, 151, beige, paint("#b7a58c"));
+  m.solid(rect(w * 0.42, d * 0.4), crown, 151, beige, paint("#a5927f"));
   iconPodium(m, w, d);
   return finish(
     m,
@@ -626,15 +641,15 @@ export function iconTower(ring: Point[], word: string) {
 
 /** One storey with deep rectangular openings, a cornice and shade sails. */
 function iconPodium(m: Model, w: number, d: number) {
-  const beige = paint("#d2ac84", 0.15);
-  const light = paint("#e6d3b8", 0.2);
-  const tiles = tile("#b8957a");
+  const beige = paint("#a58d74", 0.15);
+  const light = paint("#c4a084", 0.2);
+  const tiles = tile("#957160");
   const top = 6;
   m.solid(
     rect(w - 7, d - 7),
     DEEP,
     4.4,
-    facade("#5d4b3b", "#2d2b25", {
+    facade("#4d3d33", "#2d2b25", {
       pane: 3.1,
       storey: 4.4,
       band: 0.04,

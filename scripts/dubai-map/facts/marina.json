@@ -2120,7 +2120,8 @@
       "crown": "stepped",
       "source": "129 m, 36 storeys: skyscrapercenter.com (CTBUH); photographs on propsearch.ae/dubai/lake-side-residence: white grid, dark glass, step back at two thirds, comb of white posts on top",
       "floors": 36,
-      "height": 129
+      "height": 129,
+      "remove": true
     },
     {
       "id": "84c6fe07",

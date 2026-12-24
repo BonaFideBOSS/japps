@@ -101,7 +101,8 @@
       "trim": "#8f9296",
       "glass": "black",
       "crown": "flat",
-      "source": "under construction until 2028 (DMCC, April 2026; OpenStreetMap, September 2026): bare concrete frame, height as mapped"
+      "source": "under construction until 2028 (DMCC, April 2026; OpenStreetMap, September 2026): bare concrete frame, height as mapped",
+      "remove": true
     }
   ]
 }

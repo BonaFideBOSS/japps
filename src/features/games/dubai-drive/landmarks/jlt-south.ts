@@ -1,6 +1,7 @@
 // Towers across the road south of Cluster M in Jumeirah Lakes Towers.
 import * as THREE from "three";
 import {
+  chrome,
   dome,
   every,
   facade,
@@ -14,6 +15,7 @@ import {
   turned,
   type Vec,
 } from "./coat";
+import { chance, Glazing, steps } from "./jlt-corner-kit";
 import {
   around,
   bow,
@@ -413,25 +415,16 @@ export function domeTower(ring: Point[]) {
   return finish(m, turn);
 }
 
-/** Jumeirah Business Centre 4, 149 m: a black glass slab over parking decks. */
+/** Jumeirah Business Centre 4, 164 m by photograph: a black glass slab over parking decks. */
 export function jumeirahCentre(ring: Point[]) {
   const { turn, w, d } = facing(ring, NORTH_EAST);
   const m = new Model(1000);
   const black = paint("#20242a", 0.05);
-  const skin = facade("#22262a", "#21201f", {
-    pane: 1.5,
-    storey: 7.2,
-    band: 0.012,
-    pier: 0.02,
-    depth: 0.04,
-  });
-  const mirror = facade("#4c5358", "#4b5052", {
-    pane: 2.6,
-    storey: 7.2,
-    band: 0.03,
-    pier: 0.03,
-    depth: 0.04,
-  });
+  // Polished black: the slab is a dark mirror, the piers a pale one.
+  const skin = paint("#0f1114");
+  const dark = [chrome("#454c56"), chrome("#3f464f"), chrome("#4b525c")];
+  const mirror = chrome("#9ea2a6");
+  const glass = new Glazing();
   const night = facade("#1c1f24", "#1e1c18", {
     pane: 1.6,
     storey: 3.6,
@@ -440,7 +433,7 @@ export function jumeirahCentre(ring: Point[]) {
     depth: 0.5,
   });
   const low = 25;
-  const body = 137;
+  const body = 151;
   const [a, b] = [w - 2, d - 2];
   const front = b / 2;
   m.solid(
@@ -458,20 +451,41 @@ export function jumeirahCentre(ring: Point[]) {
     [x1, front + 0.8],
     [x0, front + 0.8],
   ];
-  m.solid(slab, low, 143, skin, black);
+  m.solid(slab, low, 157, skin, black);
   m.plate({ y: low + 0.02, p: slab }, paint("#8f866f", 0.2));
   const mid = (x0 + x1) / 2;
-  for (const z of [front + 0.5, front - 6.6]) {
-    m.box([mid, 147.4, z], [x1 - x0 + 0.8, 1.6, 0.8], black);
-    for (let i = 0; i <= 7; i++)
-      m.box(
-        [x0 + 0.4 + ((x1 - x0 - 0.8) * i) / 7, 143, z],
-        [0.9, 4.5, 0.8],
-        black,
+  const hang = (z: number, at: number, cols: number, x: Point, y1 = 156.9) =>
+    m.at(0, 0, z, at, () => {
+      glass.field(
+        steps(x[0], x[1], cols),
+        every(low, y1, 3.6),
+        0.06,
+        (i, k) => dark[Math.floor(chance(i, k, z) * 3)],
+        { gap: 0.03, lean: 0.01 },
       );
-  }
-  for (const x of [x0 + 0.4, x1 - 0.4])
-    m.box([x, 147.4, front - 3], [0.8, 1.6, 7], black);
+      glass.into(m);
+    });
+  hang(front + 0.8, 0, 9, [x0, x1]);
+  hang(front - 7, Math.PI, 9, [-x1, -x0]);
+  // The parapet leans out over the street, its underside ribbed.
+  const lean = (out: number): Point[] => [
+    [x0, front - 7],
+    [x1, front - 7],
+    [x1 + out * 0.3, front + 0.8 + out],
+    [x0 - out * 0.3, front + 0.8 + out],
+  ];
+  m.tower(
+    [
+      { y: 157, p: lean(0) },
+      { y: 164, p: lean(3.4) },
+    ],
+    skin,
+    black,
+  );
+  m.fine = true;
+  for (const x of every(x0 + 2, x1 - 1, 3.2))
+    m.box([x, 159.8, front + 2.4], [0.5, 3.4, 0.5], black, 0, 0.5);
+  m.fine = false;
   m.solid(
     [
       [x1 + 1.2, front - 10],
@@ -480,7 +494,7 @@ export function jumeirahCentre(ring: Point[]) {
       [x1 + 1.2, front - 2.4],
     ],
     5.4,
-    141,
+    155,
     skin,
     black,
   );
@@ -501,7 +515,7 @@ export function jumeirahCentre(ring: Point[]) {
           const x = -wide / 2 + bay * i;
           m.box(
             [x + bay * 0.24, 5.4, 0],
-            [bay * 0.48, body - 3.4, 1.7],
+            [bay * 0.48, body - 1.6 - i * (k === 3 ? 3.4 : 0), 1.7],
             mirror,
           );
           for (const y of every(low, body - 4, 3.6)) {
@@ -525,6 +539,15 @@ export function jumeirahCentre(ring: Point[]) {
       k === 1 ? 4.5 : k === 3 ? -4.5 : 0,
     );
   }
+  m.at(a / 2 + 0.4, 0, front - 6.2, Math.PI / 2, () => {
+    glass.field(
+      steps(-3.8, 3.8, 3),
+      every(8, 154, 3.6),
+      0.06,
+      (i, k) => dark[(i + k) % 3],
+    );
+    glass.into(m);
+  });
   // Parking floors: glass aprons between columns.
   const gap = (x1 - x0) / 3;
   for (let i = 0; i <= 3; i++)

@@ -32,7 +32,7 @@ themselves are never part of the game or of this repository; they are only looke
 - [x] Mall of the Emirates and surroundings: photo pack and screenshot
 - [x] Screenshot of the bridge of Souk Al Bahar: old footpaths hanging above it, removed
 - [x] Video of the basin before the Mall of the Emirates: two surfaces of water, now one, with the mall mirrored in it
-- [~] 13 photos of the corner of Cluster M in JLT, taken today at sunset: plaza, plants, towers and building sites are being built
+- [x] 13 photos of the corner of Cluster M in JLT, taken today at sunset: the plaza slab by slab, its plants, totem, signs and car park, McDonald's, nine towers and the building sites around it, each compared from the place of the photo
 - [~] strada-passo-sera (a browser game), as a measure for light, relief and shadows close up
 - [~] 20 screenshots of dubai360.com, measure for the realism of the whole map
   - [x] Atlantis The Palm from the air: hotel, gardens, stone breakwater with the red path, water

@@ -32,7 +32,7 @@ const IN = { u: 8.3, v: 13.2, low: 15.6, lowV: 30.2 };
 const grid = { pane: PANE * 3, storey: STOREY, band: 0.035, pier: 0.02 };
 const GLASS = facade("#6d777d", "#a6bccb", { ...grid, depth: 0.06 });
 const DEEP = facade("#5c6a74", "#7fa3be", { ...grid, depth: 0.06 });
-const CROWN = facade("#5a6663", "#86aeb0", {
+const CROWN = facade("#8d7b4b", "#e2c97e", {
   pane: 1.35,
   storey: 3.2,
   band: 0.08,

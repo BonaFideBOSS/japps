@@ -1,5 +1,7 @@
 // All towers of jlt-towers-*.ts with their places, for coast.ts.
 import type * as THREE from "three";
+import { lakesideResidence } from "./jlt-lakeside";
+import { orraEmbankment } from "./jlt-orra";
 import {
   goldcrestViews1,
   goldcrestViews2,
@@ -15,9 +17,7 @@ import {
 import {
   amescoTower,
   marriottResidences,
-  orraEmbankment,
   upperHouse,
-  viewzTowers,
 } from "./jlt-towers-canal";
 import { PLOTS, type Plot } from "./jlt-towers-data";
 import {
@@ -53,6 +53,7 @@ import {
   windTowerOne,
   windTowerTwo,
 } from "./jlt-towers-west";
+import { viewzTowers } from "./jlt-viewz";
 import type { Point } from "./kit";
 
 const stand = (
@@ -76,6 +77,7 @@ export const jltTowers = [
   stand(PLOTS.seven, sevenCity),
   stand(PLOTS.amesco, amescoTower),
   stand(PLOTS.orra, orraEmbankment),
+  stand(PLOTS.lakeside, lakesideResidence),
   stand(PLOTS.viewz, viewzTowers),
   stand(PLOTS.marriott, marriottResidences),
   stand(PLOTS.upperWest, upperHouse),

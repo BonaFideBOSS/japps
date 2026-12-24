@@ -476,10 +476,7 @@ export class World {
     if (rich && Pipeline.fits(this.renderer))
       this.pipeline = new Pipeline(this.renderer, quality);
     // With a real glow around bright things, lamps shrink to their true size.
-    if (this.pipeline) {
-      this.materials.lamp.size = 2.6;
-      this.materials.lamp.color.setScalar(7);
-    }
+    if (this.pipeline) this.materials.lamp.color.setScalar(7);
     this.timer_ = new CardTimer(
       this.renderer.getContext() as WebGL2RenderingContext,
     );
@@ -2288,6 +2285,10 @@ export class World {
     // Painted light pales against a sky that is still bright.
     this.materials.pool.opacity = 0.2 * s.night ** 2;
     this.materials.spill.opacity = 0.36 * s.night;
+    // At dusk a lamp is a bright point, not yet a ball of light.
+    this.materials.lamp.opacity = s.night ** 1.4;
+    this.materials.lamp.size =
+      (this.pipeline ? 2.6 : 9) * (0.4 + 0.6 * s.night);
     // The moon lights the night scene but should not be drawn as a sun.
     shared.uSun.value.copy(this.sunDirection);
     shared.uLight.value.copy(this.sunDirection);
