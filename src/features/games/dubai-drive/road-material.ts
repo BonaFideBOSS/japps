@@ -109,6 +109,10 @@ if (drive || kind > 13.5 && kind < 14.5) {
     // Paving joints between lanes and across the carriageway.
     float joint = line((inLane - (inLane > .5 ? 1. : 0.)) * laneW - .13, .008, wx) + line(mod(s + 31. * along.g, 74.) - 37., .012, ws) * .8;
     c *= 1. - .4 * clamp(joint, 0., 1.) * worn * smoothstep(.05, .01, px);
+    // Sand and rubber gather along the kerb, darkest in the last hand's breadth.
+    float rim = hw - abs(x) + (along.a - .5) * .5;
+    c = mix(c, vec3(.17, .152, .128), .42 * smoothstep(1., .12, rim) * smoothstep(1.2, .3, wx) * (kind < 1.5 ? .5 : 1.));
+    c *= 1. - .4 * smoothstep(.14, .03, hw - abs(x)) * smoothstep(.2, .05, wx);
     // Hairline cracks sealed in black.
     float web = abs(noise4(lp * .33 + noise4(lp * 1.7).rg * .5).b - .5);
     c *= 1. - .5 * smoothstep(.012, .004, web) * smoothstep(.62, .75, noise4(lp * .021 + 5.).a) * smoothstep(.06, .015, px);
@@ -162,7 +166,7 @@ if (drive || kind > 13.5 && kind < 14.5) {
     float bare = noise4(lp * 3.1).g * .5 + noise4(lp * 23.).r * .35 + noise4(lp * 85.).r * .35 * smoothstep(.03, .01, px);
     paint *= .93 - .5 * smoothstep(.62, .86, bare);
     c = mix(c, tint * (.86 + .2 * noise4(lp * 1.7).b), paint);
-    gRough = mix(.93 - .1 * worn * smoothstep(.13, .03, abs(side - .23)), .7, paint);
+    gRough = mix(.92 - .2 * worn * smoothstep(.15, .03, abs(side - .23)) * (.4 + along.b), .62, paint);
     grainN *= 1. - paint * .6;
   }
   // Sodium lamps: pools of amber, strongest over the main roads.
@@ -174,6 +178,15 @@ if (drive || kind > 13.5 && kind < 14.5) {
   // The asphalt drinks the light; painted lines send it back.
   busy *= mix(.58, 1.1, smoothstep(.12, .4, c.g));
   gGlow = vec3(1., .5, .15) * c * uNight * busy * gFar;
+  // Worn asphalt draws the light of lamps out into soft streaks, towards the eye.
+  if (uNight > .9 && uMotion > .5 && gFar < LAMPS) {
+    vec3 at_ = vRay + cameraPosition, to_ = normalize(vRay);
+    vec2 on_ = normalize(to_.xz + 1e-5), l_ = (at_.xz - uLampBox.xy) * uLampBox.z + .5, far_ = on_ * uLampBox.z;
+    l_.y = 1. - l_.y; far_.y = -far_.y;
+    vec3 pool_ = textureLod(uLamps, l_ + far_ * 7., 0.).rgb + textureLod(uLamps, l_ + far_ * 17., 0.).rgb + textureLod(uLamps, l_ + far_ * 31., 0.).rgb * .7;
+    float flat2 = 1. + min(to_.y, 0.); flat2 *= flat2; flat2 *= flat2;
+    gGlow += pool_ * flat2 * (1.05 - gRough) * .16 * (.7 + .6 * noise4(lp * .7).b);
+  }
 } else {
   vec4 broad = noise4(lp * .06), fine = noise4(lp * 1.1), grit = noise4(lp * 17.);
   float n = broad.r * .45 + fine.r * .35 + grit.r * .35;

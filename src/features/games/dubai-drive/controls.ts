@@ -134,6 +134,11 @@ export class FreeCamera {
     if (this.captured) document.exitPointerLock();
   };
 
+  /** Where a glide ends, while there is one. */
+  get goal(): Pose | null {
+    return this.flight?.to ?? null;
+  }
+
   /** Glide to a view, or jump when it is far away or motion is reduced. */
   goTo(to: Pose, instant: boolean) {
     const far = Math.hypot(to.x - this.pose.x, to.z - this.pose.z) > 9000;

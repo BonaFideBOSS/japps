@@ -349,16 +349,20 @@ function paint(ctx: CanvasRenderingContext2D) {
   });
   inside(3, 1, 1, () => {
     // A clipped hedge seen face on: dense, with dark gaps.
-    ctx.fillStyle = "rgb(46,52,34)";
+    ctx.fillStyle = "rgb(56,70,40)";
     ctx.fillRect(0, 0, CELL, CELL);
-    for (let i = 0; i < 5200; i++) {
-      const tone = 62 + (i / 5200) * 105 + random() * 50;
+    for (let i = 0; i < 500; i++) {
+      ctx.fillStyle = `rgba(${110 + random() * 50},${92 + random() * 36},70,.6)`;
+      ctx.fillRect(random() * CELL, random() * CELL, 2, 8 + random() * 22);
+    }
+    for (let i = 0; i < 11000; i++) {
+      const tone = 84 + (i / 11000) * 62 + random() * 34;
       leaf(
         random() * 530 - 10,
         random() * 530 - 10,
         random() * 6.3,
-        11 + random() * 8,
-        4.6,
+        7 + random() * 6,
+        5.4,
         green(tone),
         0.1,
       );

@@ -106,7 +106,10 @@ const PLOT = 250;
 const suns: Record<
   TimeOfDay,
   {
+    /** Degrees above the horizon that the light throwing shadows comes from. */
     elevation: number;
+    /** The same for the sun itself, where it is another. */
+    disc?: number;
     azimuth: number;
     sun: string;
     power: number;
@@ -114,6 +117,8 @@ const suns: Record<
     horizon: string;
     /** The same towards the open sea, where the air holds less dust. */
     seaward: string;
+    /** Light added along the horizon above a sun that has set. */
+    dusk?: [number, number, number];
     ambient: number;
     /** Colour of the light that comes from the whole sky. */
     shade: string;
@@ -140,18 +145,22 @@ const suns: Record<
     exposure: 0.9,
     haze: 1.4e-4,
   },
+  // Measured on photographs of 24 December, minutes after the sun was gone. What
+  // little direction the light has comes from the bright sky above that place.
   sunset: {
-    elevation: 5,
-    azimuth: 248,
-    sun: "#ffb07a",
-    power: 1.9,
-    sky: "#4c82c4",
-    horizon: "#eac7b8",
-    seaward: "#f0c09c",
-    ambient: 1.95,
-    shade: "#d9e8ff",
+    elevation: 14,
+    disc: -1,
+    azimuth: 243,
+    sun: "#ffdcb4",
+    power: 0.55,
+    sky: "#92abce",
+    horizon: "#c2b79a",
+    seaward: "#c2b79a",
+    dusk: [0.58, 0.448, 0.15],
+    ambient: 2.4,
+    shade: "#e4ecfa",
     bounce: "#6e686c",
-    night: 0.6,
+    night: 0.32,
     exposure: 1.15,
     haze: 1.7e-4,
   },
@@ -238,7 +247,8 @@ interface Tile {
   lanes: THREE.Mesh[];
   /** Under roads on hand-made bridges, until those stand. */
   girders: { mesh: THREE.Mesh; x: number; z: number }[];
-  data: TileData;
+  /** All that is still needed of what the worker sent. */
+  data: Pick<TileData, "streetPoints" | "streets">;
   paint: THREE.Texture | null;
   surface: THREE.Texture | null;
   labels: Label[];
@@ -253,6 +263,8 @@ export class World {
   private sun = new THREE.DirectionalLight();
   /** Casts the wide shadow cascade; adds no light of its own. */
   private wide = new THREE.DirectionalLight("#fff", 0);
+  /** Never shown, but a shader goes with the last material that has it. */
+  private seeds: THREE.Material[] = [];
   /** Casts the sharpest one, a few dozen metres around the viewer. */
   private close = new THREE.DirectionalLight("#fff", 0);
   private fill = new THREE.HemisphereLight();
@@ -663,6 +675,7 @@ export class World {
    */
   private async warmUp() {
     const room = new THREE.Scene();
+    const { seeds, foliage } = this;
     const blank = (names: Record<string, number>) => {
       const g = new THREE.BufferGeometry();
       for (const [name, size] of Object.entries({ position: 3, ...names }))
@@ -703,18 +716,29 @@ export class World {
     show(this.lamps[0], m.street, true);
     show(this.pool, m.pool, true).receiveShadow = false;
     const letters = letteringMaterial(new THREE.Texture());
+    seeds.push(ground, letters);
     show(furniture, letters);
     show(blank({ normal: 4, aRelief: 1 }), ground);
     show(this.mosque.dome, m.prop, true).receiveShadow = false;
     show(this.panel, m.solar, true).receiveShadow = false;
-    const far = show(this.foliage.far, this.foliage.farMaterial, true);
-    (far as THREE.InstancedMesh).instanceColor =
-      new THREE.InstancedBufferAttribute(new Float32Array(3), 3);
-    show(this.foliage.edging.hedge, this.foliage.edgingMaterial, true);
-    show(this.foliage.near.tree, this.foliage.nearMaterial, true);
+    for (const paint of [foliage.farMaterial, foliage.shadowMaterial])
+      (show(foliage.far, paint, true) as THREE.InstancedMesh).instanceColor =
+        new THREE.InstancedBufferAttribute(new Float32Array(3), 3);
+    show(foliage.edging.hedge, foliage.edgingMaterial, true);
+    show(foliage.near.tree, foliage.nearMaterial, true);
+    show(foliage.near.tree, foliage.leafShadowMaterial, true);
     show(this.boulder, m.boulder, true);
     show(wall, m.rail);
-    show(wall, m.lid).receiveShadow = false;
+    show(blank({}), m.lid).receiveShadow = false;
+    // three.js readies colours only: the first shadows would halt the picture.
+    for (const side of [THREE.BackSide, THREE.DoubleSide] as const)
+      for (const map of [null, new THREE.Texture()]) {
+        const dark = new THREE.MeshDepthMaterial({ side, map });
+        if (map) dark.alphaTest = 0.5;
+        seeds.push(dark);
+        show(cube, dark);
+        show(cube, dark, true);
+      }
     // Meanwhile the map is on its way.
     const errand = window.setInterval(() => {
       if (this.disposed) return;
@@ -729,8 +753,6 @@ export class World {
     } finally {
       window.clearInterval(errand);
     }
-    ground.dispose();
-    letters.dispose();
     lane.dispose();
     furniture.dispose();
     cube.dispose();
@@ -752,6 +774,8 @@ export class World {
   }
 
   private receive = ({ data }: MessageEvent<Response>) => {
+    const job = this.jobs.get(data.id);
+    if (job) this.open[job.worker]--;
     this.arrived.push(data);
   };
 
@@ -791,7 +815,6 @@ export class World {
     const job = this.jobs.get(data.id);
     this.jobs.delete(data.id);
     this.busy--;
-    if (job) this.open[job.worker]--;
     if (data.ok) job?.done(data);
     else job?.fail(new Error(data.error));
     this.sincePlan = 1;
@@ -799,17 +822,18 @@ export class World {
 
   private ask<T>(
     request: Omit<Request, "id" | "base">,
-    /** The one that did the same before, or whoever has least to do. */
-    who: number | null,
+    /** The one that knows the place already. */
+    who: number,
     gifts: Transferable[] = [],
+    /** Whoever has least to do may take it as well. */
+    anyone = false,
   ) {
     const id = ++this.jobId;
     this.busy++;
     const { workers, open } = this;
-    const worker =
-      who === null
-        ? open.indexOf(Math.min(...open.slice(0, workers.length)))
-        : who % workers.length;
+    const least = Math.min(...open);
+    const own = who % workers.length;
+    const worker = anyone && open[own] > least ? open.indexOf(least) : own;
     open[worker]++;
     return new Promise<T>((done, fail) => {
       this.jobs.set(id, { done: (r) => done(r.result as T), fail, worker });
@@ -1135,6 +1159,8 @@ export class World {
     this.town.settle();
     this.shifted = true;
     this.settleFlags();
+    // Its tiles may be asked for now.
+    this.sincePlan = 1;
   }
 
   private removeBlock(key: string, block: Block) {
@@ -1407,7 +1433,7 @@ export class World {
       woods,
       lanes,
       girders,
-      data: tile,
+      data: { streetPoints: tile.streetPoints, streets: tile.streets },
       paint: texture,
       surface: cover,
       labels,
@@ -1419,6 +1445,8 @@ export class World {
     this.hideBoxes(i, j, true);
     this.changes++;
     this.stale();
+    // Before it is drawn, or all its small parts would go to the card at once.
+    this.sincePlan = 1;
   }
 
   /** Street lights of a tile: slim poles, their glow and light on the road. */
@@ -1456,8 +1484,7 @@ export class World {
         },
       );
       if (mesh) {
-        // Close by, the posts among the furniture of the street cast them.
-        mesh.castShadow = false;
+        mesh.userData.post = true;
         near.push(mesh);
       }
       for (const k of list) {
@@ -1577,10 +1604,15 @@ export class World {
    * Distance from the camera to the nearest point of a square cell. With
    * `ahead`, a place counts as near if the camera soon will be there.
    */
-  private reach(i: number, j: number, size: number, ahead = false) {
+  private reach(
+    i: number,
+    j: number,
+    size: number,
+    ahead = false,
+    pose = this.controls.pose,
+  ) {
     const x = this.index.x0 + i * size;
     const z = this.index.z0 + j * size;
-    const { pose } = this.controls;
     const from = (px: number, pz: number) =>
       Math.hypot(
         Math.max(x - px, 0, px - x - size),
@@ -1612,12 +1644,14 @@ export class World {
   }
 
   private plan() {
-    const { pose } = this.controls;
+    const { pose, goal } = this.controls;
     const radius =
       this.quality.blockRadius * this.reach_ + Math.min(pose.altitude, 9000);
     // From the street, houses hide most of what lies further away.
     const low = pose.altitude < 45;
     const lanes = this.laneReach();
+    // The rim of the coarse roads moves with every picture, this plan does not.
+    const slack = 40 + this.speed * 0.5;
     const wanted: { score: number; run: () => void }[] = [];
     const cam = this.camera.position;
     const small = this.leastSize;
@@ -1627,17 +1661,30 @@ export class World {
         this.camera.matrixWorldInverse,
       ),
     );
-    const raising = this.town.plan(cam, small, this.quality.models, this.view);
+    const raising = this.town.plan(
+      cam,
+      small,
+      this.quality.models,
+      this.view,
+      goal && new THREE.Vector3(goal.x, goal.altitude, goal.z),
+    );
     let pending = raising ? 1 : 0;
     let ready = 0;
     for (const [key, kind] of this.blockKinds) {
       const [i, j] = key.split("_").map(Number);
       const d = this.reach(i, j, BLOCK) - pose.altitude * 0.8;
       const state = this.blocks.get(key);
-      const flat = Math.max(d, 0);
+      const here = Math.max(d, 0);
+      // On the way somewhere, only the place where the glide ends counts.
+      const flat = goal
+        ? Math.max(
+            this.reach(i, j, BLOCK, false, goal) - goal.altitude * 0.8,
+            0,
+          )
+        : here;
       if (typeof state === "object") {
         ready++;
-        if (flat > radius * 1.25) this.removeBlock(key, state);
+        if (Math.min(here, flat) > radius * 1.25) this.removeBlock(key, state);
         else
           for (const [tk, t] of state.tiles) {
             const [ti, tj] = tk.split("_").map(Number);
@@ -1667,19 +1714,24 @@ export class World {
     }
     for (const key of this.tileKeys) {
       const [i, j] = key.split("_").map(Number);
-      const d = this.reach(i, j, TILE, true);
+      const d = this.reach(i, j, TILE, !goal);
+      const then = goal ? this.reach(i, j, TILE, false, goal) : d;
       const state = this.tiles.get(key);
       const radius = this.quality.tileRadius * this.reach_;
       if (typeof state === "object") {
         ready++;
-        if (d > radius * 1.35) this.removeTile(key, state);
+        if (Math.min(d, then) > radius * 1.35) this.removeTile(key, state);
         else {
           for (const o of state.lanes)
-            o.visible = d < lanes && this.within(o, i, j, lanes);
+            o.visible = d < lanes && this.within(o, i, j, lanes + slack);
           for (const { mesh, x, z } of state.girders)
             mesh.visible = !this.town.carries(x, z);
           const lamps = (low ? 800 : 1300) * Math.max(thrift.reach, 0.8);
-          for (const o of state.near) o.visible = d < lamps;
+          for (const o of state.near) {
+            o.visible = d < lamps;
+            // Down here the same posts among the street furniture cast shadows.
+            if (o.userData.post) o.castShadow = pose.altitude > 100;
+          }
           for (const { mesh, reach, rise } of state.close) {
             const far = reach * thrift.reach + pose.altitude * rise;
             mesh.visible = this.within(mesh, i, j, far);
@@ -1693,18 +1745,21 @@ export class World {
             const small = far < 260 * thrift.reach ? 2 : 1;
             mesh.count = counts[far < 900 * thrift.reach ? small : 0];
           }
-          if (d < this.quality.streets * 1.4 && this.streetKeys.has(key))
+          if (
+            Math.min(d, then) < this.quality.streets * 1.4 &&
+            this.streetKeys.has(key)
+          )
             this.settleStreets(key, i, j, state, wanted);
           this.settlePlots(state, i, j);
         }
-      } else if (d < radius) {
+      } else if (then < radius) {
         pending++;
         if (
           !state &&
           typeof this.blocks.get(`${i >> 2}_${j >> 2}`) === "object"
         )
           wanted.push({
-            score: d * 0.8 - 500,
+            score: then * 0.8 - 500,
             run: () => this.requestTile(key, i, j),
           });
       }
@@ -1756,27 +1811,32 @@ export class World {
     tile: Tile,
     wanted: { score: number; run: () => void }[],
   ) {
-    const { pose } = this.controls;
+    const { pose, goal } = this.controls;
     const x0 = this.index.x0 + i * TILE;
     const z0 = this.index.z0 + j * TILE;
     const near = this.quality.streets * this.reach_;
-    const [ax, az] = this.speed < 6 ? [pose.x, pose.z] : this.soon();
+    const [ax, az] = goal
+      ? [goal.x, goal.z]
+      : this.speed < 6
+        ? [pose.x, pose.z]
+        : this.soon();
     const per = TILE / CHUNK;
     for (let square = 0; square < per * per; square++) {
       const x = x0 + ((square % per) + 0.5) * CHUNK;
       const z = z0 + (Math.floor(square / per) + 0.5) * CHUNK;
-      const off = (px: number, pz: number) =>
+      const off = (px: number, pz: number, up = pose.altitude) =>
         Math.hypot(
           Math.max(Math.abs(px - x) - CHUNK / 2, 0),
           Math.max(Math.abs(pz - z) - CHUNK / 2, 0),
-          pose.altitude * 0.8,
+          up * 0.8,
         );
-      const d = Math.min(off(pose.x, pose.z), off(ax, az) + 40);
+      const there = off(ax, az, goal?.altitude) + (goal ? 0 : 40);
+      const d = Math.min(off(pose.x, pose.z), there);
       const street = tile.streets.get(square);
       if (street && street !== "loading" && d > near * 1.3) {
         this.dropStreet(street);
         tile.streets.delete(square);
-      } else if (!street && d < near)
+      } else if (!street && (goal ? there : d) < near)
         wanted.push({
           score: d - 900,
           run: () => {
@@ -2125,7 +2185,9 @@ export class World {
         size: this.quality.paint,
         packing: this.packing,
       },
-      null,
+      (i >> 2) + (j >> 2),
+      [],
+      true,
     ).then(
       (result) => {
         if (!this.disposed) this.addTile(key, result);
@@ -2223,10 +2285,20 @@ export class World {
     );
     this.night = s.night;
     shared.uNight.value = s.night;
+    // Painted light pales against a sky that is still bright.
+    this.materials.pool.opacity = 0.2 * s.night ** 2;
+    this.materials.spill.opacity = 0.36 * s.night;
     // The moon lights the night scene but should not be drawn as a sun.
     shared.uSun.value.copy(this.sunDirection);
     shared.uLight.value.copy(this.sunDirection);
     if (time === "night") shared.uSun.value.set(0, -1, 0);
+    if (s.disc !== undefined) {
+      const low = (s.disc * Math.PI) / 180;
+      shared.uSun.value
+        .set(Math.sin(a), Math.tan(low), -Math.cos(a))
+        .normalize();
+    }
+    shared.uDusk.value.setRGB(...(s.dusk ?? [0, 0, 0]));
     shared.uSky.value.set(s.sky);
     shared.uHorizon.value.set(s.horizon);
     shared.uSeaward.value.set(s.seaward);
@@ -2689,6 +2761,7 @@ export class World {
       if (o instanceof THREE.Mesh) o.geometry.dispose();
     });
     for (const m of Object.values(this.materials)) m.dispose();
+    for (const m of this.seeds) m.dispose();
     for (const g of Object.values(this.props)) g.dispose();
     for (const g of this.lamps) g.dispose();
     this.pool.dispose();
@@ -2751,7 +2824,16 @@ function toGeometry(data: MeshData) {
     const [x, y, z, radius] = data.ball;
     g.boundingSphere = new THREE.Sphere(new THREE.Vector3(x, y, z), radius);
   } else g.computeBoundingSphere();
+  // The card has its own copy, and nothing here looks at the corners again.
+  for (const a of [...Object.values(g.attributes), g.index])
+    if (a instanceof THREE.BufferAttribute) a.onUpload(letGo);
   return g;
+}
+
+const nothing = new Float32Array(0);
+/** Its length is kept in `count`. */
+function letGo(this: THREE.BufferAttribute) {
+  this.array = nothing;
 }
 
 /** Every ground tile has the same triangles, so they share index buffers. */

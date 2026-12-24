@@ -849,13 +849,23 @@ export function foliageFor(crowns: Crown[], seed: number) {
   return cards.build();
 }
 
-/** Two metres of clipped hedge, with a few stray shoots along the top. */
+/**
+ * Two metres of clipped hedge. Its edges are worn round, the top is fresh green
+ * and the sides show ever more bare twigs towards the ground.
+ */
 function hedge() {
   const cards = new Cards();
   const [u, v, w, h] = ART.hedge;
-  const tint = [0.2, 0.27, 0.1];
-  const [L, H, W] = [1.02, 0.95, 0.42];
-  const face = (corners: number[][], n: number[], span: number[]) => {
+  const [L, H, W, R] = [1.02, 0.95, 0.42, 0.11];
+  const low = [0.105, 0.09, 0.055];
+  const side = [0.17, 0.225, 0.085];
+  const top = [0.235, 0.32, 0.115];
+  const face = (
+    corners: number[][],
+    n: number[],
+    span: number[],
+    tints: number[][],
+  ) => {
     const first = cards.count;
     corners.forEach((p, i) => {
       cards.point(
@@ -865,42 +875,72 @@ function hedge() {
           u + w * (0.02 + (i === 1 || i === 2 ? span[0] : 0) * 0.96),
           v + h * (0.98 - (i > 1 ? span[1] : 0) * 0.96),
         ],
-        tint.map((k) => k * (n[1] ? 1.05 : p[1] > 0.2 ? 0.92 : 0.5)),
+        tints[i > 1 ? 1 : 0],
       );
     });
     cards.quad(first);
   };
+  // No clipping is quite level.
+  const rise = (x: number, z: number) =>
+    H + 0.035 * Math.sin(x * 2.3 + z * 9 + 1);
   for (const s of [1, -1]) {
+    const [y, l] = [H - R, L - R * 0.6];
     face(
       [
         [-L * s, -0.1, W * s],
         [L * s, -0.1, W * s],
-        [L * s, H, W * s * 0.94],
-        [-L * s, H, W * s * 0.94],
+        [L * s, y, W * s],
+        [-L * s, y, W * s],
       ],
       [0, 0, s],
-      [1, 0.5],
+      [1, 0.45],
+      [low, side],
+    );
+    face(
+      [
+        [-L * s, y, W * s],
+        [L * s, y, W * s],
+        [l * s, rise(l * s, s), (W - R) * s],
+        [-l * s, rise(-l * s, s), (W - R) * s],
+      ],
+      [0, 0.8, s * 0.6],
+      [1, 0.07],
+      [side, top],
     );
     face(
       [
         [L * s, -0.1, W * s],
         [L * s, -0.1, -W * s],
-        [L * s, H, -W * s * 0.94],
-        [L * s, H, W * s * 0.94],
+        [L * s, y, -W * s],
+        [L * s, y, W * s],
       ],
       [s, 0, 0],
-      [0.42, 0.5],
+      [0.42, 0.45],
+      [low, side],
+    );
+    face(
+      [
+        [L * s, y, W * s],
+        [L * s, y, -W * s],
+        [l * s, rise(l * s, -s), (R - W) * s],
+        [l * s, rise(l * s, s), (W - R) * s],
+      ],
+      [s * 0.6, 0.8, 0],
+      [0.42, 0.07],
+      [side, top],
     );
   }
+  const [l, z] = [L - R * 0.6, W - R];
   face(
     [
-      [-L, H, W * 0.94],
-      [L, H, W * 0.94],
-      [L, H, -W * 0.94],
-      [-L, H, -W * 0.94],
+      [-l, rise(-l, 1), z],
+      [l, rise(l, 1), z],
+      [l, rise(l, -1), -z],
+      [-l, rise(-l, -1), -z],
     ],
     [0, 1, 0],
-    [1, 0.42],
+    [1, 0.32],
+    [top, top],
   );
   return cards.build(0.012, 1);
 }
@@ -1140,7 +1180,10 @@ const through = /* glsl */ `
   back *= smoothstep(-.01, .02, diffuseColor.g - diffuseColor.r);
   reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1.25, 1.2, .5) * directLight.color * back * .24;
   // Waxy leaves glint a little, but only those that face the viewer.
-  reflectedLight.directSpecular *= .1 * smoothstep(.1, .5, dot(normal, geometryViewDir));
+  float seen_ = smoothstep(.1, .5, dot(normal, geometryViewDir));
+  reflectedLight.directSpecular *= .1 * seen_;
+  // Without this the far side of a crown is grey with a sky it does not mirror.
+  reflectedLight.indirectSpecular *= .25 * seen_;
 }`;
 
 function material(

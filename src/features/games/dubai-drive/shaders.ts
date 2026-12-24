@@ -16,6 +16,8 @@ export const shared = {
   /** The lowest sky over the desert, and over the open sea. */
   uHorizon: { value: new THREE.Color("#dcd6c8") },
   uSeaward: { value: new THREE.Color("#dcd6c8") },
+  /** The glow above a sun that has just set, black at other times. */
+  uDusk: { value: new THREE.Color(0) },
   /** Brightness of sunlit surroundings, used by reflections. */
   uDay: { value: 1 },
   uNoise: { value: null as THREE.Texture | null },
@@ -136,7 +138,7 @@ export function waveTexture() {
 
 export const uniformsHead = /* glsl */ `
 uniform float uTime, uNight, uDay;
-uniform vec3 uSun, uSunColor, uSky, uHorizon, uSeaward;
+uniform vec3 uSun, uSunColor, uSky, uHorizon, uSeaward, uDusk;
 uniform highp sampler2D uNoise;
 uniform vec2 uAir;
 `;
@@ -147,6 +149,14 @@ float hash12(vec2 p) {
   q += dot(q, q.yzx + 33.33);
   return fract((q.x + q.y) * q.z);
 }
+// Minutes after sunset only one room in twelve is lit of those that are at night:
+// 1 to 2 % of all panes, dim and warm. EARLY is that share, for averages from afar;
+// awake picks the rooms, by a random number of their own; early tints their light.
+#define EARLY (uDusk.r > 0. ? .08 : 1.)
+float awake(float on, float own) { return uDusk.r > 0. ? on * step(.92, own) : on; }
+vec3 early(vec3 lamp) { return uDusk.r > 0. ? vec3(.74, .48, .25) : lamp; }
+// How strongly the disc of the sun glints in glass: not at all once it has set.
+#define GLINT (uSun.y > 0. ? 1. - uNight : 0.)
 vec4 noise4(vec2 p) { return texture2D(uNoise, p * .00390625); }
 float vnoise(vec2 p) { return texture2D(uNoise, p * .00390625).r; }
 // Box-filtered stripe: 1 inside [0, duty] of each unit cell.
@@ -169,14 +179,18 @@ vec3 skyColor(vec3 d) {
   c = mix(c, uSky, 1. - exp(-h * 3. - h * h * 5.5));
   c *= 1. - .3 * smoothstep(.25, 1., h);
   float s = max(dot(d, uSun), 0.), s4 = s * s * s * s, s8 = s4 * s4;
-  float up = smoothstep(-.12, .02, uSun.y);
-  float low = 1. - smoothstep(.1, .5, uSun.y);
+  // After it has set, uDusk alone tells how the sky glows around that place.
+  float up = uDusk.r > 0. ? 0. : smoothstep(-.12, .02, uSun.y);
   c += uSunColor * (s4 * s * .09 + s8 * s8 * s8 * .16 + pow(s, 220.) * .5) * up * (1. - uNight * .8);
   // Every pixel asks for the sky, so by day it does without dusk and night.
-  if (low > 0.) {
-    // At dusk the glow hugs the horizon around the sun.
-    float side = max(dot(normalize(d.xz + 1e-4), normalize(uSun.xz + 1e-4)), 0.);
-    c += uSunColor * low * up * side * side * exp(-h * 7.) * .34 * (1. - step(.99, uNight));
+  // Over the place where the sun went down the sky is bright, cream at 10 degrees
+  // and strong orange below 5, where long ways through dust swallow green and blue;
+  // the last two degrees are even, or a thin stripe would glow on the horizon.
+  if (uDusk.r > 0.) {
+    float west = .5 + .5 * dot(normalize(d.xz + 1e-4), normalize(uSun.xz + 1e-4));
+    west *= west;
+    c += uDusk * exp(-h * 2.86) * west;
+    c *= 1. - vec3(0., .64, .82) * exp(-max(h, .035) * 8.5) * west;
   }
   // City light caught by the dust at night.
   if (uNight > .99) c += vec3(.017, .012, .008) * exp(-h * 14.) + vec3(.006, .006, .007) * exp(-h * 2.5);
@@ -224,9 +238,11 @@ vec3 airLeft(vec3 ray) {
   float dust = .8 + .25 * (ray.x + ray.z) / (d + 1.);
   return exp(-uAir.x * dust * d * d / (d + 8000.) * thin * vec3(.84, .95, 1.13));
 }
-vec3 airLight(vec3 ray) {
+vec3 airLight(vec3 ray, float left) {
   vec3 v = normalize(ray);
-  return skyColor(normalize(vec3(v.x, max(v.y, 0.) + .012, v.z)));
+  // At dusk what is scattered in over a short way is cream, not yet as orange as
+  // the horizon itself.
+  return skyColor(normalize(vec3(v.x, max(v.y, 0.) + .012 + uDusk.g * .28 * left, v.z)));
 }
 `;
 const airApplied = /* glsl */ `
@@ -237,7 +253,7 @@ const airApplied = /* glsl */ `
   vec3 soft_ = reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;
   gl_FragColor.a = clamp(dot(soft_, vec3(1.)) / max(dot(gl_FragColor.rgb, vec3(1.)), 1e-4), 0., 1.) * left_.g;
 #endif
-  gl_FragColor.rgb = gl_FragColor.rgb * left_ + airLight(vRay) * (1. - left_);
+  gl_FragColor.rgb = gl_FragColor.rgb * left_ + airLight(vRay, left_.g) * (1. - left_);
 }
 ${graded}`;
 
@@ -281,6 +297,8 @@ vec3 skyLight(HemisphereLight l, vec3 n) {
   float up = w.y * .5 + .5, level = 1. - abs(w.y);
   vec3 c = mix(l.groundColor, l.skyColor, smoothstep(0., 1., up));
   float sunward = dot(w.xz, normalize(uSun.xz + 1e-4)) * step(0., uSun.y);
+  // Sunlit paving lights up the undersides of balconies, eaves and bridges.
+  c += l.groundColor * max(-w.y, 0.) * 1.4;
   c += uSunColor * level * (.13 + .24 * sunward) * uDay * .8;
   return c * (1. + .12 * sunward * level);
 }
@@ -291,6 +309,13 @@ vec3 skySheen(vec3 n, vec3 toEye, float rough) {
   vec3 r = reflect(-v, w);
   float f = .02 + flat_ * mix(.55, .16, rough);
   vec3 s = mix(uHorizon, uSky, clamp(r.y * 1.6 + rough * .25, 0., 1.)) * (1. - uNight * .97) * uDay;
+  // Low light lies on streets and paving that are looked at from a flat angle: the
+  // mean of what skyColor shows up to 20 degrees above the horizon.
+  if (uDusk.r > 0.) {
+    float west = .5 + .5 * dot(normalize(r.xz + 1e-4), normalize(uSun.xz + 1e-4));
+    west *= west;
+    s = (mix(uHorizon, uSky, clamp(r.y * 1.6 + rough * .25, 0., 1.)) + uDusk * .65 * west) * (1. - vec3(0., .21, .27) * west);
+  }
   return s * f * smoothstep(-.25, .1, r.y);
 }
 `;
@@ -487,7 +512,7 @@ gl_Position = projectionMatrix * mvPosition;`,
 ${(shader as { batchingColor?: boolean }).batchingColor ? dissolve : ""}
 float gRough = roughness, gMetal = metalness; vec3 gGlow = vec3(0.);
 // Share of the lamp light that has to be made up, beyond the lamp map.
-float gFar = LAMPS * (1. - lampReach(vRay + cameraPosition));
+float gFar = LAMPS * uNight * (1. - lampReach(vRay + cameraPosition));
 gSunny = cloudShade(vRay + cameraPosition);
 ${edits.color ?? ""}`,
       )
@@ -507,7 +532,7 @@ ${edits.color ?? ""}`,
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
 totalEmissiveRadiance += gGlow;
-if (uNight > .2) totalEmissiveRadiance += diffuseColor.rgb * LAMPS * lampLight(vRay + cameraPosition, inverseTransformDirection(normal, viewMatrix));`,
+if (uNight > .2) totalEmissiveRadiance += diffuseColor.rgb * (LAMPS * uNight * uNight) * lampLight(vRay + cameraPosition, inverseTransformDirection(normal, viewMatrix));`,
       )
       .replace("#include <lights_fragment_begin>", lights)
       .replace(

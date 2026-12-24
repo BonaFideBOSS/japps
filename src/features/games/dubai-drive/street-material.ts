@@ -292,6 +292,11 @@ else if (code < 3.5 || code > 31.5 && code < 32.5) {
   alpha = 1. - .75 * smoothstep(.62, .8, bare);
 }
 if (alpha < .06) discard;
+// Stone and concrete are sandy to the eye and to the light.
+if (fineOn > 0. && (code < 19.5 && code > 1.5 && (code < 6.5 || code > 8.5) || code > 29.5 && code < 30.5) && grainN == vec2(0.)) {
+  grainN = ((fine.gb - .5) * .3 + (mid.gb - .5) * .07) * fineOn;
+  c *= 1. + (fine.a - .5) * .16 * fineOn;
+}
 diffuseColor = vec4(c, alpha);
 float lit = .22 * gFar;
 if (code > 8.5 && code < 9.5) {

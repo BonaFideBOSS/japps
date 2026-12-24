@@ -266,14 +266,18 @@ if (kind == 0.) {
   base = mix(wall, inside, open);
   float pane = open * (1. - side) * (1. - mull);
   vec3 n2 = normalize(N + (T * (h1 - .5) + vec3(0., h2 - .5, 0.)) * .014 * near);
-  float fr = .16 + .84 * pow(1. + clamp(dot(V, n2), -1., 0.), 5.);
-  vec3 coat_ = mix(vec3(1.), tint / max(max(tint.r, tint.g), max(tint.b, .02)), .5);
+  float fr = .21 + .79 * pow(1. + clamp(dot(V, n2), -1., 0.), 5.);
+  vec3 coat_ = mix(vec3(1.), tint / max(max(tint.r, tint.g), max(tint.b, .02)), .66);
   vec3 R = reflect(V, n2);
   gGlow += pane * fr * coat_ * cityMirror(R, vWorldP) * mix(.55, 1., lit);
-  gGlow += pane * uSunColor * pow(max(dot(R, uSun), 0.), 700.) * 8. * (1. - uNight);
+  gGlow += pane * uSunColor * pow(max(dot(R, uSun), 0.), 700.) * 8. * GLINT;
   gRough = mix(.75, .35, pane);
-  float on = step(abs(size.y - 4.55) < .06 ? .08 : .84, hash12(cell * vec2(1.3, 1.7) + 21.));
-  gGlow += pane * mix(vec3(1., .66, .34), vec3(.9, .93, 1.), step(.6, h2)) * mix(.06, on, near * .6 + .4) * uNight * (.3 + 1.3 * h1);
+  // Shops and lobbies, 4.55 m high, are lit before the flats and offices above.
+  bool open_ = abs(size.y - 4.55) < .06;
+  float on = step(open_ ? .08 : .84, hash12(cell * vec2(1.3, 1.7) + 21.));
+  if (!open_) on = awake(on, fract(h1 * 17.3 + h2 * 5.1));
+  vec3 lamp = mix(vec3(1., .66, .34), vec3(.9, .93, 1.), step(.6, h2));
+  gGlow += pane * (open_ ? lamp : early(lamp)) * mix(.06 * EARLY, on, near * .6 + .4) * uNight * (.3 + 1.3 * h1);
 } else if (kind == 3.) {
   base *= .93 + .07 * g1.r;
   float seam = stripe(vAt.x / 6., .02, fw.x / 6.);
@@ -383,13 +387,13 @@ if (kind == 0.) {
   float fr = .1 + .9 * pow(1. + clamp(dot(V, N), -1., 0.), 5.);
   vec3 pane = tint * (.7 + .5 * h1);
   gGlow += (1. - solid) * fr * cityMirror(reflect(V, N), vWorldP);
-  gGlow += (1. - solid) * uNight * vec3(1., .8, .54) * (.16 + .22 * h1);
+  gGlow += (1. - solid) * uNight * vec3(1., .8, .54) * (.16 + .22 * h1) * EARLY;
   base = mix(pane, base * (.9 + .1 * g1.r), solid);
   gRough = mix(.25, .5, solid);
 } else if (kind == 14.) {
   float fr = .82 + .18 * pow(1. + clamp(dot(V, N), -1., 0.), 5.);
   vec3 R = reflect(V, N);
-  gGlow += base * fr * cityMirror(R, vWorldP) + uSunColor * pow(max(dot(R, uSun), 0.), 900.) * 12. * (1. - uNight);
+  gGlow += base * fr * cityMirror(R, vWorldP) + uSunColor * pow(max(dot(R, uSun), 0.), 900.) * 12. * GLINT;
   // What lies below is paving in the shade of the thing itself.
   gGlow += base * vec3(.2, .18, .15) * smoothstep(0., -.5, R.y) * uDay;
   base *= .06;
@@ -417,7 +421,7 @@ if (kind == 0.) {
   vec2 size = vGrid.xy * 63.75;
   base = flagColor(floor(vTint.r * 255. + .5), clamp(vAt / size, 0., 1.), size);
   // The sun behind thin cloth shines through.
-  gGlow += base * (uSunColor * max(-dot(N, uSun), 0.) * .8 * uDay * gSunny + vTint.a * uNight);
+  gGlow += base * (uSunColor * max(-dot(N, uSun), 0.) * .8 * uDay * gSunny * GLINT + vTint.a * uNight);
   gRough = .8;
 } else if (kind == 17.) {
   float across = step(.001, vGrid.x), wet_ = spray(mix(vAt * vec2(3.1, 1.), vAt.yx * vec2(1.3, .8), across), mix(2., 5., across));

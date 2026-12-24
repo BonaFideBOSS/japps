@@ -420,13 +420,13 @@ if (style > 39.) {
       face = mix(face * .6, mix(trim_, base, .5) * dust, solid_); gm *= 1. - solid_;
     }
     Ng = normalize(N + (T * (hash12(cell + 3.) - .5) + vec3(0., hash12(cell + 9.) - .5, 0.)) * .012 * near + T * (g1.b - .5) * .02);
-    glint += gm * uSunColor * pow(max(dot(reflect(V, Ng), uSun), 0.), 900.) * 14. * (1. - uNight);
+    glint += gm * uSunColor * pow(max(dot(reflect(V, Ng), uSun), 0.), 900.) * 14. * GLINT;
     gRough = mix(.5, .3, gm);
     // Whole office floors go dark; a few stay lit.
     float busy = step(.74, hash12(vec2(s, seed * 1.7)));
     float on = step(mix(.95, .42, busy), hash12(floor(cell * vec2(.34, 1.)) + seed * 3.7));
     vec3 lamp = mix(vec3(1., .7, .42), vec3(.82, .9, 1.), step(.55, hd));
-    glint += lamp * gm * (1. - sp) * mix(.02 + .22 * busy, on, near * .7 + .3) * uNight * (.3 + 1.5 * hc) * mix(1., .5 + in_.r, near);
+    glint += early(lamp) * gm * (1. - sp) * mix((.02 + .22 * busy) * EARLY, awake(on, hash12(cell * 2.3 + 5.)), near * .7 + .3) * uNight * (.3 + 1.5 * hc) * mix(1., .5 + in_.r, near);
   } else if (look < 21.) {
     // --- windows and balconies ---------------------------------------------------
     vec2 q;
@@ -503,7 +503,7 @@ if (style > 39.) {
     // In one home of twenty a television is all the light there is.
     vec3 screen = vec3(1.);
     if (uNight > .5 && home * near > .3 && hd > .95) screen = vec3(.45, .66, 1.1) * (.75 + .35 * noise4(vec2(uTime * .3, he * 200.)).r);
-    glint += screen * lamp * glow * mix((1. - home) * .3, on, near * .6 + .4) * uNight * (look == 13. ? .8 : .4 + 1.5 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
+    glint += screen * early(lamp) * glow * mix((1. - home) * .3 * EARLY, look == 13. ? on : awake(on, hash12(cell * 2.3 + 5.)), near * .6 + .4) * uNight * (look == 13. ? .8 : .4 + 1.5 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
     if (look == 18.) glint += gm * vec3(1., .74, .46) * uNight * .4;
   } else if (look == 26.) face *= .5 + .9 * g3.r;
   else if (look == 25.) { gRough = .42; gMetal = .35; face *= .8 + .3 * stripe(v / 2.4, .94, fw.y / 2.4); }
@@ -535,10 +535,10 @@ if (style > 39.) {
     gm = (1. - fin * .6) * (1. - band * .9) * (1. - solid * .45) * (1. - top * .5);
     Ng = normalize(N + (T * (hash12(cell + 3.) - .5) + vec3(0., hash12(cell + 9.) - .5, 0.)) * .02 * near);
     f0 = .24; coat = vec3(.9, .97, 1.);
-    glint += (gm + fin) * uSunColor * pow(max(dot(reflect(V, Ng), uSun), 0.), 260.) * 5. * (1. - uNight);
+    glint += (gm + fin) * uSunColor * pow(max(dot(reflect(V, Ng), uSun), 0.), 260.) * 5. * GLINT;
     gRough = .38; gMetal = fin * .5;
     float on = step(.8, hash12(cell * vec2(.37, 1.3) + seed * 3.7));
-    glint += vec3(1., .78, .5) * gm * (1. - solid) * mix(.12, on, near) * uNight * .6;
+    glint += early(vec3(1., .78, .5)) * gm * (1. - solid) * mix(.12 * EARLY, awake(on, hash12(cell * 2.3 + 5.)), near) * uNight * .6;
     glint += vec3(.8, .88, 1.) * (band * .05 + fin * smoothstep(120., 640., w) * .1 + top * .35) * uNight;
   } else if (look == 23.) {
     // Glazed pavilions behind stacked silver louvres.
@@ -671,6 +671,15 @@ const varyings = `
 varying vec4 vWall; varying vec4 vColorB; varying vec4 vLook; varying vec4 vFit; varying vec3 vWorldP; varying vec3 vNormalW;`;
 const fragmentHead = `uniform float uFitRange;${varyings}${mirror}${parts}`;
 
+/** Trowelled plaster and concrete: uneven from afar, sandy from close by. */
+const plaster = /* glsl */ `
+float close_ = smoothstep(.024, .006, max(fw.x, fw.y)) * (1. - gm);
+if (close_ > 0. && !isRoof && abs(N.y) < .5) {
+  vec2 rough_ = (g4.ba - .5) * .16 + (g2.ba - .5) * .06;
+  if (uMotion > 1.5) rough_ += (noise4(pw * 61.).rg - .5) * .34 * smoothstep(.008, .002, max(fw.x, fw.y));
+  normal = normalize(normal + (viewMatrix * vec4(vec3(N.z, 0., -N.x) * rough_.x + vec3(0., rough_.y, 0.), 0.)).xyz * close_);
+}`;
+
 /** Within this many metres balconies and other details are real geometry. */
 export const fitRange = { value: 200 };
 
@@ -686,6 +695,7 @@ vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
       fragmentHead,
       uniforms: { uFitRange: fitRange },
       color: facadeFragment,
+      normal: plaster,
     },
   );
 }

@@ -37,6 +37,8 @@ export interface Mark {
 /** What the viewer sees, and how much may be kept in memory. */
 export interface View {
   eye: THREE.Vector3;
+  /** Where it will be in a moment, if that is known. */
+  goal?: THREE.Vector3 | null;
   /** Whether a ball can be in the picture. */
   sees: (centre: THREE.Vector3, radius: number) => boolean;
   /** Bytes that models may take, and that they do take. */
@@ -263,7 +265,10 @@ export class Raiser {
    * Ranks all parts as seen from a place. Returns what has to go, and whether
    * anything is still missing in the picture.
    */
-  plan({ eye, sees, limit, taken }: View): { drop: Part[]; missing: boolean } {
+  plan({ eye, goal, sees, limit, taken }: View): {
+    drop: Part[];
+    missing: boolean;
+  } {
     const near: Part[] = [];
     let up = 0;
     for (const mark of this.marks) {
@@ -272,6 +277,7 @@ export class Raiser {
         if (part.state === "up" || part.state === "here") up += part.bytes;
       }
       this.judge(mark, eye, sees);
+      if (goal) this.judge(mark, goal, () => true, 4);
       if (mark.early.worth) near.push(mark.early);
       if (mark.late.worth) near.push(mark.late);
     }
@@ -320,14 +326,22 @@ export class Raiser {
     return this.distance(part.mark, eye) > this.sight(part) * 1.25;
   }
 
-  private judge(mark: Mark, eye: THREE.Vector3, sees: View["sees"]) {
+  /** Raises the rank of the parts that are worth having at `eye`. */
+  private judge(
+    mark: Mark,
+    eye: THREE.Vector3,
+    sees: View["sees"],
+    weight = 1,
+  ) {
     const { body, early, late } = mark;
     const d = this.distance(mark, eye);
     const size = sizeOf(body) / (d + 20);
-    const seen = sees(middle, body.radius) ? 1 : 0.3;
-    if (body.early && d < this.sight(early)) early.worth = size * seen;
+    const seen = (sees(middle, body.radius) ? 1 : 0.3) * weight;
+    if (body.early && d < this.sight(early))
+      early.worth = Math.max(early.worth, size * seen);
     // Railings are small, however large the building that has them.
-    if (body.late && d < this.sight(late)) late.worth = size * seen * 0.12;
+    if (body.late && d < this.sight(late))
+      late.worth = Math.max(late.worth, size * seen * 0.12);
   }
 
   /** Keeps everybody busy with what matters most. */

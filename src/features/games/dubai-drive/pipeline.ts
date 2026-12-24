@@ -42,8 +42,11 @@ in vec2 vUv; out vec4 outColor;
 uniform vec2 uLens, uPart, uTexel; uniform float uPixels;
 ${depths}
 vec3 place(vec2 uv, float z) { return vec3((uv / uPart * 2. - 1.) * uLens * z, -z); }
+// This picture is half as large, so its points lie on the border between texels of
+// the depth, which gives the depth of a neighbour: flat ground would get stripes.
+vec2 centre(vec2 uv) { return (floor(uv / uTexel) + .5) * uTexel; }
 void main() {
-  vec2 uv = vUv * uPart;
+  vec2 uv = centre(vUv * uPart);
   float z = eyeDepth(uv);
   if (z > ${REACH}.) { outColor = vec4(1., 1., 1., 1.); return; }
   vec3 P = place(uv, z);
@@ -60,13 +63,15 @@ void main() {
   for (int i = 0; i < RAYS; i++) {
     float k = (float(i) + .5) / float(RAYS), a = float(i) * 2.39996 + turn;
     vec2 at = uv + vec2(cos(a), sin(a)) * k * reach * uTexel;
-    at = clamp(at, uTexel, uPart - uTexel);
+    // Beyond the rim nothing is known, so nothing there takes light away.
+    if (min(at.x, at.y) < 0. || at.x > uPart.x || at.y > uPart.y) continue;
+    at = centre(at);
     vec3 v = place(at, eyeDepth(at)) - P;
-    float vv = dot(v, v), vn = dot(v, N) - .012 - z * .0009;
+    float vv = dot(v, v), vn = dot(v, N) - .006 - z * .0006;
     float f = max(r2 - vv, 0.) / r2;
     sum += f * f * f * max(vn / (sqrt(vv) * radius * .5 + vv + .002), 0.) * radius;
   }
-  float open = max(0., 1. - sum * 1.9 / float(RAYS));
+  float open = max(.06, 1. - sum * 4.4 / float(RAYS));
   open = mix(open, 1., smoothstep(${REACH}. * .55, ${REACH}., z));
   outColor = vec4(open, packed(z), 1.);
 }`;
@@ -143,7 +148,8 @@ float openness(vec2 uv) {
 void main() {
   vec2 uv = vUv * uPart;
   vec4 c = seen(uv);
-  float shade = uShaded > .5 ? mix(1., openness(uv), c.a) : 1.;
+  // Even in the sun things sit in a little shade where they touch the ground.
+  float shade = uShaded > .5 ? mix(1., openness(uv), max(c.a, .3)) : 1.;
   // Light bounced between close surfaces warms their corners a little.
   vec3 dim = mix(vec3(1.), vec3(shade) * mix(vec3(1.06, .99, .93), vec3(1.), shade), step(.0, shade));
   vec3 glow = texture(uGlow, vUv).rgb;

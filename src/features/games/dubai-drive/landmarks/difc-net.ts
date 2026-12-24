@@ -54,11 +54,11 @@ float fr = mix(.17, .4, step(.5, vNet.z)) + .6 * pow(1. + clamp(dot(V, F), -1., 
 vec3 R = reflect(V, F);
 vec3 tone = mix(vec3(.55, .76, 1.), vec3(.8, .93, 1.), step(.5, vNet.z));
 gGlow += (1. - bars) * (1. - pale * .8) * fr * tone * cityMirror(R, vWorldP);
-gGlow += (1. - bars) * (1. - pale) * uSunColor * pow(max(dot(R, uSun), 0.), 700.) * 8. * (1. - uNight);
+gGlow += (1. - bars) * (1. - pale) * uSunColor * pow(max(dot(R, uSun), 0.), 700.) * 8. * GLINT;
 // Rooms behind the glass are a few panes wide and one storey high.
 vec2 room = floor(vec2(vNet.x / mix(1.6, 2., step(.5, vNet.z)), vNet.y));
 float lit = step(.78, hash12(room + 4.));
-gGlow += (1. - bars) * mix(vec3(1., .72, .42), vec3(.85, .92, 1.), step(.5, hash12(room + 9.))) * mix(.06, lit, near * .7 + .3) * uNight * .8;
+gGlow += (1. - bars) * early(mix(vec3(1., .72, .42), vec3(.85, .92, 1.), step(.5, hash12(room + 9.)))) * mix(.06 * EARLY, awake(lit, hash12(room + 31.)), near * .7 + .3) * uNight * .8;
 gRough = mix(.3, .6, max(bars, pale));
 diffuseColor.rgb = mix(mix(pane * (.6 + .7 * h), vec3(.44, .5, .52), pale), frame, bars);
 if (vNet.z > 2.5) {

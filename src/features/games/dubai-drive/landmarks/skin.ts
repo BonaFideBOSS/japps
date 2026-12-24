@@ -90,13 +90,13 @@ if (kind < .5) {
   base = mix(base, base * .4, joint * .6);
   float open = (1. - frame) * (1. - joint * .5);
   gGlow += open * fr * coat * cityMirror(R, vWorldP);
-  gGlow += open * uSunColor * pow(max(dot(R, uSun), 0.), 900.) * 12. * (1. - uNight);
+  gGlow += open * uSunColor * pow(max(dot(R, uSun), 0.), 900.) * 12. * GLINT;
   gRough = mix(.5, .3, open);
   float busy = step(.72, hash12(vec2(cell.y, vOne.r * 50.)));
   float on = step(mix(.95, .5, busy), hash12(cell * vec2(.37, 1.3)));
   vec3 lamp = mix(vec3(1., .72, .42), vec3(.85, .92, 1.), step(.55, hash12(cell * 1.7)));
   if (shop) gGlow += open * vec3(1., .74, .44) * uNight * (.32 + .3 * n0.b + .16 * hash12(cell));
-  else gGlow += lamp * open * mix(.03 + .16 * busy, on, near * .6 + .4) * uNight * (.3 + 1.2 * hash12(cell + 5.));
+  else if (uDusk.r <= 0.) gGlow += lamp * open * mix(.03 + .16 * busy, on, near * .6 + .4) * uNight * (.3 + 1.2 * hash12(cell + 5.));
   gGlow += colB * frame * uNight * .05;
 } else if (kind < 4.5) {
   // Openings and balconies are traced back into the wall.
@@ -137,8 +137,8 @@ if (kind < .5) {
   }
   base = mix(wall, inside, open);
   gGlow += glint;
-  float on = step(.85, hash12(cell * 1.31 + 3.));
-  gGlow += mix(vec3(1., .66, .36), vec3(.9, .93, 1.), step(.6, hash12(cell + 11.))) * pane_ * mix(.05, on, near * .6 + .4) * uNight * (.35 + 1.4 * hash12(cell + 5.));
+  float on = awake(step(.85, hash12(cell * 1.31 + 3.)), hash12(cell * 2.3 + 5.));
+  gGlow += early(mix(vec3(1., .66, .36), vec3(.9, .93, 1.), step(.6, hash12(cell + 11.)))) * pane_ * mix(.05 * EARLY, on, near * .6 + .4) * uNight * (.35 + 1.4 * hash12(cell + 5.));
   gGlow += wall * vec3(1., .7, .4) * uNight * (.015 + .1 * exp(-max(p.y, 0.) * .06)) * (1. - open);
 } else if (kind < 5.5) {
   // Lawn: mown blades up close, uneven growth from afar.

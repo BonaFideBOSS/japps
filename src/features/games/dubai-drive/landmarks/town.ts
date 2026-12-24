@@ -142,11 +142,23 @@ export class Town {
   // ----- bodies -----
 
   private async sketch() {
-    // The materials of the quarters are ready before the first model is.
+    // The materials of the quarters are ready before the first model is, and
+    // so are their shadows.
+    const paints = [
+      ...JOINED.map((paint) => this.material(paint)),
+      new THREE.MeshDepthMaterial({ side: THREE.DoubleSide }),
+    ];
     await Promise.all(
-      JOINED.map((paint) =>
-        this.wishes.prepare(new Quarter(this.gl, this.material(paint))),
-      ),
+      paints.map((paint) => {
+        const trial = new Quarter(this.gl, paint);
+        // It would get another shader without these two.
+        for (const name of ["position", "normal"])
+          trial.geometry.setAttribute(
+            name,
+            new THREE.BufferAttribute(new Float32Array(9), 3),
+          );
+        return this.wishes.prepare(trial);
+      }),
     ).catch(() => {});
     const file = await this.file;
     // Without it models come without anything standing in for them.
@@ -427,11 +439,18 @@ export class Town {
    * Looks at the city anew: what has to come, what may go, and what is too small
    * to be made out. True while something in sight is missing.
    */
-  plan(eye: THREE.Vector3, small: number, limit: number, view: THREE.Frustum) {
+  plan(
+    eye: THREE.Vector3,
+    small: number,
+    limit: number,
+    view: THREE.Frustum,
+    goal: THREE.Vector3 | null = null,
+  ) {
     this.eye.copy(eye);
     this.small = small;
     const { drop, missing } = this.raiser.plan({
       eye,
+      goal,
       sees: (centre, radius) =>
         view.intersectsSphere(seen.set(centre, radius * 1.2)),
       limit: this.wishes.touch ? Math.min(limit, 52e6) : limit,

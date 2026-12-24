@@ -97,6 +97,8 @@ export function spread(
 }
 
 const block = new Uint8Array(64);
+/** The same, a whole pixel at a time. */
+const whole = new Uint32Array(block.buffer);
 /** Copies one block; pixels beyond the edge repeat the last ones. */
 function fetchBlock(
   p: ArrayLike<number>,
@@ -295,15 +297,25 @@ function encode(
   const [cols, rows] = [(w + 3) >> 2, (h + 3) >> 2];
   const size = alpha ? 16 : 8;
   const out = new Uint8Array(cols * rows * size);
+  // Most of the painted ground is even, and the same few colours come back.
+  const even = new Map<number, Uint8Array>();
   let at = 0;
   for (let y = 0; y < rows; y++)
     for (let x = 0; x < cols; x++, at += size) {
       fetchBlock(p, w, h, x * 4, y * 4);
+      const [colour] = whole;
+      const plain = whole.every((v) => v === colour);
+      const known = plain && even.get(colour);
+      if (known) {
+        out.set(known, at);
+        continue;
+      }
       if (packing === "etc") etcColor(out, at);
       else {
         if (alpha) bcAlpha(out, at);
         bcColor(out, alpha ? at + 8 : at);
       }
+      if (plain) even.set(colour, out.slice(at, at + size));
     }
   return out;
 }

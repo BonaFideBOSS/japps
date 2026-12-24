@@ -60,13 +60,22 @@ and night.
 - **Sky** (`skyColor`): two colours for the horizon, `uHorizon` over the desert and
   `uSeaward` over the sea, and a blue that deepens fast above them. Water, glass and
   the air all take their light from it.
-- **Dusk** is lit by the sky: a blue shade everywhere, a low sun on the highest
-  walls only, lamps on, and stems of trees lit from below (`foliage.ts`).
+- **Dusk** is the quarter of an hour after sunset, measured on eight photographs taken
+  in JLT, by height and by direction from the sun, which stands a degree below the
+  horizon in the west-south-west (`disc`). The clear sky is strong orange over that
+  place up to 5 degrees, cream at 10, and blue-grey from 25 on, darker with the height
+  and never lilac (`uDusk` in `skyColor`). Nearly all light comes from the whole sky,
+  and asphalt and paving mirror the west where they are seen at a flat angle
+  (`skySheen`). The first lamps burn but light nothing yet.
+- **Lit rooms** at dusk are one in twelve of those lit at night, 1 to 2 % of the panes,
+  dim and warm, none in fronts of mirror glass; shops and lobbies are lit. A finish of
+  its own that lights panes must use `EARLY`, `awake` and `early` from `shaders.ts`.
 - **Sea** (`seaColor`): the satellite's picture with its contrast raised, turquoise
   where sand shines through and nearly black green in deep water, with streaks along
   the wind. Seen from above, waves show by their lit backs, and the steepest carry a
   white cap. Water leaves out the sheen that all other materials have, because it
-  mirrors the sky itself. At night the sea in front of the city carries its lights.
+  mirrors the sky itself: at dusk twice as strongly as by day, gold in the west and
+  blue-grey elsewhere. At night the sea in front of the city carries its lights.
 - **Glass** more than 300 m from the viewer fades from the live reflection, which was
   taken elsewhere, to plain sky above and pale ground below.
 - **Leaves** are dark. What looks like one closed mass from the air is trees whose
@@ -77,7 +86,16 @@ and night.
   eight plants each. There are about as many plants as before.
 - **Roofs** (`facade.ts`): four kinds of surface in fields of different age. Chillers
   and tanks are real up to about 150 m and painted with their shadows beyond.
-- **Roads** (`road-material.ts`): from black to pale grey by kind, width and quarter.
+- **Roads** (`road-material.ts`): from black to pale grey by kind, lanes and quarter,
+  smoother where wheels run, with dust and a dark line along the kerb. From 17 % on,
+  lamps at night draw soft streaks on them towards the eye.
+- **Contact** (`pipeline.ts`): the corner shadows work at half size and must read the
+  depth in the middle of a texel (`centre`). On the border between two, flat ground
+  gets stripes. In the sun 30 % of them still count, so that posts and kerbs stand on
+  the ground instead of floating above it.
+- **Nearby**, plaster and concrete are uneven and sandy (from 50 % on with a finer
+  grain), hedges are bare at the foot, and paving has dark joints. Leaves mirror almost
+  nothing: the far side of a crown would turn grey.
 
 To tune it, look at several photographs of the same light, and at the numbers for
 0.5, 1, 2, 4 and 8 km. Landmarks give their colours as seen in daylight; with a new
@@ -198,6 +216,18 @@ several models share and that hold close-up parts are kept under `keptAs`.
 A road on a hand-made bridge gets the girder of the map until the model stands: each
 such stretch is a small mesh of its own (`girders` in `geometry.ts`), and `bodies.json`
 says which model carries it: the nearest one with "bridge" in its name.
+
+## How the map loads
+
+- Tiles go to the worker that knows their square of 8 km, or to whoever has less to do.
+  Coming from somewhere else (a landmark, the search), only the place where the glide
+  ends counts, not what lies on the way (`goal` in `controls.ts`, `plan` in `world.ts`).
+- `warmUp` readies every shader before the first picture, those of the shadows as well,
+  while the map is already on its way. A material shown there must match the real one:
+  other corners (no normals, no colours), another side or a hole in it mean another
+  shader. Its shader goes with its last material, so those are kept (`seeds`).
+- A tile that arrives is sorted before it is drawn, or all its small parts would go to
+  the graphics card at once. The page lets go of its numbers as soon as the card has them.
 
 ## Measuring
 

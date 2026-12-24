@@ -76,14 +76,21 @@ vec3 seaLight(vec3 sea, vec3 V, vec3 n, float dist) {
   // bluer sky higher up, most where a gust has roughened the water.
   float far_ = smoothstep(10., 700., dist), facing = clamp(dot(-V, n), 0., 1.), stir = min(gust_, 1.4);
   float fres = .02 + mix(.76, .6 - .28 * stir, far_) * pow(1. - mix(facing, max(facing, .2), .85), 5.);
-  R.y += .05 + .06 * stir + (.04 + .2 * stir) * far_;
+  float lift = .05 + .06 * stir + (.04 + .2 * stir) * far_, dusk_ = step(1e-4, uDusk.r);
+  // After sunset the bright sky alone lights the sea, which shows it twice as well
+  // as in the glare of the day: pale gold from low in the west, else blue-grey.
+  if (dusk_ > 0.) {
+    float west = .5 + .5 * dot(normalize(R.xz + 1e-4), normalize(uSun.xz + 1e-4));
+    fres *= 2.; lift *= 1. - .7 * west * west;
+  }
+  R.y += lift;
   vec3 s = skyColor(normalize(R));
   // Light that went into the water comes out of the thin backs of the waves.
   float thin = clamp(dot(n.xz, -normalize(uSun.xz + 1e-4)) * 2.2, 0., 1.) * max(dot(V, uSun), 0.);
-  vec3 c = sea * (.42 + .8 * max(uSun.y, 0.) * gSunny) * (1. + thin * 1.3) * uDay * (1. - fres) + s * fres;
+  vec3 c = sea * (.42 + .5 * dusk_ + .8 * max(uSun.y, 0.) * gSunny) * (1. + thin * 1.3) * uDay * (1. - fres) + s * fres;
   // Glitter: sharp sparks close by, a broad shining path far away.
   float tight = mix(520., 130., calm_), spark = pow(max(dot(normalize(R), uSun), 0.), tight) * mix(14., 2.6, calm_);
-  return c + uSunColor * spark * (1. - uNight) * gSunny;
+  return c + uSunColor * spark * (1. - max(uNight, dusk_)) * gSunny;
 }
 `;
 
@@ -267,6 +274,9 @@ if (wet < 1. || beach > .02 && swash < 2.6) {
   float hard = edge(cover.g, 0., clamp(px * .4, .04, .5));
   float lawn = edge(max(cover.r * (.72 + .28 * leafy), leafy * (.8 - cover.g)), rag, clamp(px * .4, .1, .5)) * (1. - hard);
   land = mix(land, tint * (.55 + .9 * loose.a), paint.a * (1. - green) * (1. - hard) * .9);
+  // Lawns lie in dark soil, not in the pale sand of open plots.
+  float bed = smoothstep(.02, .2, cover.r) * (1. - hard) * uHasPaint;
+  if (bed > .01) land = mix(land, vec3(.19, .15, .102) * (.5 + loose.a) * (.8 + .4 * g1.r), bed * .92);
   if (lawn > .01) {
     vec4 blade = detail(2., lp, 1.6), turf = detail(2., lp + 7., 9.);
     vec3 grass = mix(vec3(.066, .108, .024), vec3(.125, .158, .05), clamp(g0.r * .7 + g1.g * .6 - .25 + (turf.a - .4) * .7, 0., 1.));
@@ -281,15 +291,17 @@ if (wet < 1. || beach > .02 && swash < 2.6) {
     vec4 worn = detail(4., lp, 3.), stain = detail(4., lp + 3., 27.);
     // Forecourts differ from plot to plot; painted squares keep their colour.
     float pick = noise4(floor(gp / 70.) * 31.).r;
-    vec3 base = pick < .4 ? vec3(.36, .31, .245) : pick < .75 ? vec3(.33, .315, .29) : vec3(.33, .235, .185);
+    vec3 base = pick < .4 ? vec3(.36, .347, .312) : pick < .75 ? vec3(.345, .35, .345) : vec3(.33, .262, .222);
     float painted = paint.a * (1. - green) * (1. - pool);
     base = mix(base, tint * .92, smoothstep(.2, .7, painted));
     float smooth_ = smoothstep(.12, .09, tint.r - tint.b) * step(.8, painted) * step(tint.r, .5);
     // Pale painted ground is a promenade of large slabs.
     pick = max(pick, step(.5, painted) * step(.4, tint.b));
-    vec2 slabs = pick < .5 ? pavers(lp, vec2(.2, .1), .006) : pavers(lp, vec2(.6, .4), .008);
+    vec2 slabs = pick < .5 ? pavers(lp, vec2(.2, .1), .007) : pavers(lp, vec2(.6, .6), .014);
     float block_ = 1. - smooth_;
-    base *= mix(1., (.62 + .38 * slabs.x) * (.86 + .28 * slabs.y), block_);
+    // Joints are dark with dirt, and no two slabs aged alike.
+    base *= mix(1., (.34 + .66 * slabs.x) * (.84 + .32 * slabs.y), block_);
+    base *= 1. - .28 * smoothstep(.68, .82, g2.r * .75 + g1.a * .25) - .1 * smoothstep(.6, .72, g1.b * .7 + g0.a * .3);
     base *= (.6 + .8 * worn.a) * (.72 + .56 * stain.a);
     // Sand blows in over the edges.
     base = mix(base, photo * (.5 + loose.a), smoothstep(.5, .75, g0.g * .55 + g1.b * .45) * .4);
@@ -300,7 +312,7 @@ if (wet < 1. || beach > .02 && swash < 2.6) {
   // Damp as far up as the waves have run, and bubbles left where they turned.
   float damp = smoothstep(-5.2 - g1.b * 1.6, -3.1, shore) * (1. - hard);
   land *= 1. - (.36 + .16 * smoothstep(-1.2, 0., swash)) * damp;
-  gRough = mix(1., .42, damp * beach);
+  gRough = mix(mix(1., .74 + .2 * g1.r, hard), .42, damp * beach);
   land = mix(land, vec3(.6), smoothstep(-.7, -.1, swash) * smoothstep(.5, .7, g2.g * .6 + g1.b * .4) * beach * .4);
   diffuseColor.rgb = land;
   // Street lamps light the paved ground around them; open plots stay dim.
@@ -436,7 +448,7 @@ void main() {
   vec3 d = normalize(vDir);
   vec3 c = skyColor(d);
   float s = max(dot(d, uSun), 0.), h = max(d.y, 0.);
-  float up = smoothstep(-.12, .02, uSun.y);
+  float up = uDusk.r > 0. ? 0. : smoothstep(-.12, .02, uSun.y);
   c += uSunColor * smoothstep(.99965, .9998, s) * 12. * up;
   // Mostly clear: a few faint veils of cirrus and dust.
   vec2 q = d.xz / (h + .12);
@@ -446,7 +458,9 @@ void main() {
   float veil = smoothstep(.03, .3, h) * smoothstep(.35, .65, noise4(q * .16 + 5.).r);
   if (veil > 0.) veil *= smoothstep(.56, .9, fbm(q * .8 - uCloud.xy * 1.3e-4));
   vec3 cloud = mix(uHorizon, vec3(1.), .4) * (1. - uNight * .95) + uSunColor * pow(s, 5.) * .25 * up;
-  c = mix(c, cloud, veil * .42);
+  // The evening sky is clear.
+  float cloudy = uDusk.r > 0. ? .15 : 1.;
+  c = mix(c, cloud, veil * .42 * cloudy);
   if (uNight > .2) {
     // The city outshines all but the brightest stars.
     vec2 st = d.xz / (abs(d.y) + .3) * 190.;
@@ -480,7 +494,7 @@ void main() {
         whole += here;
       }
       lit = lit * mix(1., .06, uNight) + whole * vec3(.02, .014, .009) * step(.99, uNight);
-      c = mix(c, lit / max(whole, 1e-3), whole * .92 * far * smoothstep(.0, .05, d.y));
+      c = mix(c, lit / max(whole, 1e-3), whole * .92 * far * cloudy * smoothstep(.0, .05, d.y));
     }
   }
   if (uNight > .99) {

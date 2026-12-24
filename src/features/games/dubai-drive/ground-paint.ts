@@ -14,7 +14,7 @@ const fills: Record<number, string> = {
   8: "rgba(182,112,84,.9)", // playground
   11: "rgba(112,109,105,.92)", // parking
   12: "rgba(158,156,150,.92)", // apron and taxiway
-  13: "rgba(200,186,162,.85)", // plaza
+  13: "rgba(195,190,178,.85)", // plaza
   14: "rgba(64,176,204,1)", // pool
   15: "rgba(74,92,72,1)", // waste water
   16: "rgba(172,84,62,.95)", // running track
@@ -55,6 +55,8 @@ const CROWNS = [
   [41, 3.1],
   [42, 1.3],
   [43, 2],
+  [44, 1.1],
+  [45, 1.15],
   [46, 1.2],
 ] as const;
 
@@ -191,7 +193,7 @@ export function paintGround(
   streets(
     ctx,
     data,
-    () => "rgba(190,180,162,.72)",
+    () => "rgba(187,182,171,.72)",
     (kind) => (kind <= 1 ? 0.8 : 3.4), // highways run straight into the sand
   );
   strips(ctx, beds, ["rgba(98,122,60,.95)", "rgba(150,118,88,.7)"]);
