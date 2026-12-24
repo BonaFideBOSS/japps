@@ -18,7 +18,8 @@ const { guessShare, qualityOf, savedChoice, saveChoice } = await import(
   `${game}/quality.ts`
 );
 const { floats } = await import(`${game}/search.ts`);
-const { heap } = await import(`${game}/rubble.ts`);
+const { heap, outline } = await import(`${game}/rubble.ts`);
+const { ballAround, measure } = await import(`${game}/mesh.ts`);
 
 const device = { card: "", touch: false, cores: 8, memory: 8, texture: 16384 };
 
@@ -225,9 +226,8 @@ test("only buildings and stations have their names over the city", () => {
 });
 
 test("boulders fill a breakwater and slope down to the water", () => {
-  const outline = [0, 0, 60, 0, 60, 14, 0, 14];
   const stones = [];
-  heap(outline, 0.4, 1.8, stones);
+  heap([0, 0, 60, 0, 60, 14, 0, 14], 0.4, 1.8, stones);
   assert.ok(stones.length / 5 > 250, `${stones.length / 5} boulders`);
   const [rim, core] = [[], []];
   for (let i = 0; i < stones.length; i += 5) {
@@ -239,6 +239,57 @@ test("boulders fill a breakwater and slope down to the water", () => {
   }
   const mean = (list) => list.reduce((a, b) => a + b, 0) / list.length;
   assert.ok(mean(core) > mean(rim) + 0.8);
+});
+
+test("a point only has to look at the edges of a breakwater near it", () => {
+  // A star with a bay, a sliver and edges much longer than the squares.
+  const star = [];
+  for (let k = 0; k < 60; k++) {
+    const r = 30 + 22 * Math.sin(k * 2.4) + (k % 7) * 3;
+    star.push(Math.cos(k / 9.55) * r - 200, Math.sin(k / 9.55) * r + 90);
+  }
+  for (const flat of [star, [0, 0, 300, 4, 300, 5, 0, 1.2]]) {
+    const n = flat.length / 2;
+    const exact = (x, z) => {
+      let [best, inside] = [Infinity, false];
+      for (let i = 0, j = n - 1; i < n; j = i++) {
+        const [ax, az, bx, bz] = [
+          ...flat.slice(j * 2, j * 2 + 2),
+          ...flat.slice(i * 2, i * 2 + 2),
+        ];
+        const [dx, dz] = [bx - ax, bz - az];
+        const t = ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz);
+        const s = Math.min(Math.max(t, 0), 1);
+        best = Math.min(best, Math.hypot(ax + dx * s - x, az + dz * s - z));
+        if (bz > z !== az > z && x < (dx * (z - az)) / dz + ax)
+          inside = !inside;
+      }
+      return inside ? best : -best;
+    };
+    const reach = 3;
+    const quick = outline(flat, reach);
+    const [x0, z0] = flat === star ? [-290, 0] : [-10, -10];
+    for (let k = 0; k < 9000; k++) {
+      const x = x0 + ((k * 0.754877) % 1) * (flat === star ? 180 : 320);
+      const z = z0 + ((k * 0.569841) % 1) * (flat === star ? 180 : 25);
+      const [e, q] = [exact(x, z), quick(x, z)];
+      if (Math.abs(e) <= reach) assert.ok(Math.abs(e - q) < 1e-9, `${e} ${q}`);
+      else assert.ok(Math.sign(e) === Math.sign(q) && Math.abs(q) >= reach);
+    }
+  }
+});
+
+test("meshes come from the worker with a ball around them", () => {
+  const mesh = (position) => ({
+    position: new Float32Array(position),
+    index: new Uint32Array([0, 1, 2]),
+    extra: {},
+  });
+  const [a, b] = [mesh([0, 0, 0, 4, 0, 0, 0, 2, 0]), mesh([1, 1, 1, 1, 1, 9])];
+  measure({ tile: { walls: a, parts: [{ data: b, x: 3 }], xz: [1, 2, 3] } });
+  assert.deepEqual(a.ball, [2, 1, 0, Math.hypot(2, 1)]);
+  assert.deepEqual(b.ball, [1, 1, 5, 4]);
+  assert.deepEqual(ballAround(a.position), a.ball);
 });
 
 test("the faint edge of painted ground keeps the colour of the paint", () => {

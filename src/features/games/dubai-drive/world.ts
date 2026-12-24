@@ -280,9 +280,15 @@ export class World {
   private workers: Worker[] = [];
   private jobs = new Map<
     number,
-    { done: (r: Response & { ok: true }) => void; fail: (e: Error) => void }
+    {
+      done: (r: Response & { ok: true }) => void;
+      fail: (e: Error) => void;
+      worker: number;
+    }
   >();
   private jobId = 0;
+  /** Orders that each worker has not answered yet. */
+  private open: number[] = [];
   private busy = 0;
   private arrived: Response[] = [];
   private blocks = new Map<string, Block | "loading" | "failed">();
@@ -557,6 +563,7 @@ export class World {
       worker.onmessage = this.receive;
       worker.onerror = () => this.fail("The map could not be prepared.");
       this.workers.push(worker);
+      this.open.push(0);
     }
     // Only colours that decode by themselves can take the place of drawings.
     if (extensions.has("WEBGL_compressed_texture_s3tc_srgb"))
@@ -708,11 +715,19 @@ export class World {
     show(this.boulder, m.boulder, true);
     show(wall, m.rail);
     show(wall, m.lid).receiveShadow = false;
+    // Meanwhile the map is on its way.
+    const errand = window.setInterval(() => {
+      if (this.disposed) return;
+      if (this.arrived.length) this.unpack(0);
+      this.plan();
+    }, 60);
     try {
       await this.prepare(room);
       await this.prepare(this.scene);
     } catch {
       // Compiling on first use still works, only less smoothly.
+    } finally {
+      window.clearInterval(errand);
     }
     ground.dispose();
     letters.dispose();
@@ -776,6 +791,7 @@ export class World {
     const job = this.jobs.get(data.id);
     this.jobs.delete(data.id);
     this.busy--;
+    if (job) this.open[job.worker]--;
     if (data.ok) job?.done(data);
     else job?.fail(new Error(data.error));
     this.sincePlan = 1;
@@ -783,14 +799,21 @@ export class World {
 
   private ask<T>(
     request: Omit<Request, "id" | "base">,
-    worker: number,
+    /** The one that did the same before, or whoever has least to do. */
+    who: number | null,
     gifts: Transferable[] = [],
   ) {
     const id = ++this.jobId;
     this.busy++;
+    const { workers, open } = this;
+    const worker =
+      who === null
+        ? open.indexOf(Math.min(...open.slice(0, workers.length)))
+        : who % workers.length;
+    open[worker]++;
     return new Promise<T>((done, fail) => {
-      this.jobs.set(id, { done: (r) => done(r.result as T), fail });
-      this.workers[worker % this.workers.length].postMessage(
+      this.jobs.set(id, { done: (r) => done(r.result as T), fail, worker });
+      workers[worker].postMessage(
         {
           ...request,
           id,
@@ -1166,12 +1189,10 @@ export class World {
     ] as const)
       for (const data of parts) {
         const mesh = add(data, this.materials.street, "tiny");
-        mesh?.geometry.computeBoundingSphere();
         if (mesh) close.push({ mesh, reach, rise: 0 });
       }
     for (const data of tile.tops) {
       const tops = add(data, this.materials.building, null);
-      tops?.geometry.computeBoundingSphere();
       if (tops) close.push({ mesh: tops, reach: 150, rise: 5 });
     }
     this.signs.add(key, x, z, tile);
@@ -1434,7 +1455,11 @@ export class World {
           size.setScalar(1);
         },
       );
-      if (mesh) near.push(mesh);
+      if (mesh) {
+        // Close by, the posts among the furniture of the street cast them.
+        mesh.castShadow = false;
+        near.push(mesh);
+      }
       for (const k of list) {
         const [s, c] = [Math.sin(lamps[k + 3]), Math.cos(lamps[k + 3])];
         const cold = lampCold.includes(kind);
@@ -1575,6 +1600,17 @@ export class World {
     return [pose.x + this.going.x * time, pose.z + this.going.z * time];
   }
 
+  /** Whether any of a mesh of tile `i`, `j` lies within so many metres. */
+  private within(mesh: THREE.Mesh, i: number, j: number, metres: number) {
+    const { center, radius } =
+      (mesh instanceof THREE.InstancedMesh
+        ? mesh.boundingSphere
+        : mesh.geometry.boundingSphere) ?? NOWHERE;
+    const { x, z } = this.controls.pose;
+    const [cx, cz] = this.tileCentre(i, j);
+    return Math.hypot(center.x + cx - x, center.z + cz - z) < radius + metres;
+  }
+
   private plan() {
     const { pose } = this.controls;
     const radius =
@@ -1638,20 +1674,15 @@ export class World {
         ready++;
         if (d > radius * 1.35) this.removeTile(key, state);
         else {
-          for (const o of state.lanes) o.visible = d < lanes;
+          for (const o of state.lanes)
+            o.visible = d < lanes && this.within(o, i, j, lanes);
           for (const { mesh, x, z } of state.girders)
             mesh.visible = !this.town.carries(x, z);
           const lamps = (low ? 800 : 1300) * Math.max(thrift.reach, 0.8);
           for (const o of state.near) o.visible = d < lamps;
           for (const { mesh, reach, rise } of state.close) {
-            const { center, radius } =
-              (mesh instanceof THREE.InstancedMesh
-                ? mesh.boundingSphere
-                : mesh.geometry.boundingSphere) ?? NOWHERE;
-            const [cx, cz] = this.tileCentre(i, j);
-            mesh.visible =
-              Math.hypot(center.x + cx - pose.x, center.z + cz - pose.z) <
-              radius + reach * thrift.reach + pose.altitude * rise;
+            const far = reach * thrift.reach + pose.altitude * rise;
+            mesh.visible = this.within(mesh, i, j, far);
           }
           for (const { mesh, counts } of state.woods) {
             const { center, radius } = mesh.boundingSphere ?? NOWHERE;
@@ -2094,7 +2125,7 @@ export class World {
         size: this.quality.paint,
         packing: this.packing,
       },
-      (i >> 2) + (j >> 2),
+      null,
     ).then(
       (result) => {
         if (!this.disposed) this.addTile(key, result);
@@ -2715,7 +2746,11 @@ function toGeometry(data: MeshData) {
     for (let i = 1; i < normal.length; i += 3) normal[i] = 127;
     g.setAttribute("normal", new THREE.BufferAttribute(normal, 3, true));
   }
-  g.computeBoundingSphere();
+  // Measured by the worker, as it takes longer than all the rest.
+  if (data.ball) {
+    const [x, y, z, radius] = data.ball;
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(x, y, z), radius);
+  } else g.computeBoundingSphere();
   return g;
 }
 

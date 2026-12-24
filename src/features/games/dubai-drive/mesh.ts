@@ -13,6 +13,36 @@ export interface MeshData {
     string,
     [Float32Array | Uint8Array | Int8Array | Uint16Array, number]
   >;
+  /** Middle and radius of a ball around it. */
+  ball?: [number, number, number, number];
+}
+
+/** Measures every mesh in a finished answer, which the page would do slower. */
+export function measure(value: unknown) {
+  if (!value || typeof value !== "object" || ArrayBuffer.isView(value)) return;
+  if (Array.isArray(value) && typeof value[0] === "number") return;
+  const mesh = value as MeshData;
+  if (mesh.position instanceof Float32Array && mesh.extra && mesh.index)
+    mesh.ball = ballAround(mesh.position);
+  else for (const part of Object.values(value)) measure(part);
+}
+
+export function ballAround(p: Float32Array): MeshData["ball"] {
+  const low = [Infinity, Infinity, Infinity];
+  const high = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < p.length; i += 3)
+    for (let c = 0; c < 3; c++) {
+      if (p[i + c] < low[c]) low[c] = p[i + c];
+      if (p[i + c] > high[c]) high[c] = p[i + c];
+    }
+  const [x, y, z] = low.map((v, c) => (v + high[c]) / 2);
+  let most = 0;
+  for (let i = 0; i < p.length; i += 3)
+    most = Math.max(
+      most,
+      (p[i] - x) ** 2 + (p[i + 1] - y) ** 2 + (p[i + 2] - z) ** 2,
+    );
+  return [x, y, z, Math.sqrt(most)];
 }
 
 /**

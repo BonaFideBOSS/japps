@@ -22,6 +22,7 @@ import {
 import { greensAt, readGreens, SPOTS } from "./greens";
 import { decodeHeights, decodeRelief, decodeStill } from "./grid";
 import { paintGround, paintSurface, SURFACE } from "./ground-paint";
+import { measure } from "./mesh";
 import { FINE, groundMesh, type ReliefMesh } from "./relief";
 import { buildStreet, drawLettering } from "./street";
 
@@ -321,6 +322,7 @@ function buffers(value: unknown, found = new Set<Transferable>()) {
 self.onmessage = async ({ data }: MessageEvent<Request>) => {
   try {
     const result = await run(data);
+    measure(result);
     self.postMessage({ id: data.id, ok: true, result } satisfies Response, [
       ...buffers(result),
     ]);
