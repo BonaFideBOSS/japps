@@ -16,8 +16,7 @@ const { Bodies } = await import(`${game}/landmarks/bodies.ts`);
 const { Town } = await import(`${game}/landmarks/town.ts`);
 const { Yard } = await import(`${game}/landmarks/yard.ts`);
 const { closeUpOf } = await import(`${game}/landmarks/close-up.ts`);
-const { coat } = await import(`${game}/landmarks/coat.ts`);
-const { walkSkin } = await import(`${game}/landmarks/marina-walk-skin.ts`);
+const { commonSkins } = await import(`${game}/landmarks/stock.ts`);
 const { extent } = await import(`${game}/layers.ts`);
 const { recipes } = await import(`${game}/shaders.ts`);
 const { standIns } = await import(`${game}/foliage.ts`);
@@ -154,7 +153,7 @@ function meshesOf(root) {
 test("every landmark comes from the workers in two steps as the page would build it", async () => {
   const { Shelf } = await import(`${game}/landmarks/unpack.ts`);
   const { Finishes } = await import(`${game}/landmarks/finishes.ts`);
-  const own = { ...stock, coat: coat(), walk: walkSkin() };
+  const own = { ...stock, ...commonSkins() };
   const finishes = new Finishes();
   const shelf = new Shelf(own, finishes);
   const table = new Uint32Array(finishes.texture.image.data.buffer);
@@ -483,7 +482,7 @@ function hire(Worker, wishes = {}) {
     site,
     leaves: 1,
     packing: null,
-    stock: { ...stock, coat: coat(), walk: walkSkin() },
+    stock: { ...stock, ...commonSkins() },
     crew: 1,
     onMarks: (marks) => {
       for (const mark of marks) {

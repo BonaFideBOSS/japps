@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import type { Packing } from "../compress";
 import { casts, extent, MIRRORED, maskOf, refade } from "../layers";
+import { Openings } from "../openings";
 import { fromBitmap } from "../pictures";
 import { patch, recipes } from "../shaders";
 import { mirrored } from "../still-water";
@@ -17,6 +18,7 @@ import { walkSkin } from "./marina-walk-skin";
 import { JOINED, type Parcel } from "./parcel";
 import { type Piece, Quarter } from "./quarter";
 import { type Mark, type Part, Raiser } from "./raiser";
+import { commonSkins } from "./stock";
 import {
   type CloseUpOf,
   type Delivery,
@@ -91,6 +93,8 @@ export class Town {
   /** Small jobs, spread over the frames. */
   private chores: (() => void)[] = [];
   private painted = new Set<THREE.MeshStandardMaterial>();
+  /** Harbours and ponds cut into the ground. */
+  readonly openings = new Openings();
   private mood = { night: 0, sky: null as THREE.Texture | null, shine: 0.6 };
   private eye = new THREE.Vector3();
   private small = 0.0024;
@@ -104,7 +108,8 @@ export class Town {
     const { renderer, stock, touch, site, leaves, packing, onLost } = wishes;
     this.gl = renderer.getContext() as WebGL2RenderingContext;
     this.dock = new Dock(renderer);
-    const own = { ...stock, coat: coat(), walk: walkSkin() };
+    const own = { ...stock, ...commonSkins() };
+    wishes.scene.add(this.openings.group);
     this.shelf = new Shelf(own, this.finishes, (m) =>
       this.painted.delete(m as THREE.MeshStandardMaterial),
     );
@@ -276,6 +281,7 @@ export class Town {
     holder.visible = false;
     group.add(holder);
     group.updateMatrixWorld(true);
+    this.openings.add(holder);
     // Ground that is drawn in more detail while somebody is near.
     stand.watches = sharp.map(
       ([mesh, nth, plan]) =>
@@ -346,6 +352,7 @@ export class Town {
     for (const { piece, quarter } of stand.pieces)
       quarter.show(piece, false, true);
     stand.holder.removeFromParent();
+    this.openings.remove(stand.holder);
     for (const shown of this.shown)
       if (within(shown.mesh, stand.holder)) this.shown.delete(shown);
     if (part.step === "early") this.cover(part.mark, true);
@@ -487,7 +494,7 @@ export class Town {
   }
 
   private dress(m: THREE.MeshStandardMaterial) {
-    if (m === this.wishes.stock.structure) return;
+    if (m === this.wishes.stock.structure || !m.isMeshStandardMaterial) return;
     this.painted.add(m);
     m.emissiveIntensity = this.mood.night * 0.5;
     m.envMap = this.mood.sky;
@@ -512,6 +519,7 @@ export class Town {
     this.shelf.dispose();
     this.finishes.dispose();
     this.dock.dispose();
+    this.openings.dispose();
     this.chores = [];
     this.later = [];
   }

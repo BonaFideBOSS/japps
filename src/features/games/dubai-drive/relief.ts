@@ -116,6 +116,8 @@ export interface ReliefMesh {
   position: Float32Array;
   normal: Int16Array;
   aRelief: Float32Array;
+  /** How sheltered the water is here, only where there is any. */
+  aStill?: Uint8Array;
 }
 
 /**
@@ -128,6 +130,7 @@ export function groundMesh(
   i: number,
   j: number,
   step: number,
+  still: Uint8Array | null = null,
 ): ReliefMesh {
   const n = TILE / step;
   const side = n + 1;
@@ -135,6 +138,7 @@ export function groundMesh(
   const position = new Float32Array(count * 3);
   const normal = new Int16Array(count * 4);
   const aRelief = new Float32Array(count);
+  const aStill = still && new Uint8Array(count);
   const [ox, oz] = [(i >> 2) * 4 * TILE, (j >> 2) * 4 * TILE];
   const [tx, tz] = [(i % 4) * TILE, (j % 4) * TILE];
   const put = (k: number, u: number, v: number, drop: number) => {
@@ -142,6 +146,9 @@ export function groundMesh(
     const z = tz + v * step;
     const s = relief ? strengthAt(relief, x, z) : 0;
     aRelief[k] = s;
+    if (still && aStill)
+      aStill[k] =
+        still[Math.round(z / STEP) * NODES + Math.round(x / STEP)] * 1.275;
     position[k * 3] = x;
     position[k * 3 + 1] =
       heightAt(heights, x, z) + sculpt(x + ox, z + oz, s) - drop;
@@ -160,7 +167,7 @@ export function groundMesh(
       const [u, v] = rim(e, s, n);
       put(side * side + e * side + s, u, v, 12);
     }
-  return { position, normal, aRelief };
+  return { position, normal, aRelief, ...(aStill && { aStill }) };
 }
 
 /** Grid position of the s-th vertex along edge e. */

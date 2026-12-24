@@ -3,9 +3,8 @@
 // Builds the hand-made models away from the page, see crew.ts.
 import * as THREE from "three";
 import { standIns } from "../foliage";
-import { coat } from "./coat";
 import { Crew, type Order } from "./crew";
-import { walkSkin } from "./marina-walk-skin";
+import { commonSkins } from "./stock";
 
 // Signs and painted ground are drawn as a page would draw them.
 Object.assign(self, {
@@ -18,8 +17,7 @@ self.onmessage = ({ data }: MessageEvent<Order & { leaves?: number }>) => {
   crew ??= new Crew(
     {
       structure: new THREE.MeshStandardMaterial(),
-      coat: coat(),
-      walk: walkSkin(),
+      ...commonSkins(),
       ...standIns(data.leaves ?? 1),
     },
     (answer, given = []) => self.postMessage(answer, given),

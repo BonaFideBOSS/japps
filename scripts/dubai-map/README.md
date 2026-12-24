@@ -36,6 +36,7 @@ node --experimental-strip-types bodies.mjs # last, once all tiles and models are
 | `looks.py`, `plots.py`                  | Used by `tiles.py`: facades, podiums, garden walls, streets                 |
 | `blocks.py`, `tiles.py`, `roadtiles.py` | The packed files in `public/dubai`                                          |
 | `relief.py`                             | Where dunes and rock are sculpted; run it after `blocks.py`                 |
+| `still.py`                              | Where the water lies still and where it has surf; run it after `relief.py`  |
 | `sites.py`, `sites/`                    | Places modelled as a whole, their plants and what they replace              |
 | `nature.py`                             | Planting and park furniture placed by rule for `tiles.py`                   |
 | `sounds.py`                             | Fountains, substations, escalators and pontoons for the sound               |

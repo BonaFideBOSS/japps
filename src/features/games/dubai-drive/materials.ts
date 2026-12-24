@@ -158,12 +158,12 @@ export function groundMaterial(uniforms: GroundUniforms) {
   const material = patch(new THREE.MeshStandardMaterial(), "dubai-ground", {
     uniforms: uniforms as unknown as Record<string, THREE.IUniform>,
     vertexHead: `
-attribute float aRelief; uniform vec4 uCorner;
+attribute float aRelief, aStill; uniform vec4 uCorner;
 varying vec4 vGround; varying vec3 vWorldP; varying vec3 vRelief; varying vec2 vCalm; uniform float uWet;
 ${inland}`,
     vertexMain: `vGround = vec4(position.xz / 8000., (position.xz - uCorner.xy) / 2000.);
 vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz; vRelief = vec3(position.xz + uCorner.zw, aRelief);
-vCalm = uWet > .5 ? inland(vWorldP.xz) : vec2(0.);`,
+vCalm = uWet > .5 ? inland(vWorldP.xz) : vec2(0.); vCalm.x = max(vCalm.x, aStill);`,
     fragmentHead: `
 varying vec4 vGround; varying vec3 vWorldP; varying vec3 vRelief; varying vec2 vCalm;
 uniform sampler2D uPhoto, uShore, uPaint, uSurface;
@@ -186,9 +186,10 @@ vec3 V = vRay / dist;
 float px = sqrt(abs(detailDx.x * detailDy.y - detailDx.y * detailDy.x)) + 1e-4;
 float light_ = dot(photo, vec3(.33));
 float shore = uWet > 1.5 ? (texture2D(uShore, vGround.xy).r - .502) * 80.5 : (uWet > .5 ? 40. : -40.);
-// The satellite's pixels along the shore are half water; paint them as sand.
-float brim = smoothstep(-38., -12., shore);
-photo = mix(photo, vec3(.53, .485, .41) * mix(1., clamp(light_ / .4, .6, 1.3), .5), brim * .85);
+// The satellite's pixels along the shore are half water; paint them as sand,
+// or, where no sea has ever thrown any, as a narrow bank of trodden soil.
+float brim = smoothstep(mix(-38., -15., vCalm.x), mix(-12., -5., vCalm.x), shore);
+photo = mix(photo, mix(vec3(.53, .485, .41), vec3(.33, .305, .25), vCalm.x) * mix(1., clamp(light_ / .4, .6, 1.3), .5), brim * .85);
 light_ = dot(photo, vec3(.33));
 float leafy = smoothstep(.0, .02, photo.g - photo.r) * (1. - brim);
 // Shadows caught by the satellite would darken the street a second time.
@@ -196,7 +197,7 @@ float leafy = smoothstep(.0, .02, photo.g - photo.r) * (1. - brim);
 photo *= mix(max(1., .16 / max(light_, .02)), 1., max(max(leafy, smoothstep(1800., 3200., dist)), smoothstep(.0, .03, photo.b - photo.r) * uWet * .5));
 vec4 cover = uHasPaint > .5 ? texture2D(uSurface, vGround.zw) : vec4(0., 0., 0., 1.);
 vec4 paint = uHasPaint > .5 ? texture2D(uPaint, vGround.zw) : vec4(0.);
-float beach = uHasPaint > .5 ? smoothstep(.05, .3, textureLod(uSurface, vGround.zw, 4.).b) : 0.;
+float beach = uHasPaint > .5 ? smoothstep(.05, .3, textureLod(uSurface, vGround.zw, 4.).b) * (1. - smoothstep(.3, .9, vCalm.x)) : 0.;
 vec4 g0 = noise4(gp * .045), g1 = vec4(.5), g2 = g1;
 // Open water has no use for the grain of the ground.
 if (shore < 45.) g1 = noise4(gp * .21);

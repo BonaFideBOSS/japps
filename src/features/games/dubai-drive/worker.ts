@@ -20,7 +20,7 @@ import {
   tileGround,
 } from "./geometry";
 import { greensAt, readGreens, SPOTS } from "./greens";
-import { decodeHeights, decodeRelief } from "./grid";
+import { decodeHeights, decodeRelief, decodeStill } from "./grid";
 import { paintGround, paintSurface, SURFACE } from "./ground-paint";
 import { FINE, groundMesh, type ReliefMesh } from "./relief";
 import { buildStreet, drawLettering } from "./street";
@@ -58,6 +58,8 @@ export type BlockResult = {
   heights: Float32Array;
   /** Dune and rock strength per terrain node. */
   relief: Int8Array | null;
+  /** How sheltered its water is, see decodeStill. */
+  still: Uint8Array | null;
   photo: Picture;
   water: ImageBitmap | null;
   roads: MeshData | null;
@@ -90,6 +92,7 @@ export type Response =
 interface Terrain {
   heights: Float32Array;
   relief: Int8Array | null;
+  still: Uint8Array | null;
 }
 const terrains = new Map<string, Promise<Terrain>>();
 
@@ -99,7 +102,11 @@ function terrain(base: string, i: number, j: number) {
   if (!h) {
     h = fetch(`${base}/ground/${key}.bin`).then(async (response) => {
       const data = await gunzip(response);
-      return { heights: decodeHeights(data), relief: decodeRelief(data) };
+      return {
+        heights: decodeHeights(data),
+        relief: decodeRelief(data),
+        still: decodeStill(data),
+      };
     });
     h.catch(() => terrains.delete(key));
     terrains.set(key, h);
@@ -274,6 +281,7 @@ async function run(
     return {
       heights: h.heights.slice(),
       relief: h.relief?.slice() ?? null,
+      still: h.still?.slice() ?? null,
       photo,
       water,
       roads: packed && buildMajorRoads(packed, h.heights),

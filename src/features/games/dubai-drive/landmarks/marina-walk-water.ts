@@ -3,6 +3,7 @@
 // lies level below them, as deep under the walk as it is in reality.
 import * as THREE from "three";
 import { fading } from "../layers";
+import { FIRST, openingSkin } from "../openings";
 import { patch } from "../shaders";
 import { stillWater } from "../still-water";
 import type { Point } from "./kit";
@@ -59,17 +60,6 @@ diffuseColor.rgb = vec3(0.);`,
   return shared;
 }
 
-let hole: THREE.Material | null = null;
-/** Keeps the ground from being drawn wherever this is in the picture. */
-function lid() {
-  if (hole) return hole;
-  hole = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
-  hole.stencilWrite = true;
-  hole.stencilRef = 1;
-  hole.stencilZPass = THREE.ReplaceStencilOp;
-  return hole;
-}
-
 function sheet(ring: Point[], y: number, material: THREE.Material) {
   const t = THREE.ShapeUtils.triangulateShape(
     ring.map(([x, z]) => new THREE.Vector2(x, z)),
@@ -105,8 +95,8 @@ function sheet(ring: Point[], y: number, material: THREE.Material) {
 /** Water within `banks`, going on beyond the mouths as far as `sea`. */
 export function basin(banks: Point[], sea: Point[], top: number) {
   const group = new THREE.Group();
-  const opening = sheet(banks, top, lid());
-  opening.renderOrder = -50;
+  const opening = sheet(banks, top, openingSkin());
+  opening.renderOrder = FIRST;
   // As levels of detail both stay out of the picture that the water mirrors:
   // nothing can be drawn into a picture that it reads at the same time.
   group.add(fading(opening, FAR), fading(sheet(sea, 0, waterSkin()), FAR));

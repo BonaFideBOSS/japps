@@ -5,7 +5,10 @@ import * as THREE from "three";
 import { MIRRORED } from "./layers";
 import { shared } from "./shaders";
 
-/** Middle lines as x, z, x, z, then half the width in metres and stillness. */
+/**
+ * Water that mirrors the towers around it. Middle lines as x, z, x, z, then half
+ * the width in metres, stillness, and the height of water that a model brings.
+ */
 export const INLAND: readonly (readonly number[])[] = [
   [-13912, 14798, -12296, 12916, 240, 1], // Jumeirah Lakes Towers
   [170, 170, 171, 171, 330, 1], // below the Burj Khalifa
@@ -27,6 +30,8 @@ export const INLAND: readonly (readonly number[])[] = [
   [5900, -4800, 6500, -3800, 420, 0.5],
   [6500, -3800, 6900, -2800, 420, 0.5],
   [6900, -2800, 6500, -1800, 420, 0.5],
+  [-7410, 8515, -7245, 8480, 70, 1, -1.4], // before the Mall of the Emirates
+  [-7245, 8480, -7010, 8520, 70, 1, -1.4],
 ];
 
 const number = (v: number) => (Number.isInteger(v) ? `${v}.` : `${v}`);
@@ -37,7 +42,7 @@ const vec4 INLAND[${INLAND.length}] = vec4[${INLAND.length}](${INLAND.map(
   (s) => `vec4(${s.slice(0, 4).map(number).join()})`,
 ).join()});
 const vec2 REACH[${INLAND.length}] = vec2[${INLAND.length}](${INLAND.map(
-  (s) => `vec2(${s.slice(4).map(number).join()})`,
+  (s) => `vec2(${s.slice(4, 6).map(number).join()})`,
 ).join()});
 /** How still the water is here, 0 to 1, and whether it is a dark lake. */
 vec2 inland(vec2 p) {
@@ -112,8 +117,13 @@ export function waterInView(eye: THREE.PerspectiveCamera, reach: number) {
 
 /** Distance from a point to the nearest sheltered water, and where that is. */
 export function nearestInland(x: number, z: number) {
-  let best = { d: Number.POSITIVE_INFINITY, x, z };
-  for (const [ax, az, bx, bz, half] of INLAND) {
+  let best = {
+    d: Number.POSITIVE_INFINITY,
+    x,
+    z,
+    own: undefined as number | undefined,
+  };
+  for (const [ax, az, bx, bz, half, , own] of INLAND) {
     const [dx, dz] = [bx - ax, bz - az];
     const t = THREE.MathUtils.clamp(
       ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz),
@@ -122,7 +132,7 @@ export function nearestInland(x: number, z: number) {
     );
     const [qx, qz] = [ax + dx * t, az + dz * t];
     const d = Math.max(Math.hypot(x - qx, z - qz) - half, 0);
-    if (d < best.d) best = { d, x: qx, z: qz };
+    if (d < best.d) best = { d, x: qx, z: qz, own };
   }
   return best;
 }

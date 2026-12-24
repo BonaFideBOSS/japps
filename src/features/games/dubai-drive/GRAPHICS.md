@@ -83,6 +83,18 @@ To tune it, look at several photographs of the same light, and at the numbers fo
 0.5, 1, 2, 4 and 8 km. Landmarks give their colours as seen in daylight; with a new
 light they need no change.
 
+## Water
+
+- The map stores how sheltered each stretch of water is (`still.py`, `aStill`): the
+  open sea has swell, surf and beaches; ponds, canals, the Marina and the Creek lie
+  still, mirror what stands around them and have a narrow bank instead of a beach.
+- The Marina and the basin of the Mall of the Emirates lie deeper below their quays
+  than the terrain could fall. There a lid at the height of the quays keeps the
+  ground from being drawn (`openings.ts`) and the model brings the water. The lid is
+  never cut off at the near end of the picture, and once the eye is below it, between
+  the quays, the ground is left out everywhere but where one looks out through the lid.
+- Look at any change here from 2 m above the water as well as from the air.
+
 ## What moves
 
 `wind.ts` is the only wind: a north-westerly off the sea, about half as strong at

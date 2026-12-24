@@ -36,24 +36,29 @@ function pond([ox, oz]: Point) {
   return group;
 }
 
-/** Foamy water thrown up some 14 m, falling back in the wind. */
-function jets([ox, oz]: Point) {
-  const card = new THREE.PlaneGeometry(1, 1, 1, 8).translate(0, 0.5, 0);
+/** A shape of which each jet is a copy: foot in x and z, height, and a number. */
+function copied(shape: THREE.BufferGeometry, [ox, oz]: Point) {
   const g = new THREE.InstancedBufferGeometry();
-  g.setIndex(card.getIndex());
+  g.setIndex(shape.getIndex());
   for (const name of ["position", "normal", "uv"])
-    g.setAttribute(name, card.getAttribute(name));
+    g.setAttribute(name, shape.getAttribute(name));
+  const spots = JETS.flatMap(([x, z], i) => [
+    ...[x - ox, z - oz, 13 - i * 1.4, i * 0.37 + 0.1],
+  ]);
   g.setAttribute(
     "aSpout",
-    new THREE.InstancedBufferAttribute(
-      new Float32Array(
-        JETS.flatMap(([x, z], i) => [x - ox, z - oz, 14 - i * 1.5, i * 0.37]),
-      ),
-      4,
-    ),
+    new THREE.InstancedBufferAttribute(new Float32Array(spots), 4),
   );
   g.instanceCount = JETS.length;
   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 6, 0), 180);
+  return g;
+}
+
+/**
+ * A thin jet thrown up some 13 m. At the top it opens like a feather, and what
+ * falls back drifts off with the wind and tears into drops.
+ */
+function jets(origin: Point) {
   const material = patch(
     new THREE.MeshStandardMaterial({
       transparent: true,
@@ -65,28 +70,69 @@ function jets([ox, oz]: Point) {
     {
       vertexHead:
         "uniform float uTime; attribute vec4 aSpout; varying vec4 vSpout;",
+      // The card is 8 m wide and turns to the viewer; the shape is drawn on it.
       vertexMain: /* glsl */ `
 vec3 right = normalize(vec3(viewMatrix[0][0], 0., viewMatrix[2][0]));
-float up = position.y, tall = aSpout.z * (1. + .05 * sin(uTime * 1.3 + aSpout.w * 9.));
-transformed = vec3(aSpout.x, ${WATER.toFixed(2)}, aSpout.y) + right * (position.x * (1.3 + 4.2 * sin(3.1416 * pow(up, .8)) * (1. - .45 * up)) + up * up * .9 * sin(uTime * .5 + aSpout.w * 7.)) + vec3(0., up * tall, 0.);
-vSpout = vec4(uv, tall, aSpout.w);`,
+float tall = aSpout.z * (1. + .035 * sin(uTime * 1.7 + aSpout.w * 9.) + .02 * sin(uTime * 4.1 + aSpout.w * 23.));
+transformed = vec3(aSpout.x, ${WATER.toFixed(2)}, aSpout.y) + right * (position.x * 8.) + vec3(0., position.y * tall * 1.06, 0.);
+vSpout = vec4(position.x * 8., position.y * 1.06, tall, aSpout.w);`,
       vertexNormal: "objectNormal = vec3(0., 1., 0.);",
       fragmentHead: "varying vec4 vSpout;",
       color: /* glsl */ `
-vec2 j = vSpout.xy;
-float side_ = abs(j.x - .5) * 2.;
-float rise_ = noise4(vec2(j.x * 7. + vSpout.w * 70., j.y * vSpout.z * .5 - uTime * 3.6)).r;
-float fall_ = noise4(vec2(j.x * 11. + vSpout.w * 31., j.y * vSpout.z * .35 + uTime * 1.7)).g;
-float core = smoothstep(.55, .05, side_ * (1.9 - j.y));
-float veil = smoothstep(1., .25, side_ + (fall_ - .5) * .7) * smoothstep(.04, .3, j.y) * .55;
-diffuseColor.rgb = vec3(.88, .92, .95);
-diffuseColor.a = clamp(core * (.55 + rise_ * .5) + veil * (.35 + fall_), 0., .93) * smoothstep(1., .8, j.y + (rise_ - .5) * .3);
-gGlow = vec3(1., .9, .74) * uNight * (.5 * core + .25) * (1.1 - j.y);`,
+float x = vSpout.x, up = vSpout.y, tall_ = vSpout.z, own = vSpout.w * 57.;
+// Gusts bend the falling part, hardly the jet itself.
+float gust = .55 + .45 * sin(uTime * .37 + own), soft = fwidth(x) * .7 + .015;
+// Thin threads that shoot up, and drops that come down faster and faster.
+float rise_ = noise4(vec2(x * 3.1 + own, up * tall_ * .33 - uTime * 2.6)).r * .6 + noise4(vec2(x * 9.7 + own, up * tall_ * .8 - uTime * 4.3)).g * .4;
+float reach_ = 1. - up, bend = gust * (.25 + 1.9 * reach_) * step(up, 1.);
+float drops = noise4(vec2(x * 4.3 + own * 2., up * tall_ * .42 + uTime * (1.4 + 1.1 * reach_))).b * .55 + noise4(vec2(x * 13. - own, up * tall_ * 1.7 + uTime * (3. + 2. * reach_))).a * .45;
+float wr = .07 + .3 * up * up + soft, core = exp(-pow(x / wr, 2.) * 1.3) * smoothstep(1.02, .93, up + (rise_ - .5) * .2);
+// The feather: widest a little below the top, gone where it meets the water.
+float wf = (.34 + 1.25 * pow(max(1. - up, 0.), .55)) * smoothstep(1.04, .86, up), off = (x - bend * .55) / max(wf, .05);
+float veil = exp(-off * off * 1.5) * smoothstep(1.03, .9, up) * smoothstep(-.02, .12, up);
+veil *= smoothstep(.3 + .34 * abs(off), .62 + .2 * abs(off), drops + .16 * up);
+float mist = exp(-off * off * .7) * smoothstep(1., .5, up) * .1;
+diffuseColor.rgb = vec3(.9, .94, .97) * (.86 + .28 * rise_);
+diffuseColor.a = clamp(core * (.6 + .5 * rise_) + veil * .62 + mist, 0., .95) * smoothstep(4., 3.4, abs(x));
+gGlow = vec3(1., .72, .4) * uNight * (.55 * core + .4 * veil + .2 * mist) * (1.15 - .8 * up);`,
     },
   );
-  const mesh = new THREE.Mesh(g, material);
-  mesh.userData.ghost = true;
-  return fading(mesh, 1600);
+  const card = new THREE.PlaneGeometry(1, 1, 2, 6).translate(0, 0.5, 0);
+  const water = new THREE.Mesh(copied(card, origin), material);
+  // Where it comes down the water is white and rings run outwards.
+  const foam = patch(
+    new THREE.MeshStandardMaterial({
+      transparent: true,
+      depthWrite: false,
+      roughness: 1,
+    }),
+    "emirates-foam",
+    {
+      vertexHead: "attribute vec4 aSpout; varying vec3 vSpot;",
+      vertexMain: /* glsl */ `
+transformed = vec3(aSpout.x + position.x * 5.5, ${(WATER + 0.03).toFixed(2)}, aSpout.y + position.z * 5.5);
+vSpot = vec3(position.xz * 5.5, aSpout.w);`,
+      vertexNormal: "objectNormal = vec3(0., 1., 0.);",
+      fragmentHead: "varying vec3 vSpot;",
+      color: /* glsl */ `
+float r = length(vSpot.xy), torn_ = noise4(vSpot.xy * 1.7 + vec2(uTime * .9, -uTime * .7) + vSpot.z * 40.).r * .55 + noise4(vSpot.xy * 5.1 - uTime * 1.6).g * .45;
+float ring_ = .5 + .5 * sin(r * 5.2 - uTime * 5.5 + torn_ * 2.);
+diffuseColor.rgb = vec3(.84, .89, .91);
+diffuseColor.a = smoothstep(.42, .78, torn_ + .55 * exp(-r * r * .35)) * smoothstep(5.2, 1., r) * .8 + ring_ * .07 * smoothstep(5.4, 3., r) * smoothstep(.8, 2., r);
+gGlow = vec3(1., .72, .4) * uNight * .22 * diffuseColor.a;`,
+    },
+  );
+  const disc = new THREE.CircleGeometry(1, 24).rotateX(-Math.PI / 2);
+  const pool = new THREE.Mesh(copied(disc, origin), foam);
+  const group = new THREE.Group();
+  for (const [mesh, reach] of [
+    [water, 1800],
+    [pool, 500],
+  ] as const) {
+    mesh.userData.ghost = true;
+    group.add(fading(mesh, reach));
+  }
+  return group;
 }
 
 const CONCRETE = paved("#8c877b", 6, 3);

@@ -1043,7 +1043,7 @@ export class World {
 
   private addBlock(key: string, result: BlockResult) {
     const [bi, bj] = key.split("_").map(Number);
-    const { heights, relief } = result;
+    const { heights, relief, still } = result;
     const photo = this.texture(result.photo, true);
     const water = result.water && this.texture(result.water, false);
     const kind = this.blockKinds.get(key);
@@ -1058,7 +1058,7 @@ export class World {
       for (let ti = 0; ti < 4; ti++) {
         const [i, j] = [bi * 4 + ti, bj * 4 + tj];
         const { fine, coarse } = groundGeometry(
-          groundMesh(heights, relief, i, j, STEP),
+          groundMesh(heights, relief, i, j, STEP, still),
           STEP,
         );
         const uniforms: GroundUniforms = {
@@ -2362,6 +2362,7 @@ export class World {
     );
     shared.uTime.value = this.timer;
     blow(this.timer, this.night === 1 ? 1 : 0, y);
+    this.town.openings.look(camera.position);
     this.placeSun(pose, y);
     this.dressGround(pose);
     if (this.sincePlan > 0.25) {
@@ -2433,8 +2434,8 @@ export class World {
   private turn = 0;
   /** Lakes and canals mirror the towers, redrawn every other moving frame. */
   private reflect(pose: Pose, key: string) {
-    const { d, x, z } = nearestInland(pose.x, pose.z);
-    const level = this.terrain(x, z);
+    const { d, x, z, own } = nearestInland(pose.x, pose.z);
+    const level = own ?? this.terrain(x, z);
     if (
       d > 450 ||
       pose.altitude > 260 ||
@@ -2754,6 +2755,11 @@ function groundGeometry(mesh: ReliefMesh, step: number) {
   fine.setAttribute("position", new THREE.BufferAttribute(mesh.position, 3));
   fine.setAttribute("normal", new THREE.BufferAttribute(mesh.normal, 4, true));
   fine.setAttribute("aRelief", new THREE.BufferAttribute(mesh.aRelief, 1));
+  if (mesh.aStill)
+    fine.setAttribute(
+      "aStill",
+      new THREE.BufferAttribute(mesh.aStill, 1, true),
+    );
   const coarse = new THREE.BufferGeometry();
   for (const [name, data] of Object.entries(fine.attributes))
     coarse.setAttribute(name, data);

@@ -41,7 +41,16 @@ export function decodeHeights(buffer: ArrayBuffer): Float32Array {
 /** Dune and rock strength per node in decimetres, where a block has any. */
 export function decodeRelief(buffer: ArrayBuffer): Int8Array | null {
   const from = NODES * NODES * 2;
-  return buffer.byteLength > from ? new Int8Array(buffer.slice(from)) : null;
+  if (buffer.byteLength <= from) return null;
+  const relief = new Int8Array(buffer.slice(from, from + NODES * NODES));
+  // Left empty where only the water needs its numbers.
+  return relief.some(Boolean) ? relief : null;
+}
+
+/** How sheltered the water is per node, 0 at sea to 200 on a pond. */
+export function decodeStill(buffer: ArrayBuffer): Uint8Array | null {
+  const from = NODES * NODES * 3;
+  return buffer.byteLength > from ? new Uint8Array(buffer.slice(from)) : null;
 }
 
 /** Height on the same triangles the renderer draws; x and z are block-local. */

@@ -30,6 +30,10 @@ themselves are never part of the game or of this repository; they are only looke
 ## 24 December 2026
 
 - [x] Mall of the Emirates and surroundings: photo pack and screenshot
+- [x] Screenshot of the bridge of Souk Al Bahar: old footpaths hanging above it, removed
+- [x] Video of the basin before the Mall of the Emirates: two surfaces of water, now one, with the mall mirrored in it
+- [~] 13 photos of the corner of Cluster M in JLT, taken today at sunset: plaza, plants, towers and building sites are being built
+- [~] strada-passo-sera (a browser game), as a measure for light, relief and shadows close up
 - [~] 20 screenshots of dubai360.com, measure for the realism of the whole map
   - [x] Atlantis The Palm from the air: hotel, gardens, stone breakwater with the red path, water
   - [x] Atlantis, terrace of the bridge suite: beach, pool, sunshades, facade details, monorail over the sea
