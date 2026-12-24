@@ -5,6 +5,7 @@ import {
   cage,
   hoop,
   look,
+  middle,
   outlines,
   shaft,
   shrunk,
@@ -40,7 +41,8 @@ export function westRow() {
   const at = outlines(WEST);
   const m = new Model(800);
 
-  // The Regal Tower: bowed teal glass under two round shoulders.
+  // The Regal Tower: a bow of teal glass to the north-west and south-east,
+  // between round shoulders behind white fins that step up on both sides.
   const teal = look("#c7d1cf", "#2c7678", 2.4, 3.9, 0.1, 0.14, 0.15);
   base(m, at("regal"), {
     top: 19,
@@ -50,29 +52,49 @@ export function westRow() {
     doors: [308],
   });
   const regal = at("regal", 1);
+  const fins = look("#ccd1d1", "#34474c", 1.5, 3.9, 0.03, 0.5, 0.35);
+  // Each tier is narrower across the axis that runs north-west.
+  const [cx, cz] = middle(regal);
+  const slimmer = (k: number) =>
+    regal.map(([x, z]): Point => {
+      const across = ((x - cx - (z - cz)) / 2) * (1 - k);
+      return [x - across, z + across];
+    });
+  for (const [k, y0, y1] of [
+    [1, 19, 104],
+    [0.82, 104, 118],
+  ]) {
+    const tier = slimmer(k);
+    shaft(m, {
+      ring: tier,
+      y0,
+      y1,
+      walls: [{ look: fins }],
+      trim: WHITE,
+      plant: 0,
+    });
+    hoop(m, tier, y1 - 0.8, 0.45, 1.5, WHITE);
+  }
+  // The bow between them, from front to back and up to the crown.
+  const deep = (way: number) =>
+    Math.max(...regal.map(([x, z]) => way * (cx - x + cz - z) * Math.SQRT1_2));
+  const bows = [1, -1].flatMap((way) =>
+    Array.from({ length: 9 }, (_, i): Point => {
+      const t = (i / 4 - 1) * way;
+      const out = way * (deep(way) + 1.4 - 2.6 * t * t);
+      const [a, b] = [11 * t * Math.SQRT1_2, out * Math.SQRT1_2];
+      return [cx + a - b, cz - a - b];
+    }),
+  );
   shaft(m, {
-    ring: regal,
+    ring: bows,
     y0: 19,
-    y1: 116,
+    y1: 134,
     walls: [{ look: teal }],
     trim: WHITE,
     plant: 0,
   });
-  hoop(m, regal, 115, 0.5, 1.6, WHITE);
-  for (const [k, y0, y1] of [
-    [0.84, 116, 126],
-    [0.6, 126, 134],
-  ]) {
-    shaft(m, {
-      ring: shrunk(regal, k),
-      y0,
-      y1,
-      walls: [{ look: teal }],
-      trim: WHITE,
-      plant: 0,
-    });
-    hoop(m, shrunk(regal, k), y1 - 0.6, 0.4, 1.2, WHITE);
-  }
+  hoop(m, bows, 133.4, 0.4, 1.2, WHITE);
 
   // The Prism: green glass over a comb of beige fins, with a disc on top.
   base(m, at("prism"), {

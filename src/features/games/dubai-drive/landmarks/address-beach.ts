@@ -1,5 +1,6 @@
 import { every, facade, grow, lamp, ledges, Model, paint } from "./coat";
 import type { Point } from "./kit";
+import { dress } from "./marina-walk-skin";
 
 /**
  * Address Beach Resort, 301 m: two towers with one lens-shaped plan, joined by
@@ -127,5 +128,5 @@ export function addressBeach(ring: Point[]) {
     const [x, z] = at(s * 0.99, 1);
     m.box([x, 301, z - 4], [0.6, 0.6, 0.6], lamp("#ff3b2a", 1));
   }
-  return m.build();
+  return dress(m.build());
 }

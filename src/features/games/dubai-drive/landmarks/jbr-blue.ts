@@ -1,7 +1,7 @@
 // Apartment houses on Bluewaters Island: white frames round dark glass, wide
 // thin roofs and a base of sand-coloured stone, after pictures of their
 // architects. Outlines and storeys are mapped.
-import { facade, grow, Model, metal, paint, stone } from "./coat";
+import { facade, grow, lamp, Model, metal, paint, stone } from "./coat";
 import { along, outward, PLAN, windows } from "./jbr-kit";
 import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
@@ -59,6 +59,19 @@ export function blueHouses() {
     m.solid(grow(ring, -0.6), top, top + 3, louvre, white);
     m.solid(grow(ring, 1.9), top + 3, top + 3.45, white, white);
     m.plate({ y: top + 3, p: grow(ring, 1.9) }, white);
+    // Golden light under the roof and over the base draws the houses at night.
+    for (const [y, out] of [
+      [top + 2.7, 0.9],
+      [7.3, 0.62],
+    ])
+      m.tower(
+        [
+          { y, p: grow(ring, out) },
+          { y: y + 0.2, p: grow(ring, out) },
+        ],
+        lamp("#ffc070", 0.9),
+        null,
+      );
     ring.forEach((a, i) => {
       along(m, a, ring[(i + 1) % ring.length], (l) => {
         if (l < 4) return;

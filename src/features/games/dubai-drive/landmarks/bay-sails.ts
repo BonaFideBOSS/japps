@@ -324,6 +324,30 @@ export function jOne() {
       m.fine = true;
       glassy.into(m, metal("#9fb4bb"));
       m.fine = false;
+      if (k !== 1 || !left) continue;
+      // A round glass room hangs on the balconies, held by two white arms.
+      turned(
+        m,
+        sideAt(0.5, 62, 6.4),
+        Array.from({ length: 13 }, (_, n): Point => {
+          const a = -Math.PI / 2 + (n / 12) * Math.PI;
+          return [Math.max(Math.cos(a) * 6, 0.01), Math.sin(a) * 6];
+        }),
+        chrome("#9fb9c4"),
+        20,
+      );
+      for (const e of [-1, 1])
+        m.bar(
+          [
+            sideAt(0.5 + e * 0.13, 62, 3),
+            sideAt(0.5 + e * 0.14, 50, 2.4),
+            sideAt(0.5 + e * 0.18, 42, 2.2),
+            sideAt(0.5 + e * 0.27, 36, 2),
+          ],
+          0.7,
+          white,
+          5,
+        );
     }
     // Sloping roof behind the glass edge.
     m.sheet(
@@ -381,18 +405,6 @@ export function jOne() {
           );
   }
   net.into(m, metal("#d5dadb"));
-  // The round glass room at the 17th floor, held by two white arms.
-  const [ball] = piece(road.path, road.long * 0.5, road.long * 0.5 + 0.1, -26);
-  turned(
-    m,
-    [ball[0], 62, ball[1]],
-    Array.from({ length: 13 }, (_, i): Point => {
-      const a = -Math.PI / 2 + (i / 12) * Math.PI;
-      return [Math.max(Math.cos(a) * 6.5, 0.01), Math.sin(a) * 6.5];
-    }),
-    chrome("#9fb9c4"),
-    20,
-  );
   porch(m, road, metal("#c4c9cb"), { back: 8, out: 1.5, wide: 14, high: 5 });
   return finish(m, 0);
 }

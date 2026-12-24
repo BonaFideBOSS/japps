@@ -1,0 +1,150 @@
+{
+  "area": "sky-szr",
+  "buildings": [
+    {
+      "id": "e17811c0",
+      "name": "Millennium Plaza Downtown Suites",
+      "floors": 23,
+      "height": 95,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#dccba4",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "videos S06_00-00-42 to 00-01-06 and S09_00-13-24 (row of towers opposite the Museum of the Future)"
+    },
+    {
+      "id": "1cb834be",
+      "name": "Millennium Plaza Downtown Hotel",
+      "floors": 20,
+      "height": 82,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#ead9b2",
+      "glass": "bronze",
+      "crown": "frame",
+      "source": "videos S06_00-00-42 to 00-01-06 and S09_00-13-24 (row of towers opposite the Museum of the Future)"
+    },
+    {
+      "id": "42a2e537",
+      "name": "Al Durrah Tower",
+      "floors": 20,
+      "height": 74,
+      "style": "commercial",
+      "look": "ribbon",
+      "wall": "#ecebe4",
+      "glass": "black",
+      "crown": "stepped",
+      "source": "videos S06_00-00-42 to 00-01-06 and S09_00-13-24 (row of towers opposite the Museum of the Future)"
+    },
+    {
+      "id": "cf4b4dd1",
+      "name": "City Tower 2",
+      "floors": 22,
+      "height": 80,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#e8ece4",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "videos S06_00-00-42 to 00-01-06 and S09_00-13-24 (row of towers opposite the Museum of the Future)"
+    },
+    {
+      "id": "f562b4ff",
+      "name": "Millennium Executive Tower",
+      "floors": 32,
+      "height": 116,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#d9bd76",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "videos S06_00-00-42 to 00-01-06 and S09_00-13-24 (row of towers opposite the Museum of the Future)"
+    },
+    {
+      "id": "de83e67a",
+      "name": "Al Safa Tower",
+      "floors": 22,
+      "height": 82,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e8dcbe",
+      "glass": "black",
+      "crown": "flat",
+      "source": "videos S06_00-00-42 to 00-01-06 and S09_00-13-24 (row of towers opposite the Museum of the Future)"
+    },
+    {
+      "id": "5f9e30ed",
+      "name": "Zabeel Tower",
+      "floors": 31,
+      "height": 114,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#f0ece2",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "videos S06_00-00-42 to 00-01-06 and S09_00-13-24 (row of towers opposite the Museum of the Future)"
+    },
+    {
+      "id": "6ce71ee1",
+      "name": "Al Moosa Tower 1",
+      "floors": 22,
+      "height": 80,
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#8a6a55",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "videos S06_00-00-42 to 00-01-06 and S09_00-13-24 (row of towers opposite the Museum of the Future)"
+    },
+    {
+      "id": "7c1cb258",
+      "name": "Saeed Tower II",
+      "floors": 38,
+      "height": 155,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#e6e8df",
+      "glass": "green",
+      "crown": "stepped",
+      "source": "videos S06_00-00-42 to 00-01-06 and S09_00-13-24 (row of towers opposite the Museum of the Future)"
+    },
+    {
+      "id": "9908741f",
+      "name": "The Apartments, Dubai World Trade Centre",
+      "height": 54,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e4ddcd",
+      "glass": "clear",
+      "source": "slabs of 15 storeys of 1979 beside the trade centre, cream with continuous balconies (general knowledge)"
+    },
+    {
+      "id": "40414f6e",
+      "height": 54,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e4ddcd",
+      "glass": "clear",
+      "source": "slabs of 15 storeys of 1979 beside the trade centre, cream with continuous balconies (general knowledge)"
+    },
+    {
+      "id": "4f0c5f12",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#a4694a",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "dubai360.com panoramas above Al Sufouh Road (owner's pictures 59 and 60)"
+    },
+    {
+      "id": "f56c7fd7",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#a4694a",
+      "glass": "bronze",
+      "crown": "stepped",
+      "source": "dubai360.com panoramas above Al Sufouh Road (owner's pictures 59 and 60)"
+    }
+  ]
+}

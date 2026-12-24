@@ -16,6 +16,7 @@ import {
 } from "./jbr-kit";
 import { Faces, panel, side } from "./jlt-kit";
 import type { Point } from "./kit";
+import { dress } from "./marina-walk-skin";
 
 interface Tower {
   name: string;
@@ -734,7 +735,7 @@ export function residence({ origin, look, towers }: Group) {
   };
   build(false);
   build(true);
-  return m.build();
+  return dress(m.build());
 }
 
 /** Where each group stands on the map. */

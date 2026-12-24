@@ -449,7 +449,11 @@
       "floors": 94,
       "height": 363,
       "style": "glass",
-      "source": "structurae.net (362.8 m, 94 floors); pcparch.com (restrained residential tower)"
+      "source": "structurae.net (362.8 m, 94 floors), completed 2026 (CTBUH); pcparch.com; pale frame after the design, no picture of the finished tower in the packs",
+      "look": "grid",
+      "wall": "#d6d2c8",
+      "glass": "silver",
+      "crown": "flat"
     },
     {
       "id": "fcb1758d",
@@ -736,10 +740,10 @@
       "id": "3394151e",
       "name": "The Tower Plaza Hotel",
       "style": "apartment",
-      "look": "strips",
-      "glass": "black",
+      "look": "punched",
+      "glass": "bronze",
       "source": "appearance from general knowledge of the building; photograph commons.wikimedia.org, page id 168259700, 2020-03-06: beige stone grid, one dark strip up each face, lantern and spire",
-      "wall": "#d8cbb0",
+      "wall": "#cbb88e",
       "trim": "#4b4e52",
       "crown": "spire"
     },

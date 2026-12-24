@@ -70,7 +70,7 @@ class Town:
         self.zone = [zone[k] for k in near]
         p = shapely.points(x, y)
         rows, shapes = load("land_use", ["names", "geometry"])
-        fronds = shapely.union_all([q for r, q in zip(rows, shapes) if re.match(r"Frond [A-P]|Canal Cove", english(r["names"]))])
+        fronds = shapely.union_all([q for r, q in zip(rows, shapes) if re.search(r"Frond [A-P]|Canal Cove", english(r["names"]))])
         for shape, z in ((JBR, "jbr"), (OLD_TOWN, "oldtown"), (fronds, "frond")):
             shapely.prepare(shape)
             for k in np.flatnonzero(shapely.contains(shape, p)):

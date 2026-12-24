@@ -26,7 +26,12 @@
       "name": "Al Wasl Tower",
       "height": 79.5,
       "floors": 22,
-      "source": "CTBUH list (79.5 m, 22 floors)"
+      "source": "videos S06_00-00-42 to 00-01-06 and S09_00-13-24 (row of towers opposite the Museum of the Future)",
+      "style": "commercial",
+      "look": "balcony_bands",
+      "wall": "#cdc6b2",
+      "glass": "black",
+      "crown": "frame"
     },
     {
       "id": "b2c53639",

@@ -3,6 +3,7 @@
 // the water, and so are the steps, the balconies and the colours.
 import * as THREE from "three";
 import {
+  coat,
   type Finish,
   facade,
   grow,
@@ -16,8 +17,9 @@ import {
   weave,
 } from "./coat";
 import { around, PLAN, windows } from "./jbr-kit";
-import { finish as done, Faces, name, panel, side } from "./jlt-kit";
+import { finish as done, Faces, panel, side } from "./jlt-kit";
 import type { Point } from "./kit";
+import { walkSkin } from "./marina-walk-skin";
 
 const at = ([x, z]: Point): Point => [x + PLAN[0], z + PLAN[1]];
 const white = paint("#e9e9e4", 0.25);
@@ -273,29 +275,7 @@ function five() {
       });
     });
   });
-  const names = [
-    name("FIVE", 9.5, "#f4f4f2", [
-      [
-        [
-          five1[0] - Math.sin(a) * 13.4 + Math.cos(a) * 6.5,
-          122,
-          five1[1] - Math.cos(a) * 13.4 - Math.sin(a) * 6.5,
-        ],
-        a + Math.PI,
-      ],
-    ]),
-    name("FIVE", 8, "#f4f4f2", [
-      [
-        [
-          sens[0] - Math.sin(a) * 12.8 - Math.cos(a) * 7,
-          190,
-          sens[1] - Math.cos(a) * 12.8 + Math.sin(a) * 7,
-        ],
-        a + Math.PI,
-      ],
-    ]),
-  ];
-  return done(m, 0, ...names);
+  return done(m, 0);
 }
 
 // ----- Rixos Premium and the Al Fattan Crystal Towers -----
@@ -654,28 +634,7 @@ function hilton() {
     m.box([0, -0.5, 0], [20, 13, 26], comb);
     m.box([0, 12.5, 0], [21, 0.8, 27], white);
   });
-  return done(
-    m,
-    0,
-    name("Hilton", 15, "#2f62c8", [
-      [
-        [
-          -9.1 + 12 * Math.cos(a) + 5 * Math.sin(a),
-          51.6,
-          7.6 - 12 * Math.sin(a) + 5 * Math.cos(a),
-        ],
-        a,
-      ],
-      [
-        [
-          -9.1 + 12 * Math.cos(a) - 5 * Math.sin(a),
-          51.6,
-          7.6 - 12 * Math.sin(a) - 5 * Math.cos(a),
-        ],
-        a + Math.PI,
-      ],
-    ]),
-  );
+  return done(m, 0);
 }
 
 // ----- Sheraton Jumeirah Beach -----
@@ -745,14 +704,7 @@ function sheraton() {
     });
   m.box([0, 7, 14], [15, 41, 17], paint(wall, 0.3));
   m.box([0, 48, 14], [16, 0.8, 18], white);
-  return done(
-    m,
-    0,
-    name("Sheraton", 9, "#2b3440", [
-      [[0, 44, 22.7], 0],
-      [[0, 44, 5.3], Math.PI],
-    ]),
-  );
+  return done(m, 0);
 }
 
 // ----- 1/JBR -----
@@ -952,17 +904,18 @@ function alBateen() {
       });
     m.box([0, 105, 0], [w * 0.5, 4.5, d * 0.7], glass);
   });
-  return done(
-    m,
-    0,
-    name("DoubleTree by Hilton", 20, "#e9e5da", [
-      [
-        [-10 + Math.sin(-0.4608) * 11.6, 103, 25 + Math.cos(-0.4608) * 11.6],
-        -0.4608,
-      ],
-    ]),
-  );
+  return done(m, 0);
 }
+
+/** Walls that shine a little in the light of the beach at night. */
+const inEvening = (build: () => THREE.Group) => () => {
+  const group = build();
+  group.traverse((o) => {
+    if (o instanceof THREE.Mesh && o.material === coat())
+      o.material = walkSkin();
+  });
+  return group;
+};
 
 export const JBR_HOTELS: {
   name: string;
@@ -980,4 +933,4 @@ export const JBR_HOTELS: {
   { name: "Sheraton Jumeirah Beach", at: at(SHERATON), build: sheraton },
   { name: "1/JBR", at: at(ONE), build: oneJbr },
   { name: "Al Bateen", at: at(BATEEN), build: alBateen },
-];
+].map((q) => ({ ...q, build: inEvening(q.build) }));

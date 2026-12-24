@@ -43,6 +43,15 @@ function carry({ p }, id, [x, , z]) {
 
 /** Metres below which nothing stands for something: pools, paths, furniture. */
 const LOW = 5;
+/**
+ * Rings with nothing in the middle: Ain Dubai, the Dubai Frame, the Museum of
+ * the Future. A closed block in their place looks worse than an empty one.
+ */
+const HOLLOW = [
+  [-15192, 12963],
+  [2618, -4244],
+  [748, -2433],
+];
 /** Most prisms for one model, and most corners for one ring. */
 const [LAYERS, CORNERS] = [5, 16];
 
@@ -578,7 +587,8 @@ yard.places().forEach(({ name, at: [x, , z], placed }, id) => {
   for (const lod of late) lod.removeFromParent();
   const faces = facesOf(group);
   if (/bridge/i.test(name) && !/foot/i.test(name)) carry(faces, id, [x, 0, z]);
-  const prisms = bodyOf(faces).map(([foot, top, ...rest]) => [
+  const hollow = HOLLOW.some(([u, v]) => Math.hypot(x - u, z - v) < 40);
+  const prisms = (hollow ? [] : bodyOf(faces)).map(([foot, top, ...rest]) => [
     dm(foot),
     dm(top),
     rest[0],

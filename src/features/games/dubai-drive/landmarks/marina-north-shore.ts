@@ -15,6 +15,7 @@ import { boxy, Faces, panel, wall } from "./jlt-kit";
 import type { Point } from "./kit";
 import {
   arch,
+  balconies,
   block,
   body,
   decked,
@@ -458,14 +459,6 @@ export const marinascape: Tower = (m, signs) => {
   signs.push(["MARINASCAPE", 13, "#7a5a34", sides(SCAPE)[22], 0, 9.2, 0.6]);
 };
 
-const _ARIYANA: Point[] = [
-  [883.4, -519.4],
-  [887.6, -532.4],
-  [865.9, -551.9],
-  [853.9, -547.2],
-  [843.9, -539.6],
-  [875.9, -511.1],
-];
 const ARIYANA_BASE: Point[] = [
   [860.5, -524.7],
   [842, -504.4],
@@ -473,7 +466,10 @@ const ARIYANA_BASE: Point[] = [
   [883.4, -519.4],
 ];
 
-/** Ariyana Tower: a tan portal round a swelling front of dark blue glass. */
+/**
+ * Ariyana Tower: a tan portal round blue glass towards the south-west, and
+ * behind it a lower bow of glass and balconies towards Sheikh Zayed Road.
+ */
 export const ariyana: Tower = (m, signs) => {
   const F = 3.55;
   const top = 124;
@@ -496,12 +492,53 @@ export const ariyana: Tower = (m, signs) => {
     { w: 0.1, f: open, z: -0.4 },
   ];
   const narrow: Strip[] = [
-    { w: 0.22, f: tan },
-    { w: 0.56, f: open, z: -0.4 },
-    { w: 0.22, f: window },
+    { w: 0.1, f: tan },
+    { w: 0.8, f: open, z: -0.4 },
+    { w: 0.1, f: tan },
   ];
-  body(m, frame, 0, top - 8, [broad, narrow], tan, tan, 42);
-  for (const [k, s] of from(frame, 42).entries()) {
+  // The portal fills the front nine metres, the bow the rest of the plan.
+  const [p, q]: Point[] = [
+    [880, -519.4],
+    [850.5, -545.8],
+  ];
+  const portal: Point[] = [p, q, frame[2], frame[3]];
+  body(
+    m,
+    portal,
+    0,
+    top - 8,
+    [[{ w: 1, f: tan }], narrow, broad, narrow],
+    tan,
+    tan,
+    42,
+  );
+  const bow = Array.from({ length: 13 }, (_, i): Point => {
+    const t = i / 12;
+    const out = 11.6 * (1 - Math.abs(2 * t - 1) ** 3);
+    return [
+      p[0] + (q[0] - p[0]) * t + 0.667 * out,
+      p[1] + (q[1] - p[1]) * t - 0.745 * out,
+    ];
+  });
+  const roof = top - 11;
+  wall(m, bow.slice(0, 5), 5, roof, open);
+  wall(m, bow.slice(4, 9), 5, roof + 1.4, navy);
+  wall(m, bow.slice(8), 5, roof, open);
+  m.plate({ y: roof, p: bow }, tan);
+  m.fine = true;
+  const [slabs, rails] = [new Faces(), new Faces()];
+  for (const part of [bow.slice(0, 5), bow.slice(8)])
+    balconies(
+      slabs,
+      rails,
+      [part[0], ...part.map(([x, z]): Point => [x + 1, z - 1.1]), part[4]],
+      floors(6, F, 30, 0),
+    );
+  slabs.into(m, tan);
+  rails.into(m, metal("#8c979c", 0.05));
+  m.fine = false;
+  for (const [k, s] of from(portal, 42).entries()) {
+    if (!k) continue;
     decked(
       m,
       s,
@@ -512,7 +549,7 @@ export const ariyana: Tower = (m, signs) => {
       tan,
       metal("#8c979c", 0.05),
     );
-    if (k % 2 === 0)
+    if (k === 2)
       on(m, s, () => {
         // The portal closes above the glass.
         m.box([0, top - 8, -4.4], [s.w, 9, 8.8], tan);
@@ -521,8 +558,8 @@ export const ariyana: Tower = (m, signs) => {
         f.into(m, tan);
       });
   }
-  const [north] = from(frame, 310);
-  on(m, north, () => m.box([north.w * 0.2, top, -4], [7, 7, 7], tan));
+  const [north] = from(portal, 310);
+  on(m, north, () => m.box([0.4, top, -4], [7, 4.4, 7], tan));
   // Showrooms at street level and a two-storey hall behind.
   m.solid(grow(frame, 1), 0, 5.6, shop("#3a3732", "#4a5a60"), tan);
   ledge(m, grow(frame, 1), 5.4, 0.9, 0.4, tan);
@@ -845,13 +882,13 @@ const THREE: Point[] = [
   [762.1, -412.4],
 ];
 
-/** Marina Diamond 3: a tilted white frame round dark green corners. */
+/** Marina Diamond 3: white fronts between corners of dark blue glass. */
 export const diamondThree: Tower = (m, signs) => {
   const F = 3.35;
   const foot = 5.6;
   const top = 5.6 + F * 14;
   const { glass, deep, punch } = looks(F);
-  const green = glass("#1d5a5e", "#8d9d9c", 1.7, 0.14);
+  const green = glass("#1f5a70", "#8d9d9c", 1.7, 0.14);
   const open = deep("#cdcfcb", "#5d5a50", 0.38, 4, 0.12);
   const window = punch("#cfd1cd", "#275a62", 3, 0.46, 0.44);
   const broad: Strip[] = [
@@ -883,25 +920,25 @@ export const diamondThree: Tower = (m, signs) => {
       metal("#6b949a", 0.05),
     );
     on(m, s, () => {
-      // The parapet rises along its length to a sharp corner.
+      // The parapet rises a little along its length.
       const h = s.w / 2 + 0.3;
       const f = new Faces();
       f.quad(
         [-h, top - 0.4, 0.4],
         [h, top - 0.4, 0.4],
-        [h, top + 4.6, 0.4],
+        [h, top + 2.8, 0.4],
         [-h, top + 1, 0.4],
       );
       f.quad(
         [-h, top - 0.4, -0.2],
         [-h, top + 1, -0.2],
-        [h, top + 4.6, -0.2],
+        [h, top + 2.8, -0.2],
         [h, top - 0.4, -0.2],
       );
       f.quad(
         [-h, top + 1, 0.4],
-        [h, top + 4.6, 0.4],
-        [h, top + 4.6, -0.2],
+        [h, top + 2.8, 0.4],
+        [h, top + 2.8, -0.2],
         [-h, top + 1, -0.2],
       );
       f.into(m, aluminium);

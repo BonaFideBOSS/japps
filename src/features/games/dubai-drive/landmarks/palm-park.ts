@@ -168,8 +168,8 @@ const SAND = paint("#c4aa8b");
 const RELIEF = paint("#a08766");
 const RAIL = metal("#d6d1c6", 0.1);
 const ROCK = [
-  heap("#6a645b", "#524e48", 1.15),
-  heap("#5d5851", "#777064", 1.15),
+  heap("#8c7d6e", "#685d52", 1.15),
+  heap("#786b5f", "#9a8b7a", 1.15),
 ];
 /** Height of the walk above the sea; the road lies a little lower. */
 const DECK = 1.95;

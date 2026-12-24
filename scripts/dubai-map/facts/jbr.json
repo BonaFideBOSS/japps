@@ -337,8 +337,9 @@
       "glass": "clear",
       "crown": "flat",
       "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "trim": "#c9c4b8",
+      "remove": true
     },
     {
       "id": "432f8de6",
@@ -415,8 +416,9 @@
       "glass": "clear",
       "crown": "flat",
       "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "trim": "#c9c4b8",
+      "remove": true
     },
     {
       "id": "51edfd54",
@@ -427,8 +429,9 @@
       "glass": "clear",
       "crown": "flat",
       "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "trim": "#c9c4b8",
+      "remove": true
     },
     {
       "id": "8538e5e7",
@@ -559,8 +562,9 @@
       "glass": "clear",
       "crown": "flat",
       "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "source": "drawn by landmarks/jbr-shore.ts",
+      "trim": "#c9c4b8",
+      "remove": true
     },
     {
       "id": "15f6e56e",
@@ -571,8 +575,9 @@
       "glass": "clear",
       "crown": "flat",
       "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "source": "drawn by landmarks/jbr-shore.ts",
+      "trim": "#c9c4b8",
+      "remove": true
     },
     {
       "id": "3c4a30cb",
@@ -788,6 +793,111 @@
       "style": "deck",
       "crown": "flat",
       "source": "named so in OpenStreetMap; height estimated"
+    },
+    {
+      "id": "d13ec0cd",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "821b03ad",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "be74f0a9",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "0e436b8f",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "d9eb1b49",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "d49e4da8",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "fc148038",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "82107277",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "14fd8734",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "2297008d",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "a572f838",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "6276284a",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "194310bd",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "6795c209",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "39186300",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "389cbc3a",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "d395d603",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "f43ebda0",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "4bb28fda",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "bf49ec12",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "10d727d5",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
     }
   ]
 }

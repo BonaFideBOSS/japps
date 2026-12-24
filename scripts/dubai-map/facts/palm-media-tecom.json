@@ -299,7 +299,8 @@
       "wall": "#e2d3b7",
       "trim": "#f2f0ea",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "modelled in landmarks/palm-marina.ts",
+      "remove": true
     },
     {
       "id": "51a55920",
@@ -309,7 +310,8 @@
       "wall": "#e2d3b7",
       "trim": "#f2f0ea",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "modelled in landmarks/palm-marina.ts",
+      "remove": true
     },
     {
       "id": "d198fcc1",
@@ -319,7 +321,8 @@
       "wall": "#e2d3b7",
       "trim": "#f2f0ea",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "modelled in landmarks/palm-marina.ts",
+      "remove": true
     },
     {
       "id": "06ec34ce",
@@ -329,7 +332,8 @@
       "wall": "#e2d3b7",
       "trim": "#f2f0ea",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "modelled in landmarks/palm-marina.ts",
+      "remove": true
     },
     {
       "id": "7c9bf8f3",
@@ -339,7 +343,8 @@
       "wall": "#e2d3b7",
       "trim": "#f2f0ea",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "modelled in landmarks/palm-marina.ts",
+      "remove": true
     },
     {
       "id": "dfe5e3da",
@@ -349,7 +354,8 @@
       "wall": "#e2d3b7",
       "trim": "#f2f0ea",
       "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "source": "modelled in landmarks/palm-marina.ts",
+      "remove": true
     },
     {
       "id": "99ba17c1",
@@ -515,17 +521,25 @@
       "id": "cfddac3c",
       "name": "Palm Views East",
       "floors": 5,
-      "height": 19,
+      "height": 18,
       "style": "apartment",
-      "source": "five storeys (Bayut, Metropolitan); metres from the floors"
+      "source": "pink plaster, five storeys, behind the Marina Residences in video S02_00-01-23",
+      "look": "arabic",
+      "wall": "#cf9f7b",
+      "trim": "#dcd0b4",
+      "crown": "stepped"
     },
     {
       "id": "44130785",
       "name": "Palm Views West",
       "floors": 5,
-      "height": 19,
+      "height": 18,
       "style": "apartment",
-      "source": "five storeys (Bayut, Metropolitan); metres from the floors"
+      "source": "pink plaster, five storeys, behind the Marina Residences in video S02_00-01-23",
+      "look": "arabic",
+      "wall": "#cf9f7b",
+      "trim": "#dcd0b4",
+      "crown": "stepped"
     },
     {
       "id": "e8649860",
@@ -557,7 +571,8 @@
       "wall": "#e2e2df",
       "glass": "black",
       "sign": "FIVE",
-      "source": "appearance recalled from photographs"
+      "source": "modelled in landmarks/palm-five.ts",
+      "remove": true
     },
     {
       "id": "0e7ab09d",
@@ -1671,7 +1686,7 @@
     },
     {
       "id": "f80206ef",
-      "name": "Business Central Towers",
+      "name": "Al Kazim Towers (Business Central Towers)",
       "floors": 53,
       "height": 265,
       "style": "glass",
@@ -1679,25 +1694,10 @@
       "glass": "blue",
       "crown": "spire",
       "podium": 6,
-      "source": "twin 265 m glass towers modelled on the Chrysler Building over a six-level podium (Wikipedia, asgcgroup.com); seen in DubaiStreetsWalker F5vqvP-2JbA-1, a8sdK-8L4-w-1: twin stone-clad shafts, pale beige-grey with closely set vertical windows, pink-brown band at 2/3 height, big arched glass entrance, open steel crown with spire",
+      "source": "both towers and their podium are modelled in landmarks/sky-kazim.ts",
       "wall": "#c9c0b2",
-      "trim": "#c9c4b8"
-    },
-    {
-      "name": "Business Central Tower B",
-      "add": true,
-      "lat": 25.1006,
-      "lon": 55.16961,
-      "width": 32,
-      "depth": 30,
-      "angle": 47,
-      "floors": 53,
-      "height": 265,
-      "style": "glass",
-      "look": "curtain",
-      "glass": "blue",
-      "crown": "spire",
-      "source": "twin 265 m glass towers modelled on the Chrysler Building over a six-level podium (Wikipedia, asgcgroup.com); missing from the map, placed opposite Tower A on the shared podium"
+      "trim": "#c9c4b8",
+      "remove": true
     },
     {
       "id": "b8a1936b",

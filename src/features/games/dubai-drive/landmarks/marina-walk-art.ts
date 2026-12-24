@@ -13,6 +13,7 @@ import {
 } from "./coat";
 import type { Point } from "./kit";
 import { quads, round } from "./marina-walk-kit";
+import { clipped } from "./marina-walk-skin";
 
 type Stroke = [Point, Point];
 const curveOf = (
@@ -1040,4 +1041,110 @@ export function seaState(m: Model) {
     8,
     0.06,
   );
+}
+
+/** Silvery shrubs clipped to domes, in round tubs that stand in the water. */
+export function roundTrees(m: Model, spots: Point[]) {
+  const tub = stone("#c9b79c", 0.25);
+  const leaves = clipped("#8d9a78", "#d5d8b4");
+  for (const [x, z] of spots) {
+    turned(
+      m,
+      [x, -2.4, z],
+      [
+        [1.35, 0],
+        [1.55, 2.25],
+        [1.55, 2.4],
+        [1.3, 2.4],
+        [1.3, 2.2],
+        [0, 2.2],
+      ],
+      tub,
+      14,
+    );
+    m.bar(
+      [
+        [x, -0.3, z],
+        [x, 0.6, z],
+      ],
+      0.13,
+      paint("#6a5442"),
+      6,
+    );
+    turned(
+      m,
+      [x, 0.25, z],
+      [
+        [0.2, 0.1],
+        [1.45, 0],
+        [1.78, 0.35],
+        [1.72, 1.1],
+        [1.3, 1.85],
+        [0.7, 2.25],
+        [0, 2.35],
+      ],
+      leaves,
+      16,
+    );
+  }
+}
+
+/** Bronze column under a mirror disc: a screen, sockets and a rail to lean on. */
+export function smartColumn(m: Model) {
+  const bronze = metal("#4a3a30", 0.25);
+  turned(
+    m,
+    [0, 0, 0],
+    [
+      [0.5, 0],
+      [0.46, 0.3],
+      [0.46, 3.1],
+      [0.3, 3.2],
+      [0.3, 4.3],
+    ],
+    bronze,
+    18,
+  );
+  turned(
+    m,
+    [0, 4.3, 0],
+    [
+      [0.3, 0],
+      [2.2, 0.12],
+      [2.25, 0.2],
+      [0, 0.34],
+    ],
+    metal("#c9c6c2", 0.3),
+    26,
+  );
+  turned(
+    m,
+    [0, 3.05, 0],
+    [
+      [0.48, 0],
+      [0.48, 0.1],
+    ],
+    lamp("#3f8fe0", 0.9),
+    18,
+  );
+  m.box([0, 1, 0.42], [0.62, 1.5, 0.12], lamp("#8fc4e8", 0.6));
+  for (let i = 0; i < 14; i++) {
+    const [a, b] = [i, i + 1].map((k) => (k / 14) * Math.PI * 2);
+    m.bar(
+      [
+        [Math.cos(a) * 0.78, 0.42, Math.sin(a) * 0.78],
+        [Math.cos(b) * 0.78, 0.42, Math.sin(b) * 0.78],
+      ],
+      0.05,
+      metal("#d2d4d4", 0.3),
+      5,
+    );
+  }
+}
+
+/** Upright slab of cream metal with a dark screen, as tall as two people. */
+export function creamBoard(m: Model) {
+  m.box([0, 0, 0], [1.2, 0.35, 0.5], paint("#e2d8b0", 0.3));
+  m.box([0, 0.35, 0], [1.05, 2.9, 0.32], paint("#ead9a0", 0.35));
+  m.box([0, 0.8, 0.17], [0.8, 2.1, 0.02], lamp("#7ea9b8", 0.5));
 }

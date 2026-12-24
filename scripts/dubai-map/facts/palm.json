@@ -7,7 +7,8 @@
       "style": "mall",
       "look": "arcade",
       "wall": "#dcc3a2",
-      "source": "plastered in the colours of the hotel; height is an estimate kept in tiles.py"
+      "source": "modelled in landmarks/palm-atlantis.ts, the outline goes",
+      "remove": true
     }
   ]
 }

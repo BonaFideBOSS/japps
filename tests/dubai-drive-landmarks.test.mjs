@@ -287,6 +287,8 @@ test("every landmark comes from the workers in two steps as the page would build
 const THIN = new Set([
   ...["-12486,26170", "13480,4175", "14037,3265", "-510,-4897"],
   ...["-3022,872", "-8940,6980", "2100,-7258", "86850,41748", "-13621,9250"],
+  // Rings, see HOLLOW in bodies.mjs, and the open lace of the funnels.
+  ...["748,-2433", "2618,-4244", "-15192,12963", "-15140,13240"],
 ]);
 
 test("something stands wherever the map leaves out a building", () => {
@@ -338,6 +340,10 @@ const GONE = [
   ...["7c1bb428", "c93d0bfa"],
   // A second outline of one hotel, and the plot of a whole campus.
   ...["8573ed39", "f9bf4a74"],
+  // An empty plot in Deira, and a low house at Al Seef that the map has 25 m high.
+  ...["01091f11", "9ab8c938"],
+  // Rings with nothing in the middle have no body, see HOLLOW in bodies.mjs.
+  ...["1951ad83", "33aef9c5"],
   // Al Wasl Dome is a net; low walls stand in for it.
   "f81e9382",
 ];

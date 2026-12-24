@@ -1,6 +1,8 @@
 // Pairs of towers joined high above the street.
 import * as THREE from "three";
+import { Model } from "./coat";
 import type { Point } from "./kit";
+import { dress, nightLines } from "./marina-walk-skin";
 import { type Finish, GLASS, LAMP, METAL, SHOP, STONE } from "./skin";
 import { grow, Solid } from "./solid";
 
@@ -101,8 +103,51 @@ export function addressSkyView(
     .finish(cream)
     .cap(podium, 9.4)
     .wall(grow(podium, 0.6), 9, 11, 0.7);
-  return group(solid, skin);
+  const whole = group(solid, skin);
+  whole.add(...skyLights(tall, low, [x, z]).children);
+  return whole;
 }
+
+/**
+ * After dark every floor of the upper half of Address Sky View shines along its
+ * edge, up to the bridge and round it.
+ */
+export function skyLights(tall: Point[], low: Point[], [x, z]: Point) {
+  const m = new Model(900);
+  const white = nightLines("#e4ffe2", 1.9, 2);
+  const shell = (ring: Point[], from: number, to: number, d: number) => {
+    const line = grow(ring, d);
+    m.tower(
+      [
+        { y: from, p: line },
+        { y: to, p: line },
+      ],
+      white,
+      null,
+    );
+  };
+  shell(tall, 138, 226, 1);
+  shell(low, 126, 219, 1);
+  const deck = DECK.map(([a, b]): Point => [a - x, b - z]);
+  shell(deck, 197, 219.5, 1.2);
+  // The top of the taller tower steps down towards the bridge.
+  const high = tall.filter(
+    ([a, b]) => a * 0.77 - b * 0.64 < middleOf(tall) + 4,
+  );
+  if (high.length > 2)
+    m.sheet(
+      high.length - 1,
+      1,
+      (u, v) => {
+        const [a, b] = high[Math.round(u * (high.length - 1))];
+        return [a * 1.02, 226 + v * 36, b * 1.02];
+      },
+      white,
+    );
+  return dress(m.build());
+}
+const middleOf = (ring: Point[]) =>
+  ring.reduce((s, [a, b]) => s + a * 0.77 - b * 0.64, 0) / ring.length;
 
 /** One Za'abeel: two glass slabs and The Link, a long gallery across the road. */
 export function oneZaabeel(

@@ -5,13 +5,16 @@ import type { Point } from "./kit";
 import {
   anchor,
   bird,
+  creamBoard,
   dolphinArch,
   flowerPots,
   jellyfish,
   marinaSign,
   ribsOfStone,
+  roundTrees,
   seaState,
   shells,
+  smartColumn,
 } from "./marina-walk-art";
 import { POCKETS } from "./marina-walk-data";
 import { LEVEL, type Quay } from "./marina-walk-kit";
@@ -34,7 +37,7 @@ import {
   PIER,
   pierWalk,
   playground,
-  SLABS,
+  SETTS,
   seating,
 } from "./marina-walk-plaza";
 import { dress, mown } from "./marina-walk-skin";
@@ -355,6 +358,23 @@ export function places(quays: Quays): Part[] {
       (m) => seating(m, quays.east, [x, z]),
       1200,
     ),
+    stand("Round shrubs of Marina Walk", [829, -780], 420, LEVEL, (m) =>
+      roundTrees(m, [
+        [3.4, -14],
+        [-0.6, -6.4],
+        [-2.6, 1.6],
+        [-2.4, 9.8],
+        [0.2, 17.6],
+        [4.4, 25],
+      ]),
+    ),
+    stand("Smart column on Marina Walk", [836.6, -920.4], 420, LEVEL, (m) =>
+      m.at(0, 0, 0, 2.2, () => smartColumn(m)),
+    ),
+    stand("Board on Marina Walk", [823, -688], 300, LEVEL, (m) => {
+      m.at(0, 0, 0, 1.1, () => creamBoard(m));
+      m.at(16, 0, -132, 0.8, () => creamBoard(m));
+    }),
     ...PLAYGROUNDS.map((ring) =>
       stand("Playground on Marina Walk", ring[0], 170, 0, (m) =>
         playground(m, ring, ring[0]),
@@ -378,7 +398,7 @@ export const pockets = (): Part[] =>
       name: "Paving of Marina Walk",
       at,
       build: () =>
-        dress(new Model().plate({ y: LEVEL - 0.012, p }, SLABS).build()),
+        dress(new Model().plate({ y: LEVEL - 0.012, p }, SETTS).build()),
     };
   });
 

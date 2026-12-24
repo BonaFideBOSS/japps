@@ -63,11 +63,11 @@ export function beachHotel(ring: Point[]) {
   };
   const cols = 72;
   const white = paint("#eef0ec", 0.15);
-  const sea = facade("#e8ece9", "#2f7fa0", {
+  const sea = facade("#e8ece9", "#1d5a78", {
     pane: 4,
     storey: 3.7,
-    band: 0.3,
-    pier: 0.06,
+    band: 0.24,
+    pier: 0.05,
     depth: 1,
   });
   const land = facade("#e9e2d2", "#3c6f86", {

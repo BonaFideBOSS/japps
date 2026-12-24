@@ -607,7 +607,8 @@
       "wall": "#e6e2d8",
       "glass": "clear",
       "crown": "flat",
-      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "99c23554",
@@ -619,7 +620,8 @@
       "wall": "#e6e2d8",
       "glass": "clear",
       "crown": "flat",
-      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "d12098d9",
@@ -631,7 +633,8 @@
       "wall": "#e6e2d8",
       "glass": "clear",
       "crown": "flat",
-      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "f5cbfdfb",
@@ -643,7 +646,8 @@
       "wall": "#e6e2d8",
       "glass": "clear",
       "crown": "flat",
-      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "f46cd3e9",
@@ -668,7 +672,8 @@
       "wall": "#e6e2d8",
       "glass": "clear",
       "crown": "flat",
-      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "97c12ca4",
@@ -680,7 +685,8 @@
       "wall": "#e6e2d8",
       "glass": "clear",
       "crown": "flat",
-      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "4dd03047",
@@ -692,7 +698,8 @@
       "wall": "#e6e2d8",
       "glass": "clear",
       "crown": "flat",
-      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "3f657f9a",
@@ -704,7 +711,8 @@
       "wall": "#e6e2d8",
       "glass": "clear",
       "crown": "flat",
-      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "ef49ae11",
@@ -716,7 +724,8 @@
       "wall": "#e6e2d8",
       "glass": "clear",
       "crown": "flat",
-      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "66f30a5f",
@@ -728,7 +737,8 @@
       "wall": "#e6e2d8",
       "glass": "clear",
       "crown": "flat",
-      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "1d27ea59",
@@ -740,20 +750,22 @@
       "wall": "#e6e2d8",
       "glass": "clear",
       "crown": "flat",
-      "source": "low open-air shopping strip on the sand; height estimated; appearance recalled from photographs"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "a148031a",
       "name": "Bla Bla",
       "height": 9,
       "style": "commercial",
-      "source": "beach club; height estimated",
+      "source": "drawn by landmarks/jbr-shore.ts",
       "look": "panels",
       "wall": "#d9d2c4",
       "trim": "#8f9296",
       "glass": "clear",
       "crown": "flat",
-      "floors": 2
+      "floors": 2,
+      "remove": true
     },
     {
       "id": "d55ef1f4",
@@ -3024,7 +3036,8 @@
       "trim": "#c9c4b8",
       "glass": "clear",
       "crown": "flat",
-      "source": "seen in DubaiStreetsWalker A3eht2EXQZU-1, l1vsnRR8yKI-3, Mt33KFd7pMA-2, p6KpV3LIPTk-3"
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "remove": true
     },
     {
       "id": "6b777b0c",

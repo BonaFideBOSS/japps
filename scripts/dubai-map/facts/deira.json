@@ -454,6 +454,188 @@
       "wall": "#d3ccbf",
       "trim": "#4b4e52",
       "source": "seen in DubaiStreetsWalker AH4XyaA5o9c-2: next to Waterview, small round balconies with black rails, arched top window; matched by position and 13 storeys"
+    },
+    {
+      "id": "cba42079",
+      "remove": true
+    },
+    {
+      "id": "b561f665",
+      "remove": true
+    },
+    {
+      "id": "c43069da",
+      "remove": true
+    },
+    {
+      "id": "22318f75",
+      "remove": true
+    },
+    {
+      "id": "4b5b4009",
+      "remove": true
+    },
+    {
+      "id": "f623d8d0",
+      "remove": true
+    },
+    {
+      "id": "ddd95a13",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "63832f85",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "f93f82ed",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "4cdd79fe",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "99482114",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "ab248586",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "b1e3dbf0",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "517a5db1",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "343cb714",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "ad52e77d",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "f9309954",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "7a4ef4c5",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "74d27c95",
+      "height": 25,
+      "floors": 7,
+      "look": "arabic",
+      "wall": "#cfb691",
+      "source": "street frame of December 2026 (S05): round corner, shops, arched first floor, five floors above"
+    },
+    {
+      "id": "82a2d1b9",
+      "height": 15,
+      "floors": 4,
+      "look": "balcony_corners",
+      "wall": "#c79468",
+      "source": "street frame of December 2026 (S05): four brown storeys over shops"
+    },
+    {
+      "id": "782bc9fc",
+      "height": 8,
+      "floors": 1,
+      "style": "mosque",
+      "look": "mosque",
+      "wall": "#c49a72",
+      "source": "street frame of December 2026 (S05): brown mosque with a low dome and a square minaret"
+    },
+    {
+      "id": "0c2b8422",
+      "height": 27,
+      "floors": 8,
+      "wall": "#e2e7e8",
+      "trim": "#a7b3bb",
+      "source": "street frame of December 2026 (S05): eight white and pale blue storeys"
+    },
+    {
+      "id": "01091f11",
+      "remove": true,
+      "source": "street frames of December 2026 (S05): an empty plot of rubble behind red and white posts"
     }
   ]
 }

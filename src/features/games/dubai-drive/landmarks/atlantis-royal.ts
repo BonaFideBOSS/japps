@@ -1,4 +1,13 @@
-import { every, facade, grow, ledges, Model, paint, tile } from "./coat";
+import {
+  every,
+  facade,
+  grow,
+  ledges,
+  Model,
+  paint,
+  tile,
+  type Vec,
+} from "./coat";
 import type { Point } from "./kit";
 
 /** Stacked blocks as mapped: base, top and outline as x, z pairs. */
@@ -33,7 +42,7 @@ const blocks: [number, number, number[]][] = [
   [156, 169, [-160.8, 48.3, -150.9, 40.1, -136, 57.2, -168.7, 89.5, -186.3, 73.6]],
   [172, 181, [-162.9, 53.9, -144.3, 37.5, -129.2, 54.8, -147.9, 71.5, -159.4, 83.4, -175.9, 67.4]],
   [184, 193, [-136, 57.2, -168.7, 89.5, -186.3, 73.6, -160.8, 48.3, -150.9, 40.1]],
-  [0, 20, [50, 20.3, 43.6, -21.2, 6, -16.2, 2.6, -46, -27.2, -42.6, -24.1, -13.4, -63, -9.3, -56.1, 33, -38.9, 30.1]],
+  [0, 20, [50, 20.3, 43.6, -21.2, 6, -16.2, -24.1, -13.4, -63, -9.3, -56.1, 33, -38.9, 30.1]],
   [0, 95, [-32.4, 13, -34.1, -6.7, -62, -3.2, -58.7, 16.9]],
   [0, 80, [19.3, 8.1, 47.5, 4.6, 44.5, -15.2, 16.7, -11.6]],
   [44, 57, [44.8, -18.2, 11.8, -13.6, 14.6, 9.5, 48.3, 5.3]],
@@ -58,12 +67,20 @@ export function atlantisRoyal() {
   const m = new Model(1300);
   const pale = paint("#e9e3d8", 0.14);
   const roof = paint("#cfc8ba", 0.1);
-  const wall = facade("#e4ddd0", "#4d7a90", {
-    pane: 3.3,
+  const wall = facade("#ece7dc", "#1d4a52", {
+    pane: 4.3,
     storey: 3.25,
-    band: 0.26,
-    pier: 0.12,
-    depth: 1.1,
+    band: 0.27,
+    pier: 0.17,
+    depth: 1.5,
+  });
+  // Narrow ends of the blocks: upright fins of bronze in a white frame.
+  const bronze = facade("#b98a63", "#6f4a31", {
+    pane: 1.3,
+    storey: 40,
+    band: 0,
+    pier: 0.55,
+    depth: 0.5,
   });
   const core = facade("#6d665c", "#2f4650", {
     pane: 2,
@@ -72,13 +89,47 @@ export function atlantisRoyal() {
     pier: 0.06,
     depth: 0.1,
   });
-  const base = facade("#dcd2c0", "#3f5f6c", {
-    pane: 4.2,
-    storey: 5,
-    band: 0.22,
-    pier: 0.16,
-    depth: 0.6,
+  const base = facade("#e6dfd2", "#243a40", {
+    pane: 8.4,
+    storey: 6.6,
+    band: 0.16,
+    pier: 0.1,
+    depth: 1.2,
   });
+  /** Fins on every side that ends a block: short, with a corner at both ends. */
+  const ends = (ring: Point[], low: number, high: number) => {
+    const n = ring.length;
+    ring.forEach((a, i) => {
+      const [z, b, c] = [
+        ring[(i + n - 1) % n],
+        ring[(i + 1) % n],
+        ring[(i + 2) % n],
+      ];
+      const way = (p: Point, q: Point) => Math.atan2(q[1] - p[1], q[0] - p[0]);
+      const bend = (u: number, v: number) => Math.abs(Math.sin(v - u)) > 0.8;
+      const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const on = way(a, b);
+      if (long < 15 || long > 32) return;
+      if (!bend(way(z, a), on) || !bend(on, way(b, c))) return;
+      const [dx, dz] = [(b[0] - a[0]) / long, (b[1] - a[1]) / long];
+      const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const o = ring.reduce(
+        (k, p) => [k[0] + p[0] / n, k[1] + p[1] / n],
+        [0, 0],
+      );
+      const out = (mid[0] - o[0]) * dz - (mid[1] - o[1]) * dx > 0 ? 1 : -1;
+      m.sheet(
+        1,
+        1,
+        (u, v): Vec => [
+          a[0] + dx * (1.6 + (long - 3.2) * u) + dz * out * 0.4,
+          low + 1 + (high - low - 1.4) * v,
+          a[1] + dz * (1.6 + (long - 3.2) * u) - dx * out * 0.4,
+        ],
+        bronze,
+      );
+    });
+  };
   const outline = (flat: number[]) =>
     every(0, flat.length - 1, 2).map((i): Point => [flat[i], flat[i + 1]]);
   for (const [low, high, flat] of blocks) {
@@ -91,11 +142,22 @@ export function atlantisRoyal() {
     if (low === 0) {
       // The lowest terrace stands a little proud of the walls behind it.
       m.solid(grow(ring, high < 15 ? 1.2 : 0), 0, high, base, roof);
+      m.tower(
+        [
+          { y: high - 0.9, p: ring },
+          { y: high - 0.89, p: grow(ring, 2.6) },
+          { y: high + 0.5, p: grow(ring, 2.6) },
+          { y: high + 0.51, p: ring },
+        ],
+        pale,
+        null,
+      );
       continue;
     }
     m.solid(grow(ring, -0.9), low, high, wall, roof);
-    m.solid(grow(ring, 0.1), low - 0.5, low + 0.3, pale, pale);
-    m.solid(grow(ring, 0.1), high - 0.3, high + 0.9, pale, roof);
+    m.solid(grow(ring, 0.25), low - 0.5, low + 0.7, pale, pale);
+    m.solid(grow(ring, 0.25), high - 0.5, high + 0.9, pale, roof);
+    ends(ring, low, high);
     // Recessed floor that lifts each block off the one below.
     m.solid(grow(ring, -5), low - 3.2, low, core, roof);
     m.fine = true;
@@ -109,12 +171,28 @@ export function atlantisRoyal() {
     );
     m.fine = false;
   }
+  // White portico before the lobby on the side of the crescent.
+  const porch = outline([5, -13, 2.6, -46, -27.2, -42.6, -24.1, -13.4]);
+  m.solid(
+    porch,
+    0,
+    14,
+    facade("#f1ece2", "#1d2628", {
+      pane: 10,
+      storey: 14,
+      band: 0.26,
+      pier: 0.36,
+      depth: 3,
+    }),
+    pale,
+  );
+  m.solid(grow(porch, 1.6), 14, 15.6, pale, pale);
   // Terrace with the long pool on top of the sky bridge.
   const deck = outline(skyDeck);
   m.solid(deck, 89.5, 91.2, pale, tile("#6fc3d6", 0.35));
   m.tower(
     [
-      { y: 91, p: deck },
+      { y: 91.2, p: deck },
       { y: 92.4, p: deck },
     ],
     facade("#e4ddd0", "#8fb4c0", {

@@ -47,3 +47,7 @@ as `aporee_` and the number.
 | Fountains         | Lisbon 28824_33199 (Carlo Patrao), Malbork 24472_28400                     |
 | Flags, flag ropes | Sharjah 35740_41014 (Chris Weaver), The Hague 17081_19889, 27306_31458     |
 | Machines          | Transformer 33854_38945 (Peter Cusack), roof unit 41190_47004, 45581_51761 |
+
+After 18 recordings from the streets of Dubai, supplied by the project owner, the water at
+the Marina became less bright, the jets of the fountain brighter, and the murmur of the
+city deeper. Those with traffic, horns and boat engines wait until vehicles are added.

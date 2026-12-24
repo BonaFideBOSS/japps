@@ -481,7 +481,7 @@ test("every building left out of the tiles has a hand-made model", () => {
   };
   for (const [model, ids] of Object.entries({
     "arena(own)": "21bf12b4",
-    "bluewatersFunnels,":
+    "bluewatersFunnels)":
       "6b777b0c 064a7e82 38b06745 e7d0e205 e74f46f2 657483df b54acf2a 2232cc3d 2d0ca389 446dbde2 eb8094a0 b989e529 a687e389 ff837a5d 9b270b92",
     "alFattan,": "759b2734",
     "sofitelPortal,": "f46cd3e9",

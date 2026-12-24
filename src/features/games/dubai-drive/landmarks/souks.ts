@@ -26,7 +26,15 @@ import {
   TRADES,
   type Trade,
 } from "./market-signs";
-import { goldSouk, grandSouk, type Lanes, spiceSouk } from "./souk-data";
+import { lay } from "./old-ground";
+import { signMesh } from "./old-signs";
+import {
+  deiraSouk,
+  goldSouk,
+  grandSouk,
+  type Lanes,
+  spiceSouk,
+} from "./souk-data";
 
 /** Height of the slabs above the map's ground. */
 const FLOOR = 0.16;
@@ -114,7 +122,7 @@ function ribbon(
 /** Hurricane lamp hanging `drop` metres below its beam. */
 function lantern(m: Model, [x, y, z]: Vec, drop: number, body: Finish) {
   const part = (h: number, profile: Point[], look: Finish) =>
-    turned(m, [x, y + h, z], profile, look, 8);
+    turned(m, [x, y + h, z], profile, look, 6);
   m.box([x, y, z], [0.02, drop, 0.02], body);
   part(
     -0.5,
@@ -157,10 +165,10 @@ function fan(m: Model, at: Vec, turn: number) {
       [0.4, 0.09],
       [0.24, 0.12],
     ])
-      m.add(new THREE.TorusGeometry(r, 0.012, 3, 14).translate(0, 0, z), wire);
+      m.add(new THREE.TorusGeometry(r, 0.014, 3, 10).translate(0, 0, z), wire);
     m.box([0, -0.1, -0.12], [0.18, 0.2, 0.26], metal("#8b8e90"));
-    for (let k = 0; k < 9; k++) {
-      const a = (k / 9) * Math.PI * 2 + 0.4;
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2 + 0.4;
       const [c, s] = [Math.cos(a), Math.sin(a)];
       m.bar(
         [
@@ -171,7 +179,7 @@ function fan(m: Model, at: Vec, turn: number) {
         wire,
         3,
       );
-      if (k % 3) continue;
+      if (k % 2) continue;
       m.bar(
         [
           [0, 0, 0.03],
@@ -588,6 +596,102 @@ function flatRoof(m: Model, q: Lane, top: number) {
   }
 }
 
+/** Wide hall of maroon posts under one flat ceiling of woven cane. */
+function hallRoof(m: Model, q: Lane, tall: number) {
+  const timber = paint("#5e2f30", 0.45);
+  const cane = weave("#b98f5e", "#46301f", 0.15, 0.85);
+  const brass = metal("#b98d4a", 0.5);
+  const white = lamp("#f1f5ff", 1);
+  const plinth = paint("#d8c39c", 0.6);
+  const post = (i: number, s: Side) => Math.max(q.room[i][s] - 1.05, 1.5);
+  const edge = (i: number, s: Side) => q.room[i][s] + 0.1;
+  ribbon(
+    m,
+    q,
+    (i) => [edge(i, 0), tall],
+    (i) => [-edge(i, 1), tall],
+    cane,
+  );
+  for (let i = 0; i < q.n; i++) {
+    const outer = i === 0 || i === q.n - 1;
+    stick(
+      m,
+      q.at(i, edge(i, 0), tall - 0.18),
+      q.at(i, -edge(i, 1), tall - 0.18),
+      0.16,
+      0.24,
+      timber,
+    );
+    for (const s of SIDES) {
+      const k = s ? -1 : 1;
+      const p = k * post(i, s);
+      const [x, , z] = q.at(i, p, 0);
+      const turn = q.turn(i);
+      m.box([x, 0, z], [0.24, tall - 0.2, 0.24], timber, turn);
+      if (outer) m.box([x, 0, z], [0.62, 1.75, 0.62], plinth, turn);
+      if (i + 1 < q.n)
+        stick(
+          m,
+          q.at(i, p, tall - 0.42),
+          q.at(i + 1, k * post(i + 1, s), tall - 0.42),
+          0.16,
+          0.26,
+          timber,
+        );
+      m.fine = true;
+      m.box([x, 0, z], [0.42, 0.75, 0.42], timber, turn);
+      m.box([x, tall - 1.05, z], [0.36, 0.12, 0.36], timber, turn);
+      stick(
+        m,
+        q.at(i, p, tall - 1.15),
+        q.at(i, p - k * 0.75, tall - 0.3),
+        0.1,
+        0.13,
+        timber,
+      );
+      if (i % 3 === s)
+        fan(m, q.at(i, p - k * 0.16, 3.7), turn + (s ? 0.4 : 2.7));
+      // Tubes of cold light over the stalls.
+      if (i + 1 < q.n && (i + s) % 2)
+        stick(
+          m,
+          q.at(i + 0.25, p + k * 0.2, 3.5),
+          q.at(i + 0.6, p + k * 0.2, 3.5),
+          0.05,
+          0.05,
+          white,
+        );
+      m.fine = false;
+    }
+    if (i + 1 === q.n) break;
+    m.fine = true;
+    for (const t of [0.33, 0.67])
+      stick(
+        m,
+        q.at(i + t, edge(i, 0), tall - 0.07),
+        q.at(i + t, -edge(i, 1), tall - 0.07),
+        0.07,
+        0.11,
+        timber,
+      );
+    lantern(m, q.at(i + 0.5, 0, tall - 0.75), 0.7, brass);
+    m.fine = false;
+  }
+  // Double frame at either end.
+  for (const [i, out] of [
+    [0, -1],
+    [q.n - 1, 1],
+  ] as const) {
+    const turn = q.turn(i);
+    const [x, , z] = q.at(i, 0, 0);
+    const half = Math.min(...q.room[i]);
+    m.at(x, 0, z, turn, () => {
+      m.box([out * 0.35, tall - 1.35, 0], [0.18, 0.2, half * 2], timber);
+      m.box([out * 0.35, tall + 0.05, 0], [0.5, 0.18, half * 2 + 1], timber);
+    });
+  }
+}
+
 const SPICES = [
   "#c8641c",
   "#d9a520",
@@ -623,7 +727,7 @@ function jeweller(m: Model, w: number, roll: () => number) {
   const h = w / 2 - 0.14;
   for (const s of [-1, 1])
     m.box([s * (w / 2 - 0.07), 0, front / 2], [0.16, 3.05, front + 0.12], pier);
-  m.box([0, 0, 0.35], [w, 0.28, 0.7], stone("#cfc8bb", 0.7));
+  m.box([0, 0, 0.35], [w - 0.05, 0.28, 0.7], stone("#cfc8bb", 0.7));
   const door = roll() < 0.5 ? 0.67 - h : h - 0.67;
   const show = goods("#e9dcc0", "#d99e2b", 0.27, 0.36, 0, 0.8);
   for (const [a, b] of [
@@ -653,8 +757,35 @@ function jeweller(m: Model, w: number, roll: () => number) {
   m.fine = false;
 }
 
+/** Two leaves of old wood with iron straps, shut for the day. */
+function shut(m: Model, w: number) {
+  const wood = paint("#7a4a2a", 0.5);
+  const iron = paint("#241a14");
+  const h = Math.min(w / 2 - 0.3, 1.15);
+  face(m, [-h - 0.12, h + 0.12], [0.1, 2.75], 0.1, iron);
+  for (const s of [-1, 1]) {
+    face(m, [s > 0 ? 0.03 : -h, s > 0 ? h : -0.03], [0.14, 2.65], 0.14, wood);
+    m.fine = true;
+    for (const y of [0.6, 1.4, 2.2])
+      face(
+        m,
+        [s > 0 ? h * 0.45 : -h, s > 0 ? h : -h * 0.45],
+        [y - 0.03, y + 0.03],
+        0.18,
+        iron,
+      );
+    m.fine = false;
+  }
+}
+
 /** An open shop with its goods spilling into the lane. */
-function stall(m: Model, w: number, cloth: boolean, roll: () => number) {
+function stall(
+  m: Model,
+  w: number,
+  cloth: boolean,
+  roll: () => number,
+  full = false,
+) {
   const wood = paint("#5a3a26", 0.5);
   const h = w / 2 - 0.14;
   for (const s of [-1, 1])
@@ -673,7 +804,7 @@ function stall(m: Model, w: number, cloth: boolean, roll: () => number) {
       : goods("#7a5636", "#b0772e", 0.21, 0.3, 0.38, 0.55),
   );
   m.box([0, 2.85, 0.07], [w - 0.3, 0.2, 0.24], wood);
-  if (roll() > (cloth ? 0.75 : 0.6)) return;
+  if (roll() > (full ? 0.92 : cloth ? 0.75 : 0.6)) return;
   m.fine = true;
   const wide = Math.min(w - 0.9, 2.4);
   const span: Point = [-wide / 2, wide / 2];
@@ -695,7 +826,7 @@ function stall(m: Model, w: number, cloth: boolean, roll: () => number) {
           [0.19, 0.24],
         ],
         paint("#d9c7a2", 0.4),
-        7,
+        5,
       );
       turned(
         m,
@@ -705,7 +836,7 @@ function stall(m: Model, w: number, cloth: boolean, roll: () => number) {
           [0, 0.16],
         ],
         paint(SPICES[Math.floor(roll() * 8)], 0.8),
-        7,
+        5,
       );
     }
   } else if (roll() < 0.6) {
@@ -731,7 +862,7 @@ function stall(m: Model, w: number, cloth: boolean, roll: () => number) {
     face(
       m,
       span,
-      [0.79, 0.8],
+      [0.81, 0.83],
       1.08,
       goods("#caa36a", "#c27a34", 0.14, 0.14, 0.6, 0.5),
       0.66,
@@ -781,9 +912,14 @@ function shops(m: Model, { walls, origin }: Lanes, trade: Trade): Board[] {
       const t = (0.05 + w * (i + 0.5)) / l;
       const x = x0 + (x1 - x0) * t - origin[0];
       const z = z0 + (z1 - z0) * t - origin[1];
+      // Half of the names in the hall are letters on the bare wall.
+      const plain = trade === "mixed" && roll() < 0.55;
       m.at(x, 0, z, turn, () => {
         if (gold) jeweller(m, w, roll);
-        else stall(m, w, trade === "cloth", roll);
+        else if (trade !== "mixed") stall(m, w, trade === "cloth", roll);
+        else if (roll() < 0.2) shut(m, w);
+        else stall(m, w, roll() < 0.4, roll, true);
+        if (plain) return;
         m.box(
           [0, y - high / 2 - 0.05, out / 2],
           [w - 0.02, high + 0.1, out - 0.04],
@@ -793,8 +929,10 @@ function shops(m: Model, { walls, origin }: Lanes, trade: Trade): Board[] {
       // Neighbours never sell the same thing.
       last = (last + 1 + Math.floor(roll() * (count - 1))) % count;
       boards.push({
-        name: first + last,
-        at: [x + Math.sin(turn) * out, y, z + Math.cos(turn) * out],
+        name: plain ? TRADES.plain[0] + (last % TRADES.plain[1]) : first + last,
+        at: plain
+          ? [x + Math.sin(turn) * 0.05, y + 0.25, z + Math.cos(turn) * 0.05]
+          : [x + Math.sin(turn) * out, y, z + Math.cos(turn) * out],
         turn,
         w: gold ? w - 0.1 : Math.min(w - 0.1, high * 5.2),
         h: high,
@@ -804,14 +942,19 @@ function shops(m: Model, { walls, origin }: Lanes, trade: Trade): Board[] {
   return boards;
 }
 
-function market(data: Lanes, trade: Trade, rise: typeof GOLD_RISE) {
+function market(
+  data: Lanes,
+  trade: Trade,
+  rise: typeof GOLD_RISE | null,
+  finish?: (m: Model) => THREE.Object3D,
+) {
   const m = new Model(420);
   const slabs = paved(trade === "gold" ? "#737275" : "#6a6764", 0.4, 0.2, 0.8);
   const boards = shops(m, data, trade);
   data.lanes.forEach((stops, k) => {
     const q = lane(stops, data.origin);
-    // Lanes that cross lie a finger's width apart.
-    const y = FLOOR + k * 0.01;
+    // Lanes that cross lie apart, and the hall lies over its square.
+    const y = trade === "mixed" ? 0.3 : FLOOR + [0, 0.015, 0.03, -0.015][k];
     m.fine = true;
     ribbon(
       m,
@@ -821,7 +964,8 @@ function market(data: Lanes, trade: Trade, rise: typeof GOLD_RISE) {
       slabs,
     );
     m.fine = false;
-    if (trade === "gold") {
+    if (trade === "mixed") hallRoof(m, q, 5.3);
+    else if (trade === "gold") {
       goldRoof(m, q);
       for (const end of [0, q.n - 1]) boards.push(...goldGate(m, q, end));
       for (const t of [1, 2])
@@ -834,9 +978,87 @@ function market(data: Lanes, trade: Trade, rise: typeof GOLD_RISE) {
       boards.push(...facing(q, q.n - 1, GRAND_GATE, 4.35, 3.2, 0.2));
     } else flatRoof(m, q, 3.55 + (k % 2) * 0.14);
   });
+  const extra = finish?.(m);
   const group = m.build();
   group.add(boardMesh(boards));
-  return settle(group, data.origin, rise);
+  if (extra) group.add(extra);
+  return rise
+    ? settle(group, data.origin, rise)
+    : lay(group, [data.origin[0], data.origin[1]]);
+}
+
+/** The long house between the hall and the creek road, and the name outside. */
+function deiraEnds(m: Model) {
+  const [x0, z0] = deiraSouk.origin;
+  const at = (x: number, z: number): Point => [2500 + x - x0, z - 7400 - z0];
+  const plaster_ = paint("#c4a176", 0.45);
+  // biome-ignore format: a table of corners
+  const ring = [at(-279.4,-347.6),at(-271.4,-340.6),at(-226.5,-376.4),at(-202.4,-393.4),at(-174,-406),at(-176.6,-413.2),at(-205.5,-402.6),at(-230.9,-387.2),at(-278.4,-348.7)];
+  m.tower(
+    [
+      { y: -0.6, p: ring },
+      { y: 5.7, p: ring },
+    ],
+    plaster_,
+    null,
+  );
+  m.plate({ y: 5.1, p: ring }, paint("#b5a58a", 0.1));
+  m.fine = true;
+  for (const [a, b] of [
+    [ring[1], ring[2]],
+    [ring[2], ring[3]],
+    [ring[3], ring[4]],
+  ]) {
+    const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    m.at(a[0], 0, a[1], Math.atan2(a[1] - b[1], b[0] - a[0]), () => {
+      for (let x = 2.5; x < long - 1; x += 4.4) {
+        m.box([x, 4.5, 0.3], [0.16, 0.16, 0.8], paint("#5a3a28", 0.3));
+        face(m, [x + 1.2, x + 2.2], [1.2, 2.7], 0.03, paint("#4a2f22", 0.3));
+        face(
+          m,
+          [x + 1.3, x + 2.1],
+          [1.3, 2.6],
+          0.05,
+          weave("#8a5a3a", "#2a1b14", 0.14),
+        );
+      }
+    });
+  }
+  m.fine = false;
+  // Rose-coloured prayer house with a net of arches at the western end.
+  const rose = paint("#c98f74", 0.45);
+  const [rx, rz] = at(-289.5, -338.6);
+  m.at(rx, 0, rz, -0.72, () => {
+    m.box([0, -0.5, 0], [6.4, 5.4, 8], rose);
+    m.box([0, 4.8, 0], [6.8, 0.3, 8.4], rose);
+    for (const s of [0, Math.PI / 2, Math.PI, -Math.PI / 2])
+      m.at(0, 0, 0, s, () =>
+        face(
+          m,
+          [-2.4, 2.4],
+          [2.6, 4.5],
+          s % Math.PI ? 3.23 : 4.03,
+          weave("#dba98e", "#a96c52", 0.5, 0.3),
+        ),
+      );
+  });
+  const q = lane(deiraSouk.lanes[0], deiraSouk.origin);
+  const turn = q.turn(0);
+  const [x, , z] = q.at(0, 0, 0);
+  const sign = (
+    line: "deiraGate" | "deiraGateArabic",
+    y: number,
+    w: number,
+  ) => ({
+    line,
+    at: [x - Math.cos(turn) * 0.5, y, z + Math.sin(turn) * 0.5] as Vec,
+    turn: turn - Math.PI / 2,
+    w,
+  });
+  return signMesh([
+    sign("deiraGateArabic", 4.72, 3),
+    sign("deiraGate", 4.36, 3),
+  ]);
 }
 
 /** Name, model and place of every market. */
@@ -851,5 +1073,10 @@ export const souks: [string, () => THREE.Group, readonly [number, number]][] = [
     "Spice Souk",
     () => market(spiceSouk, "spice", SPICE_RISE),
     spiceSouk.origin,
+  ],
+  [
+    "Grand Souq Deira",
+    () => market(deiraSouk, "mixed", null, deiraEnds),
+    deiraSouk.origin,
   ],
 ];

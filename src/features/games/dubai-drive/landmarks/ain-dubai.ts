@@ -1,17 +1,18 @@
+import { LIFT } from "./blue-kit";
+import { washed } from "./blue-skin";
 import { beamPath } from "./cable";
 import {
   facade,
   lamp,
   Model,
-  metal,
   onWheel,
   oval,
   paint,
   rect,
   type Vec,
 } from "./coat";
-import { name } from "./jlt-kit";
 import { longAxis, type Point } from "./kit";
+import { dress } from "./marina-walk-skin";
 
 /**
  * Ain Dubai on Bluewaters Island, 250 m: a triangular-truss rim with 48 glass
@@ -26,9 +27,12 @@ export function ainDubai(ring: Point[]) {
   const rate = (Math.PI * 2) / (38 * 60);
   const R = 117;
   const hub = 130;
-  const white = paint("#f2f3f1", 0.16);
-  const steel = metal("#e4e8ea", 0.12);
-  const blue = lamp("#7fb6ff", 0.55);
+  const white = paint("#f2f3f1", 0.42);
+  // After sunset the rim shines from cyan to violet and the cables violet.
+  const steel = lamp("#dfe6f7", 0.3);
+  const lace = [lamp("#d3e9f7", 0.4), lamp("#e2d6f7", 0.4)];
+  const cable = lamp("#e6d3f2", 0.26);
+  const blue = lamp("#6fa8ff", 1);
   const glass = facade("#e8eced", "#5a8ba3", {
     pane: 3.4,
     storey: 4,
@@ -65,7 +69,7 @@ export function ainDubai(ring: Point[]) {
       wheel.bar(
         [on(a, R - 8, z), on(b, R, 0), on(c, R - 8, z)],
         0.36,
-        white,
+        lace[(i >> 3) % 2],
         4,
       );
     wheel.bar([on(a, R - 8, -4.6), on(a, R - 8, 4.6)], 0.36, white, 4);
@@ -79,7 +83,7 @@ export function ainDubai(ring: Point[]) {
       wheel,
       [on(a + 0.25 * s, 5, s * 15), on(a, R - 8, s * 4.6)],
       0.13,
-      white,
+      cable,
     );
   }
   // Spindle with flanged ends.
@@ -120,7 +124,7 @@ export function ainDubai(ring: Point[]) {
       m.at(x * 56, 0, z * 39, 0, () => {
         m.tower(
           [
-            { y: 0, p: oval(7, 7, 20) },
+            { y: -LIFT - 1, p: oval(7, 7, 20) },
             { y: 3.4, p: oval(4.6, 4.6, 20) },
           ],
           paint("#cfcbc1"),
@@ -176,31 +180,83 @@ export function ainDubai(ring: Point[]) {
   // both sides of the rim and hold the drives; sizes are estimated.
   const [ax, az] = longAxis(ring);
   const south = az > 0 ? 1 : -1;
-  const clad = facade("#eceeed", "#c9cdcd", {
-    pane: 40,
-    storey: 1.5,
-    band: 0.94,
-    pier: 0,
-    depth: 0.05,
+  const clad = washed("#eceeed", "#fff1d8", 1.1, {
+    at: 1,
+    foot: true,
+    fall: 12,
+    w: 9,
+    h: 1.5,
   });
   const slab = (w: number, d: number, z = 0): Point[] =>
     rect(w, d).map(([x, v]): Point => [x, v + z]);
+  // Low terraces rise to it in curves, each with a line of light at its edge.
+  const step = paint("#dcdbd6", 0.45);
+  const light = lamp("#ffe6b4", 1);
+  for (let k = 0; k < 11; k++) {
+    const ring = oval(58 - k * 1.9, 39 - k * 1.25, 40, 0, 2.4);
+    m.solid(ring, k ? k * 0.34 - 0.3 : -4, 0.34 * (k + 1), step, step);
+    if (k % 2) continue;
+    m.fine = true;
+    m.tower(
+      [
+        {
+          y: 0.34 * (k + 1) - 0.1,
+          p: oval(58.14 - k * 1.9, 39.14 - k * 1.25, 40, 0, 2.4),
+        },
+        {
+          y: 0.34 * (k + 1) - 0.03,
+          p: oval(58.14 - k * 1.9, 39.14 - k * 1.25, 40, 0, 2.4),
+        },
+      ],
+      light,
+      null,
+    );
+    m.fine = false;
+  }
   m.tower(
     [
-      { y: -2, p: slab(96, 62) },
-      { y: 1.1, p: slab(94, 60) },
-    ],
-    paint("#d9d9d6", 0.3),
-    paint("#c4c3be", 0.2),
-  );
-  m.tower(
-    [
-      { y: 1.1, p: slab(66, 46) },
-      { y: 5, p: slab(56, 38) },
+      { y: 3.7, p: slab(62, 40) },
+      { y: 5.4, p: slab(52, 34) },
     ],
     clad,
-    paint("#d4d5d3", 0.25),
+    paint("#d4d5d3", 0.35),
   );
+  // White ramps sweep out on both sides behind a band in violet and pink.
+  const bend = (a: number, r: number, y: number): Vec => [
+    south * Math.cos(a) * (62 + r),
+    y,
+    Math.sin(a) * (45 + r),
+  ];
+  for (const s of [-1, 1]) {
+    const arc = (
+      r: number,
+      y0: number,
+      y1: number,
+      finish: typeof step,
+      a0 = 0.34,
+      a1 = 1.5,
+    ) =>
+      m.sheet(
+        14,
+        1,
+        (u, v) => bend(s * (a0 + (a1 - a0) * u), r, y0 + (y1 - y0) * v),
+        finish,
+      );
+    arc(0, 0, 1.9, white);
+    arc(-1, 0, 1.9, white);
+    m.sheet(14, 1, (u, v) => bend(s * (0.34 + 1.16 * u), -v, 1.9), white);
+    arc(0.16, 1.72, 1.82, light);
+    arc(0.16, 0.12, 0.2, light);
+    for (let i = 0; i < 8; i++)
+      arc(
+        1.6,
+        0.05,
+        1.1,
+        lamp(i % 2 ? "#8a4fb0" : "#c8447c", 0.45),
+        -0.02 + i * 0.09,
+        0.065 + i * 0.09,
+      );
+  }
   for (const s of [-1, 1]) {
     // Foot, underside leaning outwards, then the pod itself.
     m.tower(
@@ -240,17 +296,14 @@ export function ainDubai(ring: Point[]) {
       );
     }
   }
-  m.box([south * 47.6, 1.1, 0], [0.5, 1, 31], white);
-  const group = m.build();
+  m.box([south * 47.6, 2, 0], [0.5, 0.6, 31], white);
+  const group = dress(m.build());
   group.add(
     ...wheel.build(onWheel({ hub, rate })).children,
     ...cabins.build(onWheel({ hub, rate, cabins: 48, rim: R + 5.2 })).children,
   );
-  group.add(
-    name("AIN DUBAI", 26, "#9fabb3", [
-      [[south * 47.9, 3.3, 0], (south * Math.PI) / 2],
-    ]),
-  );
+  // The square round it lies above the ground of the map, see blue-kit.ts.
+  for (const o of group.children) o.position.y += LIFT;
   group.rotation.y = Math.atan2(-az, ax);
   return group;
 }

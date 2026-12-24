@@ -3,11 +3,11 @@
 // ways into the car parks. Outlines, pools, stairs and paths are mapped; how
 // arcades, corner blocks and planters look comes from photos of the fronts.
 import * as THREE from "three";
+import { diamonds, shop } from "./blue-skin";
 import {
   type Finish,
   fabric,
   facade,
-  lamp,
   leaf,
   Model,
   metal,
@@ -15,6 +15,7 @@ import {
   paved,
   stone,
   turned,
+  type Vec,
   weave,
 } from "./coat";
 import { DECKS, type Deck } from "./jbr-data";
@@ -36,6 +37,7 @@ import { GROUPS } from "./jbr-residence";
 import { words } from "./jbr-words";
 import { Faces, panel } from "./jlt-kit";
 import type { Point } from "./kit";
+import { dress } from "./marina-walk-skin";
 
 /** Way from the towers to the sea. */
 const SEA: Point = [-0.744, -0.668];
@@ -65,8 +67,25 @@ const glazing = facade("#4a4338", "#5d6c70", {
   depth: 0.12,
 });
 
-/** Rooms behind the glass: dim by day, the light of the street at night. */
-const LIT = ["#6d5b3e", "#6a6558", "#6b5231"].map((c) => lamp(c, 1));
+/** Light of the shops behind the arches. */
+const LIT = ["#ffe0b0", "#fff2dc", "#ffcf90"];
+
+/** Tenants that paint their part of the arcade: a spot, its reach, a colour. */
+const PAINTED: [number, number, number, Finish][] = [
+  [-583, 57, 15, paint("#2fb4c6", 0.45)],
+  [-604, 77, 7, diamonds("#c2459b", "#2fb5c7", 0.9, 0.55)],
+  [-612, 87, 6, paint("#b8363c", 0.45)],
+  [-672, 160, 9, paint("#2f2e2c", 0.3)],
+  [-548, 12, 9, paint("#b52a30", 0.45)],
+  [-508, -24, 9, paint("#86303a", 0.45)],
+  [-474, -62, 9, paint("#2e3340", 0.3)],
+  [-846, 336, 9, paint("#3a3a3a", 0.3)],
+  [-430, -112, 9, paint("#d8d3c8", 0.4)],
+  [-398, -148, 7, paint("#c8662c", 0.45)],
+  [-905, 405, 9, paint("#2f6f78", 0.4)],
+];
+const painted = (x: number, z: number) =>
+  PAINTED.find(([u, v, r]) => Math.hypot(x - u, z - v) < r)?.[3];
 
 /** What an arcade looks like from far away: dark openings between piers. */
 const distant = (hex: string) => (bay: number, storey: number) =>
@@ -121,14 +140,24 @@ function front(
   kind: Kind,
   seed: number,
   fine: boolean,
+  hue: (x: number) => Finish | undefined = () => undefined,
 ) {
   const n = Math.max(Math.round((x1 - x0) / 5.2), 1);
   const w = (x1 - x0) / n;
+  // Neighbouring bays of one colour are one piece of wall.
+  const runs: { from: number; to: number; look: Finish | undefined }[] = [];
+  for (let i = 0; i < n; i++) {
+    const look = kind === "walk" ? hue(x0 + (i + 0.5) * w) : undefined;
+    const last = runs[runs.length - 1];
+    if (last && last.look === look) last.to = i + 1;
+    else runs.push({ from: i, to: i + 1, look });
+  }
   const face = kind === "walk" ? wall : ochre;
   const hex = kind === "walk" ? CREAM.wall : SAND.wall;
   if (!fine) {
     windows(m, [x0, x1], [-0.5, 5.7], -0.62, [n, 1], distant(hex));
-    panel(m, x0, x1, 5.7, DECK, -0.02, face);
+    for (const { from, to, look } of runs)
+      panel(m, x0 + from * w, x0 + to * w, 5.7, DECK, -0.02, look ?? face);
     m.box([(x0 + x1) / 2, DECK, -0.2], [x1 - x0, 1.25, 0.34], face);
     // Rooms on the plaza that look over the street, every fifth bay or so.
     for (let i = 0; i + 1 < n; i++) {
@@ -142,50 +171,38 @@ function front(
   // The far wall lies behind this one.
   const pointed = kind === "walk" ? (seed % 2 ? 1 : 0) : 1;
   if (kind === "walk") terrace(m, x0, n, w, seed);
-  if (kind === "walk")
-    pierced(
-      m,
-      [x0, x1],
-      [-0.5, DECK],
-      Array.from({ length: n }, (_, i) => ({
-        x: x0 + (i + 0.5) * w,
-        w: w * 0.74,
-        foot: 0.05,
-        spring: 3.5,
-        rise: 2,
-        pointed,
-        // One shop in five has closed.
-        back:
-          (i + seed) % 5 ? LIT[Math.floor((i + seed * 2) / 3) % 3] : glazing,
-        depth: 0.55,
-      })),
-      face,
-    );
   if (kind === "walk") {
-    // Frames of the shop windows before the lit rooms.
-    const f = new Faces();
-    for (let i = 0; i < n; i++) {
-      const c = x0 + (i + 0.5) * w;
-      const half = w * 0.37;
-      f.posts([c - half * 0.45, c + half * 0.45], 0, 4.9, -0.48, 0.09);
-      f.band(
-        [
-          [c - half, -0.48],
-          [c + half, -0.48],
-        ],
-        3,
-        3.12,
+    for (const { from, to, look } of runs)
+      pierced(
+        m,
+        [x0 + from * w, x0 + to * w],
+        [-0.5, DECK],
+        Array.from({ length: to - from }, (_, k) => {
+          const i = from + k;
+          return {
+            x: x0 + (i + 0.5) * w,
+            w: w * 0.74,
+            foot: 0.05,
+            spring: 3.5,
+            rise: 2,
+            pointed,
+            // One shop in seven has closed.
+            back:
+              (i + seed) % 7
+                ? shop(
+                    "#2b2724",
+                    LIT[Math.floor((i + seed * 2) / 3) % 3],
+                    Math.round(w * 0.37 * 20) / 20,
+                    5.5,
+                    (i * 5 + seed) % 60,
+                  )
+                : glazing,
+            depth: 0.55,
+          };
+        }),
+        look ?? face,
+        face,
       );
-      f.band(
-        [
-          [c - half, -0.48],
-          [c + half, -0.48],
-        ],
-        0.05,
-        0.45,
-      );
-    }
-    f.into(m, paint("#2b2724"));
   } else {
     // Blind arches with screens below, dark windows with a grid above.
     panel(m, x0, x1, -0.5, DECK, 0, face);
@@ -193,12 +210,9 @@ function front(
     const dark = paint("#33302b", 0.1);
     for (let i = 0; i < n; i++) {
       const c = x0 + (i + 0.5) * w;
-      plate(m, c, w * 0.62, [0.55, 2.25, 1.25], 0.03, trim);
-      plate(m, c, w * 0.52, [0.7, 2.2, 1.05], 0.06, screen);
-      for (const s of [-1, 1]) {
-        plate(m, c + (s * w) / 4, w * 0.3, [4.3, 5.9, 0.95], 0.03, trim);
-        plate(m, c + (s * w) / 4, w * 0.23, [4.45, 5.85, 0.75], 0.06, dark);
-      }
+      plate(m, c, w * 0.55, [0.65, 2.2, 1.1], 0.05, screen);
+      for (const s of [-1, 1])
+        plate(m, c + (s * w) / 4, w * 0.25, [4.4, 5.85, 0.8], 0.05, dark);
     }
     const f = new Faces();
     for (let i = 0; i <= n; i++) {
@@ -469,6 +483,29 @@ function roundStairs(m: Model) {
   });
 }
 
+/** A box without the side it stands on. */
+function crate(
+  m: Model,
+  [x, y, z]: Vec,
+  [w, h, d]: Vec,
+  side: Finish,
+  top = side,
+) {
+  const [a, b] = [w / 2, d / 2];
+  m.solid(
+    [
+      [x - a, z - b],
+      [x + a, z - b],
+      [x + a, z + b],
+      [x - a, z + b],
+    ],
+    y,
+    y + h,
+    side,
+    top,
+  );
+}
+
 /** Paths with planters along both sides: low walls, hedges and flowers. */
 function walks(
   m: Model,
@@ -502,18 +539,15 @@ function walks(
           m.fine = true;
           m.at(x, 0, z, heading(a, b), () => {
             const w = l / n - 1.6;
-            m.box([0, DECK, 0], [w, 0.85, 2.9], wall);
-            m.box([0, DECK + 0.85, 0], [w + 0.12, 0.08, 3.02], trim);
-            m.box([0, DECK + 0.9, -s * 0.25], [w - 0.5, 0.75, 1.5], hedge);
-            m.box([0, DECK + 0.9, s * 0.95], [w - 0.4, 0.28, 0.6], bloom);
+            crate(m, [0, DECK, 0], [w, 0.92, 2.9], wall, trim);
+            crate(m, [0, DECK + 0.9, -s * 0.25], [w - 0.5, 0.8, 1.5], hedge);
+            crate(m, [0, DECK + 0.9, s * 0.95], [w - 0.4, 0.28, 0.6], bloom);
             // Slatted bench in front of the planter.
             if (j % 2)
-              for (const dx of [-0.8, 0.8])
-                m.box([dx, DECK + 0.1, -s * 1.95], [0.35, 0.38, 0.4], wall);
-            if (j % 2)
-              m.box(
-                [0, DECK + 0.48, -s * 1.95],
-                [2.6, 0.08, 0.5],
+              crate(
+                m,
+                [0, DECK + 0.05, -s * 1.95],
+                [2.6, 0.5, 0.5],
                 paint("#4a3b2c"),
               );
             m.fine = false;
@@ -710,7 +744,13 @@ export function deck(name: string) {
       const b = ring[(i + 1) % n];
       along(m, a, b, (l) => {
         if (l < 1) return;
-        for (const s of stretches(l, gapsOf[i])) front(m, s, kinds[i], i, fine);
+        const hue = (x: number) =>
+          painted(
+            a[0] + ((b[0] - a[0]) * x) / l + group.origin[0],
+            a[1] + ((b[1] - a[1]) * x) / l + group.origin[1],
+          );
+        for (const s of stretches(l, gapsOf[i]))
+          front(m, s, kinds[i], i, fine, hue);
         for (const g of gapsOf[i]) {
           const [x0, x1] = [g.at - g.wide / 2, g.at + g.wide / 2];
           if (!g.garage) continue;
@@ -836,7 +876,7 @@ export function deck(name: string) {
       paint("#5f8f94", 0.6),
     );
   }
-  const out = m.build();
+  const out = dress(m.build());
   // Names of the shops, on the wall over their arches.
   const signs = plan.shops.flatMap(([x, z, text]) => {
     let best = { off: 99, at: null as [number, number, number, number] | null };

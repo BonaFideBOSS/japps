@@ -40,12 +40,20 @@ const NAMES: [string, string, string][] = [
   ["CHILDREN'S WEAR", "#f0d9e2", "#8c2560"],
   ["سوق الذهب   Gold Souq", "#4a2a18", "#f2c637"],
   ["Grand Souq - Bur Dubai", "#4a2f20", "#e6bd57"],
+  // Letters straight on the plaster, as in the hall in Deira.
+  ["GENERAL TRADING", "#c4a176", "#5a4836"],
+  ["HERBS  أعشاب", "#c4a176", "#5a4836"],
+  ["زعفران  SAFFRON", "#c4a176", "#5a4836"],
+  ["TRADING CO.", "#c4a176", "#5a4836"],
+  ["مخزن  STORE", "#c4a176", "#7a3a2c"],
 ];
 /** First line and number of lines in the list above. */
 export const TRADES = {
   gold: [0, 8],
   cloth: [8, 5],
   spice: [13, 5],
+  mixed: [8, 10],
+  plain: [32, 5],
   bargains: [18, 9],
   dresses: [27, 3],
 } as const;

@@ -18,7 +18,8 @@
       "look": "fins",
       "wall": "#f1efea",
       "trim": "#f2f0ea",
-      "source": "gulfnews.com, Santiago Calatrava: falcon in flight, 28 opening wings; photo memory of the building"
+      "source": "modelled in landmarks/sky-expo.ts",
+      "remove": true
     },
     {
       "id": "62a3c0d4",
@@ -41,7 +42,15 @@
       "id": "e0401837",
       "name": "Rove Expo City",
       "sign": "ROVE",
-      "source": "mapped name; chain sign"
+      "source": "videos S02_00-04-30 to 00-04-44, S06_00-08-58 to 00-09-13 and S06_00-22-35: sand coloured blocks with a grid of deep square windows under a slatted roof",
+      "floors": 11,
+      "height": 47,
+      "style": "commercial",
+      "look": "fins",
+      "wall": "#e0d2b6",
+      "trim": "#c9c4b8",
+      "glass": "black",
+      "crown": "flat"
     },
     {
       "id": "f616c4b0",

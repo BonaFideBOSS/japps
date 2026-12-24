@@ -468,9 +468,9 @@ export function marasiBank() {
   const at = outlines(MARASI);
   const m = new Model(800);
 
-  // Pullman Dubai Downtown: two wings of blue glass between white pylons.
+  // Pullman Dubai Downtown: two wings of green glass between white pylons.
   const pull = at("pullman", 1);
-  const blue = look("#7f9cb5", "#1f4f7f", 1.8, 3.6, 0.07, 0.05, 0.06);
+  const green = look("#7fa59e", "#1d6a60", 1.8, 3.6, 0.07, 0.05, 0.06);
   base(m, at("pullman"), {
     top: 17,
     shops: 6,
@@ -487,7 +487,7 @@ export function marasiBank() {
       {
         look:
           f.long > 24
-            ? blue
+            ? green
             : look("#d7d8d6", "#40566a", 2.6, 3.6, 0.34, 0.6, 0.3),
       },
     ],

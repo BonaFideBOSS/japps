@@ -4,6 +4,8 @@ import type { Point } from "./kit";
 import { type Finish, GLASS, METAL, SHOP, STONE, WINDOWS } from "./skin";
 import { chamfer, circle, grow, oblong, rect, Solid } from "./solid";
 
+export { theTower } from "./sky-the-tower";
+
 const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 function finish(solid: Solid, skin: THREE.Material, angle = 0) {
@@ -341,77 +343,6 @@ export function gevora(ring: Point[], skin: THREE.Material) {
     0.08,
   );
   return finish(solid, skin);
-}
-
-/** The Tower, 243 m: green glass stepping back three times to a pyramid. */
-export function theTower(ring: Point[], skin: THREE.Material) {
-  const solid = new Solid();
-  const { w, d, angle } = oblong(ring);
-  const glass: Finish = {
-    kind: GLASS,
-    a: "#3f7a76",
-    b: "#cfd3cd",
-    w: 1.5,
-    h: 3.8,
-    fw: 0.08,
-    fh: 0.24,
-  };
-  const frame: Finish = { kind: STONE, a: "#d9d8d0", w: 1.6, h: 3.8 };
-  let from = 0;
-  for (const [k, top] of [
-    [1, 172],
-    [0.84, 192],
-    [0.66, 208],
-  ]) {
-    shaft(solid, w * k, d * k, from, top, glass, frame, 3.4 * k);
-    // A gable of glass over every side of each step.
-    for (let i = 0; i < 4; i++) {
-      const t = (i * Math.PI) / 2;
-      const [l, o] =
-        i % 2 ? [d * k * 0.3, (w * k) / 2] : [w * k * 0.3, (d * k) / 2];
-      const at = (u: number, y: number) =>
-        v3(
-          u * Math.cos(t) + (o + 0.1) * Math.sin(t),
-          y,
-          -u * Math.sin(t) + (o + 0.1) * Math.cos(t),
-        );
-      solid.finish(glass).figure(
-        [
-          [-l, top],
-          [l, top],
-          [0, top + 9 * k],
-        ],
-        [],
-        at,
-      );
-      const back = (u: number, y: number) =>
-        at(-u, y).multiply(v3(0.97, 1, 0.97));
-      solid.finish(frame).figure(
-        [
-          [-l, top],
-          [l, top],
-          [0, top + 9 * k],
-        ],
-        [],
-        back,
-      );
-    }
-    from = top;
-  }
-  solid.finish({
-    kind: GLASS,
-    a: "#3f7a76",
-    b: "#dfe2dd",
-    w: 1.5,
-    h: 2,
-    fw: 0.1,
-    fh: 0.1,
-  });
-  pyramid(solid, w * 0.6, d * 0.6, 208, 231, 0.05);
-  solid
-    .finish({ kind: METAL, a: "#e6e8e6" })
-    .beam(v3(0, 229, 0), v3(0, 243, 0), 0.6, 8, 0.1);
-  return finish(solid, skin, angle);
 }
 
 /** 21st Century Tower, 269 m: white frame with one curved flank of blue glass. */

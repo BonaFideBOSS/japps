@@ -3,13 +3,16 @@
 // of the finishes in coat.ts, so one material does for the whole promenade.
 import * as THREE from "three";
 import { patch, recipes } from "../shaders";
+import { blueSurfaces, evening } from "./blue-skin";
 import { coat, type Finish } from "./coat";
+import { oldSurfaces } from "./old-skin";
 
 const KIND = { deck: 100, wall: 101, rail: 102, boards: 103, ribs: 104 };
 const LED = 105;
 const FLAGS = 106;
 const TILES = 107;
 const [LEAVES, MURAL, WRAP, POOL] = [108, 109, 110, 111];
+const LINES = 112;
 
 const rgb = (hex: string) => {
   const v = Number.parseInt(hex.slice(1), 16);
@@ -29,7 +32,7 @@ const make = (
 
 /** Bands of paving, read off by the distance from the water. */
 export const deck = (style: 0 | 1 | 2 = 0) =>
-  make(KIND.deck, "#a59b8d", "#a07a6e", 0, [style, 0, 0, 0]);
+  make(KIND.deck, "#ad9d80", "#a07468", 0, [style, 0, 0, 0]);
 /** Panels of dark pebbles with a pale wave and a ring, below a smooth cope. */
 export const wall = make(KIND.wall, "#b9b1a0", "#5a5148");
 /** Brushed steel; `violet` is how strongly the light at the handrail hits it. */
@@ -59,6 +62,9 @@ export const mural = make(MURAL, "#b9ab94", "#6f6250");
 export const mown = make(116, "#5f7d36", "#7f9443");
 /** String lights wound round a trunk; nothing by day. */
 export const wrapped = make(WRAP, "#ffc06a", "#ffc06a", 1);
+/** Level lines of light, one every `every` metres (2.5 at most) or `floors` times that; nothing by day. */
+export const nightLines = (hex: string, every: number, floors = 1, glow = 1) =>
+  make(LINES, hex, hex, glow, [Math.round(every * 100), floors, 0, 0]);
 /** Shallow water over a floor of this colour, lit from below at night. */
 export const pool = (hex: string, light = "#58d8c0") =>
   make(POOL, hex, light, 0.5);
@@ -178,10 +184,18 @@ if (kind_ > 99.5) {
     base *= 1. + (mix(hash12(floor(q)), .5, flat_) - .5) * .2;
     base = mix(base, tint, joint * .8) * (.84 + .2 * g0.r + .1 * g1.g) * (.92 + .16 * fine);
     gGlow += base * WARM * vTint.a * uNight * (.5 + .6 * g0.g);
+  } else if (kind_ > 122.5) {${blueSurfaces}
+  } else if (kind_ > 119.5 && kind_ < 122.5) {${oldSurfaces}
   } else if (kind_ > 115.5) {
     vec2 p = vWorldP.xz; float blades = mix(.5, noise4(p * 31.).g * .6 + g2.r * .4, smoothstep(.06, .01, px));
     base = mix(base, tint, clamp(g1.r * .6 + noise4(p * .31).g * .7 - .15, 0., 1.)) * (.42 + .85 * blades) * (.85 + .25 * g0.r);
     gRough = 1.; gGlow += base * uNight * WARM * .1;
+  } else if (kind_ > 111.5) {
+    if (uNight < .05) discard;
+    float size = vGrid.x * 2.55 * floor(vGrid.y * 255. + .5), w = fw.y / size;
+    float on = mix(stripe(vAt.y / size, .09, w), .1, smoothstep(.5, 1.5, w));
+    if (on < .03) discard;
+    base = tint; gGlow += tint * uNight * vTint.a * on * (2.2 + .8 * g0.r);
   } else if (kind_ > 110.5) {
     vec2 p = vWorldP.xz; float t = uTime;
     vec2 n = (noise4(p * 1.3 + vec2(t * .5, -t * .4)).rg + noise4(p * 3.1 - vec2(t * .7, t * .3)).gb - 1.) * .09;
@@ -260,7 +274,7 @@ vWorldP = (modelMatrix * instanceMatrix * vec4(transformed, 1.)).xyz;
       // level is lit from above all the same.
       normal: `${edits.normal ?? ""}
 if (vNormalW.y > .9 && cameraPosition.y > vWorldP.y) normal = normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz);`,
-      color: `${mine}\n${edits.color}\n}`,
+      color: `${mine}\n${edits.color}\n${evening}\n}`,
     },
   );
   return shared;

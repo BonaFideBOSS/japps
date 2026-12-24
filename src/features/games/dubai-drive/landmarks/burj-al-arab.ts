@@ -7,10 +7,12 @@ import {
   metal,
   oval,
   paint,
+  rect,
   spray,
   turned,
   type Vec,
 } from "./coat";
+import type { Point } from "./kit";
 
 /**
  * Burj Al Arab, 321 m. Two wings open in a V towards Jumeirah Beach, where the
@@ -223,33 +225,47 @@ export function burjAlArab() {
     );
   }
 
-  // Core and mast on the seaward corner.
+  // The mast on the seaward corner: two broad white blades with the glazed lift
+  // shaft between them, joined above the restaurant and drawn out to a needle.
   const [mx, mz] = mast;
-  m.at(mx - axis[0] * 1.5, 0, mz - axis[1] * 1.5, 0, () => {
-    m.tower(
-      [0, 190, 262].map((y, i) => ({
-        y,
-        p: oval([4.6, 4.6, 3][i], undefined, 16),
-      })),
-      white,
+  const turn = Math.atan2(axis[0], axis[1]);
+  m.at(mx - axis[0] * 1.5, 0, mz - axis[1] * 1.5, turn, () => {
+    for (const s of [-1, 1])
+      m.tower(
+        (
+          [
+            [0, 6.2, 5.2, 8],
+            [190, 6.2, 5.2, 8],
+            [236, 4.2, 4.4, 6.4],
+            [268, 1.8, 3.6, 4.6],
+            [296, 0.7, 1.5, 2.6],
+          ] as const
+        ).map(([y, x, w, d]) => ({
+          y,
+          p: rect(w, d).map(([u, v]): Point => [u + s * x, v]),
+        })),
+        white,
+        white,
+      );
+    m.solid(
+      rect(8.2, 6),
+      0,
+      205,
+      facade("#dfe4e6", "#1c3442", {
+        pane: 4.1,
+        storey: 7,
+        band: 0.08,
+        pier: 0.06,
+        depth: 0.2,
+      }),
       white,
     );
     m.bar(
       [
-        [0, 262, 0],
-        [0, 296, 0],
-      ],
-      2.6,
-      steel,
-      10,
-      1.7,
-    );
-    m.bar(
-      [
-        [0, 296, 0],
+        [0, 290, 0],
         [0, 321, 0],
       ],
-      1,
+      1.3,
       steel,
       8,
       0.25,
@@ -258,10 +274,9 @@ export function burjAlArab() {
     m.box([0, 320, 0], [0.9, 0.9, 0.9], lamp("#ff3b2a", 1));
   });
 
-  // Al Muntaha: a boat-shaped pod reaching 27 m to each side of the mast.
-  const turn = Math.atan2(axis[0], axis[1]);
-  m.at(mx + axis[0] * 15, 196, mz + axis[1] * 15, turn, () => {
-    const hull = (s: number) => oval(30.5 * s, 9.5 * s, 36, 0, 2.6);
+  // Al Muntaha: a flat white tray reaching 27 m to each side of the mast.
+  m.at(mx + axis[0] * 5, 196, mz + axis[1] * 5, turn, () => {
+    const hull = (s: number) => oval(28.5 * s, 8.4 * s, 28, 0, 7);
     m.tower(
       [
         { y: 0, p: hull(0.62) },
@@ -290,11 +305,13 @@ export function burjAlArab() {
       [
         { y: 7, p: hull(1.02) },
         { y: 8.4, p: hull(1.02) },
-        { y: 9.6, p: hull(0.8) },
       ],
       white,
-      white,
+      paint("#e9f1f2", 0.2),
     );
+    for (const x of [-20, -13, 13, 20])
+      for (const z of [-3.4, 3.4])
+        m.box([x, 8.4, z], [2.2, 0.35, 1.1], paint("#5b666b"));
   });
 
   // Helipad: a 24 m disc on struts beyond the top of the sail.
@@ -307,7 +324,7 @@ export function burjAlArab() {
         { y: 0, p: deck },
       ],
       white,
-      paint("#4f8060", 0.35),
+      paint("#2f5a45", 0.3),
     );
     m.plate({ y: -1.6, p: oval(9, undefined, 40) }, white);
     // Safety net and landing marks.

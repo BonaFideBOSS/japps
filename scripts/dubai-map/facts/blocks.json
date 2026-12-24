@@ -3554,14 +3554,14 @@
     {
       "id": "fc0d8b0d",
       "name": "Dubai Jewel Tower",
-      "look": "curtain",
-      "wall": "#dba590",
+      "look": "ribbon",
+      "wall": "#c07a66",
       "trim": "#b08c7c",
-      "glass": "blue",
-      "crown": "stepped",
+      "glass": "black",
+      "crown": "slope",
       "floors": 43,
       "height": 190,
-      "source": "photograph and data on propsearch.ae/dubai/dubai-jewel-tower; colours by eye"
+      "source": "dubai360.com panoramas above Al Sufouh Road (owner's pictures 59 and 60)"
     },
     {
       "id": "066ca918",
@@ -3608,12 +3608,12 @@
       "id": "46b621c1",
       "name": "Two Seasons Hotel Apartments",
       "look": "punched",
-      "wall": "#dba590",
+      "wall": "#a66d50",
       "trim": "#b5674a",
-      "glass": "black",
+      "glass": "bronze",
       "floors": 40,
       "height": 152,
-      "source": "photograph and data on propsearch.ae/dubai/two-seasons-hotel-apartments; colours by eye"
+      "source": "dubai360.com panoramas above Al Sufouh Road (owner's pictures 59 and 60)"
     },
     {
       "id": "9f55c84f",

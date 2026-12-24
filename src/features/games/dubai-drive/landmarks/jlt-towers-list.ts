@@ -88,15 +88,9 @@ export const jltTowers = [
   stand(PLOTS.fortuneExecutive, fortuneExecutive),
   stand(PLOTS.lakeshore, lakeshoreTower),
   stand(PLOTS.liwa, liwaHeights),
-  stand(PLOTS.jbc2, (ring) =>
-    businessCentre(ring, 41, "#3f5a78", "#2a5284", "JBC 2"),
-  ),
-  stand(PLOTS.jbc3, (ring) =>
-    businessCentre(ring, 251, "#22272c", "#1b2026", "JBC 3"),
-  ),
-  stand(PLOTS.jbc5, (ring) =>
-    businessCentre(ring, 40, "#5d6972", "#56707f", "JBC 5"),
-  ),
+  stand(PLOTS.jbc2, (ring) => businessCentre(ring, 221, "#3f5a78", "#2a5284")),
+  stand(PLOTS.jbc3, (ring) => businessCentre(ring, 71, "#28303f", "#1c2a48")),
+  stand(PLOTS.jbc5, (ring) => businessCentre(ring, 220, "#5d6972", "#56707f")),
   stand(PLOTS.mag214, mag214),
   stand(PLOTS.bay1, jumeirahBay1),
   stand(PLOTS.bay3, jumeirahBay3),

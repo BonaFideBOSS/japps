@@ -489,9 +489,11 @@ export function businessCentre(
   heading: number,
   wall: string,
   glass: string,
-  word: string,
 ) {
   const { turn } = facing(ring, heading);
+  // The mapped outline ends with the glass lobby at the back, 15.4 m behind.
+  const back = 7;
+  const shift: Point = [Math.sin(turn) * back, Math.cos(turn) * back];
   const m = new Model(700);
   const skin = facade(wall, glass, {
     pane: 1.5,
@@ -511,7 +513,7 @@ export function businessCentre(
   const pale = paint("#c9cac8", 0.25);
   const low = 25.2;
   const top = 143;
-  m.at(0, 0, 0, turn, () => {
+  m.at(shift[0], 0, shift[1], turn, () => {
     m.solid(
       rect(24.6, 27).map(([x, z]): Point => [x, z - 9]),
       DEEP,
@@ -519,11 +521,11 @@ export function businessCentre(
       night,
       ROOF,
     );
-    const slab = rect(36, 11).map(([x, z]): Point => [x, z + 9.9]);
+    const slab = rect(31, 11).map(([x, z]): Point => [x, z + 9.9]);
     m.solid(slab, low, top, skin, ROOF);
     m.plate({ y: low - 0.02, p: slab }, frame);
     m.solid(
-      rect(30, 9).map(([x, z]): Point => [x, z + 9.4]),
+      rect(27, 9).map(([x, z]): Point => [x, z + 9.4]),
       DEEP,
       low,
       paint("#4a4d4f"),
@@ -534,34 +536,35 @@ export function businessCentre(
     // White parking floors between posts under the slab.
     side(m, 0, 15.4, () => {
       for (const y of every(4.6, low - 1, 4.1))
-        slat(f, [-18, 18], [y - 0.5, y + 1.1], [-2, -0.1]);
-      for (const x of every(-17.4, 17.6, 5.8))
+        slat(f, [-15.5, 15.5], [y - 0.5, y + 1.1], [-2, -0.1]);
+      for (const x of every(-14.9, 15.1, 5.96))
         slat(f, [x - 0.5, x + 0.5], [DEEP, low], [-1.6, 0]);
       f.into(m, pale);
       // The open visor stands a little in front of the glass.
-      slat(g, [-18.6, 18.6], [147.2, 149], [-1.2, 1.8]);
-      slat(g, [-18.6, 18.6], [147.2, 149], [-11.4, -10]);
+      slat(g, [-16.1, 16.1], [147.2, 149], [-1.2, 1.8]);
+      slat(g, [-16.1, 16.1], [147.2, 149], [-11.4, -10]);
       for (const e of [1, -1])
         slat(
           g,
-          [Math.min(e * 17.4, e * 18.6), Math.max(e * 17.4, e * 18.6)],
+          [Math.min(e * 14.9, e * 16.1), Math.max(e * 14.9, e * 16.1)],
           [147.2, 149],
           [-11, 1.8],
         );
-      for (const x of every(-18, 18.2, 4))
+      for (const x of every(-15, 15.2, 4.2))
         slat(g, [x - 0.35, x + 0.35], [top, 147.2], [-0.6, 0.6]);
-      for (const x of every(-14, 14.2, 4))
+      for (const x of every(-12.6, 12.8, 4.2))
         slat(g, [x - 0.3, x + 0.3], [147.4, 148.4], [-10, 0]);
       g.into(m, frame);
     });
     for (const s of [1, -1])
       side(m, (s * Math.PI) / 2, 12.3, () => {
-        // Shafts of glass in front of the balconies, each lower than the last.
+        // Shafts of glass in front of the balconies, the lowest next to
+        // the slab.
         const at = (z: number) => -s * z;
         [
-          [-2, 3.8, 141],
+          [-2, 3.8, 131],
           [-9, -4.4, 137.5],
-          [-15.6, -11.4, 134],
+          [-15.6, -11.4, 141],
         ].forEach(([z0, z1, y]) => {
           const [p, q] = s > 0 ? [at(z1), at(z0)] : [at(z0), at(z1)];
           slat(f, [p, q], [low - 8, y], [-1, 2.2]);
@@ -571,25 +574,49 @@ export function businessCentre(
         stack(g, boxy(p, q, 1.5), every(low, 134, 3.6), 0.25, 0.6);
         g.into(m, frame, paint("#17191c"));
         const belt: Point = [
-          Math.min(at(-22.4), at(4)),
-          Math.max(at(-22.4), at(4)),
+          Math.min(at(-22.4), at(-6)),
+          Math.max(at(-22.4), at(-6)),
         ];
         slat(f, belt, [79.6, 82], [-1, 0.3]);
         f.into(m, louvres("#b9b2a2", 1.4, 0.45));
       });
+    // The end with the entrance: mirror glass between balconies at both edges
+    // over a lit lobby that stands out on three sides.
     side(m, Math.PI, 22.5, () => {
-      stack(g, boxy(-12.3, 12.3, 1.3), every(low, 134, 3.6), 0.25, 0.6);
+      pane(m, -9, 9, low, 137, 1.1, skin);
+      for (const e of [1, -1])
+        slat(
+          f,
+          [Math.min(e * 8.8, e * 9), Math.max(e * 8.8, e * 9)],
+          [low, 137],
+          [0, 1.1],
+        );
+      f.into(m, frame);
+      for (const e of [1, -1])
+        stack(
+          g,
+          boxy(Math.min(e * 9, e * 12.3), Math.max(e * 9, e * 12.3), 1.3),
+          every(low, 134, 3.6),
+          0.25,
+          0.6,
+        );
       g.into(m, frame, paint("#17191c"));
     });
+    m.solid(
+      rect(33, 11).map(([x, z]): Point => [x, z - 17]),
+      DEEP,
+      low,
+      facade(wall, "#6d8f92", {
+        pane: 1.5,
+        storey: 3.6,
+        band: 0.05,
+        pier: 0.05,
+        depth: 0.1,
+      }),
+      ROOF,
+    );
   });
-  const [n, e] = [Math.sin(turn), Math.cos(turn)];
-  return finish(
-    m,
-    0,
-    name(word, 7, "#e9ecec", [
-      [[n * 15.7 - e * 12, 137, e * 15.7 + n * 12], turn],
-    ]),
-  );
+  return finish(m, 0);
 }
 
 /** MAG 214, 155 m: bowed glass under a white sign band. */
@@ -788,11 +815,12 @@ export function jumeirahBay3(ring: Point[]) {
       return [8.2 + Math.cos(t) * 12.2, top + 9.2, Math.sin(t) * 12.2 - 6];
     });
     m.bar(rim, 0.25, white, 4);
-    pane(m, -22.4, 6, storey * 27, storey * 28, -14.6, paint("#93a0a6"));
-    // Tall openings cut into the shaded side of the slab.
-    side(m, 0, 12.45, () => {
+    // South side, towards Jumeirah Bay X2: a pale belt, and tall openings cut
+    // into the wall next to the drum.
+    side(m, Math.PI, 14.5, () => {
+      pane(m, -3.6, 22.4, storey * 27, storey * 28, 0.08, paint("#93a0a6"));
       for (const y of [storey * 8, storey * 19, storey * 30])
-        pane(m, 6, 11.4, y, y + storey * 5, 0.05, paint("#1c2a31"));
+        pane(m, -3, 2.6, y, y + storey * 5, 0.05, paint("#1c2a31"));
     });
   });
   return finish(m, 0);

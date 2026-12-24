@@ -1,6 +1,7 @@
 // The Walk and The Beach: bands of dark setts, black lanterns, kiosks and
 // flags along the street; running track, lamps, huts and umbrellas by the sea.
 import * as THREE from "three";
+import { diamonds, planks, shop, washed } from "./blue-skin";
 import {
   type Finish,
   fabric,
@@ -14,20 +15,11 @@ import {
   stone,
   turned,
   type Vec,
-  weave,
 } from "./coat";
-import {
-  along,
-  around,
-  heading,
-  outward,
-  PLAN,
-  parasol,
-  square,
-} from "./jbr-kit";
+import { along, around, outward, PLAN, parasol, square } from "./jbr-kit";
 import { PLAZA, PROMENADE, SAND, TRACK, WALK } from "./jbr-walk-data";
-import { panel } from "./jlt-kit";
 import type { Point } from "./kit";
+import { clipped, dress, ribs } from "./marina-walk-skin";
 
 const place = ([x, z]: Point): Point => [x + PLAN[0], z + PLAN[1]];
 
@@ -203,11 +195,52 @@ function street(group: string) {
     strip(
       m,
       line,
-      -half - 7.2,
+      -half - 11,
       -half - 1.35,
-      0.17,
-      paved("#8d8477", 0.6, 0.3, 0.35),
+      0.145,
+      planks("#a4907c", "#626266", 0.6, 0.3, { turn: k * 0.2, glow: 0.6 }),
     );
+    // Beds in clay and stone before the terraces, some with a shrub.
+    spots(line, 5.4, 3).forEach(({ at, dir }, i) => {
+      if ((i * 7 + k * 3) % 11 > 5) return;
+      const [x, z] = out(at, dir, -half - 6.9);
+      m.at(x, 0.15, z, Math.atan2(-dir[1], dir[0]), () => {
+        const pot = [
+          paint("#a4624a", 0.35),
+          paint("#d2cabb", 0.4),
+          paint("#33353a", 0.3),
+        ][(i >> 2) % 3];
+        m.box([0, 0, 0], [2.3, 0.72, 0.7], pot);
+        m.box([0, 0.7, 0], [2.1, 0.5, 0.62], clipped("#5d8a3c", "#d9c24f"));
+      });
+    });
+    // Dark square posts with a flat head, bulbs on a wire between them.
+    const poles = spots(line, 26, 13).map(({ at, dir }) => ({
+      at: out(at, dir, -half - 2),
+      dir,
+    }));
+    if (!old)
+      poles.forEach(({ at: [x, z], dir }, i) => {
+        m.at(x, 0, z, Math.atan2(-dir[1], dir[0]), () => {
+          m.box([0, 0, 0], [0.16, 7.6, 0.16], black);
+          m.box([0, 7.5, 0.55], [0.14, 0.1, 1.2], black);
+          m.box([0, 7.44, 1], [0.34, 0.07, 0.5], lamp("#fff1dc", 1));
+        });
+        const next = poles[i + 1]?.at;
+        if (!next) return;
+        for (let q = 1; q < 14; q++) {
+          const t = q / 14;
+          m.box(
+            [
+              x + (next[0] - x) * t,
+              6.6 - 4 * t * (1 - t),
+              z + (next[1] - z) * t,
+            ],
+            [0.09, 0.12, 0.09],
+            lamp("#ffd08a", 1),
+          );
+        }
+      });
     if (old) return;
     // Kiosks of timber slats between the two roundabouts.
     spots(line, 31, 16).forEach(({ at, dir }, i) => {
@@ -234,7 +267,7 @@ function street(group: string) {
     });
   });
   m.fine = false;
-  return { at: [ox, oz] as Point, group: m.build() };
+  return { at: [ox, oz] as Point, group: dress(m.build()) };
 }
 
 // ----- The Beach -----
@@ -358,18 +391,97 @@ function lifeguard(m: Model, [x, z]: Point, turn: number) {
   });
 }
 
+/** Stalls, signs and seats along the promenade, and the arch at the beach bar. */
+function stalls(m: Model, at: (p: Point) => Point) {
+  const track = TRACK.map(at);
+  const colors = [
+    "#c02a7a",
+    "#1f5f4c",
+    "#8a5a34",
+    "#e9e4d8",
+    "#7a2430",
+    "#efe9dc",
+    "#2c2e33",
+    "#2f8f9a",
+  ];
+  m.fine = true;
+  spots(track, 34, 14).forEach(({ at: [x, z], dir }, i) => {
+    const turn = Math.atan2(-dir[1], dir[0]);
+    const c = colors[i % colors.length];
+    m.at(x - dir[1] * 3.6, 0.1, z + dir[0] * 3.6, turn, () => {
+      m.box(
+        [0, 0, 0],
+        [3, 1.05, 2.2],
+        i % 3 ? ribs("#8a6242", 0.12, "#3a2718") : paint(c, 0.6),
+      );
+      m.box(
+        [0, 1.05, 0],
+        [2.7, 1.35, 1.9],
+        shop("#2b2724", "#fff0d0", 1.35, 1.35, i),
+      );
+      m.box([0, 2.4, 0], [3.3, 0.42, 2.5], paint(c, 0.7));
+    });
+    // Next to it a dark block to sit on, a bin and a lit board.
+    m.at(
+      x - dir[1] * 4.4 + dir[0] * 9,
+      0.1,
+      z + dir[0] * 4.4 + dir[1] * 9,
+      turn,
+      () => {
+        m.box([0, 0, 0], [2.2, 0.48, 0.7], stone("#77736d", 0.3));
+        m.box([2.4, 0, 0], [0.6, 0.95, 0.45], paint("#4a4b4d", 0.2));
+        m.box([-7, 0, 0.5], [1.05, 2.7, 0.32], paint("#1f3a5c", 0.4));
+        m.box(
+          [-7, 0.8, 0.68],
+          [0.85, 1.7, 0.03],
+          lamp(i % 2 ? "#cfe3f0" : "#e8ddc8", 0.6),
+        );
+      },
+    );
+  });
+  // White twisted arch before palms in violet light.
+  const [ax, az] = at([-917, 214]);
+  const shell = washed("#f0efeb", "#b58cff", 1.2, {
+    at: 0,
+    foot: true,
+    fall: 7,
+    w: 9,
+    h: 9,
+  });
+  m.at(ax, 0, az, 0.8, () => {
+    m.sheet(
+      16,
+      6,
+      (u, v): Vec => {
+        const t = u * Math.PI;
+        const thick = 0.5 + 0.55 * Math.abs(Math.cos(t * 1.5));
+        const a = v * Math.PI * 2 + t * 1.3;
+        const r = 2.7 + Math.cos(a) * thick;
+        return [
+          -Math.cos(t) * r * 1.35,
+          Math.sin(t) * r * 1.25,
+          Math.sin(a) * thick * 0.8,
+        ];
+      },
+      shell,
+    );
+    for (const e of [-3.7, 3.7]) m.box([e, 0, 0], [1.8, 1.1, 1.6], shell, 0.3);
+  });
+  m.fine = false;
+}
+
 function beach() {
   const m = new Model(620);
   const at = (p: Point): Point => [p[0] - BEACH[0], p[1] - BEACH[1]];
   const track = TRACK.map(at);
   const prom = PROMENADE.map(at);
   // Plum-red running track with a pale edge on both sides.
-  strip(m, track, -1.6, 1.6, 0.22, paint("#a24a45", 0.25));
+  strip(m, track, -1.6, 1.6, 0.315, paint("#8c5058", 0.45));
   for (const s of [-1, 1])
-    strip(m, track, s < 0 ? -1.95 : 1.6, s < 0 ? -1.6 : 1.95, 0.2, granite);
+    strip(m, track, s < 0 ? -1.95 : 1.6, s < 0 ? -1.6 : 1.95, 0.295, granite);
   // Pale paving on the side of the sea, then sand down to the beach.
-  strip(m, track, -6.6, -1.95, 0.14, paved("#96928a", 0.9, 0.45, 0.35));
-  strip(m, track, -7.1, -6.6, 0.18, granite);
+  strip(m, track, -6.6, -1.95, 0.245, paved("#85837f", 0.9, 0.45, 0.45));
+  strip(m, track, -7.1, -6.6, 0.275, granite);
   const sand = new THREE.BufferGeometry();
   sand.setAttribute(
     "position",
@@ -378,22 +490,25 @@ function beach() {
   sand.setIndex(SAND.faces);
   sand.computeVertexNormals();
   m.add(sand, paint("#cdb88c", 0.12));
-  // Slabs between the blocks of the mall, below the kerbs of the map.
+  // Slabs between the blocks of the mall; they cover the footways of the map.
   const plaza = new THREE.BufferGeometry();
   plaza.setAttribute(
     "position",
     new THREE.Float32BufferAttribute(
       PLAZA.spots.flatMap((x, i) =>
-        i % 2 ? [] : [x, 0.035, PLAZA.spots[i + 1]],
+        i % 2 ? [] : [x, 0.23, PLAZA.spots[i + 1]],
       ),
       3,
     ),
   );
   plaza.setIndex(PLAZA.faces);
   plaza.computeVertexNormals();
-  m.add(plaza, paved("#827e77", 0.9, 0.3, 0.35));
+  m.add(
+    plaza,
+    planks("#807f80", "#616268", 1.2, 0.3, { turn: 0.72, glow: 0.5 }),
+  );
   // Promenade of small grey cubes with waves of darker ones.
-  strip(m, prom, -3, 3, 0.16, paved("#8b8983", 0.1, 0.1, 0.35));
+  strip(m, prom, -3, 3, 0.262, paved("#7b7c80", 0.1, 0.1, 0.5));
   m.fine = true;
   spots(prom, 9, 5).forEach(({ at: [x, z], dir }, i) => {
     const s = i % 2 ? 1 : -1;
@@ -401,7 +516,7 @@ function beach() {
       ([u, v]): Point => [x + u - dir[1] * s, z + v + dir[0] * s],
     );
     m.plate(
-      { y: 0.185, p: wave },
+      { y: 0.28, p: wave },
       paved(i % 3 ? "#6b6a68" : "#d2cfc6", 0.1, 0.1, 0.3),
     );
   });
@@ -452,52 +567,39 @@ function beach() {
     [-584, -23.4],
     [-613.1, -48.7],
   ]);
+  m.solid(cinema, -0.5, 4.8, ribs("#b9b4a4", 0.5, "#6a675e"), paint("#4b4a47"));
   m.solid(
     cinema,
-    -0.5,
-    4.6,
-    facade("#2c2a28", "#7b7058", {
-      pane: 3.2,
-      storey: 4.6,
-      band: 0.06,
-      pier: 0.08,
-      depth: 0.4,
-    }),
-    paint("#4b4a47"),
-  );
-  m.solid(
-    cinema,
-    4.6,
-    16,
-    weave("#c08a3a", "#6b4a1e", 0.9, 0.9),
+    4.8,
+    15.4,
+    diamonds("#b9a987", "#9c8b69", 0.9, 0.35),
     paint("#6f6a62"),
   );
+  // Glass at the ground on the square, screens round both corners above.
+  const lit = (a: Point, b: Point, hue: string, second: string, glass = true) =>
+    along(m, at(a), at(b), (l) => {
+      if (glass)
+        m.sheet(
+          1,
+          1,
+          (u, v): Vec => [0.5 + (l - 1) * u, 0.1 + 4.3 * v, 0.1],
+          shop("#191a1c", "#d8f0c8", 2.4, 4.3, 7),
+          [Math.round((l - 1) / 2.4) * 2.4, 4.3],
+        );
+      m.box([l / 2, 4.6, 0.25], [l + 0.4, 10.6, 0.6], black);
+      m.box([l / 2, 5.6, 0.5], [l - 0.8, 8.8, 0.2], lamp(hue, 0.7));
+      m.box([l * 0.36, 7, 0.56], [l * 0.42, 5, 0.12], lamp(second, 0.7));
+      m.box([l * 0.8, 6.6, 0.56], [l * 0.18, 2, 0.12], lamp("#f4f1ea", 0.8));
+    });
+  lit([-649.7, -18.5], [-597.8, -9.3], "#1c1a3c", "#c23aa8");
+  lit([-597.8, -9.3], [-584, -23.4], "#4a1530", "#ff9a4a");
+  lit([-684.7, -47.7], [-666.1, -31.7], "#24386e", "#9fc4ff", false);
   cinema.forEach((a, i) => {
     along(m, a, cinema[(i + 1) % cinema.length], (l) => {
-      m.box([l / 2, 15.9, 0], [l + 0.4, 0.5, 0.4], black);
-      m.box([l / 2, 4.5, 0], [l + 0.4, 0.4, 0.5], black);
-      for (const x of [0, l]) m.box([x, 4.6, 0], [0.4, 11.4, 0.4], black);
+      m.box([l / 2, 15.3, 0], [l + 0.4, 0.5, 0.4], black);
     });
   });
-  // Screen towards the beach.
-  const [p, q]: Point[] = [at([-684.7, -47.7]), at([-641.9, -95.6])];
-  m.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, heading(q, p), () => {
-    for (const s of [0.5, -0.5]) {
-      panel(m, -7.5, 7.5, 6, 14.4, s, lamp("#2f63c9", 0.75));
-      panel(m, -6.6, 0.4, 9, 13.4, s * 1.1, lamp("#e8f0ff", 0.6));
-    }
-  });
-  // Light columns on the square in front.
-  for (let i = 0; i < 5; i++) {
-    const [x, z] = at([-590 - i * 7.5, 4 - i * 6.4]);
-    m.box([x, 0, z], [1.1, 6, 0.7], paint("#1d1e21"), 0.75);
-    m.box(
-      [x, 0.6, z],
-      [1.14, 5, 0.5],
-      lamp(["#59b7ff", "#ff5a4a", "#7dd0ff", "#ff6fa0", "#8fd2ff"][i], 0.8),
-      0.75,
-    );
-  }
+  stalls(m, at);
   barrel(m, at([-894.6, 122.1]), at([-871, 113.1 - 17]), 11);
   barrel(m, at([-884.6, 129.3]), at([-861, 103]), 9);
   // The Flying Cup: a round cabin on a column over a terrace.
@@ -678,8 +780,7 @@ function beach() {
       leaf("#5f7d3b"),
     );
   }
-  const group = m.build();
-
+  const group = dress(m.build());
   return group;
 }
 

@@ -3,8 +3,8 @@ import type { Point } from "./kit";
 import { type Finish, GLASS, GOLD, LAMP, METAL, STONE } from "./skin";
 import { Solid } from "./solid";
 
-const LACE: Finish = { kind: GOLD, a: "#d6a03c", w: 4.7, h: 2.35 };
-const TRIM: Finish = { kind: METAL, a: "#d2a04a", w: 2.35, h: 2.35 };
+const LACE: Finish = { kind: GOLD, a: "#c4a05c", w: 4.7, h: 2.35 };
+const TRIM: Finish = { kind: METAL, a: "#c8a663", w: 2.35, h: 2.35 };
 const PANE: Finish = {
   kind: GLASS,
   a: "#3f5a66",

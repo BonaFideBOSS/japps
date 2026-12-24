@@ -1,6 +1,7 @@
 // Places along the promenade: the square with the round fountain, the seating
 // steps with the mural, playgrounds below the bridges, the outdoor gym and the
 // walk round Pier 7.
+import { planks } from "./blue-skin";
 import {
   type Finish,
   lamp,
@@ -34,6 +35,9 @@ import {
 const RED = flags("#73453b", "#2d1f1c", 0.9, 0.45, 0.4);
 const SPLIT = flags("#c2ad8a", "#7d6b50", 0.34, 0.09, 0.45);
 export const SLABS = flags("#978a7b", "#5b5148", 0.6, 0.6, 0.4);
+const DARK_SETTS = planks("#55575b", "#44464a", 0.1, 0.1, { glow: 0.3 });
+/** Pink and red setts of the ground before the houses. */
+export const SETTS = planks("#a98479", "#8b6a62", 0.21, 0.105, { glow: 0.4 });
 const TAN = flags("#a98f74", "#5f4d40", 0.9, 0.6, 0.45);
 const CREAM = paint("#c9b997", 0.3);
 const HEDGE = clipped("#5a7a2e");
@@ -88,7 +92,40 @@ export function fountainSquare(m: Model) {
   disc(9.2, 10.6, G + 0.002, TAN);
   disc(10.6, 14.2, G, RED);
   disc(14.2, 15, G + 0.002, flags("#8b8a86", "#4f4e4b", 0.3, 0.2, 0.35));
-  disc(15, 21, G - 0.004, SLABS);
+  disc(
+    15,
+    21,
+    G - 0.004,
+    planks("#93979a", "#7c8184", 0.2, 0.2, { glow: 0.35 }),
+  );
+  // Pink bands between dark lines run outwards and cross each other.
+  for (let i = 0; i < 16; i++) {
+    const a = ((i >> 1) / 8) * Math.PI * 2 + 0.2;
+    const lean = i % 2 ? 0.62 : -0.62;
+    m.at(
+      Math.cos(a) * 18,
+      G + 0.014 + (i % 2) * 0.03,
+      Math.sin(a) * 18,
+      -a + lean,
+      () => {
+        const band = (w: number, y: number, look: Finish) =>
+          m.plate(
+            {
+              y,
+              p: [
+                [-3.6, -w],
+                [3.6, -w],
+                [3.6, w],
+                [-3.6, w],
+              ],
+            },
+            look,
+          );
+        band(0.42, 0, DARK_SETTS);
+        band(0.3, 0.015, RED);
+      },
+    );
+  }
   rimOf(m, 5.55, 6.5, 0, 0.62, RED);
   rimOf(m, 5.35, 6.62, 0.62, 0.7, flags("#6a3f37", "#33211d", 1.2, 0.6, 0.35));
   m.plate({ y: 0.5, p: ring(5.55) }, pool("#1c8a72"));
@@ -105,7 +142,7 @@ export function fountainSquare(m: Model) {
   );
   for (let i = 0; i < 8; i++) {
     const a = ((i + 0.5) / 8) * Math.PI * 2;
-    m.at(Math.cos(a) * 3.9, 0.505, Math.sin(a) * 3.9, -a, () =>
+    m.at(Math.cos(a) * 3.9, 0.52, Math.sin(a) * 3.9, -a, () =>
       m.plate(
         {
           y: 0,
@@ -166,7 +203,7 @@ export function fountainSquare(m: Model) {
     1,
     (u, v) => {
       const a = 1.15 - u * 2.3;
-      const r = v ? 21.5 : 16.85;
+      const r = v ? 21.5 : 16.95;
       return [Math.cos(a) * r, 0.42, Math.sin(a) * r];
     },
     SLABS,
