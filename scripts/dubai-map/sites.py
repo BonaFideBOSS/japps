@@ -99,8 +99,7 @@ def rings(key):
 
 def bare():
     """Decks whose parapets, railings and piers a model brings itself."""
-    rings = [[(o[0] + x, -(o[1] + z)) for x, z in ring] for o, v in _parts("bare") for ring in v]
-    return shapely.make_valid(shapely.union_all([shapely.make_valid(shapely.Polygon(r)) for r in rings]))
+    return shapely.make_valid(shapely.union_all([r for key in ("bare", "bridged", "low") for r in rings(key)]))
 
 
 def own():

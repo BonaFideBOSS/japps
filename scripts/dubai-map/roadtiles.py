@@ -110,6 +110,27 @@ def late(M):
     return hidden, paved
 
 
+def footpath(line, bridged, low):
+    """The parts of a footpath that stay: raised ones go where a model has the bridge, and lie low over ponds.
+
+    The map only says that a path passes over something, which counts as 7 m."""
+    if line[:, 2].max() < 0.25 or not shapely.intersects(shapely.union(bridged, low), shapely.linestrings(line[:, :2])):
+        return [line]
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(line[:, :2], axis=0).T))]
+    t = np.unique(np.r_[s, np.arange(0, s[-1], 0.5)])
+    p = np.column_stack([np.interp(t, s, line[:, k]) for k in range(line.shape[1])])
+    p[:, 3] = line[(np.searchsorted(s, t, "right") - 1).clip(0, len(line) - 1), 3]
+    pond = shapely.contains_xy(low, p[:, :2])
+    p[pond, 2] = p[pond, 2].clip(None, 0.5)
+    stays = ~(shapely.contains_xy(bridged, p[:, :2]) & (p[:, 2] > 0.25))
+    own = np.isin(t, s)
+    out = []
+    for g in np.split(np.arange(len(p)), np.flatnonzero(np.diff(stays)) + 1):
+        if stays[g[0]] and t[g[-1]] - t[g[0]] > 0.8:
+            out.append(p[g[own[g] | (g == g[0]) | (g == g[-1])]])
+    return out
+
+
 def collect(want=None, green=None):
     """Arrays of every tile (or only those in `want`), and the road names they refer to.
     `green` tells how planted the surroundings of each road are."""
@@ -119,6 +140,7 @@ def collect(want=None, green=None):
     kind, flag, width, phase, lanes, extra, name = (R[k] for k in ("kind", "flag", "width", "phase", "lanes", "extra", "name"))
     road, layout = R["road"], R["layout"]
     hidden, paved = late(M)
+    bridged, low = shapely.union_all(sites.rings("bridged")), shapely.union_all(sites.rings("low"))
     flag = flag | np.where(np.isin(road, list(paved)), 128, 0).astype(flag.dtype)
     sides = np.column_stack([R["pair"][:, 0] + 16 * R["trust"], R["pair"][:, 1]])
     far = pickle.load(open(CACHE / "street_tiles.pkl", "rb"))
@@ -162,6 +184,7 @@ def collect(want=None, green=None):
                 continue
             p = p[keep[0]:keep[-1] + 1]
         s, total = 0.0, np.hypot(*np.diff(p[:, :2], axis=0).T).sum() or 1
+        path = 9 <= kind[i] <= 13
         for q in [p] if (lo[i] == hi[i]).all() else split(p, TILE):
             L = np.hypot(*np.diff(q[:, :2], axis=0).T).sum()
             w = [width[i, 0] + (width[i, 1] - width[i, 0]) * v / total for v in (s, s + L)]
@@ -177,7 +200,8 @@ def collect(want=None, green=None):
             if want is None or t in want:
                 rail = kind[i] >= 20
                 ramp = 10 <= kind[i] <= 12 and np.abs(p[:, 2]).max() > 0.02
-                for v in streets.clear(q) if ramp else decks.outside(q) if 4 <= kind[i] <= 12 else [q]:
+                parts = footpath(q, bridged, low) if path else [q]
+                for v in [v for w_ in parts for v in (streets.clear(w_) if ramp else decks.outside(w_) if 4 <= kind[i] <= 12 else [w_])]:
                     emit(t, v, kind[i], flag[i], *w, phase[i] if rail else phase[i] + at, lanes[i] + extra[i] * 16, name[i], road[i], sides[i], g)
     # Footpaths name their road by its number, which every build of the roads gives anew.
     old = [t for t, v in far.items() if (want is None or t in want) and v.get("of") != signature(M["start"])]

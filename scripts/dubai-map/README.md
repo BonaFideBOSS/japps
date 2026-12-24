@@ -49,6 +49,8 @@ z south. `tiles.py` and `street_tiles.py` read it, `roads.py` and `rise.py` what
 | `ways`, `blocks`, `widths`    | ways the model draws itself, ways paved with grey blocks, widths from pictures   |
 | `rise`                        | bridges whose mapped tags are longer or lower than the real ones, see `rise.py`  |
 | `bare`                        | decks whose parapets and piers a model brings                                    |
+| `bridged`                     | where a model has the bridge: raised footpaths of the map go, with rails and piers |
+| `low`                         | where mapped footbridges lie low over ponds, without rails and piers             |
 | `clear`, `own`                | ground without plants and furniture of the map; without its walls, pools, piers  |
 | `plants`, `lamps`, `sand`     | what to add, `sand` with low shrubs by rule                                      |
 | `painted`, `islands`, `plain` | lawns and paving, traffic islands, stretches with unpainted kerbs after pictures |

@@ -336,5 +336,14 @@
     [404, 264, 42, 0.75],
     [412, 262.5, 42, 0.8]
   ],
-  "note": "Burj Lake, see landmarks/lake-*.ts. ways: the two footpaths over the bridge of Souk Al Bahar, which the model draws at their real height"
+  "note": "Burj Lake, see landmarks/lake-*.ts. ways: the two footpaths over the bridge of Souk Al Bahar, which the model draws at their real height",
+  "bridged": [
+    [[222, 115], [385, 115], [385, 268], [222, 268]],
+    [[150, 278], [220, 278], [220, 362], [150, 362]],
+    [[-60, 372], [72, 372], [72, 540], [-60, 540]]
+  ],
+  "low": [
+    [[188, 420], [250, 420], [250, 494], [188, 494]],
+    [[398, 365], [464, 365], [464, 448], [398, 448]]
+  ]
 }
