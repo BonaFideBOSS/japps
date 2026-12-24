@@ -986,8 +986,8 @@ vec2 leanOf(float gust, vec4 swung) { return gust * vec2(.5 + .5 * swung.x, .28 
 /** `aSway` holds lean, reach, bough and leaf, and hold, see `Cards`. */
 const nearVertex = {
   head: `attribute vec4 aSway;
-varying float vTone, vThere; varying vec3 vPetal; uniform float uLeafRange, uMotion;${placeGlsl}${leanGlsl}`,
-  main: `vTone = .5; vPetal = vec3(1.); vThere = 1.;
+varying float vTone, vThere, vUp; varying vec3 vPetal; uniform float uLeafRange, uMotion;${placeGlsl}${leanGlsl}`,
+  main: `vTone = .5; vPetal = vec3(1.); vThere = 1.; vUp = position.y;
 vec3 swing = vec3(0.);
 #ifdef USE_INSTANCING
 vec3 root = (modelMatrix * instanceMatrix[3]).xyz;
@@ -1030,14 +1030,14 @@ if (uWind.w > 0. && vThere > 0.) {
  */
 const farVertex = {
   head: `varying vec4 vViews; varying float vNext; varying vec4 vSlot; uniform vec4 uFrames[${PLANTS.length}];
-varying float vTone, vThere; varying vec2 vTurn; varying vec3 vPetal; uniform float uLeafRange, uPlantShare;${placeGlsl}
+varying float vTone, vThere, vUp; varying vec2 vTurn; varying vec3 vPetal; uniform float uLeafRange, uPlantShare;${placeGlsl}
 #ifdef SHADOW
 uniform vec3 uLight;
 #else
 ${leanGlsl}
 uniform float uMotion;
 #endif`,
-  main: `vPetal = vec3(1.); vThere = 1.;
+  main: `vPetal = vec3(1.); vThere = 1.; vUp = 9.;
 #ifndef SHADOW
 vec3 swing = vec3(0.);
 #endif
@@ -1078,6 +1078,7 @@ vec2 own_ = ownOf(root.xz); vTone = own_.x;
     rise *= mix(1., ${Math.cos(TILT).toFixed(5)}, tilt);
     transformed = vec3(right.x * p.x * f.x + way.x * lean, f.z + f.y * .5 + rise, right.y * p.x * f.x + way.y * lean) * size_;
     vViews = vec4(first, mod(first + 1., ${SIDES}.), 0., 0.) + tilt * ${SIDES}.;
+    vUp = p.y * f.y;
   }
   vSlot = vec4(uv, slot, above);
   vTurn = axis;
@@ -1110,15 +1111,26 @@ const petals =
 /** Dust and age: no two plants of a row are the same green. */
 const leafColor = (stored: string) => /* glsl */ `
 ${stored}
-diffuseColor.rgb *= mix(vec3(.84, .92, 1.), vec3(1.16, 1.04, .86), vTone) * mix(.84, 1.14, fract(vTone * 7.3));
+diffuseColor.rgb *= mix(vec3(.86, .97, 1.), vec3(1.08, 1.02, .84), vTone) * mix(.84, 1.14, fract(vTone * 7.3));
 // Dust greys the leaves, but petals are fresh and keep their colour.
 float petal_ = smoothstep(.02, .1, diffuseColor.r - diffuseColor.g) * smoothstep(.0, .05, diffuseColor.b - diffuseColor.g);
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(.36))) * vec3(1.12, 1., .8), (.1 + .18 * fract(vTone * 3.7)) * (1. - petal_));
-// Leaves, not wood or petals: as light and dusty as in street photographs.
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(.36))) * vec3(1.03, 1.02, .8), (.22 + .22 * fract(vTone * 3.7)) * (1. - petal_));
+// Leaves, not wood or petals: dark and dusty, as in photographs of gardens. From
+// afar the shade between them counts as well.
 float leaf_ = smoothstep(-.01, .015, diffuseColor.g - diffuseColor.r) * (1. - petal_);
-diffuseColor.rgb *= mix(vec3(1.15), vec3(2.25, 2.15, 2.5), leaf_);
+diffuseColor.rgb *= mix(vec3(1.05), vec3(1.14, 1.28, 1.36) * mix(1.7, 1., smoothstep(20., 350., length(vRay))), leaf_);
 diffuseColor.a *= vThere;
-gGlow = diffuseColor.rgb * vec3(1., .66, .34) * uNight * .09 * gFar;`;
+gGlow = diffuseColor.rgb * vec3(1., .66, .34) * uNight * .09 * gFar;
+if (uNight > .2 && uMotion > .5 && leaf_ < .9) {
+  // Small lamps in the beds shine up the stems wherever a street is lit.
+  vec3 at_ = vRay + cameraPosition;
+  float near_ = lampReach(at_), lit_ = .4;
+  if (near_ > 0.) {
+    vec2 l_ = (at_.xz - uLampBox.xy) * uLampBox.z + .5;
+    lit_ = mix(lit_, smoothstep(.03, .4, dot(textureLod(uLamps, vec2(l_.x, 1. - l_.y), 0.).rgb, vec3(1.))), near_);
+  }
+  gGlow += diffuseColor.rgb * vec3(1., .7, .38) * uNight * lit_ * (1. - leaf_) * (1. - petal_) * 1.7 * exp(-max(vUp, 0.) * .28);
+}`;
 
 /** Sun behind a leaf shines through it, yellower than it reflects. */
 const through = /* glsl */ `
@@ -1162,9 +1174,9 @@ function material(
     lift: kind === "edging" ? undefined : "5.4",
     sway: "swing",
     fragmentHead: far
-      ? `varying vec4 vViews, vSlot; varying vec2 vTurn; varying float vTone, vThere, vNext; varying vec3 vPetal;
+      ? `varying vec4 vViews, vSlot; varying vec2 vTurn; varying float vTone, vThere, vUp, vNext; varying vec3 vPetal;
 uniform sampler2D uPhotos, uFaces; vec3 faced;${photo}`
-      : "varying float vTone, vThere; varying vec3 vPetal;",
+      : "varying float vTone, vThere, vUp; varying vec3 vPetal;",
     color: leafColor(
       far
         ? `vec2 a_ = frameAt(vViews.x), b_ = frameAt(vViews.y);

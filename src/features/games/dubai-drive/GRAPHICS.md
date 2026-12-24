@@ -42,6 +42,47 @@ most. A frame at 60 per second lasts 16.7 ms, so a few stay free for driving.
    mapping and sharpening.
 5. `still-water.ts`: the towers upside down, only near the lakes and the Marina.
 
+## Light, air and colour
+
+The look was measured, not guessed: brightness, contrast and colour by distance, in
+photographs taken from the air on clear winter days and in the game from the same
+spots. Everything here is a number or a few operations in shaders that ran before;
+there is no extra pass. `suns` in `world.ts` holds one set of values for day, dusk
+and night.
+
+- **Tone curve** (`grade` in `shaders.ts`): shadows fall away with a power of 1.7,
+  mid-tones are straight, white walls end at 96 %. At noon the light of the sky is an
+  eighth of that of the sun, so shaded walls are dark and slightly blue.
+- **Air** (`airLeft`): the usual law thins with the distance, but its strength grows
+  over the first eight kilometres. So towers stay crisp up to 2 or 3 km and sink into
+  dust beyond. The dust comes from the desert: the air is 1.15 times as thick towards
+  the south-east as on average over the city, and half as thick over the sea.
+- **Sky** (`skyColor`): two colours for the horizon, `uHorizon` over the desert and
+  `uSeaward` over the sea, and a blue that deepens fast above them. Water, glass and
+  the air all take their light from it.
+- **Dusk** is lit by the sky: a blue shade everywhere, a low sun on the highest
+  walls only, lamps on, and stems of trees lit from below (`foliage.ts`).
+- **Sea** (`seaColor`): the satellite's picture with its contrast raised, turquoise
+  where sand shines through and nearly black green in deep water, with streaks along
+  the wind. Seen from above, waves show by their lit backs, and the steepest carry a
+  white cap. Water leaves out the sheen that all other materials have, because it
+  mirrors the sky itself. At night the sea in front of the city carries its lights.
+- **Glass** more than 300 m from the viewer fades from the live reflection, which was
+  taken elsewhere, to plain sky above and pale ground below.
+- **Leaves** are dark. What looks like one closed mass from the air is trees whose
+  ground is dark as well: every crown darkens the surface map (`paintSurface`).
+- **Trees where they are** (`greens.ts`): a worker reads from the photo of the ground
+  which of its 8 m spots are groves and which are lawns. Groves are filled up crown to
+  crown, lawns lose most of the trees that were spread over them, and villas get up to
+  eight plants each. There are about as many plants as before.
+- **Roofs** (`facade.ts`): four kinds of surface in fields of different age. Chillers
+  and tanks are real up to about 150 m and painted with their shadows beyond.
+- **Roads** (`road-material.ts`): from black to pale grey by kind, width and quarter.
+
+To tune it, look at several photographs of the same light, and at the numbers for
+0.5, 1, 2, 4 and 8 km. Landmarks give their colours as seen in daylight; with a new
+light they need no change.
+
 ## What moves
 
 `wind.ts` is the only wind: a north-westerly off the sea, about half as strong at

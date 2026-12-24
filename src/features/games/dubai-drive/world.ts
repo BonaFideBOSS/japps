@@ -112,7 +112,11 @@ const suns: Record<
     power: number;
     sky: string;
     horizon: string;
+    /** The same towards the open sea, where the air holds less dust. */
+    seaward: string;
     ambient: number;
+    /** Colour of the light that comes from the whole sky. */
+    shade: string;
     /** Light thrown back up by sand, walls and paving. */
     bounce: string;
     night: number;
@@ -124,41 +128,47 @@ const suns: Record<
   day: {
     elevation: 41,
     azimuth: 222,
-    sun: "#ffefd6",
-    power: 5.6,
-    sky: "#78a6da",
-    horizon: "#e3ebf0",
-    ambient: 1.05,
+    sun: "#ffefdf",
+    power: 6.3,
+    sky: "#4a88cc",
+    horizon: "#d6d3ce",
+    seaward: "#acc4d6",
+    ambient: 0.74,
+    shade: "#eef2f8",
     bounce: "#a88c66",
     night: 0,
-    exposure: 0.95,
-    haze: 6.5e-5,
+    exposure: 0.9,
+    haze: 1.4e-4,
   },
   sunset: {
-    elevation: 7,
+    elevation: 5,
     azimuth: 248,
-    sun: "#ffa05a",
-    power: 3.3,
-    sky: "#4a6796",
-    horizon: "#e6b594",
-    ambient: 1.15,
-    bounce: "#a98570",
-    night: 0.3,
-    exposure: 1.05,
-    haze: 1.1e-4,
+    sun: "#ffb07a",
+    power: 1.9,
+    sky: "#4c82c4",
+    horizon: "#eac7b8",
+    seaward: "#f0c09c",
+    ambient: 1.95,
+    shade: "#d9e8ff",
+    bounce: "#6e686c",
+    night: 0.6,
+    exposure: 1.15,
+    haze: 1.7e-4,
   },
   night: {
     elevation: 38,
     azimuth: 140,
     sun: "#9fb0d0",
     power: 0.07,
-    sky: "#04070e",
-    horizon: "#0a0a0d",
-    ambient: 0.2,
+    sky: "#080c16",
+    horizon: "#15120f",
+    seaward: "#0b0d13",
+    ambient: 0.3,
+    shade: "#edeeef",
     bounce: "#a86a30",
     night: 1,
-    exposure: 1.5,
-    haze: 6e-5,
+    exposure: 2.35,
+    haze: 9e-5,
   },
 };
 
@@ -2188,9 +2198,10 @@ export class World {
     if (time === "night") shared.uSun.value.set(0, -1, 0);
     shared.uSky.value.set(s.sky);
     shared.uHorizon.value.set(s.horizon);
+    shared.uSeaward.value.set(s.seaward);
     this.sun.color.set(s.sun);
     this.sun.intensity = s.power;
-    this.fill.color.set(s.sky).lerp(new THREE.Color("#ffffff"), 0.85);
+    this.fill.color.set(s.shade);
     shared.uSunColor.value.set(s.sun);
     shared.uDay.value = time === "day" ? 1 : time === "sunset" ? 0.5 : 0.03;
     shared.uAir.value.x = s.haze;

@@ -13,7 +13,12 @@ vec3 cityMirror(vec3 R, vec3 P) {
     // The live view was taken elsewhere: look at it as if painted on a dome.
     vec3 o = P - uCityAt.xyz;
     float b = dot(o, R), rr = max(dot(o, o) * 1.15, 90000.);
-    return textureLod(uCity, o + R * (sqrt(max(b * b - dot(o, o) + rr, 0.)) - b), 0.).rgb;
+    vec3 live = textureLod(uCity, o + R * (sqrt(max(b * b - dot(o, o) + rr, 0.)) - b), 0.).rgb;
+    // Far from there the small picture would stretch into blots: only sky above
+    // and pale ground below are certain.
+    float gone = .8 * smoothstep(9e4, 1.4e6, dot(o, o));
+    if (gone > 0.) live = mix(live, mix(vec3(.24, .23, .21) * uDay, skyColor(R), smoothstep(-.14, .06, R.y)), gone);
+    return live;
   }
   vec2 d = R.xz / max(length(R.xz), 1e-3);
   float a = atan(d.y, d.x) * 6.5 + dot(P.xz, vec2(-d.y, d.x)) * .011;
@@ -25,7 +30,7 @@ vec3 cityMirror(vec3 R, vec3 P) {
   // Looking down, glass shows the streets and roofs below.
   vec2 g = P.xz + R.xz * min(max(P.y, 0.) / max(-R.y, .05), 1500.);
   float block_ = mix(.5, textureLod(uNoise, g * .021 * .00390625, 1.).r * .6 + textureLod(uNoise, (g * .07 + 5.) * .00390625, 2.).g * .4, smoothstep(420., 60., distance(g, P.xz)));
-  vec3 floor_ = mix(vec3(.13, .13, .125), vec3(.36, .33, .28), smoothstep(.3, .7, block_)) * uDay;
+  vec3 floor_ = mix(vec3(.16, .157, .15), vec3(.27, .255, .225), smoothstep(.2, .8, block_)) * uDay;
   vec3 low = mix(tower, floor_, smoothstep(.0, -.12, R.y + P.y * .0004));
   return mix(low, skyColor(R), smoothstep(h - .03, h + .03, R.y));
 }
@@ -102,7 +107,7 @@ bool isRoof = style > 127.;
 if (isRoof) style -= 128.;
 // Colours are given as seen in warm daylight, which the sun adds again here.
 vec3 paintTone = pow(vColorB.rgb, vec3(2.2));
-paintTone = mix(vec3(dot(paintTone, vec3(.27, .62, .11))), paintTone, .74);
+paintTone = mix(vec3(dot(paintTone, vec3(.27, .62, .11))), paintTone, .64);
 vec3 base = paintTone;
 float seed = floor(vWall.w + .5), H = floor(vWall.z * 10. + .5) / 10.;
 vec2 fw = max(fwidth(vWall.xy) * .72, vec2(1e-4));
@@ -187,9 +192,11 @@ if (style > 39.) {
 } else if (isRoof) {
   vec2 p = vWall.xy;
   float kind = hash12(vec2(seed, 21.));
-  // Dubai roofs: pale membrane, pavers or gravel, streaked by dust.
-  vec3 tone = mix(base, mix(vec3(.5, .47, .42), vec3(.36, .35, .33), kind), .5);
-  base = tone * (.66 + .34 * g1.r + .22 * g3.g + .1 * g2.b);
+  // Dubai roofs: white membrane, grey pavers, gravel or old bitumen, laid in
+  // fields that aged differently, and streaked by dust.
+  vec3 tone = kind < .3 ? vec3(.6, .585, .55) : kind < .62 ? vec3(.38, .37, .355) : kind < .87 ? vec3(.46, .415, .35) : vec3(.21, .205, .2);
+  base = mix(base, tone, .6) * (.66 + .34 * g1.r + .22 * g3.g + .1 * g2.b);
+  base *= mix(1., .8 + .36 * mix(hash12(floor(p / vec2(11., 8.)) + seed), .5, smoothstep(1.2, 4., fw.x)), step(style, 14.));
   float seam = stripe(p.x / 2.4, .02, fw.x / 2.4) + stripe(p.y / 2.4, .02, fw.y / 2.4);
   base *= 1. - .3 * clamp(seam, 0., 1.) * step(.35, kind);
   base *= 1. - .3 * smoothstep(.62, .86, g1.g * .7 + g2.r * .3);
@@ -200,6 +207,23 @@ if (style > 39.) {
     float light_ = stripe(p.y / 9., .1, fw.y / 9.) * stripe(p.x / 14., .72, fw.x / 14.);
     base = mix(base, vec3(.62, .68, .7), light_ * .7);
     gRough = .6;
+  }
+  // Chillers, tanks and ducts stand there nearby, see roofs.ts. Further away they
+  // are painted, each with the shadow it throws.
+  float afar = smoothstep(115., 165., away) * smoothstep(1.7, .7, fw.x) * step(5.55, H);
+  if (afar > 0. && uMotion > .5 && style < 14.5 && style != 3. && style != 4. && style != 12.) {
+    vec2 field = vec2(6.4, 5.2), spot = p / field, id = floor(spot);
+    float r1 = hash12(id + seed), r2 = hash12(id * 1.7 + seed + 9.);
+    // The way to the sun, turned as the roof is.
+    vec2 wx = dFdx(vWorldP.xz), wy = dFdy(vWorldP.xz), px_ = dFdx(p), py_ = dFdy(p);
+    float turned = wx.x * wy.y - wx.y * wy.x;
+    vec2 sun_ = uLight.xz / max(uLight.y, .25), k = vec2(sun_.x * wy.y - sun_.y * wy.x, wx.x * sun_.y - wx.y * sun_.x) / (abs(turned) > 1e-9 ? turned : 1e-9);
+    vec2 cast_ = (px_ * k.x + py_ * k.y) * (1.2 + r2), at = (fract(spot) - .5) * field;
+    vec2 size = vec2(.6 + 1.7 * fract(r1 * 37.), .5 + 1.1 * fract(r2 * 53.));
+    vec2 unit = abs(at) - size, dark = abs(at + clamp(cast_, -2.4, 2.4) * .5) - size - abs(clamp(cast_, -2.4, 2.4)) * .4;
+    float here = step(r1, H > 25.05 ? .5 : .3) * afar;
+    base *= 1. - .62 * here * smoothstep(fw.x, -fw.x, max(dark.x, dark.y)) * (1. - uNight);
+    base = mix(base, vec3(.44, .44, .43) * (.55 + .8 * r2), here * smoothstep(fw.x, -fw.x, max(unit.x, unit.y)));
   }
   if (style == 6.) { gRough = .65; base = paintTone * (.8 + .25 * g1.r); }
   if (style == 2. || style == 13. || style == 14.) base *= .72;

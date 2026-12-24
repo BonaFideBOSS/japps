@@ -4,6 +4,7 @@ import { buildings } from "./buildings";
 import { decksNear, takenByDeck } from "./decks";
 import { yardWalls } from "./fitout";
 import type { Packed } from "./format";
+import type { Greens } from "./greens";
 import { TILE } from "./grid";
 import { type Ground, hash, Mesh, type MeshData, split } from "./mesh";
 import { occupied, plant } from "./planting";
@@ -55,7 +56,12 @@ export interface TileData {
   beds: number[];
 }
 
-export function buildTile(data: Packed, ground: Ground): TileData {
+export function buildTile(
+  data: Packed,
+  ground: Ground,
+  /** Where the satellite sees trees. */
+  greens?: Greens,
+): TileData {
   const { arrays, meta } = data;
   // Streets run beneath raised decks, houses and people stand on them.
   const street = ground.bare ?? ground;
@@ -86,13 +92,25 @@ export function buildTile(data: Packed, ground: Ground): TileData {
     // Mapped trees and rows are mostly date palms; wild cover is mostly ghaf.
     if (kind < 2) kind = r < 0.6 ? 1 : r < 0.8 ? 0 : r < 0.92 ? 41 : 42;
     else if (kind === 12) {
+      // Parks are groves and open lawns, not one even spread of trees.
+      if (greens && greens(x, z) < -0.3 && (r * 7.7) % 1 < 0.75) {
+        // Between houses the pale spots of the photo are roofs, not lawns.
+        const house = [14, 24].some(
+          (d) =>
+            busy(x + d, z) & 1 ||
+            busy(x - d, z) & 1 ||
+            busy(x, z + d) & 1 ||
+            busy(x, z - d) & 1,
+        );
+        if (!house) continue;
+      }
       kind = r < 0.2 ? 1 : r < 0.62 ? 0 : r < 0.86 ? 40 : 41;
       // Undergrowth between the trees of parks and gardens.
       for (let s = 0; s < 2; s++) {
         const a = (r + s * 0.37) * 6.28;
         const [u, v] = [x + Math.cos(a) * 3.4, z + Math.sin(a) * 3.4];
         const size = hash(u, v);
-        if (!busy(u, v)) add(size > 0.88 ? 46 : 13, u, v, a, 0.7 + size * 0.7);
+        if (!busy(u, v)) add(size > 0.95 ? 46 : 13, u, v, a, 0.7 + size * 0.7);
       }
     }
     const grows = kind < 2 || kind > 39;
@@ -107,7 +125,13 @@ export function buildTile(data: Packed, ground: Ground): TileData {
     const y = ground(x, z) + ROAD + (u[i + 2] ? u[i + 2] / 100 : 0.15);
     lamps.push(x, y, z, u[i + 3] / 5000, u[i + 4]);
   }
-  const { plants, beds } = plant(data, busy, ground.origin ?? [0, 0]);
+  const { plants, beds } = plant(
+    data,
+    busy,
+    ground.origin ?? [0, 0],
+    greens,
+    points,
+  );
   for (const [kind, list] of Object.entries(plants))
     for (let i = 0; i < list.length; i += 4)
       // The sea bed lies at zero.

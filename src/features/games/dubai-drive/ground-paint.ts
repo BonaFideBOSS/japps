@@ -4,12 +4,12 @@ import { decodeLines, type Packed } from "./format";
 import { TILE } from "./grid";
 
 const fills: Record<number, string> = {
-  1: "rgba(104,118,66,.86)", // grass
+  1: "rgba(90,112,56,.86)", // grass
   2: "rgba(104,116,70,.7)", // park and garden
   3: "rgba(132,140,82,.6)", // golf rough
-  4: "rgba(100,126,62,.92)", // fairway
+  4: "rgba(86,118,52,.92)", // fairway
   5: "rgba(112,142,74,.96)", // green
-  6: "rgba(232,214,176,.75)", // beach and bunkers
+  6: "rgba(226,215,196,.75)", // beach and bunkers
   7: "rgba(84,116,62,.92)", // pitch
   8: "rgba(182,112,84,.9)", // playground
   11: "rgba(112,109,105,.92)", // parking
@@ -45,6 +45,18 @@ const surfaces: Record<number, string> = {
   20: "rgb(0,255,0)",
 };
 const PAVED = "rgb(0,255,0)";
+
+/** Trees that shade the ground, see foliage.ts, and half the width of each. */
+const CROWNS = [
+  [0, 2.6],
+  [1, 2.2],
+  [13, 1],
+  [40, 3],
+  [41, 3.1],
+  [42, 1.3],
+  [43, 2],
+  [46, 1.2],
+] as const;
 
 /** Side of the surface map in pixels. */
 export const SURFACE = 1024;
@@ -190,7 +202,12 @@ export function paintGround(
  * What the ground is made of: lawn, paving and loose sand in red, green and
  * blue, and in alpha how much of the sky buildings leave open.
  */
-export function paintSurface(data: Packed, beds: Beds = []): Uint8Array | null {
+export function paintSurface(
+  data: Packed,
+  beds: Beds = [],
+  /** Plants by kind: x, y, z, turn and scale. */
+  points: Record<number, ArrayLike<number>> = {},
+): Uint8Array | null {
   if (typeof OffscreenCanvas === "undefined") return null;
   const size = SURFACE;
   const ctx = pen(size);
@@ -203,8 +220,13 @@ export function paintSurface(data: Packed, beds: Beds = []): Uint8Array | null {
   outlines(ctx, data, (s) => s !== 0 && s !== 8 && s !== 11);
   ctx.lineWidth = 17;
   ctx.stroke();
+  // Villas stand in gardens, with a paved strip along the walls.
   outlines(ctx, data, (s) => s === 0);
-  ctx.lineWidth = 7;
+  ctx.strokeStyle = surfaces[2];
+  ctx.lineWidth = 13;
+  ctx.stroke();
+  ctx.strokeStyle = PAVED;
+  ctx.lineWidth = 4;
   ctx.stroke();
   areas(ctx, data, surfaces, false);
   streets(
@@ -237,6 +259,20 @@ export function paintSurface(data: Packed, beds: Beds = []): Uint8Array | null {
     shade.strokeStyle = `rgba(0,0,0,${dark})`;
     shade.lineWidth = width;
     shade.stroke();
+  }
+  // Trees take their share of the sky as well: under a grove it is dark.
+  for (const [kind, reach] of CROWNS) {
+    const list = points[kind] ?? [];
+    for (const [share, dark] of [
+      [1.3, 0.16],
+      [0.75, 0.24],
+    ]) {
+      shade.fillStyle = `rgba(0,0,0,${dark})`;
+      for (let i = 0; i < list.length; i += 5) {
+        const r = reach * share * list[i + 4];
+        shade.fillRect(list[i] - r, list[i + 2] - r, r * 2, r * 2);
+      }
+    }
   }
   const out = ctx.getImageData(0, 0, size, size).data;
   const open = shade.getImageData(0, 0, size, size).data;

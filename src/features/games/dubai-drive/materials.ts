@@ -47,15 +47,16 @@ vec3 waves(vec2 p, float t, float dist, float still) {
   float open = 1. - still, lee = mix(1., .1 + .4 * gust_ * gust_, still);
   // Bent this way and that, no train of waves is straight or shows its repeat.
   vec2 bent = p + (broad.gb - .5) * 80. + (rough.rg - .5) * 9., near = p + (rough.rg - .5) * 9., w = vec2(0.);
-  if (open > 0.) {
+  if (open > 0. && dist < 2600.) {
     vec2 s0 = vec2(.075, .101);
     w += s0 * cos(dot(p, s0) - t * 1.11 + broad.r * 11. + rough.r * 1.6) * .34 * broad.b * smoothstep(2600., 300., dist) * open;
     w += layer(mat2(.983, -.184, .184, .983), bent * .0037, vec2(.0191, .0131) * t) * .2 * broad.a * smoothstep(2600., 300., dist) * open;
-    w += layer(mat2(.986, .165, -.165, .986), bent * .0191, vec2(.041, .028) * t) * (.05 + .16 * gust_) * (.3 + 1.2 * broad.a) * smoothstep(800., 70., dist) * (.12 + .88 * open);
+    w += layer(mat2(.986, .165, -.165, .986), bent * .0191, vec2(.041, .028) * t) * (.05 + .16 * gust_) * (.3 + 1.2 * broad.a) * smoothstep(2200., 200., dist) * (.12 + .88 * open);
   }
-  w += layer(mat2(.805, -.593, .593, .805), near * .083, vec2(.089, .061) * t) * lee * (.05 + .27 * gust_) * (.5 + rough.a) * smoothstep(420., 40., dist) * (.35 + .65 * open);
-  w += layer(mat2(.915, .404, -.404, .915), near * .31, vec2(.153, .105) * t) * lee * (.05 + .34 * gust_) * smoothstep(150., 14., dist);
-  w += layer(mat2(.55, -.835, .835, .55), p * 1.07, vec2(.31, .21) * t) * lee * (.05 + .3 * gust_) * smoothstep(46., 5., dist);
+  // Each is looked up only as far as it counts.
+  if (dist < 1300.) w += layer(mat2(.805, -.593, .593, .805), near * .083, vec2(.089, .061) * t) * lee * (.05 + .27 * gust_) * (.5 + rough.a) * smoothstep(1300., 90., dist) * (.35 + .65 * open);
+  if (dist < 260.) w += layer(mat2(.915, .404, -.404, .915), near * .31, vec2(.153, .105) * t) * lee * (.05 + .34 * gust_) * smoothstep(260., 20., dist);
+  if (dist < 46.) w += layer(mat2(.55, -.835, .835, .55), p * 1.07, vec2(.31, .21) * t) * lee * (.05 + .3 * gust_) * smoothstep(46., 5., dist);
   calm_ = smoothstep(5., 400., dist);
   return normalize(vec3(-w.x, 1., -w.y));
 }
@@ -63,16 +64,18 @@ vec3 waves(vec2 p, float t, float dist, float still) {
 // off shore, green in the creek and the marina. Only its haze is taken out.
 vec3 seaColor(vec3 photo) {
   float l = dot(photo, vec3(.33));
-  vec3 c = max(photo - vec3(.006, .004, .004), .002) * vec3(.7, 1.2, 1.45);
-  c = mix(vec3(dot(c, vec3(.33))), c, 1.12);
-  return max(c, vec3(.004, .018, .026)) * (1. - .45 * smoothstep(.14, .4, l));
+  vec3 c = max(photo - vec3(.006, .004, .004), .002) * vec3(.22, 1.36, 1.12);
+  c = mix(vec3(dot(c, vec3(.33))), c, 1.15);
+  // Deep water swallows the light: only shoals and shallows are bright.
+  c *= mix(.88, 1.2, smoothstep(.07, .18, l));
+  return max(c, vec3(.003, .012, .018)) * (1. - .45 * smoothstep(.17, .42, l));
 }
 vec3 seaLight(vec3 sea, vec3 V, vec3 n, float dist) {
   vec3 R = reflect(V, n); R.y = abs(R.y) + .01;
   // Unresolved waves tilt towards the viewer: the mirror weakens and shows the
   // bluer sky higher up, most where a gust has roughened the water.
   float far_ = smoothstep(10., 700., dist), facing = clamp(dot(-V, n), 0., 1.), stir = min(gust_, 1.4);
-  float fres = .02 + mix(.76, .74 - .3 * stir, far_) * pow(1. - mix(facing, max(facing, .2), .85), 5.);
+  float fres = .02 + mix(.76, .6 - .28 * stir, far_) * pow(1. - mix(facing, max(facing, .2), .85), 5.);
   R.y += .05 + .06 * stir + (.04 + .2 * stir) * far_;
   vec3 s = skyColor(normalize(R));
   // Light that went into the water comes out of the thin backs of the waves.
@@ -89,8 +92,15 @@ const reading = /* glsl */ `
 vec3 readPhoto(vec4 t) {
   vec3 c = pow(t.rgb, vec3(2.2));
   float l = dot(c, vec3(.33));
-  return max(mix(vec3(l), c, 1.08), 0.) * .92;
+  // It also flattens what lies between bright sand and dark gardens.
+  return max(mix(vec3(l), c, .95), 0.) * .92 * mix(.6, 1.04, smoothstep(.05, .46, l));
 }`;
+
+/** Water brings its own mirror of the sky; a second one would grey it. */
+const dry = /* glsl */ `
+reflectedLight.indirectSpecular += skySheen(normal, geometryViewDir, roughnessFactor);
+reflectedLight.indirectSpecular *= 1. - wet;
+reflectedLight.directSpecular *= 1. - wet;`;
 
 /** Low-resolution photo of the whole emirate, continued to the horizon. */
 export function horizonMaterial(photo: THREE.IUniform<THREE.Texture | null>) {
@@ -108,6 +118,7 @@ float wet = smoothstep(.0, .025, photo.b - photo.r);
 gGlow = wet * seaLight(seaColor(photo * 1.25), normalize(vWorldP - cameraPosition), vec3(0., 1., 0.), dist);
 diffuseColor.rgb = mix(photo, vec3(0.), wet);
 gRough = 1.;`,
+    leaves: dry,
   });
 }
 
@@ -161,6 +172,7 @@ float wet = 0.; vec3 waveN = vec3(0., 1., 0.); vec2 bump = vec2(0.), slope = vec
 ${water}${surf}${nozzleShader}${showShader}${sandShader}${reading}${mirror}${detailShader}${threeSided}${reliefShader}${paving}
 // Turns a blurry map edge into a crisp, slightly ragged one.
 float edge(float v, float rag, float w) { return smoothstep(.5 - w, .5 + w, v + rag); }`,
+    leaves: dry,
     color: /* glsl */ `
 vec3 photo = readPhoto(texture2D(uPhoto, vGround.xy));
 vec3 seen = photo;
@@ -176,11 +188,12 @@ float light_ = dot(photo, vec3(.33));
 float shore = uWet > 1.5 ? (texture2D(uShore, vGround.xy).r - .502) * 80.5 : (uWet > .5 ? 40. : -40.);
 // The satellite's pixels along the shore are half water; paint them as sand.
 float brim = smoothstep(-38., -12., shore);
-photo = mix(photo, vec3(.52, .455, .36) * mix(1., clamp(light_ / .4, .6, 1.3), .5), brim * .85);
+photo = mix(photo, vec3(.53, .485, .41) * mix(1., clamp(light_ / .4, .6, 1.3), .5), brim * .85);
 light_ = dot(photo, vec3(.33));
 float leafy = smoothstep(.0, .02, photo.g - photo.r) * (1. - brim);
 // Shadows caught by the satellite would darken the street a second time.
-photo *= mix(max(1., .17 / max(light_, .02)), 1., max(leafy, smoothstep(.0, .03, photo.b - photo.r) * uWet * .5));
+// Far away it draws none, and they belong to the picture.
+photo *= mix(max(1., .16 / max(light_, .02)), 1., max(max(leafy, smoothstep(1800., 3200., dist)), smoothstep(.0, .03, photo.b - photo.r) * uWet * .5));
 vec4 cover = uHasPaint > .5 ? texture2D(uSurface, vGround.zw) : vec4(0., 0., 0., 1.);
 vec4 paint = uHasPaint > .5 ? texture2D(uPaint, vGround.zw) : vec4(0.);
 float beach = uHasPaint > .5 ? smoothstep(.05, .3, textureLod(uSurface, vGround.zw, 4.).b) : 0.;
@@ -222,7 +235,7 @@ if (wet < 1. || beach > .02 && swash < 2.6) {
     photo *= mix(1., .72 + .56 * bed, rock);
   }
   vec4 loose = mix(grit, sand, drift);
-  vec3 land = photo * mix(vec3(1.), vec3(1.07, 1.03, .98), drift);
+  vec3 land = photo * mix(vec3(1.), vec3(1.06, 1.03, 1.), drift);
   land *= (.45 + 1.1 * loose.a) * (.72 + .56 * broad.a) * (.88 + .24 * g0.b);
   bump = loose.rg * mix(.85, .8, drift);
   // Sand on the move, in the open and on dry beaches.
@@ -231,7 +244,13 @@ if (wet < 1. || beach > .02 && swash < 2.6) {
   land = mix(land, photo * 1.22 + .03, blown * .42);
   bump *= 1. - blown * .5;
   float open = (1. - dune) * (1. - rock) * (1. - beach) * (1. - leafy);
-  if (open > .01 && dist < 400.) {
+  // Plots are never smooth: scraped lighter, driven dark, heaped and dug up.
+  float rough_ = open * (1. - cover.g) * (1. - cover.r) * uHasPaint;
+  if (rough_ > .01) {
+    float dug = g0.a * .55 + g1.a * .3 + g2.a * .15;
+    land *= mix(1., mix(.7, 1.16, smoothstep(.42, .56, dug)) * (1. - .3 * smoothstep(.6, .68, g0.r * .5 + g1.g * .5)), rough_);
+  }
+  if (open > .01 && dist < (uMotion > .5 ? 1300. : 400.)) {
     float ruts = max(tracks(gp, .4, 1.), tracks(gp, 1.9, 5.)) * open * (1. - cover.r) * (1. - cover.g);
     land *= 1. - ruts * (.17 + .12 * step(.5, fract((gp.x + gp.y) * 4.5)) * step(px, .06));
     bump *= 1. - .6 * ruts;
@@ -249,7 +268,7 @@ if (wet < 1. || beach > .02 && swash < 2.6) {
   land = mix(land, tint * (.55 + .9 * loose.a), paint.a * (1. - green) * (1. - hard) * .9);
   if (lawn > .01) {
     vec4 blade = detail(2., lp, 1.6), turf = detail(2., lp + 7., 9.);
-    vec3 grass = mix(vec3(.085, .118, .034), vec3(.165, .185, .07), clamp(g0.r * .7 + g1.g * .6 - .25 + (turf.a - .4) * .7, 0., 1.));
+    vec3 grass = mix(vec3(.066, .108, .024), vec3(.125, .158, .05), clamp(g0.r * .7 + g1.g * .6 - .25 + (turf.a - .4) * .7, 0., 1.));
     grass *= mix(vec3(.5, .56, .5), vec3(1.5, 1.42, 1.2), smoothstep(.1, .85, blade.a)) * mix(1., .9 + .2 * step(.5, fract(gp.x * .13 + gp.y * .08)), green * smoothstep(.88, .92, paint.a));
     grass = mix(grass, grass * (.4 + seen / max(dot(seen, vec3(.3, .6, .1)), .02) * .6), .5);
     // Thin patches show the soil.
@@ -314,7 +333,7 @@ if (shore > -3.) {
   // The lake below the Burj Khalifa has a painted turquoise floor.
   sea = mix(sea, mix(vec3(.022, .41, .42), vec3(.014, .34, .38), g0.r), lagoon);
   vec2 calmer = vCalm;
-  sea = mix(sea, mix(vec3(.026, .085, .078), vec3(.016, .055, .046), calmer.y), min(calmer.x * 1.3, 1.) * (1. - lagoon));
+  sea = mix(sea, mix(vec3(.022, .12, .11), vec3(.018, .078, .066), calmer.y), min(calmer.x * 1.3, 1.) * (1. - lagoon));
   if (dist < 9000.) waveN = mix(waves(gp, t, dist, max(calmer.x, lagoon)), waveN, 1. - smoothstep(-.5, 1.5, shore));
   waveN = normalize(vec3(waveN.xz * (1. - .5 * max(calmer.x, lagoon)), waveN.y).xzy);
   if (abs(rise_) > .004) {
@@ -322,7 +341,9 @@ if (shore > -3.) {
     vec2 e = vec2(6. / 8000., 0.), out_ = vec2(texture2D(uShore, vGround.xy + e).r - texture2D(uShore, vGround.xy - e).r, texture2D(uShore, vGround.xy + e.yx).r - texture2D(uShore, vGround.xy - e.yx).r);
     waveN = normalize(waveN - vec3(out_.x, 0., out_.y) / max(length(out_), 1e-3) * rise_);
   }
-  sea *= mix(.86 + .28 * noise4(gp * .0043 + 3.).g, 1., max(lagoon, calmer.x));
+  // Long streaks lie along the wind, and broad patches of ruffled water.
+  vec4 wide = noise4(mat2(.7071, .7071, -.7071, .7071) * gp * vec2(.0009, .0062));
+  sea *= mix(.7 + .42 * wide.g + .22 * wide.b, 1., max(lagoon, calmer.x));
   // The Dubai Fountain: rings and arms of nozzles over a darker floor, see lake-show.ts.
   if (lagoon > .9 && wet > .5) {
     float ring = nozzles(gp), soft = .35 + fwidth(gp.x) * .7;
@@ -338,9 +359,22 @@ if (shore > -3.) {
     }
   }
   sea = mix(sea, vec3(.7, .71, .7) * mix(1., froth_, smoothstep(2., .3, px)), foam_ * .9 * (1. - lagoon));
+  // Backs of waves are lit through, their fronts show the depth. Nearby the
+  // mirror tells them apart; further out, where they run together, this does.
+  float back_ = dot(waveN.xz, normalize(V.xz + 1e-4)) * mix(.8, 6., smoothstep(30., 450., dist));
+  sea *= 1. + .7 * back_ / (1. + abs(back_));
+  // The steepest waves of the open sea break into white caps.
+  float crest_ = mix(.06, .017, smoothstep(60., 450., dist)), cap = smoothstep(crest_, crest_ * 1.8, 1. - waveN.y) * smoothstep(1400., 400., dist) * (1. - max(calmer.x, lagoon));
+  sea = mix(sea, vec3(.5, .54, .55), cap * .55);
   // Foam catches what light there is, at night that of the city and the moon.
   vec3 surface_ = seaLight(sea, V, waveN, dist) + vec3(.03, .032, .036) * froth_ * foam_ * uNight * (1. - lagoon);
   float mirror = max(lagoon, calmer.x);
+  if (uNight > .8 && mirror < 1.) {
+    // Towards the city the sea carries its lights as well, broken by the swell.
+    surface_ += vec3(.0035, .0045, .006) * uNight;
+    float ashore = smoothstep(-.1, .45, (V.x + V.z) * .7071) * (1. - mirror) * smoothstep(5000., 1500., dist);
+    if (ashore > 0. && uMotion > .5) surface_ += streaks(V, abs(V.y), waveN, gp) * uNight * ashore * .12 * smoothstep(.2, .03, abs(V.y));
+  }
   if (mirror * wet > 0.) {
     // Still water between towers mirrors them, not the open sky.
     vec3 R = reflect(V, normalize(vec3(waveN.x * .6, 1., waveN.z * .6)));

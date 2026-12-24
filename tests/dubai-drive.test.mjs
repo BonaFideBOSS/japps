@@ -19,6 +19,9 @@ const grid = await import("../src/features/games/dubai-drive/grid.ts");
 const { buildTile, fitout, occupied, PLOT, tileGround } = await import(
   "../src/features/games/dubai-drive/geometry.ts"
 );
+const { greensAt, readGreens, SPOTS } = await import(
+  "../src/features/games/dubai-drive/greens.ts"
+);
 const { buildStreet } = await import(
   "../src/features/games/dubai-drive/street.ts"
 );
@@ -564,6 +567,52 @@ test("walls face outwards and plants keep off roads and buildings", () => {
   }
   assert.ok(checked > 50, `${checked} palms`);
   assert.ok(onRoad / checked < 0.01, `${onRoad} of ${checked} on a road`);
+});
+
+test("trees close up where the satellite sees them, and lawns stay open", () => {
+  const size = SPOTS * 4;
+  const photo = new Uint8Array(size * size * 4);
+  const kinds = { grove: 0, lawn: 1, sand: 2, sea: 3 };
+  const colors = [
+    [74, 86, 58],
+    [118, 134, 92],
+    [189, 180, 169],
+    [43, 88, 89],
+  ];
+  // Four stripes across every tile.
+  const kind = (k) => Math.floor(((k % size) % SPOTS) / (SPOTS / 4));
+  for (let k = 0; k < size * size; k++) photo.set(colors[kind(k)], k * 4);
+  const [i, j] = cell(300, 300);
+  const greens = greensAt(readGreens(photo, size), i, j);
+  const seen = (k) => greens(-1000 + (k + 0.5) * 500, 40);
+  assert.ok(seen(kinds.grove) > 0.8);
+  assert.ok(seen(kinds.lawn) < -0.3);
+  assert.equal(seen(kinds.sand), 0);
+  assert.equal(seen(kinds.sea), 0);
+  assert.equal(greens(1200, 0), 0);
+
+  const { packed, ground, built } = downtown;
+  const busy = occupied(packed);
+  const count = (tile, k) => {
+    let sum = 0;
+    for (const plant of [0, 1, 40, 41]) {
+      const p = tile.points[plant] ?? [];
+      for (let q = 0; q < p.length; q += 5)
+        if (Math.floor((p[q] + 1000) / 500) === k) sum++;
+    }
+    return sum;
+  };
+  const dense = buildTile(packed, ground, greens);
+  const [before, after] = [built, dense].map((t) => count(t, kinds.grove));
+  assert.ok(after > before * 1.2, `${before} trees became ${after}`);
+  assert.ok(count(dense, kinds.sand) <= count(built, kinds.sand) * 1.02);
+  const inside = (tile) =>
+    [0, 1, 40].reduce((sum, kind) => {
+      const p = tile.points[kind];
+      for (let q = 0; q < p.length; q += 5) sum += busy(p[q], p[q + 2]) & 1;
+      return sum;
+    }, 0);
+  assert.ok(inside(dense) <= inside(built), "a tree grows out of a house");
 });
 
 test("no two faces share the same place, which would flicker", () => {

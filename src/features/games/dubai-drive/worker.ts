@@ -19,6 +19,7 @@ import {
   type TileData,
   tileGround,
 } from "./geometry";
+import { greensAt, readGreens, SPOTS } from "./greens";
 import { decodeHeights, decodeRelief } from "./grid";
 import { paintGround, paintSurface, SURFACE } from "./ground-paint";
 import { FINE, groundMesh, type ReliefMesh } from "./relief";
@@ -104,6 +105,29 @@ function terrain(base: string, i: number, j: number) {
     terrains.set(key, h);
   }
   return h;
+}
+
+/** Where trees stand on the photos of the last few squares of 8 km. */
+const groves = new Map<string, Promise<Int8Array | null>>();
+function grove(base: string, i: number, j: number) {
+  const key = `${i}_${j}`;
+  let map = groves.get(key);
+  if (!map) {
+    map = (async () => {
+      if (typeof OffscreenCanvas === "undefined") return null;
+      const image = await picture(`${base}/ground/${key}.webp`);
+      const size = SPOTS * 4;
+      const ctx = new OffscreenCanvas(size, size).getContext("2d", {
+        willReadFrequently: true,
+      });
+      ctx?.drawImage(image, 0, 0, size, size);
+      image.close();
+      return ctx && readGreens(ctx.getImageData(0, 0, size, size).data, size);
+    })().catch(() => null);
+    groves.set(key, map);
+    if (groves.size > 4) groves.delete(groves.keys().next().value as string);
+  }
+  return map;
 }
 
 async function picture(url: string) {
@@ -255,17 +279,26 @@ async function run(
       roads: packed && buildMajorRoads(packed, h.heights),
     };
   }
-  const [h, packed] = await Promise.all([
+  const [h, packed, trees] = await Promise.all([
     terrain(r.base, r.i >> 2, r.j >> 2),
     fetchPacked(`${r.base}/tiles/${name}.bin`),
+    grove(r.base, r.i >> 2, r.j >> 2),
   ]);
-  const tile = buildTile(packed, tileGround(h.heights, r.i, r.j, h.relief));
+  const tile = buildTile(
+    packed,
+    tileGround(h.heights, r.i, r.j, h.relief),
+    trees ? greensAt(trees, r.i, r.j) : undefined,
+  );
   const packing = r.packing ?? null;
   const paint = r.size ? paintGround(packed, r.size, tile.beds) : null;
   return {
     tile,
     paint: packPaint(paint, r.size ?? 0, packing),
-    surface: pack(paintSurface(packed, tile.beds), SURFACE, packing),
+    surface: pack(
+      paintSurface(packed, tile.beds, tile.points),
+      SURFACE,
+      packing,
+    ),
   };
 }
 

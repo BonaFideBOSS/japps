@@ -140,11 +140,18 @@ export function bakeDetail(renderer: THREE.WebGLRenderer, size: number) {
   return target;
 }
 
+/** Mean tone of each layer, all that is left of it once a pixel holds a third. */
+const MEANS = [0.489, 0.5, 0.327, 0.358, 0.439];
+
 /** `detail(layer, position, width)`: an endless surface without a visible tile. */
 export const detailShader = /* glsl */ `
 uniform mediump sampler2DArray uDetail;
+const float MEANS[${LAYERS}] = float[${LAYERS}](${MEANS.map((v) => v.toFixed(3)).join()});
 vec2 detailDx, detailDy;
 vec4 detail(float layer, vec2 p, float size) {
+  // From afar six reads of a large texture would all give the same grey.
+  float across = abs(detailDx.x * detailDy.y - detailDx.y * detailDy.x) / max(sqrt(max(dot(detailDx, detailDx), dot(detailDy, detailDy))), 1e-6);
+  if (across > .3 * size) return vec4(0., 0., .5, MEANS[int(layer + .5)]);
   vec2 uv = p / size;
   float k = textureLod(uNoise, (uv * .63 + layer * 17.) * .00390625, 0.).r * 9., i = floor(k), f = k - i;
   vec4 a = textureGrad(uDetail, vec3(uv + sin(vec2(3., 7.) * i), layer), detailDx / size, detailDy / size);

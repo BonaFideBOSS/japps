@@ -184,7 +184,7 @@ export class NearGround {
   vShade = position.y;`,
         `{
   float g = noise4(vRoot * .045).r * .7 + noise4(vRoot * .21).g * .6 - .25;
-  vec3 grass = mix(vec3(.085, .118, .034), vec3(.165, .185, .07), clamp(g, 0., 1.));
+  vec3 grass = mix(vec3(.066, .108, .024), vec3(.125, .158, .05), clamp(g, 0., 1.));
   diffuseColor.rgb = grass * mix(.55, 1.3, vShade) * (.8 + .4 * hash12(floor(vRoot * 60.)));
 }`,
         "normal = normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz);",

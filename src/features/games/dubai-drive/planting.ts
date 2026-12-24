@@ -1,6 +1,7 @@
 // What grows along streets, in gardens and in the desert, and a map of where
 // nothing may grow. Kinds are listed in foliage.ts.
 import { decodeLines, type Packed } from "./format";
+import { type Greens, SPOT, SPOTS } from "./greens";
 import { TILE } from "./grid";
 import type { Beds } from "./ground-paint";
 import { hash } from "./hash";
@@ -170,6 +171,9 @@ export function plant(
   { arrays, meta }: Packed,
   busy: Busy,
   origin: [number, number],
+  greens?: Greens,
+  /** Plants the map itself brings: x, y, z, turn and scale by kind. */
+  mapped: Record<number, number[]> = {},
 ): { plants: Planted; beds: Beds } {
   const plants: Planted = {};
   const beds: Beds = [];
@@ -180,6 +184,7 @@ export function plant(
   };
   streets(arrays, meta.streets as string[], busy, put, beds);
   gardens(arrays, busy, put);
+  if (greens) thickets(busy, put, greens, plants, mapped);
   desert(busy, put, origin);
   return { plants, beds };
 }
@@ -367,11 +372,20 @@ function streets(
   }
 }
 
-/** Villa gardens: palms, shade trees and bougainvillea against the walls. */
+/** Most plants of one tile that stand in villa gardens. */
+const GARDENS = 9000;
+
+/**
+ * Villa gardens. From above most communities look like a wood with roofs in it:
+ * shade trees and palms along the walls, bushes and bougainvillea below them.
+ */
 function gardens(arrays: Packed["arrays"], busy: Busy, put: Put) {
   const { b_n, b_rings, b_s } = arrays;
   if (!b_n) return;
   const xy = decodeLines(arrays.b_xy, b_n, 0.1);
+  let villas = 0;
+  for (const style of b_s) if (style === 0) villas++;
+  const most = Math.min(8, GARDENS / Math.max(villas, 1));
   let at = 0;
   let ring = 0;
   for (let k = 0; k < b_rings.length; k++) {
@@ -379,34 +393,100 @@ function gardens(arrays: Packed["arrays"], busy: Busy, put: Put) {
     const from = at;
     for (let r = 0; r < b_rings[k]; r++) at += b_n[ring++];
     const seed = hash(xy[from * 2], xy[from * 2 + 1]);
-    if (b_s[k] !== 0 || n < 4 || seed > 0.72) continue;
-    for (let t = 0; t < 2; t++) {
+    if (b_s[k] !== 0 || n < 4 || seed > 0.92) continue;
+    // Some owners plant little; most leave no corner free.
+    const many = Math.round(most * (seed < 0.6 ? 1 : 0.55));
+    for (let t = 0; t < many; t++) {
       const roll = hash(seed * 91, t);
-      const i = Math.floor(roll * n);
+      const i = (Math.floor(hash(seed * 37, 5) * n) + t) % n;
       const j = (i + 1) % n;
       const [ax, az] = [xy[(from + i) * 2], xy[(from + i) * 2 + 1]];
       const [bx, bz] = [xy[(from + j) * 2], xy[(from + j) * 2 + 1]];
       const l = Math.hypot(bx - ax, bz - az);
       if (l < 3) continue;
-      const s = 0.2 + 0.6 * hash(t, seed * 17);
+      const s = 0.05 + 0.9 * hash(t, seed * 17);
       const kind = pick(hash(roll, seed), [
-        [0.28, BOUGAINVILLEA],
+        [0.1, BOUGAINVILLEA],
         [0.24, PALM],
-        [0.2, TREE],
-        [0.2, SHRUB],
+        [0.4, TREE],
+        [0.18, SHRUB],
         [0.08, FLAME],
       ]);
-      const off = kind === SHRUB || kind === BOUGAINVILLEA ? 2.2 : 4.2;
+      const small = kind === SHRUB || kind === BOUGAINVILLEA;
+      const off = (small ? 2.2 : 3.6) + roll * (small ? 1.5 : 3);
       for (const side of [1, -1]) {
         const x = ax + (bx - ax) * s - ((bz - az) / l) * off * side;
         const z = az + (bz - az) * s + ((bx - ax) / l) * off * side;
         if (busy(x, z)) continue;
         busy.mark(x, z, PLANTED);
-        put(kind, x, z, 0, 0.6 + seed * 0.45);
+        put(kind, x, z, 0, 0.7 + hash(x, seed) * 0.5);
         break;
       }
     }
   }
+}
+
+/** Most plants of one tile that only the satellite knows of. */
+const MOST = 5200;
+
+/**
+ * Gardens and groves close up where the satellite sees them closed: trees fill
+ * the gaps between those that the map lists, crown to crown, with palms, broad
+ * trees or ghafs in the lead from one place to the next.
+ */
+function thickets(
+  busy: Busy,
+  put: Put,
+  greens: Greens,
+  plants: Planted,
+  mapped: Record<number, number[]>,
+) {
+  const at = (a: number) => (a + 0.5 - SPOTS / 2) * SPOT;
+  let sum = 0;
+  for (let b = 0; b < SPOTS; b++)
+    for (let a = 0; a < SPOTS; a++) sum += Math.max(greens(at(a), at(b)), 0);
+  if (sum < 1) return;
+  const rate = Math.min(1.35, MOST / sum);
+  // A crown takes about 4 m; what stands there already keeps its place.
+  const wide = 4;
+  const cells = TILE / wide;
+  const taken = new Uint8Array(cells * cells);
+  const spot = (x: number, z: number) =>
+    Math.floor(z / wide + cells / 2) * cells + Math.floor(x / wide + cells / 2);
+  for (const [lists, step, side] of [
+    [plants, 4, 1],
+    [mapped, 5, 2],
+  ] as const)
+    for (const [kind, list] of Object.entries(lists))
+      if (Number(kind) !== HEDGE && Number(kind) !== FLOWERS)
+        for (let i = 0; i < list.length; i += step)
+          taken[spot(list[i], list[i + side])] = 1;
+  for (let b = 0; b < SPOTS; b++)
+    for (let a = 0; a < SPOTS; a++) {
+      const cover = greens(at(a), at(b));
+      if (cover < 0.08) continue;
+      const many = Math.floor(cover * rate + hash(a * 3.7, b * 5.3));
+      const lead = hash(Math.floor(a / 9) * 17, Math.floor(b / 9) * 29);
+      for (let n = 0; n < many; n++) {
+        const x = at(a) + (hash(a + n * 311, b) - 0.5) * SPOT;
+        const z = at(b) + (hash(a, b + n * 523) - 0.5) * SPOT;
+        if (busy(x, z)) continue;
+        const k = spot(x, z);
+        if (taken[k]) continue;
+        taken[k] = 1;
+        const roll = hash(x * 3.1, z * 1.3);
+        const kind = pick(roll, [
+          [lead < 0.34 ? 0.55 : 0.12, PALM],
+          [lead < 0.34 ? 0.2 : lead < 0.78 ? 0.52 : 0.2, TREE],
+          [lead < 0.78 ? 0.06 : 0.46, GHAF],
+          [0.08, FLAME],
+          [0.02, BOUGAINVILLEA],
+          [0.12, SHRUB],
+        ]);
+        const small = kind === SHRUB || kind === BOUGAINVILLEA;
+        put(kind, x, z, 0, (small ? 1.05 : 0.86) + roll * 0.42);
+      }
+    }
 }
 
 /** Dry bushes in loose groups on open ground. */

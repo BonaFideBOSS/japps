@@ -70,7 +70,7 @@ const stops: Omit<Quality, "share">[] = [
     mirror: 0,
     lamps: 128,
     detail: 512,
-    trees: 0.55,
+    trees: 0.5,
     foliage: { atlas: 1024, photo: 64, full: 0.55 },
     leaves: 45,
     leafage: 0.12e6,

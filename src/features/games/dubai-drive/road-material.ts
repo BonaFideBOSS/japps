@@ -10,14 +10,15 @@ vec3 asphalt(vec2 p, float px, out vec2 grainN) {
   vec4 broad = noise4(p * .043), mid = noise4(p * .9), fine = noise4(p * 9.);
   // Stones of 4 to 12 mm, only where a pixel can show them.
   float n1 = smoothstep(.03, .008, px), n2 = smoothstep(.011, .003, px);
-  vec4 stone = noise4(p * 85.), dust = noise4(p * 210. + 9.);
+  vec4 stone = vec4(.5), dust = stone;
+  if (n1 > 0.) { stone = noise4(p * 85.); dust = noise4(p * 210. + 9.); }
   float g = (stone.r - .5) * .5 * n1 + (dust.g - .5) * .42 * n2;
   grainN = ((stone.gb - .5) * n1 + (dust.rb - .5) * .8 * n2) * .42;
-  vec3 c = vec3(.074, .0735, .073) * (.8 + .26 * broad.r + .12 * mid.r + .1 * (fine.r - .5));
+  vec3 c = vec3(.07, .072, .0755) * (.72 + .36 * broad.r + .16 * mid.r + .1 * (fine.r - .5));
   c *= 1. + g;
   // Pale chips polished free by traffic.
   c += smoothstep(.8, .95, stone.a) * n1 * .042;
-  c = mix(c, vec3(.135, .12, .1), smoothstep(.55, .95, broad.g * .6 + mid.b * .4) * .3); // dust
+  c = mix(c, vec3(.13, .121, .108), smoothstep(.55, .95, broad.g * .6 + mid.b * .4) * .26); // dust
   return c;
 }
 `;
@@ -75,6 +76,13 @@ bool drive = kind < 8.5 && bit(flags, 4.) < .5;
 if (drive || kind > 13.5 && kind < 14.5) {
   bool stones = bit(flags, 128.) > .5;
   c = stones ? blockPaving(lp, kind < 8.5 ? vec2(x + 40., s) : lp + 500., px, grainN) : asphalt(lp, px, grainN);
+  // The black of a new surface bleaches to pale grey within ten years: streets
+  // of one kind and width in a quarter were laid at about the same time. Whole
+  // numbers only, so that neighbouring pixels agree.
+  if (!stones) {
+    float age = hash12(vec2(kind, count * 8. + ahead)) * .7 + .3 * noise4(lp * .0021).g;
+    c = mix(c * .74, c * 1.5 + vec3(.012, .011, .009), age * age * (3. - 2. * age));
+  }
   if (kind < 8.5) {
     float oneway = bit(flags, 1.), isLink = bit(flags, 2.);
     // Lanes count from the right-hand edge, which is at -x; the first 'ahead' run forward.
