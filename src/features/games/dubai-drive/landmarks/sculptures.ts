@@ -11,7 +11,7 @@ const DARK: Finish = { kind: METAL, a: "#33302d" };
 export function loveHeart(skin: THREE.Material) {
   const solid = new Solid();
   const unit = 0.168;
-  const middle = 3.6;
+  const middle = 2.88;
   const heart = (t: number, s: number) => {
     const a = t * Math.PI * 2;
     return [
@@ -29,12 +29,12 @@ export function loveHeart(skin: THREE.Material) {
   const ring = surface(96, 24, (u, v) => {
     const b = v * Math.PI * 2 + Math.PI;
     const [x, y] = heart(u, 0.72 + 0.28 * Math.cos(b));
-    return new THREE.Vector3(x, middle + y, 0.95 * Math.sin(b));
+    return new THREE.Vector3(x, middle + y, 1.5 * Math.sin(b));
   });
   // Dished mirror that closes the opening.
   const dish = surface(64, 6, (u, v) => {
     const [x, y] = heart(u, 0.5 * v + 0.001);
-    return new THREE.Vector3(x, middle + y, -0.55 + 0.45 * v * v);
+    return new THREE.Vector3(x, middle + y, -0.5 + 0.4 * v * v);
   });
   const chrome = new THREE.Mesh(
     mergeGeometries([ring, dish]),
@@ -46,7 +46,7 @@ export function loveHeart(skin: THREE.Material) {
     }),
   );
   solid.finish(DARK);
-  solid.prism(rect(1.5, 1.1), -0.2, 0.75).prism(rect(2.2, 1.7), -0.2, 0.36);
+  solid.prism(rect(1.3, 1), -0.2, 0.1);
   const group = new THREE.Group();
   group.add(chrome, solid.build(skin));
   // Turned to the promenade, its back to the Burj Khalifa.

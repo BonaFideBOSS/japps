@@ -8,37 +8,42 @@
       "height": 356,
       "style": "glass",
       "look": "curtain",
-      "source": "skyscrapercenter.com (356 m, 79 floors); gulfnews.com"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "98362669",
       "name": "Grande Signature Residences",
       "style": "glass",
-      "look": "balcony_bands",
-      "glass": "blue",
-      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+      "look": "fins",
+      "glass": "silver",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "wall": "#c4c8c6",
+      "height": 270,
+      "floors": 72,
+      "remove": true
     },
     {
       "id": "1aaf7908",
       "name": "St. Regis Residences Tower 1",
-      "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#e4ddcf",
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#a5a39c",
       "glass": "blue",
-      "source": "roof height published by CTBUH (top 269.3 m), due 2027; earlier taken for Act One, which stands at 62637798",
-      "height": 247.2,
-      "floors": 68
+      "source": "bare concrete frame of about 18 storeys in pictures of 2026, due 2027 with 247 m",
+      "height": 66,
+      "floors": 18
     },
     {
       "id": "06e10998",
       "name": "St. Regis Residences Tower 2",
-      "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#e4ddcf",
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#a5a39c",
       "glass": "blue",
-      "source": "roof height published by CTBUH (top 179.5 m), due 2027; earlier taken for Act Two, which stands at 47f1758a",
-      "height": 159.7,
-      "floors": 44
+      "source": "under construction, due 2027; height of the frame guessed from its twin",
+      "height": 44,
+      "floors": 12
     },
     {
       "id": "67d66fd6",
@@ -58,7 +63,8 @@
       "look": "balcony_bands",
       "wall": "#eeece6",
       "glass": "blue",
-      "source": "curved white balcony bands, appearance from general knowledge of the building"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "60a81329",
@@ -67,7 +73,8 @@
       "look": "balcony_bands",
       "wall": "#eeece6",
       "glass": "blue",
-      "source": "curved white balcony bands, appearance from general knowledge of the building"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "b7505940",
@@ -76,7 +83,8 @@
       "style": "apartment",
       "look": "balcony_bands",
       "wall": "#eeece6",
-      "source": "podium under both towers; height from the podiums of the neighbouring plots"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "297edc97",
@@ -101,7 +109,8 @@
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
-      "source": "appearance from general knowledge of the building"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "3f68a62e",
@@ -109,7 +118,8 @@
       "style": "glass",
       "look": "curtain",
       "glass": "blue",
-      "source": "appearance from general knowledge of the building"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "3be9bbdd",
@@ -337,10 +347,10 @@
       "name": "Ramada Downtown Dubai",
       "style": "apartment",
       "look": "balcony_stacks",
-      "wall": "#dbcaa9",
-      "glass": "blue",
+      "wall": "#cdb28d",
+      "glass": "teal",
       "sign": "RAMADA",
-      "source": "Emaar tower; pale stone and blue glass from general knowledge",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge; sand stone beside sea-green glass in the owner's pictures of 2026",
       "floors": 38
     },
     {
@@ -348,227 +358,249 @@
       "name": "The Residences Tower 1",
       "style": "apartment",
       "look": "balcony_corners",
-      "wall": "#d8c19a",
+      "wall": "#cdb28d",
       "trim": "#dcd0b4",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "stepped",
-      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "38ebe0e8",
       "name": "The Residences Tower 3",
       "style": "apartment",
       "look": "balcony_corners",
-      "wall": "#d8c19a",
+      "wall": "#cdb28d",
       "trim": "#dcd0b4",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "stepped",
-      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "612cbc5c",
       "name": "The Residences Tower 4",
       "style": "apartment",
       "look": "balcony_corners",
-      "wall": "#d8c19a",
+      "wall": "#cdb28d",
       "trim": "#dcd0b4",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "stepped",
-      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
       "height": 85,
-      "floors": 29
+      "floors": 29,
+      "remove": true
     },
     {
       "id": "63140bca",
       "name": "The Residences Tower 5",
       "style": "apartment",
       "look": "balcony_corners",
-      "wall": "#d8c19a",
+      "wall": "#cdb28d",
       "trim": "#dcd0b4",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "stepped",
-      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "cb83d3a9",
       "name": "The Residences Tower 6",
       "style": "apartment",
       "look": "balcony_corners",
-      "wall": "#d8c19a",
+      "wall": "#cdb28d",
       "trim": "#dcd0b4",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "stepped",
-      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
       "height": 76,
-      "floors": 26
+      "floors": 26,
+      "remove": true
     },
     {
       "id": "6c0ef2fa",
       "name": "The Residences Tower 7",
       "style": "apartment",
       "look": "balcony_corners",
-      "wall": "#d8c19a",
+      "wall": "#cdb28d",
       "trim": "#dcd0b4",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "stepped",
-      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "818e97ee",
       "name": "The Residences Tower 8",
       "style": "apartment",
       "look": "balcony_corners",
-      "wall": "#d8c19a",
+      "wall": "#cdb28d",
       "trim": "#dcd0b4",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "stepped",
-      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "b5b7c6ae",
       "name": "The Residences Tower 9",
       "style": "apartment",
       "look": "balcony_corners",
-      "wall": "#d8c19a",
+      "wall": "#cdb28d",
       "trim": "#dcd0b4",
-      "glass": "blue",
+      "glass": "teal",
       "crown": "stepped",
-      "source": "sand coloured tower with an Arabian stepped top, appearance from general knowledge of the building"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "250d4833",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "d6ae619e",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "465b72ff",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "95ecc3c5",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "89cbdca4",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "c5411441",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "51a15ba0",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "9a4a78a4",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "13b1bab6",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "d29a253f",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "a57e82c9",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "714514d5",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "1daba716",
       "name": "The Residences (low block between the towers)",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8c19a",
+      "wall": "#e8dbc2",
       "trim": "#dcd0b4",
-      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building"
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
     },
     {
       "id": "ff4ef9ae",
       "name": "Address Dubai Mall",
       "style": "apartment",
       "look": "balcony_bands",
-      "wall": "#dfd3bd",
-      "glass": "blue",
-      "sign": "ADDRESS",
-      "source": "appearance from general knowledge of the building"
+      "wall": "#bf9468",
+      "glass": "bronze",
+      "source": "bronze bands round a rounded tower, owner packs 034, 035 (S05) and 017 (S04)"
     },
     {
       "id": "f2dd9887",
       "name": "Address Fountain Views",
       "style": "glass",
       "look": "balcony_stacks",
-      "glass": "blue",
-      "source": "three towers on one podium, appearance from general knowledge of the building"
+      "glass": "teal",
+      "source": "three towers on one podium; pale sea-green glass between white rounded balconies, name EMAAR at the top (owner packs 033, 035, S05)",
+      "wall": "#e3e9ea",
+      "trim": "#f2f0ea"
     },
     {
       "id": "cfc33b0b",
@@ -595,10 +627,10 @@
       "name": "Boulevard Point",
       "style": "apartment",
       "look": "balcony_stacks",
-      "wall": "#c4bcb0",
+      "wall": "#8f989d",
       "glass": "black",
       "source": "Emaar tower; pale stone and blue glass from general knowledge; seen in DubaiStreetsWalker uzz_3n9UxTQ-1, eswa96zDfTk-2, KtxvVOOLA3E-2, Wwm6tVwckHs-1 (known by the round screen podium with the CZN Burak sign at its foot; full-height pale piers between dark balcony stacks; piers and a few steps drawn in warm LED lines at night)",
-      "trim": "#4b4e52",
+      "trim": "#c9c4b8",
       "crown": "flat"
     },
     {
@@ -690,7 +722,8 @@
       "wall": "#5b6a75",
       "glass": "blue",
       "crown": "slope",
-      "source": "Wikipedia (168.45 m, 37 floors); bayut.com (pointed arch, all glass)"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "150bebc9",
@@ -702,7 +735,8 @@
       "wall": "#5b6a75",
       "glass": "blue",
       "crown": "slope",
-      "source": "Wikipedia (141 m, 30 floors); bayut.com"
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
     },
     {
       "id": "2d7cbc9b",
@@ -854,7 +888,8 @@
       "look": "arabic",
       "wall": "#d9bf92",
       "trim": "#6d5a48",
-      "source": "sandstone Arabian market building, appearance from general knowledge of the building; seen in DubaiStreetsWalker EODNmk62Nbg-3, YpuoJ4oYa0M-2 (sign readable, white lit letters 'Dubai Mall Souk Al Bahar'; large white EMAAR on the roof; every edge and arch strung with warm bulbs at night)"
+      "source": "sandstone Arabian market building, appearance from general knowledge of the building; seen in DubaiStreetsWalker EODNmk62Nbg-3, YpuoJ4oYa0M-2 (sign readable, white lit letters 'Dubai Mall Souk Al Bahar'; large white EMAAR on the roof; every edge and arch strung with warm bulbs at night)",
+      "remove": true
     },
     {
       "id": "f51e33d0",
@@ -864,7 +899,8 @@
       "wall": "#d2b185",
       "trim": "#6d5a48",
       "glass": "clear",
-      "source": "sandstone Arabian hotel, appearance from general knowledge of the building"
+      "source": "sandstone Arabian hotel, appearance from general knowledge of the building",
+      "remove": true
     },
     {
       "id": "6d9cb054",
@@ -1537,7 +1573,8 @@
       "trim": "#6d5a48",
       "glass": "clear",
       "crown": "flat",
-      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)",
+      "remove": true
     },
     {
       "id": "155109f6",
@@ -1559,7 +1596,8 @@
       "trim": "#6d5a48",
       "glass": "clear",
       "crown": "flat",
-      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)",
+      "remove": true
     },
     {
       "id": "3c413de1",
@@ -2057,6 +2095,45 @@
       "look": "punched",
       "wall": "#dccfb6",
       "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "80107933",
+      "name": "Address Downtown",
+      "remove": true,
+      "source": "hand-made: landmarks/address-downtown.ts and lake-address.ts"
+    },
+    {
+      "id": "2ed1a2c0",
+      "name": "Public",
+      "remove": true,
+      "source": "hand-made: landmarks/lake-walk.ts"
+    },
+    {
+      "id": "f36a1bd4",
+      "name": "Burj Vista (podium)",
+      "floors": 5,
+      "height": 21,
+      "style": "glass",
+      "look": "grid",
+      "wall": "#a9a396",
+      "glass": "green",
+      "crown": "flat",
+      "source": "podium of both towers, pictures of December 2026"
+    },
+    {
+      "id": "2c8c9919",
+      "remove": true,
+      "source": "modelled in landmarks/downtown-mall.ts after pictures of 2026"
+    },
+    {
+      "id": "b6712afb",
+      "remove": true,
+      "source": "part of the same restaurant, landmarks/downtown-mall.ts"
+    },
+    {
+      "id": "63849c6b",
+      "remove": true,
+      "source": "modelled in landmarks/downtown-mall.ts after pictures of 2026"
     }
   ]
 }

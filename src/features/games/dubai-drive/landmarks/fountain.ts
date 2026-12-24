@@ -1,42 +1,28 @@
 import * as THREE from "three";
+import { nozzlePoints, showShader } from "../lake-show";
 import { patch } from "../shaders";
 import { windShader } from "../wind";
 
 /** Kind of the clouds of spray; jets are 0 to 4. */
 const MIST = 5;
 
+/** Where the model is placed. */
+const AT = [178, 180];
+
 /**
- * Dubai Fountain in play: 275 m of jets on the lake, all in one draw call.
- * Rings and arcs sit where the ground shader paints their nozzles.
+ * Dubai Fountain: 275 m of jets on the lake, all in one draw call. They rise
+ * from the rings and arms that the water shader draws under the surface.
  */
 export function dubaiFountain() {
-  const spots: [number, number, number, number][] = [];
-  const add = (x: number, z: number, ring: number, phase: number) =>
-    spots.push([0.94 * x + 0.34 * z, -0.34 * x + 0.94 * z, ring, phase]);
-  const round = (x: number, z: number, r: number, n: number, ring: number) => {
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2;
-      add(x + Math.cos(a) * r, z + Math.sin(a) * r, ring, i / n);
-    }
-  };
-  round(0, 0, 17, 44, 0);
-  round(0, 0, 9, 26, 1);
-  for (const s of [-1, 1]) {
-    round(s * 39, -7, 10, 32, 1);
-    round(s * 62, -17, 6, 22, 2);
+  const spots = nozzlePoints(2.1);
+  // Clouds of spray over the rings and drifting along the arms.
+  spots.forEach(([x, z, kind, phase], i) => {
+    if (i % (kind > 2.5 ? 9 : 16) === 4) spots.push([x, z, MIST, phase]);
+  });
+  for (const spot of spots) {
+    spot[0] -= AT[0];
+    spot[1] -= AT[1];
   }
-  for (const [r, n, ring] of [
-    [88, 84, 3],
-    [118, 112, 4],
-    // Clouds of spray that drift along the two arcs.
-    [88, 11, MIST],
-    [118, 15, MIST],
-  ])
-    for (let i = 0; i < n; i++) {
-      const a = Math.PI / 2 + ((i + 0.5) / n - 0.5) * 2.02;
-      add(Math.cos(a) * r, -96 + Math.sin(a) * r, ring, i / n);
-    }
-  for (const x of [-62, -39, 0, 39, 62]) add(x, -Math.abs(x) / 5, MIST, x / 99);
   const quad = new THREE.PlaneGeometry(1, 1, 1, 6).translate(0, 0.5, 0);
   const g = new THREE.InstancedBufferGeometry();
   g.setIndex(quad.getIndex());
@@ -49,7 +35,7 @@ export function dubaiFountain() {
   );
   g.instanceCount = spots.length;
   // One jet is thin, but together they span the lake.
-  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 20, 0), 140);
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(-44, 20, 30), 190);
   const material = new THREE.MeshStandardMaterial({
     transparent: true,
     depthWrite: false,
@@ -57,7 +43,7 @@ export function dubaiFountain() {
     roughness: 1,
   });
   patch(material, "dubai-fountain", {
-    vertexHead: `uniform float uTime; attribute vec4 aJet; varying vec3 vJet; varying float vTall, vMist;\n${windShader}`,
+    vertexHead: `uniform float uTime, uNight; attribute vec4 aJet; varying vec3 vJet; varying float vTall, vMist;\n${windShader}${showShader}`,
     vertexMain: /* glsl */ `
 // Without music the figures change slowly; each kind of ring keeps its own beat.
 float beat = uTime * .15 + aJet.z * 1.7;
@@ -69,6 +55,7 @@ tall += (aJet.z < .5 ? 46. : 14.) * smoothstep(.93, 1., sin(beat * .5 + 1.));
 vMist = step(4.5, aJet.z);
 // Spray rises with the jets around it, more slowly and never quite gone.
 tall = mix(tall, 7. + 9. * swell, vMist);
+tall *= showing(uTime, uNight);
 vTall = tall;
 float wide = mix(1. + tall * .06, 27., vMist);
 vec3 right = normalize(vec3(viewMatrix[0][0], 0., viewMatrix[2][0]));
@@ -91,7 +78,7 @@ diffuseColor.a = clamp(body * (.42 + .9 * fall * mist * 2.), 0., .92) * smoothst
 if (vMist > .5) {
   float puff = noise4(vec2(j.x * 2.1 + vJet.z * 40. + uTime * .05, j.y * 1.6 - uTime * .12)).r * .6 + noise4(vec2(j.x * 6. - uTime * .1, j.y * 4. + vJet.z * 9.)).g * .4;
   vec2 q = vec2(j.x - .5, j.y * .55) * 2.;
-  diffuseColor.a = smoothstep(1., .1, length(q)) * smoothstep(.3, .8, puff) * smoothstep(0., .12, j.y) * .34;
+  diffuseColor.a = smoothstep(1., .1, length(q)) * smoothstep(.3, .8, puff) * smoothstep(0., .12, j.y) * .34 * smoothstep(5., 13., vTall);
 }
 gGlow = vec3(1., .86, .62) * uNight * (.35 + .9 * (1. - j.y));`,
   });

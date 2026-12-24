@@ -51,6 +51,7 @@ import {
   ROAD_SIDE,
   SOUTH,
 } from "./difc-towers";
+import { downtown } from "./downtown";
 import { emiratesAround } from "./emirates-around";
 import { emiratesMall } from "./emirates-mall";
 import { etihadMuseum } from "./etihad-museum";
@@ -391,6 +392,7 @@ export function coastLandmarks(
   for (const { at, build } of crescentWalk)
     put("Palm Jumeirah promenade", build, ...at);
   list.push(...marinaWalk());
+  for (const [name, build, at] of downtown) put(name, build, ...at);
   for (const { name, at, build } of marinaRoads) put(name, build, ...at);
   for (const [name, build, at] of marinaWest) put(name, build, ...at);
   return list;

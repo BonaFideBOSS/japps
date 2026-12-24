@@ -1,5 +1,7 @@
 import * as THREE from "three";
+import { Model } from "./coat";
 import type { Point } from "./kit";
+import { dress, nightLines } from "./marina-walk-skin";
 import { type Finish, GLASS, LAMP, METAL, SHOP } from "./skin";
 import { circle, grow, Solid } from "./solid";
 
@@ -295,6 +297,29 @@ export function burjKhalifaTrim(skin: THREE.Material) {
     }
   }
   const group = new THREE.Group();
-  group.add(solid.build(skin));
+  group.add(solid.build(skin), ...tierLights().children);
   return group;
+}
+
+/** After dark the fins shine in white lines, brightest below every setback. */
+function tierLights() {
+  const m = new Model(2000);
+  for (const [top, flat] of TIERS) {
+    const ring: Point[] = [];
+    for (let i = 0; i < flat.length; i += 2) ring.push([flat[i], flat[i + 1]]);
+    const p = grow(ring, 0.95);
+    for (const [low, high, glow] of [
+      [18, 0, 0.85],
+      [40, 18, 0.34],
+    ])
+      m.tower(
+        [
+          { y: top - low, p },
+          { y: top - high + 1.6, p },
+        ],
+        nightLines("#f6f8ff", 1.8, 2, glow),
+        null,
+      );
+  }
+  return dress(m.build());
 }

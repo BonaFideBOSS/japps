@@ -1,336 +1,525 @@
-import * as THREE from "three";
+// The bridge of Souk Al Bahar between two basins of Burj Lake: a broad deck
+// under two pairs of gate towers with a timber vault between them, and one step
+// lower, beside it, a second deck with a round place to watch the fountain.
+import {
+  lamp,
+  Model,
+  metal,
+  paint,
+  paved,
+  stone,
+  type Vec,
+  weave,
+} from "./coat";
+import { lettering } from "./dubai-mall";
 import type { Point } from "./kit";
-import { type Finish, LAMP, METAL, STONE } from "./skin";
-import { circle, rect, Solid } from "./solid";
+import {
+  column,
+  flat,
+  groundAt,
+  pierced,
+  plane,
+  row,
+  thread,
+} from "./lake-kit";
 
-/** Yellow plaster, washed by floodlights after dark. */
-const PLASTER: Finish = { kind: LAMP, a: "#c4ab7c", b: "#4d350f" };
-const CARVED: Finish = { kind: STONE, a: "#90847b", w: 0.3, h: 0.3 };
-const LATTICE: Finish = { kind: METAL, a: "#4b4037", w: 0.26, h: 0.26 };
-const SANDSTONE: Finish = { kind: STONE, a: "#c2a37a" };
-const SLABS: Finish = { kind: STONE, a: "#8a7d73", w: 0.9, h: 0.6 };
-const ROUGH: Finish = { kind: STONE, a: "#8b8b87" };
-const TIMBER: Finish = { kind: STONE, a: "#7c4a30" };
+/** Where the model stands and how it is turned: x runs towards the mall. */
+export const BRIDGE_AT: Point = [296, 196];
+const TURN = 0.874;
+/** Heights above the zero of the map. */
+const LOW = 2.4;
+const HIGH = 4.35;
+const PLAZA = 2.75;
 
-/** Top of the paving: high enough to hide the two mapped paths it carries. */
-const DECK = 8.1;
-const FLAT = 29;
-/** The last metres run down: to a path at the mall, to the wall of the Souk. */
-const top = (x: number) =>
-  DECK - Math.max(Math.abs(x) - FLAT, 0) * (x < 0 ? 0.052 : 0.114);
-// Outline as mapped, x along the bridge towards the mall, z to the south-east.
-const PLAN: Point[] = [
-  [-43.8, -9],
+const YELLOW = paint("#d9bd84", 0.85);
+const SANDSTONE = paint("#cda47a", 0.6);
+const SLABS = paved("#bf9a7e", 1.1, 0.7, 0.55);
+const PEBBLES = stone("#a89c92", 0.45);
+const MOSAIC = weave("#e6edf2", "#3473b4", 0.1, 0.3);
+const CARVED = weave("#a8927d", "#7f6b5b", 0.24, 0.35);
+const LATTICE = weave("#4b4037", "#17110d", 0.2, 0.2);
+const TIMBER = paint("#a04f27", 0.5);
+const LANTERN = lamp("#ffcf86", 1);
+
+/** Top of the main deck: a ramp from the square, a few steps at the mall. */
+const deck = (x: number) =>
+  x < -20 ? HIGH - (Math.min(-20 - x, 16.4) / 16.4) * (HIGH - PLAZA) : HIGH;
+const STEPS: Point = [28.4, 33.4];
+const GATES = [-14, 2.4];
+const SIDES = [-2.3, 6.1];
+/** The two decks: main one between z -4.7 and 8.2, the low one beyond. */
+const [NEAR, SPLIT] = [8.2, -4.7];
+const OUTER: Point[] = [
+  [-36.2, -9],
   [-18, -9],
   [-18, -13.6],
   [17, -13.6],
-  [17, -8.5],
-  [36, -8.5],
-  [36, 8.2],
-  [11, 8.2],
-  [11, 11.6],
-  [3.5, 11.6],
-  [3.5, 8.2],
-  [-6, 8.2],
-  [-6, 11.6],
-  [-13.5, 11.6],
-  [-13.5, 8.2],
-  [-40.7, 8.4],
+  [17, -8.7],
+  [33.6, -8.7],
 ];
-/** Middle of the two gates, along the bridge. */
-const GATES = [-21, 20.4];
 
-type Place = (u: number, v: number) => THREE.Vector3;
+type Place = (u: number, v: number) => Vec;
 
-/** Right half of a pointed arch from its spring (t = 0) to the tip (t = 1). */
+/** Half of a pointed arch from its spring (t = 0) to the tip (t = 1). */
 function side(half: number, rise: number, t: number): Point {
-  // Two arcs, each struck from beyond the opposite foot.
   const c = (rise ** 2 - half ** 2) / (2 * half);
   const a = Math.acos(c / (half + c)) * t;
   return [Math.cos(a) * (half + c) - c, Math.sin(a) * (half + c)];
 }
-
-/** Outline of a pointed opening, closed at its foot. */
 function pointed(half: number, spring: number, tip: number, foot: number) {
-  const n = 7;
+  const n = 6;
   const right = Array.from({ length: n + 1 }, (_, k): Point => {
     const [u, v] = side(half, tip - spring, k / n);
     return [u, spring + v];
   });
-  const left = right.map(([u, v]): Point => [-u, v]);
   return [
-    [-half, foot] as Point,
-    ...left,
-    ...right.slice(0, -1).reverse(),
     [half, foot] as Point,
+    ...right,
+    ...right
+      .slice(0, -1)
+      .reverse()
+      .map(([u, v]): Point => [-u, v]),
+    [-half, foot] as Point,
   ];
 }
 
-/** Carved panel with a latticed pointed niche, on one face of a tower. */
-function niche(solid: Solid, at: (d: number) => Place, wide: number) {
-  const [y0, y1] = [4.9, 9.9];
+/** Carved field with a latticed window on one face of a tower. */
+function niche(m: Model, at: (d: number) => Place, wide: number) {
+  const [y0, y1] = [4.6, 8.4];
   const half = wide / 2;
-  const outer = pointed(half * 0.72, 6.5, 9.4, y0);
-  const inner = pointed(half * 0.54, 6.4, 8.8, y0);
-  const diamond = (list: Point[], d: number) =>
-    solid.polygon(
-      list.map(([u, v]) => at(d)(u, v)),
-      list.map(([u, v]) => [(u + v) * Math.SQRT1_2, (v - u) * Math.SQRT1_2]),
-    );
-  solid.finish(CARVED);
-  // Laid stone by stone round the opening, so the diamond joints run through.
   const box: Point[] = [
     [-half, y0],
     [half, y0],
     [half, y1],
     [-half, y1],
   ];
-  const n = outer.length;
-  for (let k = 0; k + 1 < n; k++) {
-    const [a, b] = [outer[k], outer[k + 1]];
-    if (a[0] === b[0] && k === 0)
-      diamond([[-half, a[1]], a, b, [-half, b[1]]], 0.08);
-    else if (k === n - 2) diamond([b, [half, b[1]], [half, a[1]], a], 0.08);
-    else if (b[0] <= 0) {
-      if (Math.abs(a[1] - b[1]) + Math.abs(a[0] - b[0]) > 1e-4)
-        diamond([[-half, a[1]], a, b, [-half, b[1]]], 0.08);
-    } else diamond([b, [half, b[1]], [half, a[1]], a], 0.08);
-  }
-  const peak = Math.max(...outer.map((p) => p[1]));
-  diamond([[-half, peak], [half, peak], box[2], box[3]], 0.08);
-  solid.finish({ kind: STONE, a: "#6f655e" });
-  for (const [u, v, w, h] of [
-    [0, y1, wide + 0.2, 0.12],
-    [0, y0 - 0.12, wide + 0.2, 0.12],
-  ])
-    solid.figure(
-      [
-        [u - w / 2, v],
-        [u + w / 2, v],
-        [u + w / 2, v + h],
-        [u - w / 2, v + h],
-      ],
-      [],
-      at(0.14),
+  const lay = (list: Point[], d: number, finish: typeof CARVED) =>
+    flat(
+      m,
+      list.map(([u, v]) => at(d)(u, v)),
+      finish,
     );
-  solid
-    .finish(PLASTER)
-    .figure([...outer, ...[...inner].reverse()], [], at(0.16));
-  solid.finish(LATTICE);
-  diamond(inner, 0.1);
+  lay(box, 0.06, CARVED);
+  lay(pointed(half * 0.66, 6, 8.1, y0 + 0.1), 0.1, YELLOW);
+  lay(pointed(half * 0.48, 5.95, 7.6, y0 + 0.3), 0.14, LATTICE);
 }
 
-function tower(solid: Solid, x: number, z: number) {
-  const [w, d, open] = [4.6, 5.6, 4.3];
-  const y = DECK;
-  // Four corner piers carry the upper storey; the way through is open.
-  solid.finish(PLASTER);
+function tower(m: Model, x: number, z: number) {
+  const [w, d, open] = [4.3, 4.7, 3.5];
+  const y = HIGH;
   for (const i of [-1, 1])
     for (const j of [-1, 1]) {
-      const [u, v] = [x + i * (w / 2 - 0.5), z + j * (d / 2 - 0.55)];
-      solid.wall(rect(1, 1.1, u, v), y - 0.4, y + open, 2);
-      // Small corbels under the lintel.
-      solid.box(1.5, 0.35, 0.8, u - i * 0.25, y + open - 0.35, v);
-      solid.box(0.8, 0.35, 1.7, u, y + open - 0.35, v - j * 0.3);
+      const [u, v] = [x + i * (w / 2 - 0.5), z + j * (d / 2 - 0.5)];
+      m.box([u, y - 0.4, v], [1, open + 0.4, 1], YELLOW);
+      m.fine = true;
+      m.box([u - i * 0.25, y + open - 0.35, v], [1.5, 0.35, 0.8], YELLOW);
+      m.box([u, y + open - 0.35, v - j * 0.25], [0.8, 0.35, 1.5], YELLOW);
+      // Half round lamps of pierced metal on the outside.
+      if (i * Math.sign(x + 6) > 0)
+        m.bar(
+          [
+            [u + i * 0.52, y + 2.2, v],
+            [u + i * 0.52, y + 3.4, v],
+          ],
+          0.24,
+          lamp("#b9a47c", 0.75),
+          8,
+        );
+      m.fine = false;
     }
-  const body = rect(w, d, x, z);
-  solid.wall(body, y + open, y + 10.7, 2);
-  solid.finish({ kind: STONE, a: "#4b4138" }).cap(body, y + open, true);
-  solid.finish(PLASTER);
-  const lip = rect(w + 0.9, d + 0.9, x, z);
-  solid.wall(body, y + 10.4, y + 10.8, 2, lip);
-  solid.wall(lip, y + 10.8, y + 11.1, 2).cap(lip, y + 11.1);
+  m.box([x, y + open, z], [w, 9.2 - open, d], YELLOW);
+  m.box([x, y + 8.75, z], [w + 0.5, 0.25, d + 0.5], YELLOW);
+  m.box([x, y + 9, z], [w + 0.95, 0.35, d + 0.95], YELLOW);
   for (const s of [-1, 1]) {
-    const face =
-      (d_: number): Place =>
-      (u, v) =>
-        new THREE.Vector3(x + s * (w / 2 + d_), y + v, z - s * u);
-    niche(solid, face, 3.9);
-    const flank =
-      (d_: number): Place =>
-      (u, v) =>
-        new THREE.Vector3(x + s * u, y + v, z + s * (d / 2 + d_));
-    niche(solid, flank, 3);
-    // Ribbed half-round wall lights.
-    for (const j of [-1, 1]) {
-      solid.finish({ kind: LAMP, a: "#77716b", b: "#a8762e" });
-      const [u, v] = [x + s * (w / 2 + 0.02), z + j * (d / 2 - 0.55)];
-      solid.prism(circle(0.21, 8, u, v), y + 2.9, y + 4.2);
-    }
+    niche(m, (o) => (u, v) => [x + s * (w / 2 + o), y + v, z - s * u], 3.4);
+    niche(m, (o) => (u, v) => [x + s * u, y + v, z + s * (d / 2 + o)], 3);
   }
 }
 
-/** Pointed vault of crossing timbers between the gates, pergolas beside it. */
-function vault(solid: Solid, from: number, to: number) {
-  const half = 2.35;
+/** Pointed vault of crossing timbers, flat pergolas on both sides of it. */
+function vault(m: Model, from: number, to: number) {
+  const [half, mid, y] = [2.1, (SIDES[0] + SIDES[1]) / 2, HIGH];
   const long = to - from;
-  const y = DECK;
-  const at = (x: number, v: number) => {
-    const [z, h] = side(half, 4.6, 1 - Math.abs(v));
-    return new THREE.Vector3(x, y + 2 + h, Math.sign(v) * z);
+  const at = (x: number, v: number): Vec => {
+    const [z, h] = side(half, 3.4, 1 - Math.abs(v));
+    return [x, y + 2.6 + h, mid + Math.sign(v || 1) * z];
   };
-  solid.finish(TIMBER);
-  const steps = 10;
-  const bays = 12;
+  const [steps, bays] = [8, 5];
   const bay = long / bays;
   const line = (f: (v: number) => number, r: number) => {
-    let run: THREE.Vector3[] = [];
+    let run: Vec[] = [];
     for (let k = 0; k <= steps; k++) {
       const v = (k / steps) * 2 - 1;
       const x = f(v);
       if (x >= from - 0.01 && x <= to + 0.01) run.push(at(x, v));
       else {
-        if (run.length > 1) solid.tube(run, r, 4);
+        if (run.length > 1) m.bar(run, r, TIMBER, 4);
         run = [];
       }
     }
-    if (run.length > 1) solid.tube(run, r, 4);
+    if (run.length > 1) m.bar(run, r, TIMBER, 4);
   };
   for (let i = 0; i <= bays; i++) line(() => from + i * bay, 0.12);
-  for (let i = -2; i <= bays + 2; i++) {
-    line((v) => from + (i + v * 1.5) * bay, 0.075);
-    line((v) => from + (i - v * 1.5) * bay, 0.075);
+  m.fine = true;
+  for (let i = -1; i <= bays + 1; i++) {
+    line((v) => from + (i + v * 1.4) * bay, 0.075);
+    line((v) => from + (i - v * 1.4) * bay, 0.075);
   }
-  for (const v of [-1, -0.7, -0.35, 0.001, 0.35, 0.7, 1])
-    solid.beam(at(from, v), at(to, v), 0.08, 4);
+  m.fine = false;
+  for (const v of [-1, -0.62, -0.3, 0.001, 0.3, 0.62, 1])
+    m.bar([at(from, v), at(to, v)], 0.08, TIMBER, 4);
   for (const s of [-1, 1]) {
-    const [a, b] = [half * s, 7.6 * s];
+    const [a, b] = [mid + half * s, mid + 6.1 * s];
     for (const z of [a, b]) {
-      solid.box(long, 0.3, 0.18, (from + to) / 2, y + 3.1, z);
-      for (let i = 0; i <= 6; i++)
-        solid.box(0.26, 3.1, 0.26, from + (i / 6) * long, y, z);
+      m.box([(from + to) / 2, y + 2.9, z], [long, 0.28, 0.18], TIMBER);
+      for (let i = 0; i <= 4; i++)
+        m.box(
+          [from + 0.3 + (i / 4) * (long - 0.6), y, z],
+          [0.3, 2.9, 0.3],
+          TIMBER,
+        );
     }
-    const n = Math.floor(long / 0.75);
+    m.fine = true;
+    const n = Math.floor(long / 0.62);
     for (let i = 0; i <= n; i++)
-      solid.box(
-        0.1,
-        0.22,
-        Math.abs(b - a) + 1,
-        from + (i / n) * long,
-        y + 3.4,
-        (a + b) / 2,
+      m.box(
+        [from + (i / n) * long, y + 3.18, (a + b) / 2],
+        [0.09, 0.2, Math.abs(b - a) + 1],
+        TIMBER,
       );
+    m.fine = false;
   }
-  // Lanterns down the middle.
-  solid.finish({ kind: LAMP, a: "#d9b873", b: "#ffb650" });
-  for (let i = 1; i < bays; i += 2)
-    solid.box(0.3, 0.5, 0.3, from + i * bay, y + 5.2, 0);
+  for (let i = 0; i < bays; i += 2)
+    m.box([from + (i + 0.5) * bay, y + 4.7, mid], [0.32, 0.5, 0.32], LANTERN);
 }
 
-/** Sandstone balustrade: posts with balls, lattice panels between. */
-function balustrade(solid: Solid, a: Point, b: Point) {
+/** Sandstone balustrade: posts with balls and pierced panels between them. */
+function balustrade(m: Model, a: Point, b: Point, top: (x: number) => number) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const [tx, tz] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
-  const turn = Math.atan2(tz, tx);
-  const n = Math.max(Math.round(l / 3.6), 1);
-  const p = (s: number, h: number) => {
+  const turn = Math.atan2(-tz, tx);
+  const n = Math.max(Math.round(l / 3.3), 1);
+  const p = (s: number, h: number): Vec => {
     const x = a[0] + tx * s;
-    return new THREE.Vector3(x, top(x) + h, a[1] + tz * s);
+    return [x, top(x) + h, a[1] + tz * s];
   };
-  const ball = (x: number, y: number, z: number) => {
-    const rings = [0.1, 0.2, 0.2, 0.08].map((r) => circle(r, 8, x, z));
-    for (const [k, at] of [0, 0.15, 0.22].entries())
-      solid.wall(rings[k], y + at, y + [0.15, 0.22, 0.36][k], 0, rings[k + 1]);
-    solid.cap(rings[3], y + 0.36);
-  };
-  solid.finish(SANDSTONE);
   for (let i = 0; i <= n; i++) {
     const s = (l * i) / n;
-    const { x, y, z } = p(s, 0);
-    solid.box(0.42, 1.25, 0.42, x, y - 0.1, z, turn);
-    solid.box(0.56, 0.12, 0.56, x, y + 1.15, z, turn);
-    ball(x, y + 1.27, z);
+    m.box(p(s, -0.1), [0.4, 1.25, 0.4], SANDSTONE, turn);
+    const q = p(s, 0);
+    m.fine = true;
+    m.bar(
+      [
+        [q[0], q[1] + 1.15, q[2]],
+        [q[0], q[1] + 1.34, q[2]],
+        [q[0], q[1] + 1.52, q[2]],
+      ],
+      0.2,
+      SANDSTONE,
+      5,
+      0.09,
+    );
+    m.fine = false;
     if (i === n) break;
-    const [s0, s1] = [s + 0.2, s + l / n - 0.2];
-    solid.beam(p(s0, 0.1), p(s1, 0.1), 0.15, 4);
-    solid.beam(p(s0, 1), p(s1, 1), 0.15, 4);
-    const m = 5;
-    for (let k = 0; k < m; k++) {
-      const [u, v] = [k, k + 1].map((q) => s0 + ((s1 - s0) * q) / m);
-      solid.beam(p(u, 0.2), p(v, 0.92), 0.05, 4);
-      solid.beam(p(v, 0.2), p(u, 0.92), 0.05, 4);
+    const [s0, s1] = [s + 0.18, s + l / n - 0.18];
+    m.bar([p(s0, 0.98), p(s1, 0.98)], 0.16, SANDSTONE, 4);
+    m.bar([p(s0, 0.1), p(s1, 0.1)], 0.16, SANDSTONE, 4);
+    m.fine = true;
+    // Eight-pointed stars, drawn as two crossing lattices.
+    const k = 3;
+    const strip = (u: Point, v: Point) => {
+      const h = 0.05;
+      const [c, d] = [p(u[0], u[1]), p(v[0], v[1])];
+      const steep = Math.abs(v[1] - u[1]) > Math.abs(v[0] - u[0]) ? h : 0;
+      const flatly = steep ? 0 : h;
+      const by = (q_: Vec, e: number): Vec => [
+        q_[0] + tx * steep * e,
+        q_[1] + flatly * e,
+        q_[2] + tz * steep * e,
+      ];
+      flat(m, [by(c, -1), by(d, -1), by(d, 1), by(c, 1)], SANDSTONE);
+    };
+    for (let j = 0; j < k; j++) {
+      const [u, v] = [j, j + 1].map((q_) => s0 + ((s1 - s0) * q_) / k);
+      const c = (u + v) / 2;
+      strip([u, 0.18], [v, 0.9]);
+      strip([v, 0.18], [u, 0.9]);
+      strip([u, 0.54], [c, 0.88]);
+      strip([c, 0.88], [v, 0.54]);
+      strip([u, 0.54], [c, 0.2]);
+      strip([c, 0.2], [v, 0.54]);
     }
+    m.fine = false;
   }
 }
 
-/** Rough grey field in the paving inside a line of blue and white mosaic. */
-function field(solid: Solid, x0: number, x1: number, half: number) {
-  const y = DECK + 0.012;
-  const quad = (a: number, b: number, c: number, d: number, h = y) =>
-    solid.cap(
-      [
-        [a, c],
-        [a, d],
-        [b, d],
-        [b, c],
-      ],
-      h,
-    );
-  solid.finish(ROUGH);
-  quad(x0, x1, -half, half);
-  const s = 0.22;
-  const tint = ["#3f78b4", "#dfe6ea"];
-  const run = (n: number, put: (k: number) => void) => {
-    for (let k = 0; k < n; k++) {
-      solid.finish({ kind: STONE, a: tint[k & 1] });
-      put(k);
-    }
-  };
-  const [nx, nz] = [Math.floor((x1 - x0) / s), Math.floor((half * 2) / s)];
-  for (const z of [-half, half - s])
-    run(nx, (k) => quad(x0 + k * s, x0 + k * s + s, z, z + s, y + 0.006));
-  for (const x of [x0, x1 - s])
-    run(nz, (k) => quad(x, x + s, -half + k * s, -half + k * s + s, y + 0.006));
-}
-
-/**
- * Footbridge from Souk Al Bahar to the mall: one broad stone deck over the two
- * mapped paths, a gate of two towers at either end and a timber vault between.
- * Sizes by eye from the deck; the second gate and the length are estimates.
- */
-export function soukBridge(skin: THREE.Material) {
-  const solid = new Solid();
-  solid.finish(SLABS);
-  const inner = PLAN.map(
-    ([x, z]): Point => [Math.min(Math.max(x, -FLAT), FLAT), z],
+/** Stout round pillar with a lantern at the end of a balustrade. */
+function pillar(m: Model, x: number, y: number, z: number) {
+  m.bar(
+    [
+      [x, y - 0.3, z],
+      [x, y + 0.28, z],
+    ],
+    1.05,
+    SANDSTONE,
+    10,
   );
-  solid.cap(inner, DECK);
-  for (const s of [-1, 1]) {
-    const [a, b] = s < 0 ? [-9, 8.4] : [-8.5, 8.2];
-    const [p, q] = s < 0 ? [-43.8, -40.7] : [36, 36];
-    solid.cap(
+  column(m, [x, y + 0.2, z], 1.75, 0.62, SANDSTONE);
+  m.bar(
+    [
+      [x, y + 1.9, z],
+      [x, y + 2.05, z],
+    ],
+    0.95,
+    SANDSTONE,
+    10,
+  );
+  m.bar(
+    [
+      [x, y + 2.05, z],
+      [x, y + 2.75, z],
+    ],
+    0.16,
+    LANTERN,
+    6,
+    0.24,
+  );
+  m.bar(
+    [
+      [x, y + 2.75, z],
+      [x, y + 3.05, z],
+    ],
+    0.28,
+    metal("#6b4a30"),
+    6,
+    0.03,
+  );
+}
+
+/** Field of pebbles in the paving inside a line of blue and white mosaic. */
+function field(
+  m: Model,
+  [x0, x1, z0, z1]: number[],
+  y: number,
+  look = PEBBLES,
+) {
+  const quad = (
+    a: number,
+    b: number,
+    c: number,
+    d: number,
+    h: number,
+    f: typeof look,
+  ) =>
+    flat(
+      m,
       [
-        [FLAT * s, a],
-        [p, a],
-        [q, b],
-        [FLAT * s, b],
+        [a, h, d],
+        [b, h, d],
+        [b, h, c],
+        [a, h, c],
       ],
-      top,
+      f,
+    );
+  quad(x0, x1, z0, z1, y + 0.03, look);
+  const s = 0.2;
+  quad(x0, x1, z0, z0 + s, y + 0.055, MOSAIC);
+  quad(x0, x1, z1 - s, z1, y + 0.055, MOSAIC);
+  quad(x0, x0 + s, z0, z1, y + 0.055, MOSAIC);
+  quad(x1 - s, x1, z0, z1, y + 0.055, MOSAIC);
+}
+
+function draw(m: Model) {
+  // Main deck: ramp, level middle, then two flights with a landing.
+  const over = (x0: number, x1: number) =>
+    flat(
+      m,
+      [
+        [x0, deck(x0), NEAR],
+        [x1, deck(x1), NEAR],
+        [x1, deck(x1), SPLIT],
+        [x0, deck(x0), SPLIT],
+      ],
+      SLABS,
+    );
+  over(-37, -20);
+  over(-20, STEPS[0]);
+  const n = 12;
+  for (let k = 0; k < n; k++) {
+    // A landing half way up.
+    const x = STEPS[0] + (k + (k > 5 ? 2.4 : 0)) * 0.36;
+    const y = HIGH - ((k + 1) * (HIGH - 2.2)) / (n + 1);
+    const run = k === 5 ? 1.25 : 0.42;
+    m.box(
+      [x + run / 2, y - 0.5, (NEAR + SPLIT) / 2],
+      [run, 0.5, NEAR - SPLIT],
+      SLABS,
     );
   }
-  solid.finish({ kind: STONE, a: "#b89d78", w: 1.6, h: 0.7 });
-  solid.wall(PLAN, DECK - 1.5, top, 2);
-  solid.finish({ kind: STONE, a: "#6f6559" }).cap(PLAN, DECK - 1.5, true);
-  solid.finish(SANDSTONE);
-  PLAN.forEach((a, i) => {
-    const b = PLAN[(i + 1) % PLAN.length];
-    // The two ends stay open.
-    if (Math.abs(a[0]) > 32 && Math.abs(b[0]) > 32) return;
-    const cut = ([x, z]: Point): Point => [
-      x - Math.sign(x) * (Math.abs(x) > 30 ? 0.4 : 0),
-      z - Math.sign(z) * 0.25,
+  // Low deck with its bay.
+  m.solid(
+    [...OUTER, [33.6, SPLIT], [-36.2, SPLIT]],
+    LOW - 0.75,
+    LOW,
+    YELLOW,
+    SLABS,
+  );
+  // Yellow wall between the two, shallow arches towards the small basin.
+  const wall = plane([-37, SPLIT], [32, SPLIT]);
+  flat(
+    m,
+    [
+      wall.at(0, LOW - 0.5, 0),
+      wall.at(17, LOW - 0.5, 0),
+      wall.at(60.4, LOW - 0.5, 0),
+      wall.at(65.4, LOW - 0.5, 0),
+      wall.at(65.4, HIGH, 0),
+      wall.at(17, HIGH, 0),
+      wall.at(0, PLAZA, 0),
+    ],
+    YELLOW,
+  );
+  const front = plane([-37, NEAR], [33.4, NEAR]);
+  pierced(
+    m,
+    front,
+    [17, 65.4, -1, HIGH - 0.02],
+    [
+      ...row(18, 43, 3, {
+        y: 0.35,
+        w: 7,
+        h: 2.6,
+        top: "low",
+        deep: 5,
+        back: SHADE,
+      }),
+      ...row(43, 64, 2, {
+        y: 0.35,
+        w: 8.4,
+        h: 2.6,
+        top: "low",
+        deep: 5,
+        back: SHADE,
+      }),
+    ],
+    YELLOW,
+    { steps: 5 },
+  );
+  flat(
+    m,
+    [
+      front.at(0, -1, 0),
+      front.at(17, -1, 0),
+      front.at(17, HIGH - 0.02, 0),
+      front.at(0, PLAZA, 0),
+    ],
+    YELLOW,
+  );
+  for (const x of GATES)
+    m.bar(
+      [
+        [x, -1, NEAR - 0.4],
+        [x, HIGH - 0.1, NEAR - 0.4],
+      ],
+      2.6,
+      YELLOW,
+      8,
+    );
+
+  // Balustrades: both edges, the bay, and the middle of the stairs.
+  const stair = (x: number) =>
+    x > STEPS[0] ? HIGH - ((x - STEPS[0]) / 5) * (HIGH - 2.3) : deck(x);
+  const low = () => LOW;
+  balustrade(m, [-35.6, NEAR - 0.25], [-22, NEAR - 0.25], deck);
+  balustrade(m, [-20, NEAR - 0.25], [STEPS[0], NEAR - 0.25], deck);
+  balustrade(m, [STEPS[0], NEAR - 0.25], [STEPS[1], NEAR - 0.25], stair);
+  balustrade(m, [STEPS[0], 1.8], [STEPS[1], 1.8], stair);
+  balustrade(m, [-35.6, SPLIT + 0.25], [-20, SPLIT + 0.25], deck);
+  balustrade(m, [-18, SPLIT + 0.25], [STEPS[0], SPLIT + 0.25], deck);
+  balustrade(m, [STEPS[0], SPLIT + 0.25], [STEPS[1], SPLIT + 0.25], stair);
+  for (let i = 1; i < OUTER.length; i++) {
+    const inside = ([x, z]: Point): Point => [
+      x - Math.sign(x + 0.5) * (Math.abs(x) > 30 ? 0.6 : 0.25),
+      z + 0.25,
     ];
-    balustrade(solid, cut(a), cut(b));
-  });
-  for (const x of GATES) for (const s of [-1, 1]) tower(solid, x, s * 5.1);
-  vault(solid, GATES[0] + 2.5, GATES[1] - 2.5);
-  field(solid, -28.7, -23.8, 2.1);
-  field(solid, 23.3, 28.7, 2.1);
-  field(solid, -17.6, -6.4, 1.6);
-  field(solid, -5.4, 5.4, 1.6);
-  field(solid, 6.4, 17, 1.6);
-  const group = new THREE.Group();
-  group.add(solid.build(skin));
-  group.rotation.y = 0.874;
+    balustrade(m, inside(OUTER[i - 1]), inside(OUTER[i]), low);
+  }
+  for (const [x, y, z] of [
+    [-20.8, deck(-20.8), NEAR - 0.4],
+    [-18.9, deck(-18.9), SPLIT + 0.4],
+    [-35.8, PLAZA, NEAR - 0.6],
+    [-35.8, PLAZA, SPLIT + 0.6],
+    [18, HIGH, NEAR - 0.4],
+    [18, HIGH, SPLIT + 0.4],
+    [-17.6, LOW, -13.2],
+    [16.6, LOW, -13.2],
+    [33, 2.3, -8.4],
+  ] as Vec[])
+    pillar(m, x, y, z);
+
+  for (const x of GATES) for (const z of SIDES) tower(m, x, z);
+  vault(m, GATES[0] + 2.2, GATES[1] - 2.2);
+
+  m.fine = true;
+  const mid = (SIDES[0] + SIDES[1]) / 2;
+  field(m, [-20, -16.6, mid - 2, mid + 2], HIGH);
+  field(m, [5.2, 10.4, mid - 2.6, mid + 2.6], HIGH);
+  field(m, [11.2, 19, mid - 3.2, mid + 3.2], HIGH);
+  field(m, [19.8, 26, mid - 2.6, mid + 2.6], HIGH);
+  for (let x = -34; x < 31; x += 4.4)
+    if (x < -20 || x > 16) field(m, [x, x + 3.6, -7.6, -6], LOW, SLABS);
+  // Rings of mosaic on the place to watch from.
+  for (const [r, w] of [
+    [4, 0.18],
+    [2.7, 0.12],
+    [1.4, 0.12],
+  ])
+    m.tower(
+      [r + w, r].map((q, i) => ({
+        y: LOW + 0.03 + i * 0.012,
+        p: Array.from({ length: 28 }, (_, k): Point => {
+          const a = (k / 28) * Math.PI * 2;
+          return [Math.cos(a) * q - 0.5, Math.sin(a) * q - 9.2];
+        }),
+      })),
+      MOSAIC,
+      null,
+    );
+  field(m, [-17, -6, -11, -7.4], LOW, SLABS);
+  field(m, [5, 16, -11, -7.4], LOW, SLABS);
+  m.fine = false;
+  thread(
+    m,
+    [-36, PLAZA - 0.3, NEAR + 0.05],
+    [-20, HIGH - 0.4, NEAR + 0.05],
+    0.05,
+    0.35,
+  );
+  thread(
+    m,
+    [-20, HIGH - 0.4, NEAR + 0.05],
+    [30, HIGH - 0.4, NEAR + 0.05],
+    0.05,
+    0.35,
+  );
+}
+const SHADE = paint("#4c4a3c");
+
+export function soukBridge() {
+  const m = new Model(420);
+  m.at(0, -groundAt(...BRIDGE_AT), 0, 0, () => draw(m));
+  const group = m.build();
+  // The name over each gate that is walked towards.
+  for (const [x, s] of [
+    [GATES[1], 1],
+    [GATES[0], -1],
+  ])
+    for (const z of SIDES) {
+      const word = lettering("DUBAI MALL", 2, "#5a4630");
+      word.position.set(x + s * 2.27, HIGH + 8.57 - groundAt(...BRIDGE_AT), z);
+      word.rotation.y = (s * Math.PI) / 2;
+      group.add(word);
+    }
+  group.rotation.y = TURN;
   return group;
 }

@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { detailShader } from "./detail";
 import { mirror } from "./facade";
+import { nozzleShader, showShader } from "./lake-show";
 import { reliefShader } from "./relief";
 import { threeSided } from "./rock";
 import {
@@ -157,7 +158,7 @@ varying vec4 vGround; varying vec3 vWorldP; varying vec3 vRelief; varying vec2 v
 uniform sampler2D uPhoto, uShore, uPaint, uSurface;
 uniform float uWet, uHasPaint;
 float wet = 0.; vec3 waveN = vec3(0., 1., 0.); vec2 bump = vec2(0.), slope = vec2(0.);
-${water}${surf}${sandShader}${reading}${mirror}${detailShader}${threeSided}${reliefShader}${paving}
+${water}${surf}${nozzleShader}${showShader}${sandShader}${reading}${mirror}${detailShader}${threeSided}${reliefShader}${paving}
 // Turns a blurry map edge into a crisp, slightly ragged one.
 float edge(float v, float rag, float w) { return smoothstep(.5 - w, .5 + w, v + rag); }`,
     color: /* glsl */ `
@@ -311,7 +312,7 @@ if (shore > -3.) {
   sea = mix(sea, vec3(.3, .33, .25), beach * exp(-max(swash, 0.) * .35) * .8);
   sea = min(sea, vec3(.16, .3, .32));
   // The lake below the Burj Khalifa has a painted turquoise floor.
-  sea = mix(sea, mix(vec3(.035, .27, .3), vec3(.02, .2, .255), g0.r), lagoon);
+  sea = mix(sea, mix(vec3(.022, .41, .42), vec3(.014, .34, .38), g0.r), lagoon);
   vec2 calmer = vCalm;
   sea = mix(sea, mix(vec3(.026, .085, .078), vec3(.016, .055, .046), calmer.y), min(calmer.x * 1.3, 1.) * (1. - lagoon));
   if (dist < 9000.) waveN = mix(waves(gp, t, dist, max(calmer.x, lagoon)), waveN, 1. - smoothstep(-.5, 1.5, shore));
@@ -322,24 +323,19 @@ if (shore > -3.) {
     waveN = normalize(waveN - vec3(out_.x, 0., out_.y) / max(length(out_), 1e-3) * rise_);
   }
   sea *= mix(.86 + .28 * noise4(gp * .0043 + 3.).g, 1., max(lagoon, calmer.x));
-  // The Dubai Fountain: five rings and two long arcs of nozzles under the water.
+  // The Dubai Fountain: rings and arms of nozzles over a darker floor, see lake-show.ts.
   if (lagoon > .9 && wet > .5) {
-    vec2 f = mat2(.94, .34, -.34, .94) * (gp - vec2(178., 180.));
-    float ring = abs(length(f) - 17.);
-    ring = min(ring, abs(length(f) - 9.));
-    ring = min(ring, abs(length(f - vec2(39., -7.)) - 10.));
-    ring = min(ring, abs(length(f - vec2(-39., -7.)) - 10.));
-    ring = min(ring, abs(length(f - vec2(62., -17.)) - 6.));
-    ring = min(ring, abs(length(f - vec2(-62., -17.)) - 6.));
-    vec2 bow = f - vec2(0., -96.);
-    if (bow.y > abs(bow.x) * .62) ring = min(ring, min(abs(length(bow) - 88.), abs(length(bow) - 118.)));
-    float soft = .5 + fwidth(gp.x);
-    sea = mix(sea, vec3(.012, .07, .085), (1. - smoothstep(.8, .8 + soft, ring)) * .85);
+    float ring = nozzles(gp), soft = .35 + fwidth(gp.x) * .7;
+    sea = mix(sea, vec3(.012, .15, .19), smoothstep(-.6, .6 + soft, basin(gp)) * .8);
+    sea = mix(sea, vec3(.006, .045, .06), (1. - smoothstep(.3, .3 + soft, mix(abs(ring - 1.), max(ring - .9, 0.), smoothstep(.3, 1.2, soft)))) * .75);
     // Where the jets fall back the water is torn up and white, and the mirror breaks.
-    vec4 torn = noise4(gp * 1.9 + vec2(t * 1.3, -t)), drops = noise4(gp * 5.3 - vec2(t * 2.1, t * 1.7));
-    float stir = exp(-ring * .3);
-    waveN = normalize(waveN + vec3(torn.r - .5, 0., torn.g - .5) * stir * .55 + vec3(drops.r - .5, 0., drops.g - .5) * stir * .3);
-    sea = mix(sea, vec3(.55), smoothstep(.62, .85, torn.b * .5 + drops.b * .5 + stir * .2) * stir * .55);
+    float show_ = showing(t, uNight);
+    if (show_ > 0.) {
+      vec4 torn = noise4(gp * 1.9 + vec2(t * 1.3, -t)), drops = noise4(gp * 5.3 - vec2(t * 2.1, t * 1.7));
+      float stir = exp(-ring * .3) * show_;
+      waveN = normalize(waveN + vec3(torn.r - .5, 0., torn.g - .5) * stir * .55 + vec3(drops.r - .5, 0., drops.g - .5) * stir * .3);
+      sea = mix(sea, vec3(.55), smoothstep(.62, .85, torn.b * .5 + drops.b * .5 + stir * .2) * stir * .55);
+    }
   }
   sea = mix(sea, vec3(.7, .71, .7) * mix(1., froth_, smoothstep(2., .3, px)), foam_ * .9 * (1. - lagoon));
   // Foam catches what light there is, at night that of the city and the moon.
@@ -351,7 +347,7 @@ if (shore > -3.) {
     float fres = .02 + .8 * pow(1. - clamp(-V.y, 0., 1.), 5.);
     vec4 seen_ = uMirrorOn > 0. ? towers(vWorldP, V, waveN) : vec4(0.);
     vec3 calm = sea * (.4 + .5 * max(uSun.y, 0.)) * uDay + fres * mix(cityMirror(vec3(R.x, abs(R.y) + .01, R.z), vWorldP), seen_.rgb, seen_.a);
-    calm += sea * uNight * .12;
+    calm += sea * uNight * mix(.12, .03, lagoon);
     if (uNight > .05) calm += streaks(V, abs(R.y), waveN, gp) * uNight * .5 * smoothstep(1., .55, abs(V.y) * 2.2);
     surface_ = mix(surface_, calm, mirror);
   }

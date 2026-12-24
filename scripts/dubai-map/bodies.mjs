@@ -51,6 +51,8 @@ const HOLLOW = [
   [-15192, 12963],
   [2618, -4244],
   [748, -2433],
+  // The fins of the Burj Khalifa, which stands in the tiles.
+  [-22, -8],
 ];
 /** Most prisms for one model, and most corners for one ring. */
 const [LAYERS, CORNERS] = [5, 16];

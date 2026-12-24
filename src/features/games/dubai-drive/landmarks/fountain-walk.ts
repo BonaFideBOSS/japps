@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { fading, stage } from "../layers";
 import type { Point } from "./kit";
 import { type Finish, GOLD, LAMP, METAL, STONE } from "./skin";
 import { circle, rect, Solid } from "./solid";
@@ -143,31 +144,62 @@ const PLAZA: [Point, Point][] = [
     [338, 244.7],
     [352, 272],
   ],
+  [
+    [331.2, 256.8],
+    [345, 285],
+  ],
+  [
+    [323.4, 263.8],
+    [327, 290],
+  ],
+  [
+    [312.2, 263.6],
+    [305, 286],
+  ],
+  [
+    [304.4, 255.6],
+    [289.5, 268],
+  ],
+  [
+    [301.9, 244.7],
+    [287, 254],
+  ],
 ];
 /** Quays of Souk Al Bahar: from, to, and the way inland. */
 const SOUK: [Point, Point, Point][] = [
   [
-    [146, 246.3],
-    [227, 199.4],
+    [151.4, 243.4],
+    [229.4, 198.7],
     [0.5, 0.866],
   ],
   [
-    [145.5, 254.7],
-    [159.5, 286],
+    [143.6, 249.4],
+    [173.4, 316],
     [0.913, -0.408],
   ],
+  [
+    [231.4, 199.6],
+    [264.8, 218.4],
+    [-0.491, 0.871],
+  ],
 ];
+/** Height of that quay, see lake-souk.ts. */
+const QUAY = 2.2;
 
-const PLANK: Finish = { kind: STONE, a: "#7b6b67", w: 0.6, h: 0.15 };
-const BAND: Finish = { kind: STONE, a: "#a9a59e", w: 1.1, h: 0.6 };
+/** Bricks from red to brown, between bands of pale green-grey stone. */
+const PLANK: Finish = { kind: STONE, a: "#8a675f", w: 0.45, h: 0.15 };
+const BAND: Finish = { kind: STONE, a: "#b4b2a6", w: 1.1, h: 0.6 };
+/** Grey-brown slabs with darker bands below the Burj Khalifa. */
+const SLAB: Finish = { kind: STONE, a: "#a99683", w: 1.2, h: 0.6 };
+const DARK: Finish = { kind: STONE, a: "#6b6a6a", w: 1.2, h: 0.6 };
 const COPING: Finish = { kind: STONE, a: "#a9a59d", w: 1.2, h: 3 };
-const RAIL: Finish = { kind: METAL, a: "#a9aeb0" };
+const RAIL: Finish = { kind: METAL, a: "#8f9794" };
 const IRON: Finish = { kind: METAL, a: "#17191a" };
 const POST: Finish = { kind: METAL, a: "#7c7a74" };
 /** Pierced plates that let the light out. */
-const PIERCED: Finish = { kind: GOLD, a: "#8a8172", w: 0.5, h: 9 };
+const PIERCED: Finish = { kind: GOLD, a: "#8f8a72", w: 0.5, h: 9 };
 const BULB: Finish = { kind: LAMP, a: "#f1e2bd", b: "#ffd488" };
-const LANTERN: Finish = { kind: LAMP, a: "#d9a83e", b: "#ffb43a" };
+const LANTERN: Finish = { kind: LAMP, a: "#e2d8bd", b: "#ffcf84" };
 
 /** Above the ground: hides the mapped footpaths, which run underneath. */
 const TOP = 0.16;
@@ -205,17 +237,21 @@ function string(solid: Solid, a: THREE.Vector3, b: THREE.Vector3, gap: number) {
   };
   solid.finish(IRON);
   solid.tube(
-    Array.from({ length: 9 }, (_, i) => at(i / 8)),
+    Array.from({ length: 6 }, (_, i) => at(i / 5)),
     0.012,
     3,
   );
   solid.finish(BULB);
   for (let i = 1; i < n; i++) {
     const p = at(i / n);
-    const [r, y] = [0.055, p.y - 0.2];
-    const mid = circle(r, 5, p.x, p.z);
-    const tip = circle(0.01, 5, p.x, p.z);
-    solid.wall(tip, y, y + 0.09, 0, mid).wall(mid, y + 0.09, y + 0.18, 0, tip);
+    const y = p.y - 0.2;
+    solid.wall(
+      circle(0.06, 3, p.x, p.z),
+      y + 0.03,
+      y + 0.17,
+      0,
+      circle(0.03, 3, p.x, p.z),
+    );
   }
 }
 
@@ -223,8 +259,10 @@ function string(solid: Solid, a: THREE.Vector3, b: THREE.Vector3, gap: number) {
 function promenade(
   solid: Solid,
   tall: Solid,
+  small: Solid,
   pairs: [Point, Point][],
   lamps: [number, number],
+  [field, band]: [Finish, Finish] = [PLANK, BAND],
 ) {
   const line = (side: 0 | 1) =>
     new THREE.CatmullRomCurve3(
@@ -246,16 +284,16 @@ function promenade(
     // Bands bow a little on their way from the fronts to the water.
     const bow = (t: number) => (Math.sin(Math.PI * t) * 1.8) / long;
     const p = (u: number, t: number) => at(s0 + (s1 - s0) * u + bow(t), t);
-    solid.finish(finish).sheet(finish === BAND ? 1 : 3, 6, p, (u, t) => {
+    solid.finish(finish).sheet(finish === band ? 1 : 3, 5, p, (u, t) => {
       const q = p(u, t);
-      return finish === BAND
+      return finish === band
         ? [q.x, q.z]
         : [(s0 + (s1 - s0) * u) * long, t * p(u, 0).distanceTo(p(u, 1))];
     });
   };
   for (let k = 0; k < count; k++) {
-    strip(k / count + half, (k + 1) / count - half, PLANK);
-    if (k) strip(k / count - half, k / count + half, BAND);
+    strip(k / count + half, (k + 1) / count - half, field);
+    if (k) strip(k / count - half, k / count + half, band);
   }
   // Stone edge down into the lake, railing 0.35 m behind it.
   const points = shore.getSpacedPoints(Math.round(long / 2.5));
@@ -279,22 +317,18 @@ function promenade(
     const p = inland(i, 0.35);
     solid.finish(RAIL);
     solid.wall(circle(0.05, 4, p.x, p.z), p.y, p.y + 1.16, 0);
-    const [neck, belly, tip] = [0.03, 0.08, 0.02].map((r) =>
-      circle(r, 5, p.x, p.z),
-    );
-    solid.wall(neck, p.y + 1.14, p.y + 1.22, 0, belly);
-    solid.wall(belly, p.y + 1.22, p.y + 1.31, 0, tip);
+    small.finish(RAIL);
     if (i + 1 === points.length) return;
     const q = inland(i + 1, 0.35);
     const up = (v: THREE.Vector3, y: number) => v.clone().setY(v.y + y);
     solid.beam(up(p, 1.08), up(q, 1.08), 0.03, 4);
-    solid.beam(up(p, 0.14), up(q, 0.14), 0.02, 4);
-    const n = 17;
+    small.beam(up(p, 0.14), up(q, 0.14), 0.02, 4);
+    const n = 14;
     for (let k = 1; k < n; k++) {
       const [a, b] = [(k - 0.08) / n, (k + 0.08) / n].map((t) =>
         p.clone().lerp(q, t),
       );
-      solid.polygon([up(a, 0.14), up(b, 0.14), up(b, 1.08), up(a, 1.08)]);
+      small.polygon([up(a, 0.14), up(b, 0.14), up(b, 1.08), up(a, 1.08)]);
     }
   });
   // Lamp columns: two slim posts, a pierced box between them, a lit head.
@@ -325,21 +359,22 @@ function promenade(
 }
 
 /** Black iron railing of the Souk quay, its bars joined in pointed arches. */
-function iron(solid: Solid, a: Point, b: Point, inland: Point) {
+function iron(solid: Solid, small: Solid, a: Point, b: Point, inland: Point) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const at = (s: number, y: number) => {
     const x = a[0] + ((b[0] - a[0]) * s) / l + inland[0] * 0.3;
     const z = a[1] + ((b[1] - a[1]) * s) / l + inland[1] * 0.3;
-    return new THREE.Vector3(x, ground(x, z) + y, z);
+    return new THREE.Vector3(x, QUAY + y, z);
   };
   const bar = (s0: number, y0: number, s1: number, y1: number) =>
-    solid.polygon([
+    small.polygon([
       at(s0 - 0.011, y0),
       at(s0 + 0.011, y0),
       at(s1 + 0.011, y1),
       at(s1 - 0.011, y1),
     ]);
   solid.finish(IRON);
+  small.finish(IRON);
   const count = Math.round(l / 2.5);
   const turn = Math.atan2(b[1] - a[1], b[0] - a[0]);
   for (let i = 0; i <= count; i++) {
@@ -349,8 +384,8 @@ function iron(solid: Solid, a: Point, b: Point, inland: Point) {
     if (i === count) break;
     const e = s + l / count;
     solid.beam(at(s, 1.14), at(e, 1.14), 0.035, 4);
-    solid.beam(at(s, 0.16), at(e, 0.16), 0.022, 4);
-    const n = 16;
+    small.beam(at(s, 0.16), at(e, 0.16), 0.022, 4);
+    const n = 9;
     const step = (e - s) / n;
     for (let k = 0; k < n; k++) {
       const u = s + step * (k + 0.5);
@@ -365,12 +400,14 @@ function iron(solid: Solid, a: Point, b: Point, inland: Point) {
 function lanterns(solid: Solid, a: Point, b: Point, inland: Point) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const n = Math.round(l / 9);
+  // One post serves both quays where they meet.
+  const first = inland[0] < 0 ? 1 : 0;
   const [tx, tz] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
   let last: THREE.Vector3 | null = null;
-  for (let i = 0; i <= n; i++) {
+  for (let i = first; i <= n; i++) {
     const x = a[0] + (tx * l * i) / n + inland[0] * 1.5;
     const z = a[1] + (tz * l * i) / n + inland[1] * 1.5;
-    const y0 = ground(x, z);
+    const y0 = QUAY;
     solid.place.makeTranslation(0, y0, 0);
     solid.finish(IRON);
     solid.prism(rect(0.56, 0.56, x, z), -0.2, 0.95);
@@ -428,35 +465,47 @@ function lanterns(solid: Solid, a: Point, b: Point, inland: Point) {
  * lamps. Spacing and sizes by eye; the plan follows the mapped shore.
  */
 export function fountainWalk(skin: THREE.Material) {
-  const [solid, tall] = [new Solid(), new Solid()];
-  promenade(solid, tall, MALL, [0.03, 0.76]);
-  promenade(solid, tall, PLAZA, [0.24, 0.97]);
+  const [solid, tall, small] = [new Solid(), new Solid(), new Solid()];
+  promenade(solid, tall, small, MALL, [0.03, 0.76]);
+  promenade(solid, tall, small, PLAZA, [0.17, 0.9]);
   for (const [a, b, inland] of SOUK) {
     lanterns(tall, a, b, inland);
-    iron(solid, a, b, inland);
+    iron(solid, small, a, b, inland);
   }
-  return stand(solid, tall, skin, WALK);
+  return stand(solid, tall, small, skin, WALK);
 }
 
 /** The same promenade further west, below the Burj Khalifa. */
 export function fountainBank(skin: THREE.Material) {
-  const [solid, tall] = [new Solid(), new Solid()];
-  promenade(solid, tall, BANK, [0.04, 0.96]);
-  return stand(solid, tall, skin, BANKS);
+  const [solid, tall, small] = [new Solid(), new Solid(), new Solid()];
+  promenade(solid, tall, small, BANK, [0.04, 0.96], [SLAB, DARK]);
+  return stand(solid, tall, small, skin, BANKS);
 }
 
 /**
  * Points above are counted from the tower; the model stands by the lake. Paving
  * and railings take shadows but cast none, which keeps the shadow map cheap.
+ * Bars and knobs are only made for the view from the promenade itself.
  */
-function stand(solid: Solid, tall: Solid, skin: THREE.Material, [x, z]: Point) {
-  const low = solid.build(skin);
-  low.userData.ghost = true;
-  low.receiveShadow = true;
+function stand(
+  solid: Solid,
+  tall: Solid,
+  small: Solid,
+  skin: THREE.Material,
+  [x, z]: Point,
+) {
   const group = new THREE.Group();
-  group.add(low, tall.build(skin));
-  for (const mesh of [low, group.children[1] as THREE.Mesh])
+  const put = (part: Solid, ghost: boolean) => {
+    const mesh = part.build(skin);
     mesh.geometry.translate(-x, -ground(x, z), -z);
+    if (ghost) {
+      mesh.userData.ghost = true;
+      mesh.receiveShadow = true;
+    }
+    return mesh;
+  };
+  group.add(put(solid, true), put(tall, false));
+  if (!stage.early) group.add(fading(put(small, true), 260));
   return group;
 }
 

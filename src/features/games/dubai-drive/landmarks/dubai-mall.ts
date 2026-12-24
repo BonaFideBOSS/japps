@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { Point } from "./kit";
-import { type Finish, GLASS, LAMP, METAL, SHOP, STONE } from "./skin";
+import { groundAt } from "./lake-ground";
+import { type Finish, GLASS, GOLD, LAMP, METAL, SHOP, STONE } from "./skin";
 import { circle, Solid } from "./solid";
 
 // Lakeside walls of the mall from the Burj Khalifa to the Address, as mapped;
@@ -18,7 +19,7 @@ const DECKS: Point[] = [
   [160, 36],
   [165, 27],
 ];
-/** White hollow front beside it. */
+/** The hollow beside it, along which the decks sweep on. */
 const HOLLOW: Point[] = [
   [165, 27],
   [170, 22],
@@ -27,10 +28,16 @@ const HOLLOW: Point[] = [
   [190, 20.4],
   [197, 25.5],
   [205, 33],
+];
+/** Front of the white framed box between the decks and the sandstone. */
+const BOX: Point[] = [
+  [203, 30.5],
   [213, 38],
   [224, 43],
-  [236, 47],
+  [240, 47.6],
 ];
+/** Round front at the eastern end, with its decks. */
+const TURN = { x: 487.4, z: 207.4, r: 38.2 };
 /** The two sandstone fronts either side of the drum. */
 const WEST: Point[] = [
   [239, 36],
@@ -50,9 +57,9 @@ const EAST: Point[] = [
 ];
 const DRUM = { x: 338.5, z: 124, r: 40 };
 
-const SAND: Finish = { kind: STONE, a: "#c3ae8c", w: 1.8, h: 0.9 };
-const SMOOTH: Finish = { kind: STONE, a: "#c3ae8c" };
-const PALE: Finish = { kind: STONE, a: "#cfc2a8", w: 2.4, h: 1 };
+const SAND: Finish = { kind: STONE, a: "#d2ae72", w: 1.8, h: 0.9 };
+const SMOOTH: Finish = { kind: STONE, a: "#d2ae72" };
+const PALE: Finish = { kind: STONE, a: "#d9bf8e", w: 2.4, h: 1 };
 const WHITE: Finish = { kind: METAL, a: "#efeee9", w: 3, h: 9 };
 const DARK: Finish = { kind: METAL, a: "#3b3a38" };
 const PANEL: Finish = { kind: METAL, a: "#8f918f", w: 1.6, h: 3 };
@@ -77,7 +84,7 @@ const RAIL: Finish = {
 };
 /** Yellow lines of light round every opening, and the stone they wash. */
 const LINE: Finish = { kind: LAMP, a: "#e8d9a8", b: "#ffbe3c" };
-const WASH: Finish = { kind: LAMP, a: "#a8977a", b: "#4a3009" };
+const WASH: Finish = { kind: LAMP, a: "#b0905c", b: "#5a3a08" };
 
 /** Flat upright part of a front: u along the wall, d out from it. */
 class Bay {
@@ -203,69 +210,172 @@ function curve(points: Point[], count: number) {
   };
 }
 
-/** Five white terrace decks round a dark glass bow. */
+/** Six white decks that sweep round a glass bow and on through the hollow. */
 function terraces(solid: Solid) {
-  const beside = curve(DECKS, 40);
+  const n = 64;
+  const beside = curve([...DECKS, ...HOLLOW.slice(1)], n);
   const back = beside(-1).reverse();
-  const swell = (s: number) => Math.max(Math.sin(Math.PI * s), 0) ** 0.4;
-  const reach = [5.2, 6.6, 7, 6.4, 5.2, 3.6];
+  // The bow ends some 55 % along; the decks run out into the white box.
+  const swell = (s: number) =>
+    s < 0.06
+      ? Math.sin((s / 0.06) * (Math.PI / 2)) ** 0.5
+      : 1 - 0.55 * Math.max((s - 0.86) / 0.14, 0);
+  const reach = [6.6, 7, 6.4, 5.6, 4.6, 3.4];
   reach.forEach((r, k) => {
-    const y = 4.7 + k * 4.6;
-    const edge = (d: number) => beside((s) => 0.5 + (r - 0.5 + d) * swell(s));
+    const y = 4.7 + k * 4.4;
+    const edge = (d: number) => beside((s) => 0.5 + (r - 0.5) * swell(s) + d);
     const plate = [...edge(0), ...back];
     solid.finish(k % 2 ? ROOMS : GLASSY);
-    solid.strip(beside(0.4), k ? y - 4 : -1, y);
+    solid.strip(beside(0.4), k ? y - 3.85 : -1, y);
     solid
       .finish(WHITE)
       .strip(edge(0), y, y + 0.55)
       .cap(plate, y + 0.55);
-    // Warm light under every deck.
-    solid
-      .finish({ kind: LAMP, a: "#8b867c", b: "#3b2a12" })
-      .cap(plate, y, true);
+    // Warm light under every deck, a white line along its edge.
+    solid.finish(UNDER).cap(plate, y, true);
+    solid.finish(EDGE).strip(edge(0.05), y + 0.06, y + 0.26);
     if (k > 4) return;
     solid.finish(RAIL).strip(edge(-0.25), y + 0.55, y + 1.6);
-    solid.finish(LINE).strip(edge(0.03), y + 0.12, y + 0.24);
   });
-  // The two upper floors stand clear of the mapped roof.
-  const crown = beside(0.4);
-  solid.finish(GLASSY).strip([crown[crown.length - 1], crown[0]], 19, 27.7);
+  // Dark upper wall over the hollow and the ochre crown over the bow.
+  const wall = beside(-2.5);
+  solid.finish({ kind: METAL, a: "#54514d", w: 1.2, h: 9 });
+  solid.strip(wall.slice(26), 26, (x) => 28 + Math.max(x - 150, 0) * 0.055);
+  const crown = circle(23, 36, 125.5, 24);
+  solid.finish(SAND).wall(crown, 26, 33);
+  solid.finish(PALE).cap(crown, 33);
+  solid.finish({ ...GLASSY, kind: GLASS, w: 0, h: 0, fw: 0, fh: 0 });
+  for (let i = 0; i < 12; i++) {
+    const a = 0.1 + (i / 11) * 2.9;
+    const [x, z] = [125.5 + Math.cos(a) * 23, 24 + Math.sin(a) * 23];
+    solid.box(1.1, 2.6, 0.3, x, 28.8, z, a + Math.PI / 2);
+  }
   solid.finish(WHITE);
-  beside(4.2, 0.12, 0.88).forEach((p, i) => {
+  beside(4.2, 0.08, 0.9).forEach((p, i) => {
     if (i % 5 === 0) solid.wall(circle(0.22, 8, ...p), -1, 4.7);
   });
 }
+const UNDER: Finish = { kind: LAMP, a: "#8b867c", b: "#4a3620" };
+const EDGE: Finish = { kind: LAMP, a: "#efeee9", b: "#fff0d2" };
 
-/** White hollow front: a glazed band under a thin roof, a lit canopy below. */
-function hollow(solid: Solid) {
-  const beside = curve(HOLLOW, 36);
-  const [a, b] = [5 / 36, 30 / 36];
-  solid.finish(GLASSY).strip(beside(0.4), -1, 5.4);
-  solid.finish(GLASSY).strip(beside(0.5, a, b), 7.4, 15);
+/** White framed glass box over two storeys of shops under a long white wing. */
+function screen(solid: Solid) {
+  const n = 24;
+  const beside = curve(BOX, n);
+  const [a, b] = [3 / n, 21 / n];
+  const [out, foot, top] = [2.6, 12, 25.4];
+  const [y0, y1] = [14, 22.6];
+  solid.finish(GLASSY).strip(beside(0.4), -1, foot);
+  solid.finish(GLASSY).strip(beside(out - 0.9, a, b), y0, y1);
   solid.finish(WHITE);
-  solid.strip(beside(1.1), 5.4, 7.4).strip(beside(1.1), 15, 20.6);
-  solid.strip(beside(1.1, 0, a), 7.4, 15).strip(beside(1.1, b, 1), 7.4, 15);
-  const sill = [...beside(1.1, a, b), ...beside(0.4, a, b).reverse()];
-  solid.cap(sill, 7.4).cap(sill, 15, true);
-  const slab = (
-    out: (s: number) => number,
-    y: number,
-    h: number,
-    under: Finish,
-  ) => {
-    const ring = [...beside(out), ...beside(-0.6).reverse()];
+  solid.strip(beside(out), foot, y0).strip(beside(out), y1, top);
+  solid.strip(beside(out, 0, a), y0, y1).strip(beside(out, b, 1), y0, y1);
+  const rim = [...beside(out, a, b), ...beside(out - 0.9, a, b).reverse()];
+  solid.cap(rim, y0).cap(rim, y1, true);
+  const lid = [...beside(out), ...beside(-3).reverse()];
+  solid.wall(lid, top - 0.02, top + 0.3).cap(lid, top + 0.3);
+  solid.finish(UNDER).cap(lid, foot, true);
+  const ends = [beside(out), beside(-3)];
+  solid.finish(WHITE);
+  solid.strip([ends[1][0], ends[0][0]], foot, top);
+  solid.strip([ends[0][n], ends[1][n]], foot, top);
+  for (const [reach, y] of [
+    [8.5, 5.2],
+    [5.6, 10.2],
+  ]) {
+    const wing = (d: number) =>
+      beside((s) => 1 + (reach - 1 + d) * Math.min(s * 5, 1) ** 0.6);
+    const ring = [...wing(0), ...beside(-0.6).reverse()];
     solid
       .finish(WHITE)
-      .wall(ring, y, y + h)
-      .cap(ring, y + h);
-    solid.finish(under).cap(ring, y, true);
+      .wall(ring, y, y + 0.5)
+      .cap(ring, y + 0.5);
+    solid.finish({ kind: LAMP, a: "#e9e4d6", b: "#c99a58" }).cap(ring, y, true);
+    solid.finish(EDGE).strip(wing(0.05), y + 0.1, y + 0.32);
+    if (y < 6) solid.finish(RAIL).strip(wing(-0.4), y + 0.5, y + 1.6);
+  }
+}
+
+/** Round front at the square: slit windows, three lens-shaped glass decks. */
+function eastBow(solid: Solid) {
+  const { x, z, r } = TURN;
+  const p = (deg: number, d = 0): Point => {
+    const a = (deg * Math.PI) / 180;
+    return [x + Math.cos(a) * (r + d), z + Math.sin(a) * (r + d)];
   };
-  slab(() => 2.4, 20.6, 0.4, WHITE);
-  slab((s) => 1.1 + 5 * Math.max(Math.sin(Math.PI * s), 0) ** 0.5, 5.4, 0.6, {
-    kind: LAMP,
-    a: "#d9c9a0",
-    b: "#a86d1e",
-  });
+  const arc = (from: number, to: number, d: (t: number) => number) => {
+    const n = Math.max(Math.round(Math.abs(to - from) / 4), 2);
+    return Array.from({ length: n + 1 }, (_, i) =>
+      p(from + ((to - from) * i) / n, d(i / n)),
+    );
+  };
+  const flat = (v: number) => () => v;
+  const [west, east] = [190, 70];
+  const top = 27.6;
+  // Decks open from 158 to 96 degrees; the wall runs round and above them.
+  const [d0, d1] = [160, 92];
+  solid.finish(SAND);
+  solid.strip(arc(west, d0, flat(0.3)), -1, top);
+  solid.strip(arc(d1, east, flat(0.3)), -1, top);
+  solid.strip(arc(d0, d1, flat(0.3)), 22.4, top);
+  solid.finish(GLASSY).strip(arc(d0, d1, flat(0.32)), -1, 22.4);
+  for (const c of [185, 178, 171, 164, 87, 80]) {
+    solid.finish(ROOMS).strip(arc(c + 1.4, c - 1.4, flat(0.42)), 6, 14);
+    solid.finish({ ...GLASSY, w: 0, h: 0, fw: 0, fh: 0, a: "#2f3536" });
+    const [u, v, w] = [p(c + 1.3, 0.42), p(c - 1.3, 0.42), p(c, 0.42)];
+    solid.polygon([
+      new THREE.Vector3(u[0], 15, u[1]),
+      new THREE.Vector3(v[0], 15, v[1]),
+      new THREE.Vector3(w[0], 22, w[1]),
+    ]);
+  }
+  for (const y of [9.4, 13.8, 18.2]) {
+    const lens = (d: number) =>
+      arc(
+        d0 + 2,
+        d1 - 2,
+        (t) => 0.3 + (4.6 + d) * Math.sin(Math.PI * t) ** 0.7,
+      );
+    const ring = [...lens(0), ...arc(d1 - 2, d0 + 2, flat(0))];
+    solid
+      .finish(WHITE)
+      .strip(lens(0), y, y + 0.5)
+      .cap(ring, y + 0.5);
+    solid.finish(UNDER).cap(ring, y, true);
+    solid.finish(RAIL).strip(lens(-0.2), y + 0.5, y + 1.6);
+    solid.finish(EDGE).strip(lens(0.05), y + 0.05, y + 0.2);
+  }
+  // Slatted visor over the top deck, long glass canopy over the ground floor.
+  const visor = arc(d0 + 4, d1 - 4, flat(5.4));
+  const over = [...visor, ...arc(d1 - 4, d0 + 4, flat(0))];
+  solid
+    .finish({ kind: METAL, a: "#efeee9", w: 0.6, h: 9 })
+    .wall(over, 22.5, 22.8)
+    .cap(over, 22.8)
+    .cap(over, 22.5, true);
+  const shade = [
+    ...arc(west - 6, east + 4, flat(8.4)),
+    ...arc(east + 4, west - 6, flat(0)),
+  ];
+  solid
+    .finish({ kind: METAL, a: "#8fa09c", w: 2, h: 9 })
+    .wall(shade, 4.7, 5.3)
+    .cap(shade, 5.3);
+  solid
+    .finish({ kind: LAMP, a: "#c9c2ae", b: "#a5762f" })
+    .cap(shade, 4.7, true);
+  solid.finish(RAIL).strip(arc(west - 6, east + 4, flat(8)), 5.3, 6.3);
+  solid.finish(WHITE);
+  for (let a = west - 10; a > east + 6; a -= 11)
+    solid.wall(circle(0.3, 8, ...p(a, 7)), -1, 4.7);
+  // Low metal roof behind the parapet.
+  const rim = circle(r + 0.3, 40, x, z);
+  const inner = circle(r - 6, 40, x, z);
+  solid.finish(PALE).cap(rim, top, false, [inner]);
+  solid
+    .finish({ kind: METAL, a: "#a9b0b3", w: 3, h: 1.5 })
+    .wall(inner, top, top + 2.2)
+    .cap(inner, top + 2.2);
 }
 
 /** Sandstone front of square bays: shops, posters and a terrace on top. */
@@ -285,7 +395,9 @@ function front(solid: Solid, posters: Posters, path: Point[], first: number) {
     const { l } = bay;
     // Bays counted from the drum, where the upper wall is fluted.
     const k = first ? i : count - 1 - i;
-    const tall = k % 4 === 1;
+    // The western front carries a poster over every shop, name boards first.
+    const boards = !first && i < 4;
+    const tall = first ? k % 4 === 1 : true;
     const [u0, u1] = [0.95, l - 0.95];
     const shop = bay.opening(
       [u0, u1, -1, tall ? 3.9 : 9.3],
@@ -298,13 +410,13 @@ function front(solid: Solid, posters: Posters, path: Point[], first: number) {
     bay.pane(shop[0], shop[1], -1, tall ? shop[3] : 4.2, 2.9);
     if (tall) {
       const [a, b, c, d] = bay.opening(
-        [u0, u1, 5, 12.7],
+        boards ? [u0 + 0.3, u1 - 0.3, 5.6, 10.6] : [u0, u1, 5, 12.7],
         [4.5, deck],
         4,
         0.35,
         SAND,
       );
-      posters.add(bay.corners(a, b, c, d, 3.7), 2 + ((k >> 2) % 3));
+      posters.add(bay.corners(a, b, c, d, 3.7), boards ? i % 2 : 2 + (k % 3));
     } else {
       solid.finish(ROOMS);
       bay.pane(shop[0], shop[1], 5.4, shop[3], 2.9);
@@ -323,7 +435,7 @@ function front(solid: Solid, posters: Posters, path: Point[], first: number) {
     bay.slab(shop[0], shop[1], 4.15, 4.35, 2.9, 5.6);
     // Narrow piers hide the joints of the bent wall.
     solid.finish(SMOOTH);
-    bay.slab(-0.45, 0.45, -1, deck + 0.7, 3.4, 4.14);
+    bay.slab(-0.45, 0.45, -1, deck + 0.76, 3.4, 4.14);
     solid.finish(LINE);
     bay.slab(-0.12, 0.12, 0.1, 0.22, 4.14, 4.4);
     // Terrace: stone upstand, glass rail, now and then a thin canopy.
@@ -335,11 +447,11 @@ function front(solid: Solid, posters: Posters, path: Point[], first: number) {
     );
     solid.finish(RAIL);
     bay.pane(0, l, deck + 0.7, deck + 1.3, 3.8);
-    if (k > 1) {
+    if (k > 1 && !boards) {
       const c = l / 2;
       const [a, b, y0, y1] = bay.opening(
-        [c - 2.7, c + 2.7, 14.6, 20],
-        [deck, 21.6],
+        [c - 3.2, c + 3.2, 15.4, 24.6],
+        [deck, 26.2],
         0.6,
         0.4,
         SAND,
@@ -350,7 +462,7 @@ function front(solid: Solid, posters: Posters, path: Point[], first: number) {
       solid.finish(DARK);
       bay.slab(a, b, y0 + 2.3, y0 + 2.42, 0.3, 1.7);
       solid.finish(PALE);
-      bay.slab(-0.05, l + 0.05, 21.6, 22, -0.8, 0.85);
+      bay.slab(-0.05, l + 0.05, 26.2, 26.7, -0.8, 0.85);
       if (k % 5 === 2 || k % 5 === 3) {
         solid.finish(WHITE);
         bay.slab(0.2, l - 0.2, 16.5, 16.62, 1.9, 4.6);
@@ -359,10 +471,10 @@ function front(solid: Solid, posters: Posters, path: Point[], first: number) {
       }
     } else {
       solid.finish(SMOOTH);
-      bay.pane(0, l, deck, 23.6, 0.6);
-      bay.slab(-0.05, l + 0.05, 23.6, 24, -0.8, 1.05);
+      bay.pane(0, l, deck, 27.4, 0.6);
+      bay.slab(-0.05, l + 0.05, 27.4, 27.9, -0.8, 1.05);
       for (let u = 0.3; u < l; u += 0.86)
-        bay.slab(u - 0.16, u + 0.16, deck, 23.6, 0.6, 0.95);
+        bay.slab(u - 0.16, u + 0.16, deck, 27.4, 0.6, 0.95);
     }
   }
 }
@@ -381,8 +493,8 @@ function drum(solid: Solid) {
       p(from + ((to - from) * i) / n, d),
     );
   };
-  const [top, groove] = [27.5, 18.5];
-  const [low, high] = [17, 21.6];
+  const [top, groove] = [30.8, 21.6];
+  const [low, high] = [19.8, 24.2];
   const slits = [
     ...[188, 180.5, 173, 165.5, 158, 150.5],
     ...[79, 71.5, 64, 56.5, 49, 41.5],
@@ -416,14 +528,14 @@ function drum(solid: Solid) {
     shape([
       [-0.62, -1],
       [0.62, -1],
-      [0.62, 7.6],
-      [-0.62, 7.6],
+      [0.62, 9.8],
+      [-0.62, 9.8],
     ]);
     solid.finish({ ...GLASSY, w: 0, h: 0, fw: 0, fh: 0, a: "#2f3536" });
     shape([
-      [-0.5, 9.6],
-      [0.5, 9.6],
-      [0, 16.8],
+      [-0.5, 12.2],
+      [0.5, 12.2],
+      [0, 20],
     ]);
     from = b;
   }
@@ -461,26 +573,60 @@ function drum(solid: Solid) {
     circleLike(ring(-3), x, z, 0.55),
   );
   solid.cap(circleLike(ring(-3), x, z, 0.55), top + 3.2);
-  // Glass box hung over the landing of the footbridge.
-  const [a, b, out] = [139, 88, 6];
-  const box = [...arc(a, b, out), ...arc(b, a, 0.1)];
-  const face = [p(a, 0.1), ...arc(a, b, out), p(b, 0.1)];
-  solid.finish({ ...GLASSY, a: "#8a7a4e", b: "#b7a06a", w: 2.6, h: 5.2 });
-  solid.strip(face, 10.4, 15.6);
-  const lip = [
-    p(a + 0.4, 0.1),
-    ...arc(a + 0.4, b - 0.4, out + 0.3),
-    p(b - 0.4, 0.1),
-  ];
-  const lips = [...arc(a + 0.4, b - 0.4, out + 0.3), ...arc(b, a, 0.1)];
+  // Glass hall hung over the landing of the bridge, behind a golden lattice
+  // that hangs down in one point for every post.
+  const [a, b, out] = [161, 86, 6];
+  const [y0, y1] = [6.2, 18.4];
+  const face = arc(a - 0.4, b + 0.4, out - 0.7);
+  solid.finish({ ...GLASSY, a: "#7e7a4c", b: "#c9bd8a", w: 2.6, h: 4.4 });
+  solid.strip(face, y0, y1);
+  const n = 17;
+  for (let i = 0; i < n; i++) {
+    const [u, v] = [i, i + 1].map((k) => a + ((b - a) * k) / n);
+    const at = (deg: number, y: number, d = 0) => {
+      const q = p(deg, out + d);
+      return new THREE.Vector3(q[0], y, q[1]);
+    };
+    const m = (u + v) / 2;
+    const uv = (list: Point[]) => list.map(([s, y]): Point => [s * 3.4, y]);
+    solid.finish(MESH);
+    solid.polygon(
+      [at(m, y1), at(u, y1), at(u, y0 + 0.5), at(m, y0 + 6.4)].reverse(),
+      uv([
+        [0.5, y1],
+        [0, y1],
+        [0, y0 + 0.5],
+        [0.5, y0 + 6.4],
+      ]).reverse(),
+    );
+    solid.polygon(
+      [at(v, y1), at(m, y1), at(m, y0 + 6.4), at(v, y0 + 0.5)].reverse(),
+      uv([
+        [1, y1],
+        [0.5, y1],
+        [0.5, y0 + 6.4],
+        [1, y0 + 0.5],
+      ]).reverse(),
+    );
+    solid.finish(CREAM).beam(at(u, y0, 0.05), at(u, y1, 0.05), 0.09, 4);
+  }
+  solid.finish(CREAM);
+  solid.strip([p(a, 0), p(a, out + 0.4)], y0 - 0.9, y1 + 0.9, 2);
+  solid.strip([p(b, out + 0.4), p(b, 0)], y0 - 0.9, y1 + 0.9, 2);
+  const lips = (d: number) => [...arc(a, b, out + d), ...arc(b, a, 0.1)];
   solid
-    .finish(SMOOTH)
-    .strip(lip, 15.6, 16.4)
-    .cap(lips, 16.4)
-    .cap(lips, 15.6, true);
-  solid.finish(WHITE).strip(lip, 9.9, 10.4).cap(box, 10.4);
-  solid.finish({ kind: LAMP, a: "#d9d2c2", b: "#8a6428" }).cap(lips, 9.9, true);
+    .strip(arc(a, b, out + 0.5), y1, y1 + 0.9)
+    .cap(lips(0.5), y1 + 0.9)
+    .cap(lips(0.5), y1, true);
+  solid.strip(arc(a, b, out + 1.6), y0 - 0.95, y0).cap(lips(1.6), y0);
+  solid.finish({ kind: LAMP, a: "#dcd4bd", b: "#c08c46" });
+  solid.cap(lips(1.6), y0 - 0.95, true);
+  solid.finish({ kind: METAL, a: "#b9bdbd" });
+  for (let k = 0; k < 9; k++)
+    solid.wall(circle(0.42, 10, ...p(a - 6 - k * 8, 4.2)), -1, y0 - 0.95);
 }
+const CREAM: Finish = { kind: METAL, a: "#ddd2a8" };
+const MESH: Finish = { kind: GOLD, a: "#c9bb82", w: 0.62, h: 9 };
 
 const circleLike = (ring: Point[], x: number, z: number, s: number) =>
   ring.map(([u, v]): Point => [x + (u - x) * s, z + (v - z) * s]);
@@ -586,16 +732,24 @@ function boards() {
  * hollow front, flat sandstone with square lit bays, and the round hall by the
  * footbridge. Plan as mapped; heights and bay sizes estimated by eye.
  */
+export const MALL_AT: Point = [300, 100];
 export function dubaiMallFront(skin: THREE.Material) {
   const solid = new Solid();
   const posters = new Posters();
   terraces(solid);
-  hollow(solid);
+  screen(solid);
+  eastBow(solid);
   front(solid, posters, WEST, 0);
   front(solid, posters, EAST, 1);
   drum(solid);
   const group = new THREE.Group();
-  group.add(solid.build(skin), posters.build());
+  // Drawn from the tower, placed in its own middle so that it comes in time.
+  const [ox, oz] = MALL_AT;
+  const lift = groundAt(0, 0) - groundAt(ox, oz);
+  for (const mesh of [solid.build(skin), posters.build()]) {
+    mesh.geometry.translate(-ox, lift, -oz);
+    group.add(mesh);
+  }
   return group;
 }
 

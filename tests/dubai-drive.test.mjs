@@ -466,6 +466,7 @@ test("every building left out of the tiles has a hand-made model", () => {
     .join();
   // Placed by surveyed position instead of by footprint.
   const placed = {
+    80107933: "addressDowntown()",
     "33aef9c5": "dubaiFrame(own)",
     aac5be58: "burjAlArab,",
     f3414b26: "burjAlArab,", // its Skyview Bar

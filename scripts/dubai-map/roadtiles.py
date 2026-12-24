@@ -6,6 +6,7 @@ import zlib
 import numpy as np
 
 import decks
+import sites
 from common import *
 
 TOP = Y0 + NY * BLOCK
@@ -92,6 +93,23 @@ def signature(start):
     return zlib.crc32(start.tobytes())
 
 
+def late(M):
+    """Roads that a site has come to draw itself or pave since `roads.py` ran, by their number in roads2.npz."""
+    source = pq.read_table(WORK / "data/d_segment.parquet", columns=["sources", "id"])
+    row, first = M["row"], M["pts"][M["start"][:-1], :2]
+    middles = np.array([[s["origin"][0], -s["origin"][1]] for s in sites.SITES], float)
+    near = np.flatnonzero((row >= 0) & (np.hypot(*(first[:, None] - middles).transpose(2, 0, 1)).min(1) < 2500))
+    hidden, paved = set(), set()
+    for i in near:
+        k = int(row[i])
+        ways = sites.made_of(source["sources"][k].as_py(), source["id"][k].as_py())
+        if ways <= sites.WAYS:
+            hidden.add(int(i))
+        elif ways & sites.BLOCKS and M["kind"][i] <= 8:
+            paved.add(int(i))
+    return hidden, paved
+
+
 def collect(want=None, green=None):
     """Arrays of every tile (or only those in `want`), and the road names they refer to.
     `green` tells how planted the surroundings of each road are."""
@@ -100,6 +118,8 @@ def collect(want=None, green=None):
     pts, start = R["pts"], R["start"]
     kind, flag, width, phase, lanes, extra, name = (R[k] for k in ("kind", "flag", "width", "phase", "lanes", "extra", "name"))
     road, layout = R["road"], R["layout"]
+    hidden, paved = late(M)
+    flag = flag | np.where(np.isin(road, list(paved)), 128, 0).astype(flag.dtype)
     sides = np.column_stack([R["pair"][:, 0] + 16 * R["trust"], R["pair"][:, 1]])
     far = pickle.load(open(CACHE / "street_tiles.pkl", "rb"))
     streets = Streets(pts, start, kind, width)
@@ -129,6 +149,8 @@ def collect(want=None, green=None):
     ta = np.column_stack([np.floor((pts[:, 0] - X0) / TILE), np.floor((TOP - pts[:, 1]) / TILE)]).astype(int)
     lo, hi = np.minimum.reduceat(ta, start[:-1]), np.maximum.reduceat(ta, start[:-1])
     for i in range(len(kind)):
+        if int(road[i]) in hidden:
+            continue
         if want is not None and not any(lo[i, 0] <= t[0] <= hi[i, 0] and lo[i, 1] <= t[1] <= hi[i, 1] for t in want):
             continue
         p = pts[start[i]:start[i + 1]]
@@ -165,6 +187,8 @@ def collect(want=None, green=None):
         if want is not None and t not in want:
             continue
         for i, c in v["feet"]:
+            if i in hidden:
+                continue
             for q in split(np.column_stack([c, np.zeros((len(c), 2))]), TILE):
                 m = (q[len(q) // 2 - 1, :2] + q[len(q) // 2, :2]) / 2
                 if (int((m[0] - X0) // TILE), int((TOP - m[1]) // TILE)) == t:
