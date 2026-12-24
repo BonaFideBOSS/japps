@@ -7,16 +7,7 @@ import {
   sixSenses,
 } from "./marina-north-arcade";
 import { cayan, ciel, damacHeights } from "./marina-north-canal";
-import {
-  alMass,
-  alYass,
-  anbar,
-  fairooz,
-  homes,
-  mesk,
-  murjan,
-  pavilions,
-} from "./marina-north-emaar";
+import { homes, pavilions } from "./marina-north-emaar";
 import { grosvenorHouse } from "./marina-north-grosvenor";
 import {
   addressBay,
@@ -93,7 +84,6 @@ import {
 import {
   dusit,
   irisBlue,
-  marinaShores,
   marinaTerrace,
   marinaTower,
   numberNine,
@@ -165,15 +155,6 @@ export const marinaNorth = [
     alSeef,
     marinaArcade,
   ),
-  quarter(
-    "Dubai Marina Towers, north",
-    [945, -860],
-    1000,
-    alMass,
-    fairooz,
-    murjan,
-  ),
-  quarter("Dubai Marina Towers, south", [930, -675], 1000, mesk, anbar, alYass),
   quarter("Houses of Dubai Marina Towers", [930, -760], 520, homes, pavilions),
   quarter(
     "Iris Blue and Marina Terrace",
@@ -184,7 +165,6 @@ export const marinaNorth = [
   ),
   quarter("Marina Tower and No.9", [535, -640], 1000, marinaTower, numberNine),
   quarter("Pelagos and Dusit Princess", [480, -590], 1000, pelagos, dusit),
-  quarter("Marina Shores", [410, -515], 1000, marinaShores),
   quarter(
     "Marinascape",
     [745, -560],

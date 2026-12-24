@@ -23,7 +23,6 @@ import {
   floors,
   from,
   hoop,
-  ledge,
   looks,
   mast,
   middle,
@@ -31,7 +30,6 @@ import {
   plot,
   type Strip,
   shop,
-  sides,
   sized,
   swell,
   type Tower,
@@ -389,7 +387,7 @@ const MT_BASE: Point[] = [
 ];
 
 /** Marina Tower, 145 m: tan uprights over black glass, an open cage on top. */
-export const marinaTower: Tower = (m, signs) => {
+export const marinaTower: Tower = (m) => {
   const F = 3.5;
   const foot = 18;
   const tan = paint("#c4b294", 0.18);
@@ -521,15 +519,6 @@ export const marinaTower: Tower = (m, signs) => {
       block(f, [-h, h], [foot - 0.7, foot + 0.3], [0, 0.4]);
       f.into(m, stone);
     });
-  signs.push([
-    "MARINA TOWER",
-    10,
-    "#5b5143",
-    from(MT_BASE, 107)[0],
-    12,
-    16.6,
-    0.5,
-  ]);
 };
 
 const NINE: Point[] = [
@@ -848,101 +837,4 @@ export const dusit: Tower = (m, signs) => {
       });
   }
   signs.push(["dusit princess", 9, "#7a4a86", s, 14, 11.3, 5.9]);
-};
-
-const SHORES: Point[] = [
-  [423, -476],
-  [443.4, -497.5],
-  [410.3, -528.7],
-  [389.8, -507.1],
-];
-const SHORES_BASE: Point[] = [
-  [434.8, -479.3],
-  [448, -493],
-  [410.3, -528.7],
-  [394.7, -585.4],
-  [371.6, -591.6],
-  [349.2, -580.8],
-  [389.8, -507.1],
-  [390.2, -496.6],
-  [408.2, -480.3],
-  [423, -476],
-];
-
-/** Marina Shores, 186 m: white slabs with bronze glass, fins above the roof. */
-export const marinaShores: Tower = (m, signs) => {
-  const F = 3.35;
-  const foot = 9;
-  const top = 176;
-  const white = paint("#dcdcd6", 0.2);
-  const bronze = facade("#d3d2cb", "#5d5140", {
-    pane: 2.6,
-    storey: F,
-    band: 0.17,
-    pier: 0.07,
-    depth: 0.4,
-  });
-  const { deep } = looks(F);
-  const open = deep("#d9d8d1", "#40382d", 0.2, 5.2, 0.04);
-  const broad: Strip[] = [
-    { w: 0.22, f: open },
-    { w: 0.26, f: bronze, z: -0.3 },
-    { w: 0.04, f: white, z: 0.7 },
-    { w: 0.26, f: bronze, z: -0.3 },
-    { w: 0.22, f: open },
-  ];
-  const narrow: Strip[] = [
-    { w: 0.32, f: open },
-    { w: 0.36, f: bronze, z: -0.3 },
-    { w: 0.32, f: open },
-  ];
-  body(m, SHORES, foot, top, [narrow, broad], white, white, 314);
-  for (const [k, s] of from(SHORES, 314).entries())
-    decked(
-      m,
-      s,
-      k % 2 ? broad : narrow,
-      k % 2 ? [0, 4] : [0, 2],
-      floors(foot, F, 50, 1),
-      1.6,
-      white,
-      metal("#9fa9a8", 0.05),
-    );
-  for (const s of from(SHORES, 314))
-    on(m, s, () => {
-      const f = new Faces();
-      const n = Math.round(s.w / 2.6);
-      for (let i = 0; i <= n; i++)
-        block(
-          f,
-          [-s.w / 2 + (i * s.w) / n - 0.14, -s.w / 2 + (i * s.w) / n + 0.14],
-          [top, top + 9.4],
-          [-1.4, 0.4],
-        );
-      block(f, [-s.w / 2, s.w / 2], [top + 8.6, top + 9.2], [-1.4, 0.3]);
-      f.into(m, white);
-    });
-  m.solid(grow(SHORES, -5), top, top + 6, louvres("#b5b3ab", 3, 0.5), white);
-  signs.push(["EMAAR", 10, "#f3f1ea", from(SHORES, 133)[0], 0, top + 5, 0.7]);
-  // Podium wrapped in upright bronze slats, a garden with pools on the roof.
-  const slats = facade("#a88c64", "#5b4a34", {
-    pane: 0.5,
-    storey: 8,
-    band: 0.02,
-    pier: 0.5,
-    depth: 0.3,
-  });
-  m.solid(SHORES_BASE, 0, foot, slats, paint("#b9ad98"));
-  ledge(m, SHORES_BASE, foot - 0.7, 1.2, 0.35, paint("#cfc3ad", 0.2));
-  for (const s of sides(SHORES_BASE))
-    if (s.w > 9)
-      on(m, s, () => {
-        if (s.heading > 120 && s.heading < 300)
-          panel(m, -s.w / 2 + 1, s.w / 2 - 1, 0.1, 4.4, 0.08, shop());
-        m.box([0, foot, -2], [s.w * 0.86, 1.1, 1.6], leaf("#41692f"));
-      });
-  const water = metal("#3aa7c4", 0.5);
-  m.box([388, foot + 0.35, -536], [9, 0.25, 26], water, 0.45);
-  m.box([374, foot + 0.35, -566], [6, 0.25, 12], water, 0.45);
-  m.box([383, foot + 0.3, -574], [16, 0.12, 14], leaf("#5d8a3a"), 0.45);
 };

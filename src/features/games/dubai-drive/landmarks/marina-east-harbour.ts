@@ -143,7 +143,7 @@ function harbour(p: Place) {
     ),
   );
   h.on(2, (m) => m.box([0, top, -10], [9, 6, 9], skin));
-  h.sign(3, -10, top + 5, "ORRA HARBOUR", 1.5, "#f0eee6", true, 0.9);
+
   const wing: Point[] = [
     [145.4, -130.7],
     [124.1, -106.7],

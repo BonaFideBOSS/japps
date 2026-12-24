@@ -170,7 +170,7 @@ export function roads(
     if (level && kind <= 8 && extra & 1) continue;
     const code = [
       kind,
-      flag,
+      kind === 21 ? 1 : flag,
       lanes.forward + lanes.backward,
       kind >= 20 ? 0 : (extra % 16) + lanes.forward * 16,
     ];
@@ -183,7 +183,10 @@ export function roads(
     };
     // Merging decks overlap; small steps keep the wider road steadily on top.
     const step = level || kind > 8 ? 0 : 0.012 * (8 - kind) + 0.003 * (k % 4);
-    const lift = kind === 9 || kind === 12 ? ROAD - 0.02 : ROAD;
+    // Tracks and crossings lie on asphalt that other streets draw as well.
+    const tram = kind === 21;
+    const proud = tram || (kind <= 8 && flag & 8) ? 0.012 : 0;
+    const lift = (kind === 9 || kind === 12 ? ROAD - 0.02 : ROAD) + proud;
     const edge = line.map((p, i) => {
       const w = w0 + ((w1 - w0) * along[i]) / total;
       const lx = p[0] + n[i][0] * w;
@@ -237,6 +240,7 @@ export function roads(
       }
       surface.index.push(v, v + 2, v + 1, v + 1, v + 2, v + 3);
     }
+    if (tram) tramRails(surface, line, n, edge, along, phase, lift, ground);
     if (level) continue;
     if (kind >= 20) {
       rail(line, n, edge, kind, phase, extra, solid);
@@ -253,6 +257,58 @@ export function roads(
     trench(line, edge, solid, lid, ground);
   }
   return { surface, solid, lid, streets, girders };
+}
+
+/**
+ * The two rails of a tram track, a little above its bed: where tracks cross or
+ * part, the bed of one would cover the rails of the other.
+ */
+function tramRails(
+  surface: Mesh,
+  line: number[][],
+  n: number[][],
+  edge: Edge[],
+  along: number[],
+  phase: number,
+  lift: number,
+  ground: Ground,
+) {
+  const total = along[along.length - 1];
+  const code = [21, 0, 1, 0];
+  for (const middle of [-0.7, 0.7]) {
+    const across = [middle - 0.1, middle + 0.1];
+    for (let i = 1; i < line.length; i++) {
+      const ends = [i - 1, i];
+      const [a, b] = ends.map((k) =>
+        across.map((u) => {
+          const e = edge[k];
+          const share = (u + e.w) / (2 * e.w);
+          return {
+            x: line[k][0] - n[k][0] * u,
+            y: e.ly + (e.ry - e.ly) * share + 0.008,
+            z: line[k][2] - n[k][1] * u,
+            data: [u, phase + along[k], e.w, along[k], total - along[k], 0, 1],
+          };
+        }),
+      );
+      if (!line[i - 1][1] && !line[i][1]) {
+        crease(
+          [a[0], b[0], b[1], a[1]].map((p) => [p.x, p.z, ...p.data]),
+          (piece) => {
+            const first = surface.count;
+            for (const [x, z, ...data] of piece)
+              surface.vertex(x, ground(x, z) + lift + 0.008, z, data, code);
+            for (let c = 2; c < piece.length; c++)
+              surface.index.push(first, first + c - 1, first + c);
+          },
+        );
+        continue;
+      }
+      const v = surface.count;
+      for (const p of [...a, ...b]) surface.vertex(p.x, p.y, p.z, p.data, code);
+      surface.index.push(v, v + 2, v + 1, v + 1, v + 2, v + 3);
+    }
+  }
 }
 
 type Edge = {

@@ -743,14 +743,10 @@ const kempinski = part(
         { reach },
       );
     };
-    const s = sides(-200, -179, -259, -241);
-    const [road, west] = [new Front(m, ...s.road), new Front(m, ...s.west)];
     const hall = new Front(m, at(-136, -267), at(-212, -267));
     const e = sides(-271, -257.8, -222, -208);
     const end = new Front(m, ...e.west);
     return [
-      word("KEMPINSKI", 15, west, 9, 65.9, 0.4),
-      word("كمبينسكي", 11, road, 10.5, 66, 0.4),
       word("KEMPINSKI", 6.6, end, 7, 53.4, 0.75),
       word("Kempinski", 7, hall, 38, 14.4, 0.3, 500),
     ];

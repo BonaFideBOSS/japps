@@ -751,7 +751,7 @@ function livResidence(place: Place) {
   });
   const side = (a: Point, b: Point, y1: number, bays: Bay[]) =>
     place.wall(a, b, base - 0.4, y1, F, bays, white);
-  side(N, W, high, [
+  side(N, W, top, [
     { w: 0.8, look: wall, out: 1.3 },
     { w: 8.8, look: doors_, slab: shelf() },
     { w: 0.8, look: wall, out: 1.3 },
@@ -772,7 +772,7 @@ function livResidence(place: Place) {
     { w: 1.6, look: wall },
     { w: 20, look: teal, slab: shelf([0, -1.2], 1.4) },
   ]);
-  side(T, N, high, [
+  side(T, N, top, [
     { w: 2.6, look: wall },
     { w: 13.4, look: doors_, slab: shelf([0, 0], 1.3) },
     { w: 3.6, look: wall },
@@ -800,7 +800,8 @@ function livResidence(place: Place) {
     );
   }
   m.fine = false;
-  // Roof: steps down from the corner at the street to the canal.
+  // Roof: highest from the street corner to the southern one, in steps down
+  // to both sides, after pictures from the street and from the canal.
   const mix = (p: Point, q: Point, k: number): Point => [
     p[0] + (q[0] - p[0]) * k,
     p[1] + (q[1] - p[1]) * k,
@@ -813,23 +814,24 @@ function livResidence(place: Place) {
     depth: 0.2,
   });
   place.m.plate({ y: top - 0.8, p: place.ring([N, W, S, E, T]) }, lid);
-  for (let i = 0; i < 4; i++) {
-    const k = 0.86 - i * 0.2;
+  const ridge = (street: number, rest: number) => [
+    N,
+    mix(N, W, street),
+    mix(S, W, rest),
+    S,
+    mix(S, E, rest),
+    mix(N, T, rest),
+  ];
+  for (let i = 0; i < 4; i++)
     place.solid(
-      [mix(N, W, 0.01), mix(N, W, 0.98 - i * 0.12), mix(W, S, k), mix(N, T, k)],
+      ridge(0.84 - i * 0.11, 0.8 - i * 0.12),
       top - 0.8 + i * F,
       top - 0.2 + (i + 1) * F,
       up,
       white,
     );
-  }
   place.solid(
-    [
-      mix(N, W, 0.02),
-      mix(N, W, 0.6),
-      mix(mix(N, W, 0.6), mix(T, E, 0.4), 0.4),
-      mix(N, T, 0.42),
-    ],
+    ridge(0.42, 0.34),
     high - 1,
     high + 4.2,
     facade("#cfd6d5", "#26343a", {
@@ -841,7 +843,6 @@ function livResidence(place: Place) {
     }),
     lid,
   );
-  place.sign(T, N, 15.5, high + 1.4, "LIV", 2.6, "#f2f5f4", true, 0.9);
   // Base: white bands that follow the outline.
   place.solid(
     PLANS.livRes,
@@ -864,8 +865,8 @@ export function marinaBay(place: Place) {
   const P = PLANS;
   bayTower(place, P.bayEast, 130, 45, 178);
   bayTower(place, P.bayWest, 127, 38, 153, true);
-  const hotel = bayTower(place, P.interCon, 131, 40, 160, true);
-  hotel.sign("INTERCONTINENTAL", 1.6, 2, 0, 155, 0.5, "#f4e7c2");
+  bayTower(place, P.interCon, 131, 40, 160, true);
+
   bayBase(place);
   for (const ring of [P.bayHut1, P.bayHut2, P.bayHut3])
     place.solid(

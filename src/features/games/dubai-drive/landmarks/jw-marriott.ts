@@ -11,7 +11,7 @@ import {
   paint,
   type Vec,
 } from "./coat";
-import { Faces, name } from "./jlt-kit";
+import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
 
 export const JW_MARRIOTT: Point = [-13573.6, 13219.9];
@@ -283,19 +283,5 @@ export function jwMarriott() {
     new Faces().slab(path, y - 0.5, y, true).into(m, tan);
     new Faces().band(path, y + 0.05, y + 1.05).into(m, rail);
   }
-  const group = m.build();
-  const [c, s] = [Math.cos(turn), Math.sin(turn)];
-  const at = (x: number, y: number, z: number): Vec => [
-    x * c + z * s,
-    y,
-    z * c - x * s,
-  ];
-  const mid = (g0 + g1) / 2;
-  group.add(
-    name("EMAAR", 19, "#4a4540", [
-      [at(mid, high + 6.2, -0.72), turn + Math.PI],
-      [at(mid, high + 6.2, D + 0.72), turn],
-    ]),
-  );
-  return group;
+  return m.build();
 }

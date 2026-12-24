@@ -26,7 +26,7 @@ import {
   square,
 } from "./jbr-kit";
 import { PLAZA, PROMENADE, SAND, TRACK, WALK } from "./jbr-walk-data";
-import { name, panel } from "./jlt-kit";
+import { panel } from "./jlt-kit";
 import type { Point } from "./kit";
 
 const place = ([x, z]: Point): Point => [x + PLAN[0], z + PLAN[1]];
@@ -679,11 +679,7 @@ function beach() {
     );
   }
   const group = m.build();
-  group.add(
-    name("ROXY CINEMAS", 13, "#f3efe4", [
-      [[-641 - BEACH[0], 17.4, -14.6 - BEACH[1]], -0.18],
-    ]),
-  );
+
   return group;
 }
 

@@ -392,14 +392,18 @@ export const flora: Tower = (m, signs) => {
   const s = sides(ring);
   ledge(m, ring, 4.7, 0.5, 0.35, paint("#26282c"));
   plant(m, ring, top, 1.2);
-  signs.push(
-    ["FLORA AL BARSHA HOTEL", 15, "#ffffff", s[3], s[3].w / 2 - 14, top - 0.9],
-    ["FLORA", 7, "#ffffff", s[0], 0, top - 1.2],
-  );
+  signs.push([
+    "FLORA AL BARSHA HOTEL",
+    15,
+    "#ffffff",
+    s[3],
+    s[3].w / 2 - 14,
+    top - 0.9,
+  ]);
 };
 
 /** Office block of Deyaar at the corner: green glass in a beige grid. */
-export const deyaar: Tower = (m, signs) => {
+export const deyaar: Tower = (m) => {
   const ring = PLANS.deyaar;
   const F = 3.7;
   const beige = "#a99a80";
@@ -424,8 +428,6 @@ export const deyaar: Tower = (m, signs) => {
   shell(m, ring, top + 0.6, top + 0.6 + F, all(attic), paint(beige), roof);
   ledge(m, ring, top + 0.6 + F, 0.5, 0.5, paint("#b8aa92"));
   plant(m, ring, top + F + 0.6, 1.2);
-  const s = sides(ring);
-  signs.push(["DEYAAR", 7, "#f4f4f2", s[5], 8, top - 0.6]);
 };
 
 /** The block beside it: bands of beige stone and grey glass. */
@@ -565,23 +567,20 @@ export const millennium: Tower = (m, signs) => {
       f.into(m, chalk);
     });
   plant(m, ring, top, 1.8);
-  signs.push(
-    [
-      "MILLENNIUM",
-      4.4,
-      "#23262a",
-      orange,
-      orange.w / 2 - 2.5,
-      top - 5,
-      1.6,
-      600,
-    ],
-    ["MILLENNIUM", 9, "#c23b32", orange, -2, top + 0.4, 1.7, 700],
-  );
+  signs.push([
+    "MILLENNIUM",
+    4.4,
+    "#23262a",
+    orange,
+    orange.w / 2 - 2.5,
+    top - 5,
+    1.6,
+    600,
+  ]);
 };
 
 /** DoubleTree: two round towers of blue glass with orange floors. */
-export const doubleTree: Tower = (m, signs) => {
+export const doubleTree: Tower = (m) => {
   const ring = PLANS.doubletree;
   const F = 3.75;
   const top = 5 + F * 15;
@@ -678,10 +677,6 @@ export const doubleTree: Tower = (m, signs) => {
       f.into(m, paint("#c3c7ca", 0.1));
     });
   plant(m, ring, top, 1);
-  signs.push(
-    ["DOUBLETREE", 9.5, "#20242a", s[6], 0, top + 2, 0.3, 900],
-    ["DOUBLETREE", 14, "#20242a", s[1], 0, top + 2, 0.3, 900],
-  );
 };
 
 /** Citymax: two white slabs that meet in a fold of dark glass. */

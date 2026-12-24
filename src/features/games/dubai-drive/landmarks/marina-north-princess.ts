@@ -713,7 +713,7 @@ const HEIGHTS_BASE: Point[] = [
 ];
 
 /** Marina Heights, 208 m: tan stone with loggias, and a grey brim round the roof. */
-export const marinaHeights: Tower = (m, signs) => {
+export const marinaHeights: Tower = (m) => {
   const F = 3.52;
   const { glass, deep, punch } = looks(F);
   const tan = paint("#c4ae8c", 0.16);
@@ -832,13 +832,4 @@ export const marinaHeights: Tower = (m, signs) => {
     f.into(m, paint("#e4dece", 0.2));
   });
   m.plate({ y: foot, p: HEIGHTS_BASE }, paint("#b8b1a0"));
-  signs.push([
-    "MARINA HEIGHTS",
-    13,
-    "#4a4f50",
-    from(HEIGHTS_BASE, 218)[0],
-    8,
-    20.2,
-    0.4,
-  ]);
 };

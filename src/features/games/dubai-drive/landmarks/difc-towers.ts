@@ -1477,17 +1477,10 @@ export function difcSouth() {
     o.position.x -= SOUTH[0];
     o.position.z -= SOUTH[1];
   }
-  const park = name(
-    "DAMAC PARK TOWERS",
-    34,
-    "#4a4f54",
-    [plaque(SOUTH, [-11.5, 577], [4.5, 527], 0.46, 23.6, 3.6)],
-    { bend: (q) => -(q * q) / 190 },
-  );
   const finance = name("Emirates Financial Towers", 21, "#e8e8e4", [
     plaque(SOUTH, EFT_PLOT[3], EFT_PLOT[2], 0.3, 7),
   ]);
-  return joined(m.build(), g.build(x, z), park, finance, ...letters);
+  return joined(m.build(), g.build(x, z), finance, ...letters);
 }
 
 export const PARK_TOWERS: Point = [-405, 930];

@@ -1555,13 +1555,7 @@ export function wavesTower() {
   glassy.into(m, metal("#6fa3c9"));
   m.fine = false;
   roof(m, shaft, top + 0.3, white, { up: 1.8, plant: 5 });
-  const list = flanks(wide);
-  const corner = towards(list, 235);
-  return finish(
-    m,
-    0,
-    name("WAVES TOWER", 7, "#4a92cf", [sign(corner, 5.5, low + 0.2, 0.6)]),
-  );
+  return finish(m, 0);
 }
 
 /** MAG 318: balconies in a white frame over a red base with giant letters. */

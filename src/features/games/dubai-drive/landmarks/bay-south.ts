@@ -738,14 +738,11 @@ export function southBank() {
   }
   jag.into(m, paint("#dedfdc", 0.9));
   cage(m, hyde, 95, 6, WHITE, 6, 0.7);
-  const red = towards(flanks(ren), 131);
   return finish(
     m,
     0,
-    name("SOL", 11, "#eceeec", [sign(towards(flanks(sol), 221), 9, 67.6, 0.3)]),
     name("VOLANTE", 10, "#efe9da", [
       sign(towards(flanks(at("volante")), 150), 14, 14, 0.5),
     ]),
-    name("RENAISSANCE", 11, "#eceae6", [sign(red, red.long / 2, 8, 0.9)]),
   );
 }

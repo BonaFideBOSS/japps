@@ -394,14 +394,7 @@ export function jOne() {
     20,
   );
   porch(m, road, metal("#c4c9cb"), { back: 8, out: 1.5, wide: 14, high: 5 });
-  return finish(
-    m,
-    0,
-    name("J ONE", 11, "#f2f4f4", [
-      sign(canal, 24, 78, -8),
-      sign(road, 24, 78, -8),
-    ]),
-  );
+  return finish(m, 0);
 }
 
 /** Al Noor Tower, 70 m: a barrel of stone cells with oval glass ends. */

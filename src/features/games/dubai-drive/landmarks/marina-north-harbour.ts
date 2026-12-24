@@ -1047,7 +1047,7 @@ export const harbourSide: Tower = (m) => {
 /** Cruise terminal: a roof folded like paper, its silver peaks along one side. */
 const terminal =
   (ring: Point[]): Tower =>
-  (m, signs) => {
+  (m) => {
     const skin = panels("#b9bec2", 1.6, 0.8, 0, 0.5);
     const s: Side = from(ring, 155)[0];
     const depth = 73.6;
@@ -1106,15 +1106,6 @@ const terminal =
           lamp("#ffe2b0", 0.9),
         );
     });
-    signs.push([
-      "DUBAI CRUISE TERMINAL",
-      24,
-      "#d8dadb",
-      from(ring, 65)[0],
-      0,
-      7.4,
-      -3.6,
-    ]);
   };
 export const terminalB = terminal([
   [-774.8, -1732.8],

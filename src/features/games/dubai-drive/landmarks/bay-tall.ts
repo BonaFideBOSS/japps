@@ -280,17 +280,7 @@ export function damacTowers() {
     const heading = (Math.atan2(x, -z) * 180) / Math.PI;
     porch(m, towards(list, heading), black, { back: 3, wide: 12, high: 5.6 });
   }
-  return finish(
-    m,
-    0,
-    name("DAMAC", 15, "#f4f4f2", places),
-    name(
-      "TOWERS",
-      7,
-      "#f4f4f2",
-      places.map(([[x, y, z], t]) => [[x, y - 3, z], t] as [Vec, number]),
-    ),
-  );
+  return finish(m, 0);
 }
 
 /** U-Bora: a turning tower of green glass beside a bowed block of flats. */

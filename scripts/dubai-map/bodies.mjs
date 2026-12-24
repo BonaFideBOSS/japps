@@ -60,6 +60,33 @@ function finishOf(list) {
 const FACADE = 2;
 const paint = (r, g, b, glow = 0) => [r, g, b, 0, r, g, b, glow, 0, 0, 0, 0];
 
+/** A surface of skin.ts in the words of coat.ts. */
+function older(face, one, two, i) {
+  const word = (a) =>
+    [a.getX(i), a.getY(i), a.getZ(i), a.getW(i)].map((v) =>
+      Math.round(a.normalized ? v * 255 : v),
+    );
+  const [r, g, b, kind] = word(one);
+  const [r2, g2, b2, pack] = word(two);
+  // Curtain walls, windows, balconies and shops; the rest is one colour.
+  if (![2, 3, 4, 8].includes(kind)) return paint(r, g, b);
+  const glazed = kind === 2 || kind === 8;
+  const [wall, glass] = glazed
+    ? [
+        [r2, g2, b2],
+        [r, g, b],
+      ]
+    : [
+        [r, g, b],
+        [70, 84, 96],
+      ];
+  const bars = [pack % 16, pack >> 4].map((v) => Math.round((v / 15) * 255));
+  const size = [face.getZ(i), face.getW(i)].map((v) =>
+    Math.min(Math.max(Math.round(v * 20), 20), 255),
+  );
+  return [...wall, FACADE, ...glass, 20, ...size, ...bars];
+}
+
 /** All that always shows of a model as triangles with their surface. */
 function facesOf(group) {
   group.updateMatrixWorld(true);
@@ -68,7 +95,8 @@ function facesOf(group) {
   group.traverse((o) => {
     if (!o.isMesh || o.isInstancedMesh || o.userData.ghost) return;
     if (o.material.transparent || !o.geometry.attributes.position) return;
-    const { position, aCoat, aTint, aGrid, color } = o.geometry.attributes;
+    const { position, aCoat, aTint, aGrid, aFace, aOne, aTwo, color } =
+      o.geometry.attributes;
     const { index } = o.geometry;
     const plain = o.material.color.clone().convertLinearToSRGB();
     const mixed = new THREE.Color();
@@ -88,6 +116,7 @@ function facesOf(group) {
         look = [aCoat, aTint, aGrid].flatMap(({ array }) => [
           ...array.subarray(i0 * 4, i0 * 4 + 4),
         ]);
+      else if (aOne) look = older(aFace, aOne, aTwo, i0);
       else {
         mixed.copy(plain);
         if (color) mixed.fromBufferAttribute(color, i0).convertLinearToSRGB();
@@ -356,7 +385,7 @@ function mostOf({ area, look }, some, prefer) {
   const best =
     usual && usual.sum > all * 0.12
       ? usual
-      : windows && windows.sum > all * 0.18
+      : windows && windows.sum > all * 0.04
         ? windows
         : list[0];
   const found = [...best.l];
@@ -395,6 +424,16 @@ function inside(ring, x, z, off) {
       return true;
   }
   return within;
+}
+
+/** Whether a ring is a long narrow strip high above the ground: a viaduct. */
+function lengthy(ring, high) {
+  let around = 0;
+  ring.forEach(([x, z], k) => {
+    const [a, b] = ring[(k + 1) % ring.length];
+    around += Math.hypot(a - x, b - z);
+  });
+  return high > 7 && around > 300 && (Math.abs(areaOf(ring)) * 2) / around < 18;
 }
 
 function bodyOf(faces) {
@@ -451,7 +490,8 @@ function bodyOf(faces) {
       // The wall runs the way `Model.tower` expects, with the sun on it.
       if (areaOf(slim) > 0) slim.reverse();
       prisms.push([
-        foot,
+        // Tracks on piers hang in the air, they are no walls.
+        foot || !lengthy(slim, cut) ? foot : cut - 3,
         cut,
         finishOf(wall?.found ?? lid),
         finishOf(lid),

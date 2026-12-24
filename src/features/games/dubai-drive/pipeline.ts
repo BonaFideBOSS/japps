@@ -121,7 +121,7 @@ const finishShader = /* glsl */ `
 precision highp float;
 in vec2 vUv; out vec4 outColor;
 uniform sampler2D uImage, uCorners, uGlow;
-uniform vec2 uPart, uTexel, uCornerTexel; uniform float uGlowing, uSharp, uShaded, toneMappingExposure; uniform vec3 uHeat;
+uniform vec2 uPart, uTexel, uCornerTexel; uniform float uGlowing, uSharp, uShaded, toneMappingExposure;
 #define TONE_MAPPING
 ${depths}${grade}
 vec4 seen(vec2 uv) { return textureLod(uImage, clamp(uv, uTexel * .5, uPart - uTexel * .5), 0.); }
@@ -142,12 +142,6 @@ float openness(vec2 uv) {
 }
 void main() {
   vec2 uv = vUv * uPart;
-  // Hot air over far ground: what lies along the horizon trembles.
-  float heat = uHeat.x * smoothstep(.045, .004, abs(vUv.y - uHeat.y));
-  if (heat > .001 && eyeDepth(uv) > 260.) {
-    float a = vUv.x * 190. + sin(vUv.y * 310. - uHeat.z * 5.) * 1.6;
-    uv += vec2(sin(a + uHeat.z * 7.), 1.6 * sin(a * .63 - uHeat.z * 9.3) + sin(vUv.y * 900. - uHeat.z * 13.)) * heat * uTexel;
-  }
   vec4 c = seen(uv);
   float shade = uShaded > .5 ? mix(1., openness(uv), c.a) : 1.;
   // Light bounced between close surfaces warms their corners a little.
@@ -184,8 +178,6 @@ export class Pipeline {
   private quad = new THREE.Mesh<THREE.PlaneGeometry, THREE.Material>(
     this.plane,
   );
-  /** Trembling of hot air in pixels, height of the horizon, and the time. */
-  readonly heat = new THREE.Vector3();
   private camera = new THREE.Camera();
   private part = new THREE.Vector2(1, 1);
   private range = new THREE.Vector2();
@@ -295,7 +287,6 @@ export class Pipeline {
         uGlowing: { value: 0.05 },
         uSharp: { value: 0.12 },
         uShaded: { value: 1 },
-        uHeat: { value: this.heat },
         toneMappingExposure: { value: 1 },
       }),
     };

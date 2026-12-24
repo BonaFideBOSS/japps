@@ -292,7 +292,7 @@ function bayTower(
     m.at(-0.5, 0, 0, 0, () => arches(t, 3, base, 0, d - 4));
     m.fine = false;
   });
-  t.sign("EMAAR", 3.6, 0, s * -3.7, top + 10.8, 0.75);
+
   return t;
 }
 

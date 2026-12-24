@@ -42,6 +42,11 @@ function majara(p: Place) {
   const long: Slab = { out: 1.3, edge: skin, rail: TEAL };
   const kinds = {
     p: { look: blank(SAND) },
+    // Long balconies behind solid fronts, beside the corners to the road.
+    a: {
+      look: curtain("#b9a88c", "#2a5f5a", { band: 0.1, pane: 1.5 }),
+      slab: { ...slab, out: 1.6, high: 0.75, thick: 0.4, from: 0 },
+    },
     g: { look: curtain(SAND, "#2f7a72", { band: 0.2, pane: 1.5 }) },
     f: {
       look: curtain(SAND, "#2f7a72", { band: 0.14, pane: 1.5, pier: 0.1 }),
@@ -78,11 +83,11 @@ function majara(p: Place) {
   m1.walls(
     [
       "p1 g5 b3 f4 b3 g5 p1",
-      "p2 f6 b3 f7 b3 f7 b3 f6 p2",
-      "p1 g8 p1",
+      "p1 b2 f7 p1 f7 b4 a15 p1",
+      "p1 f5 p1 f5 p1",
       "p1",
-      "p1 f5 b3 g3 b3 f5 p1",
-      "p2 f6 b3 f7 b3 f7 b3 f6 p2",
+      "p1 b3 f5 p1 f5 p1 f4 p1",
+      "p1 a15 b4 f7 p1 f7 b2 p1",
       "p1 g8 p1",
       "p1",
     ],
@@ -95,22 +100,22 @@ function majara(p: Place) {
   m2.walls(
     [
       "p1 g6 b3 f5 b3 g6 p1",
-      "p2 f6 b3 f7 b3 f6 p2",
-      "p1 g8 p1",
-      "p1 f5 b3 g5 p1",
+      "p1 b2 f7 p1 f7 b4 a4",
+      "a10 p1",
+      "p1 f7 p1 f7 p1",
       "p1",
-      "p1 g5 b3 f5 p1",
-      "p2 f6 b3 f7 b3 f7 b3 p2",
+      "p1 b3 f6 p1 f6 p1",
+      "p1 a15 b4 f7 p1 f7 b2 p1",
     ],
     5,
     5 + F * 33,
   );
   eaves(m2, 5 + F * 33, 1.8);
   for (const h of [m1, m2])
-    h.on(1, (m, l) => {
-      // The stair core stands above the roof beside the open terrace.
+    h.on(h === m1 ? 4 : 5, (m, l) => {
+      // The stair core stands above the roof behind the notch.
       const y = h === m1 ? 5 + F * 30 : 5 + F * 33;
-      m.box([-l / 2 + 3, y, -4], [6, 5.6, 8], skin);
+      m.box([-l / 2 + 2.6, y, -4], [5, 5.6, 8], skin);
     });
   // Three lower blocks between the towers and the water.
   const m3 = new House(p, PLANS.majara3, F, skin, kinds);
@@ -673,8 +678,7 @@ function crowne(p: Place) {
       );
       m.box([0, 19.2, 3], [l * 0.3, 2, 4], white);
     });
-  h.sign(1, 0, top + 1.6, "CROWNE PLAZA", 1.5, "#dfe3e8", true, 0.9);
-  h.sign(7, 0, top + 1.6, "CROWNE PLAZA", 1.5, "#dfe3e8", true, 0.9);
+
   // Ballroom block with a leaning lattice tower at its end.
   const hall: Point[] = [
     [-43.6, 274.5],
@@ -783,8 +787,7 @@ function plaza(p: Place) {
       );
   });
   h.body(top, top + 4, skin, undefined, -3);
-  h.sign(2, 0, top + 5.4, "EMAAR", 4, "#4a4540", false, -2);
-  h.sign(0, 0, top + 5.4, "EMAAR", 4, "#4a4540", false, -2);
+
   // Car park: slats on one half, star-patterned panels on the other.
   const park: Point[] = [
     [13.9, 310.9],

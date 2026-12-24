@@ -2372,7 +2372,6 @@ export class World {
     info.reset();
     this.mirrorCity(pose);
     this.timer_.begin();
-    this.warm(pose);
     if (this.pipeline) this.pipeline.render(this.scene, camera, this.night);
     else this.renderer.render(this.scene, camera);
     this.timer_.end();
@@ -2393,21 +2392,6 @@ export class World {
       this.report(pose);
     }
   };
-
-  /** Air trembles over hot ground: at noon, near the ground, most inland. */
-  private warm({ altitude, pitch }: Pose) {
-    if (!this.pipeline) return;
-    const { heat } = this.pipeline;
-    const day = shared.uDay.value === 1 && this.pace === 1;
-    const inland = THREE.MathUtils.smoothstep(around.inland, 1000, 12000);
-    const low = 1 - THREE.MathUtils.smoothstep(altitude, 12, 60);
-    const strength = (0.3 + 0.7 * inland) * low;
-    heat.x = day && this.quality.motion > 1 ? strength : 0;
-    const slope = Math.tan((pitch * Math.PI) / 180);
-    const view = Math.tan((this.camera.fov * Math.PI) / 360);
-    heat.y = 0.5 - slope / view / 2;
-    heat.z = this.timer;
-  }
 
   /** Extra pictures that light and glass read: lamps from above, the city. */
   private mirrorCity(pose: Pose) {

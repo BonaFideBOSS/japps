@@ -1,6 +1,15 @@
 // The southern tip of Dubai Marina: Marina First, Panoramic, Al Husn, Pearl
 // Marina, KG Tower, Rove, The First Collection Marina and Studio One.
-import { finned, louvres, metal, oval, paint, turned, weave } from "./coat";
+import {
+  finned,
+  louvres,
+  metal,
+  oval,
+  paint,
+  panels,
+  turned,
+  weave,
+} from "./coat";
 import type { Point } from "./kit";
 import {
   blank,
@@ -16,32 +25,63 @@ import {
   windows,
 } from "./marina-east-kit";
 import { PLANS } from "./marina-east-plans";
-import type { Place } from "./marina-west-kit";
+import { type Place, same, sheer } from "./marina-west-kit";
 
-/** Marina First: grey metal, bands of blue glass bowed towards the canal road. */
+/**
+ * Marina First, seven floors over shops: silver panels, bowed bands of blue
+ * glass between two uprights and deep balconies at the corners, after a street
+ * picture of the project owner. Walls: 0 bridge, 1 street, 2 neighbour, 3 canal.
+ */
 function marinaFirst(p: Place) {
-  const grey = "#b9bdc3";
-  const metalGrey = paint(grey, 0.14);
+  const grey = "#babec2";
   const F = 3.55;
-  const h = new House(p, PLANS.marinaFirst, F, metalGrey, {
-    p: { look: blank(grey) },
-    g: { look: curtain("#b9bdc3", "#24506a", { band: 0.34 }) },
-    b: { look: loggia(grey, { band: 0.1 }), rail: CLEAR },
-    w: { look: windows(grey, "#2c3c48", 3, 0.38, 0.6) },
+  const cladding = panels(grey, 1.25, F / 4, 0, 0.35);
+  const trim = paint(grey, 0.2);
+  const blue = "#2f6a92";
+  const h = new House(p, PLANS.marinaFirst, F, trim, {
+    p: { look: same(cladding) },
+    g: { look: curtain(grey, blue, { pane: 1.15, band: 0.3 }), bow: 0.55 },
+    b: {
+      look: loggia(grey, { band: 0.06, inside: "#6d7072", depth: 2 }),
+      slab: {
+        out: 0.7,
+        edge: trim,
+        rail: CLEAR,
+        high: 0.6,
+        thick: 0.85,
+        from: 0,
+      },
+    },
+    w: { look: windows(grey, blue, 1.3, 0.62, 0.06, 0.12) },
     s: { look: windows(grey, "#3a3f45", 1.1, 0.12, 0.5, 0.6) },
   });
   const top = 4.4 + F * 7;
-  h.body(0, 4.4, shops(grey, 4.4));
-  h.wall(0, "b3 g12 b4", 4.4, top)
-    .wall(1, "s2 w2 g4 b4 w2 g3", 4.4, top)
-    .wall(2, "g3 b4 w2 g6 w2 b4 p1", 4.4, top)
-    .wall(3, "p1 w3 b5 w3 g4 p1", 4.4, top);
-  h.body(top, top + 1.6, metalGrey);
-  // The parapet climbs to a point over the corner by the bridge.
-  h.on(1, (m, l) =>
-    m.box([-l / 2 + 3.4, top, -1.2], [6.8, 5.4, 2.6], metalGrey),
-  ).on(0, (m, l) => m.box([l / 2 - 5, top, -1.2], [10, 5.4, 2.6], metalGrey));
-  h.shopfront(0, 4.4, grey, ["#d9d4cc", "#b5452f", "#ece9e2", "#2f6fa8"]);
+  h.body(0, 4.4, paint("#b4b7ba", 0.2));
+  h.wall(0, "s2 p1 w1 p1 g4 b4 p1 w1 p1 g3", 4.4, top)
+    .wall(1, "b2.8 p1.8 w1.3 p1.5 g5.8 p1.6 w1.3 p2.6 b4.4", 4.4, top)
+    .wall(2, "g3 p1 w1 p1 b4 g4 p1 w1 p1 s2", 4.4, top)
+    .wall(3, "b3 g12 b4", 4.4, top);
+  h.body(top, top + 1.6, cladding);
+  // Uprights on both sides of the glass run up over the parapet.
+  h.on(1, (m) => {
+    for (const x of [-4.4, 1.7])
+      m.box([x, 4.4, 0.2], [0.45, top - 1.9, 0.5], trim);
+    // Marble steps along the shops.
+    m.box([0, -0.6, 1.1], [23, 0.86, 2.2], paint("#8f918f", 0.35));
+    m.box([0, -0.6, 1.5], [23.6, 0.72, 3], paint("#7f817f", 0.35));
+  });
+  // The parapet climbs to a point over the corner between bridge and canal.
+  h.on(0, (m, l) =>
+    m.box([-l / 2 + 3.4, top, -1.2], [6.8, 3.4, 2.4], cladding),
+  ).on(3, (m, l) => m.box([l / 2 - 5, top, -1.2], [10, 3.4, 2.4], cladding));
+  const black = "#17181b";
+  h.shopfront(1, 4.4, grey, ["", black, "", black, ""]);
+  // The last board hangs before the balcony over it.
+  h.on(1, (m) => m.box([8.6, 3.1, 0.84], [3.9, 1.05, 0.2], paint(black, 0.55)));
+  h.sign(1, -4.3, 3.67, "PINK PEARL", 0.42, "#f4f4f2", true, 0.3);
+  h.sign(1, 4.3, 3.67, "HAIR CUT", 0.42, "#f4f4f2", true, 0.3);
+  h.sign(1, 8.6, 3.62, "COLLINEAR", 0.42, "#d9c08c", true, 1);
+  h.shopfront(3, 4.4, grey, ["#d9d4cc", "#b5452f", "#ece9e2", "#2f6fa8"]);
   const low = new House(p, PLANS.barLow, 3.6, paint("#e4e0d6"));
   low.body(0, 4.6, shops("#e4e0d6", 4.6)).belt(4.3, 5, 0.3);
   new House(p, PLANS.barHut, 3.2, paint("#d8d2c4")).body(
@@ -258,8 +298,9 @@ function pearl(p: Place) {
         for (let y = 4.8 + F * 3; y <= top; y += F)
           m.box([x, y - 0.3, 1.1], [3.6, 0.35, 0.5], DARK);
     });
-  h.shopfront(1, 4.8, "#7a2f22", ["#7a2f22", "#7a2f22"]);
-  h.sign(1, -4, 4, "THE MARKET", 0.8, "#fff0c8", true, 0.35);
+  // The restaurant opens to the hedges and palms of the promenade.
+  h.shopfront(3, 4.8, "#7a2f22", ["#7a2f22", "#7a2f22"]);
+  h.sign(3, -4, 4, "THE MARKET", 0.8, "#fff0c8", true, 0.35);
 }
 
 /** KG Tower: white, stepped balconies, a banded glass drum with a spire. */
@@ -308,7 +349,7 @@ function kg(p: Place) {
     door(m, 0, 8, 4, skin, 5);
   });
   h.sign(5, 0, 4.2, "KG TOWER", 0.9, "#2c3f94", false, 5.2);
-  h.sign(2, 0, top + 2, "KG TOWER", 1.8, "#2c3f94", true, 1);
+
   // Copper spire over the drum at the north-western end.
   const [x, z] = p.ring([[-1236, 917]])[0];
   const copper = metal("#b9805e", 0.2);
@@ -386,8 +427,6 @@ function rove(p: Place) {
         [l, 4.6],
       );
     });
-  h.sign(5, 0, top + 1.6, "R O V E", 3.6, "#3a3a3c", false, 1);
-  h.sign(0, -4, top + 1.6, "ROVE", 2.4, "#3a3a3c", false, 1);
 }
 
 /** The First Collection Marina: blue mirror glass in a pale portal. */
@@ -398,10 +437,7 @@ function wyndham(p: Place) {
   const slab = { out: 1.4, edge: paint("#cfcbc1"), rail: CLEAR };
   const h = new House(p, PLANS.wyndham, F, skin, {
     p: { look: blank(pale) },
-    g: {
-      look: curtain("#26406e", "#2a5aa6", { pane: 1.5, band: 0.05 }),
-      out: 0.3,
-    },
+    g: { look: sheer("#3a5c92", "#2a5aa6", 1.5), out: 0.3 },
     b: {
       look: loggia("#a9aaa8", { band: 0.1, inside: "#26384e" }),
       slab,
@@ -444,7 +480,11 @@ function wyndham(p: Place) {
   });
 }
 
-/** Studio One: a white frame, blue glass corners, three stacks of balconies. */
+/**
+ * Studio One: a white frame, blue glass corners and three stacks of balconies
+ * on the narrow fronts; the side to the DEC Towers is mostly blank. Walls:
+ * 0 First Collection, 1 Sheikh Zayed Road, 2 DEC Towers, 3 Al Seba Street.
+ */
 function studioOne(p: Place) {
   const white = "#e6e5e1";
   const skin = paint(white, 0.14);
@@ -464,7 +504,7 @@ function studioOne(p: Place) {
     [
       "p1 w3 r4 w3 r4 w3 r4 w3 r4 w3 p1",
       "p1 g3 b4 b4 b4 g3 p1",
-      "p1 w3 r4 w3 r4 w3 r4 w3 r4 w3 p1",
+      "p5 b20 g4 p13",
       "p1 g3 b4 b4 b4 g3 p1",
     ],
     foot,
@@ -478,6 +518,9 @@ function studioOne(p: Place) {
         [l - 2, 4, 0.3],
         finned("#c9cbcb", "#55585a", 2.4, 0.5),
       );
+      // White fins part the three stacks.
+      for (const x of [-0.1, 0.1])
+        m.box([x * l, foot, 0.8], [0.5, top - foot, 1.6], skin);
     });
   for (const k of [0, 2])
     h.on(k, (m, l) => m.box([0, top - 1, -0.3], [l, 6.5, 0.6], skin));
@@ -495,8 +538,9 @@ function studioOne(p: Place) {
   });
   shop.walls(["p1", "p1", "p1", "p2 g8 p1 g8 p1 g8 p1 g8 p2"], -2, 9);
   shop.belt(9, 10.2, 0.05, CLEAR);
-  shop.sign(0, 4, 6.8, "SELECT GROUP", 0.9, "#eceae6", true);
-  shop.sign(0, 4, 5, "STUDIO ONE", 0.9, "#eceae6", true);
+  // Letters on the blank side, close to the corner of Al Seba Street.
+  shop.sign(2, 7, 6.8, "SELECT GROUP", 0.9, "#eceae6", true);
+  shop.sign(2, 7, 5, "STUDIO ONE", 0.9, "#eceae6", true);
 }
 
 export function tip(p: Place) {

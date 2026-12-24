@@ -191,7 +191,7 @@ function signature(p: Place) {
         curtain("#4e5a62", "#2c3e4a")(l, F),
       ),
     );
-  h.sign(8, 0, top + 2.8, "SIGNATURE", 1.5, "#5c86d8", true, 0.4);
+
   // White lounge towards the street.
   const front: Point[] = [
     [-884, 1034],
@@ -270,7 +270,7 @@ function star(p: Place) {
     for (let x = -l / 2 + 1; x < l / 2; x += 6)
       m.box([x, top, 0], [0.7, 3.2, 0.7], skin);
   });
-  h.sign(3, -8, top + 4.7, "CONDOR", 2, "#e0a02c", true, 1);
+
   h.sign(2, 2, 4.4, "800 CONDOR", 0.7, "#e6d2a2", true, 0.5);
   // Terraced block of four storeys towards Signature.
   const low = new House(p, PLANS.star, 3.7, skin, {
@@ -320,7 +320,6 @@ function belvedere(p: Place) {
     top,
   );
   h.belt(top, top + 1.3, 1);
-  h.sign(1, -4, top + 1.6, "THE BELVEDERE", 1.1, "#3c4a5a", false, 1);
 }
 
 /** The Zen: round corners of blue glass and balconies, two fins on the roof. */

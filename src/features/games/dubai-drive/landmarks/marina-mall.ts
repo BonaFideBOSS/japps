@@ -521,8 +521,8 @@ export function marinaMall() {
       }),
     );
   };
-  sign("DUBAI MARINA MALL", 30, "#1f9a94", 140, 32.7, R + 0.1);
+
   sign("REEL CINEMAS", 16, "#2c2a28", 82, 32.7, R + 0.1);
-  sign("EMAAR", 30, "#6b4a2c", 126, 37.6, R - 1);
+
   return group;
 }

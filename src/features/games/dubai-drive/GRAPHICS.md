@@ -62,7 +62,6 @@ from these few shared uniforms; nothing is computed or uploaded per object.
 | Clouds heaped up in three slices                | `materials.ts`                     | 50 % |
 | Shadows of clouds                               | `wind.ts`                          | 17 % |
 | Sand blown over desert, beaches and roads       | `wind.ts`                          | 17 % |
-| Hot air trembling along the horizon at noon     | `pipeline.ts`                      | 50 % |
 | Shadows of leaves near the viewer               | `foliage.ts`                       | 83 % |
 | Flags: 46 mapped poles, and `Model.flag`        | `flags.ts`, `coat.ts`              | 0 %  |
 | Awnings, parasols and sails tremble             | `coat.ts`, `props.ts`              | 0 %  |

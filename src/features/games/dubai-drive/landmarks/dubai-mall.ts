@@ -596,14 +596,6 @@ export function dubaiMallFront(skin: THREE.Material) {
   drum(solid);
   const group = new THREE.Group();
   group.add(solid.build(skin), posters.build());
-  // The name in bronze letters over the terrace of the west front.
-  const bay = new Bay(solid, [264, 56], [285, 81]);
-  const sign = lettering("THE DUBAI MALL", 14, "#5a432c");
-  const [x, z] = bay.at(bay.l / 2, 1.6);
-  const [u, v] = bay.at(bay.l / 2, 2.6);
-  sign.position.set(x, 22.9, z);
-  sign.rotation.y = Math.atan2(u - x, v - z);
-  group.add(sign);
   return group;
 }
 

@@ -1,7 +1,7 @@
 // Park Island: two lens-shaped towers with a blue stripe at the tip, two
 // slimmer ones with twin fins, white terraces between them; and Marina Shores.
 import { type Finish, facade, louvres, paint, type Vec } from "./coat";
-import { Faces, wall } from "./jlt-kit";
+import { wall } from "./jlt-kit";
 import type { Point } from "./kit";
 import {
   type Bay,
@@ -43,7 +43,6 @@ function lens(
   place: Place,
   ring: Point[],
   tip: Point,
-  sign: Point,
   /** Metres the crown climbs towards the tip. */
   climb: number,
 ) {
@@ -174,17 +173,6 @@ function lens(
     }),
     null,
   );
-  const s: Point = [sign[0] - place.at[0], sign[1] - place.at[1]];
-  const d: Point = [s[0] - mid[0], s[1] - mid[1]];
-  const far_ = 1 + 1.5 / Math.hypot(d[0], d[1]);
-  place.words.add(
-    "EMAAR",
-    2.4,
-    [mid[0] + d[0] * far_, top + 4.6, mid[1] + d[1] * far_],
-    Math.atan2(d[0], d[1]),
-    "#2b2c2d",
-    false,
-  );
 }
 
 /** Sanibel and Blakely, 115 m: blue ends with two stone fins to the canal. */
@@ -301,8 +289,6 @@ function finTower(place: Place, ring: Point[], heading: number, s: 1 | -1) {
       lid,
     );
   });
-  for (const k of [1, 3])
-    t.sign("EMAAR", 2.5, k, 0, top + 4.6, 0.55, "#2b2c2d", false);
 }
 
 /** White rows of flats in frames over double-height shops. */
@@ -396,7 +382,7 @@ function shores(place: Place) {
   const F = 3.4;
   const base = 21;
   const top = base + 45 * F;
-  const edge = paint("#a7a199", 0.14);
+  const edge = paint("#d9dbda", 0.14);
   const line = windows(DUSK, "#3b4650", 2.4, 0.2, 0.1, 0.7);
   const tight = windows(DUSK, "#39444e", 1.7, 0.22, 0.2, 0.4);
   const band = (free: Point = [0, 0]): Slab => ({
@@ -440,7 +426,7 @@ function shores(place: Place) {
       depth: 0.5,
     });
     m.solid(
-      boxOf(-w / 2 + 0.4, w / 2 - 0.4, -d / 2 + 0.4, d / 2 - 0.4),
+      boxOf(-w / 2 + 5, w / 2 - 5, -d / 2 + 5, d / 2 - 5),
       top + 0.8,
       top + 7.6,
       slats,
@@ -460,8 +446,6 @@ function shores(place: Place) {
       lid,
     );
   });
-  t.sign("EMAAR", 2.8, 0, -8, top + 4.4, 0.3, "#e9e4d8", true);
-  t.sign("EMAAR", 2.8, 1, -8, top + 4.4, 0.3, "#e9e4d8", true);
   // The garage with its garden: timber-coloured slats round open floors.
   place.solid(
     PLANS.shoresBase,
@@ -487,81 +471,10 @@ function shores(place: Place) {
     place.rim(PLANS.shoresMid, y, y + 0.8, 0.35, paint("#cfc9be", 0.1));
 }
 
-/** Pelagos: topped out in 2026, seen only as a frame; plain bands are a guess. */
-function pelagos(place: Place) {
-  const ring = PLANS.pelagos;
-  const white = paint("#dcdcd7", 0.16);
-  place.solid(
-    PLANS.pelagosBase,
-    0,
-    12,
-    facade("#cfccc4", "#34454d", {
-      pane: 4.4,
-      storey: 4,
-      band: 0.24,
-      pier: 0.16,
-      depth: 0.7,
-    }),
-    lid,
-  );
-  const F = 3.4;
-  const top = 12 + 32 * F;
-  place.solid(
-    ring,
-    11.6,
-    top,
-    facade("#c9ccca", "#34525e", {
-      pane: 2.2,
-      storey: F,
-      band: 0.22,
-      pier: 0.1,
-      depth: 0.6,
-    }),
-    lid,
-  );
-  place.rim(ring, top - 0.4, top + 1.6, 0.8, white);
-  const p = place.ring(ring);
-  const mid = [0, 1].map((k) =>
-    p.reduce((s, q) => s + q[k] / p.length, 0),
-  ) as Point;
-  place.m.solid(
-    p.map(
-      ([x, z]): Point => [
-        mid[0] + (x - mid[0]) * 0.6,
-        mid[1] + (z - mid[1]) * 0.6,
-      ],
-    ),
-    top,
-    top + 6,
-    fine,
-    lid,
-  );
-  place.m.fine = true;
-  const f = new Faces();
-  facingOut(p).forEach((a, i, all) => {
-    const b = all[(i + 1) % all.length];
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const o: Point = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
-    const at = (r: number, by: number): Point => [
-      a[0] + (b[0] - a[0]) * r + o[0] * by,
-      a[1] + (b[1] - a[1]) * r + o[1] * by,
-    ];
-    for (let k = 1; k < 32; k++)
-      f.slab(
-        [at(0.04, 0), at(0.04, 1.2), at(0.96, 1.2), at(0.96, 0)],
-        12 + k * F - 0.3,
-        12 + k * F,
-        true,
-      );
-  });
-  f.into(place.m, white);
-  place.m.fine = false;
-}
-
 export function parkIsland(place: Place) {
   const P = PLANS;
-  lens(place, P.fairfield, [250, -390.5], [255.8, -406.4], 1.6);
-  lens(place, P.bonaire, [298.5, -457.5], [274, -451.4], 9);
+  lens(place, P.fairfield, [250, -390.5], 1.6);
+  lens(place, P.bonaire, [298.5, -457.5], 9);
   finTower(place, P.sanibel, 133, -1);
   finTower(place, P.blakely, 132, 1);
   // Terraces between the towers, missing in the map, placed after photographs.
@@ -604,7 +517,6 @@ export function parkIsland(place: Place) {
 
 export function marinaShores(place: Place) {
   shores(place);
-  pelagos(place);
   place.solid(
     PLANS.substation,
     0,

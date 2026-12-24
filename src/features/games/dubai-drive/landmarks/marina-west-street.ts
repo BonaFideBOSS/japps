@@ -250,7 +250,7 @@ function livLux(place: Place) {
       lid,
     );
   });
-  t.sign("LIV", 3, 0, 0, top + 5.4, 0.4, "#eef6fa");
+
   const p = facingOut(PLANS.livLuxBase);
   p.forEach((a, i) => {
     const b = p[(i + 1) % p.length];
@@ -1128,7 +1128,6 @@ function grandTower(
         paint("#1f3560"),
       );
   });
-  if (sign) t.sign("HABTOOR GRAND", 2, 1, 0, top + 1.2, 0.7, "#eef2f6");
 }
 
 /** Habtoor Grand: two towers, the lobby between them and its domed porch. */

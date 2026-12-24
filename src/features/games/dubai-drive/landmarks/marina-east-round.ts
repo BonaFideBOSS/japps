@@ -186,7 +186,7 @@ function orra(p: Place) {
   // Louvred plant floors under a thin round disc.
   h.body(top, top + 5.2, louvres("#c4c6c6", 1.2, 0.5));
   h.belt(top + 5.2, top + 6.2, 1.8, skin);
-  h.sign(9, 0, top + 3, "ORRA MARINA", 1.3, "#3c4043", false, 0.4);
+
   const row: Point[] = [
     [-662.1, 769.5],
     [-698.3, 812.2],
@@ -563,9 +563,9 @@ function living(p: Place) {
       "p5 k6 p2 k6 p5",
       "",
       "",
-      "p2 k10 p2 k12 p2 g8 p6",
+      "p2 k3 p11 k5 p2 k12 p2 g8 p6",
       "p8 g4 k8 p2 k8",
-      "k8 p2 k10 p2 g8 p6",
+      "k8 p2 k10 p2 g8 p12",
     ],
     4.6,
     deck,
@@ -575,11 +575,11 @@ function living(p: Place) {
     .belt(9.2, 9.8, 0.2)
     .belt(deck - 0.7, deck, 0.15);
   base
-    .sign(5, -14, 11.4, "MARINA", 1, "#2a2a2a", false)
-    .sign(5, -14, 10, "LIVING", 1, "#2a2a2a", false);
+    .sign(6, 23, 11.4, "MARINA", 1, "#2a2a2a", false)
+    .sign(6, 23, 10, "LIVING", 1, "#2a2a2a", false);
   base
-    .sign(1, -6, 11.4, "MARINA", 1, "#2a2a2a", false)
-    .sign(1, -6, 10, "LIVING", 1, "#2a2a2a", false);
+    .sign(4, -23, 11.4, "MARINA", 1, "#2a2a2a", false)
+    .sign(4, -23, 10, "LIVING", 1, "#2a2a2a", false);
   base.on(5, (m) => door(m, 4, 14, 4, black, 3));
   const h = new House(p, PLANS.living, F, skin, {
     p: { look: blank(stone), out: 0.8 },
@@ -594,12 +594,12 @@ function living(p: Place) {
   const top = deck + F * 19;
   h.walls(
     [
-      "s1",
-      "g4 d5 d5 b6 b6 g4 s4",
-      "g3 b8 b8 s3",
-      "s4 g4 b6 b6 d5 d5 g4",
-      "g3 b9 s3",
-      "b1",
+      "g1",
+      "g3 b6 d5 d5 p8 g3 b6",
+      "b5 p1 b9 p1 b4",
+      "b4 g5 b8 b8 b6 p1 s6",
+      "p1 b12 p1",
+      "p1",
     ],
     deck,
     top,
@@ -608,13 +608,12 @@ function living(p: Place) {
   // Stone fins carry open frames above the roof.
   for (const k of [2, 4])
     h.on(k, (m, l) => {
-      const [x0, x1] = [l / 2 - 9, l / 2];
+      const [x0, x1] = k === 2 ? [-l / 2 + 5, l / 2 - 4] : [-l / 2, l / 2];
       frame(m, [x0, x1], [top, top + 6], 0.8, 0.8, skin, -8);
     });
   h.on(3, (m, l) =>
     slats(m, [-l / 2 + 10, l / 2 - 10], top + 3, [-7, 0.6], 1, black),
   );
-  h.sign(2, 7, top + 3.4, "LMD", 1.6, "#2a2a2a", false, 1.1);
 }
 
 /** School beside Al Rahim Mosque: pale stone, tall arched windows. */

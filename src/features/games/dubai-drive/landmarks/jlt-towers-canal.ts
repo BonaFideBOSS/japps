@@ -10,7 +10,6 @@ import {
   metal,
   paint,
   rect,
-  type Vec,
 } from "./coat";
 import { boxy, DEEP, Faces, facing, finish, name, side } from "./jlt-kit";
 import {
@@ -213,33 +212,7 @@ export function orraEmbankment(...rings: Point[][]) {
         f.into(m, bronze);
       });
   });
-  const [n, e] = [Math.sin(turn), Math.cos(turn)];
-  const sign = (
-    x: number,
-    y: number,
-    z: number,
-    back = false,
-  ): [Vec, number] => {
-    const t = back ? turn + Math.PI : turn;
-    const k = back ? -1 : 1;
-    return [
-      [mid[0] + n * z * k + e * x * k, y, mid[1] + e * z * k - n * x * k],
-      t,
-    ];
-  };
-  const v = facing(own, 310).d / 2;
-  return finish(
-    m,
-    0,
-    name("Marriott", 9, "#2a2622", [
-      sign(0, wingTop + 3.4, v),
-      sign(0, wingTop + 3.4, v, true),
-    ]),
-    name("EXECUTIVE APARTMENTS", 13, "#2a2622", [
-      sign(0, wingTop + 1.9, v),
-      sign(0, wingTop + 1.9, v, true),
-    ]),
-  );
+  return finish(m, 0);
 }
 
 /** White waves in front of a dark parking base. */

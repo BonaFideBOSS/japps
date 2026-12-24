@@ -405,19 +405,7 @@ export function reefTower(ring: Point[]) {
         slat(f, [x - 0.5, x + 0.5], [top - 8, top + 5], [-2, 0.5]);
       f.into(m, white);
     });
-  return finish(
-    m,
-    turn,
-    name(
-      "REEF TOWER",
-      13,
-      "#2d7f95",
-      [1, -1].map((s): [Vec, number] => [
-        [s * (a + 0.6), top + 2, 0],
-        (s * Math.PI) / 2,
-      ]),
-    ),
-  );
+  return finish(m, turn);
 }
 
 /** Madina Tower, 139 m: a grey frame with four portals round green glass. */

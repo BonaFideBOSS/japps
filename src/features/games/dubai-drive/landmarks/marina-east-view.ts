@@ -53,6 +53,11 @@ function views(p: Place) {
     },
     b: { look: loggia(white, { band: 0.12, inside: "#4f5650" }), slab },
     w: { look: windows(white, "#2c4a50", 3, 0.42, 0.4) },
+    // Wide bowed balconies of the lower tower, to the water and to the road.
+    r: {
+      look: loggia(white, { band: 0.12, inside: "#4f5650", pane: 4 }),
+      slab: { ...slab, swell: 1.6, rail: CLEAR, high: 1 },
+    },
   };
   const base = new House(p, PLANS.viewBase, 4.2, skin, {
     p: { look: blank(white) },
@@ -94,10 +99,10 @@ function views(p: Place) {
     const top = foot + F * floors;
     h.body(0, foot, windows(white, "#2f4f58", 3.4, 0.36, 0.3)(60, 4.2));
     const a = "b2 s10 g5 s10 b2";
-    const b = "b2 s6 g6 s6 b2";
+    const b = floors > 10 ? "b2 s6 g6 s6 b2" : "b4 r12 b4";
     h.walls([a, b, a, b], foot, top);
     h.body(top, top + 3.2, skin);
-    // Sails sweep up to the tallest corner along two sides.
+    // Sails sweep up along the two long sides.
     const sail = (k: number, up: 1 | -1, high: number) =>
       h.on(k, (m, l) =>
         m.sheet(
@@ -111,10 +116,9 @@ function views(p: Place) {
           skin,
         ),
       );
-    sail(0, 1, 9.5);
-    sail(1, -1, 9.5);
-    sail(2, 1, 3.4);
-    sail(3, -1, 3.4);
+    // One over the eastern corner, one over the western.
+    sail(0, -1, 8.6);
+    sail(2, -1, 8.6);
     for (const k of [0, 1, 2, 3])
       h.on(k, (m) => {
         // Panel with an anchor above the dark stripe.
@@ -550,20 +554,25 @@ function hotel(p: Place) {
   const long = "r5 p4 g14 w5 p1 g9 r5";
   h.walls([long, "r4 p6 r4", "r5 g9 p1 w5 g14 p4 r5", "r4 p6 r4"], 6, top);
   h.body(top, top + 1.6, skin);
-  h.on(3, (m) => m.box([0, 6, 0.5], [5.6, top + 1.6, 1.4], skin));
-  h.on(1, (m) => m.box([0, 6, 0.5], [5.6, top + 1.6, 1.4], skin));
+  for (const k of [1, 3])
+    h.on(k, (m) => m.box([0, 6, 0.5], [5.6, top - 4.4, 1.4], skin));
   h.on(0, (m) => {
     m.fine = true;
     slats(m, [12, 23], top + 2.6, [-6, 2.4], 1.1, skin);
     m.fine = false;
   });
+  // The name runs down the white pier next to the corner, on both long sides.
+  const piers = [
+    [0, -16.2],
+    [2, 16.2],
+  ] as const;
   [..."MARINA VIEW"].forEach((c, i) => {
     if (c === " ") return;
-    for (const k of [1, 3])
-      h.sign(k, 0, top - 4 - i * 2.4, c, 1.8, "#c9262c", true, 1.4);
+    for (const [k, x] of piers)
+      h.sign(k, x, top - 4 - i * 2.4, c, 1.8, "#c9262c", true, 0.2);
   });
-  for (const k of [1, 3])
-    h.sign(k, 0, top - 32, "HOTEL", 0.9, "#3a3c3e", false, 1.4);
+  for (const [k, x] of piers)
+    h.sign(k, x, top - 32, "HOTEL", 0.9, "#3a3c3e", false, 0.2);
   const b = new House(p, PLANS.viewHotelLow, 4.6, paint("#a9adb0", 0.12));
   b.body(
     -1,
@@ -665,10 +674,10 @@ function diamonds(p: Place) {
   ] as const)
     curved(p, face.slice(i, j + 1), f4, t4, F, look, s);
   d.wall(0, "p2 b4 w4 g5 w4 g5 w4 b4 p2", f4, t4)
-    .wall(1, "b3 w4 p1 w4 b3", f4, t4)
-    .wall(6, "b3 w4 p1 w4 b3", f4, t4);
+    .wall(1, "w4 p1 b5 p10", f4, t4)
+    .wall(6, "p10 b5 p1 w4", f4, t4);
   d.m.plate({ y: t4 - 0.6, p: p.ring(d.ring) }, paint("#b9b3a6"));
-  // Curved parapet with a white fin over the southern corner.
+  // Curved parapet, highest over the eastern corner.
   const local = p.ring(face);
   d.m.sheet(
     14,
@@ -680,7 +689,7 @@ function diamonds(p: Place) {
     ],
     skin,
   );
-  d.on(1, (m) => m.box([0, t4 - 14, 0.8], [2.4, 20, 1.8], skin));
+  d.on(6, (m, l) => m.box([-l / 2 + 3.4, t4 - 0.6, 0], [6.8, 3.6, 0.8], skin));
   d.sign(3, 3, 5.4, "MARINA DIAMOND 4", 0.8, "#2b2e31", false, 1);
   d.shopfront(4, 5, white, ["#c21f2e"])
     .shopfront(5, 5, white, ["#2b2e31"])

@@ -495,9 +495,9 @@ export const sheraton = part(
   600,
   (m, lights, drop) => {
     podium(m, lights);
-    const { n, e } = towers(m);
+    const { n } = towers(m);
     drum(m);
-    const put = porch(m);
+    porch(m);
     // Chillers on both roofs.
     for (const [a, b, w, y] of [
       [11, -12, 7, 97.2],
@@ -520,8 +520,6 @@ export const sheraton = part(
       });
     return [
       word("Sheraton", 13.6, n.at(n.long / 2, 94.2, 0.7), n.turn, "#4a3f38"),
-      word("شيراتون", 10.4, e.at(6.8, 92.8, 0.7), e.turn, "#4a3f38"),
-      word("SHERATON", 6.2, put(0, 15.6, 2.4), Math.PI * 0.75, "#5b4a3a"),
     ];
   },
 );

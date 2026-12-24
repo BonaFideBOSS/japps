@@ -1,6 +1,7 @@
 // Dubai Marina Towers, the first six towers of the Marina by the north basin:
 // two with a lantern under white ribs, two with a pointed arch, two with a
-// screen of stars, and the houses on the arcades round their gardens.
+// screen of stars. The houses and arcades at their feet are in
+// marina-north-emaar.ts.
 import {
   dome,
   facade,
@@ -21,7 +22,6 @@ import {
   clad,
   type Place,
   type Slab,
-  shopGlass,
   type Tower,
   windows,
 } from "./marina-west-kit";
@@ -332,127 +332,6 @@ function cladding(t: Tower, wide: number, y0: number, y1: number, bays: Bay[]) {
 }
 
 /** Corners from north to south as seen from the promenade. */
-const ARCADES: { front: Point[]; back: Point[] }[] = [
-  {
-    front: [
-      [901, -922],
-      [887, -909],
-      [871, -889],
-      [856, -868],
-      [844, -850],
-      [841.5, -838],
-      [845, -826],
-      [853, -806],
-      [864, -790],
-      [884, -779.5],
-      [905, -778],
-      [932, -780],
-      [955, -784],
-    ],
-    back: [
-      [960, -812],
-      [905, -808],
-      [890, -803],
-      [874, -822],
-      [868, -842],
-      [886, -872],
-      [908, -905],
-    ],
-  },
-  {
-    front: [
-      [893, -743],
-      [877, -741],
-      [862, -716],
-      [840, -686],
-      [835, -676],
-      [833, -660],
-      [834, -640],
-      [837, -625],
-      [861, -625],
-    ],
-    back: [
-      [862, -678],
-      [866, -682],
-      [898, -732],
-    ],
-  },
-];
-
-/** Shops behind tall arches; the houses stand on their roof. */
-function arcade(place: Place, front: Point[], back: Point[]) {
-  const H = 8.6;
-  const m = place.m;
-  const all = [...front, ...back];
-  m.plate({ y: H, p: place.ring(all) }, paint("#b5a78d"));
-  for (let i = front.length - 1; i < all.length; i++)
-    place.wall(
-      all[i],
-      all[(i + 1) % all.length],
-      -2.5,
-      H + 1,
-      5,
-      [{ w: 1, look: plain }],
-      pale,
-    );
-  const dark = facade("#8d8168", "#33454a", {
-    pane: 0.62,
-    storey: 0.62,
-    band: 0.16,
-    pier: 0.16,
-    depth: 0.05,
-  });
-  const f = new Faces();
-  for (let i = 0; i + 1 < front.length; i++) {
-    const [a, b] = [front[i], front[i + 1]];
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const n = Math.max(Math.round(l / 5.6), 1);
-    const step = l / n;
-    place.wall(a, b, -2.5, H + 1.1, 4, [{ w: 1, look: plain }], pale);
-    const [p, q] = place.ring([a, b]);
-    const e: Point = [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
-    const at = (r: number, o: number, y: number): Vec => [
-      p[0] + e[0] * r - e[1] * o,
-      y,
-      p[1] + e[1] * r + e[0] * o,
-    ];
-    const turn = Math.atan2(-e[1], e[0]);
-    for (let k = 0; k <= n; k++)
-      m.box(at(k * step, 0.35, -2.5), [0.95, H + 3.2, 0.9], sand, turn);
-    m.fine = true;
-    for (let k = 0; k < n; k++) {
-      const c = (k + 0.5) * step;
-      const half = step * 0.36;
-      m.box(
-        at(c, 0.02, 0.1),
-        [half * 2, 3.7, 0.16],
-        shopGlass(half * 2, 3.7),
-        turn,
-      );
-      m.box(at(c, 0.4, 3.75), [half * 2 + 0.3, 0.45, 0.9], pale, turn);
-      // Round window with its lattice above the shop front.
-      let last = at(c - half, 0.14, 5.4);
-      const foot0 = at(c - half, 0.14, 4.3);
-      const foot1 = at(c + half, 0.14, 4.3);
-      f.quad(foot0, foot1, at(c + half, 0.14, 5.4), last);
-      for (let j = 1; j <= 8; j++) {
-        const w = Math.PI - (j / 8) * Math.PI;
-        const next = at(
-          c + Math.cos(w) * half,
-          0.14,
-          5.4 + Math.sin(w) * half * 1.05,
-        );
-        f.quad(at(c, 0.14, 5.4), next, next, last);
-        last = next;
-      }
-    }
-    m.fine = false;
-  }
-  m.fine = true;
-  f.into(m, dark);
-  m.fine = false;
-}
-
 const HOUSE = facade("#d0bd9f", "#3c5556", {
   pane: 3,
   storey: 3.6,
@@ -460,84 +339,11 @@ const HOUSE = facade("#d0bd9f", "#3c5556", {
   pier: 0.42,
   depth: 0.5,
 });
-const WOOD = paint("#8a5a3c");
-
-/** A town house: flat roof with a cornice, a terrace under a pergola. */
-function house(
-  place: Place,
-  ring: Point[],
-  y0: number,
-  high: number,
-  k: number,
-) {
-  place.solid(ring, y0, y0 + high, HOUSE, lid);
-  const p = place.ring(ring);
-  const m = place.m;
-  const mid = [0, 1].map((j) =>
-    p.reduce((s, q) => s + q[j] / p.length, 0),
-  ) as Point;
-  const small = p.map(
-    ([x, z]): Point => [
-      mid[0] + (x - mid[0]) * 0.56,
-      mid[1] + (z - mid[1]) * 0.6,
-    ],
-  );
-  if (k % 3)
-    m.tower(
-      [
-        { y: y0 + high - 0.8, p: small },
-        { y: y0 + high + 2.6, p: small },
-      ],
-      HOUSE,
-      lid,
-    );
-  m.fine = true;
-  place.rim(ring, y0 + high - 0.5, y0 + high + 0.5, 0.35, pale);
-  if (k % 2 === 0) {
-    const [a, b] = longestSide(p);
-    const turn = Math.atan2(-(b[1] - a[1]), b[0] - a[0]);
-    for (let i = 0; i < 6; i++) {
-      const t = (i + 0.5) / 6;
-      m.box(
-        [a[0] + (b[0] - a[0]) * t, y0 + high + 2.7, a[1] + (b[1] - a[1]) * t],
-        [0.22, 0.2, 5],
-        WOOD,
-        turn,
-      );
-    }
-  }
-  m.fine = false;
-}
-
-function longestSide(p: Point[]): [Point, Point] {
-  let best: [Point, Point] = [p[0], p[1]];
-  let most = 0;
-  p.forEach((a, i) => {
-    const b = p[(i + 1) % p.length];
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (l > most) [most, best] = [l, [a, b]];
-  });
-  return best;
-}
-
 export function sixTowersNorth(place: Place) {
   const P = PLANS;
   tower(place, P.mass, 248, 33, 138, "stars", 1);
   tower(place, P.fairooz, 246, 20, 94, "arch", -1);
   tower(place, P.murjan, 246, 38, 185, "ribs", 1);
-  arcade(place, ARCADES[0].front, ARCADES[0].back);
-  houses(place, /^villa(E\d$|E1[0-3]$|W)/);
-  house(place, P.dmtCourt, 8.6, 5.4, 1);
-  place.shops(
-    ARCADES[0].front,
-    4.3,
-    [
-      [868, -884, "Spinneys", "#2f7a3b"],
-      [849, -816, "Costa Coffee", "#6d1f35"],
-      [895, -778.5, "Al Ansari Exchange", "#f2f2ee", "#1c4f94"],
-    ],
-    0.95,
-  );
   // The little tower with a round hole beside the fountain.
   const [[x, z]] = place.ring([[901, -786]]);
   place.m.box([x, 0, z], [5.4, 18, 5.4], sand, 0.1);
@@ -570,20 +376,6 @@ export function sixTowersSouth(place: Place) {
   tower(place, P.mesk, 303, 38, 185, "ribs", -1);
   tower(place, P.anbar, 299, 17, 83, "arch", 1);
   tower(place, P.yass, 300, 29, 124, "stars", -1);
-  arcade(place, ARCADES[1].front, ARCADES[1].back);
-  houses(place, /^villaE(1[4-9]|[23]\d)$/);
-  house(place, P.dmtSouth, 8.6, 7.2, 1);
-  place.shops(
-    ARCADES[1].front,
-    4.3,
-    [
-      [851, -700, "Cafe Bateel", "#5a3a24", "#ecd9ab"],
-      [866, -723, "Johnny Rockets", "#b3202c"],
-      [885, -742, "Starbucks", "#1d5b43"],
-    ],
-    0.95,
-  );
-  house(place, P.dmtSouth2, 8.6, 7.2, 1);
   garden(place, [
     [1043, -752],
     [1034, -700],
@@ -595,14 +387,6 @@ export function sixTowersSouth(place: Place) {
     [938, -555],
   ]);
   place.solid(P.lodgeS, 0, 4.4, HOUSE, lid);
-}
-
-function houses(place: Place, which: RegExp) {
-  Object.entries(PLANS).forEach(([key, ring], i) => {
-    if (!which.test(key)) return;
-    const west = key.startsWith("villaW");
-    house(place, ring, west ? 8.6 : 0, west ? 6.8 : 10.4, i);
-  });
 }
 
 /** Garden wall towards the street with slim slots. */

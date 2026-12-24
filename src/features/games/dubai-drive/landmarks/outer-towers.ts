@@ -176,12 +176,8 @@ export function opalz() {
     WHITE,
     WHITE,
   );
-  const words = name("DANUBE", 13, "#c22a30", [
-    [[-26, top + 2.4, -14.4], Math.PI],
-    [[23, top + 2.4, 14.4], 0],
-  ]);
   const low = name("Opalz", 9, "#23507e", [[[-25, 11, -18.6], Math.PI]]);
-  return joined(m.build(), words, low);
+  return joined(m.build(), low);
 }
 
 // ----- Oxford Gardens, Arjan -----------------------------------------------------
@@ -1305,10 +1301,5 @@ export function millenniumTower() {
         m.box([0, 25.2, 0.4], [w * 2, 1.8, 0.8], trim);
       });
   });
-  return joined(
-    m.build(),
-    name("MILLENNIUM TOWER", 14, "#4c5254", [
-      [[39.6 - 16.6, 23, 34.4 + 21.6], (-39.2 * Math.PI) / 180],
-    ]),
-  );
+  return joined(m.build());
 }

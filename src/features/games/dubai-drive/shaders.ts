@@ -365,6 +365,11 @@ export interface Edits {
    * the slider is at its top, where the shadows of leaves move as well.
    */
   sway?: string;
+  /**
+   * Share of the depth range by which this point wins against faces in the
+   * same plane. One step of the depth buffer is about 1.2e-7.
+   */
+  nearer?: string;
 }
 
 /** What each material was patched with, so that it can be made again elsewhere. */
@@ -449,6 +454,11 @@ gl_Position = projectionMatrix * mvPosition;`,
           "#include <logdepthbuf_vertex>",
           "if (uMotion < 2.5) transformed -= sway_;\n#include <logdepthbuf_vertex>",
         );
+    if (edits.nearer)
+      shader.vertexShader = shader.vertexShader.replace(
+        "#include <logdepthbuf_vertex>",
+        `#include <logdepthbuf_vertex>\ngl_Position.z -= (${edits.nearer}) * gl_Position.w;`,
+      );
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",

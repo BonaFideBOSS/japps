@@ -56,6 +56,8 @@ export function roadMaterial(clear?: THREE.IUniform<number>) {
 attribute vec3 aRoad; attribute vec4 aTrim; attribute vec4 aCode;
 varying vec3 vRoad; varying vec4 vEnds; varying vec2 vLane; varying vec4 vCode;`,
       vertexMain: `vRoad = aRoad; vEnds = vec4(aTrim.xy, position.xz); vLane = aTrim.zw; vCode = floor(aCode * 255. + .5);`,
+      // Crossings, tram beds and, above them, rails share a plane with asphalt.
+      nearer: `6e-7 * (vCode.x > 20.5 && vCode.x < 21.5 ? 2. - mod(vCode.y, 2.) : vCode.x < 8.5 ? mod(floor(vCode.y / 8. + .001), 2.) : 0.)`,
       fragmentHead: `varying vec3 vRoad; varying vec4 vEnds; varying vec2 vLane; varying vec4 vCode;
 vec2 grainN = vec2(0.);
 float bit(float f, float b) { return mod(floor(f / b + .001), 2.); }
@@ -187,8 +189,8 @@ if (drive || kind > 13.5 && kind < 14.5) {
     // Trams run in paved streets between grooved rails.
     float gap = stripe(s / .4, .95, ws / .4) * stripe((x + 8.) / .2, .93, wx / .2);
     c = vec3(.33, .315, .29) * (.8 + .3 * n) * mix(1., .8 + .2 * gap, smoothstep(.08, .02, max(wx, ws)));
-    float r = line(abs(x) - .72, .04, wx);
-    c = mix(c, vec3(.36, .37, .39), r); c *= 1. - .7 * line(abs(x) - .66, .025, wx); gRough = mix(.85, .3, r);
+    float bare = bit(flags, 1.), r = line(abs(x) - .72, .04, wx) * (1. - bare);
+    c = mix(c, vec3(.36, .37, .39), r); c *= 1. - .7 * line(abs(x) - .66, .025, wx) * (1. - bare); gRough = mix(.85, .3, r);
   } else {
     // Railway: steel rails clipped to a concrete slab.
     c = vec3(.3, .29, .27) * (.75 + .4 * n);

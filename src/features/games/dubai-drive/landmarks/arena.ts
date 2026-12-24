@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { lettering } from "./dubai-mall";
 import type { Point } from "./kit";
 import { type Finish, LAMP, METAL, SHOP, STONE } from "./skin";
 import { circle, Solid } from "./solid";
@@ -235,11 +234,6 @@ export function arena(skin: THREE.Material) {
         solid.polygon(facet.reverse());
       }
   const group = new THREE.Group();
-  // The name stands over the visor in plain letters.
-  const sign = lettering("COCA-COLA ARENA", 30, "#d0b48e");
-  sign.position.copy(shell(door, 9.6, 3.4));
-  const out = shell(door, 0, 1).sub(shell(door, 0));
-  sign.rotation.y = Math.atan2(out.x, out.z);
-  group.add(solid.build(skin), sign);
+  group.add(solid.build(skin));
   return group;
 }

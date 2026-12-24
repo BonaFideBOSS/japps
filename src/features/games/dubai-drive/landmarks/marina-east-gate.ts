@@ -327,7 +327,6 @@ function park(p: Place) {
     n: { look: loggia(coal, { band: 0.1, pier: 0.1 }), rail: TEAL, out: 0.2 },
     l: {
       look: loggia(white, { band: 0.32, inside: "#55534c", depth: 1.3 }),
-      rail: TEAL,
     },
     g: {
       look: curtain("#5a5d60", "#2e3a3c", { pane: 1.1, band: 0.06 }),

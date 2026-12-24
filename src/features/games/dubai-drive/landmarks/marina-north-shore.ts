@@ -229,7 +229,7 @@ const OCEANIC: Point[] = [
 ];
 
 /** Oceanic Tower: green glass, thin round balconies, a silver drum with a mast. */
-export const oceanic: Tower = (m, signs) => {
+export const oceanic: Tower = (m) => {
   const F = 3.4;
   const foot = 20;
   const top = 112;
@@ -314,7 +314,6 @@ export const oceanic: Tower = (m, signs) => {
     glass("#23343a", "#6b7a7d", 2, 0.06),
     pale,
   );
-  signs.push(["OCEANIC", 9, "#e9eeee", sides(OCEANIC)[6], 0, top + 0.2, 1.6]);
 };
 
 /** Podium of Marinascape: the curved arcade of shops along the walk. */

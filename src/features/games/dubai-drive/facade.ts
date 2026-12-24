@@ -478,7 +478,7 @@ if (style > 39.) {
     float glow = look == 13. ? open * (1. - h.y) * .6 : gm;
     // In one home of twenty a television is all the light there is.
     vec3 screen = vec3(1.);
-    if (uNight > .5 && home * near > .3 && hd > .95) screen = vec3(.45, .66, 1.1) * (.25 + 1.3 * noise4(vec2(uTime * 1.9, he * 200.)).r);
+    if (uNight > .5 && home * near > .3 && hd > .95) screen = vec3(.45, .66, 1.1) * (.75 + .35 * noise4(vec2(uTime * .3, he * 200.)).r);
     glint += screen * lamp * glow * mix((1. - home) * .3, on, near * .6 + .4) * uNight * (look == 13. ? .8 : .4 + 1.5 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
     if (look == 18.) glint += gm * vec3(1., .74, .46) * uNight * .4;
   } else if (look == 26.) face *= .5 + .9 * g3.r;

@@ -475,14 +475,7 @@ function rixos() {
     0.86,
     [4, -3, 0, -4, 5],
   );
-  return done(
-    m,
-    0,
-    name("RIXOS", 11, "#efe6d2", [
-      [[-24.4, 14, -63.6], Math.atan2(-0.65, -0.76)],
-      [[61.6, 13, 25.5], Math.atan2(0.76, 0.65)],
-    ]),
-  );
+  return done(m, 0);
 }
 
 // ----- La Vie -----

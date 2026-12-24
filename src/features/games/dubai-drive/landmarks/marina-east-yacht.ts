@@ -263,7 +263,7 @@ function millennium(p: Place) {
       }),
       out: 1.4,
     },
-    n: { look: windows("#dcdedd", "#2a3238", 5, 0.5, 0.2), out: 0.5 },
+    n: { look: windows("#a4a8ab", "#2a3238", 4, 0.45, 0.08), out: 0.5 },
     b: {
       look: loggia("#3a3f45", { band: 0.1, inside: "#2a2e33" }),
       slab: { out: 1.4, edge: paint("#a7a99f"), rail: CLEAR },
@@ -273,11 +273,7 @@ function millennium(p: Place) {
   const foot = 6.4;
   const top = foot + F * 22;
   h.body(0, foot, curtain("#3a3632", "#33383c", { pane: 2.4 })(40, 3.2));
-  h.walls(
-    ["d5 g6", "g12 n14 g4 b8 g4", "d8 n7", "g4 p2 w22 p2 b8 g8"],
-    foot,
-    top,
-  );
+  h.walls(["g1", "g4 b10 g2 n26", "d8 g7", "g4 p2 w22 p2 b8 g8"], foot, top);
   h.body(top, top + 1, skin);
   h.on(3, (m, l) => {
     // White frame with the name; the roof corner stands open.
@@ -287,7 +283,7 @@ function millennium(p: Place) {
     m.box([-l / 2 + 2, top + 4, -17.6], [5, 1.2, 1], white);
     m.box([-l / 2 - 0.2, foot, -17.6], [1, top - foot + 5, 1.2], white);
   });
-  h.sign(3, -6.5, top + 2.6, "MILLENNIUM PLACE", 1.9, "#2f3336", true, 1.7);
+
   // Three-storey block with a roof bar towards the tram.
   const low: Point[] = [
     [-304.8, 785.3],

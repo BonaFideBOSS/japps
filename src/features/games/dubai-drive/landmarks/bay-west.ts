@@ -584,8 +584,5 @@ export function middleRow() {
     m,
     0,
     name("THE BURLINGTON", 15, "#5f584c", [sign(f, f.long / 2, 17, 0.4)]),
-    name("BAYSWATER", 9, "#eceeee", [
-      sign(towards(flanks(at("bayswater")), 43), 40, 5.4, 0.8),
-    ]),
   );
 }

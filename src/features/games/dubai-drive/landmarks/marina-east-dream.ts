@@ -240,7 +240,6 @@ function byblos(p: Place) {
     door(m, 0, 10, 4.4, skin, 7);
     m.box([0, 9.2, 0.4], [3.4, 2.6, 0.2], paint("#3a6fb0", 0.8));
   });
-  h.sign(5, 0, 5.2, "MARINA BYBLOS", 0.7, "#6a5632", true, 7.2);
 }
 
 /** Marina Sail: cream slab with stacks of round balconies, terracotta base. */

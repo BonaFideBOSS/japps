@@ -200,6 +200,29 @@ test("roads face up, follow the ground and bridges rise above it", () => {
   assert.ok(raised > 100);
 });
 
+test("tracks and crossings lie above the asphalt they share, rails above all", () => {
+  // The tram beside Al Marsa Street crosses roads and has switches there.
+  const { built, ground } = tile(...cell(-14000, 14050));
+  const { position: p, extra } = whole(built.roads);
+  const [code] = extra.aCode;
+  const low = { bed: 9, rail: 9, crossing: 9 };
+  // Asphalt lies 5 cm above the ground.
+  for (let k = 0; k < p.length / 3; k++) {
+    const h = p[k * 3 + 1] - ground(p[k * 3], p[k * 3 + 2]);
+    if (h < -0.1 || h > 0.12) continue;
+    const [kind, flag] = [code[k * 4], code[k * 4 + 1]];
+    if (kind === 21)
+      low[flag & 1 ? "bed" : "rail"] = Math.min(
+        low[flag & 1 ? "bed" : "rail"],
+        h,
+      );
+    else if (kind <= 8 && flag & 8) low.crossing = Math.min(low.crossing, h);
+  }
+  assert.ok(low.crossing > 0.058, `crossing ${low.crossing}`);
+  assert.ok(low.bed > 0.058, `bed ${low.bed}`);
+  assert.ok(low.rail > 0.065, `rail ${low.rail}`);
+});
+
 test("barriers stand on the edge of their own road deck", () => {
   const at = grid.toWorld(25.0695, 55.1268, map.origin);
   const { arrays } = tile(...cell(at.x, at.z)).packed;

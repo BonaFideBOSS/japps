@@ -665,14 +665,7 @@ export function mag214(ring: Point[]) {
       m.box([x, DEEP, z], [1.6, top - DEEP - 14, 6.4], silver);
     m.box([-4, top, -3], [18, 5, 7], silver);
   });
-  const [n, e] = [Math.sin(turn), Math.cos(turn)];
-  return finish(
-    m,
-    0,
-    name("MAG 214", 14, "#3f6fa6", [
-      [[n * 9.4 - e * 1, top + 7.4, e * 9.4 + n * 1], turn],
-    ]),
-  );
+  return finish(m, 0);
 }
 
 /** Jumeirah Bay X1, 164 m: an oval of white ribbons with a column of balconies. */

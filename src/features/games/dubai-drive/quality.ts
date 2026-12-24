@@ -49,8 +49,8 @@ export interface Quality {
   reach: number;
   /**
    * How much moves: 0 plants nearby, water, flags and thin clouds; 1 also
-   * distant plants, shadows of clouds and blown sand; 2 also heaped clouds and
-   * hot air; 3 also the shadows of leaves.
+   * distant plants, shadows of clouds and blown sand; 2 also heaped clouds;
+   * 3 also the shadows of leaves.
    */
   motion: number;
 }

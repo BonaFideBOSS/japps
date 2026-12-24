@@ -322,27 +322,6 @@ export function collegeRoofs() {
         );
       }
     }
-    // Letters on the roof over the ring road.
-    const base = roof([
-      [-280, -76.5],
-      [-300, 0],
-    ]);
-    level.at(
-      -284.5 - at[0],
-      base + 0.9,
-      -33 - at[1],
-      Math.PI / 2 + turn,
-      () => {
-        [..."BITS"].forEach((letter, n) => {
-          for (const [u, v, w, h] of CAPITALS[letter])
-            level.box(
-              [(n * 1.4 - 2.6 + u + w / 2) * 1.7, v * 1.7, 0],
-              [w * 1.7, h * 1.7, 0.22],
-              paint("#8b8077", 0.6),
-            );
-        });
-      },
-    );
     for (const [[x, z], wide, corners] of towers) {
       const y = roof(corners);
       const p = rect(wide, wide, turn).map(
@@ -387,30 +366,6 @@ export function collegeRoofs() {
     }
   });
 }
-
-/** Strokes of plain capitals 1 wide and 1.5 high: x, y, width, height. */
-const CAPITALS: Record<string, [number, number, number, number][]> = {
-  B: [
-    [0, 0, 0.24, 1.5],
-    [0.24, 0, 0.6, 0.2],
-    [0.24, 0.67, 0.6, 0.18],
-    [0.24, 1.3, 0.56, 0.2],
-    [0.76, 0.14, 0.24, 0.6],
-    [0.7, 0.8, 0.24, 0.56],
-  ],
-  I: [[0.35, 0, 0.28, 1.5]],
-  T: [
-    [0.36, 0, 0.28, 1.3],
-    [0, 1.3, 1, 0.2],
-  ],
-  S: [
-    [0, 0, 0.86, 0.2],
-    [0.76, 0.14, 0.24, 0.6],
-    [0.14, 0.67, 0.72, 0.18],
-    [0, 0.78, 0.24, 0.58],
-    [0.14, 1.3, 0.86, 0.2],
-  ],
-};
 
 /** Gate of BITS Pilani on the street. */
 export function collegeGate() {

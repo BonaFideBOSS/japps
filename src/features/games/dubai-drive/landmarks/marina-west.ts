@@ -19,7 +19,7 @@ export const marinaWest: Spot[] = [
   spot("Marina Quays and Al Sahab", [-350, 170], marinaQuays),
   spot("Bay Central and its neighbours", [-60, -200], marinaBay),
   spot("Park Island", [235, -455], parkIsland),
-  spot("Marina Shores and Pelagos", [420, -550], marinaShores),
+  spot("Marina Shores", [420, -550], marinaShores),
   spot("Trident Grand Residence to Barcelo", [195, -600], tramStreetSouth),
   spot(
     "Royal Oceanic to Al Habtoor Business Tower",

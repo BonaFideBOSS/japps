@@ -448,14 +448,6 @@ export function bitsEntrance() {
         turn: Math.atan2(9.35, 11.7),
         color: "#f2f1ec",
       },
-      // Letters on the roof, towards the sports ground.
-      {
-        text: "BITS",
-        wide: 7.4,
-        at: [-69, HIGH + 2.4, 5.5],
-        turn: 0.05,
-        color: "#27324f",
-      },
     ]),
   );
   return group;

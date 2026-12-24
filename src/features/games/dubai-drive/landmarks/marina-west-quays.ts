@@ -200,7 +200,6 @@ function sahabHigh(place: Place) {
       lid,
     );
   });
-  t.sign("EMAAR", 3.4, 3, 7, top + 5.4, 0.35, "#3a3c3e", false);
 }
 
 /** Part of wall k, `width` wide around `along`. */

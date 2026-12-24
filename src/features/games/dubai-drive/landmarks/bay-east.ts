@@ -583,18 +583,7 @@ export function eastRow() {
     }
     swing.into(m, WHITE);
   }
-  const street = towards(flanks(maj, 0.9), 33);
-  return finish(
-    m,
-    0,
-    name("BINGHATTI", 14, "#efeee8", [
-      sign(towards(flanks(canal), 105), 20, 97, -2.6),
-      sign(towards(flanks(at("binghattiCanal")), 105), 20, 12, 0.5),
-    ]),
-    name("DAMAC MAISON", 13, "#e8e9e8", [
-      sign(street, street.long * 0.3, 12, 0.5),
-    ]),
-  );
+  return finish(m, 0);
 }
 
 /** Marasi Bay: The Lana, Vela, the Radisson and the towers up to Al Khail. */

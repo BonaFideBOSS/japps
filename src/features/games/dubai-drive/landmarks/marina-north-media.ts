@@ -527,5 +527,4 @@ export const minaSeyahi: Tower = (m, signs) => {
     });
   m.fine = false;
   m.solid(sized(W_HOTEL, 0.7), 112, 115, louvres("#b9b7af", 3, 0.5), white);
-  signs.push(["W", 7, "#f4f4f2", from(W_HOTEL, 131)[0], 0, 108, 1.8]);
 };
