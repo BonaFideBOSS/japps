@@ -1,27 +1,36 @@
 // Edge of the gardens below the Burj Khalifa where the walk meets the mall: a
-// smooth brown wall with a lawn level with its top, plumeria trees behind it,
-// and the old olive grove at the bow of the mall, lit from below.
+// smooth brown wall that holds a pool and a lawn, with a low hedge on it, and the
+// old olive grove at the bow of the mall, lit from below. What lies behind the
+// wall is in khalifa-garden.ts.
 
 import { washed } from "./blue-skin";
 import type { Model, Vec } from "./coat";
 import type { Point } from "./kit";
 import { between, curtain, groundAt, placedRich, Way } from "./lake-kit";
 import { LIFT } from "./lake-shore";
-import { clipped, flags, mown } from "./marina-walk-skin";
-import { tree } from "./street-green";
+import { clipped, flags } from "./marina-walk-skin";
 import { near, pool, uplight } from "./street-kit";
 
-/** Front of the wall from the fence to the glass of the mall. */
+/** The outer edge of the terraces from the glass of the mall to the fence. */
 const WALL = new Way([
-  [95.4, 109],
-  [101, 100.6],
-  [106, 92],
-  [109.6, 81],
-  [112.6, 69],
-  [115.4, 58],
   [117, 52.4],
+  [116.4, 54.9],
+  [115.5, 64.24],
+  [114.59, 70.47],
+  [113.28, 76.29],
+  [111.38, 81.99],
+  [108.85, 87.56],
+  [105.1, 93.3],
+  [101.3, 99.7],
+  [97.2, 106],
+  [95.4, 109],
 ]);
-const HIGH = 1.18;
+/** Its top, about a metre above the walk, just above the lawn and the pool. */
+const TOP = 2.76;
+/** It stands a little before the terraces, whose own edges end behind it. */
+const [FRONT, BACK] = [-0.18, 0.47];
+/** Where a lawn lies behind it, in metres along it. */
+const LAWN: Point = [13.9, 42.7];
 /** Smooth brown stone; small lamps at its foot light it at night. */
 const BROWN = washed("#5b4236", "#ffb861", 0.9, {
   at: 2.35,
@@ -31,55 +40,29 @@ const BROWN = washed("#5b4236", "#ffb861", 0.9, {
   h: 2.4,
 });
 const COPE = flags("#4a3a32", "#33281f", 1.5, 0.5, 0.3);
-const LAWN = mown;
 const BOX = clipped("#7f9b3a");
-const FLOWERS = clipped("#4f7234", "#d1307f");
 
 function wall(m: Model) {
   // The walk lies on the left of the way, so depths behind the wall are positive.
-  const at = (d: number) => WALL.beside(d);
-  const y = (path: Point[], h: number) => (i: number) =>
-    groundAt(...path[i]) + LIFT + h;
-  const front = [...at(0)].reverse();
-  curtain(m, front, y(front, -0.3), y(front, HIGH), BROWN);
-  const flatly = (d0: number, d1: number, h: number, look: typeof BOX) => {
-    const [a, b] = [at(d0), at(d1)];
-    for (let i = 1; i < a.length; i++)
-      between(
-        m,
-        b.slice(i - 1, i + 1),
-        a.slice(i - 1, i + 1),
-        groundAt(...a[i]) + LIFT + h,
-        look,
-      );
-  };
-  flatly(0, 0.35, HIGH, COPE);
-  // Low lime hedge along the top, the lawn, and a second step with flowers.
-  const row = (
-    d0: number,
-    d1: number,
-    h0: number,
-    h1: number,
-    look: typeof BOX,
-  ) => {
-    const [a, b] = [[...at(d0)].reverse(), at(d1)];
-    curtain(m, a, y(a, h0), y(a, h1), look);
-    curtain(m, b, y(b, h0), y(b, h1), look);
-    flatly(d0, d1, h1, look);
-  };
-  row(0.36, 0.95, HIGH - 0.1, HIGH + 0.3, BOX);
-  flatly(0.9, 6.1, HIGH - 0.06, LAWN);
-  row(6, 6.35, HIGH - 0.1, HIGH + 0.6, BROWN);
-  row(6.36, 7.1, HIGH + 0.4, HIGH + 0.85, FLOWERS);
-  const back = at(7.12);
-  curtain(m, back, y(back, -0.3), y(back, HIGH + 0.45), BROWN);
-  // The two short ends.
+  const foot = (path: Point[]) => (i: number) =>
+    groundAt(...path[i]) + LIFT - 0.3;
+  const front = WALL.beside(FRONT).reverse();
+  curtain(m, front, foot(front), TOP, BROWN);
+  between(m, WALL.beside(BACK), WALL.beside(FRONT), TOP, COPE);
+  // The pool ends a hand below its top.
+  curtain(m, WALL.beside(BACK), TOP - 0.3, TOP, COPE);
   for (const u of [0, WALL.l]) {
-    const line: Point[] = [WALL.at(u, 0), WALL.at(u, 7.1)];
+    const line: Point[] = [WALL.at(u, FRONT), WALL.at(u, BACK)];
     if (u) line.reverse();
-    const low = groundAt(...line[0]) + LIFT;
-    curtain(m, line, low - 0.3, low + HIGH, BROWN);
+    curtain(m, line, foot(line), TOP, BROWN);
   }
+  // Low lime hedge at the edge of the lawn.
+  const [a, b] = [0.49, 1.05].map((d) => WALL.beside(d, ...LAWN));
+  const [low, high] = [TOP - 0.3, TOP + 0.3];
+  const last = a.length - 1;
+  for (const line of [[...a].reverse(), b, [a[0], b[0]], [b[last], a[last]]])
+    curtain(m, line, low, high, BOX);
+  between(m, b, a, high, BOX);
 }
 
 /** Trunks of the grove as mapped, in two rows; see also sites/lake.json. */
@@ -100,17 +83,6 @@ export const GARDEN_AT: Point = [112, 78];
 export const lakeGarden = () =>
   placedRich(GARDEN_AT, 90, (m) => {
     wall(m);
-    [4, 12.5, 21, 31, 42].forEach((u, i) => {
-      const [x, z] = WALL.at(u, 3.6);
-      const y = groundAt(x, z) + LIFT + HIGH - 0.08;
-      tree(m, [x, y, z], "frangipani", {
-        high: 4.3,
-        wide: 4.4,
-        green: i % 3 === 1 ? "lime" : "ficus",
-        lit: "#ffe29a",
-        seed: i + 2,
-      });
-    });
     for (const [x, z] of GROVE) {
       const p: Vec = [x, groundAt(x, z) + LIFT, z];
       pool(m, p, 6.5, "#bff2d2", 0.8);

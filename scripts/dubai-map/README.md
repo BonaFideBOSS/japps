@@ -19,46 +19,48 @@ node --experimental-strip-types bodies.mjs # last, once all tiles and models are
 Afterwards `pnpm test` looks at every finished tile (`tests/dubai-drive-city.test.mjs`). With
 `DUBAI_PUBLIC=/path/to/another/dubai/` that test looks at another build.
 
-| Stage                                   | Output                                                                      |
-| --------------------------------------- | --------------------------------------------------------------------------- |
-| `download.py`                           | Raw open data for the emirate, including the Hatta exclave                  |
-| `osm.py`                                | Lane, turn and direction tags of all roads from OpenStreetMap               |
-| `water.py`, `terrain.py`, `imagery.py`  | Shoreline distance field, bare-earth terrain, ground colour                 |
-| `heights.py`                            | Mapped building heights, and estimates where none is mapped                 |
-| `places.py`, `facts.py`, `facts/`       | What businesses reveal, and checked facts about real buildings              |
-| `roads.py`                              | Widths, lanes, curves, bridges and tunnels                                  |
-| `lanes.py`, `test_lanes.py`             | Rules for lanes, used by `roads.py`, and their tests                        |
-| `lanecheck.py`                          | Compares the lanes in the finished tiles with OpenStreetMap                 |
-| `metro.py`                              | Metro lines, piers, stations and footbridges (`metro.json`)                 |
-| `rise.py`                               | Heights, courses and lanes of roads as pictures show them                   |
-| `ramps.py`                              | Parts ramps from the roads that they lie in, last step of `rise.py`         |
-| `street.py`                             | Junctions, signals, crossings, stop lines and lane markings                 |
-| `street_tiles.py`                       | Kerbs, pavements, signs and furniture near the camera                       |
-| `roadsides.py`, `roadsides.json`        | How the sides of 53 main roads look, section by section                     |
-| `forks.py`, `verges.py`, `gantries.py`  | Gores, barriers, medians, lamps and signs made from that table              |
-| `lanelines.py`                          | Where lanes begin and end, and lines that never jump sideways               |
-| `islands.py`                            | Lawns, flower beds and palms between the ramps of interchanges              |
-| `decks.py`                              | Raised parking decks of Jumeirah Lakes Towers, ways to them                 |
-| `quays.py`                              | Promenades of the Marina, the canal, the Creek and the lakes                |
-| `flags.py`                              | Mapped flagpoles (`flags.json`); takes the same file as `osm.py`            |
-| `carparks.py`                           | Parking bays where a car park has no mapped lanes                           |
-| `signs.py`                              | Street-level businesses, placed on the wall facing a street                 |
-| `pins.py`, `pins.json`                  | Names that are double, moved or gone, checked one by one                    |
-| `looks.py`, `plots.py`                  | Used by `tiles.py`: facades, podiums, street sides                          |
-| `areas.py`                              | Outlines of named communities from OpenStreetMap                            |
-| `communities.py`, `communities/`        | Cards: how the houses, flats and halls of a community look                  |
-| `building-types.json`                   | Colours of schools, mosques, police stations and the like                   |
-| `test_communities.py`, `test_facts.py`  | Tests of `communities.py`, `homes.py` and `facts.py`                        |
-| `homes.py`                              | Used by `tiles.py`: kinds of houses, outbuildings, gardens                  |
-| `blocks.py`, `tiles.py`, `roadtiles.py` | The packed files in `public/dubai`                                          |
-| `towers.py`, `towers/`, `TOWERS.md`     | Towers described one by one: who wants to add one reads `TOWERS.md`         |
-| `register.py`                           | The list of every item of the map and what comes next, see ledger/README.md |
-| `relief.py`                             | Where dunes and rock are sculpted; run it after `blocks.py`                 |
-| `still.py`                              | Where the water lies still and where it has surf; run it after `relief.py`  |
-| `sites.py`, `sites/`                    | Places modelled as a whole, their plants and what they replace              |
-| `nature.py`                             | Planting and park furniture placed by rule for `tiles.py`                   |
-| `sounds.py`                             | Fountains, substations, escalators and pontoons for the sound               |
-| `bodies.mjs`                            | Plain bodies that stand until a model is built (`bodies.json`); run it last |
+| Stage                                   | Output                                                                             |
+| --------------------------------------- | ---------------------------------------------------------------------------------- |
+| `download.py`                           | Raw open data for the emirate, including the Hatta exclave                         |
+| `osm.py`                                | Lane, turn and direction tags of all roads from OpenStreetMap                      |
+| `water.py`, `terrain.py`, `imagery.py`  | Shoreline distance field, bare-earth terrain, ground colour                        |
+| `heights.py`                            | Mapped building heights, and estimates where none is mapped                        |
+| `places.py`, `facts.py`, `facts/`       | What businesses reveal, and checked facts about real buildings                     |
+| `roads.py`                              | Widths, lanes, curves, bridges and tunnels                                         |
+| `lanes.py`, `test_lanes.py`             | Rules for lanes, used by `roads.py`, and their tests                               |
+| `lanecheck.py`                          | Compares the lanes in the finished tiles with OpenStreetMap                        |
+| `metro.py`                              | Metro lines, piers, stations and footbridges (`metro.json`)                        |
+| `rise.py`                               | Heights, courses and lanes of roads as pictures show them                          |
+| `slopes.py`                             | Rounds the rises and falls of all raised and sunken roads, last step of `rise.py`  |
+| `ramps.py`                              | Parts ramps from the roads that they lie in, last step of `rise.py`                |
+| `street.py`                             | Junctions, signals, crossings, stop lines and lane markings                        |
+| `street_tiles.py`                       | Kerbs, pavements, signs and furniture near the camera                              |
+| `piers.py`                              | Places the columns, frames and arms under raised roads, asked by `street_tiles.py` |
+| `roadsides.py`, `roadsides.json`        | How the sides of 53 main roads look, section by section                            |
+| `forks.py`, `verges.py`, `gantries.py`  | Gores, barriers, medians, lamps and signs made from that table                     |
+| `lanelines.py`                          | Where lanes begin and end, and lines that never jump sideways                      |
+| `islands.py`                            | Lawns, flower beds and palms between the ramps of interchanges                     |
+| `decks.py`                              | Raised parking decks of Jumeirah Lakes Towers, ways to them                        |
+| `quays.py`                              | Promenades of the Marina, the canal, the Creek and the lakes                       |
+| `flags.py`                              | Mapped flagpoles (`flags.json`); takes the same file as `osm.py`                   |
+| `carparks.py`                           | Parking bays where a car park has no mapped lanes                                  |
+| `signs.py`                              | Street-level businesses, placed on the wall facing a street                        |
+| `pins.py`, `pins.json`                  | Names that are double, moved or gone, checked one by one                           |
+| `looks.py`, `plots.py`                  | Used by `tiles.py`: facades, podiums, street sides                                 |
+| `areas.py`                              | Outlines of named communities from OpenStreetMap                                   |
+| `communities.py`, `communities/`        | Cards: how the houses, flats and halls of a community look                         |
+| `building-types.json`                   | Colours of schools, mosques, police stations and the like                          |
+| `test_communities.py`, `test_facts.py`  | Tests of `communities.py`, `homes.py` and `facts.py`                               |
+| `homes.py`                              | Used by `tiles.py`: kinds of houses, outbuildings, gardens                         |
+| `blocks.py`, `tiles.py`, `roadtiles.py` | The packed files in `public/dubai`                                                 |
+| `towers.py`, `towers/`, `TOWERS.md`     | Towers described one by one: who wants to add one reads `TOWERS.md`                |
+| `register.py`                           | The list of every item of the map and what comes next, see ledger/README.md        |
+| `relief.py`                             | Where dunes and rock are sculpted; run it after `blocks.py`                        |
+| `still.py`                              | Where the water lies still and where it has surf; run it after `relief.py`         |
+| `sites.py`, `sites/`                    | Places modelled as a whole, their plants and what they replace                     |
+| `nature.py`                             | Planting and park furniture placed by rule for `tiles.py`                          |
+| `sounds.py`                             | Fountains, substations, escalators and pontoons for the sound                      |
+| `bodies.mjs`                            | Plain bodies that stand until a model is built (`bodies.json`); run it last        |
 
 A site file `sites/<name>.json` with its own `origin` holds rings and points in metres, x east and
 z south. `tiles.py` and `street_tiles.py` read it, `roads.py` and `rise.py` what concerns roads:

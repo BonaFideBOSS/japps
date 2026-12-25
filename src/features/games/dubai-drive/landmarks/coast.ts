@@ -98,6 +98,7 @@ import { RITZ, ritzRoofs } from "./jbr-ritz";
 import { beachShore, SHORE } from "./jbr-shore";
 import { WALK_SPANS } from "./jbr-spans";
 import { JBR_WALK } from "./jbr-walk";
+import { globalLakeView } from "./jlt-cde-global";
 import {
   bareFrames,
   bay360,
@@ -112,15 +113,22 @@ import {
   sandGround,
 } from "./jlt-cluster-grounds";
 import { DIAMONDZ, diamondz } from "./jlt-diamondz";
+// jlt-all begin
+import { jltGates } from "./jlt-gate";
+// jlt-all end
 import { dubaiArch, indigoIcon } from "./jlt-lake";
 import { blackBoxes, concorde } from "./jlt-lake-east";
 import { goldTower, mazaya, silverTower } from "./jlt-lake-mirrors";
-import { alShera, globalLakeView } from "./jlt-lake-west";
+import { alShera } from "./jlt-lake-west";
+import { JLT_MOSQUE, jltMosque } from "./jlt-m-mosque";
 import { meDoRe } from "./jlt-me-do-re";
 import { dubaiGate, lagunaTower, preatoniTower } from "./jlt-north";
 import { jltPark } from "./jlt-park";
 import { jltPlazaParts } from "./jlt-plaza";
 import { domeTower, jumeirahCentre, lakePoint } from "./jlt-south";
+// jlt-station begin
+import { jltStationParts } from "./jlt-station";
+// jlt-station end
 import { hdsCentre, iconTower } from "./jlt-towers";
 import { jltTowers } from "./jlt-towers-list";
 import { jumeirahMosque } from "./jumeirah-mosque";
@@ -129,6 +137,12 @@ import { karamaBlocks, karamaRows } from "./karama";
 // kg begin
 import { kgCorner } from "./kg-corner";
 // kg end
+// khalifa-garden begin
+import { khalifaGarden } from "./khalifa-garden";
+// khalifa-garden end
+// khalifa-tower begin
+import { khalifaModels } from "./khalifa-models";
+// khalifa-tower end
 import { centre, later, outline, type Point } from "./kit";
 // lake begin
 import { lakeParts } from "./lake-parts";
@@ -140,9 +154,14 @@ import { marinaNorth } from "./marina-north";
 import { marinaRoads } from "./marina-streets";
 import { marinaWalk } from "./marina-walk";
 import { marinaWest } from "./marina-west";
+// marsa begin
+import { marsa } from "./marsa";
+// marsa end
 import { mcDonalds } from "./mcdonalds";
 import { meydanGrandstand } from "./meydan";
 import { myriad } from "./myriad";
+// nasaq begin
+import { nasaq } from "./nasaq";
 import { NAIF_AT, naifMarket, OVALS_AT, ovalScreen } from "./old-fronts";
 import { oldTown } from "./old-list";
 import { clocktower, fahidiFort } from "./old-town";
@@ -175,6 +194,7 @@ import {
   skyz,
 } from "./outer-towers";
 import { AQUA, aquaventure, atlantisGrounds } from "./palm-atlantis";
+// seba end
 // palm-coast begin
 import { palmTrunk } from "./palm-coast";
 import {
@@ -195,6 +215,9 @@ import { MARINA_RESIDENCES, marinaResidence } from "./palm-marina";
 import { crescentWalk, ittihadPark } from "./palm-park";
 // palm-pointe begin
 import { palmCrown } from "./pointe";
+// nasaq end
+// seba begin
+import { seba } from "./seba";
 // palm-pointe end
 import { AVENUE, siliconAvenue, siliconHub } from "./silicon-hub";
 import { DIGITAL, digitalPark } from "./silicon-hub-digital";
@@ -325,6 +348,12 @@ export function coastLandmarks(
   add("Almas Tower", "c1421988", almasTower);
   put("McDonald's JLT", mcDonalds, -13602, 14723);
   for (const { name, at, build } of jltPlazaParts) put(name, build, ...at);
+  // jlt-station begin
+  for (const { name, at, build } of jltStationParts) put(name, build, ...at);
+  // jlt-station end
+  // jlt-all begin
+  for (const { name, at, build } of jltGates) put(name, build, ...at);
+  // jlt-all end
   add("Uptown Tower", "4509903c", uptownTower);
   add("HDS Business Centre", "2f39e2ce", hdsCentre);
   add("Icon Tower 1", "190e7566", (ring) => iconTower(ring, "ICON-1"));
@@ -445,9 +474,18 @@ export function coastLandmarks(
   for (const [name, build, at] of downtown) put(name, build, ...at);
   for (const { name, at, build } of marinaRoads) put(name, build, ...at);
   for (const [name, build, at] of marinaWest) put(name, build, ...at);
+  // marsa begin
+  for (const { name, at, build } of marsa) put(name, build, ...at);
+  // marsa end
   // kg begin
   for (const { group, at } of kgCorner) list.push([group, ...at]);
   // kg end
+  // nasaq begin
+  for (const { group, at } of nasaq) list.push([group, ...at]);
+  // nasaq end
+  // seba begin
+  for (const { group, at } of seba) list.push([group, ...at]);
+  // seba end
   for (const { name, at, build } of [
     ...battuta,
     ...hillsMall,
@@ -456,6 +494,12 @@ export function coastLandmarks(
     ...exhibition,
   ])
     put(name, build, ...at);
+  // khalifa-garden begin
+  list.push(...khalifaGarden());
+  // khalifa-garden end
+  // khalifa-tower begin
+  list.push(...khalifaModels());
+  // khalifa-tower end
   // lake begin
   for (const [name, build, at] of lakeParts) put(name, build, ...at);
   // lake end
@@ -470,5 +514,6 @@ export function coastLandmarks(
   ])
     put(name, build, ...at);
   // big-east end
+  put("Mosque of Jumeirah Lakes Towers", jltMosque, ...JLT_MOSQUE);
   return list;
 }

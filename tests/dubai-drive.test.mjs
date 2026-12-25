@@ -148,12 +148,22 @@ test("the Burj Khalifa stands at the origin and is 828 m tall", () => {
   const cx = map.x0 + (i + 0.5) * grid.TILE;
   const cz = map.z0 + (j + 0.5) * grid.TILE;
   const p = whole(built.buildings).position;
-  let top = 0;
+  const base = ground(-cx, -cz);
+  // It is a model of its own: the map must not draw a second one inside it.
+  let mapped = 0;
   for (let k = 0; k < p.length; k += 3)
     if (Math.hypot(p[k] + cx, p[k + 2] + cz) < 90)
-      top = Math.max(top, p[k + 1]);
-  const base = ground(-cx, -cz);
-  assert.ok(Math.abs(top - base - 828) < 8, `${top - base} m`);
+      mapped = Math.max(mapped, p[k + 1] - base);
+  assert.ok(mapped < 30, `${mapped} m in the map`);
+  const { models } = JSON.parse(
+    readFileSync(new URL("../public/dubai/bodies.json", import.meta.url)),
+  );
+  const [, x, z, , , , , , ...prisms] = models.find(
+    ([name]) => name === "Burj Khalifa",
+  );
+  assert.ok(Math.hypot(x, z) < 30, `${x}, ${z}`);
+  const top = Math.max(...prisms.map((prism) => prism[1] / 10));
+  assert.ok(Math.abs(top - 828) < 8, `${top} m`);
 });
 
 test("building walls face outwards and roofs face up", () => {

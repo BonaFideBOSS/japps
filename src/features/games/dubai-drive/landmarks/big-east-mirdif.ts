@@ -132,8 +132,35 @@ function racks(m: Model, ring: Point[], deck: number, foot: number) {
   );
 }
 
-function westCarPark(m: Street) {
+/** Ways into a car park: edge of its outline, metres along it, height over the ground, width. */
+type Mouth = [number, number, number, number];
+const LIMIT = paint("#e2b53a");
+const WAYS_IN: Mouth[] = [
+  [3, 87, 0, 6],
+  [6, 7.6, 7, 6.6],
+  [11, 41.6, 0, 7],
+  [11, 74.1, 0, 7],
+  [11, 116.5, 0, 7],
+  [13, 8.15, 7, 14.6],
+];
+
+/** Framed openings where streets and flyovers arrive, each with its bar for the headroom. */
+function mouths(m: Street, land: Ground, ring: Point[], list: Mouth[]) {
+  for (const [e, s, lift, wide] of list) {
+    const f = new Front(m, ring[e], ring[(e + 1) % ring.length]);
+    const [x, , z] = f.at(s, 0);
+    const y = land(x, z) + lift;
+    const [a, b] = [s - wide / 2, s + wide / 2];
+    f.block(OCHRE, a - 0.45, b + 0.45, y - 0.9, y + 3.9, 0.75);
+    f.flat(SHADE, a, b, y + 0.02, y + 3.4, 0.78);
+    f.flat(LIMIT, a + 0.2, b - 0.2, y + 3, y + 3.22, 0.82);
+    f.done();
+  }
+}
+
+function westCarPark(m: Street, land: Ground) {
   racks(m, WEST, TOP, -9);
+  mouths(m, land, WEST, WAYS_IN);
   // Three slits let light down between the four decks.
   const decks: Point[][] = [
     [
@@ -749,7 +776,7 @@ function mall(m: Street) {
 
 function build(m: Street, land: Ground) {
   mall(m);
-  westCarPark(m);
+  westCarPark(m, land);
   northEast(m);
   southEast(m);
   leisure(m);

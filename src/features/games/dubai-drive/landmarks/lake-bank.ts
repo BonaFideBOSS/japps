@@ -324,9 +324,15 @@ function pickets(m: Model, path: Point[]) {
 
 /** Inner edge of the walk: hedge with violet flowers, and a fence behind it. */
 const EDGE = new Way([
-  [91.6, 113.2],
-  [83, 123],
-  [70, 134.6],
+  // As far as the pools below the Burj Khalifa reach, beside their outer path.
+  [96.5, 110.4],
+  [93.75, 114.05],
+  [91, 117.65],
+  [85.4, 123.5],
+  [80.75, 127.6],
+  [75.9, 131.8],
+  [70.8, 135.9],
+  [63.4, 141.3],
   [53, 148.4],
   [34, 160.2],
   [4, 170.6],

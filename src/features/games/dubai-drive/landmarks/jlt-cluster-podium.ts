@@ -50,6 +50,13 @@ const TERRACES: Record<
   Y: { right: "pool" },
 };
 
+/** Heights read off photographs of December 2026, by deck and place. */
+const MEASURED: Record<string, number> = { A1: 5.6, A2: 6.7 };
+/** Tenants on the same photographs, by deck and the corner their wall starts at. */
+const TENANTS: Record<string, (string | number)[]> = {
+  "J 39.5 -75.3": ["", 0, "سبينس", 3, "Spinneys", 3],
+};
+
 const points = (flat: readonly number[]) => {
   const out: Point[] = [];
   for (let i = 0; i < flat.length; i += 2) out.push([flat[i], flat[i + 1]]);
@@ -159,7 +166,8 @@ function furnish(
 export function podiums(m: Model, deck: Deck): Board[] {
   const boards: Board[] = [];
   const own = TERRACES[deck.name] ?? {};
-  for (const { at, high, ring: flat } of deck.podiums) {
+  for (const { at, high: guessed, ring: flat } of deck.podiums) {
+    const high = MEASURED[`${deck.name}${at}`] ?? guessed;
     const ring = points(flat);
     const base = deck.look.base[at];
     const wall = stone(base);
@@ -275,8 +283,13 @@ export function podiums(m: Model, deck: Deck): Board[] {
     tenants,
   } of deck.fronts) {
     if (empty && Math.abs(x + u) > 50) continue;
-    const high = Math.min(...deck.podiums.map((p) => p.high));
-    boards.push(...podiumFront(m, [x, z], [u, v], tenants, high));
+    // Drawn after photographs in jlt-a-front.ts.
+    if (deck.name === "A" && x > 30 && z < -25 && v < -25) continue;
+    const high = Math.min(
+      ...deck.podiums.map((p) => MEASURED[`${deck.name}${p.at}`] ?? p.high),
+    );
+    const names = TENANTS[`${deck.name} ${x} ${z}`] ?? tenants;
+    boards.push(...podiumFront(m, [x, z], [u, v], names, high));
   }
   return boards;
 }

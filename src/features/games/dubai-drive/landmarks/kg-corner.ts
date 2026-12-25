@@ -1,10 +1,13 @@
 // The corner of KG Tower at the southern entrance of Dubai Marina, part by part.
 import * as THREE from "three";
+import { kgBack } from "./kg-back";
 import { kgDeck } from "./kg-deck";
 import { FIRST, FIRST_TURN, firstCollection } from "./kg-first";
 import { kgFlyover } from "./kg-flyover";
-import { CORNER, kgGround } from "./kg-ground";
+import { CORNER, kgGround, northWalk } from "./kg-ground";
 import { part, TOWER, TOWER_TURN } from "./kg-kit";
+import { kgLobby } from "./kg-lobby";
+import { HOUSE, HOUSE_TURN, marinaFirst } from "./kg-marina-first";
 import { kgRoad } from "./kg-road";
 import { kgRove, ROVE, ROVE_TURN } from "./kg-rove";
 import { kgShop } from "./kg-shop";
@@ -12,6 +15,7 @@ import { kgStation, PORT, portCranes, STATION } from "./kg-station";
 import { kgStreet } from "./kg-street";
 import { kgTanks, TANKS } from "./kg-tanks";
 import { kgTower } from "./kg-tower";
+import { kgWall } from "./kg-wall";
 import { paveAll } from "./kg-way";
 import { Street } from "./street-kit";
 
@@ -21,6 +25,8 @@ function house() {
   kgTower(m);
   kgDeck(m);
   kgShop(m);
+  kgLobby(m);
+  kgBack(m);
   return m.build();
 }
 
@@ -29,12 +35,13 @@ function plaza() {
   const m = new Street(120, 260);
   const ground = kgGround(m);
   kgStreet(m);
-  return new THREE.Group().add(ground, m.build());
+  return new THREE.Group().add(ground, northWalk(), m.build());
 }
 
 /** The raised road with wall, stairs and footway, and the flyover behind it. */
 function bridges() {
   const m = new Street(130, 500);
+  kgWall(m);
   const surfaces = [...kgRoad(m), ...kgFlyover(m)];
   return new THREE.Group().add(paveAll(surfaces), m.build());
 }
@@ -44,7 +51,8 @@ export const kgCorner = [
   part("Plaza at KG Tower", CORNER, plaza),
   part("Rove Dubai Marina", ROVE, kgRove, ROVE_TURN),
   part("The First Collection Marina", FIRST, firstCollection, FIRST_TURN),
-  part("Raised road and flyover at KG Tower", CORNER, bridges),
+  part("King Salman Street Bridge at KG Tower", CORNER, bridges),
+  part("Marina First", HOUSE, marinaFirst, HOUSE_TURN),
   part("Tanks behind KG Tower", TANKS, kgTanks),
   part("Jebel Ali power station", STATION, kgStation),
   part("Cranes of the port of Jebel Ali", PORT, portCranes),

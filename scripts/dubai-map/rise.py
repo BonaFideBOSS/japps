@@ -12,7 +12,7 @@ sites/<name>.json, "rise": [{"axis": [[x, z], ...] the middle of the bridge, "to
             "opens": 1 where the last lane begins on the right along this stretch, 0 on the left}],
  "heights": {way: [[x, z, metres above the ground], ...]} for ramps whose course is right; between the points it rises evenly,
  "grey": [rings in which the walls under ramps are bare concrete instead of sandstone]}.
-In the end `ramps.clear` parts ramps from the roads that they lie in.
+In the end `ramps.clear` parts ramps from the roads that they lie in, and `slopes.eased` rounds all rises and falls.
 """
 import numpy as np
 import shapely
@@ -20,6 +20,7 @@ import shapely
 import lanes as known
 import ramps
 import sites
+import slopes
 from common import CACHE, WORK, pq, terrain_at
 
 
@@ -279,4 +280,5 @@ if __name__ == "__main__":
     roads = dict(np.load(CACHE / "roads2.npz", allow_pickle=True))
     of = names()
     roads = relevel(roads, sites.rises(), lambda i: of(roads["row"][i]))
-    np.savez(CACHE / "roads2.npz", **ramps.clear(roads, modelled(roads)))
+    held = modelled(roads)
+    np.savez(CACHE / "roads2.npz", **slopes.eased(ramps.clear(roads, held), held))

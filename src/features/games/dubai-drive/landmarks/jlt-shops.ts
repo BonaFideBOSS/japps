@@ -12,9 +12,9 @@ import {
   paint,
   stone,
 } from "./coat";
+import { column as round } from "./jlt-rim";
 import type { Point } from "./kit";
 
-const WHITE = paint("#e8e6df", 0.12);
 const SOFFIT = paint("#e4ded2", 0.5);
 const BAND = paint("#5d6269", 0.2);
 const STEEL = metal("#8f9499");
@@ -40,6 +40,11 @@ const LINE = 64;
 /** Colours of raised letters, by trade; see scripts/dubai-map/signs.py. */
 const LETTERS = ["#f5f2ea", "#f2c230", "#f5f2ea", "#e8453c", "#f5f2ea"];
 const PANELS = ["#1d1f22", "#2b2f35", "#3c434c", "#1d1f22", "#53585f"];
+/** Boards whose field and letters photographs of December 2026 show. */
+const SEEN: Record<string, [string, string]> = {
+  Spinneys: ["#f0b71d", "#1f5b33"],
+  سبينس: ["#f0b71d", "#1f5b33"],
+};
 
 export interface Board {
   text: string;
@@ -94,41 +99,6 @@ function along(m: Model, a: Point, b: Point) {
   return { l, at, slab, turn, facing: Math.atan2(tz, -tx) };
 }
 
-/** Leaning steel railing: a round rail over three thin ones. */
-export function railing(m: Model, a: Point, b: Point, y = 0.12) {
-  const { l, at } = along(m, a, b);
-  for (const [h, d, r] of [
-    [0.5, 0.02, 0.018],
-    [0.7, 0.07, 0.018],
-    [0.9, 0.12, 0.018],
-    [1.1, 0.18, 0.04],
-  ]) {
-    const [p, q] = [at(0, d - 0.2), at(l, d - 0.2)];
-    m.bar(
-      [
-        [p[0], y + h, p[1]],
-        [q[0], y + h, q[1]],
-      ],
-      r,
-      STEEL,
-      5,
-    );
-  }
-  const posts = Math.max(Math.round(l / 2), 1);
-  for (let i = 0; i <= posts; i++) {
-    const [p, q] = [at((l * i) / posts, -0.2), at((l * i) / posts, -0.02)];
-    m.bar(
-      [
-        [p[0], y - 0.1, p[1]],
-        [q[0], y + 1.1, q[1]],
-      ],
-      0.03,
-      STEEL,
-      5,
-    );
-  }
-}
-
 /** Tables under a parasol. */
 function terrace(m: Model, x: number, z: number, turn: number, kind: number) {
   m.at(x, -DECK, z, turn, () => {
@@ -171,14 +141,13 @@ export function arcade(
 ): Board[] {
   const boards: Board[] = [];
   const back = parallel(rim, DEEP);
-  const lip = parallel(rim, 0.36);
+  const lip = parallel(rim, 0.44);
   const under = parallel(rim, 0.02);
   let shop = 0;
   for (let k = 0; k < rim.length - 1; k++) {
     const [a, b] = [rim[k], rim[k + 1]];
     const edge = along(m, a, b);
-    // White edge of the slab, and the ceiling behind it.
-    edge.slab(-0.02, edge.l + 0.02, -0.3, 0.02, -0.92, 0.2, WHITE);
+    // The ceiling behind the beam, which jlt-decks.ts draws with the parapet.
     m.sheet(
       1,
       1,
@@ -199,16 +168,7 @@ export function arcade(
       [edge.l, DEEP],
     );
     const count = (tenants[k]?.length ?? 0) / 2;
-    const column = ([x, z]: Point) =>
-      m.bar(
-        [
-          [x, -DECK - 2, z],
-          [x, -0.7, z],
-        ],
-        0.23,
-        WHITE,
-        10,
-      );
+    const column = (p: Point) => round(m, p, -DECK - 2, -0.7);
     column(lip[k]);
     for (let i = 1; i < count; i++) {
       const t = i / count;
@@ -246,7 +206,6 @@ export function arcade(
       });
     }
     m.fine = true;
-    railing(m, a, b);
     for (let i = 0; i < count; i++) {
       const s = (i + 0.5) * step;
       slab(
@@ -326,13 +285,16 @@ export function shopNames(boards: Board[]) {
     const h = board.plain ? SIGN * 0.8 : SIGN;
     const long = (w / SIGN) * LINE;
     const k = board.trade + board.text.length;
+    const [field, ink] = board.plain
+      ? ["#e7e4dc", "#3a3f44"]
+      : (SEEN[board.text] ?? [PANELS[(k * 3) % 5], LETTERS[k % 5]]);
     if (ctx) {
       ctx.font = `700 ${LINE * 0.56}px 'Helvetica Neue', Arial, sans-serif`;
       ctx.textBaseline = "middle";
       ctx.textAlign = "center";
-      ctx.fillStyle = board.plain ? "#e7e4dc" : PANELS[(k * 3) % 5];
+      ctx.fillStyle = field;
       ctx.fillRect(0, i * LINE, 512, LINE);
-      ctx.fillStyle = board.plain ? "#3a3f44" : LETTERS[k % 5];
+      ctx.fillStyle = ink;
       ctx.fillText(board.text, long / 2, (i + 0.54) * LINE, long - 24);
     }
     const [c, s] = [Math.cos(board.turn), Math.sin(board.turn)];

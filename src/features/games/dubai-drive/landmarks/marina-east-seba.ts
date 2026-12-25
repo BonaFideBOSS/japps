@@ -14,13 +14,12 @@ import {
   STEEL,
   shops,
   slats,
-  TEAL,
   windows,
 } from "./marina-east-kit";
 import { PLANS } from "./marina-east-plans";
 import type { Place } from "./marina-west-kit";
 
-/** DEC Towers: twin white slabs over a long curved block with shops. */
+/** DEC Towers: twin white slabs; the house with shops before them is in seba-dec.ts. */
 function dec(p: Place) {
   const white = "#e4e2da";
   const skin = paint(white, 0.14);
@@ -57,78 +56,6 @@ function dec(p: Place) {
       m.box([0, top + 5, -22], [16, 0.8, 33], skin);
     });
   }
-  const b = new House(p, PLANS.decBase, 3.5, skin, {
-    p: { look: blank(white) },
-    w: { look: windows(white, "#27557c", 4.2, 0.42, 0.55) },
-    l: {
-      look: loggia(white, { band: 0.12, pane: 6.2, pier: 0.12, depth: 1.1 }),
-      rail: metal("#4e7fa0"),
-    },
-  });
-  const street = "w2 l3 w2 l3 w2 l3";
-  b.body(0, 4.8, shops(white, 4.8)).walls(
-    [
-      "w2 l3 w2",
-      street,
-      "w1",
-      "w1",
-      "w1",
-      "w1",
-      "w1",
-      "w1",
-      "w1",
-      "w1",
-      street,
-      "w1",
-      "w1",
-      "w2 l3 w2 l3",
-      street,
-      "w2 l3 w2",
-      street,
-      street,
-    ],
-    4.8,
-    18.8,
-  );
-  b.body(18.8, 19.9, skin);
-  const boards = ["#8fae3c", "#2f8f8a", "#e9e6df", "#3d5fa0", "#d9b23a"];
-  for (const k of [0, 16, 17]) b.shopfront(k, 4.8, white, boards);
-  b.on(13, (m) => door(m, 0, 8, 4, TEAL, 5));
-  b.sign(13, 0, 8, "DEC TOWERS", 1.1, "#8a6d3a", false, 0.5);
-}
-
-/** Al Sheebani Building: white rounded balconies and strips of green glass. */
-function sheebani(p: Place) {
-  const white = "#e9e6dc";
-  const skin = paint(white, 0.14);
-  const F = 3.35;
-  const slab = {
-    out: 1.4,
-    swell: 0.6,
-    edge: skin,
-    rail: "solid" as const,
-    high: 0.6,
-  };
-  const h = new House(p, PLANS.sheebani, F, skin, {
-    p: { look: blank(white) },
-    b: { look: loggia("#cdb48c", { band: 0.08, inside: "#5a5348" }), slab },
-    g: { look: curtain(white, "#3a6b66", { band: 0.24 }) },
-  });
-  const top = 4.6 + F * 7;
-  h.body(0, 4.6, shops(white, 4.6));
-  const side = "g3 p1 b5 p1 b5 p1 b5 p1 b5 p1 g3";
-  h.walls([side, "b7 g6 b9 g1", side, "b6 g3 b6", "g1"], 4.6, top);
-  h.body(top, top + 1.3, skin);
-  h.shopfront(1, 4.6, white, ["#e8e4da", "#d8d6d0", "#e6eef4", "#2f7fa8"]);
-  h.sign(1, -3, 5.2, "AL SHEEBANI", 0.7, "#c89b3a", false, 0.5);
-  // Clinic and pergola in terracotta next to it.
-  const clay = paint("#c79a72", 0.2);
-  new House(p, PLANS.dental, 3.6, clay)
-    .body(0, 4.6, shops("#c79a72", 4.6), clay)
-    .belt(4.2, 4.8, 0.3)
-    .on(8, (m, l) =>
-      slats(m, [-l / 2, l / 2], 4, [0, 4], 0.7, paint("#7c5a3e")),
-    );
 }
 
 /** Jannah Marina Bay Suites: a tall portal of white panels before blue glass. */
@@ -191,19 +118,6 @@ function signature(p: Place) {
         curtain("#4e5a62", "#2c3e4a")(l, F),
       ),
     );
-
-  // White lounge towards the street.
-  const front: Point[] = [
-    [-884, 1034],
-    [-879, 1048],
-    [-862, 1052],
-    [-857, 1045],
-    [-872, 1041],
-  ];
-  const pale = paint("#e6e4de", 0.2);
-  new House(p, front, 4, pale)
-    .body(0, 5.4, pale, pale)
-    .belt(5.4, 6.4, 0, CLEAR);
 }
 
 /** Marina Star: round balconies at both ends, tall glass between white ribs. */
@@ -211,11 +125,12 @@ function star(p: Place) {
   const white = "#dfe0df";
   const skin = paint(white, 0.14);
   const F = 3.35;
+  // Measured from the street: the map has it 14 m too far east, on the lane.
   const ring: Point[] = [
-    [-795.4, 1002.5],
-    [-821, 1003.5],
-    [-822.5, 1050.5],
-    [-795, 1051.5],
+    [-810, 995],
+    [-835.6, 996],
+    [-837.1, 1042.4],
+    [-809.6, 1043.4],
   ];
   const foot = 5.2;
   const top = foot + F * 25;
@@ -273,7 +188,10 @@ function star(p: Place) {
 
   h.sign(2, 2, 4.4, "800 CONDOR", 0.7, "#e6d2a2", true, 0.5);
   // Terraced block of four storeys towards Signature.
-  const low = new House(p, PLANS.star, 3.7, skin, {
+  const plan = PLANS.star.map(
+    ([x, z]): Point => [-853 + (x + 848.9) * 0.78, 993 + (z - 995.4) * 0.83],
+  );
+  const low = new House(p, plan, 3.7, skin, {
     p: { look: blank("#c9cac9") },
     g: { look: curtain("#d2d3d2", "#33505e", { pane: 2.6, band: 0.26 }) },
     l: { look: loggia("#c9cac9", { band: 0.1 }), rail: CLEAR },
@@ -473,7 +391,6 @@ function substation(p: Place) {
 
 export function seba(p: Place) {
   dec(p);
-  sheebani(p);
   jannah(p);
   signature(p);
   star(p);

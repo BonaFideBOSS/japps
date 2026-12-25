@@ -514,8 +514,8 @@ function eastShops(m: Street) {
       high: 5.4,
       strong: 0.5,
     } as const;
-    words(m, new Front(m, ikea[3], ikea[4]), "IKEA", 38, 10.4, look);
-    words(m, new Front(m, ikea[6], ikea[7]), "IKEA", 40, 10.4, look);
+    words(m, new Front(m, ikea[3], ikea[4]), "IKEA", 38, 12.3, look);
+    words(m, new Front(m, ikea[6], ikea[7]), "IKEA", 40, 12.3, look);
     const wall = new Front(m, shops[3], shops[4]);
     wall.flat(CRIMSON, 0.3, 62, -2, 9.8, 0.06);
     wall.flat(shopGlass(), 24, 42, -1, 4.6, 0.12);

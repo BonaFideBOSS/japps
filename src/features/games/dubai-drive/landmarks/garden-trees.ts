@@ -102,10 +102,10 @@ export const grassCards = () =>
   });
 
 /** Round boughs of leaves: x, y, z, radius and how flat they are. */
-type Bough = [number, number, number, number, number?];
+export type Bough = [number, number, number, number, number?];
 
 /** Sprigs on the outside of round boughs, and some within them. */
-function crown(
+export function crown(
   sprays: Sprays,
   boughs: Bough[],
   each: number,
@@ -171,7 +171,7 @@ function crown(
 }
 
 /** One bough of wood from `from` to `to`, a little crooked. */
-function reach(
+export function reach(
   sprays: Sprays,
   from: Vec,
   to: Vec,

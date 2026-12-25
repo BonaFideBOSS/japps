@@ -1,179 +1,94 @@
-// The board on the wall beside every ramp of Jumeirah Lakes Towers: the letter
-// of the cluster on navy, the names of its towers on bronze in both languages,
-// and below it a frame with small signs of its shops, about half of it empty.
+// The board on the wall beside every ramp of Jumeirah Lakes Towers: the letter of
+// the cluster on blue, a grey panel with the names of its towers in both languages,
+// and below it a frame for the signs of its shops, nearly all of it empty. Sizes
+// from photographs of Clusters D and J, December 2026; that of M is the same.
 import * as THREE from "three";
 import type { Deck } from "../decks";
 import { type Model, paint } from "./coat";
-import { LETTERS, signBoard } from "./lit-sign";
+import { capitals } from "./jlt-gate-letters";
+import { inOneLine, SIGN_NAMES } from "./jlt-gate-names";
+import { gateSign, SIGN_BLUE, signLine } from "./jlt-gate-totem";
+import { mergeGeometries } from "./kit";
+import { signPart } from "./lit-sign";
 
-const BRONZE = "#a57f45";
-const NAVY = "#1f2a4d";
-const WHITE = "#e9e8e3";
-/** Metres: the board, and the frame below it. */
-const [LONG, HIGH] = [11, 2.1];
-const FRAME = { x: 0.55, wide: 7.4, high: 2.25 };
-const SCALE = 88;
+/** Metres: the board, its blue field, and where it begins on the wall. */
+const [LONG, HIGH, FIELD, FROM] = [13.1, 1.9, 1.95, -0.5];
+const FRAME = { x: 0.1, y: -2.12, wide: 7.75, high: 1.9 };
+/** The wall is closed behind the frame; after that the car park opens. */
+const CLOSED = 9.65;
+const FINE = 78;
+const PANEL = "#7f8285";
+const WHITE = "#f2f2ee";
+/** Where a pink sign offers the places in the frame. */
+const OFFERED = "DJ";
 
-/** Colours of the small signs as they hang there: ground and letters. */
-const SIGNS = [
-  ["#c2262a", "#ffffff"],
-  ["#23458f", "#ffffff"],
-  ["#d9b23a", "#3a2a18"],
-  ["#2d3130", "#7fd04a"],
-  ["#6a2b67", "#ffffff"],
-  ["#8a5a3a", "#f3e6cf"],
-];
-
-/** Names of the shops of a cluster, those that sell food or goods first. */
-const traders = (deck: Deck) =>
-  [
-    ...deck.shops.flatMap((s) => s.tenants),
-    ...deck.fronts.map((f) => f.tenants),
-  ]
-    .flatMap((list) =>
-      Array.from({ length: list.length / 2 }, (_, i) => ({
-        name: String(list[i * 2]),
-        trade: Number(list[i * 2 + 1]),
-      })),
-    )
-    .filter(({ name }) => name && name.length < 20)
-    .sort((a, b) => Number(a.trade > 5) - Number(b.trade > 5));
-
-const RENEWED = { long: 15, wall: 8.4, grey: "#77787c", blue: "#1f2fc4" };
-/**
- * Cluster M had its board renewed by December 2026: a grey band over the way in
- * with a heavy white M on blue, and plain framed panels where the shops were.
- */
-function renewedBoard(m: Model, deck: Deck) {
-  const { long, wall, grey, blue } = RENEWED;
-  const pale = paint(deck.look.wall, 0.12);
-  m.box([wall / 2, -6.4, -0.14], [wall + 0.6, 6.45, 0.72], pale);
-  m.box([long / 2, -HIGH, 0.1], [long, HIGH, 0.44], paint(grey, 0.05));
-  const line = paint("#a9a6a0");
-  for (const y of [-2.45, -3.65, -4.85])
-    m.box([wall / 2, y, 0.235], [wall - 0.6, 0.05, 0.03], line);
-  for (let i = 0; i <= 3; i++)
-    m.box(
-      [0.3 + (i * (wall - 0.6)) / 3, -4.85, 0.235],
-      [0.05, 2.45, 0.03],
-      line,
-    );
-  const sharp = 60;
-  const [w, h] = [Math.round(long * sharp), Math.round(HIGH * sharp)];
-  const sign = signBoard(w, h, (ctx) => {
-    ctx.fillStyle = grey;
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = blue;
-    ctx.fillRect(0, 0, h, h);
-    ctx.fillStyle = "#ffffff";
-    ctx.textBaseline = "alphabetic";
-    ctx.textAlign = "center";
-    ctx.font = `900 ${h * 0.88}px ${LETTERS}`;
-    ctx.fillText("M", h / 2, h * 0.81);
-    const rows = [
-      ["HDS Business Centre", "أيتش دي إس بزنيس سنتر"],
-      ["M2", "أم 2"],
-      ["Icon I", "ايقونة I"],
-    ];
-    rows.forEach(([english, arabic], i) => {
-      const y = h * (0.3 + i * 0.27);
-      ctx.font = `600 ${h * 0.2}px ${LETTERS}`;
-      ctx.direction = "ltr";
-      ctx.textAlign = "left";
-      ctx.fillText(english, h * 1.2, y);
-      ctx.direction = "rtl";
-      ctx.textAlign = "right";
-      ctx.fillText(arabic, w - h * 0.2, y);
+function picture(letter: string) {
+  const at = (metres: number) => metres * FINE;
+  return gateSign(1024, 224, PANEL, (ctx) => {
+    ctx.fillStyle = SIGN_BLUE;
+    ctx.fillRect(0, 0, at(FIELD), at(HIGH));
+    capitals(ctx, letter, at(FIELD / 2), at(0.23), at(1.44), WHITE);
+    const [left, right] = [at(FIELD) + 8 + at(0.32), at(LONG) - at(0.3)];
+    ctx.fillStyle = WHITE;
+    SIGN_NAMES[letter].forEach(([english, arabic], i) => {
+      const y = at(0.36 + i * 0.6);
+      const half = at(5);
+      signLine(ctx, inOneLine(english), left, y, at(0.45), half, "left");
+      signLine(ctx, inOneLine(arabic), right, y, at(0.4), half, "right");
     });
+    ctx.fillStyle = "#c878a2";
+    ctx.fillRect(0, 160, at(2.5), 64);
+    ctx.fillStyle = "#f6e9f0";
+    signLine(ctx, "To advertise here", at(1.25), 177, at(0.27), at(2.2));
   });
-  return new THREE.Mesh(
-    new THREE.PlaneGeometry(long, HIGH).translate(long / 2, -HIGH / 2, 0.335),
-    sign,
-  );
 }
 
 /** The board stands in front of the wall z = 0, from x = 0 to the right. */
-export function clusterBoard(m: Model, deck: Deck) {
-  if (deck.name === "M") return renewedBoard(m, deck);
-  // Cluster K only has its letter, on a plain white wall.
-  const alone = deck.name === "K";
-  const wide = alone ? HIGH : LONG;
-  const high = alone ? HIGH : HIGH + 0.12 + FRAME.high;
-  // Plain wall behind it, in front of the pillars of the car park.
-  m.box(
-    [wide / 2, -6.4, -0.14],
-    [wide + 0.6, 6.45, 0.72],
-    paint(deck.look.wall, 0.12),
+export function clusterBoard(m: Model, { name, look }: Deck) {
+  const wall = paint(look.wall, 0.12);
+  m.box([FROM + CLOSED / 2, -6.4, -0.14], [CLOSED, 6.45, 0.72], wall);
+  const steel = paint("#5f6265");
+  const middle = FROM + LONG / 2;
+  m.box([middle, -HIGH - 0.04, 0.27], [LONG + 0.08, HIGH + 0.08, 0.1], steel);
+  m.box([FROM + FIELD / 2, -HIGH, 0.35], [FIELD, HIGH, 0.12], steel);
+
+  // Bars of the frame, white plates between them.
+  const { x, y, wide, high } = FRAME;
+  const bronze = paint("#85705a");
+  m.box([x + wide / 2, y - high, 0.225], [wide, high, 0.04], paint("#dcdfda"));
+  const bar = (u: number, v: number, w: number, h: number, out: number) =>
+    m.box([x + u, y - v, 0.23], [w, h, out], bronze);
+  bar(wide / 2, 0.035, wide + 0.07, 0.07, 0.1);
+  bar(wide / 2, high + 0.035, wide + 0.07, 0.07, 0.1);
+  for (let i = 0; i < 4; i++) bar((i * wide) / 3, high, 0.08, high, 0.09);
+  for (let i = 1; i < 4; i++)
+    bar(wide / 2, (i * high) / 4 + 0.018, wide, 0.036, 0.07);
+
+  const signs = picture(name);
+  const quads: THREE.BufferGeometry[] = [];
+  const put = (
+    spot: [number, number, number, number],
+    [w, h]: [number, number],
+    u: number,
+    v: number,
+    out: number,
+  ) => quads.push(signPart(signs, spot, w, h).translate(u, v, out));
+  const blue = FIELD * FINE;
+  const tall = HIGH * FINE;
+  put([0, 0, blue, tall], [FIELD, HIGH], FROM + FIELD / 2, -HIGH / 2, 0.423);
+  const rest = LONG - FIELD - 0.1;
+  put(
+    [blue + 8, 0, rest * FINE, tall],
+    [rest, HIGH],
+    FROM + LONG - rest / 2,
+    -HIGH / 2,
+    0.333,
   );
-  m.box(
-    [wide / 2, -HIGH, 0.27],
-    [wide, HIGH, 0.1],
-    paint(alone ? NAVY : BRONZE),
-  );
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(wide * SCALE);
-  canvas.height = Math.round(high * SCALE);
-  const ctx = canvas.getContext("2d");
-  if (ctx) {
-    const font = "'Helvetica Neue', Arial, sans-serif";
-    ctx.fillStyle = deck.look.wall;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    const side = HIGH * SCALE;
-    ctx.fillStyle = BRONZE;
-    ctx.fillRect(0, 0, canvas.width, side);
-    ctx.fillStyle = NAVY;
-    ctx.fillRect(0, 0, side, side);
-    ctx.fillStyle = "#fff";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = `700 ${side * 0.78}px ${font}`;
-    ctx.fillText(deck.name, side / 2, side * 0.54);
-    if (!alone) {
-      const step = side * 0.29;
-      const line = (i: number, n: number) =>
-        side / 2 + (i - (n - 1) / 2) * step;
-      ctx.font = `500 ${side * 0.2}px ${font}`;
-      ctx.textAlign = "left";
-      deck.look.names.forEach((name, i, all) => {
-        ctx.fillText(name.toUpperCase(), side * 1.18, line(i, all.length), 420);
-      });
-      ctx.textAlign = "right";
-      deck.look.arabic.forEach((name, i, all) => {
-        ctx.fillText(name, canvas.width - 14, line(i, all.length), 300);
-      });
-      // Three columns of four small signs.
-      const [x0, y0] = [FRAME.x * SCALE, (HIGH + 0.12) * SCALE];
-      const [w, h] = [(FRAME.wide * SCALE) / 3, (FRAME.high * SCALE) / 4];
-      ctx.fillStyle = "#8a6d47";
-      ctx.fillRect(x0 - 4, y0, w * 3 + 8, h * 4);
-      const names = traders(deck);
-      const seed = deck.name.charCodeAt(0);
-      ctx.textAlign = "center";
-      for (let i = 0; i < 12; i++) {
-        const [x, y] = [x0 + (i % 3) * w, y0 + Math.floor(i / 3) * h];
-        const taken = (seed * 5 + i * 7) % 11 < 6 ? names.shift() : undefined;
-        const [ground, letters] = SIGNS[(seed + i * 5) % SIGNS.length];
-        ctx.fillStyle = taken ? ground : WHITE;
-        ctx.fillRect(x + 3, y + 4, w - 6, h - 8);
-        if (!taken) continue;
-        ctx.fillStyle = letters;
-        ctx.font = `700 ${h * 0.46}px ${font}`;
-        ctx.fillText(taken.name, x + w / 2, y + h * 0.53, w - 22);
-      }
-    }
+  if (OFFERED.includes(name)) {
+    const [w, h] = [wide / 3 - 0.09, high / 4 - 0.045];
+    const row = (i: number) => y - ((i + 0.5) * high) / 4;
+    put([0, 162, 2.5 * FINE, 32], [w, h], x + wide / 6, row(0), 0.26);
+    put([4, 200, 40, 16], [w, h], x + wide / 6, row(1), 0.26);
   }
-  const map = new THREE.CanvasTexture(canvas);
-  map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 4;
-  const face = new THREE.Mesh(
-    new THREE.PlaneGeometry(wide, high).translate(wide / 2, -high / 2, 0.335),
-    new THREE.MeshStandardMaterial({
-      map,
-      emissive: "#ffffff",
-      emissiveMap: map,
-      emissiveIntensity: 0,
-      roughness: 0.6,
-    }),
-  );
-  return face;
+  return new THREE.Mesh(mergeGeometries(quads), signs);
 }

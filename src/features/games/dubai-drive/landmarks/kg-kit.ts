@@ -229,6 +229,10 @@ export const BLACK = paint("#1a1b1d", 0.02);
 /** Tone of the clear panes in railings. */
 const PANE = { hex: "#b9d3cd", body: 0.2 };
 
+/** Polish on stone: a clear skin over four corners that mirrors what is around. */
+export const polish = (m: Street, corners: Vec[]) =>
+  pane(m, corners, { hex: "#000000", body: 0 });
+
 /** Moves an open line of corners inwards, to the side its lid lies on. */
 export function inset(path: Point[], by: number): Point[] {
   return path.map((p, i): Point => {

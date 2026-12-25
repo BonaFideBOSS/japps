@@ -1,31 +1,27 @@
-import * as THREE from "three";
+import type * as THREE from "three";
 import {
   every,
+  type Finish,
   facade,
   grow,
   lamp,
-  ledges,
   Model,
   metal,
-  oval,
   paint,
-  stone,
 } from "./coat";
-import { Faces, knots, panel, plank } from "./jlt-kit";
+import { almasPodium } from "./jlt-almas-podium";
+import { almasWalls } from "./jlt-almas-walls";
+import { Faces, plank } from "./jlt-kit";
 import type { Point } from "./kit";
 
-/** Middle of the shaft and the corners of its two halves, from the outline. */
-const CENTRE: Point = [12.5, 7.3];
 /** North-east half: flat towards the metro, round towards the lake. */
 const EAST: Point[] = [
-  [22.5, 15.1],
-  [28.7, 12.9],
-  [33.5, 9.3],
-  [35.4, 3.5],
-  [34.8, -2.5],
-  [30, -9.5],
-  [21.9, -15.9],
-  [14.9, -19.4],
+  [22.1, 13.6],
+  [24.2, 5.6],
+  [24.6, -2.4],
+  [22.6, -10.4],
+  [18.6, -16.4],
+  [13.1, -20.4],
   [6, -21.9],
 ];
 /** South-west half: a half cylinder that ends flat in the south-east. */
@@ -41,236 +37,328 @@ const WEST: Point[] = [
 ];
 
 /** Even points on a smooth line through the given ones. */
-const smooth = (points: Point[], n: number) =>
-  new THREE.CatmullRomCurve3(
-    points.map(([x, z]) => new THREE.Vector3(x, 0, z)),
-    false,
-    "centripetal",
-  )
-    .getSpacedPoints(n)
-    .map((p): Point => [p.x, p.z]);
+const smooth = (points: Point[], n: number): Point[] => {
+  const p = [points[0], ...points, points[points.length - 1]];
+  const line: Point[] = [];
+  for (let i = 1; i + 2 < p.length; i++)
+    for (let k = 0; k < 8; k++) {
+      const t = k / 8;
+      const at = (d: 0 | 1) => {
+        const [a, b, c, e] = [p[i - 1][d], p[i][d], p[i + 1][d], p[i + 2][d]];
+        return (
+          b +
+          0.5 *
+            t *
+            (c -
+              a +
+              t * (2 * a - 5 * b + 4 * c - e + t * (3 * (b - c) + e - a)))
+        );
+      };
+      line.push([at(0), at(1)]);
+    }
+  line.push(points[points.length - 1]);
+  const far = [0];
+  for (let i = 1; i < line.length; i++)
+    far.push(
+      far[i - 1] +
+        Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]),
+    );
+  return Array.from({ length: n + 1 }, (_, k) => {
+    const s = (far[far.length - 1] * k) / n;
+    let i = 1;
+    while (i < far.length - 1 && far[i] < s) i++;
+    const t = (s - far[i - 1]) / (far[i] - far[i - 1] || 1);
+    return [
+      line[i - 1][0] + (line[i][0] - line[i - 1][0]) * t,
+      line[i - 1][1] + (line[i][1] - line[i - 1][1]) * t,
+    ];
+  });
+};
+
+/** Metres from storey to storey, measured on the bands. */
+const STOREY = 4.2;
+const WHITE = paint("#ebe5d8", 0.14);
+
+/** Glass wall along a line whose upper edge may rise like a sail. */
+function curtain(
+  m: Model,
+  line: Point[],
+  y0: number,
+  top: (t: number) => number,
+  look: Finish,
+  out = 0,
+) {
+  const n = line.length - 1;
+  const mid = line[Math.round(n / 2)];
+  m.sheet(
+    n,
+    1,
+    (u, v) => {
+      const [x, z] = line[Math.round(u * n)];
+      const l = Math.hypot(mid[0] - 12.5, mid[1] - 7.3) || 1;
+      const k = out / l;
+      return [
+        x + (mid[0] - 12.5) * k,
+        y0 + (top(u) - y0) * v,
+        z + (mid[1] - 7.3) * k,
+      ];
+    },
+    look,
+  );
+}
 
 /**
- * Almas Tower, 360 m, on its own island in the lakes of JLT: two offset halves
- * of unequal height, each with one flat end of green glass between piers,
- * above a podium of ribbed stone and pointed glass halls.
+ * One half of the tower: a round wall of mirror glass with a white band at
+ * every storey, and a flat end of green glass between two white piers.
  */
-export function almasTower(ring: Point[]) {
-  const m = new Model(800);
-  const silver = facade("#c9d0d4", "#5f7f88", {
-    pane: 1.6,
-    storey: 4.1,
-    band: 0.52,
-    pier: 0.2,
-    depth: 0.12,
+function half(
+  m: Model,
+  round: Point[],
+  flat: [Point, Point],
+  {
+    y0,
+    glass,
+    low,
+    high,
+    piers,
+    inner,
+  }: {
+    y0: number;
+    glass: string;
+    /** Upper edge of the sail at its two ends. */
+    low: number;
+    high: number;
+    /** Widths of the piers left and right of the flat end, from outside. */
+    piers: [number, number];
+    /** The straight wall towards the other half, along the sail. */
+    inner: [Point, Point];
+  },
+) {
+  const sail = (t: number) => low + (high - low) * t;
+  const mirror = facade("#7f93ab", glass, {
+    pane: 3.1,
+    storey: STOREY,
+    band: 0.02,
+    pier: 0.03,
+    depth: 0.05,
   });
-  const green = facade("#6f8f84", "#3f9a7c", {
-    pane: 1.4,
-    storey: 2.05,
-    band: 0.05,
-    pier: 0.05,
-    depth: 0.04,
+  curtain(m, round, y0, sail, mirror);
+  // Two white strips with a dark line between them at every storey. Every
+  // second pair ends in a step some metres before the pier.
+  const n = round.length - 1;
+  const ring = grow(round, 0.32);
+  const strips = new Faces();
+  const last = Math.round(n * 0.8);
+  const from = Math.ceil(y0 / STOREY) * STOREY;
+  every(from, high - 1, STOREY).forEach((y, k) => {
+    // Under the slant of the sail the bands end where glass ends.
+    let first = 0;
+    while (first < n && sail(first / n) < y + 1.6) first++;
+    const whole = ring.slice(first);
+    if (whole.length < 2) return;
+    const part =
+      k % 2 ? ring.slice(first, Math.max(last + 1, first + 2)) : whole;
+    strips.slab(whole, y, y + 1.02, true);
+    strips.slab(part, y + 1.12, y + 2.05, true);
   });
-  const hall = facade("#2f5a50", "#17705a", {
-    pane: 1.9,
-    storey: 1.9,
-    band: 0.05,
-    pier: 0.05,
-    depth: 0.04,
+  strips.into(m, WHITE, paint("#9b968b"));
+  // Slanted roof behind the sail, down to the inner wall.
+  const [i0, i1] = inner;
+  const inside = (u: number): Point => [
+    i0[0] + (i1[0] - i0[0]) * u,
+    i0[1] + (i1[1] - i0[1]) * u,
+  ];
+  m.sheet(
+    n,
+    1,
+    (u, v) => {
+      const [x, z] = round[Math.round(u * n)];
+      const [p, q] = inside(u);
+      return [x + (p - x) * v, sail(u) - 1.6, z + (q - z) * v];
+    },
+    paint("#a9aba8"),
+  );
+  m.sheet(
+    6,
+    1,
+    (u, v) => {
+      const [x, z] = inside(1 - u);
+      return [x, y0 + (sail(1 - u) - 1.6 - y0) * v, z];
+    },
+    paint("#c3c5c0", 0.05),
+  );
+  // White edge of the sail.
+  m.sheet(
+    n,
+    1,
+    (u, v) => {
+      const [x, z] = ring[Math.round(u * n)];
+      return [x, sail(u) - 1.4 + v * 1.9, z];
+    },
+    WHITE,
+  );
+  // Flat end.
+  const [a, b] = flat;
+  const wide = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const turn = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  m.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, -turn, () => {
+    const [l, r] = [-wide / 2, wide / 2];
+    const [x0, x1] = [l + piers[0], r - piers[1]];
+    const green = facade("#5e8c82", "#2a8f7c", {
+      pane: (x1 - x0) / 9,
+      storey: STOREY / 2,
+      band: 0.05,
+      pier: 0.05,
+      depth: 0.05,
+    });
+    const roof = (x: number) => high + 4 + ((x - l) / wide) * 14;
+    m.sheet(
+      1,
+      1,
+      (u, v) => {
+        const x = x0 + (x1 - x0) * u;
+        return [x, y0 + (roof(x) - y0) * v, -0.5];
+      },
+      green,
+      [x1 - x0, high - y0],
+    );
+    const f = new Faces();
+    plank(
+      f,
+      [
+        [l, y0 - 24],
+        [x0, y0 - 24],
+        [x0, roof(x0)],
+        [l, high],
+      ],
+      -1.6,
+      0.35,
+    );
+    plank(
+      f,
+      [
+        [x1, y0 - 24],
+        [r, y0 - 24],
+        [r, roof(r)],
+        [x1, roof(x1)],
+      ],
+      -1.6,
+      0.35,
+    );
+    plank(
+      f,
+      [
+        [x0, roof(x0) - 0.9],
+        [x1, roof(x1) - 0.9],
+        [x1, roof(x1)],
+        [x0, roof(x0)],
+      ],
+      -1.2,
+      0,
+    );
+    f.into(m, WHITE);
+    // A plain storey for machines breaks the glass twice.
+    for (const y of [100.8, 184.8])
+      m.sheet(
+        1,
+        1,
+        (u, v) => [x0 + (x1 - x0) * u, y + v * STOREY, -0.42],
+        facade("#3e6a62", "#17423c", {
+          pane: 2,
+          storey: 0.6,
+          band: 0.5,
+          pier: 0.02,
+          depth: 0.1,
+        }),
+        [x1 - x0, STOREY],
+      );
+    m.fine = true;
+    const lines = new Faces();
+    for (const y of every(y0 + STOREY, high, STOREY))
+      lines.quad(
+        [x0, y, -0.36],
+        [x1, y, -0.36],
+        [x1, y + 0.16, -0.36],
+        [x0, y + 0.16, -0.36],
+      );
+    lines.into(m, metal("#9fb7af"));
+    m.fine = false;
   });
-  const white = paint("#dfe4e6", 0.12);
-  const pier = metal("#aab5bd", 0.08);
-  const seam = metal("#5f6c73");
-  const slate = metal("#6b7276", 0.05);
-  const rib = stone("#a8978a", 0.12);
-  const roofing = paint("#a3a7a8");
+}
 
-  // Podium: where the outline runs out to a point stands a glass hall with a
-  // roof that rises to its tip; the walls between are ribbed stone.
-  const n = ring.length;
-  const reach = ([x, z]: Point) => Math.hypot(x - CENTRE[0], z - CENTRE[1]);
-  const tips = ring.map((p, i) => {
-    const [a, b] = [ring[(i + n - 1) % n], ring[(i + 1) % n]];
-    return reach(p) > reach(a) + 7 && reach(p) > reach(b) + 7;
+/**
+ * Almas Tower, 360 m, on its own island in the lakes of JLT: two halves like
+ * lenses set off against each other, each with one flat end of green glass
+ * between white piers, a white blade that runs out into the mast, and round
+ * the foot a podium of glass prows and stone. After photographs of December
+ * 2026; places from the map, heights measured on the pictures.
+ */
+export function almasTower() {
+  const m = new Model(900);
+  const back = smooth(EAST, 30);
+  const front = smooth(WEST.slice(1), 34);
+  half(m, front, [WEST[7], EAST[0]], {
+    y0: 8,
+    glass: "#4a7dc0",
+    low: 212,
+    high: 296,
+    piers: [4.7, 5.6],
+    inner: [WEST[0], EAST[0]],
   });
-  /** Moves a corner towards the shaft by `d` metres. */
-  const pull = (p: Point, d: number): Point => {
-    const k = d / reach(p);
-    return [p[0] + (CENTRE[0] - p[0]) * k, p[1] + (CENTRE[1] - p[1]) * k];
-  };
-  const foot = (i: number) => (tips[i] ? pull(ring[i], 6) : ring[i]);
-  const high = (i: number) => (tips[i] ? 19 : 13.5);
-  const lines = new Faces();
-  ring.forEach((_, i) => {
-    const j = (i + 1) % n;
-    const glazed = tips[i] || tips[j];
-    m.sheet(
-      1,
-      1,
-      (u, v) => {
-        const k = u ? i : j;
-        const [a, b] = [foot(k), ring[k]];
-        const y = -1.5 + (high(k) + 1.5) * v;
-        return [a[0] + (b[0] - a[0]) * v, y, a[1] + (b[1] - a[1]) * v];
-      },
-      glazed ? hall : rib,
-    );
-    const [p, q] = [ring[i], ring[j]];
-    m.sheet(
-      4,
-      4,
-      (u, v) => {
-        const x = q[0] + (p[0] - q[0]) * u;
-        const z = q[1] + (p[1] - q[1]) * u;
-        const y = high(j) + (high(i) - high(j)) * u;
-        return [
-          x + (CENTRE[0] - x) * v,
-          y + (17 - y) * v,
-          z + (CENTRE[1] - z) * v,
-        ];
-      },
-      metal("#8d9497", 0.04),
-    );
-    const top = glazed ? slate : rib;
+  half(m, back, [EAST[6], [-5.3, -7]], {
+    y0: 34,
+    glass: "#2c8d80",
+    low: 224,
+    high: 304,
+    piers: [4.4, 4.4],
+    inner: [EAST[0], [-5.3, -7]],
+  });
+  // Tall columns carry the round side of the north-eastern half.
+  for (const k of [1, 7, 13, 19, 25]) {
+    const [x, z] = grow(back, -1.1)[k];
     m.bar(
       [
-        [p[0], high(i) + 0.1, p[1]],
-        [q[0], high(j) + 0.1, q[1]],
+        [x, 4, z],
+        [x, 34.6, z],
       ],
-      glazed ? 0.75 : 0.4,
-      top,
-      4,
+      1.05,
+      WHITE,
+      12,
     );
-    // Deep grooves every two metres in the stone.
-    const [e, f] = [pull(q, -0.2), pull(p, -0.2)];
-    if (!glazed)
-      for (const y of every(2, 12, 2))
-        lines.quad(
-          [e[0], y, e[1]],
-          [f[0], y, f[1]],
-          [f[0], y + 0.18, f[1]],
-          [e[0], y + 0.18, e[1]],
-        );
-  });
-
-  const back = smooth(EAST, 22);
-  const round = smooth(WEST.slice(1), 26);
-  for (const { p, top, tilt, flat } of [
-    {
-      p: [[-5.3, -7], WEST[0], ...back] as Point[],
-      top: 292,
-      tilt: -0.3,
-      flat: [EAST[8], [-5.3, -7]] as Point[],
-    },
-    {
-      p: [WEST[0], ...round, EAST[0]] as Point[],
-      top: 262,
-      tilt: 0.3,
-      flat: [WEST[7], EAST[0]] as Point[],
-    },
-  ]) {
-    m.solid(p, 10, top, silver, roofing);
-    m.fine = true;
-    ledges(m, () => p, every(16.4, top - 2, 4.1), 0.3, 0.22, white);
-    m.fine = false;
-    for (const y of [98.4, 184.5])
-      m.solid(grow(p, 0.35), y, y + 4.6, metal("#7f8d91"), white);
-    // Raised screen, cut on a slant around the roof.
-    const count = p.length;
-    m.sheet(
-      count,
-      1,
-      (u, v) => {
-        const [x, z] = p[(count - Math.round(u * count)) % count];
-        return [x, top - 0.2 + v * (9 + (x - CENTRE[0]) * tilt), z];
-      },
-      silver,
-    );
-    // Flat end: green glass between two silver piers.
-    const [a, b] = flat;
-    const wide = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const mid: Point = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    let normal: Point = [(b[1] - a[1]) / wide, (a[0] - b[0]) / wide];
-    if (normal[0] * (mid[0] - CENTRE[0]) + normal[1] * (mid[1] - CENTRE[1]) < 0)
-      normal = [-normal[0], -normal[1]];
-    m.at(mid[0], 0, mid[1], Math.atan2(normal[0], normal[1]), () => {
-      const half = wide / 2;
-      const inner = half * 0.44;
-      const cap = top + 7;
-      panel(m, -inner, inner, 10, cap, 0.35, green);
-      const piers = new Faces();
-      for (const side of [1, -1]) {
-        const [x0, x1] = [side * inner, side * (half * 0.84)];
-        const [l, r] = [Math.min(x0, x1), Math.max(x0, x1)];
-        plank(
-          piers,
-          [
-            [l, 10],
-            [r, 10],
-            [r, cap + 3],
-            [l, cap + 3],
-          ],
-          -0.4,
-          1.1,
-        );
-      }
-      piers.into(m, pier);
-      // Storeys without glass show as dark gaps.
-      for (const y of [46, 98.4, 184.5])
-        panel(m, -inner, inner, y, y + (y < 50 ? 1.6 : 4.6), 0.5, seam);
-      m.fine = true;
-      for (const y of every(14, cap, 4.1))
-        lines.quad(
-          [-inner, y, 0.45],
-          [inner, y, 0.45],
-          [inner, y + 0.14, 0.45],
-          [-inner, y + 0.14, 0.45],
-        );
-      lines.into(m, seam);
-      m.fine = false;
-      m.box([0, cap, 0.2], [inner * 2, 1.2, 1], pier);
-    });
-    // A dark line under every ledge of the round side.
-    m.fine = true;
-    const curve = top > 280 ? back : round;
-    for (const y of every(15.9, top - 2, 4.1))
-      lines.band(grow(curve, 0.05), y, y + 0.16);
-    lines.into(m, seam);
-    m.fine = false;
   }
-  const [x, z] = [CENTRE[0] + 6, CENTRE[1] - 6];
-  m.solid(
-    oval(8, 6, 24, 0.86).map(([u, v]): Point => [u + x, v + z]),
-    292,
-    309,
-    silver,
-    white,
-  );
-  const mast: Point[] = [
-    [309, 1.6],
-    [326, 0.9],
-    [360, 0.15],
-  ];
-  m.bar(
-    [
-      [x, 309, z],
-      [x, 326, z],
-    ],
-    knots(mast, 309),
-    white,
-    10,
-    knots(mast, 326),
-  );
-  m.bar(
-    [
-      [x, 326, z],
-      [x, 360, z],
-    ],
-    knots(mast, 326),
-    white,
-    8,
-    knots(mast, 360),
-  );
-  m.box([x, 359.6, z], [0.8, 0.8, 0.8], lamp("#ff3b2a", 1));
-  return m.build();
+  // The blade: a slim spear before the flat end that runs out into the mast.
+  const [a, b] = [WEST[7], EAST[0]];
+  const turn = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  m.at(a[0], 0, a[1], -turn, () => {
+    const f = new Faces();
+    const x = 7.2;
+    plank(
+      f,
+      [
+        [x, 268],
+        [x + 3.1, 308],
+        [x + 1.3, 338],
+        [x - 2.7, 304],
+      ],
+      -0.7,
+      2.1,
+    );
+    plank(
+      f,
+      [
+        [x - 1.5, 314],
+        [x + 2.6, 316],
+        [x + 0.9, 359.4],
+        [x + 0.4, 360],
+      ],
+      -0.3,
+      1.6,
+    );
+    f.into(m, WHITE);
+    m.box([x + 0.65, 359.8, 0.6], [0.6, 0.6, 0.6], lamp("#ff3b2a", 1));
+  });
+  const group = m.build();
+  for (const part of [almasPodium(), almasWalls()])
+    group.add(...([...part.children] as THREE.Object3D[]));
+  return group;
 }

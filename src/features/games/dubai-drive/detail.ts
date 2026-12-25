@@ -2,6 +2,7 @@
 // Every layer tiles and holds its slope in red and green, height in blue and
 // tone in alpha. Mip-maps flatten them long before they could shimmer.
 import * as THREE from "three";
+import { isReversed, orient } from "./depth";
 import { shared } from "./shaders";
 
 /**
@@ -124,6 +125,7 @@ export function bakeDetail(renderer: THREE.WebGLRenderer, size: number) {
   const mesh = new THREE.Mesh(plane, material);
   mesh.frustumCulled = false;
   const camera = new THREE.Camera();
+  orient(camera, isReversed(renderer));
   const before = renderer.getRenderTarget();
   for (let layer = 0; layer < LAYERS; layer++) {
     material.uniforms.uLayer.value = layer;

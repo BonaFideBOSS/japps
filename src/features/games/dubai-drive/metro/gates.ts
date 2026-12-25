@@ -18,11 +18,13 @@ import {
 import type { Point } from "../landmarks/kit";
 import { curve, slats } from "./classic";
 import type { Pod } from "./data";
+import { dmccShell } from "./dmcc-gate";
 import { liftTower, openStair } from "./stairs";
 
 export type Gate =
   | "archPod"
   | "halfShell"
+  | "dmccShell"
   | "slatBox"
   | "patternBox"
   | "liftTower"
@@ -527,6 +529,7 @@ export function patternBox(l: number, w: number, h: number) {
 const MAKE = {
   archPod,
   halfShell,
+  dmccShell,
   slatBox,
   patternBox,
   liftTower,

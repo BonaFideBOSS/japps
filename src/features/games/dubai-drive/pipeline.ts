@@ -6,6 +6,7 @@
 // The alpha of the picture says how much of a pixel's light is ambient, so the
 // soft shadows darken shade and leave sunlit walls alone (see `graded`).
 import * as THREE from "three";
+import { isReversed, orient } from "./depth";
 import type { Quality } from "./quality";
 import { grade } from "./shaders";
 
@@ -23,7 +24,11 @@ const depths = /* glsl */ `
 uniform highp sampler2D uDepth; uniform vec2 uRange;
 float eyeDepth(vec2 uv) {
   float d = textureLod(uDepth, uv, 0.).r;
+#ifdef USE_REVERSED_DEPTH_BUFFER
+  return uRange.x * uRange.y / (uRange.x + d * (uRange.y - uRange.x));
+#else
   return uRange.x * uRange.y / (uRange.y - d * (uRange.y - uRange.x));
+#endif
 }
 vec2 packed(float z) {
   float k = clamp(z / ${REACH}., 0., 1.) * 255.;
@@ -209,7 +214,12 @@ export class Pipeline {
       depthBuffer: false,
       generateMipmaps: false,
     };
-    const depthTexture = new THREE.DepthTexture(1, 1, THREE.UnsignedInt248Type);
+    orient(this.camera, isReversed(renderer));
+    const depthTexture = new THREE.DepthTexture(
+      1,
+      1,
+      isReversed(renderer) ? THREE.FloatType : THREE.UnsignedInt248Type,
+    );
     depthTexture.format = THREE.DepthStencilFormat;
     this.target = new THREE.WebGLRenderTarget(1, 1, {
       type: THREE.HalfFloatType,

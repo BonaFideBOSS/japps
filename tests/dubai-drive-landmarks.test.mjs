@@ -401,12 +401,15 @@ test("no two models stand on the same ground", () => {
     for (const a of ids)
       for (const b of ids)
         if (a < b) shared.set(`${a}_${b}`, (shared.get(`${a}_${b}`) ?? 0) + 1);
-  // The tower grows out of its podium. Metro pieces have no name.
+  // The tower grows out of its podium, and the parts of the Burj Khalifa out of
+  // each other. Metro pieces have no name.
   const joined = new Set(["Podium"]);
+  const tallest = /Burj Khalifa/;
   for (const [pair, count] of shared) {
     const [a, b] = pair.split("_").map(Number);
     const names = [models[a][0], models[b][0]];
     if (names.some((name) => !name || joined.has(name))) continue;
+    if (names.every((name) => tallest.test(name))) continue;
     const share = count / Math.min(cells[a], cells[b]);
     assert.ok(
       count < 20 || share < 0.25,

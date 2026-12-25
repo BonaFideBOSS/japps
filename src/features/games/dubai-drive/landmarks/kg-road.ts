@@ -1,12 +1,10 @@
-// King Salman Street where it climbs past KG Tower: a wall of precast panels with
-// a wave on its parapet, stairs beside it, and the bridge with its footway on a
-// round white edge. The road leans in its curve. Places are in the plan of the
-// marina, heights above the street of the corner; measured on photographs of 25
-// December 2026.
-import * as THREE from "three";
-import { metal, paint, paved, turned, type Vec } from "./coat";
+// King Salman Street where it climbs past KG Tower, up to the bridge with its
+// footway on a round white edge; its wall and stairs are in kg-wall.ts. The road
+// leans in its curve. Places are in the plan of the marina, heights above the
+// street of the corner; measured on photographs of December 2026.
+import { metal, paint, paved, turned } from "./coat";
 import { plan } from "./kg-ground";
-import { count, Skin, WHITE } from "./kg-kit";
+import { count } from "./kg-kit";
 import {
   barrier,
   CAST,
@@ -47,9 +45,11 @@ const at = way(
 );
 /** The line begins so many metres before the one that all numbers count from. */
 const START = 49.6;
-const place = (s: number, right: number, y: number) => at(s + START, right, y);
+export const place = (s: number, right: number, y: number) =>
+  at(s + START, right, y);
 
-const [FROM, STAIRS, DECK, TO] = [-46, 56, 66, 160];
+export const [FROM, STAIRS] = [-46, 56];
+const [DECK, TO] = [66, 160];
 /** Edge of the asphalt towards the plaza. */
 const EDGE: Point[] = [
   [-46, 6.7],
@@ -101,7 +101,9 @@ const LEAN: Point[] = [
   [125, 0.065],
   [160, 0],
 ];
-const edge = (s: number) => level(EDGE, s);
+export const edge = (s: number) => level(EDGE, s);
+/** Height of the asphalt along that edge. */
+export const height = (s: number) => level(RISE, s);
 const road = (s: number, right: number) =>
   level(RISE, s) + level(LEAN, s) * (edge(s) - right);
 const on = (s: number, right: number, up = 0) =>
@@ -122,218 +124,8 @@ const walk = (s: number) =>
     s,
   );
 
-const CONCRETE = paint("#b9b5ac", 0.1);
+const CONCRETE = paint("#cbbfa8", 0.1);
 const DARK = metal("#55575a", 0.05);
-/** Panels of 2 by 1.6 m, every other column half a panel higher. */
-const PANELS = paved("#aeaaa1", 1.62, 2.03, 0.08);
-
-/** A wall of precast panels between two heights along a line of places. */
-function panels(m: Street, foot: Vec[], top: Vec[]) {
-  const s = new Skin();
-  let far = 0;
-  for (let i = 1; i < foot.length; i++) {
-    const [a, b, c, d] = [foot[i - 1], foot[i], top[i], top[i - 1]];
-    const next = far + Math.hypot(b[0] - a[0], b[2] - a[2]);
-    s.quad([a, b, c, d], [a[1], far, b[1], next, c[1], next, d[1], far]);
-    far = next;
-  }
-  s.into(m, PANELS);
-}
-
-/** Retaining wall, parapet with its waves, and the rail on it. */
-function wall(m: Street) {
-  // Up from the south-east, left to right as seen from the plaza.
-  const line = steps(FROM, STAIRS + 8, 3.1);
-  const face = (s: number) => edge(s) + 0.42;
-  const top = (s: number) => level(RISE, s) + 0.12;
-  const low = (s: number) => Math.max(top(s) - 1.05, 0.1);
-  panels(
-    m,
-    line.map((s) => place(s, face(s), -0.5)),
-    line.map((s) => place(s, face(s), low(s))),
-  );
-  skin(
-    m,
-    line,
-    (s) => [
-      place(s, face(s) + 0.03, low(s)),
-      place(s, face(s) + 0.03, top(s)),
-      place(s, face(s) - 0.42, top(s)),
-      place(s, face(s) - 0.42, top(s) - 0.4),
-    ],
-    CONCRETE,
-  );
-  // Waves: each rises softly, holds a disc in its crest and breaks off.
-  for (let i = 1; i < line.length; i++) {
-    const [a, b] = [line[i - 1], line[i]];
-    if (low((a + b) / 2) < 0.12) continue;
-    const wave = (t: number) =>
-      t < 0.72
-        ? 0.16 + 0.5 * (t / 0.72) ** 2.2
-        : t < 0.95
-          ? 0.66 + 0.12 * Math.sin(((t - 0.72) / 0.23) * Math.PI)
-          : 0.16;
-    m.sheet(
-      14,
-      1,
-      (u, v) => {
-        const s = a + (b - a) * u;
-        return place(s, face(s) + 0.09, low(s) + 0.02 + v * wave(u));
-      },
-      CAST,
-    );
-    m.sheet(
-      14,
-      1,
-      (u, v) => {
-        const s = a + (b - a) * u;
-        return place(s, face(s) + 0.09 - 0.06 * v, low(s) + 0.02 + wave(u));
-      },
-      CAST,
-    );
-    near(m, () => {
-      const s = a + (b - a) * 0.83;
-      const [x, y, z] = place(s, face(s) + 0.1, low(s) + 0.44);
-      const [p, , q] = place(s + 0.5, face(s), 0);
-      const [e, , f] = place(s - 0.5, face(s), 0);
-      m.at(x, y, z, Math.atan2(p - e, q - f) + Math.PI / 2, () =>
-        m.add(
-          new THREE.TorusGeometry(0.2, 0.035, 4, 14),
-          paint("#a9a69e", 0.05),
-        ),
-      );
-    });
-  }
-  rail(
-    m,
-    line.map((s) => place(s, face(s) - 0.2, top(s))),
-    WHITE,
-    1.1,
-  );
-}
-
-/** Foot of the stairs' outer wall, from the bridge towards the plaza's lane. */
-const [ORIGIN] = plan([[-1272.9, 912]]);
-const ALONG: Point = [0.4339, 0.901];
-const beside = (s: number, inwards: number, y: number): Vec => [
-  ORIGIN[0] + ALONG[0] * s - ALONG[1] * inwards,
-  y,
-  ORIGIN[1] + ALONG[1] * s + ALONG[0] * inwards,
-];
-/** Upper edge of the white string of the stairs, seen from the lane. */
-const STRING: Point[] = [
-  [3.85, 5.22],
-  [4.88, 5.26],
-  [7.61, 3.74],
-  [9.49, 3.73],
-  [12.26, 1.8],
-  [14.18, 1.82],
-  [17.1, 0.3],
-  [19.3, 0.3],
-];
-
-function stairs(m: Street) {
-  const wide = 2.2;
-  const turn = Math.atan2(-ALONG[1], ALONG[0]);
-  // Walls below both strings, and steps between them.
-  for (const [d, out] of [
-    [0, 1],
-    [wide, -1],
-  ]) {
-    const foot = STRING.slice(0, 7).map(([s]) => beside(s, d, -0.4));
-    const top = STRING.slice(0, 7).map(([s, y]) =>
-      beside(s, d, Math.max(y - 0.4, 0)),
-    );
-    if (out > 0) panels(m, foot.reverse(), top.reverse());
-    else panels(m, foot, top);
-    const line = STRING.map(([s, y]) => beside(s, d, y));
-    m.run(
-      line,
-      [
-        [-0.13, -0.47],
-        [0.13, -0.47],
-        [0.13, 0],
-        [-0.13, 0],
-        [-0.13, -0.47],
-      ].map(([x, y]): Point => [x, y]),
-      paint("#e3e1da", 0.1),
-    );
-    const steel = DARK;
-    for (const up of [0.95, 0.52])
-      rod(
-        m,
-        STRING.map(([s, y]) => beside(s, d, y + up)),
-        0.024,
-        steel,
-        5,
-      );
-    near(m, () => {
-      for (let i = 1; i < STRING.length; i++) {
-        const [[s0, y0], [s1, y1]] = [STRING[i - 1], STRING[i]];
-        for (const t of [0.05, 0.5, 0.95])
-          m.blade(
-            beside(s0 + (s1 - s0) * t, d, y0 + (y1 - y0) * t),
-            0.045,
-            0.95,
-            0,
-            steel,
-          );
-      }
-    });
-  }
-  const step = (s0: number, s1: number, y: number) =>
-    m.box(
-      beside((s0 + s1) / 2, wide / 2, -0.4),
-      [Math.abs(s1 - s0) + 0.01, y + 0.4, wide - 0.08],
-      paint("#a39e96", 0.05),
-      turn,
-    );
-  step(3.85, 4.88, 5.14);
-  step(7.61, 9.49, 3.62);
-  step(12.26, 14.18, 1.72);
-  for (const [s0, y0, s1, y1] of [
-    [4.88, 5.14, 7.61, 3.62],
-    [9.49, 3.62, 12.26, 1.72],
-    [14.18, 1.72, 17, 0.14],
-  ]) {
-    const n = 10;
-    for (const k of count(0, n - 1))
-      step(
-        s0 + ((s1 - s0) * k) / n,
-        s0 + ((s1 - s0) * (k + 1)) / n,
-        y0 + ((y1 - y0) * (k + 1)) / (n + 1),
-      );
-  }
-}
-
-/** Low concrete wall beside the pier, falling to the crossing. */
-function kerbWall(m: Street) {
-  const line = plan([
-    [-1249.6, 941.6],
-    [-1252.7, 939.5],
-    [-1255.4, 937.8],
-    [-1257.4, 936.4],
-    [-1259.4, 935],
-    [-1261.5, 933.6],
-  ]);
-  const high = [0.95, 1, 0.97, 0.88, 0.62, 0.2];
-  skin(
-    m,
-    count(0, 5),
-    (i) => {
-      const [x, z] = line[i];
-      const [u, w] = [0.07, 0.1];
-      return [
-        [x + u, -0.1, z - w],
-        [x + u, high[i], z - w],
-        [x - u, high[i], z + w],
-        [x - u, -0.1, z + w],
-      ] as Vec[];
-    },
-    CONCRETE,
-  );
-}
-
 /** The bridge: edge tube, footway, leaning railing, barriers and underside. */
 function bridge(m: Street) {
   const line = steps(DECK, TO, 3);
@@ -361,7 +153,7 @@ function bridge(m: Street) {
       place(s, out(s) - 2.4, walk(s) - 0.75),
       place(s, out(s) - 0.2, walk(s) - 0.45),
     ],
-    paint("#a29e96", 0.08),
+    paint("#b6a98f", 0.1),
   );
   // Leaning railing: panes of eight level bars between pairs of bent posts.
   near(m, () => {
@@ -601,9 +393,6 @@ function abutment(m: Street) {
 
 /** Adds the road to a model and returns its surfaces. */
 export function kgRoad(m: Street) {
-  wall(m);
-  stairs(m);
-  kerbWall(m);
   abutment(m);
   bridge(m);
   lanes(m);

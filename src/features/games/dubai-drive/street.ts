@@ -5,6 +5,7 @@ import { decodeLines, type Packed } from "./format";
 import { paverAt } from "./homes/style";
 import { drape, type Ground, hash, type MeshData, offsets } from "./mesh";
 import { flatten } from "./roads";
+import { turnsOf } from "./signal-turns";
 import {
   ARCHES,
   BRUSHED,
@@ -641,21 +642,7 @@ function furniture(
 ) {
   const { p_c, p_k, p_xz, p_y, p_a, p_m, p_t } = arrays;
   const [from, to] = range(p_c, c);
-  /**
-   * When a signal turns green: the approaches of a junction take turns, and
-   * each junction, known by the first of its signals, starts at another time.
-   */
-  const cycle = (i: number) => {
-    let first = i;
-    for (let k = 0; k < i && first === i; k++) {
-      if (p_k[k] < 10 || p_k[k] > 12) continue;
-      const [dx, dz] = [0, 1].map((e) => p_xz[k * 2 + e] - p_xz[i * 2 + e]);
-      if (Math.hypot(dx, dz) * 0.04 < 45) first = k;
-    }
-    const turned = (p_a[i] / 5000 + 0.6) % Math.PI;
-    const cross = Math.abs(turned - Math.PI / 2) >= 0.4;
-    return ((first * 7) % 16) * 16 + (cross ? 8 : 0);
-  };
+  const cycle = turnsOf(arrays);
   for (let i = from; i < to; i++) {
     const kind = p_k[i];
     const [x, z] = [p_xz[i * 2] * 0.04, p_xz[i * 2 + 1] * 0.04];
@@ -681,13 +668,13 @@ function furniture(
       lamp(s, kind - 3, false, lampOf(kind - 3 + m * 256)[1], n);
     else if (kind === 46) spikes(s, m / 10, n);
     else if (kind === 47) arrowBoard(s, m > 0, lift > 0.02);
-    else if (kind === 10) mast(s, m / 8, n, cycle(i));
+    else if (kind === 10) mast(s, m / 8, n, cycle[i]);
     else if (kind === 11) {
       s.tube([0, 0, 0], [0, 3.6, 0], 0.06, 0.055, 8, grey);
-      signal(s, 0, 2.5, 0.12, cycle(i));
+      signal(s, 0, 2.5, 0.12, cycle[i]);
     } else if (kind === 12) {
       s.tube([0, 0, 0], [0, 2.9, 0], 0.05, 0.05, 6, grey);
-      walkSignal(s, cycle(i));
+      walkSignal(s, cycle[i]);
     } else if (kind === 27) {
       s.tube([0, 0, 0], [0, 2.75, 0], 0.035, 0.035, 6, grey);
       const w = 1.5;
@@ -863,7 +850,7 @@ function lens(
 
 /**
  * A three-lamp head facing +z. Its lenses carry their number, from green to red,
- * on top of the cycle; street-material.ts lights them in turn.
+ * on top of the cycle of signal-turns.ts; street-material.ts lights them in turn.
  */
 function signal(s: Solid, x: number, y: number, z: number, cycle: number) {
   // A black board with a white rim, as all over the city.

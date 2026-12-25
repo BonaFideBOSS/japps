@@ -148,6 +148,64 @@ function bays(ctx: Ctx, list: Bay[], red: boolean) {
   }
 }
 
+/** Beside the empty plot of Cluster M: motorbikes, a yellow net, a wheelchair. */
+function smallSpaces(ctx: Ctx) {
+  const line = (color: string, width: number, ...points: number[]) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    for (let i = 0; i < points.length; i += 4) {
+      ctx.moveTo(points[i], points[i + 1]);
+      ctx.lineTo(points[i + 2], points[i + 3]);
+    }
+    ctx.stroke();
+  };
+  const worn = "rgba(196,158,58,.8)";
+  // White stripes where the kerb cuts the corner.
+  line(WHITE, 0.13, 10.9, -48, 13.5, -50, 11.8, -47.9, 14.3, -49.9);
+  line(WHITE, 0.13, 13, -48.3, 14.8, -49.8);
+  line(worn, 0.17, 11.3, -47.8, 11.3, -40.6, 11.3, -47.8, 12.1, -47.8);
+  for (let v = -46.3; v < -40.4; v += 1.42)
+    line(worn, 0.17, 11.3, v, 13.8, v, 13.8, v, 13.8, v - 0.5);
+  // The net stands on its points inside its frame.
+  const [x0, z0, x1, z1] = [15.15, -50.1, 16.45, -45.5];
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x0, z0, x1 - x0, z1 - z0);
+  ctx.clip();
+  for (let k = -3; k < 9; k++)
+    line(
+      "rgba(208,164,48,.9)",
+      0.13,
+      ...[x0, z0 + k * 0.62, x1, z0 + k * 0.62 + 0.9],
+      ...[x0, z0 + k * 0.62 + 0.9, x1, z0 + k * 0.62],
+    );
+  ctx.lineWidth = 0.3;
+  ctx.strokeRect(x0, z0, x1 - x0, z1 - z0);
+  ctx.restore();
+  // Seen upright by who drives in.
+  ctx.save();
+  ctx.translate(17.75, -47.1);
+  ctx.strokeStyle = ctx.fillStyle = WHITE;
+  ctx.lineWidth = 0.11;
+  ctx.lineCap = ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.arc(-0.12, -0.66, 0.1, 0, 7);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-0.12, -0.46);
+  ctx.lineTo(-0.06, 0.05);
+  ctx.lineTo(0.34, 0.05);
+  ctx.lineTo(0.52, 0.52);
+  ctx.lineTo(0.68, 0.46);
+  ctx.moveTo(-0.1, -0.24);
+  ctx.lineTo(0.26, -0.24);
+  ctx.moveTo(0.36, 0.34);
+  ctx.arc(-0.02, 0.24, 0.42, 0.25, 4.25);
+  ctx.stroke();
+  ctx.restore();
+}
+
 /** The one-way lane at street level beside the ramp: in on +x, out on -x. */
 function lane(ctx: Ctx, deck: Deck, s: number) {
   const { foot } = deck;
@@ -333,6 +391,7 @@ function draw(canvas: HTMLCanvasElement, deck: Deck, scale: number) {
   const rear = rearBays(deck);
   bays(ctx, deckBays(deck).slice(0, -rear.length || undefined), true);
   bays(ctx, rear, deck.look.rear === "red");
+  if (deck.name === "M") smallSpaces(ctx);
   for (const box of deck.halls) {
     const s = Math.sign(box[0] + box[2]);
     const outer = Math.max(Math.abs(box[0]), Math.abs(box[2]));
@@ -353,7 +412,35 @@ function draw(canvas: HTMLCanvasElement, deck: Deck, scale: number) {
   }
 }
 
-/** Ground seen from above: the picture, brick paving or gravel. */
+/** Three ways to part a square of eight by eight: corner, width and depth of each slab. */
+const SLABS = [
+  [0, 0, 4, 4],
+  [4, 0, 4, 3],
+  [0, 4, 2, 4],
+  [2, 4, 2, 2],
+  [2, 6, 2, 2],
+  [4, 3, 4, 2],
+  [4, 5, 2, 3],
+  [6, 5, 2, 3],
+  [0, 0, 3, 4],
+  [3, 0, 3, 3],
+  [6, 0, 2, 3],
+  [0, 4, 3, 4],
+  [3, 3, 3, 2],
+  [6, 3, 2, 2],
+  [3, 5, 2, 3],
+  [5, 5, 3, 3],
+  [0, 0, 4, 3],
+  [4, 0, 4, 4],
+  [0, 3, 2, 2],
+  [2, 3, 2, 2],
+  [0, 5, 4, 3],
+  [4, 4, 2, 4],
+  [6, 4, 2, 2],
+  [6, 6, 2, 2],
+];
+
+/** Ground seen from above: the picture, brick paving, gravel or slabs. */
 function material(map: THREE.Texture) {
   return patch(
     new THREE.MeshStandardMaterial({ map, roughness: 0.9 }),
@@ -362,7 +449,8 @@ function material(map: THREE.Texture) {
       vertexHead:
         "attribute float aKind; varying float vKind; varying vec2 vSpot;",
       vertexMain: "vKind = aKind; vSpot = position.xz;",
-      fragmentHead: "varying float vKind; varying vec2 vSpot;",
+      fragmentHead: `varying float vKind; varying vec2 vSpot;
+const vec4 SLABS[24] = vec4[24](${SLABS.map((r) => `vec4(${r.map((v) => `${v}.`).join()})`).join()});`,
       color: /* glsl */ `
 float px = max(length(dFdx(vSpot)), length(dFdy(vSpot)));
 vec4 broad = noise4(vSpot * .09), mid = noise4(vSpot * 1.1);
@@ -373,14 +461,53 @@ gRough = .88;
 if (vKind < .5) {
   c *= (.84 + .2 * broad.r + .12 * mid.g) * (1. + (fine.r - .5) * .4 * n1 + (dust.g - .5) * .4 * n2);
 } else if (vKind < 1.5) {
-  // Pink concrete blocks, 20 x 10 cm, laid at right angles in pairs.
-  vec2 q = vSpot / .2, cell = floor(q), f = fract(q);
-  if (mod(cell.x + cell.y, 2.) > .5) f = f.yx;
-  float row = floor(f.y * 2.), e = min(min(f.x, 1. - f.x) * .2, min(fract(f.y * 2.), 1. - fract(f.y * 2.)) * .1);
-  float tone = hash12(cell * 2. + row * vec2(.7, 1.3));
-  c = mix(vec3(.33, .205, .175), vec3(.45, .315, .275), mix(.5, tone, smoothstep(.12, .03, px)));
-  c *= (.8 + .24 * broad.r + .14 * mid.r) * (1. + (fine.r - .5) * .25 * n1);
-  c *= 1. - .5 * smoothstep(.006, .002, e) * smoothstep(.03, .008, px);
+  // Concrete blocks of 20 x 10 cm in herringbone, red-brown and grey-violet,
+  // with pale sand in the joints.
+  vec2 q = vSpot / .1, cell = floor(q), f = fract(q);
+  float k = mod(cell.x - cell.y, 4.), flat_ = step(k, 1.5);
+  vec2 own = mix(vec2(cell.x, cell.y - 3. + k), vec2(cell.x - k, cell.y), flat_);
+  vec2 in_ = mix(vec2(3. - k + f.y, f.x), vec2(k + f.x, f.y), flat_);
+  float e = min(min(in_.x, 2. - in_.x), min(in_.y, 1. - in_.y)) * .1;
+  float tone = hash12(own), hue = hash12(own * 1.7 + 9.), show = smoothstep(.09, .025, px);
+  c = mix(vec3(.122, .106, .105), vec3(.108, .102, .109), mix(.45, hue, show));
+  c *= .88 + .24 * mix(.5, tone, show);
+  c *= (.8 + .26 * broad.r + .14 * mid.r) * (1. + (fine.r - .5) * .3 * n1 + (dust.g - .5) * .25 * n2);
+  // Worn grey where people walk, and blots.
+  c = mix(c, vec3(.135, .13, .13), .4 * smoothstep(.55, .85, mid.g * .6 + broad.b * .4));
+  float seam = smoothstep(.0042, .0016, e) * smoothstep(.022, .006, px) + .11 * smoothstep(.006, .022, px) * smoothstep(.2, .05, px);
+  c = mix(c, vec3(.19, .183, .177), seam * (.4 + .45 * fine.g));
+} else if (vKind > 4.5) {
+  // Grey sand of an empty plot: grit, gravel, damp and trodden patches.
+  float drift = noise4(vSpot * .37 + 3.).b, grit = mix(.5, noise4(vSpot * 24.).r, smoothstep(.12, .02, px));
+  c = mix(vec3(.245, .225, .195), vec3(.4, .365, .305), smoothstep(.25, .75, broad.r * .6 + mid.r * .4));
+  c = mix(c, vec3(.17, .16, .15), .55 * smoothstep(.56, .8, drift * .6 + mid.b * .4));
+  c *= (.78 + .44 * grit) * (1. + (fine.r - .5) * .5 * n1 + (dust.g - .5) * .5 * n2);
+  c = mix(c, vec3(.46, .45, .43), .7 * smoothstep(.8, .86, noise4(vSpot * 13.).g) * smoothstep(.04, .012, px));
+  gRough = 1.;
+} else if (vKind > 3.5) {
+  // Stone slabs in several sizes: squares of 1.28 m, each parted in one of three
+  // ways, turned and mirrored; grey, bluish and brownish, now and then one of cream.
+  vec2 q = vSpot / .16, big = floor(q / 8.);
+  q.x += mod(big.y, 2.) * 4.; big = floor(q / 8.);
+  vec2 p = q - big * 8.; float way = hash12(big + 3.1), kind = floor(hash12(big + 7.7) * 2.999);
+  if (way > .5) p = p.yx;
+  if (fract(way * 4.) > .5) p.x = 8. - p.x;
+  if (fract(way * 8.) > .5) p.y = 8. - p.y;
+  vec4 own = vec4(0.); float nth = 0.;
+  for (int i = 0; i < 8; i++) {
+    vec4 r = SLABS[int(kind) * 8 + i];
+    if (p.x >= r.x && p.y >= r.y && p.x < r.x + r.z && p.y < r.y + r.w) { own = r; nth = float(i); }
+  }
+  vec2 d = min(p - own.xy, own.xy + own.zw - p) * .16; float e = min(d.x, d.y), small = step(own.z * own.w, 4.5);
+  float tone = hash12(big * 1.3 + nth * 2.7), hue = hash12(big * 2.1 + nth * 5.3 + 11.), show = smoothstep(.2, .06, px);
+  vec3 one = hue < .56 ? vec3(.29, .295, .31) : hue < .9 ? vec3(.283, .266, .262) : vec3(.232, .228, .234);
+  one = mix(one, vec3(.35, .325, .275), step(.66, tone) * small * step(hue, .6));
+  c = mix(vec3(.288, .28, .285), one * (.88 + .24 * tone), show);
+  c *= (.84 + .2 * broad.r + .1 * mid.g) * (1. + (fine.r - .5) * .22 * n1 + (dust.g - .5) * .3 * n2);
+  // Dark blots of gum and drips.
+  c *= 1. - .3 * smoothstep(.79, .86, noise4(vSpot * 3.3).b) * smoothstep(.05, .015, px);
+  c *= 1. - .62 * smoothstep(.006, .002, e) * smoothstep(.03, .008, px) - .1 * smoothstep(.02, .0, e) * smoothstep(.1, .03, px);
+  gRough = .8;
 } else if (vKind > 2.5) {
   // The storey below: the same plan in the shade, smoothed by tyres.
   c *= .34 + .1 * broad.r;
@@ -399,7 +526,14 @@ diffuseColor.rgb = c;`,
 }
 
 /** Kinds of ground `DeckTop` can show. */
-export const TOP = { asphalt: 0, brick: 1, gravel: 2, under: 3 } as const;
+export const TOP = {
+  asphalt: 0,
+  brick: 1,
+  gravel: 2,
+  under: 3,
+  slabs: 4,
+  sand: 5,
+} as const;
 
 /** Collects level or sloping ground and shows the picture on it. */
 export class DeckTop {
@@ -432,15 +566,13 @@ export class DeckTop {
     }
   }
 
-  build(deck: Deck) {
+  /** All faces; `spot` gives the place of a point in the picture. */
+  private faces(spot: (x: number, z: number) => [number, number]) {
     const g = new THREE.BufferGeometry();
-    const sheet = sheetOf(deck);
     const p = new Float32Array(this.position);
     const uv = new Float32Array((p.length / 3) * 2);
-    for (let i = 0; i < uv.length / 2; i++) {
-      uv[i * 2] = (p[i * 3] - sheet.x) / sheet.w;
-      uv[i * 2 + 1] = (p[i * 3 + 2] - sheet.z) / sheet.d;
-    }
+    for (let i = 0; i < uv.length / 2; i++)
+      uv.set(spot(p[i * 3], p[i * 3 + 2]), i * 2);
     g.setAttribute("position", new THREE.BufferAttribute(p, 3));
     g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
     g.setAttribute(
@@ -449,6 +581,25 @@ export class DeckTop {
     );
     g.setIndex(this.index);
     g.computeVertexNormals();
+    return g;
+  }
+
+  /** Paving away from the decks: every kind but those that show the picture. */
+  sheet() {
+    const blank = document.createElement("canvas");
+    blank.width = blank.height = 1;
+    return new THREE.Mesh(
+      this.faces(() => [0, 0]),
+      material(plainTexture(blank)),
+    );
+  }
+
+  build(deck: Deck) {
+    const sheet = sheetOf(deck);
+    const g = this.faces((x, z) => [
+      (x - sheet.x) / sheet.w,
+      (z - sheet.z) / sheet.d,
+    ]);
     const drawn = (scale: number) => {
       const canvas = document.createElement("canvas");
       draw(canvas, deck, scale);

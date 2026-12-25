@@ -124,7 +124,7 @@ export function paveAll(list: THREE.BufferGeometry[]) {
 }
 
 /** Pale concrete of barriers and kerbs. */
-export const CAST = paint("#d2cfc7", 0.12);
+export const CAST = paint("#d3c9b5", 0.12);
 
 /** Steel rail of four bars on tapered posts, one at every place. */
 export function rail(m: Street, line: Vec[], look: Finish, high: number) {

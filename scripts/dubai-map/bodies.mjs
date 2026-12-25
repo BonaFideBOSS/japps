@@ -51,8 +51,6 @@ const HOLLOW = [
   [-15192, 12963],
   [2618, -4244],
   [748, -2433],
-  // The fins of the Burj Khalifa, which stands in the tiles.
-  [-22, -8],
 ];
 /** Most prisms for one model, and most corners for one ring. */
 const [LAYERS, CORNERS] = [5, 16];
@@ -590,7 +588,17 @@ yard.places().forEach(({ name, at: [x, , z], placed }, id) => {
   const faces = facesOf(group);
   if (/bridge/i.test(name) && !/foot/i.test(name)) carry(faces, id, [x, 0, z]);
   const hollow = HOLLOW.some(([u, v]) => Math.hypot(x - u, z - v) < 40);
-  const prisms = (hollow ? [] : bodyOf(faces)).map(([foot, top, ...rest]) => [
+  // A model with a famous outline tells itself what stands in for it.
+  const own = group.userData.body?.map(({ foot, top, wall, roof, ring }) => [
+    foot,
+    top,
+    ...[wall, roof].map(({ color, tint, grid }) =>
+      finishOf([...color, ...tint, ...grid]),
+    ),
+    ...ring.flat(),
+  ]);
+  const rows = own ?? (hollow ? [] : bodyOf(faces));
+  const prisms = rows.map(([foot, top, ...rest]) => [
     dm(foot),
     dm(top),
     rest[0],

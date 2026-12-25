@@ -2,6 +2,7 @@
 // outlines; the bays, balconies and crowns are modelled by hand.
 import {
   every,
+  type Finish,
   fabric,
   facade,
   grow,
@@ -30,46 +31,10 @@ import {
 } from "./jlt-kit";
 import type { Point } from "./kit";
 
+/** Height of the deck's paving over the street the towers stand on. */
+const FLOOR = 4.62;
 const SOUTH_WEST = 225;
 const NORTH_EAST = 45;
-
-/** Printed boards in front of an empty shop: pink waves around a white door. */
-function hoarding(m: Model, x0: number, x1: number, y0: number, y1: number) {
-  panel(m, x0, x1, y0, y1, 0.14, paint("#e6d3d8", 0.1));
-  const waves = [new Faces(), new Faces()];
-  const inside = (x: number, y: number): Vec => [
-    Math.min(Math.max(x, x0), x1),
-    Math.min(Math.max(y, y0), y1 - 1.5),
-    0.17,
-  ];
-  for (const s of [1, -1])
-    for (let k = 0; k < 6; k++) {
-      const from = s > 0 ? x0 : x1;
-      const at = (i: number, r: number) => {
-        const a = -0.5 + (i / 12) * 2.1;
-        const wide = 1 + 0.16 * Math.sin(a * 3 + k);
-        return inside(
-          from + s * Math.cos(a) * r * wide,
-          y0 + Math.sin(a) * r * 1.9 + 0.6,
-        );
-      };
-      for (let i = 0; i < 12; i++) {
-        const r = 0.35 + k * 0.4;
-        const face = [
-          at(i, r),
-          at(i, r + 0.23),
-          at(i + 1, r + 0.23),
-          at(i + 1, r),
-        ];
-        const [p, q, u, v] = s > 0 ? face : face.reverse();
-        waves[k % 2].quad(p, q, u, v);
-      }
-    }
-  waves[0].into(m, paint("#c4567d"));
-  waves[1].into(m, paint("#d98aa4"));
-  const middle = (x0 + x1) / 2;
-  panel(m, middle - 0.75, middle + 0.75, y0, y0 + 3, 0.2, paint("#eceae4"));
-}
 
 /** Red pillar hydrant with two capped outlets. */
 function hydrant(m: Model, x: number, z: number) {
@@ -271,7 +236,21 @@ export function hdsCentre(ring: Point[]) {
         .into(m, metal("#dcd7cf"));
       panel(m, -2.5, 2.5, 0, 3.3, 0.35, lamp("#d9c7a4", 0.35));
       panel(m, -11.6, -6, 0.9, 5.4, 0.12, paint("#d6d4c8"));
-      hoarding(m, 6.2, 12.2, 0.4, 6.4);
+      // Plain cladding over the deck, and right of the lobby a shop with a cream
+      // board.
+      for (const [x0, x1] of [
+        [-flat, -c - 0.9],
+        [c + 0.9, flat],
+      ])
+        panel(m, x0, x1, FLOOR, 11.7, 0.13, silver);
+      panel(m, 6, 13.1, FLOOR, FLOOR + 3.1, 0.15, lamp("#cdbfa8", 0.3));
+      for (const x of [6, 7.75, 9.5, 11.3, 13.1])
+        m.box([x, FLOOR, 0.17], [0.09, 3.1, 0.08], paint("#2b2c2d"));
+      m.box(
+        [9.5, FLOOR + 3.15, 0.16],
+        [6.6, 1.45, 0.14],
+        paint("#ded3c3", 0.3),
+      );
       m.fine = true;
       const slats = new Faces();
       for (const y of every(1.2, 5.2, 0.35))
@@ -315,6 +294,35 @@ export function hdsCentre(ring: Point[]) {
     paint("#b9b9b2"),
   );
   m.solid(grow(plan, 0.7), DEEP, 0.7, paint("#3b4145"), paint("#3b4145"));
+  // Shops round the corner, on the bowed side that looks to the lake.
+  const lean = (z: number) =>
+    Math.PI / 2 - Math.atan((2 * swell * z) / (half * half));
+  const at = (z: number, y: number, out: number): Vec => [
+    flat + curve(z) + Math.sin(lean(z)) * out,
+    y,
+    z + Math.cos(lean(z)) * out,
+  ];
+  for (const [z, w, y, h, finish] of [
+    [14.6, 7, FLOOR, 3.6, paint("#e6e5e0", 0.15)],
+    [7.4, 5.2, FLOOR + 4.1, 1.4, paint("#eef0f1", 0.4)],
+    [
+      7.4,
+      5.2,
+      FLOOR,
+      3.9,
+      facade("#23282b", "#2f3c45", { pane: 1.3, storey: 4 }),
+    ],
+    [
+      1.4,
+      5.6,
+      FLOOR,
+      4.2,
+      facade("#23282b", "#2f3c45", { pane: 1.4, storey: 4.2 }),
+    ],
+  ] as [number, number, number, number, Finish][])
+    m.at(...at(z, 0, 0.1), lean(z), () =>
+      m.box([0, y, 0], [w, h, 0.24], finish),
+    );
   const sides = [1, -1].map((s): [Vec, number] => [
     [-s * flat, 102, 0],
     (-s * Math.PI) / 2,
@@ -325,7 +333,11 @@ export function hdsCentre(ring: Point[]) {
     name("HDS BUSINESS CENTRE", 29, "#f4f5f3", sides, {
       bend: (x) => curve(x) + 0.25,
     }),
-    name("PRIMA DONNA", 4.4, "#b8466f", [[[9.2, 5.55, half + 0.2], 0]]),
+    name("LISH", 2.1, "#3a2b22", [[[9.5, FLOOR + 3.88, half + 0.24], 0]]),
+    name("LISH", 3.2, "#c5bdb0", [[at(14.6, FLOOR + 1.9, 0.3), lean(14.6)]]),
+    name("Office Zone", 3.6, "#1f2a56", [
+      [at(7.4, FLOOR + 4.8, 0.4), lean(7.4)],
+    ]),
   );
 }
 

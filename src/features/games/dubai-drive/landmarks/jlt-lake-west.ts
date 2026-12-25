@@ -1,4 +1,4 @@
-// Al Shera Tower and Global Lake View on the west shore of the northern lake.
+// Al Shera Tower on the west shore of the northern lake.
 // Heights and bays are estimated by eye from the promenade.
 import {
   every,
@@ -9,8 +9,6 @@ import {
   metal,
   paint,
   rect,
-  tile,
-  type Vec,
 } from "./coat";
 import {
   bow,
@@ -208,136 +206,5 @@ export function alShera(ring: Point[]) {
     name("AL SHERA TOWER", 8.8, "#5e5344", [[[0, 7, -d / 2 - 0.68], Math.PI]], {
       reach: 400,
     }),
-  );
-}
-
-/** Global Lake View: pale tiles round one deep column of balconies. */
-export function globalLakeView(ring: Point[]) {
-  const { turn, w, d } = facing(ring, LAKE);
-  const m = new Model(450);
-  const tiles = tile("#cfccc4", 0.12);
-  const slate = paint("#4b4e52");
-  const pale = paint("#c3c8ca", 0.1);
-  const roofing = paint("#a5a49e");
-  const rail = metal("#a9b8c0", 0.05);
-  const dark = facade("#33373a", "#1f2a30", {
-    pane: 3.4,
-    storey: 3.45,
-    band: 0.08,
-    pier: 0.1,
-    depth: 0.2,
-  });
-  const storey = 3.45;
-  const low = 9;
-  const floors = 33;
-  const last = low + storey * floors;
-  const top = 136;
-  const half = w / 2;
-  const front = d / 2 - 0.4;
-  const open = 7.4;
-  const deep = 2.6;
-  // The long sides are tiled slabs, the core between them sits further in.
-  m.solid(rect(w - 1.2, d - deep * 2 - 0.8), DEEP, top - 4, dark, roofing);
-  const slabs = new Faces();
-  const rails = new Faces();
-  for (const turned of [0, Math.PI])
-    side(m, turned, 0, () => {
-      const skin = new Faces();
-      for (const s of [1, -1]) {
-        const b = block(open, half - 1.4, DEEP, last + 1.2);
-        plank(
-          skin,
-          s > 0 ? b : b.map(([x, y]): Point => [-x, y]).reverse(),
-          front - deep - 0.2,
-          front,
-        );
-      }
-      const [y0, y1] = [last + 1.2, top];
-      // Two narrow slots in the tiled wall over the balconies.
-      const slot = y0 + 3.4;
-      plank(
-        skin,
-        block(-half + 1.4, half - 1.4, y0, slot),
-        front - deep,
-        front,
-      );
-      plank(
-        skin,
-        block(-half + 1.4, half - 1.4, slot + 1.1, y1),
-        front - deep,
-        front,
-      );
-      for (const [a, b] of [
-        [-half + 1.4, -open + 0.6],
-        [-0.8, 0.8],
-        [open - 0.6, half - 1.4],
-      ])
-        plank(skin, block(a, b, slot, slot + 1.1), front - deep, front);
-      plank(skin, block(-open, open, DEEP, low - 1), front - deep, front - 1.2);
-      skin.into(m, tiles, slate);
-      for (let k = 0; k < floors; k++) {
-        const y = low + k * storey;
-        for (const [a, b] of [
-          [-open, -0.35],
-          [0.35, open],
-        ]) {
-          const path: Point[] = [
-            [a, front - 0.55],
-            [b, front - 0.55],
-          ];
-          slabs.slab(
-            [[a, front - deep], ...path, [b, front - deep]],
-            y - 0.3,
-            y + 0.12,
-            true,
-          );
-          rails.band(path, y + 0.25, y + 1.05);
-        }
-      }
-      slabs.into(m, pale, slate);
-      rails.into(m, rail);
-      m.box([0, low - 1, front - 1.6], [0.7, last - low + 2, 1.4], slate);
-      // A thin mast runs up the middle and on over the roof.
-      m.bar(
-        [
-          [0, low - 1, front + 0.45],
-          [0, turned ? top : top + 11, front + 0.45],
-        ] as Vec[],
-        0.22,
-        metal("#dfe3e5", 0.15),
-        6,
-      );
-    });
-  // Ends: balconies next to both corners, glass and tiles between them.
-  for (const s of [1, -1])
-    side(m, (s * Math.PI) / 2, half - 0.6, () => {
-      const wide = d / 2 - 1.2;
-      panel(m, -3.4, 3.4, DEEP, top - 4, 0.3, tiles);
-      for (let k = 0; k < floors; k++) {
-        const y = low + k * storey;
-        for (const [a, b] of [
-          [-wide, -3.8],
-          [3.8, wide],
-        ]) {
-          slabs.slab(boxy(a, b, 1.3), y - 0.3, y + 0.12, true);
-          rails.band(boxy(a + 0.05, b - 0.05, 1.25), y + 0.25, y + 1.05);
-        }
-      }
-      slabs.into(m, pale, slate);
-      rails.into(m, rail);
-    });
-  m.solid(rect(w - 2.8, d - 6), top - 4, top - 0.4, slate, roofing);
-  m.box([-9, top - 0.5, 0], [8, 3.4, 7], pale);
-  side(m, Math.PI / 2, half - 0.3, () => entrance(m, 9, 6.2, pale));
-  return finish(
-    m,
-    turn,
-    name(
-      "GLOBAL LAKE VIEW",
-      8.4,
-      "#454b4f",
-      [[[half + 0.38, 7, 0], Math.PI / 2]],
-      { reach: 400 },
-    ),
   );
 }

@@ -548,9 +548,9 @@ const middle = (line: Spot[]): Spot => line[line.length >> 1];
 
 const HUTS: Part[] = [
   {
-    at: [-8, -54],
+    at: [-8, -48],
     reach: 170,
-    build: (m) => cabins(m, [-6.3, -54], { count: 8, long: 9.6 }),
+    build: (m) => cabins(m, [-5.9, -48.5], { count: 7, long: 9.6 }),
   },
   {
     at: [0, -90],

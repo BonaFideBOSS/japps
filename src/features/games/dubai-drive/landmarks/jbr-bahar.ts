@@ -233,6 +233,35 @@ function climb(s: Site) {
   ]);
 }
 
+/** Colours of the sky on the large screen from the top, and its towers from the right. */
+const EVENING = [
+  "#22346a",
+  "#4b4384",
+  "#8d4c83",
+  "#cf6166",
+  "#ef8f52",
+  "#f8c26e",
+];
+const TOWERS: Point[] = [
+  [0.9, 6.3],
+  [0.5, 7.5],
+  [0.7, 6.8],
+  [0.35, 8.6],
+  [0.8, 6.5],
+  [0.6, 7.8],
+  [0.9, 6.9],
+  [0.45, 9.1],
+  [0.2, 11.4],
+  [0.45, 8.8],
+  [0.8, 7.2],
+  [0.6, 8.2],
+  [0.7, 6.6],
+  [1.4, 5.9],
+  [0.6, 6.7],
+  [0.8, 7.3],
+  [0.9, 6.2],
+];
+
 /** Wall of light in a frame of silver lace, over panels of carved wood. */
 function screen(s: Site) {
   const { m } = s;
@@ -252,24 +281,26 @@ function screen(s: Site) {
     panel(m, 0, 15.4, 5, 13.2, 0, pale);
     body(m, [0, 15.4], 13.2, 5, pale);
     m.box([7.7, 13.2, -2.4], [15.6, 0.2, 5.4], mould);
-    // The picture changes; here it keeps two calm fields of colour.
+    // The picture changes; here it keeps an evening sky behind a line of towers.
     m.box([7.6, 4.85, 0.45], [14.4, 8.1, 0.8], silver);
-    panel(m, 1.5, 13.7, 5.2, 12.65, 0.87, lamp("#1f9fbf", 0.8));
-    shapeOn(
-      m,
-      [
-        [1.5, 5.2],
-        [13.7, 5.2],
-        [13.7, 7.4],
-        [10, 9.4],
-        [6.4, 8.1],
-        [3.4, 8.9],
-        [1.5, 7.2],
-      ],
-      0.885,
-      lamp("#0c5f86", 0.8),
-    );
-    shapeOn(m, circle(9.3, 10.4, 1.05), 0.885, lamp("#f0f4f0", 0.8));
+    EVENING.forEach((hex, i) => {
+      const top = 12.65 - i * 1.05;
+      const foot = i === EVENING.length - 1 ? 5.2 : top - 1.05;
+      panel(m, 1.5, 13.7, foot, top, 0.87, lamp(hex, 0.8));
+    });
+    shapeOn(m, circle(5.1, 7.3, 0.62), 0.885, lamp("#fff0c4", 0.9));
+    const all = TOWERS.reduce((sum, [w]) => sum + w, 0);
+    const line: Point[] = [
+      [1.5, 5.2],
+      [13.7, 5.2],
+    ];
+    let x = 13.7;
+    for (const [w, h] of TOWERS) {
+      line.push([x, h]);
+      x -= (w / all) * 12.2;
+      line.push([x, h]);
+    }
+    shapeOn(m, line, 0.9, lamp("#1b2147", 0.7));
     const lace = weave("#e2e4e4", "#7f878b", 0.42, 0.4);
     panel(m, 13.85, 14.7, 5, 12.8, 0.88, lace);
     panel(m, 0.5, 1.35, 5, 12.8, 0.88, lace);

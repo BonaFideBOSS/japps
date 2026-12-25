@@ -9,6 +9,8 @@ export interface Look extends Options {
   type: ClassicType;
   /** Main entrances on either side of the line, seen along its heading. */
   gates?: Partial<Record<Side, Gate | Gate[]>>;
+  /** The golden entrance across the road on the left, if it is another. */
+  beyond?: Gate;
   /** Footbridges with a closed roof of pale sheets above their glass. */
   link?: "pale";
 }
@@ -57,12 +59,13 @@ const LOOKS: Record<string, Look> = {
   },
   // Pods are a guess.
   red36: { type: "raised", gates: { left: "archPod", right: "archPod" } },
-  // The marina side was not seen.
+  // An arch on the marina side, a golden building before the lakes.
   red37: {
     type: "raised",
     shades: "right",
     board: { text: "DMCC", end: 1, side: "right" },
     gates: { left: ["halfShell", "halfShell"], right: "archPod" },
+    beyond: "dmccShell",
   },
   red38: { type: "street", gates: { right: "halfShell" } },
   red39: { type: "street", bars: "left", gates: { right: "halfShell" } },
@@ -117,6 +120,8 @@ export function gateOf(q: Pod, stations: MetroStation[]): Gate | undefined {
   // The map tells golden entrances ("egg") from plain ones ("box").
   const side = look(site)?.gates?.[right > 0 ? "right" : "left"] ?? [];
   const golden = (g: Gate) => g === "archPod" || g === "halfShell";
+  const { beyond } = look(site) ?? {};
+  if (beyond && kind === "egg" && right < -40) return beyond;
   return (
     [side].flat().find((g) => golden(g) === (kind === "egg")) ??
     (kind === "box" ? "patternBox" : "archPod")

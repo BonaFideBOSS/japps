@@ -1,28 +1,37 @@
-// Lights of the Burj Khalifa after dark. Most of the night fine white threads
-// run up its fins, brightest below every setback; for some minutes the whole
-// tower becomes a screen of upright lines that shows moving patterns.
+// Shows of light on the Burj Khalifa after dark. Most of the evening floodlights
+// on the setbacks light the points of its wings, see khalifa-shaft.ts, and the
+// tip stands in full light; for some minutes the whole tower becomes a screen of
+// upright lines that shows moving patterns.
 import * as THREE from "three";
 import { patch } from "../shaders";
-import type { Point } from "./kit";
+import { AXIS } from "./khalifa-plan";
+import type { Lobe } from "./khalifa-shaft";
 
 /** Seconds from one show to the next, and how long a picture stays. */
 const [ROUND, PICTURE] = [270, 24];
 
-/** `tiers`: height of the top of each lobe and its outline round the axis. */
-export function burjLight(tiers: { top: number; ring: Point[] }[]) {
+/** Light lies a metre before the glass of every bay. */
+export function burjLight(lobes: Lobe[]) {
   const position: number[] = [];
   const spot: number[] = [];
   const index: number[] = [];
-  for (const { top, ring } of tiers) {
-    const low = Math.max(14, top - 420);
+  for (const { glass, y } of lobes) {
+    const [low, top] = [Math.max(y[0], y[1] - 420), y[1]];
     let u = 0;
-    ring.forEach(([x, z], i) => {
-      const [a, b] = ring[(i + 1) % ring.length];
-      const l = Math.hypot(a - x, b - z);
+    glass.line(1).forEach(([x, z], i, line) => {
+      if (!i) return;
+      const [p, q] = line[i - 1];
+      const l = Math.hypot(x - p, z - q);
       const k = position.length / 3;
-      position.push(x, low, z, a, low, b, a, top, b, x, top, z);
+      for (const [a, b, h] of [
+        [p, q, low],
+        [x, z, low],
+        [x, z, top],
+        [p, q, top],
+      ])
+        position.push(a - AXIS[0], h, b - AXIS[1]);
       spot.push(u, top, u + l, top, u + l, top, u, top);
-      index.push(k, k + 2, k + 1, k, k + 3, k + 2);
+      index.push(k, k + 1, k + 2, k, k + 2, k + 3);
       u += l;
     });
   }
@@ -84,9 +93,8 @@ vec3 show(float n, vec2 p, float t) {
     color: /* glsl */ `
 if (uNight < .02) discard;
 float d_ = fwidth(vSpot.x) / 1.6, line_ = stripe(vSpot.x / 1.6, .34, d_);
-float below = vSpot.y - vAt.y;
-// The white threads of the quiet hours, and the tip in full light.
-float rest = .1 + .95 * exp(-below / 9.) + .3 * exp(-below / 42.) + .8 * smoothstep(520., 700., vAt.y);
+// In the quiet hours the uppermost hundred metres stand in full light.
+float rest = .85 * smoothstep(560., 690., vAt.y);
 vec3 light = vec3(.93, .96, 1.) * rest;
 float clock = mod(uTime, ${ROUND.toFixed(1)}), playing = smoothstep(20., 24., clock) * smoothstep(${(24 + PICTURE * 6).toFixed(1)}, ${(20 + PICTURE * 6).toFixed(1)}, clock);
 if (playing > .0) {

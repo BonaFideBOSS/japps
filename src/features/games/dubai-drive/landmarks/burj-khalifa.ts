@@ -1,139 +1,22 @@
-import * as THREE from "three";
+// The Burj Khalifa above its podium: the shaft with its bays and setbacks, slim
+// bodies round the core, and the telescoping pinnacle up to 828 m.
 import { burjLight } from "./burj-light";
-import type { Point } from "./kit";
-import { type Finish, GLASS, LAMP, METAL, SHOP } from "./skin";
-import { circle, grow, Solid } from "./solid";
+import { lamp, metal, type Vec } from "./coat";
+import { STEEL, standing } from "./khalifa-kit";
+import { AXIS } from "./khalifa-plan";
+import {
+  CLOSE,
+  drawClose,
+  drawLamps,
+  drawLobes,
+  drawRings,
+  drawRoofs,
+  lobesOf,
+  upper,
+} from "./khalifa-shaft";
 
-// The 24 lobes of the three wings, metres from the axis: height, then x, z.
-const TIERS: [number, number[]][] = [
-  [
-    35,
-    [
-      -34.9, -33.2, -33, -33.4, -33.6, -34.6, -35.3, -36.1, -37.5, -37.1, -41.1,
-      -37.7, -45.8, -37.7, -51.1, -36.3, -50.6, -30.6, -49.1, -26.1, -47.4,
-      -22.9, -45.7, -21.1, -43.8, -20, -42.4, -19.8, -43.3, -24.1, -43.1, -28.5,
-      -42.8, -30.1, -39.3, -32,
-    ],
-  ],
-  [
-    35,
-    [
-      -2.4, 58.8, 0.8, 55.4, 2.7, 52.4, 3.5, 50, 3.5, 47.8, 3, 46.5, -0.3, 49.4,
-      -2.1, 50.4, -5.8, 51.8, -9.2, 49.8, -10.8, 48.4, -13.5, 45, -14.2, 46.1,
-      -14.7, 48.2, -14.5, 50.7, -13.4, 54.1, -11, 58.2, -7.2, 62.1,
-    ],
-  ],
-  [
-    35,
-    [
-      46.1, -11.3, 47.5, -11.2, 49.5, -11.9, 51.6, -13.3, 54, -16, 56.4, -20,
-      57.9, -25.3, 52.6, -27.8, 48, -28.8, 44.4, -29, 42, -28.4, 40.1, -27.4,
-      39.2, -26.3, 43.3, -24.9, 45.1, -23.9, 48.2, -21.3, 48.1, -17.4, 47.7,
-      -15.4,
-    ],
-  ],
-  [
-    70,
-    [
-      -24.6, -29, -26, -31.2, -27.2, -32.2, -28.9, -33, -30.9, -33.4, -34.9,
-      -33.2, -37.3, -32.7, -39.3, -32, -42.8, -30.1, -43.3, -26.2, -42.9, -21.7,
-      -41.7, -17.9, -40.7, -16.1, -39.4, -14.7, -38.1, -13.9, -35.6, -13.3,
-      -36.2, -20.6, -35.4, -24.7, -31.7, -26.9,
-    ],
-  ],
-  [
-    105,
-    [
-      38, -6.4, 40.6, -6.5, 42, -7, 43.6, -8, 45, -9.5, 46.9, -13.1, 47.7,
-      -15.4, 48.1, -17.4, 48.2, -21.3, 45.1, -23.9, 41, -25.8, 37.1, -26.7,
-      35.1, -26.8, 33.2, -26.4, 31.9, -25.7, 30, -23.8, 36.6, -20.6, 39.8,
-      -17.8, 39.8, -13.6,
-    ],
-  ],
-  [
-    130,
-    [
-      -13.7, 35.5, -15, 37.8, -15.3, 39.3, -15.1, 41.2, -14.5, 43.1, -12.4,
-      46.6, -10.8, 48.4, -9.2, 49.8, -5.8, 51.8, -2.1, 50.4, 1.7, 47.9, 4.4, 45,
-      5.5, 43.2, 6.1, 41.4, 6.1, 39.9, 5.4, 37.4, -0.7, 41.5, -4.7, 42.8, -8.4,
-      40.7,
-    ],
-  ],
-  [
-    160,
-    [
-      -16, -24.9, -17.6, -26.8, -19.6, -28, -21.9, -28.8, -24.6, -29, -31.7,
-      -26.9, -35.4, -24.7, -36.2, -20.6, -36, -15.7, -35.6, -13.3, -34.6, -10.8,
-      -33.1, -8.9, -31.3, -7.3, -29, -6.5, -29.6, -13.8, -28.7, -19.7, -23.4,
-      -22.8, -18.8, -24.3,
-    ],
-  ],
-  [
-    200,
-    [
-      30, -1.2, 32.5, -1.5, 34.6, -2.6, 36.4, -4.2, 38, -6.4, 39.8, -13.6, 39.8,
-      -17.8, 36.6, -20.6, 32.3, -22.9, 30, -23.8, 27.4, -24.2, 24.9, -24, 22.7,
-      -23.2, 20.8, -21.7, 27.4, -18.5, 32, -14.6, 32, -8.6, 31, -3.8,
-    ],
-  ],
-  [
-    235,
-    [
-      -14.3, 26.1, -15.2, 28.4, -15.3, 30.7, -14.9, 33.1, -13.7, 35.5, -8.4,
-      40.7, -4.7, 42.8, -0.7, 41.5, 3.5, 38.9, 5.4, 37.4, 7.1, 35.3, 8.1, 33.1,
-      8.6, 30.8, 8.2, 28.4, 2.1, 32.4, -3.6, 34.5, -8.8, 31.5, -12.5, 28.2,
-    ],
-  ],
-  [
-    270,
-    [
-      -15.5, -18, -8, -20.7, -9.9, -22.8, -11.4, -23.8, -16, -24.9, -18.8,
-      -24.3, -23.4, -22.8, -28.7, -19.7, -29.6, -13.8, -29.4, -8.9, -29, -6.5,
-      -26.5, -2.5, -25, -1.3, -22.5, -0.2, -22.5, -8.1, -21.7, -12.4, -21.1,
-      -14.5,
-    ],
-  ],
-  [
-    315,
-    [
-      22.3, 3.5, 25.1, 3, 26.8, 2.2, 30, -1.2, 31, -3.8, 32, -8.6, 32, -14.6,
-      27.4, -18.5, 23.1, -20.8, 20.8, -21.7, 16, -21.6, 14.3, -20.9, 12, -19.3,
-      18.8, -15.3, 22.2, -12.4, 23.6, -10.8, 23.8, -4.3,
-    ],
-  ],
-  [
-    360,
-    [
-      10.5, 19.6, 3.6, 23.5, -2.7, 25.4, -8.5, 22.3, -14.5, 17.1, -15.5, 19.7,
-      -15.6, 21.6, -14.3, 26.1, -12.5, 28.2, -8.8, 31.5, -3.6, 34.5, 2.1, 32.4,
-      8.2, 28.4, 10.5, 24.3, 10.8, 22.4,
-    ],
-  ],
-  [
-    405,
-    [
-      -1, -17, -3.9, -19.5, -5.9, -20.3, -8, -20.7, -15.5, -18, -21.1, -14.5,
-      -21.7, -12.4, -22.5, -8.1, -22.6, -3.3, -22.5, -0.2, -21.5, 1.7, -20, 3.3,
-      -16.5, 5.3, -15.3, -1.5, -14.5, -4.3, -12.5, -8.6, -9.2, -11.9, -6.9,
-      -13.6,
-    ],
-  ],
-  [
-    460,
-    [
-      15.6, 7.6, 19.2, 6.4, 20.9, 5.2, 22.3, 3.5, 23.8, -4.3, 23.6, -10.8, 22.2,
-      -12.4, 18.8, -15.3, 14.7, -17.9, 12, -19.3, 9.9, -19.4, 7.7, -19, 4.2,
-      -17, 9.5, -12.5, 11.5, -10.4, 14.2, -6.5, 15.4, -2, 15.7, 0.8,
-    ],
-  ],
-  [
-    520,
-    [
-      -14.7, 9.2, -15.5, 12.9, -15.3, 15.1, -14.5, 17.1, -8.5, 22.3, -2.7, 25.4,
-      3.6, 23.5, 7.9, 21.3, 10.5, 19.6, 11.6, 17.8, 12.4, 15.8, 12.3, 11.7, 5.8,
-      14.1, 3, 14.7, -1.8, 15, -6.3, 13.9, -8.9, 12.7,
-    ],
-  ],
+/** Bodies round the core as mapped, metres from the axis: height, then x, z. */
+const CORE: [number, number[]][] = [
   [
     545,
     [
@@ -201,107 +84,57 @@ const TIERS: [number, number[]][] = [
     ],
   ],
 ];
+/** Pipes of the pinnacle slide out of one another: upper end and radius. */
+const PIPES = [
+  [733, 6.1],
+  [752, 4.7],
+  [770, 3.5],
+  [788, 2.5],
+  [804, 1.7],
+  [817, 1.1],
+];
+const RING = metal("#f0f3f4", 0.4);
 
-const STEEL: Finish = { kind: METAL, a: "#dfe4e6", w: 1.3, h: 3.2 };
-
-/**
- * What the mapped outlines of the Burj Khalifa leave out: a steel crown on
- * every setback, the telescoping pinnacle up to 828 m and the three glass
- * entry pavilions. Stands on the axis of the tower.
- */
-export function burjKhalifaTrim(skin: THREE.Material) {
-  const solid = new Solid();
-  for (const [top, flat] of TIERS) {
-    const ring: Point[] = [];
-    for (let i = 0; i < flat.length; i += 2) ring.push([flat[i], flat[i + 1]]);
-    // A tall screen shelters each terrace, with a bright rail on top.
-    const [out, inner] = [grow(ring, 0.4), grow(ring, -0.35)];
-    const high = top > 600 ? 3 : 2.2;
-    solid
-      .finish({ ...STEEL, a: "#aeb9c1" })
-      .wall(out, top - 1.2, top + high, 0.75);
-    solid.wall([...inner].reverse(), top - 0.4, top + high, 0.75);
-    solid.finish({ ...STEEL, a: "#d5dce0", w: 0 });
-    solid.cap(out, top + high, false, [inner]);
-    solid.cap(out, top - 1.2, true, [inner]);
-  }
-  // Pipes of the pinnacle slide out of one another, each ringed at its mouth.
-  const at = (y: number) => new THREE.Vector3(0, y, 0);
-  let low = 700;
-  for (const [high, r] of [
-    [733, 6.1],
-    [752, 4.7],
-    [770, 3.5],
-    [788, 2.5],
-    [804, 1.7],
-    [817, 1.1],
-  ]) {
-    solid.finish(STEEL).beam(at(low), at(high), r, 20, r * 0.94);
-    solid
-      .finish({ ...STEEL, a: "#f0f3f4", w: 0 })
-      .beam(at(high - 1.4), at(high), r * 1.05, 20);
-    low = high - 0.5;
-  }
-  solid.finish(STEEL).beam(at(low), at(828), 0.7, 12, 0.22);
-  // Three slim blades steady the foot of the pinnacle.
-  for (const a of [2.53, -0.41, 1.69]) {
-    const [x, z] = [Math.cos(a), Math.sin(a)];
-    const p = (r: number, y: number) => new THREE.Vector3(x * r, y, z * r);
-    solid
-      .finish(STEEL)
-      .tube([p(7, 700), p(6.4, 722), p(4.6, 745)], (t) => 1.1 - t * 0.7, 8);
-  }
-  solid.finish({ kind: LAMP, a: "#f4f4f4", b: "#ff3018" });
-  for (const y of [733, 770, 804]) solid.beam(at(y), at(y + 0.5), 1.2, 8);
-  // Entry pavilions: a double drum of clear glass under a spoked canopy.
-  for (const [cx, cz] of [
-    [-25.7, 12.5],
-    [22.6, 16.4],
-    [2.5, -28],
-  ]) {
-    const l = Math.hypot(cx, cz);
-    const [x, z] = [cx + (cx / l) * 9, cz + (cz / l) * 9];
-    const ring = (r: number) =>
-      circle(r, 48).map(([a, b]): Point => [a + x, b + z]);
-    solid.finish({
-      kind: SHOP,
-      a: "#5f7f8c",
-      b: "#d5dadc",
-      w: 1.5,
-      h: 2.4,
-      fw: 0.04,
-      fh: 0.04,
-    });
-    solid.wall(ring(11.5), -1, 12);
-    solid.finish({
-      kind: GLASS,
-      a: "#7f98a2",
-      b: "#e0e4e6",
-      w: 1.5,
-      h: 2.4,
-      fw: 0.06,
-      fh: 0.06,
-    });
-    solid.wall(ring(9.5), 12, 17).finish(STEEL).cap(ring(9.5), 17);
-    solid
-      .wall(ring(15.5), 12, 12.6)
-      .cap(ring(15.5), 12.6)
-      .cap(ring(15.5), 12, true);
-    solid.wall(ring(11.8), 11.2, 12);
-    for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * Math.PI * 2;
-      const e = (r: number, y: number) =>
-        new THREE.Vector3(x + Math.cos(a) * r, y, z + Math.sin(a) * r);
-      solid.beam(e(9.6, 16.5), e(15.2, 12.7), 0.12);
+export const burjKhalifa = () => {
+  const lobes = lobesOf();
+  const core = upper(CORE);
+  const group = standing(AXIS, 200, (m) => {
+    drawLobes(m, lobes);
+    drawLobes(m, core);
+    drawRoofs(m, lobes);
+    const at = (y: number): Vec => [AXIS[0], y, AXIS[1]];
+    let low = 700;
+    for (const [high, r] of PIPES) {
+      m.bar([at(low), at(high)], r, STEEL, 20, r * 0.94);
+      m.bar([at(high - 1.4), at(high)], r * 1.05, RING, 20);
+      low = high - 0.5;
     }
-  }
-  const group = new THREE.Group();
-  // Light lies a metre before the glass of every lobe.
-  const tiers = TIERS.map(([top, flat]) => {
-    const ring: Point[] = [];
-    for (let i = 0; i < flat.length; i += 2) ring.push([flat[i], flat[i + 1]]);
-    return { top, ring: grow(ring, 1) };
+    m.bar([at(low), at(828)], 0.7, STEEL, 12, 0.22);
+    // Three slim blades steady the foot of the pinnacle.
+    for (const a of [2.53, -0.41, 1.69]) {
+      const p = (r: number, y: number): Vec => [
+        AXIS[0] + Math.cos(a) * r,
+        y,
+        AXIS[1] + Math.sin(a) * r,
+      ];
+      m.bar([p(7, 700), p(6.4, 722), p(4.6, 745)], 1.1, STEEL, 8, 0.4);
+    }
+    for (const y of [733, 770, 804])
+      m.bar([at(y), at(y + 0.5)], 1.2, lamp("#ff3018", 1), 8);
+    m.fine = true;
+    drawClose(m, lobes, CLOSE);
+    const near = lobes.filter(({ y }) => y[1] < 170);
+    drawLamps(m, near);
+    m.fine = false;
   });
-  group.add(solid.build(skin), burjLight(tiers));
+  group.add(burjLight([...lobes, ...core]));
   return group;
-}
+};
+
+/** Thin steel that would only flicker from further away. */
+export const khalifaCrowns = () =>
+  standing(AXIS, 700, (m) => {
+    m.fine = true;
+    drawRings(m, lobesOf());
+    m.fine = false;
+  });

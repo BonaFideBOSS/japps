@@ -81,7 +81,7 @@ export const STEEL = metal("#b0b5b7", 0.05);
 export const DARK = metal("#35393c");
 export const LINE = paint("#dcdad2");
 const GLIM = lamp("#fff1d6", 1);
-const CELLS = paint("#18222f");
+const CELLS = paint("#1c2b45");
 /** Panes of a roof light between white bars. */
 export const PANES = facade("#dadcda", "#587a8c", {
   pane: 2,
@@ -311,11 +311,11 @@ export const disk = ([x, z]: Point, r: number, n = 8): Point[] =>
   });
 
 /** Rows of solar panels, tilted towards the south. */
-export function solar(m: Model, [x0, z0, x1, z1]: Box, y: number, pitch = 3.2) {
+export function solar(m: Model, [x0, z0, x1, z1]: Box, y: number, pitch = 4) {
   const n = Math.max(Math.floor((z1 - z0) / pitch), 1);
   for (let i = 0; i < n; i++) {
     const z = z0 + (i + 0.5) * ((z1 - z0) / n);
-    const d = pitch * 0.4;
+    const d = pitch * 0.3;
     sheet(
       m,
       [

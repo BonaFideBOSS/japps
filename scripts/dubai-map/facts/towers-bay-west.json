@@ -1164,19 +1164,6 @@
       "source": "propsearch.ae/dubai/sheikh-rashid-building (17 storeys); words on the wall: shop boards on the base, among them ASTRAL and COLONEL كولونيل; a blue banner over the whole narrow side"
     },
     {
-      "id": "84e29abe",
-      "name": "Burj Khalifa Office Annex",
-      "floors": 13,
-      "height": 50,
-      "style": "commercial",
-      "look": "louvre",
-      "glass": "black",
-      "crown": "flat",
-      "wall": "#8c9092",
-      "trim": "#8f9296",
-      "source": "OpenStreetMap; The National, 5 January 2010 (13-storey annex at the foot of the Burj Khalifa); the owner's pictures of the lake promenade, audit mall-evening 038, 064, 069, 123"
-    },
-    {
       "id": "3b0085ed",
       "name": "Viridis Residences, Tower D",
       "floors": 15,

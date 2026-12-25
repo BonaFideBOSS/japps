@@ -41,6 +41,14 @@ const N = at(0, 15);
 const W = at(2.35, -4.85);
 const S = at(55.9, -6.5);
 const E = at(55.9, 2.6);
+/** The tall pier with the letters towards the lane, and where white slabs end. */
+const PIER = [
+  [18.65, -4.85],
+  [18.65, -5.73],
+  [28.2, -5.73],
+  [28.2, -4.85],
+].map(([u, v]) => at(u, v));
+export const FOOT = 4.76;
 /** The far half of the side to the hotel follows an arc. */
 const ARC = [
   [55.9, 2.6],
@@ -84,15 +92,10 @@ function walls(m: Street) {
   );
   // Side to the flyover: a pier, a slab that stands out, and the far part.
   s.walls([at(2.35, -0.6), W], LOW, TOP);
-  s.wall(W, at(10.4, -4.85), LOW, TOP);
-  s.wall(at(10.4, -4.85), at(18.65, -4.85), LOW, 75.5);
-  s.walls(
-    [at(18.65, -4.85), at(18.65, -6.5), at(28.2, -6.5), at(28.2, -4.85)],
-    LOW,
-    78.7,
-  );
-  s.wall(at(33.7, -4.85), at(35.5, -4.85), LOW, 76.5);
-  s.walls([at(35.5, -4.85), at(35.5, -6.5), S], LOW, 77.8);
+  s.wall(W, at(10.4, -4.85), FOOT, TOP);
+  s.wall(at(10.4, -4.85), PIER[0], FOOT, 75.5).walls(PIER, FOOT, 78.7);
+  s.wall(at(33.7, -4.85), at(35.5, -4.85), FOOT, 76.5);
+  s.walls([at(35.5, -4.85), at(35.5, -6.5), S], FOOT, 77.8);
   s.into(m, SKIN);
   // Behind the balconies: glass, and cream walls between the flats.
   const g = new Skin();
@@ -108,9 +111,9 @@ function walls(m: Street) {
   dark(at(29, 9.6), at(22.8, 9.6), LOW, 61.4, 3);
   dark(at(53.2, 2.2), at(50.9, 4.6), LOW, 76.5, 5);
   dark(at(47, 7.3), at(39, 8.2), 61, 76.8, 21);
-  dark(at(8.3, -4.87), at(10.5, -4.87), 7, 62, 2);
+  dark(at(5.85, -4.87), at(7.4, -4.87), 5.9, 62, 2);
   dark(at(8.1, -4.87), at(12.8, -4.87), 62, 74.9, 9);
-  dark(at(16.9, -4.87), at(18.6, -4.87), 7, 62.5, 4);
+  dark(at(15.2, -4.87), at(16.75, -4.87), 5.12, 62.5, 4);
   dark(at(28.2, -4.85), at(33.7, -4.85), 6, 76.5, 30);
   dark(at(39.3, -6.52), at(44.6, -6.52), 65.9, 74.7, 14);
   g.into(m, glazing(1.15));
@@ -161,8 +164,8 @@ function windows(m: Street) {
     at(u0, v),
     at(u1, v),
   ];
-  set([1.95, 1.4], sw(2.35, 10, -4.85), [1.7], count(1, 18), 0.95);
-  set([0.5, 1.4], sw(10, 18, -4.85), [4.9], count(2, 18), 1.05);
+  set([1.95, 1.4], sw(2.35, 10, -4.85), [1.2], count(1, 18), 0.95);
+  set([0.55, 1.15], sw(10, 18, -4.85), [3.6], count(1, 18), -0.52);
   set([0.5, 1.4], sw(33.7, 35.5, -4.85), [0.3], count(2, 18), 1.05);
   const far = sw(35.5, 55.9, -6.5);
   set([0.45, 1.05], far, [0.8, 11.6], count(1, 19), 1.2);
@@ -281,23 +284,23 @@ function balconies(m: Street) {
   // Side to the flyover.
   put(
     count(2, 15),
-    path([9.9, -4.85], [9.9, -5.95], [14.8, -5.95], [14.8, -4.85]),
+    path([8.4, -4.85], [8.4, -5.95], [13.2, -5.95], [13.2, -4.85]),
   );
-  put([17, 18], path([15.9, -4.85], [15.9, -6.5], [18.65, -6.5]));
-  put([16, 17, 18], path([28.2, -6.45], [35.5, -6.45]), { low: 1.1 });
+  put([17, 18], path([15.9, -4.85], [15.9, -5.7], [18.65, -5.7]));
+  put([16, 17, 18], path([28.2, -5.7], [35.5, -5.7]), { low: 1.1 });
+  const back = new Faces();
+  for (const k of count(2, 15))
+    back.band(
+      [at(9.1, -4.88), at(13.1, -4.88)],
+      floor(k) + 0.2,
+      floor(k) + 2.7,
+    );
+  back.into(m, INNER);
   front.into(m, SKIN);
   flat.into(m, PAVING, SOFFIT);
   m.fine = true;
   rails.into(m, STEEL);
   m.fine = false;
-  const back = new Faces();
-  for (const k of count(2, 15))
-    back.band(
-      [at(10.6, -4.88), at(14.7, -4.88)],
-      floor(k) + 0.2,
-      floor(k) + 2.7,
-    );
-  back.into(m, INNER);
 }
 
 export function kgTower(m: Street) {
@@ -307,8 +310,11 @@ export function kgTower(m: Street) {
   roundTower(m, SKIN);
   drum(m);
   brims(m);
-  // Blue letters on the slab towards Sheikh Zayed Road.
-  const blue = { color: "#27408f", weight: 700, deep: 0.08, space: 0.5 };
-  letters(m, "KG", [23.6, 18.5, 6.52], 0, { ...blue, high: 1.15, wide: 3.1 });
-  letters(m, "TOWER", [23.5, 16.1, 6.52], 0, { ...blue, high: 0.95, wide: 6 });
+  // Blue letters on the pier: the name upright, and once more below it.
+  const blue = { color: "#4a679c", weight: 800, deep: 0.08 };
+  const z = 5.75;
+  for (const [i, c] of [..."TOWER"].entries())
+    letters(m, c, [20.9, 24.1 - i * 1.41, z], 0, { ...blue, high: 0.95 });
+  letters(m, "K", [20.9, 15.75, z], 0, { ...blue, high: 1.05 });
+  letters(m, "TOWER", [21.95, 14, z], 0, { ...blue, high: 0.75, wide: 5.6 });
 }

@@ -111,10 +111,12 @@ area by area. A viewpoint only counts as verified when somebody other than its b
   boards, roads, views, brands, own examples). The tables stay outside the repository; what they lead to stands in the ledger
 - [x] 20 photographs of KG Tower and its neighbours: tower, deck, shop, plaza, both hotels, raised road and flyover, tanks, power station
 - [x] 12 pictures of Palm Jumeirah (dubai360 of about 2020, street views of September 2021, one of the game): homes, water, hotels and
-      the former site of The Pointe built in the state of December 2026; the trunk road at street level follows
-- [~] 20 pictures of the foot of the Burj Khalifa (street views of May 2013, dubai360 of about 2012 and 2016): measured, being built
+      the former site of The Pointe built in the state of December 2026, the trunk road at street level
+- [x] 20 pictures of the foot of the Burj Khalifa (street views of May 2013, dubai360 of about 2012 and 2016): terraces, pools, plaza, wings,
+      drums, offices and shaft; hotel side and town side from the ground follow
 - [~] 101 photographs of Jumeirah Lakes Towers (Cluster M, Cluster J, Almas Tower and its island, Clusters C, D and E, the plaza at
-  the metro station): being built
+  the metro station): decks, stairs, promenade, mosque, 21 entrances, Almas, plaza and station entrance built; the fronts of Clusters C
+  and E and the street to Almas follow
 
 ## Links
 

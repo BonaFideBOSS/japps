@@ -15,7 +15,7 @@ const game = "../src/features/games/dubai-drive";
 const { decodeLines, unpack } = await import(`${game}/format.ts`);
 const { decodeHeights } = await import(`${game}/grid.ts`);
 const { tileGround, inside } = await import(`${game}/mesh.ts`);
-const { lanesOf, roads, ROAD_SIZE } = await import(`${game}/roads.ts`);
+const { lanesOf, piers, roads, ROAD_SIZE } = await import(`${game}/roads.ts`);
 const { Solid } = await import(`${game}/solid.ts`);
 const { drawLettering } = await import(`${game}/street.ts`);
 const { occupied, plant } = await import(`${game}/planting.ts`);
@@ -471,3 +471,156 @@ test(
   },
   () => hedged("29_11", 60),
 );
+
+test("raised and sunken roads turn as gently as real ones", () => {
+  // Squares with most folds before slopes.py: how much the slope changes within 6 m.
+  let [roads_, folds] = [0, []];
+  for (const t of [
+    "32_10",
+    "32_11",
+    "36_8",
+    "28_18",
+    "32_9",
+    "28_17",
+    "31_10",
+    "35_9",
+    "44_14",
+    "25_17",
+  ])
+    for (const r of network(tile(t))) {
+      if (r.kind > 8 || r.level) continue;
+      const z = [];
+      walk(r.line, 2, (x, z_, y) => z.push([y, x, z_]));
+      if (z.length < 8) continue;
+      roads_++;
+      const g = z.slice(1).map((p, i) => (p[0] - z[i][0]) / 2);
+      const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+      const turn = g.map((_, k) =>
+        k < 3 || k + 3 > g.length
+          ? 0
+          : Math.abs(mean(g.slice(k, k + 3)) - mean(g.slice(k - 3, k))),
+      );
+      const most = Math.max(...turn);
+      if (most > 0.16) {
+        const [, x, z_] = z[turn.indexOf(most)];
+        folds.push(`${t} kind ${r.kind} at ${x | 0}, ${z_ | 0}`);
+      }
+    }
+  assert.ok(roads_ > 200, `${roads_} raised or sunken roads`);
+  // Known: a garage ramp in Jumeirah Lakes Towers, a service ramp of the Dubai Mall
+  // and a step of 0.8 m where a ramp joins Al Seyahi Street (-13327, 12307).
+  assert.ok(folds.length <= 3, folds.join(" | "));
+  assert.ok(!folds.some((f) => /kind [0-3]/.test(f)), folds.join(" | "));
+});
+
+/** Whether a short way in space runs into one of the faces of a solid. */
+function obstacles(solid) {
+  const p = solid.position;
+  const cells = new Map();
+  const key = (x, z) => Math.floor(x / 8) * 8192 + Math.floor(z / 8);
+  for (let q = 0; q < solid.index.length; q += 3) {
+    const v = [0, 1, 2].map((k) => solid.index[q + k] * 3);
+    const f = v.map((k) => [p[k], p[k + 1], p[k + 2]]);
+    const cell = (n, c) => Math.floor(Math[n](...f.map((e) => e[c])) / 8);
+    for (let a = cell("min", 0); a <= cell("max", 0); a++)
+      for (let b = cell("min", 2); b <= cell("max", 2); b++) {
+        const k = a * 8192 + b;
+        if (!cells.has(k)) cells.set(k, []);
+        cells.get(k).push(f);
+      }
+  }
+  const minus = (a, b) => a.map((v, k) => v - b[k]);
+  const cross = (a, b) =>
+    a.map((_, k) => {
+      const [i, j] = [(k + 1) % 3, (k + 2) % 3];
+      return a[i] * b[j] - a[j] * b[i];
+    });
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  return (a, b) =>
+    (cells.get(key((a[0] + b[0]) / 2, (a[2] + b[2]) / 2)) ?? []).some((f) => {
+      const [d, e1, e2] = [minus(b, a), minus(f[1], f[0]), minus(f[2], f[0])];
+      const h = cross(d, e2);
+      const det = dot(e1, h);
+      if (Math.abs(det) < 1e-9) return false;
+      const s = minus(a, f[0]);
+      const u = dot(s, h) / det;
+      const q = cross(s, e1);
+      const v = dot(d, q) / det;
+      const w = dot(e2, q) / det;
+      return u >= 0 && v >= 0 && u + v <= 1 && w >= 0 && w <= 1;
+    });
+}
+
+test("no wall stands in the lanes of a cutting", () => {
+  // Trade Centre, Al Nahda Street and Hessa Street: both directions, all lanes, as wide as a car.
+  let [places, hits] = [0, []];
+  for (const t of ["32_9", "38_7", "27_16"]) {
+    const packed = tile(t);
+    const g = ground(t);
+    const { solid } = roads(packed, g, new Solid(), new Solid());
+    const wall = obstacles(solid);
+    for (const r of network(packed)) {
+      if (r.kind > 3 || r.flag & 4 || !r.line.some((p) => p[1] < -0.1))
+        continue;
+      const count = r.lanes.forward + r.lanes.backward;
+      for (let k = 0; k < count; k++)
+        walk(r.line, 3, (x, z, y, [dx, dz], s) => {
+          if (y > -0.05) return;
+          const mix = ([a, b]) => a + (b - a) * s;
+          const lane = mix(r.lanes.width);
+          const off = mix(r.half) - mix(r.lanes.right) - lane * (k + 0.5);
+          if (Math.abs(off) + 1.2 > mix(r.half)) return; // it leaves with a ramp
+          const at = (o) => {
+            const [px, pz] = [x - dz * (off + o), z + dx * (off + o)];
+            return [px, y + g(px, pz) + 0.4, pz];
+          };
+          places++;
+          if (wall(at(-1.1), at(1.1))) hits.push(`${t} ${x | 0},${z | 0}`);
+        });
+    }
+  }
+  assert.ok(places > 2000, `${places}`);
+  assert.ok(hits.length <= 2, `${hits.length} of ${places}: ${hits[0]}`);
+});
+
+test("columns carry their decks", () => {
+  // Hessa Street and the flyover before Dubai Hills Mall.
+  for (const t of ["27_16", "30_16"]) {
+    const packed = tile(t);
+    const { arrays } = packed;
+    const g = ground(t);
+    const { solid } = roads(packed, g, new Solid(), new Solid());
+    const xy = decodeLines(arrays.r_xy, arrays.r_n, 0.1);
+    const under = obstacles(solid);
+    const feet = [];
+    let [heads, loose] = [0, 0];
+    for (let k = 0; k < arrays.v.length; k += 6) {
+      if ([1, 2].includes(arrays.v[k + 5])) continue;
+      const v = arrays.v.slice(k, k + 6);
+      feet.push([v[0] * 0.04, v[1] * 0.04]);
+      if (v[5] || heads > 600) continue;
+      // Alone, to know its rim from the deck: the underside of the girder lies right below it.
+      const one = new Solid();
+      piers({ ...arrays, v }, g, one, xy);
+      const p = one.position;
+      // The rim is every second corner of the last ring.
+      for (let i = p.length - 21 * 3; i < p.length; i += 6) {
+        heads++;
+        const [x, y, z] = [p[i], p[i + 1], p[i + 2]];
+        if (!under([x, y - 0.02, z], [x, y - 0.7, z])) loose++;
+      }
+    }
+    assert.ok(heads > 200, `${t}: ${heads}`);
+    assert.ok(loose < heads * 0.05, `${t}: ${loose} of ${heads} rims`);
+    let [all, free] = [0, 0];
+    for (const r of network(packed))
+      if (r.kind <= 3 && !(r.flag & 4))
+        walk(r.line, 5, (x, z, y) => {
+          if (y < 5.7 || Math.max(Math.abs(x), Math.abs(z)) > 965) return;
+          all++;
+          if (!feet.some(([a, b]) => Math.hypot(a - x, b - z) < 27)) free++;
+        });
+    assert.ok(all > 200, `${t}: ${all}`);
+    assert.ok(free < all * 0.03, `${t}: ${free} of ${all} places hang free`);
+  }
+});

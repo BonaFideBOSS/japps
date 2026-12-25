@@ -399,16 +399,20 @@ export interface Copy {
   hue?: Tint;
 }
 
-/** Many of one plant, up to `reach` metres from the middle of them. */
+/**
+ * Many of one plant, up to `reach` metres from the middle of them; `skin` for
+ * plants with a drawing of their own.
+ */
 export function planted(
   shape: () => THREE.BufferGeometry,
   list: Copy[],
   reach: number,
   shadow: "leaves" | "small" | null = "leaves",
+  skin: () => THREE.Material = gardenMaterial,
 ) {
   // Close-up parts are left out at first, see `stage`.
   if (stage.early || !list.length) return new THREE.Group();
-  const mesh = new THREE.InstancedMesh(shape(), gardenMaterial(), list.length);
+  const mesh = new THREE.InstancedMesh(shape(), skin(), list.length);
   const middle = new THREE.Vector3();
   for (const { at } of list)
     middle.add(new THREE.Vector3(...at).divideScalar(list.length));

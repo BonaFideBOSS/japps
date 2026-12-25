@@ -2,6 +2,7 @@
 // flat and mirror the towers around them. A small second picture of the
 // buildings, seen from below the surface, is drawn only while such water is near.
 import * as THREE from "three";
+import { isReversed, orient } from "./depth";
 import { MIRRORED } from "./layers";
 import { shared } from "./shaders";
 
@@ -60,9 +61,12 @@ vec2 inland(vec2 p) {
 
 export const stillWater = /* glsl */ `
 uniform sampler2D uMirror; uniform mat4 uMirrorView; uniform float uMirrorOn;
-/** The towers in the water; the waves of normal n pull the picture about. */
+/**
+ * The towers in the water; the waves of normal n pull the picture about. It was
+ * taken for one height of water: elsewhere what stands 120 m away is right.
+ */
 vec4 towers(vec3 P, vec3 V, vec3 n) {
-  vec4 q = uMirrorView * vec4(P, 1.);
+  vec4 q = uMirrorView * vec4(P + vec3(V.x, abs(V.y), V.z) * 120., 1.);
   vec2 side = normalize(vec2(-V.z, V.x) + 1e-5);
   vec2 uv = q.xy / q.w + vec2(dot(n.xz, side) * .22, dot(n.xz, vec2(side.y, -side.x)) * .4);
   vec2 rim = smoothstep(vec2(0.), vec2(.04), uv) * smoothstep(vec2(1.), vec2(.96), uv);
@@ -99,6 +103,8 @@ const pond = new THREE.Sphere();
 export function waterInView(eye: THREE.PerspectiveCamera, reach: number) {
   frustum.setFromProjectionMatrix(
     seen.multiplyMatrices(eye.projectionMatrix, eye.matrixWorldInverse),
+    eye.coordinateSystem,
+    eye.reversedDepth,
   );
   const { x, y, z } = eye.position;
   for (const [ax, az, bx, bz, half] of INLAND) {
@@ -178,6 +184,39 @@ export class StillWater {
   }
   private warm: "cold" | "warming" | "ready" = "cold";
 
+  /**
+   * Leaves out what lies below the water, such as the walls of a pool: it stands
+   * between this camera and all that is mirrored. The nearest plane it can see is
+   * laid into the surface itself.
+   */
+  private cut(level: number) {
+    const { projectionMatrix: p, matrixWorldInverse } = this.camera;
+    const { normal, constant } = this.surface
+      .set(this.up, -level - 0.005)
+      .applyMatrix4(matrixWorldInverse);
+    const e = p.elements;
+    const [x, y] = [
+      (Math.sign(normal.x) + e[8]) / e[0],
+      (Math.sign(normal.y) + e[9]) / e[5],
+    ];
+    const far = normal.x * x + normal.y * y - normal.z;
+    if (this.camera.reversedDepth) {
+      const k = -1 / (far + constant / this.camera.far);
+      e[2] = normal.x * k;
+      e[6] = normal.y * k;
+      e[10] = normal.z * k - 1;
+      e[14] = constant * k;
+      return;
+    }
+    const k = 2 / (far + (constant * (1 + e[10])) / e[14]);
+    e[2] = normal.x * k;
+    e[6] = normal.y * k;
+    e[10] = normal.z * k + 1;
+    e[14] = constant * k;
+  }
+  private surface = new THREE.Plane();
+  private up = new THREE.Vector3(0, 1, 0);
+
   /** Draws the city upside down as the water at height `level` shows it. */
   draw(
     renderer: THREE.WebGLRenderer,
@@ -201,8 +240,10 @@ export class StillWater {
     camera.aspect = eye.aspect;
     camera.near = eye.near;
     camera.far = 3200;
+    orient(camera, isReversed(renderer));
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
+    this.cut(level);
     const { shadowMap } = renderer;
     const shadows = shadowMap.autoUpdate;
     shadowMap.autoUpdate = false;

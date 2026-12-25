@@ -43,11 +43,13 @@ export const SPRIG = {
   stubs: cell(1, 3),
   /** All leaf, for blades that are cut out by their own shape. */
   plain: cell(2, 3),
+  /** Large leaves round the tip of a twig, seen from above: plumeria. */
+  whorl: cell(3, 3),
 } as const;
 export type Sprigs = keyof typeof SPRIG;
 
 type Ctx = CanvasRenderingContext2D;
-type Shape = "round" | "oval" | "lance" | "heart";
+type Shape = "round" | "oval" | "lance" | "heart" | "spoon";
 
 /** Outline of a leaf that starts at 0, 0 and grows to the right. */
 function outline(ctx: Ctx, l: number, w: number, shape: Shape) {
@@ -70,6 +72,7 @@ function outline(ctx: Ctx, l: number, w: number, shape: Shape) {
       round: [0.1, 0.85],
       oval: [0.25, 0.7],
       lance: [0.3, 0.55],
+      spoon: [0.5, 1],
     }[shape];
     ctx.bezierCurveTo(l * p, -w * 0.72, l * q, -w * 0.62, l, 0);
     ctx.bezierCurveTo(l * q, w * 0.62, l * p, w * 0.72, 0, 0);
@@ -373,6 +376,24 @@ function paint(ctx: Ctx) {
         if (k === n - 1) leaf(u, v, b, 30, 15, "oval", 170);
       });
     }
+  });
+  inside(SPRIG.whorl, () => {
+    // Old leaves lie flat and dark below, young ones stand in the middle.
+    for (const [n, l, w, tone] of [
+      [9, 119, 35, 104],
+      [8, 100, 31, 132],
+      [5, 62, 20, 170],
+    ])
+      for (let k = 0; k < n; k++)
+        leaf(
+          128,
+          128,
+          ((k + between(-0.18, 0.18)) / n) * 6.283 + l,
+          l * between(0.88, 1.02),
+          w * between(0.9, 1.1),
+          "spoon",
+          tone + between(-20, 20),
+        );
   });
   inside(SPRIG.oval, () => {
     for (let i = 0; i < 64; i++) {

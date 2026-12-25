@@ -6,6 +6,7 @@ import { CardTimer } from "./card-timer";
 import type { Packing } from "./compress";
 import { FreeCamera } from "./controls";
 import { deckHeight, decks } from "./decks";
+import { isReversed, orient, widenOffsets } from "./depth";
 import { bakeDetail } from "./detail";
 import { Flags, readPoles } from "./flags";
 import {
@@ -25,6 +26,7 @@ import { Governor } from "./governor";
 import { BLOCK, heightAt, type MapIndex, STEP, TILE, toLatLon } from "./grid";
 import { type Label, LabelLayer } from "./labels";
 import { LampLight, onlyFar } from "./lamp-light";
+import { mirrorLevel } from "./landmarks/khalifa-pool-levels";
 import { Town } from "./landmarks/town";
 import { casts, extent, LIT, REFLECTED, shadowLayers, thrift } from "./layers";
 import {
@@ -76,6 +78,7 @@ import {
 } from "./still-water";
 import { CHUNK, lampCold, lampHeads, lampPools } from "./street";
 import { letteringMaterial, streetMaterial } from "./street-material";
+import { terraceAt } from "./terraces";
 import { NearTowers, type TowerParts } from "./towers/near-by";
 import { lampOf } from "./verges";
 import { around, blow, rest, windUniforms } from "./wind";
@@ -482,9 +485,13 @@ export class World {
       antialias: !rich,
       stencil: true,
       powerPreference: "high-performance",
+      reversedDepthBuffer: rich,
     });
     if (rich && Pipeline.fits(this.renderer))
       this.pipeline = new Pipeline(this.renderer, quality);
+    const reversed = isReversed(this.renderer);
+    if (reversed && this.pipeline) widenOffsets(this.renderer);
+    orient(this.camera, reversed);
     // With a real glow around bright things, lamps shrink to their true size.
     if (this.pipeline) this.materials.lamp.color.setScalar(7);
     this.timer_ = new CardTimer(
@@ -539,6 +546,7 @@ export class World {
       // The city stands still, so shadows are only redrawn after moving.
       light.shadow.autoUpdate = false;
       shadowLayers(light.shadow.camera, k);
+      orient(light.shadow.camera, reversed);
     });
 
     for (const [i, j, kind] of index.blocks)
@@ -817,8 +825,9 @@ export class World {
       stock: { structure: this.materials.structure, ...greenery },
       touch: window.matchMedia("(pointer: coarse)").matches,
       prepare: (object) => this.prepare(object),
+      // Models at the terraces count from the ground of the map as well.
       ground: (x, z, lift) =>
-        lift ? this.bareTerrain(x, z) : this.terrain(x, z),
+        lift ? this.bareTerrain(x, z) : this.mapped(x, z),
       onChange: () => this.stale(),
       onLost: () =>
         this.fail("Part of the map did not load. Check your connection."),
@@ -899,7 +908,9 @@ export class World {
     // the streets, so it is drawn last, only where nothing else has been.
     plane.renderOrder = 101;
     plane.material.depthWrite = false;
-    plane.onBeforeRender = () => this.renderer.getContext().depthRange(1, 1);
+    const far = isReversed(this.renderer) ? 0 : 1;
+    plane.onBeforeRender = () =>
+      this.renderer.getContext().depthRange(far, far);
     plane.onAfterRender = () => this.renderer.getContext().depthRange(0, 1);
     this.scene.add(plane);
   }
@@ -1712,6 +1723,8 @@ export class World {
         this.camera.projectionMatrix,
         this.camera.matrixWorldInverse,
       ),
+      this.camera.coordinateSystem,
+      this.camera.reversedDepth,
     );
     const raising = this.town.plan(
       cam,
@@ -2269,8 +2282,14 @@ export class World {
 
   // ----- public controls -----
 
-  /** Height of whatever can be stood on: the ground or a raised deck. */
+  /** Height of whatever can be stood on: the ground, a terrace or a raised deck. */
   terrain(x: number, z: number): number | null {
+    if (this.bareTerrain(x, z) === null) return null;
+    return terraceAt(x, z) ?? this.mapped(x, z);
+  }
+
+  /** The ground or a deck of the map, on which models are set. */
+  private mapped(x: number, z: number): number | null {
     const bare = this.bareTerrain(x, z);
     if (bare === null) return bare;
     const { x0, z0 } = this.index;
@@ -2609,7 +2628,7 @@ export class World {
   /** Lakes and canals mirror the towers, redrawn every other moving frame. */
   private reflect(pose: Pose, key: string) {
     const { d, x, z, own } = nearestInland(pose.x, pose.z);
-    const level = own ?? this.terrain(x, z);
+    const level = mirrorLevel(this.camera) ?? own ?? this.terrain(x, z);
     if (
       d > 450 ||
       pose.altitude > 260 ||
@@ -2750,7 +2769,10 @@ export class World {
     cam.far = 8200;
     cam.updateProjectionMatrix();
     light.shadow.normalBias = (half / light.shadow.mapSize.x) * 2.6;
-    light.shadow.map ??= slimMap(light.shadow.mapSize.x);
+    light.shadow.map ??= slimMap(
+      light.shadow.mapSize.x,
+      isReversed(this.renderer),
+    );
     light.shadow.needsUpdate = true;
   }
   private stir = 0;
@@ -2861,13 +2883,15 @@ export class World {
 }
 
 /** A shadow map. Only depth is read, so the colour part it needs is slim. */
-function slimMap(size: number) {
+function slimMap(size: number, reversed: boolean) {
   const depthTexture = new THREE.DepthTexture(
     size,
     size,
     THREE.UnsignedIntType,
   );
-  depthTexture.compareFunction = THREE.LessEqualCompare;
+  depthTexture.compareFunction = reversed
+    ? THREE.GreaterEqualCompare
+    : THREE.LessEqualCompare;
   depthTexture.minFilter = THREE.LinearFilter;
   depthTexture.magFilter = THREE.LinearFilter;
   return new THREE.WebGLRenderTarget(size, size, {

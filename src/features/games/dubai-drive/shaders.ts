@@ -506,7 +506,12 @@ gl_Position = projectionMatrix * mvPosition;`,
     if (edits.nearer)
       shader.vertexShader = shader.vertexShader.replace(
         "#include <logdepthbuf_vertex>",
-        `#include <logdepthbuf_vertex>\ngl_Position.z -= (${edits.nearer}) * gl_Position.w;`,
+        `#include <logdepthbuf_vertex>
+#ifdef USE_REVERSED_DEPTH_BUFFER
+gl_Position.z += (${edits.nearer}) * .5 * gl_Position.w;
+#else
+gl_Position.z -= (${edits.nearer}) * gl_Position.w;
+#endif`,
       );
     shader.fragmentShader = shader.fragmentShader
       .replace(

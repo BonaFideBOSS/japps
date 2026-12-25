@@ -294,7 +294,7 @@ export function hedge(
 }
 
 /** Whether a place lies in a ring, how far from its rim, and which way that is. */
-function rimOf(ring: Point[], x: number, z: number) {
+export function rimOf(ring: Point[], x: number, z: number) {
   let inside = false;
   let near = Infinity;
   let away: Point = [0, 0];

@@ -23,6 +23,7 @@ import carparks
 import communities
 import decks
 import gantries
+import piers as columns
 import roadtiles
 import sites
 import verges
@@ -248,6 +249,7 @@ SITE = sites.cleared()  # models stand here; nothing of the map's own
 SITE_LAMPS = sites.lamps()
 BARE = sites.bare()  # decks whose parapets and piers a model brings itself
 shapely.prepare(BARE)
+COLUMNS = columns.plan(R, blds[shapely.area(blds) > 8], BARE)
 ltree = shapely.STRtree(lots)
 SPARE = carparks.leftover(lots, *_around, kind[_lane] >= 6, blds[shapely.area(blds) > 8])
 SQUARE, KERBSIDE = carparks.strips(lots, SPARE, *_around, kind[_lane] >= 6, blds[shapely.area(blds) > 8])
@@ -1222,6 +1224,7 @@ def tile(t):
                 out[n] = shapely.distance(LN[j], q[n]) < wide(j, s) / 2 + slack and abs(at(j, s)[2] - z[n]) < 1.3
         return out
 
+    piers += [v for v in COLUMNS if mine(v)]
     for i in map(int, ids):
         k = kind[i]
         if top[i] > 0.02 and k not in (9, 12) and not (flag[i] & 4 and k <= 8 and top[i] < 1):
@@ -1246,11 +1249,9 @@ def tile(t):
                         code, q, z = rails[m]
                         p = shapely.get_coordinates(shapely.line_interpolate_point(LN[i], shapely.line_locate_point(LN[i], shapely.points(q))))
                         rails[m] = code, q, z + lean(p, q, z)
-            # Piers every 28 m where nothing runs underneath.
+            # Columns of footbridges and tracks every 28 m where nothing runs underneath; for those of roads see piers.py.
             gap = 30 if k >= 20 else 28
-            mate = None
-            first = (-run[i]) % gap if k <= 8 else (LEN[i] % gap) / 2 + 1
-            for s0 in np.arange(first, LEN[i], gap):
+            for s0 in np.arange((LEN[i] % gap) / 2 + 1, LEN[i], gap) if k > 8 else ():
                 for shift in (0, 2, -2, 4, -4, 6, -6, 9, -9, 12, -12):
                     v = s0 + shift
                     if not 0.5 < v < LEN[i] - 0.5:
@@ -1259,19 +1260,17 @@ def tile(t):
                     if z < (3.6 if k <= 12 else 4.5):
                         continue
                     half = wide(i, v) / 2
-                    r = 1.0 if k < 9 else 0.4 if k < 20 else 1.1
-                    twin = k <= 8 and half > 5.2
-                    spots = [p + right(u) * o for o in ((half * 0.55, -half * 0.55) if twin else (0,))]
-                    if not A.is_empty and min(shapely.distance(A, shapely.points(q)) for q in spots) < r + 0.5:
+                    r = 0.4 if k < 20 else 1.1
+                    foot = shapely.points(p)
+                    if not A.is_empty and shapely.distance(A, foot) < r + 0.5:
                         continue
-                    if any(shapely.distance(LN[j], shapely.points(q)) < width[j].mean() / 2 + r + 0.4 and at(j, float(shapely.line_locate_point(LN[j], shapely.points(q))))[2] < z - 1.5
-                           for q in spots for j in rtree.query(shapely.points(q), predicate="dwithin", distance=14) if j != i and kind[j] != 9 and kind[j] < 24 and (kind[j] < 10 or kind[j] >= 20)):
+                    if any(shapely.distance(LN[j], foot) < width[j].mean() / 2 + r + 0.4 and at(j, float(shapely.line_locate_point(LN[j], foot)))[2] < z - 1.5
+                           for j in rtree.query(foot, predicate="dwithin", distance=14) if j != i and kind[j] != 9 and kind[j] < 24 and (kind[j] < 10 or kind[j] >= 20)):
                         continue
                     if len(htree.query(shapely.points(p), predicate="dwithin", distance=r)):
                         continue
                     if mine(p) and not shapely.contains_xy(BARE, *p):
-                        for q in spots:
-                            piers.append((*q, z, turn(u), half * (0.42 if twin else 0.86), 2 if k >= 20 else 1 if k >= 9 else 0))
+                        piers.append((*p, z, turn(u), half * 0.86, 2 if k >= 20 else 1))
                     break
         # Steel rails and concrete walls beside fast roads.
         if k <= 1 and paved[i] and not link[i] and low[i] > -0.02 and LEN[i] > 20 and i not in sides_.mine:

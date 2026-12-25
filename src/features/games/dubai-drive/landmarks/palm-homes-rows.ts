@@ -144,27 +144,38 @@ const lagoon = (grow: number) =>
     return [Math.cos(a) * (8.2 * r + grow) + 1, Math.sin(a) * (5.6 * r + grow)];
   });
 
-function pool(m: Model, x: number, z: number, turn: number) {
+/** A mapped outline that grows or shrinks by so many metres. */
+const mapped = (ring: Point[]) => (grow: number) =>
+  ring.map(([x, z]): Point => {
+    const k = 1 + grow / (Math.hypot(x, z) || 1);
+    return [x * k, z * k];
+  });
+
+function pool(m: Model, x: number, z: number, turn: number, water: Point[]) {
+  const shape = water.length ? mapped(water) : lagoon;
   m.at(x, 0, z, turn, () => {
     const deck = oval(28, 16, 36, 0, 2.3).map(([a, b]): Point => {
       const k = 1 + 0.09 * Math.sin(a * 0.21 + 1) + 0.07 * Math.cos(b * 0.4);
       return [a * k, b * k];
     });
     m.plate({ y: 0.2, p: deck }, DECK);
-    m.plate({ y: 0.24, p: lagoon(0.7) }, EDGE);
-    m.plate({ y: 0.27, p: lagoon(0) }, POOL);
-    m.plate({ y: 0.285, p: lagoon(-2.1) }, DEEP);
+    m.plate({ y: 0.24, p: shape(0.7) }, EDGE);
+    m.plate({ y: 0.27, p: shape(0) }, POOL);
+    m.plate({ y: 0.285, p: shape(-2.1) }, DEEP);
     // A round hut of straw stands at the water.
+    const [a, b] = [-0.8, -0.6];
+    const far = Math.max(...shape(0).map(([u, v]) => u * a + v * b)) - 0.6;
+    const at: Point = [a * far, b * far];
     m.plate(
       {
         y: 0.42,
-        p: oval(2.9, 2.9, 12).map(([a, b]): Point => [a - 5.5, b - 4.2]),
+        p: oval(2.9, 2.9, 12).map(([u, v]): Point => [u + at[0], v + at[1]]),
       },
       EDGE,
     );
     const hut = new Skins();
-    hut.cap(THATCH, [-5.5, -4.2], 3.1, 2.6, 1.9, 10);
-    hut.drum(THATCH, [-5.5, -4.2], 0.35, 0.4, 3, 6);
+    hut.cap(THATCH, at, 3.1, 2.6, 1.9, 10);
+    hut.drum(THATCH, at, 0.35, 0.4, 3, 6);
     hut.into(m);
   });
 }
@@ -177,8 +188,12 @@ function garden({ at: [x0, z0], ground, pool: lake, homes, grey }: Garden) {
       (_, i): Point => [ground[i * 2] / 10, ground[i * 2 + 1] / 10],
     );
     outer.solid(ring, DOWN, 0.07, SOIL, LAWN);
-    const [px, pz, pt] = lake.map((v) => v / 10);
-    pool(outer, px, pz, pt / 100);
+    const [px, pz, pt, ...shore] = lake.map((v) => v / 10);
+    const water = Array.from(
+      { length: shore.length / 2 },
+      (_, i): Point => [shore[i * 2], shore[i * 2 + 1]],
+    );
+    pool(outer, px, pz, pt / 100, water);
     homes.forEach(([x, z, turn, ...flat], k) => {
       const [far, mid] = [new Skins(), new Skins()];
       const boxes = Array.from(

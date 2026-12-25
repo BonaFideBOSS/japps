@@ -32,7 +32,7 @@ import { near } from "./street-kit";
 const RING_WHITE = paint("#d6d8d4", 0.12);
 const STONE = paved("#cbbfae", 1.6, 0.8);
 const BROWN = louvres("#5a463c", 3, 0.5);
-const GREEN_GLASS = facade("#a9bcba", "#1f6673", {
+const GREEN_GLASS = facade("#a9bcba", "#3390a6", {
   pane: 1.6,
   storey: 4.1,
   band: 0.06,
@@ -173,14 +173,14 @@ function interContinental(m: Street) {
 
 /** Offices: a bow of glass to the east, white bands and a frame to the west. */
 function festivalTower(m: Street) {
-  const glass = facade("#b7c8cb", "#2f8398", {
+  const glass = facade("#b7c8cb", "#52a9c0", {
     pane: 4.9,
     storey: 12.3,
     band: 0.028,
     pier: 0.03,
     depth: 0,
   });
-  const bands = facade("#dcdcd6", "#1f5c71", {
+  const bands = facade("#dcdcd6", "#2f7d98", {
     pane: 4.6,
     storey: 4.1,
     band: 0.48,
@@ -284,7 +284,7 @@ function crownePlaza(m: Street) {
       { y: foot, p: body },
       { y: top, p: body },
     ],
-    facade("#e1e0da", "#1d4a50", {
+    facade("#e1e0da", "#2b6c78", {
       pane: 3.8,
       storey: 3.55,
       band: 0.36,

@@ -314,97 +314,6 @@ function suites(p: Place) {
   });
 }
 
-/** Marina Park: seven storeys, repainted in white and charcoal. */
-function park(p: Place) {
-  const white = "#e7e5e0";
-  const coal = "#4b4d52";
-  const skin = paint(white, 0.14);
-  const dark = paint(coal, 0.1);
-  const F = 3.3;
-  const h = new House(p, PLANS.park, F, skin, {
-    p: { look: blank(white) },
-    w: { look: windows(coal, "#5f8a86", 3.4, 0.34, 0.34), out: 0.7 },
-    n: { look: loggia(coal, { band: 0.1, pier: 0.1 }), rail: TEAL, out: 0.2 },
-    l: {
-      look: loggia(white, { band: 0.32, inside: "#55534c", depth: 1.3 }),
-    },
-    g: {
-      look: curtain("#5a5d60", "#2e3a3c", { pane: 1.1, band: 0.06 }),
-      out: 0.3,
-    },
-    c: {
-      look: loggia(white, { band: 0.1, inside: "#55534c" }),
-      slab: { out: 1.8, edge: skin, rail: TEAL, thick: 0.95 },
-    },
-  });
-  const foot = 4;
-  const top = foot + F * 6;
-  h.body(
-    0,
-    foot,
-    loggia("#c9c7c2", {
-      band: 0.02,
-      pane: 5,
-      pier: 0.18,
-      inside: "#3a3835",
-      depth: 2.6,
-    })(40, foot),
-  );
-  const long = "w4 n2 w4 l6 l6 w4 w4 l6 l6 w4 n2 w4 l5";
-  const back = "l5 w4 n2 w4 l6 l6 w4 w4 l6 l6 w4 n2 w4";
-  h.walls([long, "c7 g3 c7", back, "c7 g3 c7"], foot, top);
-  h.body(top, top + 1.3, skin);
-  // The charcoal bays end in small towers with a cornice.
-  const sum = 57;
-  for (const k of [0, 2])
-    h.on(k, (m, l) => {
-      for (const [a, b] of k === 0
-        ? [
-            [0, 10],
-            [22, 30],
-            [42, 52],
-          ]
-        : [
-            [5, 15],
-            [27, 35],
-            [47, 57],
-          ]) {
-        const [x0, x1] = [a, b].map((v) => -l / 2 + (v / sum) * l);
-        m.box([(x0 + x1) / 2, top, -0.4], [x1 - x0, 2, 2.4], dark);
-        m.box(
-          [(x0 + x1) / 2, top + 1.8, -0.4],
-          [x1 - x0 + 0.8, 0.5, 3.2],
-          dark,
-        );
-      }
-    });
-  h.on(0, (m) => m.box([4, 4.1, 0.9], [15, 1.7, 0.3], paint("#d3572f", 0.5)));
-  h.sign(0, 4, 5, "VLCC", 0.8, "#ffffff", true, 1.15);
-  h.sign(0, -4, 6.6, "MARINA PARK", 0.7, "#e9e7e2", false, 0.9);
-  // Garden wall: white panels between charcoal posts.
-  const yard: Point[] = [
-    [-603.6, 963.8],
-    [-664.8, 1021.8],
-    [-643.2, 1044.6],
-    [-582, 986.6],
-  ];
-  const wall = new House(p, yard, 2, skin);
-  for (const k of [0, 1, 3])
-    wall.on(k, (m, l) => {
-      for (const [x0, x1] of k === 0
-        ? [
-            [-l / 2, -6],
-            [2, l / 2],
-          ]
-        : [[-l / 2, l / 2]])
-        m.box([(x0 + x1) / 2, -1, 0], [x1 - x0, 2.7, 0.2], skin);
-      m.fine = true;
-      for (let x = -l / 2; x <= l / 2; x += 3.6)
-        m.box([x, -1, 0], [0.55, 3.2, 0.5], dark);
-      m.fine = false;
-    });
-}
-
 /** Stella di Mare: ribbons of blue glass, a name blade, a lower front block. */
 function diMare(p: Place) {
   const white = "#d9dcdc";
@@ -542,6 +451,5 @@ export function gate(p: Place) {
   opal(p);
   escan(p);
   suites(p);
-  park(p);
   diMare(p);
 }

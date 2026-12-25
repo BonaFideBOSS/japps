@@ -1,6 +1,6 @@
 // Around the roundabout of Al Seba Street: Stella Maris, Orra Marina, Zumurud,
-// Westside Marina, Jannah Place, Marina Pearl, Marina Diamond 2, Marina Living.
-import { grow, louvres, metal, paint } from "./coat";
+// Westside Marina, Jannah Place, Marina Pearl, Marina Living.
+import { grow, louvres, paint } from "./coat";
 import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
 import {
@@ -11,7 +11,6 @@ import {
   door,
   frame,
   House,
-  hoarding,
   loggia,
   shops,
   slats,
@@ -277,57 +276,6 @@ function zumurud(p: Place) {
   b.body(foot + F * 8, foot + F * 8 + 1.2, skin);
 }
 
-/** Westside Marina: a cream grid of loggias, blue glass on the narrow ends. */
-function westside(p: Place) {
-  const cream = "#e4dfcd";
-  const skin = paint(cream, 0.14);
-  const F = 3.35;
-  const slab = { out: 1.3, edge: skin, rail: CLEAR };
-  const h = new House(p, PLANS.westside, F, skin, {
-    p: { look: blank(cream) },
-    l: {
-      look: loggia(cream, {
-        band: 0.14,
-        pier: 0.2,
-        inside: "#6b6250",
-        depth: 1.6,
-      }),
-      rail: CLEAR,
-    },
-    g: {
-      look: curtain("#6f97ab", "#2f6f92", { band: 0.08, pane: 1.4 }),
-      out: 0.3,
-    },
-    b: {
-      look: curtain("#6f97ab", "#2f6f92", { band: 0.08, pane: 1.4 }),
-      out: 0.3,
-      slab,
-    },
-  });
-  const foot = 4.6;
-  const top = foot + F * 7;
-  h.body(
-    0,
-    foot,
-    loggia("#cfc9b6", { band: 0.02, pane: 5, pier: 0.2, depth: 2.4 })(60, foot),
-  );
-  const long = "l3 l3 g3 b4 g2 l3 l3 g2 b4 b4 g2 l3 l3 g2 b4 g3 l3 l3";
-  const end = "l3 g3 b5 g3 l3";
-  h.walls([end, long, end, long], foot, top);
-  h.body(top, top + 0.8, skin);
-  // Roof slabs cantilever over both ends.
-  for (const k of [0, 2])
-    h.on(k, (m, l) => {
-      m.box([0, top + 2.4, -2], [l + 2, 0.5, 9], skin);
-      for (const x of [-l / 2 + 1, l / 2 - 1])
-        m.box([x, top, -2], [0.8, 2.6, 6], skin);
-    });
-  for (const k of [1, 3])
-    h.on(k, (m, l) =>
-      slats(m, [-l / 2 + 8, l / 2 - 8], top + 1.8, [-3, 0.6], 1.1, skin),
-    );
-}
-
 /** Jannah Place: two offset blocks, ribbons of blue glass, slanted corners. */
 function jannahPlace(p: Place) {
   const white = "#e3e2de";
@@ -383,159 +331,6 @@ function jannahPlace(p: Place) {
     );
   h.on(8, (m) => door(m, -2, 6, 3.4, skin, 5));
   h.sign(8, -2, 4.3, "JANNAH PLACE", 0.6, "#4a4038", false, 5.1);
-}
-
-/** Marina Pearl: sand balconies at the ends, grey panels round an atrium. */
-function marinaPearl(p: Place) {
-  const sand = "#dcbf96";
-  const grey = "#aeb2ba";
-  const skin = paint(sand, 0.14);
-  const F = 3.45;
-  const slab = { out: 1.2, edge: skin, rail: metal("#9fb0b4"), thick: 0.95 };
-  const h = new House(p, PLANS.marinaPearl, F, skin, {
-    b: { look: loggia(sand, { band: 0.1, inside: "#6a5740" }), slab },
-    n: {
-      look: loggia(sand, { band: 0.12, inside: "#6a5740" }),
-      slab: { ...slab, out: 0.7 },
-    },
-    q: {
-      look: loggia(grey, { band: 0.12, pier: 0.16, inside: "#4c4f55" }),
-      rail: metal("#9fb0b4"),
-    },
-    g: {
-      look: curtain("#c3c8cc", "#4f6a74", { band: 0.06, pane: 1.4 }),
-      out: 0.5,
-    },
-    p: { look: blank(sand) },
-  });
-  const foot = 4.8;
-  const top = foot + F * 5;
-  h.body(0, foot, shops(sand, foot));
-  const side = "b7 p1 n3 q5 q5 g9 q5 q5 n3 p1 b7";
-  h.walls([side, "b6 p2 b6", side, "b6 p2 b6"], foot, top);
-  h.belt(top, top + 1.8, 1, paint(grey, 0.12));
-  h.on(0, (m) => {
-    // Open steel arch over the glass of the atrium.
-    m.fine = true;
-    for (let i = 0; i <= 8; i++) {
-      const x = -6 + i * 1.5;
-      const y = top + 2 + Math.sqrt(Math.max(0, 36 - x * x)) * 0.75;
-      m.bar(
-        [
-          [x, y, 0.6],
-          [x, y, -6],
-        ],
-        0.1,
-        paint("#d6d9da"),
-        4,
-      );
-      if (i < 8) {
-        const u = x + 1.5;
-        const w = top + 2 + Math.sqrt(Math.max(0, 36 - u * u)) * 0.75;
-        m.bar(
-          [
-            [x, y, 0.6],
-            [u, w, 0.6],
-          ],
-          0.12,
-          paint("#d6d9da"),
-          4,
-        );
-        m.bar(
-          [
-            [x, y, -6],
-            [u, w, -6],
-          ],
-          0.12,
-          paint("#d6d9da"),
-          4,
-        );
-      }
-    }
-    m.fine = false;
-  });
-  const boards = [
-    "#c21f2e",
-    "#2a8f86",
-    "#e8e4da",
-    "#c21f2e",
-    "#3a2f2c",
-    "#2b3f8a",
-    "#5b3f8f",
-  ];
-  h.shopfront(0, foot, sand, boards).shopfront(1, foot, sand, [
-    "#2b3f9a",
-    "#2b3f9a",
-  ]);
-}
-
-/** Marina Diamond 2: rippled white balconies between corners of blue glass. */
-function diamond2(p: Place) {
-  const white = "#d8dad9";
-  const skin = paint(white, 0.14);
-  const F = 3.5;
-  const glass = curtain("#3c5f7a", "#1f4a72", { band: 0.12, pane: 1.4 });
-  const h = new House(p, PLANS.diamond2, F, skin, {
-    g: { look: glass, out: 0.3 },
-    w: { look: windows(white, "#2f4a62", 2.6, 0.4, 0.45) },
-    l: {
-      look: loggia(white, {
-        band: 0.36,
-        inside: "#3f4448",
-        pane: 4.4,
-        pier: 0.08,
-      }),
-    },
-    p: { look: blank(white) },
-  });
-  const foot = 4.8;
-  const top = foot + F * 14;
-  h.body(0, foot, shops("#c9cbca", foot));
-  h.walls(
-    ["g5 w3 l32 w3 g6", "g3 l7 g3 l7 g3", "g6 w3 l32 w3 g5", "g3 l7 g3 l7 g3"],
-    foot,
-    top,
-  );
-  h.body(top, top + 1, skin);
-  for (const k of [0, 2])
-    h.on(k, (m, l) => {
-      m.fine = true;
-      const f = new Faces();
-      for (let i = 1; i <= 14; i++) {
-        const y = foot + F * i;
-        const path = Array.from({ length: 17 }, (_, j): Point => {
-          const t = j / 16;
-          return [
-            (-0.33 + 0.66 * t) * l,
-            0.7 + 0.5 * Math.sin(t * Math.PI * 4),
-          ];
-        });
-        f.slab(path, y - 0.3, y + 0.95);
-      }
-      f.into(m, skin);
-      m.fine = false;
-      slats(m, [-l * 0.33, l * 0.33], top + 2.2, [-3, 0.8], 1.4, skin);
-      // A sail with a round hole over one corner.
-      const s = k === 0 ? 1 : -1;
-      m.sheet(
-        8,
-        1,
-        (u, v) => {
-          const x = l / 2 - 15 + u * 15;
-          return [
-            s * x * (s > 0 ? 1 : 1),
-            top - 1 + v * (2 + 6 * Math.sin((u * Math.PI) / 2)),
-            0.5,
-          ];
-        },
-        skin,
-      );
-    });
-  h.on(1, (m, l) => {
-    for (const x of [-l / 2 + 4, l / 2 - 4])
-      m.box([x, foot + F * 9, 0.7], [1.6, top - foot - F * 9 + 7, 1], skin);
-  });
-  h.shopfront(0, foot, white, ["#c21f2e", "#e8e6e0", "#b5452f", "#e8e6e0"]);
 }
 
 /** Marina Living: black slabs between stone fins on a base of dark slats. */
@@ -616,37 +411,8 @@ function living(p: Place) {
   );
 }
 
-/** School beside Al Rahim Mosque: pale stone, tall arched windows. */
-function school(p: Place) {
-  const stone = paint("#e6dac0", 0.6);
-  const h = new House(p, PLANS.school, 4.6, stone);
-  h.body(-1, 9.4, stone).belt(8.8, 10, 0.45).belt(4.6, 5, 0.15);
-  for (const k of [0, 1, 3])
-    h.on(k, (m, l) => {
-      const n = Math.max(1, Math.floor(l / 4.6));
-      for (let i = 0; i < n; i++) {
-        const x = (-n / 2 + i + 0.5) * (l / n);
-        const arch: Point[] = [
-          [-0.8, 0],
-          [0.8, 0],
-          [0.8, 2.2],
-          [0, 3.1],
-          [-0.8, 2.2],
-          [-0.8, 0],
-        ];
-        for (const y of [1, 5.4])
-          m.sheet(
-            5,
-            1,
-            (u, v) => {
-              const at = arch[Math.round(u * 5)];
-              return [x + at[0] * v, y + 1.4 + (at[1] - 1.4) * v, 0.06];
-            },
-            BLUE,
-          );
-      }
-    });
-  // Service block at the foot of the bridge beside Orra Marina.
+/** Service block at the foot of the bridge beside Orra Marina. */
+function hut(p: Place) {
   const grey = paint("#c4c5c4", 0.14);
   new House(p, PLANS.orraHut, 4, grey)
     .body(-2, 5, windows("#c4c5c4", "#4a5054", 4, 0.5, 0.5)(20, 5), grey)
@@ -654,26 +420,10 @@ function school(p: Place) {
 }
 
 export function round(p: Place) {
-  school(p);
-  // Dark fence of the site beside Al Rahim Mosque.
-  hoarding(
-    p,
-    [
-      [-711.9, 923.5],
-      [-744.9, 959.0],
-      [-690.7, 1009.0],
-      [-654.7, 977.1],
-      [-657.0, 973.5],
-      [-649.9, 966.5],
-    ],
-    "#33383d",
-  );
+  hut(p);
   maris(p);
   orra(p);
   zumurud(p);
-  westside(p);
   jannahPlace(p);
-  marinaPearl(p);
-  diamond2(p);
   living(p);
 }

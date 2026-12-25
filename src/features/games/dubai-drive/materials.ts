@@ -466,7 +466,11 @@ export function skyMaterial() {
     depthWrite: false,
     uniforms: shared,
     vertexShader: `varying vec3 vDir;
-void main() { vDir = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }`,
+void main() { vDir = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww;
+#ifdef USE_REVERSED_DEPTH_BUFFER
+  gl_Position.z = 0.;
+#endif
+}`,
     fragmentShader: `varying vec3 vDir;
 ${uniformsHead}${noise}${sky}${cloudShader}${grade}
 float fbm(vec2 p) {

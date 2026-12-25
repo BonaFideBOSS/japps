@@ -1,6 +1,6 @@
 # Handoff
 
-State of 25 December 2026, evening, revision the commit that brings Palm Jumeirah, KG Tower, the lake front and the first large malls. Read the owner's mission in short: every visible street of Dubai like the real one, seen
+State of 25 December 2026, night, revision the commit that brings the foot of the Burj Khalifa, Jumeirah Lakes Towers and the first streets of the southern Marina. Read the owner's mission in short: every visible street of Dubai like the real one, seen
 from a driver's seat in both directions; McDonald's at Cluster M in JLT is the minimum standard; no people, animals, vehicles or
 driving yet; the page must stay fast; report verified, provisional, unseen and missing places separately; do not stop at milestones.
 
@@ -8,14 +8,14 @@ driving yet; the page must stay fast; report verified, provisional, unseen and m
 
 | Area           | Scenes | Verified | Built, not reviewed | Open | No evidence yet | Open details |
 | -------------- | ------ | -------- | ------------------- | ---- | --------------- | ------------ |
-| jlt-metro      | 150    | 2        | 17                  | 131  | 0               | 429          |
-| marina         | 255    | 0        | 42                  | 213  | 0               | 699          |
-| jbr-bluewaters | 192    | 0        | 0                   | 192  | 0               | 876          |
-| burj-lake      | 142    | 0        | 2                   | 140  | 0               | 970          |
-| boulevard      | 125    | 0        | 0                   | 125  | 0               | 606          |
-| mall-evening   | 126    | 0        | 0                   | 126  | 0               | 587          |
-| old-dubai      | 128    | 0        | 2                   | 126  | 0               | 589          |
-| skyline        | 167    | 0        | 13                  | 154  | 0               | 529          |
+| jlt-metro      | 150    | 2        | 17                  | 131  | 0               | 422          |
+| marina         | 255    | 0        | 138                 | 117  | 0               | 281          |
+| jbr-bluewaters | 192    | 0        | 39                  | 153  | 0               | 587          |
+| burj-lake      | 142    | 0        | 33                  | 109  | 0               | 403          |
+| boulevard      | 125    | 0        | 0                   | 125  | 0               | 587          |
+| mall-evening   | 126    | 0        | 9                   | 117  | 0               | 535          |
+| old-dubai      | 128    | 0        | 4                   | 124  | 0               | 582          |
+| skyline        | 167    | 0        | 14                  | 153  | 0               | 527          |
 | districts      | 233    | 0        | 59                  | 174  | 0               | 391          |
 
 Real places missing or misplaced in the game: 253 in `ledger/gaps.csv`. The inventories of the owner (revision 8ae0d2c) count 111,223
@@ -23,17 +23,19 @@ names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: th
 
 ## Under way
 
-- Foot of the Burj Khalifa after twenty pictures of the owner: terraces with their seven black pools, plaza with the round opening, wings and entry drums, offices, sickle house, tennis courts, entry side. A measured plan with levels exists; nothing of it is in this revision.
-- Jumeirah Lakes Towers after 101 photographs of the owner of 25 December: deck edges, paving, winding stairs, promenade, plot and mosque at Cluster M; entrances of all clusters in the design of Clusters M, J, D and E; Almas Tower with its island; the plaza at the metro station DMCC, the street to Almas, the nine towers of Clusters C, D and E. Not in this revision.
-- Streets of the southern Marina after 219 new photographs from street level: pavements, shops with their exact words, walls, trees, houses of the first row. Not in this revision.
+- Foot of the Burj Khalifa after twenty pictures: terraces with their black pools, plaza with the round opening, wings, entry drums, offices, sickle house and entry side stand in this revision. Next: hotel side and town side from the ground, dusk, fewer triangles from far away (56,000 of the tower alone), the steel pavilion mirrors too much, trunks of the olive grove are too bright at night.
+- Jumeirah Lakes Towers after 101 photographs of December 2026: deck edges, paving, winding stairs, promenade, plot and mosque at Cluster M, entrances of 21 clusters in the common design, Almas Tower with its island and the plaza at the metro station DMCC stand in this revision. Next: fronts of Clusters C and E at street level, the court of Cluster C, the street to Almas, the remaining entrances.
+- Streets of the southern Marina at eye level: in this revision the houses at the junction Al Marsa Street and Al Sayorah Street, Nasaq Street with its roundabout and Al Seba Street between the mosque and The First Collection, with pavements, shops in their exact words, walls and lamps. Next: ground and signals of the junction, Horizon Tower, the remaining houses above Al Seba Street, trees; the ground of two street parts meets with a bend of 4 m.
 - Towers described as data (`towers/`, TOWERS.md): the kit works, the towers of Jumeirah Village come first, then Business Bay, Sheikh Zayed Road and the old city.
-- Palm Jumeirah: trunk road, tunnel mouth and the fronds at street level.
+- Palm Jumeirah: the fronds at street level, hotel gardens on the crescent, villas of XXII Carat and Grandeur. The trunk road with its median, lamps and underpass stands in this revision.
 - Petrol stations of all brands (about 220 mapped), McDonald's with drive-through, large Carrefour signs.
 - Large places without a model of their own, the most visible first: west (Outlet Village, Circle Mall, Me'aisem, Skylight Mall as a site) and east (Dragon Mart, Outlet Mall, Arabian Center).
 - What changed in Dubai since 2023: 178 dated findings (bridges, building sites, Blue Line, Dubai Islands, renamed and closed places). Clearances and names are in, the new structures are not built yet; a second reader has not checked the list.
 
 ## Next
 
+- Marina first, photograph by photograph: nothing generic may be left in a place of which photographs exist, houses behind the first row included; then the same for the five Marina packs.
+- Night after real photographs of different places (289 night viewpoints of the packs have solved cameras), then construction sites at work, seasons and weather, more sounds.
 - New foot and cycle bridges, boards of the renamed metro stations, sites of the Blue Line, Dubai Islands, the closed Floating Bridge.
 - Parks and halls (Global Village, IMG Worlds, Dubai Parks, World Trade Centre), hotels, hospitals, campuses.
 - Road equipment: Salik gates (22 points), speed cameras (496 mapped), message signs, mesh fences.
@@ -48,10 +50,10 @@ names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: th
 
 ## Known faults
 
-- Ramps that still stand in lanes: about 90 places, 1.3 km, among them the service ramps east of the Dubai Mall, Hessa Street at (-9566,10572) and a wall between two roads in one cutting at the Trade Centre (1331,-3488).
-- About 200 places where a raised road folds in height instead of turning gently (Hessa Street at (-9595,10500)); piers are missing under the flyover before Dubai Hills Mall, and some pier heads do not reach their deck.
-- An independent review of this revision found small things that follow: shop boards and posters at KG Tower, the water park at The Beach in plain brown, dark blocks beside the Ibn Battuta Gate, too dark glass on the towers of Festival City, unlit streets on the fronds of the Palm, a bare lit front of one shop at the Dubai Mall by night.
-- 186 km of main roads are drawn as sand because the map data call them under construction or unpaved (E911, Al Fay Road).
+- Ramps that still stand in lanes: 54 places, about 950 m, among them the service ramps east of the Dubai Mall. In 220 places (930 m, mostly service roads) the room under a crossing is too small.
+- Raised roads: 2.3 km are still steeper than 13 %, mostly ramps of car parks; the ramp of Hessa Street ends with 19 %. 162 free spans are longer than 45 m, most of them decks of car parks. Barriers cross a lane at some joints of decks, for example (-9800,10192). Where a ramp joins Al Seyahi Street (-13327,12307) the road has a step of 0.8 m.
+- Still open from an independent review: the inflatable water park at The Beach is missing, picture boards at Dubai Hills Mall, shops on the ground floor of the Dubai Mall and light lines on Burj Lake by night, the sea under a golden sky, arched windows of the JBR podium.
+- About 170 km of main roads are drawn as sand because the map data call them under construction or unpaved (E911, Al Fay Road).
 - Opposite carriageways of Sheikh Mohammed bin Zayed Road lie up to 2.7 m inside each other near (-2610,15667).
 - Shop names along the Marina walk come from walks filmed after July 2024 and were not checked against December 2026.
 - Fronts of some buildings of the Palm (Six Senses, Serenia Living, Orla, SLS) follow descriptions, not pictures; plots of the fronds have their kind of house by rule.

@@ -25,7 +25,7 @@ import {
   PANES,
   twins,
 } from "./palm-homes-old";
-import { palmSigns } from "./palm-homes-road";
+import { palmSigns, palmTrunk } from "./palm-homes-road";
 import { palmGardens } from "./palm-homes-rows";
 import { MOSQUE_AT, palmMosque } from "./palm-mosque";
 
@@ -273,7 +273,7 @@ function stretch({ rows, at: [x0, z0] }: Part, close: boolean) {
 
 /**
  * Name, place and builder of every stretch of a frond, of its close-up parts, of the
- * garden homes at the foot of the fronds and of the mosque beside the trunk road.
+ * garden homes at the foot of the fronds, of the trunk road and the mosque beside it.
  */
 export const palmHomes = [
   ...[false, true].flatMap((close) =>
@@ -285,5 +285,6 @@ export const palmHomes = [
   ),
   ...palmGardens,
   ...palmSigns,
+  ...palmTrunk,
   { name: "Abdulrahman Siddik Mosque", at: MOSQUE_AT, build: palmMosque },
 ];

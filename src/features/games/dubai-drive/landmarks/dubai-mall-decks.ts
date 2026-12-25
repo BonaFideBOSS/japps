@@ -2,6 +2,7 @@
 // round a glass bow and through a hollow. The lower two run on below a glass box
 // in a white frame, which stands over shops with a high ceiling.
 
+import { chance } from "./big-east-kit";
 import {
   fabric,
   facade,
@@ -301,9 +302,14 @@ function box(m: Street) {
   });
   curtain(m, f(out - 1, a, b), g0, g1, grid, g0);
   curtain(m, f(out - 0.94, a, b), mid - 0.3, mid + 0.3, RIM);
-  shine(m, sheet(w, [a, b], out - 0.9, [mid + 0.4, g1]), "#ffd257", 0.3);
-  shine(m, sheet(w, [a, b], out - 0.9, [g0, mid - 0.4]), "#e8f0ff", 0.16);
-  tick(m, w, (a + b) / 2 - 1, (g0 + mid) / 2 + 0.9, out - 0.6);
+  const sign = (a + b) / 2 - 1;
+  rooms(m, w, [a, b], out - 0.96, [mid + 0.4, g1], "#ffd98a", 0.26);
+  // The glass round the tick stays dark, so that it stands out.
+  rooms(m, w, [a, b], out - 0.96, [g0, mid - 0.4], "#e8f0ff", 0.13, [
+    sign - 6,
+    sign + 6,
+  ]);
+  tick(m, w, sign, (g0 + mid) / 2 + 0.9, out - 0.6);
   // Wall of ochre below it, behind the two decks.
   curtain(m, f(0.25, BOX0, BOX1), FIRST + STEP, y0, OCHRE);
   // Bright slot where the decks end against the dark wall.
@@ -327,6 +333,34 @@ function box(m: Street) {
     }
   }
 }
+/** Lit panes behind the glass, each of its own brightness and some of them dark. */
+function rooms(
+  m: Model,
+  w: Way,
+  [u0, u1]: Point,
+  d: number,
+  [y0, y1]: Point,
+  hex: string,
+  glow: number,
+  dim?: Point,
+) {
+  const [wide, high] = [3.3, 3.1];
+  const [n, rows] = [(u1 - u0) / wide, (y1 - y0) / high].map(Math.round);
+  const [du, dy] = [(u1 - u0) / n, (y1 - y0) / rows];
+  for (let k = 0; k < n; k++)
+    for (let r = 0; r < rows; r++) {
+      const u = u0 + k * du;
+      const luck = chance(k * 3.7 + y0, r * 9.1);
+      if (luck < 0.14) continue;
+      const near = dim && u + du > dim[0] && u < dim[1];
+      const field = sheet(w, [u + 0.12, u + du - 0.12], d, [
+        y0 + r * dy + 0.14,
+        y0 + (r + 1) * dy - 0.3,
+      ]);
+      shine(m, field, hex, glow * (0.35 + 0.65 * luck) * (near ? 0.25 : 1));
+    }
+}
+
 /** Upright field that follows the line from u0 to u1. */
 function sheet(w: Way, [u0, u1]: Point, d: number, [y0, y1]: Point) {
   const path = w.beside(d, u0, u1, 1.7);

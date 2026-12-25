@@ -2,6 +2,21 @@
 // and around them. Their looks are in landmarks/jlt-decks.ts.
 import { deckData } from "./deck-data";
 
+/**
+ * The car park of Cluster M beside the empty plot, after photographs of December
+ * 2026: one row along the walk by the water, the first of it for wheelchairs, and
+ * a few spaces along the plot. The map has it ten metres off.
+ */
+function rearOfM(mapped: readonly number[]) {
+  const kept: number[] = [];
+  for (let i = 0; i < mapped.length; i += 3)
+    if (mapped[i] < 0 || (mapped[i] > 29 && mapped[i + 1] > -30))
+      kept.push(...mapped.slice(i, i + 3));
+  for (let i = 0; i < 10; i++) kept.push(17.75 + i * 2.5, -47.6, 180);
+  for (let i = 0; i < 4; i++) kept.push(12.8, -38.6 + i * 2.5, 270);
+  return kept;
+}
+
 /** Height of the decks above the street, metres. */
 export const DECK = 4.5;
 /** The ramp ends this far from the middle of the roundabout. */
@@ -82,7 +97,9 @@ export interface Deck {
   rear: readonly number[];
   towers: readonly { name: string; box: Box }[];
 }
-export const decks: readonly Deck[] = deckData;
+export const decks: readonly Deck[] = deckData.map((deck: Deck) =>
+  deck.name === "M" ? { ...deck, rear: rearOfM(deck.rear) } : deck,
+);
 
 /** Distance from the middle of the roundabout to the top of the ramp. */
 export const rampAt = (deck: Deck) => deck.ramp ?? RAMP;

@@ -51,7 +51,8 @@ export class LabelLayer {
     ctx.textBaseline = "middle";
     for (const label of this.chosen) {
       const p = this.point.set(label.x, label.y, label.z).project(camera);
-      if (p.z > 1 || Math.abs(p.x) > 1 || Math.abs(p.y) > 1) continue;
+      const behind = camera.reversedDepth ? p.z < 0 : p.z > 1;
+      if (behind || Math.abs(p.x) > 1 || Math.abs(p.y) > 1) continue;
       const x = ((p.x + 1) / 2) * this.width;
       const y = ((1 - p.y) / 2) * this.height;
       const big = label.kind !== "place";

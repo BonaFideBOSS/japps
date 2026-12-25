@@ -690,19 +690,6 @@ export function rahimMosque() {
       CARVED,
       14,
     );
-    // Fence with stone piers towards the street.
-    m.fine = true;
-    for (let i = 0; i < 7; i++) {
-      const u = -18 + i * 6;
-      m.box([u, 0, 19], [0.7, G + 2, 0.7], LIME);
-      m.box([u, G + 2, 19], [0.9, 0.16, 0.9], TRIM);
-      if (i < 6) {
-        m.box([u + 3, 0, 19], [5.3, G + 0.7, 0.3], LIME);
-        for (let k = 0; k < 20; k++)
-          m.box([u + 0.5 + k * 0.265, G + 0.7, 19], [0.03, 1.1, 0.03], DARK);
-        m.box([u + 3, G + 1.6, 19], [5.3, 0.05, 0.05], DARK);
-      }
-    }
   });
   return dress(m.build());
 }

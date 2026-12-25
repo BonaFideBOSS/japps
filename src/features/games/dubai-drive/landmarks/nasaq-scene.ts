@@ -1,0 +1,261 @@
+// What stands along Nasaq Street and Al Seba Street, and the hoarding before Al
+// Rahim Mosque: places read off photographs from the street, December 2026.
+import { metal, paint, stone, type Vec } from "./coat";
+import type { Point } from "./kit";
+import { park, pearl } from "./nasaq-ground";
+import {
+  along,
+  count,
+  long,
+  near,
+  off,
+  rod,
+  type Street,
+  walk,
+} from "./nasaq-kit";
+import {
+  armLamp,
+  bringBox,
+  coneLamp,
+  cornerPlates,
+  flexPost,
+  lightBox,
+  noEntry,
+  parkPlate,
+  slatBin,
+  sunMast,
+  wayToMotorway,
+  worksSign,
+} from "./nasaq-things";
+import { shade } from "./street-kit";
+import { block, faces, frontOf } from "./street-shapes";
+import { letters, picture, trafficSign } from "./street-signs";
+
+/** Turns a heading of the compass into a turn of the kit: 0 looks north. */
+const facing = (heading: number) => Math.PI - (heading * Math.PI) / 180;
+
+/** Printed cloth on a scaffold of tubes, with feet of concrete behind it. */
+export function siteCloth(
+  m: Street,
+  path: Point[],
+  to: (p: Point) => Point,
+  first = 0,
+) {
+  const high = 3.35;
+  const green = paint("#20483a", 0.03);
+  const dark = paint("#2f4954", 0.05);
+  // Fields of the print, from its eastern end: metres, picture or words.
+  let k = first;
+  for (let i = 1; i < path.length; i++) {
+    const [a, b] = [path[i - 1], path[i]];
+    const l = long(a, b);
+    const n = Math.max(Math.round(l / 7.6), 1);
+    for (const j of count(0, n - 1)) {
+      const w = l / n;
+      const p = off(a, b, (j + 0.5) * w);
+      const [x, z] = to(p);
+      m.at(x, walk(p), z, along(a, b), () => {
+        const foot = 0.62;
+        faces(m, frontOf(w, 0.02, foot, -0.12), green);
+        faces(m, frontOf(w, foot, high - foot, 0), dark);
+        faces(
+          m,
+          frontOf(w, foot, high - foot, -0.03).map(
+            ([u, v, q]): Vec => [-u, v, q],
+          ),
+          paint("#c9cac5"),
+        );
+        const kind = k++ % 4;
+        if (kind === 1 || kind === 2)
+          picture(m, [0, (high + foot) / 2, 0.012], 0, {
+            w: w - 0.02,
+            h: high - foot - 0.02,
+            seed: kind === 1 ? 2.35 : 7.4,
+            colors:
+              kind === 1 ? ["#262a58", "#f0a85c"] : ["#2b2f3a", "#d99a66"],
+            glow: 0.05,
+          });
+        else {
+          letters(
+            m,
+            "7 كلم من الممرات العامة وسط المناظر الطبيعية",
+            [0.3, 2.42, 0.012],
+            0,
+            { high: 0.27, wide: 6.6, color: "#e9e8e2" },
+          );
+          letters(m, "7KM OF LANDSCAPED PUBLIC WALKWAYS", [0, 1.72, 0.012], 0, {
+            high: 0.26,
+            wide: 6.9,
+            color: "#e9e8e2",
+            font: "light",
+          });
+        }
+        near(m, () => {
+          for (const e of [-w / 2 + 0.05, 0, w / 2 - 0.05]) {
+            rod(
+              m,
+              [e, 0, -0.08, e, high + 0.04, -0.08],
+              0.024,
+              metal("#8f9391"),
+              5,
+            );
+            rod(
+              m,
+              [e, high * 0.8, -0.08, e, 0.1, -1.3],
+              0.022,
+              metal("#8f9391"),
+              4,
+            );
+            block(m, [e, 0, -1.3], [0.6, 0.35, 0.6], stone("#aaa69c"));
+          }
+        });
+        shade(m, [0, 0, 0], w, 0.3, 0, { dark: 0.4, rim: 0.3 });
+      });
+    }
+  }
+}
+
+/** Long side along the street and the end that runs back from its corner. */
+const CLOTH: Point[] = [
+  [-687.4, 1006.6],
+  [-653.3, 977.3],
+];
+const CLOTH_END: Point[] = [
+  [-653.3, 977.3],
+  [-676, 956.8],
+];
+
+export function streetThings(m: Street, to: (p: Point) => Point) {
+  const at = (p: Point, up = 0): Vec => {
+    const [x, z] = to(p);
+    return [x, walk(p) + up, z];
+  };
+  // Lamps: a heavy post at the corner, slim ones with glass cones along the bays.
+  armLamp(m, at(pearl(-2.2, 22.9)), facing(150));
+  armLamp(m, at([-612.4, 862.8]), facing(222));
+  armLamp(m, at([-637.6, 928.4]), facing(42));
+  for (const p of [
+    pearl(16.6, 12.3),
+    pearl(-24, 9.6),
+    pearl(40.5, 5.6),
+    [-611, 926.2],
+    [-626, 961.8],
+    [-652.4, 981.4],
+    [-677.6, 1002.4],
+    [-716, 1028.6],
+    [-745, 1043],
+    [-783.5, 1053.9],
+    park(-2, 9.2),
+    park(30, 9.4),
+    [-697, 1038.6],
+    [-738, 1056.6],
+    [-776, 1072.4],
+  ] as Point[])
+    coneLamp(m, at(p));
+  // Plates of the paid parking, names of the streets, the way to the motorway.
+  for (const [p, h] of [
+    [pearl(3.4, 9.8), 311],
+    [pearl(-13.5, 9.8), 311],
+    [park(2.8, 9.5), 316],
+    [park(27, 9.4), 316],
+    [[-707, 1040], 330],
+    [[-748, 1060], 335],
+    [[-672, 1000.8], 136],
+    [[-722, 1031.8], 155],
+  ] as [Point, number][])
+    parkPlate(m, at(p), facing(h), "392AP");
+  cornerPlates(m, at(pearl(7.4, 9.7)), facing(311), [
+    ["شارع الصبا", "Al Seba St"],
+    ["شارع نسق", "Nasaq St"],
+  ]);
+  cornerPlates(m, at([-647.2, 843.2]), facing(120), [["شارع نسق", "Nasaq St"]]);
+  cornerPlates(m, at(pearl(39.6, 5.4)), facing(250), [
+    ["شارع الصبا", "Al Seba St"],
+    ["شارع المطلاعي", "Al Mattla'ee St"],
+  ]);
+  wayToMotorway(m, at([-630.6, 929.6]), facing(312));
+  // Light boxes and boxes for bottles.
+  lightBox(m, at(pearl(21.6, 9.2)), facing(262), {
+    seed: 7.2,
+    colors: ["#8a8f94", "#d8d2c6"],
+    words: [{ words: "botim", high: 0.16, color: "#4b545c" }],
+  });
+  lightBox(m, at([-587.6, 911.8]), facing(140), {
+    seed: 3.4,
+    colors: ["#6b3a26", "#d9a066"],
+  });
+  lightBox(m, at([-627.4, 953.2]), facing(235), {
+    seed: 1.3,
+    colors: ["#6a4aa8", "#f2a9b9"],
+    words: [
+      { words: "du", high: 0.3, font: "round", color: "#ffffff" },
+      { words: "5G+ اللاسلكية Home", high: 0.11, color: "#ffffff" },
+      { words: "الجديدة", high: 0.12, color: "#ffffff" },
+    ],
+  });
+  bringBox(m, at(park(-22.6, 5.6)), facing(316));
+  bringBox(m, at([-741.6, 1040.4]), facing(155), "#8d8878", -1);
+  bringBox(m, at([-781, 1050.6]), facing(160), "#8d8878", -1);
+  slatBin(m, at(park(-33.6, 7.4)), "#d8d6cc");
+  slatBin(m, at([-592.4, 917.4]), "#5d605e");
+  slatBin(m, at([-666.6, 997.2]), "#8d9190");
+  slatBin(m, at([-640.6, 926.2]), "#8d9190");
+  // Works on the plot beside the mosque: triangle on a lamp, plate, mast.
+  worksSign(m, at([-652.4, 981.4]), facing(46), 2.25);
+  noEntry(m, at([-660.4, 968.6]), facing(48));
+  sunMast(m, at([-679.4, 1001.6]), facing(136));
+  siteCloth(m, CLOTH, to, 1);
+  siteCloth(m, CLOTH_END, to);
+  // Traffic signs at the roundabout and at the mouths.
+  trafficSign(m, "yield", at([-583.8, 911.2]), facing(40), { high: 3 });
+  for (const [p, h] of [
+    [[-596.2, 932], 45],
+    [[-619.4, 962.2], 230],
+    [[-589.6, 963], 130],
+    [[-618.6, 935], 312],
+  ] as [Point, number][])
+    trafficSign(m, "keep-right", at(p), facing(h), { high: 1.9, size: 0.6 });
+  for (const p of [
+    [-606.6, 938.8],
+    [-614.8, 950.6],
+    [-600.4, 957.6],
+  ] as Point[])
+    chevrons(m, at(p), Math.atan2(p[0] + 605.1, p[1] - 948.9));
+  for (const [p, h] of [
+    [[-630, 960], 40],
+    [[-579.6, 970], 312],
+  ] as [Point, number][])
+    trafficSign(m, "yield", at(p), facing(h), { high: 3.1 });
+  for (const p of [
+    [-585.2, 918.6],
+    [-587.6, 921],
+    [-590.2, 923.2],
+  ] as Point[])
+    flexPost(m, at(p, -0.13));
+}
+
+/** Two boards with red arrows round the hub. */
+function chevrons(m: Street, at: Vec, turn: number) {
+  m.at(...at, turn, () => {
+    for (const x of [-0.55, 0.55])
+      rod(m, [x, 0, 0, x, 1.1, 0], 0.03, metal("#a3a7a8"), 6);
+    m.box([0, 0.72, 0.03], [1.65, 0.55, 0.02], paint("#f1efe9", 0.25));
+    const red = paint("#c4281f", 0.25);
+    for (const x of [-0.5, 0, 0.5])
+      faces(
+        m,
+        [
+          [x - 0.18, 0.74, 0.045],
+          [x, 0.74, 0.045],
+          [x + 0.18, 0.995, 0.045],
+          [x, 0.995, 0.045],
+          [x, 0.995, 0.045],
+          [x + 0.18, 0.995, 0.045],
+          [x, 1.25, 0.045],
+          [x - 0.18, 1.25, 0.045],
+        ],
+        red,
+      );
+    shade(m, [0, 0, 0], 1.3, 0.1);
+  });
+}

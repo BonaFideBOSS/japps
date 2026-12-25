@@ -5,7 +5,6 @@ import { DECK, decks } from "../decks";
 import { addressDowntown, TOWER_AT } from "./address-downtown";
 import { alWaslDome } from "./al-wasl";
 import { arena } from "./arena";
-import { burjKhalifaTrim } from "./burj-khalifa";
 import { marriottMarquis, theOpus } from "./business-bay";
 import { cityWalkCanopy } from "./city-walk";
 import { coastLandmarks } from "./coast";
@@ -60,7 +59,6 @@ export function buildLandmarks(
     [later(() => museumOfTheFuture(own)), 748, -2433],
     [later(() => alWaslDome()), -12486, 26170],
     [later(() => dubaiFrame(own)), 2618.4, -4243.7],
-    [later(() => burjKhalifaTrim(own)), -22.5, -7.9],
     [later(() => dubaiMallFront(own)), ...MALL_AT],
     [later(() => dubaiFountain()), 178, 180],
     [later(() => soukBridge()), ...BRIDGE_AT],

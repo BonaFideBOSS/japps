@@ -132,13 +132,16 @@ export function roads(
   const streets: number[] = [];
   fills(arrays, ground, surface);
   barriers(arrays, ground, rails, trim);
-  piers(arrays, ground, solid);
   gantries(arrays, ground, rails, trim);
-  if (!arrays.r_n) return { surface, solid, lid, streets, girders };
+  if (!arrays.r_n) {
+    piers(arrays, ground, solid);
+    return { surface, solid, lid, streets, girders };
+  }
   const { r_n, r_z, r_f, r_a, r_name, r_xr } = arrays;
   const streetNames = meta.streets as string[];
   const xy = decodeLines(arrays.r_xy, r_n, 0.1);
-  const beds = sunken(arrays, xy);
+  const beds = cuttings(arrays, xy);
+  piers(arrays, ground, solid, xy);
   let at = 0;
   for (let k = 0; k < r_n.length; k++) {
     const kind = r_a[k * 6];
@@ -410,6 +413,11 @@ export function flatten(
   }
 }
 
+/** Depth of the girder in the middle of a deck `up` metres above the ground. Low bridges are slim, so that a lorry still fits below. */
+const bellyOf = (up: number) => Math.min(1.5, Math.max(0.6, up - 4.3));
+/** Depth at its rim, `RIM` metres beyond the asphalt. */
+const [EDGE, RIM] = [0.5, 0.42];
+
 /** Box girders under bridges and faced retaining walls under ramps. */
 function deck(
   line: number[][],
@@ -423,11 +431,9 @@ function deck(
   own = false,
 ) {
   const foot = kind >= 10;
-  const over = foot ? 0.1 : 0.42;
-  const depth = foot ? 0.35 : 0.5;
-  /** Low bridges are slim, so that a lorry still fits below. */
-  const belly = (i: number) =>
-    foot ? 0.5 : Math.min(1.5, Math.max(0.6, line[i][1] - 4.3));
+  const over = foot ? 0.1 : RIM;
+  const depth = foot ? 0.35 : EDGE;
+  const belly = (i: number) => (foot ? 0.5 : bellyOf(line[i][1]));
   const raised = (i: number) => line[i][1] > 0.02;
   const bridge = (i: number) =>
     (line[i - 1][3] & 1 && line[i][3] & 1) ||
@@ -616,39 +622,93 @@ function trench(
   }
 }
 
-/** Stretches of all roads of a tile that lie below the ground: both ends, half width and road. */
-function sunken({ r_n, r_a, r_z, r_xr }: Packed["arrays"], xy: Float32Array) {
-  const out: number[][] = [];
+type At = Record<
+  "y" | "off" | "half" | "road" | "mx" | "mz" | "t" | "ay" | "by",
+  number
+>;
+
+/** Stretches of roads in squares of 32 m, to find those at a place. */
+class Stretches {
+  private cells = new Map<number, number[][]>();
+  /** Both ends, half width at both and the road; `known` adds it only beside what is there already. */
+  add(s: number[], known = false) {
+    const [ax, , az, bx, , bz, wa, wb] = s;
+    const n = Math.ceil(Math.hypot(bx - ax, bz - az) / 24) || 1;
+    const r = Math.max(wa, wb) + 1;
+    const keys = new Set<number>();
+    for (let i = 0; i <= n; i++)
+      for (const u of [-r, 0, r])
+        for (const v of [-r, 0, r])
+          keys.add(
+            this.key(
+              ax + ((bx - ax) * i) / n + u,
+              az + ((bz - az) * i) / n + v,
+            ),
+          );
+    for (const key of keys) {
+      const cell = this.cells.get(key);
+      if (cell) cell.push(s);
+      else if (!known) this.cells.set(key, [s]);
+    }
+  }
+  private key = (x: number, z: number) =>
+    Math.floor(x / 32) * 4096 + Math.floor(z / 32);
+  get empty() {
+    return !this.cells.size;
+  }
+  /** All roads at a place, or `beside` it: how high, the nearest point of their middle, half their width, and the heights before and after. */
+  at(x: number, z: number, beside = 0) {
+    const out: At[] = [];
+    for (const s of this.cells.get(this.key(x, z)) ?? []) {
+      const [ax, ay, az, bx, by, bz, wa, wb, road] = s;
+      const [dx, dz] = [bx - ax, bz - az];
+      const t = ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1);
+      if (t < 0 || t > 1) continue;
+      const half = wa + (wb - wa) * t;
+      const [mx, mz] = [ax + dx * t, az + dz * t];
+      const off = Math.hypot(x - mx, z - mz);
+      if (off <= half + beside)
+        out.push({ y: ay + (by - ay) * t, off, half, road, mx, mz, t, ay, by });
+    }
+    return out;
+  }
+}
+
+/** All stretches of the roads of a tile, as `Stretches` takes them. */
+function* stretches(
+  { r_n, r_a, r_z, r_xr }: Packed["arrays"],
+  xy: Float32Array,
+) {
   let at = 0;
   for (let k = 0; k < r_n.length; at += r_n[k++]) {
     if (r_a[k * 6] > 8) continue;
-    const half = Math.min(r_a[k * 6 + 2], r_a[k * 6 + 3]) / 16;
-    for (let i = at + 1; i < at + r_n[k]; i++) {
-      const [y0, y1] = [i - 1, i].map(
-        (j) => r_z[j] / 10 + r_xr[j * 3 + 2] / 100,
-      );
-      if (Math.min(y0, y1) < -0.02)
-        out.push([
-          ...[xy[i * 2 - 2], y0, xy[i * 2 - 1]],
-          ...[xy[i * 2], y1, xy[i * 2 + 1], half, k],
-        ]);
-    }
+    const point = (i: number) => [
+      xy[i * 2] + r_xr[i * 3] / 100,
+      r_z[i] / 10 + r_xr[i * 3 + 2] / 100,
+      xy[i * 2 + 1] + r_xr[i * 3 + 1] / 100,
+    ];
+    const ends = [r_a[k * 6 + 2] / 16, r_a[k * 6 + 3] / 16];
+    for (let i = at + 1; i < at + r_n[k]; i++)
+      yield [...point(i - 1), ...point(i), ...ends, k];
   }
+}
+
+/** What lies in and beside the cuttings of a tile: a road that begins to sink further on is still level there. */
+function cuttings(arrays: Packed["arrays"], xy: Float32Array) {
+  const out = new Stretches();
+  for (const s of stretches(arrays, xy))
+    if (Math.min(s[1], s[4]) < -0.02) out.add(s);
+  if (!out.empty)
+    for (const s of stretches(arrays, xy))
+      if (Math.min(s[1], s[4]) >= -0.02 && Math.max(s[1], s[4]) < 0.3)
+        out.add(s, true);
   return out;
 }
 
-/** How deep the asphalt of another sunken road lies at a place, null where there is none. */
-function bedAt(beds: number[][], own: number, x: number, z: number) {
-  let best: number | null = null;
-  for (const [ax, ay, az, bx, by, bz, half, k] of beds) {
-    if (k === own) continue;
-    const [dx, dz] = [bx - ax, bz - az];
-    const t = ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1);
-    if (t < 0 || t > 1) continue;
-    if (Math.hypot(x - ax - dx * t, z - az - dz * t) > half) continue;
-    best = Math.max(best ?? -99, ay + (by - ay) * t);
-  }
-  return best;
+/** How deep the lowest asphalt of another road lies at a place, null where there is none. */
+function bedAt(beds: Stretches, own: number, x: number, z: number) {
+  const found = beds.at(x, z).filter(({ road }) => road !== own);
+  return found.length ? Math.min(...found.map(({ y }) => y)) : null;
 }
 
 /** The end of a cover: an edge beam from wall to wall and a parapet for the road above. `way` leads in under the cover. */
@@ -882,17 +942,71 @@ function posts(
   }
 }
 
+/** Underside of the deck that passes about `up` metres over the ground at a place, as deck() draws it. */
+function soffit(
+  decks: Stretches,
+  ground: Ground,
+  x: number,
+  z: number,
+  up: number,
+) {
+  let best: At | undefined;
+  for (const d of decks.at(x, z, RIM))
+    if (Math.abs(d.y - up) < Math.abs((best?.y ?? up + 1.2) - up)) best = d;
+  if (!best) return null;
+  const { y, off, half, mx, mz, t, ay, by } = best;
+  const ends = bellyOf(ay) + (bellyOf(by) - bellyOf(ay)) * t;
+  const belly = Math.min(bellyOf(y), ends);
+  const out = Math.max(off - half / 2, 0) / (half / 2 + RIM);
+  return ground(mx, mz) + ROAD + y - belly + (belly - EDGE) * out;
+}
+
 /** Columns of flyovers, footbridges and the metro, flared under the deck. */
-function piers(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
+export function piers(
+  arrays: Packed["arrays"],
+  ground: Ground,
+  solid: Solid,
+  xy?: Float32Array,
+) {
   const { v } = arrays;
   if (!v) return;
+  const decks = new Stretches();
+  if (xy)
+    for (const s of stretches(arrays, xy))
+      if (Math.max(s[1], s[4]) > 1.5) decks.add(s);
   for (let k = 0; k < v.length; k += 6) {
     const [x, z] = [v[k] * 0.04, v[k + 1] * 0.04];
     const g = ground(x, z);
     const kind = v[k + 5];
+    const up = v[k + 2] / 100;
     const top =
-      v[k + 2] / 100 + ROAD - (kind === 1 ? 0.5 : kind === 2 ? 1.24 : 1.49);
-    solid.place(x, g, z, v[k + 3] / 5000);
+      up + ROAD - (kind === 1 ? 0.5 : kind === 2 ? 1.24 : bellyOf(up) - 0.01);
+    const turn = v[k + 3] / 5000;
+    solid.place(x, g, z, turn);
+    if (kind > 2) {
+      // Where no column fits below the deck: one on each side, or only on the farther one, and a beam through its girder.
+      const high = Math.max(bellyOf(up) - 0.35, 0.7);
+      const low = up + ROAD - 0.35 - high;
+      const sides = [(v[k + 4] & 4095) / 100, -(v[k + 4] >> 12) / 100];
+      const [left, right] = sides;
+      const long = left - right + 1.7;
+      solid.box(long, high, 1.7, (left + right) / 2, low, 0, concrete);
+      for (const side of sides) {
+        if (kind === 4 && Math.abs(side) < Math.max(left, -right)) continue;
+        const [lx, lz] = [x + side * Math.cos(turn), z - side * Math.sin(turn)];
+        const foot = ground(lx, lz);
+        solid.place(lx, foot, lz, turn);
+        solid.turned(
+          [
+            [0.8, -0.5],
+            [0.8, g + low + 0.1 - foot],
+          ],
+          10,
+          concrete,
+        );
+      }
+      continue;
+    }
     const half = v[k + 4] / 100;
     if (kind === 1) {
       solid.turned(
@@ -940,6 +1054,16 @@ function piers(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
     const levels = [0, 0.45, 0.8, 1].map(
       (t) => [grow * t ** 2.1, start + (top - start) * t] as const,
     );
+    // The rim runs a hand's breadth or two up into the girder, whose underside climbs to its edges.
+    const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+    const rim = Array.from({ length: sides + 1 }, (_, i) => {
+      const a = ((i + 0.5) / sides) * Math.PI * 2;
+      const px = Math.cos(a) * r + Math.sign(Math.cos(a)) * grow;
+      const pz = Math.sin(a) * r;
+      const [wx, wz] = [x + px * cos + pz * sin, z - px * sin + pz * cos];
+      const under = xy ? soffit(decks, ground, wx, wz, up) : null;
+      return under === null ? top : Math.max(under - g + 0.3, start + 0.4);
+    });
     for (let l = 1; l < levels.length; l++) {
       const [e0, y0] = levels[l - 1];
       const [e1, y1] = levels[l];
@@ -954,7 +1078,7 @@ function piers(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
         const n = [ca / m, (-slope * Math.abs(ca)) / m, sa / m] as const;
         for (const [e, y] of [
           [e0, y0],
-          [e1, y1],
+          [e1, l === levels.length - 1 ? rim[i] : y1],
         ])
           solid.vertex(
             [ca * r + way * e, y, sa * r],

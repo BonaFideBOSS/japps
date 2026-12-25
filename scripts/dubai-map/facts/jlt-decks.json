@@ -60,6 +60,18 @@
       "name": "Roof on the deck of Cluster I",
       "remove": true,
       "source": "on the raised deck of Cluster I: found by a machine in pictures from above, without name, height or tenant; it covers a row of parking bays that lies open on dated aerial pictures of 2021 to 2025"
+    },
+    {
+      "id": "d7694027",
+      "name": "Pavilion at DMCC station",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/jlt-station.ts"
+    },
+    {
+      "id": "56daced0",
+      "name": "Mosque between Clusters A and N",
+      "remove": true,
+      "source": "drawn by hand after photographs of December 2026, landmarks/jlt-m-mosque.ts"
     }
   ]
 }

@@ -27,6 +27,8 @@ const STOREY = 3.23;
 const SILL = 13.5;
 const TOP = 72.8;
 const BACK = -28;
+/** The rows of windows stand five metres before the walls beside them. */
+const EAST = BACK - 5;
 const STONE = slabs("#aeaaa5", 0, 0.05, STOREY);
 const BLADE = paint("#9d9893", 0.06);
 const EDGE = paint("#b9b5af", 0.06);
@@ -105,6 +107,8 @@ function ends(m: Street) {
   s.wall([30.3, -5], [37, -5], 0, 69, []).wall([37, -5], [37, BACK], 0, 69, []);
   s.wall([37, BACK], [30.3, BACK], 0, 69, []);
   s.wall([0, BACK], [-8.1, BACK], 0, TOP, []);
+  s.wall([0, EAST], [0, BACK], SILL, TOP, []);
+  s.wall([30.3, BACK], [30.3, EAST], SILL, TOP, []);
   s.into(m, STONE);
   const glass = new Skin();
   const [a, b] = north;
@@ -140,18 +144,19 @@ function ends(m: Street) {
     true,
     TOP,
   );
-  roof.slab(
-    [
-      [0, 0],
-      [30.3, 0],
-      [30.3, -5.02],
-      [0, -5.02],
-    ],
-    TOP - 0.02,
-    TOP - 0.01,
-    true,
-    TOP + 0.02,
-  );
+  for (const z of [0, BACK + 0.02])
+    roof.slab(
+      [
+        [0, z],
+        [30.3, z],
+        [30.3, z - 5.02],
+        [0, z - 5.02],
+      ],
+      TOP - 0.02,
+      TOP - 0.01,
+      true,
+      TOP + 0.02,
+    );
   roof.slab(
     [
       [30.3, -5],
@@ -223,16 +228,47 @@ function name(m: Street) {
   for (const x of [3.6, 8.8, 13.9, 19.5, 25.5])
     m.box([x, 67.4, 0.5], [0.08, 0.08, 1], DARK);
   m.fine = false;
-  const east = { color: "#f6f5f0", light: "front" as const, weight: 600 };
-  letters(m, "ROVE", [15, 68.8, BACK - 0.95], Math.PI, {
-    ...east,
-    high: 3.4,
-    deep: 0.25,
+  // Towards the street the four letters stand on every other pair of blades.
+  m.at(30.3, 0, EAST, Math.PI, () => {
+    for (const [i, c] of [..."ROVE"].entries())
+      letters(m, c, [0.6 + (1 + i * 2) * 3.56, 69.8, 0.35], 0, {
+        high: 4.6,
+        font: "slab",
+        weight: 400,
+        color: "#5b5655",
+        side: "#47433f",
+        deep: 0.35,
+      });
   });
-  letters(m, "ROVE", [37.1, 66.6, -14], Math.PI / 2, {
-    ...east,
-    high: 1.5,
-    deep: 0.15,
+}
+
+/** Signs on the plain wall towards the street. */
+function signs(m: Street) {
+  // Seen from the street the wall runs from the blades to the narrow end.
+  m.at(0, 0, BACK, Math.PI, () => {
+    const z = 0.03;
+    shape(m, "disc", [4.3, 11.5, z], 0, { size: 2.5, color: "#f2f1ec" });
+    const black = { color: "#1b1c1d", layer: 1 };
+    letters(m, "The", [4.4, 11.95, z], 0, {
+      ...black,
+      high: 0.28,
+      font: "script",
+    });
+    letters(m, "Daily", [4.3, 11.35, z], 0, {
+      ...black,
+      high: 0.62,
+      wide: 1.95,
+      font: "script",
+    });
+    const white = { color: "#eceae4", light: "front" as const };
+    letters(m, "Choithrams", [4.6, 7.35, z], 0, {
+      ...white,
+      high: 0.36,
+      wide: 2.7,
+      deep: 0.05,
+    });
+    m.box([4.6, 7.02, z], [2.7, 0.04, 0.04], paint("#eceae4", 0.3));
+    letters(m, "شويترامس", [5.3, 6.8, z], 0, { ...white, high: 0.17 });
   });
 }
 
@@ -525,11 +561,12 @@ function border(m: Street) {
 export function kgRove() {
   const m = new Street(120, 260);
   field(m, 0);
-  m.at(30.3, 0, BACK, Math.PI, () => field(m, 200));
+  m.at(30.3, 0, EAST, Math.PI, () => field(m, 200));
   ends(m);
   name(m);
+  signs(m);
   base(m, 8, 34);
-  m.at(30.3, 0, BACK, Math.PI, () => base(m, 8, 33.4));
+  m.at(30.3, 0, EAST, Math.PI, () => base(m, 8, 33.4));
   entrance(m);
   garden(m);
   border(m);

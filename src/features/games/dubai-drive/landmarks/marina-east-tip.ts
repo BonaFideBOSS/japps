@@ -1,6 +1,6 @@
-// The southern tip of Dubai Marina: Marina First, Panoramic, Al Husn, Pearl
-// Marina and Studio One. KG Tower and the hotels beside it are in kg-corner.ts.
-import { finned, louvres, metal, paint, panels, turned } from "./coat";
+// The southern tip of Dubai Marina: Panoramic, Al Husn, Pearl Marina and Studio
+// One. KG Tower, Marina First and the hotels beside them are in kg-corner.ts.
+import { finned, louvres, metal, paint, turned } from "./coat";
 import type { Point } from "./kit";
 import {
   blank,
@@ -16,71 +16,7 @@ import {
   windows,
 } from "./marina-east-kit";
 import { PLANS } from "./marina-east-plans";
-import { type Place, same } from "./marina-west-kit";
-
-/**
- * Marina First, seven floors over shops: silver panels, bowed bands of blue
- * glass between two uprights and deep balconies at the corners, after a street
- * picture of the project owner. Walls: 0 bridge, 1 street, 2 neighbour, 3 canal.
- */
-function marinaFirst(p: Place) {
-  const grey = "#babec2";
-  const F = 3.55;
-  const cladding = panels(grey, 1.25, F / 4, 0, 0.35);
-  const trim = paint(grey, 0.2);
-  const blue = "#2f6a92";
-  const h = new House(p, PLANS.marinaFirst, F, trim, {
-    p: { look: same(cladding) },
-    g: { look: curtain(grey, blue, { pane: 1.15, band: 0.3 }), bow: 0.55 },
-    b: {
-      look: loggia(grey, { band: 0.06, inside: "#6d7072", depth: 2 }),
-      slab: {
-        out: 0.7,
-        edge: trim,
-        rail: CLEAR,
-        high: 0.6,
-        thick: 0.85,
-        from: 0,
-      },
-    },
-    w: { look: windows(grey, blue, 1.3, 0.62, 0.06, 0.12) },
-    s: { look: windows(grey, "#3a3f45", 1.1, 0.12, 0.5, 0.6) },
-  });
-  const top = 4.4 + F * 7;
-  h.body(0, 4.4, paint("#b4b7ba", 0.2));
-  h.wall(0, "s2 p1 w1 p1 g4 b4 p1 w1 p1 g3", 4.4, top)
-    .wall(1, "b2.8 p1.8 w1.3 p1.5 g5.8 p1.6 w1.3 p2.6 b4.4", 4.4, top)
-    .wall(2, "g3 p1 w1 p1 b4 g4 p1 w1 p1 s2", 4.4, top)
-    .wall(3, "b3 g12 b4", 4.4, top);
-  h.body(top, top + 1.6, cladding);
-  // Uprights on both sides of the glass run up over the parapet.
-  h.on(1, (m) => {
-    for (const x of [-4.4, 1.7])
-      m.box([x, 4.4, 0.2], [0.45, top - 1.9, 0.5], trim);
-    // Marble steps along the shops.
-    m.box([0, -0.6, 1.1], [23, 0.86, 2.2], paint("#8f918f", 0.35));
-    m.box([0, -0.6, 1.5], [23.6, 0.72, 3], paint("#7f817f", 0.35));
-  });
-  // The parapet climbs to a point over the corner between bridge and canal.
-  h.on(0, (m, l) =>
-    m.box([-l / 2 + 3.4, top, -1.2], [6.8, 3.4, 2.4], cladding),
-  ).on(3, (m, l) => m.box([l / 2 - 5, top, -1.2], [10, 3.4, 2.4], cladding));
-  const black = "#17181b";
-  h.shopfront(1, 4.4, grey, ["", black, "", black, ""]);
-  // The last board hangs before the balcony over it.
-  h.on(1, (m) => m.box([8.6, 3.1, 0.84], [3.9, 1.05, 0.2], paint(black, 0.55)));
-  h.sign(1, -4.3, 3.67, "PINK PEARL", 0.42, "#f4f4f2", true, 0.3);
-  h.sign(1, 4.3, 3.67, "HAIR CUT", 0.42, "#f4f4f2", true, 0.3);
-  h.sign(1, 8.6, 3.62, "COLLINEAR", 0.42, "#d9c08c", true, 1);
-  h.shopfront(3, 4.4, grey, ["#d9d4cc", "#b5452f", "#ece9e2", "#2f6fa8"]);
-  const low = new House(p, PLANS.barLow, 3.6, paint("#e4e0d6"));
-  low.body(0, 4.6, shops("#e4e0d6", 4.6)).belt(4.3, 5, 0.3);
-  new House(p, PLANS.barHut, 3.2, paint("#d8d2c4")).body(
-    0,
-    3.4,
-    paint("#d8d2c4"),
-  );
-}
+import type { Place } from "./marina-west-kit";
 
 /** Panoramic: green glass under a white lattice, a lantern on the front. */
 function panoramic(p: Place) {
@@ -338,27 +274,9 @@ function studioOne(p: Place) {
     });
   for (const k of [0, 2])
     h.on(k, (m, l) => m.box([0, top - 1, -0.3], [l, 6.5, 0.6], skin));
-  // Shops of the same scheme on Al Seba Street; place read off one picture.
-  const row: Point[] = [
-    [-1089, 940],
-    [-1096, 964],
-    [-1055, 976],
-    [-1048, 952],
-  ];
-  const grey = paint("#8f8f8d", 0.12);
-  const shop = new House(p, row, 4.2, grey, {
-    p: { look: blank("#8f8f8d") },
-    g: { look: curtain("#d5d5d2", "#4a5a66", { pane: 2.6, band: 0.05 }) },
-  });
-  shop.walls(["p1", "p1", "p1", "p2 g8 p1 g8 p1 g8 p1 g8 p2"], -2, 9);
-  shop.belt(9, 10.2, 0.05, CLEAR);
-  // Letters on the blank side, close to the corner of Al Seba Street.
-  shop.sign(2, 7, 6.8, "SELECT GROUP", 0.9, "#eceae6", true);
-  shop.sign(2, 7, 5, "STUDIO ONE", 0.9, "#eceae6", true);
 }
 
 export function tip(p: Place) {
-  marinaFirst(p);
   panoramic(p);
   husn(p);
   pearl(p);

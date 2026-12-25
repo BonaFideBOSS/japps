@@ -1,14 +1,15 @@
 // What stands on the ground of the corner at KG Tower: the green sign and the
 // mast of the island, plaza lamps, traffic signs, crash barrier, barriers along
 // the building pit, the stone trough and pots before the car park. Places are in
-// the plan of the marina, heights from photographs of 25 December 2026.
+// the plan of the marina, heights from photographs of December 2026.
 import { lamp, metal, oval, paint, paved, turned, type Vec } from "./coat";
-import { KERB, plan, rise } from "./kg-ground";
+import { ISLE, KERB, plan, rise } from "./kg-ground";
 import { count, soft } from "./kg-kit";
+import { amber, kgWorks, spot } from "./kg-works";
 import type { Point } from "./kit";
 import { plant, potted } from "./street-green";
-import { near, pool, rod, type Street } from "./street-kit";
-import { board, letters, shape, trafficSign } from "./street-signs";
+import { cone, near, pool, rod, type Street } from "./street-kit";
+import { letters, shape, trafficSign } from "./street-signs";
 
 const STEEL = metal("#a5a8a8", 0.05);
 const GREY = paint("#8f9191", 0.03);
@@ -16,39 +17,25 @@ const GREEN = "#0d7a50";
 const WHITE = "#f1f2ef";
 const STONE = paved("#2b2c2f", 1.1, 0.6);
 
-const spot = (x: number, z: number, up = KERB): Vec => {
-  const [[u, w]] = plan([[x, z]]);
-  return [u, rise(u, w) + up, w];
-};
-
 /** Direction boards of the island: each points to one side with a white tip. */
 function islandSign(m: Street) {
-  const [a, b] = [spot(-1259.12, 888.79), spot(-1259.44, 887.11)];
+  const [a, b] = [spot(-1259.12, 888.79, ISLE), spot(-1259.44, 887.11, ISLE)];
   const turn = Math.atan2(a[2] - b[2], b[0] - a[0]);
-  for (const [x, y, z] of [a, b]) {
-    turned(
-      m,
-      [x, y - 0.1, z],
-      [
-        [0.3, 0.02],
-        [0.3, 0.115],
-        [0, 0.12],
-      ],
-      GREY,
-      18,
-    );
-    turned(
-      m,
-      [x, y, z],
-      [
-        [0.057, 0],
-        [0.057, 2.62],
-        [0, 2.63],
-      ],
-      STEEL,
-      10,
-    );
-  }
+  for (const [x, y, z] of [a, b])
+    m.at(x, y, z, turn, () => {
+      m.box([0, -0.1, 0], [0.42, 0.17, 0.42], GREY);
+      m.box([0, 0.07, 0], [0.34, 0.03, 0.34], STEEL);
+      m.box([0, 0.1, 0], [0.115, 2.5, 0.055], STEEL);
+      near(m, () => {
+        for (const [u, w] of [
+          [-1, -1],
+          [1, -1],
+          [-1, 1],
+          [1, 1],
+        ])
+          m.box([u * 0.13, 0.1, w * 0.13], [0.03, 0.08, 0.03], GREY);
+      });
+    });
   const plate = (s0: number, s1: number, y0: number, tip: 1 | -1) => {
     const [w, h] = [s1 - s0, 0.68];
     const k = [
@@ -63,6 +50,7 @@ function islandSign(m: Street) {
       inner: number,
       z: number,
       look: ReturnType<typeof paint>,
+      back = false,
     ) => {
       const [cu, cv] = [(s0 + s1) / 2, y0 + h / 2];
       const c = put(z).map(
@@ -87,8 +75,15 @@ function islandSign(m: Street) {
               [r, q, s, s],
             ];
       for (const [d, e, f, g] of faces)
-        m.sheet(1, 1, (u, v) => (v ? (u ? f : g) : u ? e : d), look);
+        m.sheet(
+          1,
+          1,
+          (u, v) =>
+            back ? (v ? (u ? g : f) : u ? d : e) : v ? (u ? f : g) : u ? e : d,
+          look,
+        );
     };
+    front(0, 0.055, GREY, true);
     front(0, 0.075, paint(WHITE, 0.25));
     front(0.022, 0.088, paint(GREEN, 0.3));
     // The white band across the tip.
@@ -119,7 +114,6 @@ function islandSign(m: Street) {
           tip > 0 ? (v ? (u ? f : g) : u ? e : d) : v ? (u ? g : f) : u ? d : e,
         paint(WHITE, 0.3),
       );
-    m.sheet(1, 1, (u, v) => [s1 - w * u, y0 + h * v, 0.055], GREY);
   };
   m.at(...a, turn, () => {
     plate(-0.92, 0.88, 1.76, -1);
@@ -145,35 +139,42 @@ function islandSign(m: Street) {
       high: 0.17,
       wide: 1.85,
     });
-    // Blue plate of the motorway: two lanes under a bridge.
-    board(m, [-0.42, 1.34, 0.09], 0, {
-      w: 0.42,
-      h: 0.5,
-      color: WHITE,
-      rows: [],
-    });
-    m.box([-0.42, 1.13, 0.125], [0.36, 0.42, 0.012], paint("#2a3f9a", 0.3));
-    for (const u of [-0.06, 0.06])
-      m.box([-0.42 + u, 1.15, 0.138], [0.035, 0.38, 0.006], paint(WHITE, 0.3));
-    m.box([-0.42, 1.36, 0.142], [0.28, 0.04, 0.006], paint(WHITE, 0.3));
+    // Plate of the route: E 11 on a blue shield with round shoulders.
+    m.box([-0.42, 1.09, 0.088], [0.37, 0.5, 0.012], paint(WHITE, 0.25));
+    const blue = paint("#243a9c", 0.3);
+    m.box([-0.42, 1.13, 0.101], [0.3, 0.33, 0.012], blue);
+    m.box([-0.42, 1.12, 0.101], [0.2, 0.42, 0.011], blue);
+    const gold = { color: "#f2a72c", light: "front" as const, weight: 700 };
+    letters(m, "E إ", [-0.42, 1.42, 0.116], 0, { ...gold, high: 0.085 });
+    letters(m, "11", [-0.42, 1.25, 0.116], 0, { ...gold, high: 0.15 });
   });
 }
 
 /** Mast of the island, 13 m, three flood lights on top. */
 function mast(m: Street) {
-  const [x, y, z] = spot(-1262.8, 888.7);
-  m.box([x, y, z], [0.62, 0.1, 0.62], GREY);
-  m.box([x, y + 0.1, z], [0.42, 0.03, 0.42], STEEL);
+  const [x, y, z] = spot(-1262.8, 888.7, ISLE + 0.05);
+  m.box([x, y, z], [0.78, 0.12, 0.78], paint("#a9a59b", 0.03), 0.3);
+  m.box([x, y + 0.12, z], [0.46, 0.03, 0.46], paint("#2b2c2d", 0.02), 0.3);
   turned(
     m,
     [x, y, z],
     [
-      [0.12, 0.1],
+      [0.118, 0.15],
+      [0.115, 0.55],
+    ],
+    paint("#232425", 0.02),
+    8,
+  );
+  turned(
+    m,
+    [x, y, z],
+    [
+      [0.115, 0.55],
       [0.06, 12.7],
       [0, 12.75],
     ],
     STEEL,
-    12,
+    8,
   );
   for (const k of [0, 1, 2]) {
     const a = 0.5 + (k * Math.PI * 2) / 3;
@@ -190,44 +191,57 @@ function mast(m: Street) {
   pool(m, [x, y, z], 26, "#ffe6bd", 1.1);
 }
 
-/** Lamp of the plaza: a slim post, a flat white mushroom over a glass cone. */
-function mushroom(m: Street, x: number, z: number) {
+/** Lamp of the plaza: a steel post with a clear cone under a flat lid. */
+function lampCone(m: Street, x: number, z: number) {
   const at = spot(x, z);
   turned(
     m,
     at,
     [
-      [0.14, 0],
-      [0.14, 0.06],
-      [0.075, 0.08],
-      [0.06, 6],
+      [0.28, 0],
+      [0.28, 0.035],
+      [0.13, 0.04],
+      [0.1, 0.07],
+      [0.088, 0.08],
+      [0.085, 5.95],
+      [0, 5.96],
     ],
-    GREY,
-    10,
+    metal("#a39d92", 0.05),
+    12,
+  );
+  near(m, () => {
+    for (const k of count(0, 3)) {
+      const a = 0.6 + (k * Math.PI) / 2;
+      m.box(
+        [at[0] + Math.cos(a) * 0.2, at[1] + 0.03, at[2] + Math.sin(a) * 0.2],
+        [0.035, 0.09, 0.035],
+        GREY,
+      );
+    }
+  });
+  turned(
+    m,
+    at,
+    [
+      [0.075, 5.93],
+      [0.1, 6.02],
+      [0.4, 6.42],
+    ],
+    lamp("#cfc6b6", 0.95),
+    18,
   );
   turned(
     m,
     at,
     [
-      [0.07, 6],
-      [0.13, 6.05],
-      [0.3, 6.34],
+      [0.4, 6.42],
+      [0.425, 6.43],
+      [0.42, 6.46],
+      [0.2, 6.52],
+      [0, 6.53],
     ],
-    lamp("#fff0cf", 0.95),
-    16,
-  );
-  turned(
-    m,
-    at,
-    [
-      [0.3, 6.34],
-      [0.47, 6.36],
-      [0.47, 6.42],
-      [0.3, 6.52],
-      [0, 6.56],
-    ],
-    paint("#e6e7e3", 0.12),
-    20,
+    metal("#b9b3a8", 0.08),
+    18,
   );
   pool(m, at, 15, "#ffe9c6", 0.9);
 }
@@ -255,39 +269,54 @@ function signs(m: Street) {
     [-1203.4, 907.8],
   ])
     trafficSign(m, "parking", spot(x, z), 1.27, { high: 3, size: 0.5 });
-  // Three pale posts and studded paving before the crossing.
-  const [a, b] = plan([
-    [-1255.9, 934.1],
-    [-1252.7, 937],
-  ]);
+  // Pale posts and studded paving on both sides of the crossing.
   m.fine = true;
-  m.sheet(
-    1,
-    1,
-    (u, v) => [
-      a[0] + (b[0] - a[0]) * u + 0.45 * v,
-      KERB + 0.016,
-      a[1] + (b[1] - a[1]) * u - 0.5 * (1 - v),
+  for (const [p, q] of [
+    [
+      [-1255.9, 934.1],
+      [-1252.7, 937],
     ],
-    paved("#d3bd8b", 0.3, 0.3),
-    [4.3, 0.7],
-  );
+    [
+      [-1248.55, 932.35],
+      [-1251.35, 929.95],
+    ],
+  ] as Point[][]) {
+    const [a, b] = plan([p, q]);
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const [x, z] = [(b[1] - a[1]) / l, (a[0] - b[0]) / l];
+    m.sheet(
+      1,
+      1,
+      (u, v) => [
+        a[0] + (b[0] - a[0]) * u + x * 0.6 * v,
+        KERB + 0.016,
+        a[1] + (b[1] - a[1]) * u + z * 0.6 * v,
+      ],
+      paved("#cfb27a", 0.3, 0.3),
+      [l, 0.6],
+    );
+  }
   m.fine = false;
   for (const [x, z] of [
     [-1253.55, 936.41],
     [-1254.52, 935.47],
     [-1255.52, 934.64],
+    [-1248.75, 931.75],
+    [-1249.75, 930.95],
+    [-1250.75, 930.05],
   ])
     turned(
       m,
       spot(x, z),
       [
-        [0.11, 0],
-        [0.11, 0.8],
-        [0.125, 0.8],
-        [0.125, 0.92],
-        [0.04, 0.97],
-        [0, 0.97],
+        [0.085, 0],
+        [0.085, 0.41],
+        [0.07, 0.42],
+        [0.07, 0.44],
+        [0.085, 0.45],
+        [0.085, 0.55],
+        [0.06, 0.58],
+        [0, 0.585],
       ],
       paint("#d9cba4", 0.06),
       12,
@@ -502,13 +531,27 @@ function pit(m: Street) {
     blocks(
       m,
       plan([
-        [-1268.5, 916.9],
-        [-1269.9, 914.6],
+        [-1268.9, 917.9],
+        [-1269.75, 915],
       ]),
-      [red, white, red],
-      0.8,
+      [white, red, white, red],
+      0.75,
     );
   });
+  // Amber lamps on it, a cone and bags of sand at its ends.
+  for (const [x, z] of [
+    [-1269.1, 917.2],
+    [-1269.45, 916],
+  ])
+    amber(m, spot(x, z, 0.88));
+  cone(m, spot(-1268.6, 918.7, 0), { high: 0.75 });
+  for (const [x, z] of [
+    [-1268.75, 918.35],
+    [-1269.95, 914.55],
+  ]) {
+    const [p, q, r] = spot(x, z, 0);
+    m.box([p, q, r], [0.42, 0.55, 0.36], paint("#d5d0c8", 0.05), 0.4);
+  }
   // The ground falls from the street into the sand of the pit.
   const edge = plan([
     [-1293.4, 860.3],
@@ -601,9 +644,9 @@ function planting(m: Street) {
 export function kgStreet(m: Street) {
   islandSign(m);
   mast(m);
-  mushroom(m, -1251.4, 895.5);
-  mushroom(m, -1258.25, 922.88);
-  mushroom(m, -1216.2, 904.05);
+  lampCone(m, -1251.4, 895.5);
+  lampCone(m, -1258.25, 922.88);
+  lampCone(m, -1216.2, 904.05);
   trafficSign(m, "parking", spot(-1216.15, 904.15), 1.27, {
     high: 2.6,
     size: 0.5,
@@ -615,4 +658,5 @@ export function kgStreet(m: Street) {
   crashBarrier(m);
   pit(m);
   planting(m);
+  kgWorks(m);
 }

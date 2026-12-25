@@ -1,0 +1,601 @@
+// What stands on the pavements and islands at Al Marsa Street and the junction
+// with Al Sayorah Street: black fences whose bars cross in diamonds, red posts that
+// bend, signals, signs of the tram, ribbed lamp posts, bins. Sizes from photographs
+// from the street, December 2026.
+import {
+  type Finish,
+  lamp,
+  louvres,
+  metal,
+  paint,
+  turned,
+  type Vec,
+} from "./coat";
+import type { Point } from "./kit";
+import { shade } from "./street-core";
+import { near, pool, rod, type Street } from "./street-kit";
+import { letters, rows, shape, trafficSign } from "./street-signs";
+
+const BLACK = metal("#33373c", 0.03);
+export const GREY = metal("#8f9496", 0.05);
+const PALE = metal("#c3c4bf", 0.06);
+const DARK = "#1c1d1f";
+
+/** A bar of four sides between two points, `r` metres from its middle to an edge. */
+const stick = (m: Street, a: Vec, b: Vec, r: number, f: Finish) =>
+  m.bar([a, b], r, f, 4);
+
+/** Places every `step` metres along a line with the turn that lays x along it. */
+function steps(path: Point[], step: number): [Point, number, number][] {
+  const out: [Point, number, number][] = [];
+  for (let i = 1; i < path.length; i++) {
+    const [[ax, az], [bx, bz]] = [path[i - 1], path[i]];
+    const l = Math.hypot(bx - ax, bz - az);
+    const n = Math.max(1, Math.round(l / step));
+    for (let k = 0; k < n; k++) {
+      const t = (k + 0.5) / n;
+      out.push([
+        [ax + (bx - ax) * t, az + (bz - az) * t],
+        Math.atan2(az - bz, bx - ax),
+        l / n,
+      ]);
+    }
+  }
+  return out;
+}
+
+/**
+ * Fence round islands and medians: lengths of two metres, each between two posts
+ * of its own; seven diamonds on top, every second one on an arch of two bars.
+ */
+export function diamondFence(m: Street, path: Point[], y: number) {
+  const [top, mid, low] = [1.12, 0.97, 0.83];
+  for (const [[x, z], turn, long] of steps(path, 2.12))
+    m.at(x, y, z, turn, () => {
+      const w = long - 0.12;
+      const p = (w - 0.09) / 7;
+      const h = w / 2;
+      for (const e of [-1, 1]) {
+        m.box([e * h, 0, 0], [0.075, 1.13, 0.075], BLACK);
+        m.bar(
+          [
+            [e * h, 1.13, 0],
+            [e * h, 1.18, 0],
+          ],
+          0.05,
+          BLACK,
+          4,
+          0.004,
+        );
+      }
+      m.box([0, 0.08, 0], [w - 0.06, 0.05, 0.05], BLACK);
+      near(m, () => {
+        for (const e of [-1, 1])
+          m.box([e * h, 0, 0], [0.13, 0.014, 0.13], BLACK);
+        const at = (i: number) => -h + 0.045 + (i + 0.5) * p;
+        const r = 0.0105;
+        for (let i = 0; i < 7; i++) {
+          // From each tip down both sides to the foot of the next diamond.
+          for (const e of [-1, 1]) {
+            const next = i + e;
+            const end = next < 0 || next > 6;
+            const arch = !end && next % 2 === 1;
+            const to: Vec = end
+              ? [e * (h - 0.04), mid, 0]
+              : arch
+                ? [at(next) + (e * p) / 3, low - 0.095, 0]
+                : [at(next), low, 0];
+            stick(m, [at(i), top, 0], to, r, BLACK);
+            if (arch)
+              stick(m, [to[0], to[1] + 0.005, 0], [to[0], 0.12, 0], r, BLACK);
+            if (end)
+              stick(m, [e * (h - 0.04), mid, 0], [at(i), low, 0], r, BLACK);
+          }
+          if (i % 2 === 0)
+            stick(m, [at(i), low + 0.01, 0], [at(i), 0.12, 0], r, BLACK);
+        }
+      });
+    });
+}
+
+/** Black fence of wire mesh between round posts on a kerb island. */
+export function meshFence(m: Street, path: Point[], y: number) {
+  const net: Finish = { ...louvres("#2c2f33", 9, 0.06) };
+  for (const [[x, z], turn, long] of steps(path, 2.5))
+    m.at(x, y, z, turn, () => {
+      m.bar(
+        [
+          [-long / 2, 0, 0],
+          [-long / 2, 1.28, 0],
+        ],
+        0.038,
+        BLACK,
+        7,
+      );
+      m.box([-long / 2, 0, 0], [0.16, 0.014, 0.16], BLACK);
+      near(m, () => {
+        for (let i = 0; i <= 5; i++)
+          m.box([0, 0.12 + i * 0.2, 0], [long, 0.008, 0.008], net);
+        const n = Math.round(long / 0.1);
+        for (let i = 1; i < n; i++)
+          m.blade([-long / 2 + (i * long) / n, 0.1, 0], 0.007, 1.06, 0, net);
+        // The wires end in a wave of small bows.
+        for (let i = 0; i < 8; i++) {
+          const [a, b] = [
+            -long / 2 + (i * long) / 8,
+            -long / 2 + ((i + 1) * long) / 8,
+          ];
+          stick(m, [a, 1.12, 0], [(a + b) / 2, 1.2, 0], 0.005, BLACK);
+          stick(m, [(a + b) / 2, 1.2, 0], [b, 1.12, 0], 0.005, BLACK);
+        }
+      });
+    });
+}
+
+/** Red post of plastic with three white bands; some were run over and lean. */
+export function flexPost(m: Street, [x, y, z]: Vec, lean = 0, way = 0) {
+  const red = paint("#b8452f", 0.1);
+  const white = paint("#e8e6df", 0.2);
+  const [dx, dz] = [Math.sin(way) * lean, Math.cos(way) * lean];
+  const at = (h: number): Vec => [x + dx * h, y + h, z + dz * h];
+  turned(
+    m,
+    [x, y, z],
+    [
+      [0.1, 0],
+      [0.09, 0.025],
+      [0.045, 0.06],
+    ],
+    red,
+    10,
+  );
+  m.bar([at(0.04), at(0.76)], 0.041, red, 8, 0.037);
+  near(m, () => {
+    for (const h of [0.44, 0.56, 0.67])
+      m.bar([at(h), at(h + 0.055)], 0.042, white, 8);
+  });
+}
+
+/** Signal with three lights under black visors, on a grey post. */
+export function signal(
+  m: Street,
+  [x, y, z]: Vec,
+  turn: number,
+  {
+    high = 3.7,
+    lit = 0,
+    heads = 1,
+    arm = 0,
+    color = GREY,
+  }: {
+    high?: number;
+    /** Which light is on: 0 red, 1 amber, 2 green. */
+    lit?: 0 | 1 | 2;
+    /** One head, or a second one that looks the other way. */
+    heads?: 1 | 2;
+    /** Metres of a mast arm over the lanes with two more heads. */
+    arm?: number;
+    color?: Finish;
+  } = {},
+) {
+  const box = paint("#141516");
+  const colors = ["#ff2a1f", "#ffb01f", "#2fe36b"];
+  const head = (px: number, py: number, pz: number, t: number) =>
+    m.at(px, py, pz, t, () => {
+      m.box([0, 0, 0.1], [0.3, 0.92, 0.16], box);
+      for (const i of [0, 1, 2]) {
+        const h = 0.76 - i * 0.29;
+        const on = i === lit;
+        m.bar(
+          [
+            [0, h, 0.18],
+            [0, h, 0.19],
+          ],
+          0.1,
+          on ? lamp(colors[i], 1) : paint("#2a2c2b"),
+          12,
+        );
+        near(m, () =>
+          m.sheet(
+            6,
+            1,
+            (u, v): Vec => {
+              const a = (u - 0.5) * Math.PI * 1.15;
+              return [
+                Math.sin(a) * 0.125,
+                h + Math.cos(a) * 0.125 - v * 0.03,
+                0.18 + v * 0.2 * (0.55 + 0.45 * Math.cos(a)),
+              ];
+            },
+            box,
+          ),
+        );
+      }
+    });
+  m.at(x, y, z, turn, () => {
+    m.bar(
+      [
+        [0, 0, 0],
+        [0, high, 0],
+      ],
+      0.06,
+      color,
+      10,
+    );
+    m.box([0, 0, 0], [0.26, 0.02, 0.26], color);
+    shade(m, [0, 0, 0], 0.2, 0.2, 0, { round: true });
+    head(0.02, high - 1.05, 0.06, 0);
+    if (heads === 2) head(-0.02, high - 1.05, -0.06, Math.PI);
+    if (arm) {
+      m.bar(
+        [
+          [0, high, 0],
+          [0, 6.1, 0],
+          [0, 6.3, 0],
+        ],
+        0.075,
+        color,
+        8,
+      );
+      m.bar(
+        [
+          [0, 5.6, 0],
+          [arm, 5.9, 0],
+        ],
+        0.055,
+        color,
+        7,
+      );
+      for (const t of [0.55, 0.96]) head(arm * t, 5.05 + t * 0.35, 0.06, 0);
+    }
+  });
+}
+
+/** Tram seen from the front, white on blue. */
+const tram = (m: Street, y: number, z: number, size: number, color: string) => {
+  shape(m, "tile", [0, y + size * 0.05, z], 0, {
+    size: size * 0.62,
+    tall: size,
+    color,
+    layer: 1,
+  });
+  shape(m, "tile", [0, y + size * 0.08, z + 0.002], 0, {
+    size: size * 0.44,
+    tall: size * 0.68,
+    color: color === "#ffffff" ? "#1c5fae" : "#ffffff",
+    layer: 2,
+  });
+  shape(m, "bar", [0, y - size * 0.55, z], 0, {
+    size: size * 0.72,
+    tall: size * 0.09,
+    color,
+    layer: 1,
+  });
+};
+
+const RED = "#c4262c";
+
+/** Where the tram leaves the street: tram only, keep off, no entry, chevrons. */
+export function tramOnly(
+  m: Street,
+  [x, y, z]: Vec,
+  turn: number,
+  { high = 3.65, chevrons = true } = {},
+) {
+  m.at(x, y, z, turn, () => {
+    m.bar(
+      [
+        [0, 0, 0],
+        [0, high, 0],
+      ],
+      0.045,
+      GREY,
+      8,
+    );
+    shade(m, [0, 0, 0], 0.16, 0.16, 0, { round: true });
+    const f = 0.055;
+    shape(m, "disc", [0, high - 0.33, f], 0, { size: 0.72, color: "#e9eef2" });
+    shape(m, "disc", [0, high - 0.33, f + 0.002], 0, {
+      size: 0.68,
+      color: "#1c5fae",
+      layer: 1,
+    });
+    tram(m, high - 0.31, f + 0.004, 0.38, "#ffffff");
+    m.box(
+      [0, high - 1.24, f - 0.012],
+      [0.72, 0.48, 0.014],
+      paint("#1b1c1e", 0.1),
+    );
+    rows(
+      m,
+      [0, high - 1, f + 0.004],
+      0,
+      [0.69, 0.45],
+      [
+        {
+          words: "الترام فقط",
+          high: 0.12,
+          color: DARK,
+          ground: "#f1f0ec",
+          field: 0.4,
+          air: 0.05,
+        },
+        { words: "Tram Only", high: 0.115, color: DARK, air: 0.05 },
+      ],
+    );
+    m.box([0, high - 1.78, f - 0.012], [0.68, 0.52, 0.014], paint(RED, 0.25));
+    shape(m, "disc", [0, high - 1.38, f + 0.004], 0, {
+      size: 0.18,
+      color: "#f4f3ee",
+    });
+    shape(m, "walker", [0, high - 1.38, f + 0.006], 0, {
+      size: 0.13,
+      color: RED,
+      layer: 1,
+    });
+    rows(
+      m,
+      [0, high - 1.62, f + 0.004],
+      0,
+      [0.66, 0.27],
+      [
+        { words: "ممنوع دخول منطقة الترام", high: 0.036, color: "#f4f3ee" },
+        { words: "غرامة المخالفين 1000 درهم", high: 0.036, color: "#f4f3ee" },
+        {
+          words: "Keep Off Tramway - Violators",
+          high: 0.034,
+          color: "#f4f3ee",
+        },
+        { words: "will be Fined AED 1,000", high: 0.034, color: "#f4f3ee" },
+      ],
+    );
+    trafficSign(m, "no-entry", [0, high - 2.5, 0.01], 0, {
+      high: 0.66,
+      size: 0.62,
+      bare: true,
+    });
+    if (!chevrons) return;
+    // Black and white plate that shows which way to pass.
+    m.box([-0.3, 0.35, f - 0.03], [0.34, 1.05, 0.014], paint("#eceae4", 0.25));
+    for (let i = 0; i < 5; i++)
+      shape(m, "chevron", [-0.3, 0.5 + i * 0.19, f - 0.01], Math.PI, {
+        size: 0.32,
+        tall: 0.2,
+        color: DARK,
+        roll: Math.PI / 2,
+        free: true,
+      });
+  });
+}
+
+/** Triangle with a tram, "Do Not Stop on Tracks", an amber lamp with its panel. */
+export function noStopOnTracks(m: Street, [x, y, z]: Vec, turn: number) {
+  m.at(x, y, z, turn, () => {
+    m.bar(
+      [
+        [0, 0, 0],
+        [0, 4.15, 0],
+      ],
+      0.045,
+      GREY,
+      8,
+    );
+    shade(m, [0, 0, 0], 0.16, 0.16, 0, { round: true });
+    shape(m, "triangle", [0, 3.35, 0.05], 0, { size: 0.86, color: RED });
+    shape(m, "triangle", [0, 3.31, 0.052], 0, {
+      size: 0.6,
+      color: "#f4f3ee",
+      layer: 1,
+    });
+    tram(m, 3.27, 0.054, 0.2, DARK);
+    m.box([0, 2.12, 0.036], [0.84, 0.82, 0.014], paint("#1b1c1e", 0.1));
+    m.box([0, 2.135, 0.042], [0.81, 0.79, 0.012], paint("#f1f0ec", 0.25));
+    rows(
+      m,
+      [0, 2.53, 0.052],
+      0,
+      [0.78, 0.76],
+      [
+        { words: "ممنوع", high: 0.075, color: DARK, air: 0.035 },
+        { words: "الوقوف", high: 0.075, color: DARK, air: 0.035 },
+        { words: "على السكة", high: 0.075, color: DARK, air: 0.045 },
+        { words: "Do Not Stop", high: 0.085, color: DARK, air: 0.03 },
+        { words: "on Tracks", high: 0.085, color: DARK, air: 0.03 },
+      ],
+    );
+    m.box([0, 3.86, 0.02], [0.3, 0.27, 0.1], paint("#1d1e20"));
+    m.bar(
+      [
+        [0, 3.99, 0.07],
+        [0, 3.99, 0.08],
+      ],
+      0.1,
+      lamp("#ff9a1f", 1),
+      12,
+    );
+    m.box([0, 4.2, 0], [0.36, 0.03, 0.3], paint("#20252d"), 0, 0.25);
+  });
+}
+
+/** Low plate with red and white diamonds at the tip of an island. */
+export function markerPlate(m: Street, [x, y, z]: Vec, turn: number) {
+  m.at(x, y, z, turn, () => {
+    m.bar(
+      [
+        [0, 0, 0],
+        [0, 1.45, 0],
+      ],
+      0.04,
+      GREY,
+      8,
+    );
+    shade(m, [0, 0, 0], 0.14, 0.14, 0, { round: true });
+    m.box([0, 0.72, 0.042], [0.44, 0.76, 0.014], paint("#eeece6", 0.25));
+    const r = { color: "#cf2b26" };
+    shape(m, "diamond", [0, 1.1, 0.051], 0, { size: 0.44, tall: 0.42, ...r });
+    for (const [a, b] of [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+    ])
+      m.sheet(
+        1,
+        1,
+        (u, v): Vec => [
+          a * (0.22 - u * 0.15 * (1 - v)),
+          1.1 + b * (0.38 - v * 0.19 * (1 - u)),
+          0.052,
+        ],
+        paint("#cf2b26", 0.3),
+      );
+  });
+}
+
+/** Lamp of the junction: a ribbed shaft, a collar with its number, one long arm. */
+export function ribbedLamp(
+  m: Street,
+  [x, y, z]: Vec,
+  turn: number,
+  { high = 9.2, reach = 1.9, number = "", ribs = 2.35 } = {},
+) {
+  m.at(x, y, z, turn, () => {
+    m.box([0, 0, 0], [0.62, 0.05, 0.62], paint("#a7a59d", 0.03));
+    turned(
+      m,
+      [0, 0.05, 0],
+      [
+        [0.23, 0],
+        [0.22, 0.1],
+        [0.15, 0.13],
+        [0.145, ribs],
+        [0.16, ribs + 0.02],
+        [0.16, ribs + 0.16],
+        [0.1, ribs + 0.24],
+      ],
+      PALE,
+      16,
+    );
+    near(m, () => {
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        m.box(
+          [Math.sin(a) * 0.148, 0.2, Math.cos(a) * 0.148],
+          [0.02, ribs - 0.2, 0.016],
+          PALE,
+          a,
+        );
+      }
+    });
+    if (number)
+      letters(m, number, [0, ribs + 0.14, 0.162], 0, {
+        high: 0.09,
+        font: "bold",
+        color: DARK,
+        bend: 0.162,
+      });
+    m.bar(
+      [
+        [0, ribs, 0],
+        [0, high, 0],
+      ],
+      0.085,
+      PALE,
+      9,
+      0.06,
+    );
+    m.bar(
+      [
+        [0, high - 0.12, 0],
+        [0, high + 0.12, 0],
+      ],
+      0.1,
+      PALE,
+      9,
+    );
+    m.bar(
+      [
+        [0, high, 0],
+        [0, high + 0.05, reach],
+      ],
+      0.035,
+      PALE,
+      7,
+    );
+    // The head hangs like a drop at the end of the arm.
+    const q = 0.72;
+    m.sheet(
+      8,
+      5,
+      (u, v): Vec => {
+        const a = u * Math.PI * 2;
+        const s = Math.sin(v * Math.PI) ** 0.7;
+        return [
+          Math.sin(a) * 0.17 * s,
+          high + 0.02 + Math.cos(a) * (Math.cos(a) > 0 ? 0.13 : 0.06) * s,
+          reach - 0.12 + v * q,
+        ];
+      },
+      PALE,
+    );
+    m.box(
+      [0, high - 0.05, reach + 0.28],
+      [0.2, 0.02, 0.42],
+      lamp("#ffe0b0", 1),
+    );
+    shade(m, [0, 0.05, 0], 0.5, 0.5, 0, { round: true });
+    pool(m, [0, 0.03, reach + 0.25], 13, "#ffd9a6");
+  });
+}
+
+/** Round bin in a ring of upright silver laths. */
+export function slotBin(m: Street, [x, y, z]: Vec) {
+  const silver = metal("#c4c7c7", 0.08);
+  turned(
+    m,
+    [x, y, z],
+    [
+      [0.3, 0],
+      [0.31, 0.06],
+      [0.29, 0.07],
+      [0.29, 0.9],
+    ],
+    paint("#1a1b1d"),
+    18,
+  );
+  for (const [h, t] of [
+    [0.05, 0.1],
+    [0.88, 0.13],
+  ])
+    turned(
+      m,
+      [x, y, z],
+      [
+        [0.345, h],
+        [0.36, h + 0.02],
+        [0.36, h + t - 0.02],
+        [0.345, h + t],
+        [0.2, h + t + 0.02],
+      ],
+      silver,
+      20,
+    );
+  near(m, () => {
+    for (let i = 0; i < 20; i++) {
+      const a = (i / 20) * Math.PI * 2;
+      m.box(
+        [x + Math.sin(a) * 0.335, y + 0.12, z + Math.cos(a) * 0.335],
+        [0.055, 0.8, 0.012],
+        silver,
+        a,
+      );
+    }
+  });
+  shade(m, [x, y, z], 0.72, 0.72, 0, { round: true });
+}
+
+/** Steel bollard, or a taller post for cameras and plates. */
+export const steelPost = (m: Street, [x, y, z]: Vec, high = 1, r = 0.055) => {
+  rod(m, [x, y, z, x, y + high, z], r, metal("#aeb2b3", 0.05), 9);
+  shade(m, [x, y, z], r * 3, r * 3, 0, { round: true });
+};

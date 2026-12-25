@@ -571,6 +571,7 @@ for kd, q in GROUNDS:
 rings = nature.roundabouts(pts, start, R["kind"], R["flag"], R["width"][:, 0], g)
 apoly += list(rings)
 akind += [1] * len(rings)
+apoly, akind = nature.tracks(apoly, akind, ndvi, X0, TOP)
 apoly, akind = np.array(apoly), np.array(akind)
 # Areas wrongly tagged as parking, see carparks.py.
 wrong = shapely.from_wkb(list(np.load(CACHE / "not_parking.npy", allow_pickle=True)))

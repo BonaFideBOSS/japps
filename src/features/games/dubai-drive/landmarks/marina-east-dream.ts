@@ -1,7 +1,5 @@
-// The Waves, ARY Marina View, Marina Byblos, Marina Sail, the Dream Towers and
-// the two striped Al Zarooni buildings.
-import { louvres, metal, paint } from "./coat";
-import { Faces } from "./jlt-kit";
+// The Waves, ARY Marina View, Marina Byblos, Marina Sail and the Dream Towers.
+import { metal, paint } from "./coat";
 import type { Point } from "./kit";
 import {
   blank,
@@ -316,15 +314,8 @@ function dream(p: Place) {
   const skin = paint(tan, 0.14);
   const F = 3.3;
   const base = new House(p, PLANS.dreamBase, 5, skin);
-  base.body(-1, 4.8, shops(tan, 4.8), paint("#c6b595")).belt(4.5, 5.6, 0.3);
-  base.shopfront(3, 4.8, tan, [
-    "#e8e6e0",
-    "#c9202c",
-    "#4a2f8a",
-    "#c9202c",
-    "#e8e6e0",
-  ]);
-  base.shopfront(2, 4.8, tan, ["#c9202c", "#e8e6e0", "#2f7f4f", "#e8e6e0"]);
+  // The shops in it and its garden walls are in marsa-dream.ts.
+  base.body(-1, 5.8, blank(tan)(40, 5), paint("#c6b595"));
   const h = new House(p, PLANS.dream, F, skin, {
     w: { look: windows(tan, "#3a5c52", 3, 0.4, 0.5) },
     p: { look: blank(tan) },
@@ -442,85 +433,6 @@ function dream(p: Place) {
   low.shopfront(3, 5, tan, ["#2f8fb0"]);
 }
 
-/** Al Zarooni A and B: white panels and slate bands, round slate balconies. */
-function zarooni(p: Place) {
-  const white = "#d9dbdb";
-  const slate = "#565b62";
-  const skin = paint(white, 0.12);
-  const dark = paint(slate, 0.1);
-  const F = 3.35;
-  const slab = {
-    out: 1.5,
-    swell: 0.9,
-    edge: dark,
-    rail: "solid" as const,
-    high: 0.8,
-    thick: 0.4,
-  };
-  const kinds = {
-    w: { look: windows(white, "#3f8088", 3.4, 0.46, 0.46) },
-    r: { look: loggia("#8a8f94", { band: 0.1, inside: "#33383c" }), slab },
-    g: { look: curtain("#4f7c84", "#2c6068", { band: 0.14, pane: 1.3 }) },
-  };
-  for (const [ring, floors, plans] of [
-    [
-      PLANS.zarooniA,
-      17,
-      [
-        "r4 w9 r4 w9 r4",
-        "r4 w9 g3 w5 r4",
-        "r4 w8 r4 w8 r4",
-        "r4 w4 r3",
-        "r4 w4 r4",
-      ],
-    ],
-    [
-      PLANS.zarooniB,
-      7,
-      ["r1", "w9 r5", "r1", "r4 w8 r4", "r4 w8 g3 w6 r4", "r4 w8 r4"],
-    ],
-  ] as const) {
-    const h = new House(p, ring, F, skin, kinds);
-    const foot = 5.4;
-    const top = foot + F * floors;
-    h.body(0, foot, shops("#c9cbcb", foot));
-    h.walls([...plans], foot, top);
-    // Slate bands run between the windows of every floor.
-    ring.forEach((_, k) => {
-      h.on(k, (m, l) => {
-        const f = new Faces();
-        for (let y = foot; y < top + 0.1; y += F)
-          f.band(
-            [
-              [-l / 2, 0.12],
-              [l / 2, 0.12],
-            ],
-            y - 0.45,
-            y + 0.75,
-          );
-        f.into(m, dark);
-      });
-    });
-    h.body(top, top + 1.4, dark);
-    h.on(1, (m) => m.box([0, top, -12], [10, 4, 12], skin));
-    h.shopfront(0, foot, "#c9cbcb", [
-      "#c62a2a",
-      "#c62a2a",
-      "#2f7f4f",
-      "#e6e4de",
-    ]);
-  }
-  new House(p, PLANS.zarooniLow, 4, skin)
-    .body(0, 5, shops("#c9cbcb", 5), skin)
-    .belt(4.7, 5.8, 0.1);
-  new House(p, PLANS.zarooniHut, 4, skin).body(
-    0,
-    4,
-    louvres("#b9bcbc", 1.4, 0.3),
-    skin,
-  );
-}
-
 export function dreams(p: Place) {
   wavesA(p);
   wavesB(p);
@@ -528,5 +440,4 @@ export function dreams(p: Place) {
   byblos(p);
   sail(p);
   dream(p);
-  zarooni(p);
 }

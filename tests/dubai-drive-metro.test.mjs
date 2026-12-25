@@ -318,6 +318,8 @@ test("each side of a station has the entrances it is known for", () => {
       const made = here
         .filter((p) => p[6] * p[7] >= 110)
         .map((p) => gateOf(p, map.stations))
+        // One of the half shells at DMCC is modelled as a whole.
+        .map((name) => (name === "dmccShell" ? "halfShell" : name))
         .sort();
       const known = (row.look[side] ?? []).map((g) => [g].flat()[0]).sort();
       // A small outline can be all there is of a plain box.

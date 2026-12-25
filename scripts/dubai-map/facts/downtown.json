@@ -2157,12 +2157,28 @@
     {
       "id": "41f9e4a2",
       "remove": true,
-      "source": "offices beside the Burj Khalifa, modelled in landmarks/burj-offices.ts"
+      "source": "steel pavilion, modelled in landmarks/khalifa-side-pavilion.ts"
     },
     {
       "id": "df711e1a",
       "remove": true,
-      "source": "low house beside the Burj Khalifa, modelled in landmarks/burj-offices.ts"
+      "source": "club house, modelled in landmarks/khalifa-side-house.ts"
+    },
+    {
+      "id": "84e29abe",
+      "remove": true,
+      "source": "offices beside the Burj Khalifa, modelled in landmarks/burj-offices.ts"
+    },
+    {
+      "id": "c2773c31",
+      "remove": true,
+      "source": "house with the folded roof at the tennis courts, modelled in landmarks/khalifa-side-courts.ts"
+    },
+    {
+      "id": "289645fe",
+      "name": "Burj Khalifa",
+      "remove": true,
+      "source": "modelled in landmarks/burj-khalifa.ts, khalifa-base.ts and khalifa-drum.ts after street views of 2013 and walks through Downtown"
     }
   ]
 }

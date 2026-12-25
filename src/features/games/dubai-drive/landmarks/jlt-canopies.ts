@@ -11,7 +11,8 @@ const TRAY = metal("#b9b8b0");
 const RIM = metal("#c6c9c8");
 const RAIL = metal("#aeb0ac");
 const CELLS = panels("#11151f", 1.13, 2.2);
-const BACK = paint("#e6dfd1", 0.05);
+/** Undersides are dark: black panels between steel purlins. */
+const BACK = paint("#34373a", 0.04);
 const SHEETS = paint("#eceae4", 0.05);
 const PAD = paint("#b6b0a4");
 const DARK = paint("#2c2c2b");

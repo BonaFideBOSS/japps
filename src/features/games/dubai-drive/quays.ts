@@ -47,13 +47,14 @@ const creek = {
   tall: 1.05,
   bow: false,
 };
+// Grey tubes between bowed flat posts, after photographs of December 2026.
 const lake = {
-  rail: [139, 143, 145, RAIL_BARS] as Look,
-  hand: [139, 143, 145, METAL] as Look,
-  tall: 1.1,
+  rail: [112, 110, 111, RAIL_BARS] as Look,
+  hand: [112, 110, 111, METAL] as Look,
+  tall: 1.08,
   bow: false,
 };
-const ASH = slabs(160, 158, 157);
+const ASH = slabs(146, 144, 146);
 const DARK = slabs(112, 107, 111);
 const BUFF = slabs(170, 163, 152);
 const GRANITE = slabs(182, 181, 176);
@@ -138,6 +139,8 @@ const WALKS: Record<number, Walk> = {
 const STEEL: Look = [172, 174, 176, METAL];
 const DARK_STEEL: Look = [64, 60, 56, METAL];
 const GLOW: Look = [250, 246, 238, LAMP];
+const POST: Look = [128, 129, 133, METAL];
+const DISC: Look = [226, 226, 222, PLAIN];
 const TIMBER: Look = [146, 82, 54, PLAIN];
 const DARK_TIMBER: Look = [78, 54, 46, PLAIN];
 const CONCRETE: Look = [180, 184, 186, PLAIN];
@@ -193,11 +196,18 @@ export function quay(
         [0.15, 0.82],
         [0.31, tall],
       ]
-    : [
-        [0.1, 0],
-        [0.17, tall * 0.4],
-        [0.3, tall],
-      ];
+    : kind > 15
+      ? [
+          [0.24, 0],
+          [0.15, 0.36],
+          [0.17, 0.74],
+          [0.31, tall],
+        ]
+      : [
+          [0.1, 0],
+          [0.17, tall * 0.4],
+          [0.3, tall],
+        ];
   // The bars between them are drawn by the shader.
   const veil = post.map(([d, y]) => [d - 0.03, y] as [number, number]);
   sweep(solid, line, sides, veil, rail);
@@ -227,7 +237,8 @@ export function quay(
     out.place(x - Math.sin(turn) * row, y, z - Math.cos(turn) * row, turn);
     if (n++ % 2) bench(out, kind > 15);
     else if (kind < 10) coneLamp(solid);
-    else if (kind < 13 || kind > 15) discLamp(solid);
+    else if (kind > 15) tiltedLamp(solid);
+    else if (kind < 13) discLamp(solid);
     else drumLamp(solid);
   });
 }
@@ -311,7 +322,51 @@ function coneLamp(s: Solid) {
   );
 }
 
-/** Lakes and canal: a flat disc on a pole, lit from below. */
+/** Lakes of Jumeirah Lakes Towers: a white disc leans on a slim grey post. */
+function tiltedLamp(s: Solid) {
+  s.turned(
+    [
+      [0.075, 0],
+      [0.06, 3.55],
+      [0.1, 3.62],
+      [0.1, 3.9],
+      [0, 3.94],
+    ],
+    7,
+    POST,
+  );
+  s.turned(
+    [
+      [0.09, 3.905],
+      [0.09, 3.96],
+    ],
+    7,
+    GLOW,
+  );
+  const rim = Array.from({ length: 8 }, (_, k): [number, number, number] => {
+    const a = (k / 8) * Math.PI * 2;
+    return [Math.cos(a) * 0.52, 4.13 + Math.sin(a) * 0.07, Math.sin(a) * 0.52];
+  });
+  for (const side of [0, 1])
+    for (const four of [
+      [0, 1, 2, 3],
+      [0, 3, 4, 7],
+      [4, 5, 6, 7],
+    ]) {
+      const face = four.map((k): [number, number, number] => [
+        rim[k][0],
+        rim[k][1] - side * 0.03,
+        rim[k][2],
+      ]);
+      s.face(side ? face : face.reverse(), DISC);
+    }
+  for (const k of [1, 4, 6]) {
+    const [x, y, z] = rim[k];
+    s.box(0.02, 0.3, 0.02, x * 0.45, y - 0.3, z * 0.45, POST);
+  }
+}
+
+/** Canal: a flat disc on a pole, lit from below. */
 function discLamp(s: Solid) {
   s.turned(
     [

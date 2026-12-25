@@ -5,6 +5,8 @@ import * as THREE from "three";
 import { patch, recipes } from "../shaders";
 import { blueSurfaces, evening } from "./blue-skin";
 import { coat, type Finish } from "./coat";
+import { gardenSurfaces } from "./khalifa-garden-skin";
+import { khalifaSurfaces } from "./khalifa-skin";
 import { oldSurfaces } from "./old-skin";
 
 const KIND = { deck: 100, wall: 101, rail: 102, boards: 103, ribs: 104 };
@@ -193,6 +195,8 @@ if (kind_ > 99.5) {
     base *= 1. + (mix(hash12(floor(q)), .5, flat_) - .5) * .2;
     base = mix(base, tint, joint * .8) * (.84 + .2 * g0.r + .1 * g1.g) * (.92 + .16 * fine);
     gGlow += base * WARM * vTint.a * uNight * (.5 + .6 * g0.g);
+  } else if (kind_ > 139.5) {${khalifaSurfaces}
+  } else if (kind_ > 129.5) {${gardenSurfaces}
   } else if (kind_ > 122.5) {${blueSurfaces}
   } else if (kind_ > 119.5 && kind_ < 122.5) {${oldSurfaces}
   } else if (kind_ > 115.5) {

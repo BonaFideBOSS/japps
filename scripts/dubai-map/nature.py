@@ -59,6 +59,44 @@ def lattice(q, dx, dy, inset):
     return p[shapely.contains_xy(shapely.buffer(q, -inset * 0.5), p[:, 0], p[:, 1])], t
 
 
+def tracks(polygons, kinds, ndvi, x0, top):
+    """Tracks as they are: the map gives most as a closed line, so as an area filled from edge to edge.
+
+    A running track keeps its lanes and gets a lawn inside, a path round a park its few metres, and a race
+    course turf or sand as the satellite shows it."""
+    done = []
+    for q, k in zip(polygons, kinds):
+        if k != 16 or q.geom_type != "Polygon":
+            done.append((q, k))
+            continue
+        q = shapely.make_valid(q)
+        box = shapely.get_coordinates(shapely.minimum_rotated_rectangle(q))
+        long, wide = sorted((np.hypot(*(box[1] - box[0])), np.hypot(*(box[2] - box[1]))), reverse=True)
+        filled = shapely.get_num_interior_rings(shapely.get_parts(q)).sum() == 0 and q.buffer(-5).area > 0.4 * q.area
+        if q.area > 3e4 and (long > 1.8 * wide or not filled):
+            core = q.buffer(-25) if filled else shapely.Polygon()
+            for part in (q.difference(core), core):
+                if part.is_empty:
+                    continue
+                a, b, c, d = part.bounds
+                x, y = np.meshgrid(np.arange(a, c, 8), np.arange(b, d, 8))
+                on = shapely.contains_xy(part, x, y)
+                r, s = ((top - y[on]) / 8).astype(int), ((x[on] - x0) / 8).astype(int)
+                on = (r >= 0) & (r < ndvi.shape[0]) & (s >= 0) & (s < ndvi.shape[1])
+                v = ndvi[r[on], s[on]]
+                if len(v) and np.median(v.astype(np.float32)) > 0.22:
+                    done.append((part, 1))
+        elif filled:
+            lanes = 9.8 if 9e3 < q.area < 2e4 and long > 1.7 * wide else 3.5
+            core = q.buffer(-lanes)
+            done.append((q.difference(core), 16))
+            if lanes > 5:
+                done.append((core, 1))
+        else:
+            done.append((q, k))
+    return [q for q, _ in done], [k for _, k in done]
+
+
 def roundabouts(pts, start, kind, flag, width, buildings=()):
     """Islands of ring junctions: polygon inside the carriageway. A block with streets round it is none."""
     ok = np.flatnonzero((flag & 1 > 0) & (kind >= 1) & (kind <= 6) & (np.abs(np.maximum.reduceat(np.abs(pts[:, 2]), start[:-1])) < 0.1))

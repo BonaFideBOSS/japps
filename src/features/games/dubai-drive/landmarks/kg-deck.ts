@@ -47,9 +47,9 @@ export const RIM = path([
   [-4.9, -1.6],
   [-3.2, -3.2],
   [-1, -4.7],
-  [1.5, -5.85],
-  [4, -6.5],
-  [6.2, -6.6],
+  [1.5, -6],
+  [3.7, -6.7],
+  [5.8, -6.95],
 ]);
 const PLATE = slabs("#f3f5f4", 0, 0.1);
 const UNDER = slabs("#e3ddd1", 0, 0.16);
@@ -97,6 +97,26 @@ function brim(m: Street) {
     plates(under, [inset(RIM, a), y0], [inset(RIM, b), y1]);
   }
   under.into(m, UNDER);
+  // Cut off flat where it meets the wall towards the lane.
+  const end: Point[] = [
+    [6.95, 6.5],
+    [6.95, 6.38],
+    [6.5, 6],
+    [5.75, 5.6],
+    [4.8, 5.25],
+    [4.8, 6.78],
+    [6.33, 6.78],
+  ];
+  m.sheet(
+    end.length - 2,
+    1,
+    (u, v) => {
+      const i = Math.round(u * (end.length - 2));
+      const [z, y] = v ? end[i + 1] : end[0];
+      return [5.8, y, z];
+    },
+    paint("#e6e2d8", 0.1),
+  );
   // The glass leans out over the plates.
   const [low, high] = [inset(RIM, 0.66), inset(RIM, 0.3)];
   const behind = inset(RIM, 0.36);

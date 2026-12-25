@@ -37,9 +37,9 @@ const TOP = 16.5;
 const BACK = [8.9, 18.3, 26.6];
 const WIDE = 27.4;
 
-const CONCRETE = paint("#a9a8a4", 0.1);
-const SHADE = paint("#8f908f", 0.12);
-const PLATES = paved("#c3c7ca", 1.22, 2.4, 0.08);
+const CONCRETE = paint("#cdc0a6", 0.12);
+const SHADE = paint("#b9ac93", 0.14);
+const PLATES = paved("#d6cbb4", 1.22, 2.4, 0.1);
 const DARK = metal("#6f7274", 0.05);
 
 function girder(m: Street) {

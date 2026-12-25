@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { asphalt } from "./road-material";
 import { patch } from "./shaders";
+import { signalOn } from "./signal-turns";
 import { drawAtlas } from "./street";
 
 const paving = /* glsl */ `
@@ -58,18 +59,7 @@ varying vec4 vMat; varying vec2 vPlace; varying vec3 vSpot, vEye;`,
 uniform sampler2D uAtlas;
 vec2 grainN = vec2(0.); float bump = 0.;
 ${asphalt}${paving}
-/** Whether this lamp of a signal is lit now, see cycle in street.ts. */
-float signalOn(float code) {
-  float start = floor(code / 16.), side = floor(mod(code, 16.) / 8.), lens = mod(code, 8.);
-  float s = fract(uTime / 52. + start / 16. + side * .5) * 52., flash = step(.5, fract(s));
-  // Green for 19 seconds, flashing for the last three as in all of the Emirates.
-  if (lens < .5) return s < 16. ? 1. : s < 19. ? flash : 0.;
-  if (lens < 1.5) return step(19., s) * step(s, 22.);
-  if (lens < 2.5) return step(22., s);
-  float walk = s < 25. ? 0. : s < 38. ? 1. : s < 44. ? flash : 0.;
-  return lens < 3.5 ? step(s, 25.) + step(44., s) : walk;
-}
-float joint(float d, float half_, float w) { return clamp((half_ - d) / max(w, 1e-4) + .5, 0., 1.) * min(1., half_ * 2. / max(w, 1e-4)); }`,
+${signalOn}float joint(float d, float half_, float w) { return clamp((half_ - d) / max(w, 1e-4) + .5, 0., 1.) * min(1., half_ * 2. / max(w, 1e-4)); }`,
       color: /* glsl */ `
 float code = floor(vMat.a + .5);
 vec3 c = vMat.rgb * vMat.rgb; // close enough to linear

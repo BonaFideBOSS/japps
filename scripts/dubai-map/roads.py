@@ -62,6 +62,14 @@ def spans(rules, key):
 
 seg = []
 osm = known.Ways()
+
+
+def finished(ways):
+    """Whether OpenStreetMap has all these ways in use by now, without a note of works or with their asphalt laid."""
+    tags = [osm.of[w][3] for w in ways if w in osm.of]
+    return len(tags) == len(ways) and all("construction" not in v or v.get("surface") in ("asphalt", "paved", "concrete", "paving_stones") for v in tags)
+
+
 for at_row, (r, line) in enumerate(zip(rows, g)):
     if r["subtype"] == "water" or line.geom_type != "LineString":
         continue
@@ -92,7 +100,7 @@ for at_row, (r, line) in enumerate(zip(rows, g)):
     single = [tuple(q.get("between") or (0, 1)) for q in r["access_restrictions"] or [] if q["access_type"] == "denied"
               and (q.get("when") or {}).get("heading") == "backward" and not (q.get("when") or {}).get("mode")]
     base = dict(row=at_row, span=(0.0, 1.0), lanes=None, line=line, kind=kind, link="is_link" in every, oneway=bool(single), w=0.0,
-                build="is_under_construction" in every, zebra=r["subclass"] == "crosswalk",
+                build="is_under_construction" in every and not finished(ways), zebra=r["subclass"] == "crosswalk",
                 steps=r["class"] == "steps", blocks=bool(ways & sites.BLOCKS), levels=levels, tunnels=tunnels, open=None,
                 con=[(q["connector_id"], q["at"]) for q in r["connectors"] or []], name=english(r["names"]))
     if kind > 8 or line.length < 0.5:

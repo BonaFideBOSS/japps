@@ -1,5 +1,9 @@
 // All towers of jlt-towers-*.ts with their places, for coast.ts.
 import type * as THREE from "three";
+import { bonningtonTower } from "./jlt-almas-bonnington";
+import { indigoTower } from "./jlt-cde-indigo";
+import { lakeCityTower } from "./jlt-cde-lake-city";
+import { palladiumTower } from "./jlt-cde-palladium";
 import { lakesideResidence } from "./jlt-lakeside";
 import { orraEmbankment } from "./jlt-orra";
 import {
@@ -20,12 +24,7 @@ import {
   upperHouse,
 } from "./jlt-towers-canal";
 import { PLOTS, type Plot } from "./jlt-towers-data";
-import {
-  indigoTower,
-  mblResidence,
-  mblRoyal,
-  platinumTower,
-} from "./jlt-towers-lake";
+import { mblResidence, mblRoyal, platinumTower } from "./jlt-towers-lake";
 import {
   alSeefTowers,
   businessCentre,
@@ -40,14 +39,11 @@ import {
 import { armadaTowers, sabaTower1, sabaTowers } from "./jlt-towers-park";
 import { sevenCity, tajTower } from "./jlt-towers-taj";
 import {
-  bonningtonTower,
   dubaiGateOne,
   goldcrestExecutive,
-  lakeCityTower,
   lakeTerrace,
   lakeViewTower,
   madinaTower,
-  palladiumTower,
   reefTower,
   verdeTower,
   windTowerOne,
