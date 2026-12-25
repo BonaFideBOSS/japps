@@ -1,8 +1,10 @@
 // Kerbs, pavements, signs and street furniture of one 250 m square, built in
 // the worker from public/dubai/street and shown only close to the camera.
+
 import { decodeLines, type Packed } from "./format";
+import { paverAt } from "./homes/style";
 import { drape, type Ground, hash, type MeshData, offsets } from "./mesh";
-import { flatten, signPanel } from "./roads";
+import { flatten } from "./roads";
 import {
   ARCHES,
   BRUSHED,
@@ -13,8 +15,12 @@ import {
   KERB,
   KERB_BW,
   KERB_WHITE,
+  KERB_YB,
+  LAID,
   LAMP,
   type Look,
+  MAST_AMBER,
+  MAST_WHITE,
   METAL,
   PAINT,
   PAVERS,
@@ -28,7 +34,20 @@ import {
   sweep,
   TACTILE,
   TEXT,
+  VERGE,
 } from "./solid";
+import {
+  arrowBoard,
+  boardWidth,
+  drawBoard,
+  lampOf,
+  spikes,
+  strips,
+  vergeCold,
+  vergeHeads,
+  vergeLamp,
+  vergePools,
+} from "./verges";
 
 export const CHUNK = 250;
 const PER = 8;
@@ -145,9 +164,11 @@ export const lampHeads: readonly (readonly Head[])[] = [
   ],
   // The Walk: dark square post with one flat arm.
   [[7.9, 1.05]],
+  // From ten on: main roads after pictures.
+  ...vergeHeads,
 ];
 /** White light instead of sodium amber. */
-export const lampCold = [4, 9];
+export const lampCold = [4, 9, ...vergeCold];
 /** Width of the pool of light under each type, and how far out it lies. */
 export const lampPools: readonly (readonly [number, number])[] = [
   [46, 0],
@@ -160,10 +181,35 @@ export const lampPools: readonly (readonly [number, number])[] = [
   [46, 0],
   [30, 3.4],
   [22, 2.4],
+  ...vergePools,
 ];
 
 /** A street light. `far` gives a slim version that hides inside the full one. */
-export function lamp(s: Solid, type: number, far = false) {
+export function lamp(
+  s: Solid,
+  type: number,
+  far = false,
+  stretch = 1,
+  box = 0,
+) {
+  const from = s.count;
+  if (type > 9) vergeLamp(s, type - 10, far, stretch, box);
+  else plainLamp(s, type, far);
+  // Poles show faintly at night, lit by their own lamp.
+  const top = lampHeads[type][0][0] * stretch;
+  const { mat, uv, position } = s;
+  const foot = position[from * 3 + 1];
+  for (let i = from; i < s.count; i++) {
+    if (mat[i * 4 + 3] !== METAL) continue;
+    const y = position[i * 3 + 1] - foot;
+    mat[i * 4 + 3] = lampCold.includes(type) ? MAST_WHITE : MAST_AMBER;
+    uv[i * 2] = Math.max(top - y, 0);
+    uv[i * 2 + 1] = y;
+  }
+}
+
+/** The ten lamps from before the main roads were looked at, see street_tiles.py. */
+function plainLamp(s: Solid, type: number, far: boolean) {
   const heads = lampHeads[type];
   const [top] = heads[0];
   const metal: Look =
@@ -351,6 +397,7 @@ export function buildStreet(
   kerbs(arrays, c, ground, s);
   const plates: Hanging[] = [];
   furniture(arrays, meta.words as string[], c, ground, s, plates);
+  strips(arrays, range(arrays.h_c, c), ground, s);
   return { mesh: s.build(), text: lettering(plates) };
 }
 
@@ -407,11 +454,23 @@ function pavements(
   for (let i = a; i < b; i++) {
     const turn = ((q_a[i] * 1) / 180) * Math.PI;
     const [ca, sa] = [Math.cos(turn), Math.sin(turn)];
-    // From ten upwards the paving belongs to one district.
-    const look: Look =
-      q_s[i] > 9
-        ? [q_s[i] - 9, 0, 0, PAVERS]
-        : [200, 200, 200, PAVING + q_s[i]];
+    // Beside main roads: level with the asphalt from 30, behind a kerb from 36.
+    const verge = q_s[i] >= 30 && q_s[i] < 40 ? q_s[i] - 30 : -1;
+    // From ten upwards the paving belongs to one district, from forty upwards
+    // to a community, see paver_of in communities.py.
+    const laid = q_s[i] >= 40 ? paverAt(q_s[i] - 40) : null;
+    const look: Look = laid
+      ? [
+          Number.parseInt(laid.tone.slice(1, 3), 16),
+          Number.parseInt(laid.tone.slice(3, 5), 16),
+          Number.parseInt(laid.tone.slice(5, 7), 16),
+          LAID + laid.pattern,
+        ]
+      : verge >= 0
+        ? [verge, 0, 0, VERGE]
+        : q_s[i] > 9
+          ? [q_s[i] - 9, 0, 0, PAVERS]
+          : [200, 200, 200, PAVING + q_s[i]];
     const holes: number[] = [];
     let count = 0;
     const first = ring;
@@ -421,7 +480,10 @@ function pavements(
     }
     const flat = xy.subarray(at * 2, (at + count) * 2);
     at += count;
-    const lift = PATH - (q_s[i] === 8 ? 0.03 : 0);
+    const lift =
+      verge >= 0 && verge < 6
+        ? ROAD - 0.012
+        : PATH - (q_s[i] === 8 || verge >= 6 ? 0.03 : 0);
     flatten(
       flat,
       holes,
@@ -440,7 +502,7 @@ function pavements(
     // Close the outer edge down to the ground. It leans inwards, so that it
     // stays behind the kerbs.
     let from = 0;
-    for (let r = first; r < ring; r++) {
+    for (let r = first; r < ring && (verge < 0 || verge > 5); r++) {
       const n = counts[r];
       for (let k = 0; k < n; k++) {
         const [p, q] = [from + k, from + ((k + 1) % n)];
@@ -544,6 +606,7 @@ const KERBS: Record<number, Look> = {
   3: [214, 212, 204, KERB_BW],
   4: [128, 125, 120, KERB_WHITE],
   5: [142, 143, 145, KERB],
+  6: [214, 212, 204, KERB_YB],
 };
 /** Width and look of the strip behind the kerb, by its number. */
 const BANDS: Record<number, [number, Look]> = {
@@ -564,6 +627,8 @@ interface Hanging {
   width: number;
   height: number;
   depth: number;
+  /** The whole plate, where the lettering covers only its middle. */
+  whole?: number;
 }
 
 function furniture(
@@ -612,6 +677,10 @@ function furniture(
     }
     s.place(x, stand, z, angle);
     if (kind <= 9) lamp(s, kind);
+    else if (kind >= 13 && kind <= 19)
+      lamp(s, kind - 3, false, lampOf(kind - 3 + m * 256)[1], n);
+    else if (kind === 46) spikes(s, m / 10, n);
+    else if (kind === 47) arrowBoard(s, m > 0, lift > 0.02);
     else if (kind === 10) mast(s, m / 8, n, cycle(i));
     else if (kind === 11) {
       s.tube([0, 0, 0], [0, 3.6, 0], 0.06, 0.055, 8, grey);
@@ -634,18 +703,19 @@ function furniture(
           height: 0.42,
           depth: 0.022,
         });
-    } else if (kind === 29) {
-      const type = n >> 6;
-      const p = signPanel(m / 10, type, (n >> 3) & 7, n & 7);
+    } else if (kind === 28) {
+      // Plates of the gantries in verges.ts.
+      const text = words[p_t[i]];
       plates.push({
-        text: words[p_t[i]],
+        text,
         panel: true,
         at: [x, base + ROAD + lift, z],
         angle,
-        offset: [p.x, p.y],
-        width: p.width,
-        height: p.height,
-        depth: 0.115,
+        offset: [0, 0],
+        width: boardWidth(text, m / 8),
+        whole: m / 8,
+        height: n / 25,
+        depth: 0.066,
       });
     } else if (kind >= 20 && kind <= 26) sign(s, kind, m);
     else thing(s, kind, seed, m, n);
@@ -796,7 +866,9 @@ function lens(
  * on top of the cycle; street-material.ts lights them in turn.
  */
 function signal(s: Solid, x: number, y: number, z: number, cycle: number) {
-  s.box(0.6, 1.3, 0.03, x, y - 0.12, z, black);
+  // A black board with a white rim, as all over the city.
+  s.box(0.72, 1.42, 0.02, x, y - 0.18, z - 0.012, white);
+  s.box(0.62, 1.32, 0.03, x, y - 0.13, z, black);
   s.box(0.36, 1.06, 0.2, x, y, z + 0.02, black);
   const colors = [
     [40, 230, 120],
@@ -825,16 +897,18 @@ function mast(s: Solid, arm: number, lanes: number, cycle: number) {
       [0.24, -0.1],
       [0.24, 0.14],
       [0.15, 0.18],
-      [0.11, 6.7],
-      [0.02, 6.74],
+      [0.11, 6.55],
+      [0.02, 6.6],
     ],
     10,
     grey,
   );
   const reach = Math.max(arm, 2.2);
-  s.tube([0, 5.9, 0], [-reach, 6.25, 0], 0.085, 0.05, 8, grey);
-  signal(s, -reach + 0.35, 5.35, 0.06, cycle);
-  if (lanes > 2 && reach > 6) signal(s, -reach * 0.5, 5.25, 0.06, cycle);
+  s.tube([0, 6.3, 0], [-reach, 6.3, 0], 0.085, 0.06, 8, grey);
+  // Two heads over the lanes, three over wide roads, and one low on the post.
+  const heads = reach < 4.4 ? 1 : lanes > 3 && reach > 8.5 ? 3 : 2;
+  for (let i = 0; i < heads; i++)
+    signal(s, -reach + 0.4 + i * 3.4, 5.72, 0.09, cycle);
   signal(s, -0.02, 2.75, 0.13, cycle);
 }
 
@@ -1320,6 +1394,9 @@ function openShelter(s: Solid) {
 
 // ----- names and directions -----
 
+/** Pixels to the metre on the plates of gantries. */
+const PANEL = 72;
+
 /** Sort the plates into one picture and cut their quads out of it. */
 function lettering(hanging: Hanging[]): StreetText | null {
   if (!hanging.length) return null;
@@ -1328,7 +1405,7 @@ function lettering(hanging: Hanging[]): StreetText | null {
   let [x, y, row] = [0, 0, 0];
   const solid = new Solid();
   for (const h of hanging) {
-    const size = h.panel ? 72 : 240;
+    const size = h.panel ? PANEL : 240;
     const [w, t] = [Math.round(h.width * size), Math.round(h.height * size)];
     const key = `${h.text}${w}`;
     let p = known.get(key);
@@ -1362,6 +1439,21 @@ function lettering(hanging: Hanging[]): StreetText | null {
         [p.x, p.y],
       ],
     );
+    // Plain stretches of a long plate borrow one pixel of its colour.
+    for (const e of h.whole && h.whole > h.width ? [-1, 1] : []) {
+      const [u, v] = [ox + a * e, ox + ((h.whole as number) / 2) * e];
+      const [l, r] = [Math.min(u, v), Math.max(u, v)];
+      solid.face(
+        [
+          [l, b, h.depth],
+          [r, b, h.depth],
+          [r, b + h.height, h.depth],
+          [l, b + h.height, h.depth],
+        ],
+        [255, 255, 255, TEXT],
+        [0, 1, 2, 3].map(() => [p.x + 2.5, p.y + 2.5]),
+      );
+    }
   }
   const height = y + row;
   for (let i = 0; i < solid.uv.length; i += 2) {
@@ -1407,10 +1499,15 @@ export function drawLettering({ width, height, plates }: StreetText) {
     c.beginPath();
     c.rect(x, y, w, h);
     c.clip();
-    c.fillStyle = p.panel ? "#123f86" : "#1a4c94";
+    if (p.panel) {
+      drawBoard(c, p.text, [x, y, w, h], PANEL, write);
+      c.restore();
+      continue;
+    }
+    c.fillStyle = "#1a4c94";
     c.fillRect(x, y, w, h);
     c.strokeStyle = c.fillStyle = "#f4f5f3";
-    const edge = p.panel ? 4 : 3;
+    const edge = 3;
     c.lineWidth = edge;
     c.beginPath();
     c.roundRect(
@@ -1421,84 +1518,12 @@ export function drawLettering({ width, height, plates }: StreetText) {
       edge * 3,
     );
     c.stroke();
-    const parts = p.text.split("|");
-    if (!p.panel) {
-      const [ar, en] = parts;
-      if (ar && ar !== en) {
-        write(ar, x + w / 2, y + h * 0.32, w - 26, h * 0.36, "center", true);
-        write(en, x + w / 2, y + h * 0.71, w - 26, h * 0.29, "center", false);
-      } else
-        write(
-          en,
-          x + w / 2,
-          y + h * 0.52,
-          w - 26,
-          h * 0.4,
-          "center",
-          ar === en,
-        );
-      c.restore();
-      continue;
-    }
-    const [ref, arrow, ...names] = parts;
-    const lines = names.length / 2;
-    const gutter = arrow === "3" ? 62 : 0;
-    const foot = arrow === "1" ? 46 : 0;
-    const step = (h - 26 - foot) / lines;
-    for (let i = 0; i < lines; i++) {
-      const top = y + 13 + step * i;
-      const right = x + w - 18 - gutter;
-      const room = w - 36 - gutter;
-      const size = Math.min(step * 0.42, 46);
-      write(
-        names[i * 2],
-        right,
-        top + step * 0.27,
-        room - (ref && !i ? 84 : 0),
-        size,
-        "right",
-        true,
-      );
-      write(
-        names[i * 2 + 1],
-        x + 18,
-        top + step * 0.72,
-        room,
-        size * 0.88,
-        "left",
-        false,
-      );
-    }
-    if (ref) {
-      // Route numbers sit on a white shield.
-      c.beginPath();
-      c.roundRect(x + 16, y + 16, 74, 42, 8);
-      c.fill();
-      c.fillStyle = "#123f86";
-      write(ref, x + 53, y + 38, 66, 26, "center", false);
-      c.fillStyle = "#f4f5f3";
-    }
-    const point = (cx: number, cy: number, turn: number) => {
-      c.save();
-      c.translate(cx, cy);
-      c.rotate(turn);
-      c.beginPath();
-      for (const [u, v] of [
-        [-5, 19],
-        [-5, -2],
-        [-16, -2],
-        [0, -20],
-        [16, -2],
-        [5, -2],
-        [5, 19],
-      ])
-        c.lineTo(u, v);
-      c.closePath();
-      c.fill();
-      c.restore();
-    };
-    if (arrow === "1") point(x + w / 2, y + h - 34, Math.PI);
-    else if (arrow === "3") point(x + w - 42, y + h / 2, Math.PI / 4);
+    const [ar, en] = p.text.split("|");
+    if (ar && en) {
+      write(ar, x + w / 2, y + h * 0.32, w - 26, h * 0.36, "center", true);
+      write(en, x + w / 2, y + h * 0.71, w - 26, h * 0.29, "center", false);
+    } else
+      write(ar || en, x + w / 2, y + h * 0.52, w - 26, h * 0.4, "center", !en);
     c.restore();
   }
   return canvas.transferToImageBitmap();

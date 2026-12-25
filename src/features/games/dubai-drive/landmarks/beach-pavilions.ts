@@ -54,7 +54,7 @@ interface House {
 // biome-ignore format: a table of places
 const HOUSES: House[] = [
   // Buffalo Wild Wings
-  { ring: [[1283.7, 426.7], [1301.1, 437.7], [1307.9, 427.2], [1290.4, 416.2]], kind: "dark", top: 8.6, names: [["north", "BUFFALO WILD WINGS", "#ffd23a", 0.62], ["street", "BUFFALO WILD WINGS", "#ffd23a", 0.6], ["south", "LEOPOLD'S OF LONDON"]] },
+  { ring: [[-650.3, -1.4], [-666.7, -13], [-671, -7.3], [-695.9, 7.9], [-677.2, 23.4], [-666.4, 11], [-663.6, 13.3]], kind: "dark", top: 8.6, names: [["north", "BUFFALO WILD WINGS", "#ffd23a", 0.62], ["street", "BUFFALO WILD WINGS", "#ffd23a", 0.6], ["south", "LEOPOLD'S OF LONDON"]] },
   // Aprons & Hammers
   { ring: [[-690.1, 24.4], [-707.4, 44.6], [-725.5, 29.2], [-708.2, 9.6]], kind: "flat", names: [["sea", "APRONS & HAMMERS", "#ff4a3a", 0.7], ["north", "APRONS & HAMMERS", "#ff4a3a", 0.6]] },
   // Bombay Bungalow and its neighbours

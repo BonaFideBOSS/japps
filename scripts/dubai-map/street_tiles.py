@@ -13,15 +13,21 @@ import pickle
 import re
 import sys
 import time
+import types
 
 import numpy as np
 import shapely
 
+import areas
 import carparks
+import communities
 import decks
+import gantries
 import roadtiles
 import sites
+import verges
 from common import *
+from roadsides import LOOKS
 
 T0 = time.time()
 TOP = Y0 + NY * BLOCK
@@ -52,7 +58,7 @@ top, low = np.maximum.reduceat(pts[:, 2], start[:-1]), np.minimum.reduceat(pts[:
 street_of = R["names"][R["name"]]
 
 # --- text on signs --------------------------------------------------------------------
-t = pq.read_table(WORK / "data/d_segment.parquet", columns=["speed_limits", "destinations", "names"])
+t = pq.read_table(WORK / "data/d_segment.parquet", columns=["id", "speed_limits", "destinations", "names", "geometry"])
 limit = np.zeros(N, int)
 v = t["speed_limits"].to_pylist()
 for i in np.flatnonzero(kind <= 8):
@@ -60,15 +66,36 @@ for i in np.flatnonzero(kind <= 8):
         a, b = q.get("between") or (0, 1)
         if q["max_speed"] and not (q.get("when") or {}).get("mode") and (a or 0) <= R["span"][i].mean() <= (1 if b is None else b):
             limit[i] = q["max_speed"]["value"]
+number_of = {v: k for k, v in enumerate(t["id"].to_pylist())}
+
+
+def turn_to(i, q):
+    """Degrees to the right by which the way that a destination names leaves the end of road i, 0 where the map does not tell."""
+    k = number_of.get(q["to_segment_id"], row[i])
+    if k == row[i]:  # the road itself: straight on
+        return 0.0
+    way, end = project(shapely.from_wkb([t["geometry"][int(k)].as_py()]))[0], shapely.points(span(i)[-1, :2])
+    s, L = shapely.line_locate_point(way, end), shapely.length(way)
+    ahead = s < 6 or s <= L - 6 and q["final_heading"] != "backward"
+    far = float(np.clip(s + (45 if ahead else -45), 0, L))
+    if abs(far - s) < 6 or shapely.distance(way, end) > 40:
+        return 0.0
+    a, b, c = (shapely.get_coordinates(p)[0] for p in (shapely.line_interpolate_point(LN[i], max(LEN[i] - 25, 0)), end, shapely.line_interpolate_point(way, far)))
+    u, w = b - a, c - b
+    return -float(np.degrees(np.arctan2(u[0] * w[1] - u[1] * w[0], u @ w)))
+
+
 v = t["destinations"].to_pylist()
 goes = {}
 for i in np.flatnonzero((kind <= 3) & paved):
-    d = v[row[i]]
-    if d and R["span"][i, 1] > 0.999:  # they are read at the end of the road
-        goes[int(i)] = [([(NEW_NAMES.get(l["value"], (l["value"],))[0], l["type"]) for l in q["labels"] or []], q["to_segment_id"]) for q in d]
+    # They are read at the end of the road; those for the other direction hang there.
+    d = [q for q in v[row[i]] or [] if (q["when"] or {}).get("heading") != "backward"] if R["span"][i, 1] > 0.999 else []
+    if d:
+        goes[int(i)] = [([(l["value"], l["type"]) for l in q["labels"] or []], turn_to(i, q)) for q in d]
 ARABIC = {"Abu Dhabi": "أبو ظبي", "Al Sharjah": "الشارقة", "Sharjah": "الشارقة", "Dubai": "دبي", "Al Ain": "العين", "Hatta": "حتا",
           "Ajman": "عجمان", "Jabal Ali": "جبل علي", "Jebel Ali": "جبل علي", "Deira": "ديرة", "Bur Dubai": "بر دبي", "Jumeira": "جميرا",
           "Airport": "المطار", "Ariport": "المطار", "Burj Khalifa": "برج خليفة", "Dubai Mall": "دبي مول", "The Dubai Mall": "دبي مول"}
+ENGLISH = {}  # the other way round, for names that are mapped in Arabic only
 arabic_of = np.array([""] * N, dtype=object)
 
 
@@ -86,6 +113,8 @@ for i in np.flatnonzero(kind <= 8):
     if e and a:
         ARABIC.setdefault(e, a)
         arabic_of[i] = a
+        if not gantries.arabic_in(e):
+            ENGLISH.setdefault(a, e)
 del t, v
 for r in pq.read_table(WORK / "data/division.parquet", columns=["names"])["names"].to_pylist():
     e, a = both(r)
@@ -190,8 +219,20 @@ DISTRICT = [(MAMSHA, 14), (MARINA, 17), (SZR, 12), (BUR_DUBAI, 11), (DEIRA, 10),
 KERBS = [(MAMSHA, 5, 3), (DOWNTOWN, 5, 4), (SZR, -4, 0), (named("Al Hisn Street", 14, BUR_DUBAI), 4, 2), (BUR_DUBAI, 2, 2), (DEIRA, 2, 1), (BARSHA_HEIGHTS, 2, 0), (BARSHA, 4, 2), (FORECOURTS, 3, 0), (CLUSTERS, -2, 0), (FURJAN, -2, 0), (ACADEMIC, -2, 0)]  # below zero: not painted at crossings either
 for _g in [OLD, SZR, DOWNTOWN, BOULEVARD, MAMSHA, CROWNS, DECEMBER, RIGGA, DEIRA, BUR_DUBAI, *[q for q, _ in DISTRICT]]:
     shapely.prepare(_g)
+COMMUNITY = communities.Paving(areas.outlines())
 isin = lambda g, p: bool(shapely.contains_xy(g, p[0], p[1]))
 STATIONS = shapely.STRtree(ig[icls == "bus_station"])
+
+
+# --- sides of the main roads after pictures, see roadsides.py and verges.py -------------------------
+SIDE = net["side"]
+_modelled = shapely.union_all([sites.cleared(), sites.own(), *sites.rings("plain")])
+shapely.prepare(_modelled)
+MODELLED = np.zeros(N, bool)  # beside places modelled as a whole everything stays as their files ask for it
+MODELLED[np.isin(np.arange(N), shapely.STRtree(LN).query(_modelled, predicate="intersects"))] = True
+RAMP_OF = {g["branch"]: g["road"] for g in net["gores"]}
+GORES = net["gores"]
+_at_gore = shapely.STRtree(shapely.points([at_ for g in GORES for at_ in [(g["wedge"] or g["rim"] or [np.zeros((1, 2))])[0][0]]]))
 
 
 # Bays of car parks without mapped lanes: open end and the way noses point.
@@ -222,7 +263,10 @@ def zone(table, x, y, other):
 
 
 def district(x, y):
-    return next((v for g, v in DISTRICT if shapely.contains_xy(g, x, y)), 0)
+    """Paving of a district seen in pictures; from 40 upwards it comes from the card of the community."""
+    code = next((v for g, v in DISTRICT if shapely.contains_xy(g, x, y)), 0)
+    laid = None if code else COMMUNITY(x, y)
+    return code if laid is None else 40 + laid
 
 
 def paving(x, y):
@@ -297,6 +341,19 @@ def lanes_to(i, d):
     return int(R["pair"][i, 0 if d > 0 else 1]) or (0 if oneway[i] else 1)
 
 
+def dense(i, step=5.0, feet=False):
+    """Points along a road no more than `step` metres apart, how far along they lie, and normals to its left.
+    `feet`: also right before it begins to climb or to sink, where the asphalt on the ground ends."""
+    c, s = span(i), cum(i)
+    q = np.concatenate([np.linspace(a, b, max(int((b - a) / step), 1) + 1) for a, b in zip(s[:-1], s[1:])])
+    if feet:
+        flat = np.abs(c[:, 2]) < 0.02
+        q = np.concatenate([q, s[:-1][flat[:-1] & ~flat[1:]] - 0.3, s[1:][flat[1:] & ~flat[:-1]] + 0.3])
+    q = np.unique(q.clip(0, s[-1]))
+    c = np.column_stack([np.interp(q, s, c[:, m]) for m in range(3)])
+    return c, q, normals(c[:, :2])
+
+
 def normals(c):
     """Mitred unit normals (left of travel), the same as `offsets` in mesh.ts."""
     d = np.diff(c, axis=0)
@@ -325,6 +382,52 @@ def ribbon(i, test, grow=0.0):
             q = shapely.polygons(np.vstack([c[k:e + 1, :2] + n[k:e + 1], (c[k:e + 1, :2] - n[k:e + 1])[::-1]]))
             yield q if q.is_valid else shapely.union_all([shapely.make_valid(q), shapely.buffer(shapely.linestrings(c[k:e + 1, :2]), wide(i, s[k]) / 2 + grow, cap_style="flat")])
         k = e + 1
+
+
+def stretch(i, test, grow=0.0, more=0, step=2.0):
+    """The same for stretches that begin or end between two points of the road, with `more` samples at both ends."""
+    c, s, n = dense(i, step)
+    n, own = n * (wide(i, s) / 2 + grow)[:, None], np.isin(s, cum(i))
+    e = np.flatnonzero(np.diff(np.r_[0, test(c[:, 2]).astype(int), 0]))
+    for a, b in zip(e[::2], e[1::2]):
+        k = np.arange(max(a - more, 0), min(b + more, len(c)))
+        k = k[own[k] | (k == k[0]) | (k == k[-1])]
+        if len(k) > 1:
+            yield shapely.make_valid(shapely.polygons(np.vstack([c[k, :2] + n[k], (c[k, :2] - n[k])[::-1]])))
+
+
+def thinned(c, off):
+    """A line without the points that lie within `off` of the way between those that stay. In space: shapely.simplify
+    looks at the plan only, so a parapet over a straight bridge lost all its heights."""
+    keep, todo = {0, len(c) - 1}, [(0, len(c) - 1)]
+    while todo:
+        a, b = todo.pop()
+        if b - a < 2:
+            continue
+        way, away = c[b] - c[a], c[a + 1:b] - c[a]
+        t = np.clip(away @ way / max(way @ way, 1e-9), 0, 1)
+        far = np.linalg.norm(away - t[:, None] * way, axis=1)
+        k = int(far.argmax())
+        if far[k] > off:
+            keep.add(a + 1 + k)
+            todo += [(a, a + 1 + k), (a + 1 + k, b)]
+    return c[sorted(keep)]
+
+
+def lanes_of(i, slack=0.0):
+    """Outlines of the lanes of road i, without its shoulders, where it lies on the ground. `slack` is left out at both sides."""
+    c, s, n = dense(i, 10.0)
+    first, lane = (R["layout"][i, 0] + (R["layout"][i, 1] - R["layout"][i, 0]) * np.clip(s / LEN[i], 0, 1)[:, None]).T
+    right = wide(i, s) / 2 - first  # metres to the right of the middle
+    left = right - lane * lanes[i]
+    for a, b in verges.runs(np.abs(c[:, 2]) < 0.3):
+        k = slice(a, b + 1)
+        yield shapely.make_valid(shapely.polygons(np.vstack([c[k, :2] - n[k] * (right[k] - slack)[:, None], (c[k, :2] - n[k] * (left[k] + slack)[:, None])[::-1]])))
+
+
+def lean(p, q, z):
+    """What the ground at q, beside a deck `z` metres up, lacks to that below its middle p: decks lie level across, see roads.ts."""
+    return (terrain_at(p) - terrain_at(q)) * np.clip(np.abs(z) / 2, 0, 1)
 
 
 def polygons(g):
@@ -396,6 +499,7 @@ def pack(path, meta, arrays):
 # Furniture codes shared with street.ts.
 LAMP2, LAMP1, LAMPX, LAMP0, NEEDLE, TEE, TWIN, CROWN, SWAN, SQUARE = range(10)
 MAST, POST, WALK = 10, 11, 12
+PLATE, SPIKE, BEND = 28, 46, 47  # lettering of the plates of a gantry, red posts at the tip of a gore, arrows in bends
 SPEED, STOP, YIELD, KEEP_RIGHT, CHEVRON, CROSS, NAME, PANEL = 20, 21, 22, 23, 24, 26, 27, 29
 HYDRANT, BIN, BENCH, BOLLARD, LIFT, GATE, CABINET, METER, SHELTER, BUSPOLE, BLOCKS, BOOTH, CHARGER, VENDING, POSTBOX = range(30, 45)
 MANHOLE, DRAIN, ARROW, SLOW, NUMBER, BUS, RAMP = range(50, 57)
@@ -434,11 +538,26 @@ def tile(t):
     houses, high = blds[b], tall[b]
     htree = shapely.STRtree(houses)
     level = lambda z: np.abs(z) < 0.02
+    sides_ = verges.Verges(types.SimpleNamespace(road=road, kind=kind, side=SIDE, oneway=oneway, link=link, LN=LN, LEN=LEN, wide=wide, dense=dense, at=at, run=run,
+                                                 modelled=MODELLED, parent=RAMP_OF, tree=rtree, lean=lean))
     ground = {i: list(ribbon(i, level)) for i in road}
     # Everything a pavement or a lamp must keep clear of besides the streets.
-    above = [(int(i), q) for i in ids if top[i] > 0.02 and kind[i] != 9 for q in ribbon(i, lambda z: z > 0.02, 0.35)]
+    above = [(int(i), q) for i in ids if top[i] > 0.02 and kind[i] != 9 for q in stretch(i, lambda z: z > 0.02, 0.35, 1)]
     ramps = [q for i in ids if (top[i] > 0.02 or low[i] < -0.02) and kind[i] != 9
              for q in ribbon(i, lambda z: (z > 0.02) & (z < 3.2) | (z < -0.02) & (z > -5), 0.5)]
+    # A ramp may have its next point far away and high up: its low part is found between the points.
+    for i in ids:
+        if (kind[i] <= 8 or kind[i] >= 20) and top[i] > 0.02:
+            c, s, n = dense(i, 4.0)
+            for a, b in verges.runs((c[:, 2] > 0) & (c[:, 2] < 3.6)):
+                w = (np.array([wide(i, v) for v in s[a:b + 1]]) / 2 + 0.4)[:, None]
+                ramps.append(shapely.make_valid(shapely.polygons(np.vstack([c[a:b + 1, :2] + n[a:b + 1] * w, (c[a:b + 1, :2] - n[a:b + 1] * w)[::-1]]))))
+    # Every road begins to climb or to sink behind its last level point. No wider than the asphalt, whose barriers stand close by.
+    ramps += [q for i in ids if (kind[i] <= 8 or kind[i] >= 20) and (top[i] > 0.02 or low[i] < -0.02)
+              for q in stretch(i, lambda z: (z != 0) & (z > -5.2) & (z < 3.6), 0.05, 1)]
+    # Tracks in the street, wherever a tram runs level with it or nearly so.
+    tracks = shapely.union_all([q for i in ids if kind[i] in (21, 23) for q in stretch(i, lambda z: np.abs(z) < 3.6)])
+    shapely.prepare(tracks)
     atree = shapely.STRtree([q for _, q in above])
 
     # --- lay-bys with parallel parking --------------------------------------------------
@@ -494,7 +613,8 @@ def tile(t):
                 k = e + 2
     # --- paved ground ------------------------------------------------------------------------
     solid = shapely.union_all(houses) if len(houses) else shapely.Polygon()
-    park = [shapely.difference(q, shapely.buffer(solid, 0.3)) for q in lots[ltree.query(room, predicate="intersects")]]
+    walls = shapely.buffer(solid, 0.3)
+    park = [shapely.difference(q, walls) for q in lots[ltree.query(room, predicate="intersects")]]
     knots = ntree.query(room)
     discs = [shapely.Point(p).buffer(min(wide(a[0], a[1]) for a in v) / 2 - 0.02, quad_segs=8) for k in knots
              for p, v in [(nat[k], [a for a in nodes[k] if a[4]] or nodes[k])] if level(at(v[0][0], v[0][1])[2])]
@@ -502,7 +622,11 @@ def tile(t):
         near = [i for i in rtree.query(shapely.points(p), predicate="dwithin", distance=0.3) if paved[i]]
         if near and level(at(near[0], shapely.line_locate_point(LN[near[0]], shapely.points(p)))[2]):
             discs.append(shapely.Point(p).buffer(min(wide(i, 0) for i in near) / 2 - 0.05, quad_segs=5))
-    A = shapely.union_all([q for v in ground.values() for q in v] + bay_shapes + park + discs, grid_size=0.001)
+    tarmac = shapely.union_all([q for v in ground.values() for q in v], grid_size=0.001)  # ribbons as drawn, their square corners too
+    shapely.prepare(tarmac)
+    wedges = [GORES[k] for k in _at_gore.query(room.buffer(300), predicate="intersects")]
+    wedges = [g for g in wedges if not MODELLED[g["road"]] and not MODELLED[g["branch"]]]
+    A = shapely.union_all([tarmac] + bay_shapes + park + discs + [shapely.intersection(g["fill"], room) for g in wedges if g["fill"] is not None], grid_size=0.001)
     A = A.buffer(0.3, join_style="mitre", mitre_limit=1.5).buffer(-0.3, join_style="mitre", mitre_limit=1.5)
     nrad = nradius[knots]
     ktree = shapely.STRtree(shapely.points(nat[knots])) if len(knots) else None
@@ -547,8 +671,14 @@ def tile(t):
     # The land along streets in built-up areas.
     town = shapely.union_all(shapely.buffer(shapely.points(lived[ptree.query(room.buffer(60))]), 45, quad_segs=2))
     strip = {0: 1.6, 1: 1.6, 2: 3.4, 3: 3.4, 4: 3.0, 5: 2.6, 6: 2.4, 7: 1.5, 8: 1.0}
-    zones = [q for i in road for q in ribbon(i, level, 0.05 if kind[i] > 3 and shapely.intersects(SANDY, LN[i]) else strip[kind[i]])] + [shapely.buffer(q, 2.2, quad_segs=2) for q in bay_shapes] + [shapely.buffer(q, 1.0, quad_segs=2) for q in park]
+    zones = [q for i in road if i not in sides_.open_right for q in ribbon(i, level, 0.05 if kind[i] > 3 and shapely.intersects(SANDY, LN[i]) else strip[kind[i]])] + [shapely.buffer(q, 2.2, quad_segs=2) for q in bay_shapes] + [shapely.buffer(q, 1.0, quad_segs=2) for q in park]
     P = shapely.intersection(shapely.difference(shapely.union_all(zones, grid_size=0.001), A), town)
+    # --- roadsides: no pavement where the asphalt ends in a shoulder; medians after pictures
+    sides_.measure(kerb, room, A)
+    rims = sides_.bands()
+    P = shapely.difference(P, rims)
+    between = shapely.union_all([g for _, g in sides_.regions])
+    shapely.prepare(between)
     # Medians and islands are kerbed as a whole.
     median = []
     for q in polygons(shapely.difference(room, A)):
@@ -561,6 +691,8 @@ def tile(t):
         if not town.contains(c) and mean > 3 and not round_:
             continue
         if len(htree.query(q, predicate="intersects")):
+            continue
+        if not between.is_empty and shapely.area(shapely.intersection(q, between)) > 0.5 * q.area:
             continue
         median.append((q, mean > 1.9 or round_, round_))
     M = shapely.union_all([q for q, green, _ in median if green])
@@ -590,13 +722,20 @@ def tile(t):
     drop = [shapely.polygons([e - v * 1.2 - u * h, e - v * 1.2 + u * h, e + v * 1.25 + u * h, e + v * 1.25 - u * h]) for e, v, u, h, *_ in crossings]
     void = shapely.union_all([*ramps, *trench])
     cyc = [shapely.buffer(LN[i], 1.6, cap_style="flat") for i in ids if kind[i] == 11 and top[i] < 0.02]
-    keepout = shapely.union_all([solid, void, SITE] + [shapely.buffer(LN[i], width[i, 0] / 2 + 0.4, cap_style="flat") for i in ids if kind[i] in (21, 23) and low[i] > -0.02 and top[i] < 0.02])
-    P = shapely.difference(shapely.union_all([P, *small]), shapely.union_all([keepout, M]))
+    keepout = shapely.union_all([solid, void, SITE, tracks.buffer(0.4, cap_style="flat", join_style="mitre")])
+    flat, raised = sides_.grounds(keepout)
+    small += [q for g, style in raised if style is None for q in polygons(g)]
+    M = shapely.union_all([shapely.difference(M, rims), *[g for g, style in raised if style is not None]])
+    P = shapely.difference(shapely.union_all([P, *[shapely.difference(q, rims) for q in small]]), shapely.union_all([keepout, M]))
     P = P.buffer(-0.28, join_style="mitre").buffer(0.28, join_style="mitre", mitre_limit=2)
     M = shapely.difference(M, keepout).buffer(-0.15, join_style="mitre").buffer(0.15, join_style="mitre", mitre_limit=2)
     P, M = (shapely.intersection(shapely.difference(q, A), room) for q in (P, M))
     P = shapely.MultiPolygon([q for q in polygons(P) if q.area > 9 or q.area > 2 and shapely.intersects(FORECOURTS, q)])  # no lone slabs between buildings
     walk = shapely.union_all([P, M])
+    beyond_ = shapely.union_all([A, walk, keepout, *[g for g, _ in flat]])
+    for style in {s for _, s in sides_.outside}:
+        g = shapely.intersection(shapely.difference(shapely.union_all([q for q, s in sides_.outside if s == style]), beyond_), room)
+        flat.append((g.buffer(-0.3, join_style="mitre").buffer(0.3, join_style="mitre", mitre_limit=2), style))
     shapely.prepare(walk)
     ramped = [k for k, (e, v, *_) in enumerate(crossings) if shapely.contains_xy(walk, *(e + v * 0.6))]
     dropped = shapely.union_all([drop[k] for k in ramped])
@@ -613,7 +752,14 @@ def tile(t):
     paint += [shapely.buffer(q, 1) for q, *_ in median] + [shapely.buffer(q, 2) for q in drop]
     paint += [shapely.difference(shapely.buffer(shapely.union_all([q for i in road if kind[i] <= 3 for q in ground[i]]), 2), shapely.buffer(solid, 16, quad_segs=2))]
     paint.append(CHECKED)
+    # --- roadsides: the paint of kerbs that pictures show
+    kerbed = collections.defaultdict(list)
+    for i in sides_.mine - sides_.open_right:
+        kerbed[LOOKS[SIDE[i]].kerb if LOOKS[SIDE[i]].part else None].append(i)
+    along = {c: shapely.union_all([q for i in kerbed[c] for q in ribbon(i, level, 2.0)]) for c in ("black and white", "yellow and black", "plain grey")}
+    paint += [along["black and white"], *[shapely.buffer(g, 1) for g, _ in raised]]
     paint = shapely.intersection(shapely.union_all(paint), town.buffer(60) if not town.is_empty else room)
+    paint = shapely.difference(paint, along["plain grey"])
     kn, kc, kxy, kchunk = [], [], [], []
 
     def lay(g, code):
@@ -640,6 +786,9 @@ def tile(t):
         lay(shapely.intersection(side, dropped), 1)
         rest = shapely.difference(side, dropped)
         broad = P.buffer(-0.6).buffer(0.9)
+        if not along["yellow and black"].is_empty:
+            lay(shapely.intersection(rest, along["yellow and black"]), 6)
+            rest = shapely.difference(rest, along["yellow and black"])
         for g, code, band in KERBS:
             here = shapely.intersection(rest, g)
             if here.is_empty:
@@ -678,11 +827,13 @@ def tile(t):
     fancy = lambda p: zone(FANCY, *p, 0)
     built = lambda p: town.contains(shapely.points(p))
     shapely.prepare(town)
+    # --- roadsides: lamps after pictures, but for streets whose district has lamps of its own
+    seen_lamps, mapped_lamps = sides_.lamps(lit_at, lambda i: not any(isin(g, at(i, LEN[i] / 2)[0]) for g in (MAMSHA, BOULEVARD, CROWNS, DECEMBER)))
     for i in road:
         k = kind[i]
-        if k > 7 or LEN[i] < 1:
+        if k > 7 or LEN[i] < 1 or i in sides_.lit:
             continue
-        gap = 28 if isin(BOULEVARD, at(i, LEN[i] / 2)[0]) else (46, 44, 38, 36, 34, 34, 38, 44)[k]
+        gap = 28 if isin(BOULEVARD, at(i, LEN[i] / 2)[0]) else (46, 44, 38, 36, 34, 28, 38, 44)[k]
         s = (-run[i]) % gap
         while s < LEN[i]:
             p, u, z = at(i, s)
@@ -697,13 +848,13 @@ def tile(t):
         half = np.array([wide(v[0], v[1]) / 2 for v in lamps])
         dl, dr = kerb(p, L, 26), kerb(p, -L, 26)
         across = kerb(p + L * (dl + 0.1)[:, None], L, 17) + 0.1
-        done = [tuple(q) for q in lit_at]
+        done = [tuple(q) for q in lit_at] + [tuple(v[0]) for v in seen_lamps]
         for n, (i, s, q, w, h, k) in enumerate(lamps):
             if h > 0.02:  # on a deck or ramp, standing on the barrier
                 if h > 1.2 and half[n] > 2.4:
                     e = q - L[n] * (half[n] + 0.2)
                     if not any(above[m][0] != i for m in atree.query(shapely.points(e), predicate="within")):
-                        add(LAMP1, e, turn(L[n]), h + 0.9)
+                        add(LAMP1, e, turn(L[n]), h + 0.9 + float(lean(q, e, h)[0]))
                 continue
             if oneway[i] and k <= 4 and dl[n] < half[n] + 5 and 1.0 < across[n] < 16:
                 e = q + L[n] * (dl[n] + across[n] / 2)
@@ -718,7 +869,7 @@ def tile(t):
                 continue
             done.append(tuple(e))
             wish.append((None, e, turn(L[n]), lamp_at(e, LAMPX if fancy(e) else LAMP1 if k <= 4 else LAMP0)))
-        for q in lit_at:
+        for q in lit_at[~mapped_lamps]:
             n = rtree.query_nearest(shapely.points(q), max_distance=25, all_matches=False)
             v = np.array(LN[n[0]].interpolate(LN[n[0]].project(shapely.points(q))).coords[0]) - q if len(n) else np.array([0, 1.0])
             wish.append((None, q, turn(v), lamp_at(q, LAMPX if fancy(q) else LAMP0)))
@@ -830,7 +981,7 @@ def tile(t):
             for n, (i, s, d, tr) in list(best.items())[:2]:
                 q = s + d * (tr + 5 if tr else wide(i, s) * 0.8 + 5)
                 if 1 < q < LEN[i] - 1 and len(best) > 1:
-                    put(i, q, -d, 1.0, NAME, "fore" if d > 0 else "back", 0, 0, f"{arabic_of[i] or ARABIC.get(n, '')}|{n}")
+                    put(i, q, -d, 1.0, NAME, "fore" if d > 0 else "back", 0, 0, f"{arabic_of[i] or ARABIC.get(n, '')}|{ENGLISH.get(n, '') if gantries.arabic_in(n) else n}")
     # Mapped furniture.
     here = np.flatnonzero(ipoint & shapely.contains_xy(home, np.nan_to_num(ixy, nan=1e9)))
     fixed = {"fire_hydrant": HYDRANT, "waste_basket": BIN, "bench": BENCH, "bollard": BOLLARD, "street_cabinet": CABINET, "block": BLOCKS,
@@ -898,6 +1049,8 @@ def tile(t):
     # Find the kerb for everything that asked for one, then test each place.
     ask = [v for v in wish if v[0] is not None]
     ready = [(v[3], np.asarray(v[1], float), 0.0, v[2], v[4] if len(v) > 4 else 0, 0, "") for v in wish if v[0] is None]
+    ready += [(code, p, z, a, round(high * 4), box, "") for p, a, z, code, high, box, _ in seen_lamps if mine(p)]
+    ready += [(BEND, p, z, a, to_right, 0, "") for p, a, z, to_right in sides_.bends() if mine(p)]
     if ask:
         base = [at(v[0], v[1]) for v in ask]
         p, u = np.array([q[0] for q in base]), np.array([q[1] for q in base])
@@ -912,7 +1065,7 @@ def tile(t):
                 if z < 0 or k >= 30:
                     continue
                 h, off = half, 0.2
-                z += 0.9
+                z += 0.9 + float(lean(q, q + e * (h + off), z)[0])
             elif h > half + 6:
                 continue
             f = {"back": -w, "fore": w, "road": -e}[face]
@@ -937,7 +1090,9 @@ def tile(t):
         ground_ = z < 0.02
         code = np.array([v[0] for v in ready])
         flush = code == DRAIN
+        bad |= ground_ & (code >= 13) & (code <= 19) & (shapely.distance(tarmac, q) < 0.2)
         bad |= ground_ & ~flush & (shapely.distance(q, A) < size * 0.9) if not A.is_empty else False
+        bad |= ground_ & shapely.dwithin(q, tracks, 0.3)
         a, _ = htree.query(q, predicate="dwithin", distance=0.35)
         bad[a] = True
         a, _ = htree.query(q, predicate="dwithin", distance=1.4)
@@ -946,7 +1101,7 @@ def tile(t):
         if not void.is_empty:
             bad |= ground_ & (shapely.distance(q, void) < 0.2)
         a, k = atree.query(q, predicate="within")
-        big = (code <= SQUARE) | (code == MAST)
+        big = (code <= SQUARE) | (code == MAST) | (code >= 13) & (code <= 19)
         for n, m in zip(a, k):
             i = above[m][0]
             h = at(i, float(np.clip(shapely.line_locate_point(LN[i], q[n]), 0, LEN[i])))[2]
@@ -1037,46 +1192,60 @@ def tile(t):
     np.save(SPOTS / f"{t[0]}_{t[1]}.npy", np.array([q[:5] for q in props if q[0] in (STALLS, BAYS)]).reshape(-1, 5))
 
     # --- decks: barriers, piers and signs over the road -----------------------------------------------------------
-    rails, piers, frames = [], [], []
+    rails, piers, frames, boards = [], [], [], []
 
     def fence(c, z, code, test):
-        """Keep the stretches of an offset line that pass, cut to this tile."""
-        ok = np.array([test(q, h) and mine(q) for q, h in zip(c, z)])
-        k = 0
-        while k < len(c):
-            if ok[k]:
-                e = k
-                while e + 1 < len(c) and ok[e + 1]:
-                    e += 1
-                if e > k:
-                    rails.append((code, c[k:e + 1], z[k:e + 1]))
-                k = e
-            k += 1
+        """Keep the stretches of an offset line whose points pass, cut to this tile: its neighbour goes on from there."""
+        ok = shapely.contains_xy(room, c)
+        ok[ok] = test(c[ok], z[ok])
+        for a, b in verges.runs(ok):
+            whole = shapely.linestrings(np.column_stack([c[a:b + 1], z[a:b + 1]]))
+            for q in shapely.get_parts(np.atleast_1d(shapely.intersection(whole, home))):
+                if q.geom_type == "LineString" and q.length > 0.3:
+                    e = shapely.get_coordinates(q, include_z=True)
+                    rails.append((code, e[:, :2], e[:, 2]))
 
-    def dense(i, step=5.0):
-        c, s = span(i), cum(i)
-        q = np.unique(np.concatenate([np.linspace(a, b, max(int((b - a) / step), 1) + 1) for a, b in zip(s[:-1], s[1:])]))
-        c = np.column_stack([np.interp(q, s, c[:, m]) for m in range(3)])
-        return c, q, normals(c[:, :2])
+    def clear(gap):
+        """Whether level points stand so far from the asphalt, and clear of ramps."""
+        def test(c, z):
+            q = shapely.points(c)
+            return (np.abs(z) < 0.02) & (shapely.distance(A, q) > gap) & (void.is_empty or shapely.distance(void, q) > 0.3)
+        return test
 
-    def inside_other(i, q, z, slack):
-        for m in atree.query(shapely.points(q), predicate="within"):
+    def inside_other(i, c, z, slack):
+        """Which points lie on another road at their own height."""
+        out, q = np.zeros(len(c), bool), shapely.points(c)
+        for n, m in zip(*atree.query(q, predicate="within")):
             j = above[m][0]
-            if j != i and kind[j] < 20:
-                s = shapely.line_locate_point(LN[j], shapely.points(q))
-                if shapely.distance(LN[j], shapely.points(q)) < wide(j, s) / 2 + slack and abs(at(j, s)[2] - z) < 1.3:
-                    return True
-        return False
+            if j != i and kind[j] < 20 and not out[n]:
+                s = shapely.line_locate_point(LN[j], q[n])
+                out[n] = shapely.distance(LN[j], q[n]) < wide(j, s) / 2 + slack and abs(at(j, s)[2] - z[n]) < 1.3
+        return out
 
     for i in map(int, ids):
         k = kind[i]
         if top[i] > 0.02 and k not in (9, 12) and not (flag[i] & 4 and k <= 8 and top[i] < 1):
-            c, s, n = dense(i)
-            w = np.array([wide(i, v) for v in s]) / 2
             if k <= 11:
+                # Every metre near the ground: beside open roads the parapet takes over where the barrier there ends.
+                c, s, n = dense(i, 1.0)
+                m = np.isin(s, cum(i)) | (np.arange(len(s)) % 5 == 0) | (np.abs(c[:, 2]) < 0.6)
+                c, s, n = c[m], s[m], n[m]
+                foot = 0.0 if i in sides_.open_right else 0.35
+                crowned = street_of[i] in ("Al Khail Road", "Umm Suqeim Street") and not link[i]
+
+                def test(e, z):
+                    ok = (z > foot) & ~shapely.contains_xy(BARE, e) & ((z > 0.5) | ~shapely.contains_xy(A, e))
+                    ok[ok] = ~inside_other(i, e[ok], z[ok], -0.35)
+                    return ok
+
                 for sd in (1, -1):
-                    e = c[:, :2] + n * (sd * (w + (0.2 if k <= 8 else 0.05)))[:, None]
-                    fence(e, c[:, 2], PARAPET if k <= 8 else HANDRAIL, lambda q, h: h > 0.35 and not shapely.contains_xy(BARE, *q) and not inside_other(i, q, h, -0.35))
+                    e = c[:, :2] + n * (sd * (wide(i, s) / 2 + (0.2 if k <= 8 else 0.05)))[:, None]
+                    before = len(rails)
+                    fence(e, c[:, 2], verges.CROWNS if crowned else PARAPET if k <= 8 else HANDRAIL, test)
+                    for m in range(before, len(rails)):  # as high as the edge of the deck, which lies level across
+                        code, q, z = rails[m]
+                        p = shapely.get_coordinates(shapely.line_interpolate_point(LN[i], shapely.line_locate_point(LN[i], shapely.points(q))))
+                        rails[m] = code, q, z + lean(p, q, z)
             # Piers every 28 m where nothing runs underneath.
             gap = 30 if k >= 20 else 28
             mate = None
@@ -1105,7 +1274,7 @@ def tile(t):
                             piers.append((*q, z, turn(u), half * (0.42 if twin else 0.86), 2 if k >= 20 else 1 if k >= 9 else 0))
                     break
         # Steel rails and concrete walls beside fast roads.
-        if k <= 1 and paved[i] and not link[i] and low[i] > -0.02 and LEN[i] > 20:
+        if k <= 1 and paved[i] and not link[i] and low[i] > -0.02 and LEN[i] > 20 and i not in sides_.mine:
             c, s, n = dense(i, 9)
             w = np.array([wide(i, v) for v in s]) / 2
             d = kerb(c[:, :2], n, 26)
@@ -1113,10 +1282,9 @@ def tile(t):
             thin = np.median(gapw) < 3.2
             if isin(SZR, at(i, LEN[i] / 2)[0]) and np.median(gapw) < 9:
                 # Guard rails on both edges of the median and a steel fence down its middle.
-                clear = lambda q, h: abs(h) < 0.02 and shapely.distance(A, shapely.points(q)) > 0.18 and (void.is_empty or shapely.distance(void, shapely.points(q)) > 0.3)
-                fence(c[:, :2] + n * (d + 0.42)[:, None], c[:, 2], WBEAM, clear)
+                fence(c[:, :2] + n * (d + 0.42)[:, None], c[:, 2], WBEAM, clear(0.18))
                 before = len(rails)
-                fence(c[:, :2] + n * (d + gapw / 2)[:, None], c[:, 2], FENCE, clear)
+                fence(c[:, :2] + n * (d + gapw / 2)[:, None], c[:, 2], FENCE, clear(0.18))
                 for m in range(len(rails) - 1, before - 1, -1):
                     q = shapely.points(rails[m][1].mean(0))
                     if any(o[0] == FENCE and shapely.distance(shapely.linestrings(o[1]), q) < 1 for o in rails[:before]):
@@ -1127,65 +1295,122 @@ def tile(t):
                 walled = (far < w + 5) & (strip_ > 0.9) & (strip_ < 9)
                 for run_ in np.split(np.arange(len(c)), np.flatnonzero(np.diff(walled)) + 1):
                     if walled[run_[0]] and len(run_) > 2:
-                        fence(c[run_, :2] - n[run_] * (far[run_] + 0.45)[:, None], c[run_, 2], JERSEY, clear)
+                        fence(c[run_, :2] - n[run_] * (far[run_] + 0.45)[:, None], c[run_, 2], JERSEY, clear(0.18))
                 continue
             off = np.where(d < w + 4, d, w) + (np.clip(gapw / 2, 0.3, 1.6) if thin else 0.75)
             e = c[:, :2] + n * off[:, None]
-            if not thin or i < 10 ** 9:
-                clear = lambda q, h: abs(h) < 0.02 and shapely.distance(A, shapely.points(q)) > 0.25 and (void.is_empty or shapely.distance(void, shapely.points(q)) > 0.3)
-                before = len(rails)
-                fence(e, c[:, 2], JERSEY if thin else WBEAM, clear)
-                if thin:  # both carriageways ask for the same wall
-                    for m in range(len(rails) - 1, before - 1, -1):
-                        q = shapely.points(rails[m][1].mean(0))
-                        if any(o[0] == JERSEY and shapely.distance(shapely.linestrings(o[1]), q) < 1 for o in rails[:before]):
-                            rails.pop(m)
+            before = len(rails)
+            fence(e, c[:, 2], JERSEY if thin else WBEAM, clear(0.25))
+            if thin:  # both carriageways ask for the same wall
+                for m in range(len(rails) - 1, before - 1, -1):
+                    q = shapely.points(rails[m][1].mean(0))
+                    if any(o[0] == JERSEY and shapely.distance(shapely.linestrings(o[1]), q) < 1 for o in rails[:before]):
+                        rails.pop(m)
 
-    refs = lambda q: re.sub(r"\s*\((North|South|East|West)\)|\s*\(.*", lambda m: "", q).strip()
-    placed = []
+    # --- roadsides: signs over the road, see gantries.py; then barriers, which guard their posts --------------------
+    posts = []
+    driven = [q for i in road if kind[i] <= 7 for q in lanes_of(i, 0.1)]
+    driven_ = shapely.STRtree(driven)
+
+    def blocked(line, foot, high):
+        """Whether a deck, a parapet or the metro passes between `foot` and `high` metres above a line."""
+        for m in atree.query(line, predicate="dwithin", distance=1):
+            j, body = above[m]
+            z = at(j, float(shapely.line_locate_point(LN[j], shapely.centroid(shapely.intersection(line.buffer(1), body)))))[2]
+            if z - (1.5 if kind[j] <= 8 else 0.5 if kind[j] < 20 else 1.25) < high + 0.3 and z + 1.2 > foot:
+                return True
+        for m in VIADUCTS.query(line, predicate="dwithin", distance=5):
+            s = shapely.line_locate_point(METRO[m][0], shapely.centroid(line))
+            z = float(np.interp(s, METRO[m][1], METRO[m][2]))
+            if z > 0 and z - 1.4 < high + 0.3 and z + 1.3 > foot:
+                return True
+        return False
+
     for i in road:
-        if i not in goes or LEN[i] < 25:
-            continue
-        ways = {}
-        for labels, to in goes[i]:
-            text = []
-            for v, ty in labels:
-                if ty != "route_ref" and v not in text:
-                    text.append(v)
-            ref = next((refs(v) for v, ty in labels if ty == "route_ref"), "")
-            if text:
-                ways.setdefault(tuple(text[:2]), ref)
-        if not ways:
-            continue
-        s = max(LEN[i] - 70, LEN[i] * 0.4)
-        p, u, z = at(i, s)
-        if not mine(p) or z < -0.05 or any(np.hypot(*(p - q)) < 90 and u @ o > 0.8 for q, o in placed):
-            continue
-        if any(at(above[m][0], float(shapely.line_locate_point(LN[above[m][0]], shapely.points(p))))[2] > z + 2 for m in atree.query(shapely.buffer(shapely.points(p), 6), predicate="intersects")):
-            continue
-        half = wide(i, s) / 2
-        r = right(u)
-        dr, dl = kerb(p, r, 22)[0], kerb(p, -r, 22)[0]
-        if z > 0.02:
-            dr = dl = half
-        ways = list(ways.items())[:3]
-        n = min(len(ways), max(int((half * 2) // 5), 1))
-        type_ = 0 if n > 1 or half > 6.5 else 1
-        if dr > half + 5 or (type_ == 0 and dl > half + 5):
-            continue
-        pole_r, pole_l = p + r * (dr + 0.9), p - r * (dl + 0.7)
-        if z < 0.02 and (shapely.distance(A, shapely.points(pole_r)) < 0.3 or (type_ == 0 and shapely.distance(A, shapely.points(pole_l)) < 0.3)):
-            continue
-        if any(shapely.dwithin(FORECOURTS, shapely.points(q), 1) for q in (pole_r, pole_l)):  # no post in the lanes of a deck
-            continue
-        placed.append((p, u))
-        mid = p + r * ((dr - dl) / 2 + 0.1)
-        reach = (dr + dl) / 2 + 0.8
-        frames.append((*mid, z, turn(-u), reach, type_, n))
-        for m, (text, ref) in enumerate(ways[:n]):
-            arrow = 1 if n > 1 and m == 0 else 3
-            lines = [f"{ARABIC.get(q, '')}|{q}" for q in text]
-            add(PANEL, mid, turn(-u), z, int(reach * 10), type_ * 64 + n * 8 + m, "|".join([ref, str(arrow), *lines]))
+        for v in SIGNPOSTS.get(i, ()):
+            p, u, z = at(i, v["s"])
+            if not mine(p) or MODELLED[i]:
+                continue
+            w, r = wide(i, v["s"]), right(u)
+            first, lw = R["layout"][i, 0] + (R["layout"][i, 1] - R["layout"][i, 0]) * float(np.clip(v["s"] / LEN[i], 0, 1))
+            v = gantries.fitted(v, w)
+            portal, plates = gantries.frame(v, w, first, lw, int(lanes[i]))
+            dr, dl = kerb(p, r, 22)[0], kerb(p, -r, 22)[0]
+            gap_l = kerb(p - r * (dl + 0.1), -r, 8)[0] + 0.1
+            if max(dr, dl) > w / 2 + 5:
+                continue
+            east, west = dr + 1.15, -(dl + min(1.15, gap_l / 2))
+            stand = [east, west] if portal else [east] if v["side"] > 0 else [west]
+            feet_ = shapely.points([p + r * x for x in stand])
+            if (shapely.distance(A, feet_) < 0.3).any() or shapely.dwithin(feet_, tracks, 0.6).any() or SITE.contains(feet_).any() or shapely.dwithin(FORECOURTS, feet_, 1).any() \
+                    or len(htree.query(feet_, predicate="dwithin", distance=0.8)[0]) or len(atree.query(feet_, predicate="within")[0]) or len(driven_.query(feet_, predicate="within")[0]):
+                continue
+            tips = [*stand, *(x + e * long / 2 for _, x, long, *_ in plates for e in (-1, 1))]
+            if blocked(shapely.linestrings([p + r * min(tips), p + r * max(tips)]), min(q[3] for q in plates), max(q[3] + q[4] for q in plates)):
+                continue
+            posts += [p + r * x for x in stand]
+            face = turn(-u)
+            frames.append((*p, z, face, west, east, 0 if portal else 1 if v["side"] > 0 else 2, lw))
+            for n, (what, x, long, foot, tall_, colour, arrows, start_) in enumerate(plates):
+                boards.append((*p, z, face, x, long, foot, tall_, colour, what, arrows, start_, lw))
+                way = gantries.way(v)
+                if "ways" in v:
+                    _, refs_, names_, bend_ = v["ways"][n]
+                    v = v | dict(turn_refs=refs_, turn=names_, away=0, flight=False)
+                    way = gantries.way(v, bend_)
+                words_ = (v["refs"], v["ahead"]) if what == gantries.LONG else (v["turn_refs"], v["turn"])
+                note = f"#{what}{colour}|" + (v["number"] if what == gantries.NUMBER else "|".join(
+                    [",".join(words_[0]), str(v["away"] or "") if what == gantries.TURN else "", ("a" if v["flight"] else "") + way if what == gantries.TURN else "", *[q for e, a_ in words_[1] for q in (a_, e)]]))
+                # The plate hangs as high as its frame, in the middle of the road; the ground below its letters may lie lower.
+                add(PLATE, p + r * x, face, z + foot + float((terrain_at(p) - terrain_at(p + r * x))[0]), round(long * 8), round(tall_ * 25), note)
+    for q, a in verges.unipoles(sides_, mine):
+        near_ = shapely.points(q)
+        if shapely.distance(A, near_) > 6 and not len(htree.query(near_, predicate="dwithin", distance=9)) and not shapely.dwithin(void, near_, 6) and not SITE.contains(near_) \
+                and not len(atree.query(near_, predicate="dwithin", distance=10)):
+            frames.append((*q, 0.0, a, -6, 6, 3, 0.0))
+    here_ = [g for g in wedges if g["nose"] is not None]
+    level_paths = [int(i) for i in ids if kind[i] in (10, 11) and top[i] < 0.02 and low[i] > -0.02]
+    closed = shapely.union_all([A.buffer(0.14, quad_segs=2), tarmac, void.buffer(0.3, quad_segs=2), SITE.intersection(room) if room.intersects(SITE) else shapely.Polygon(), *drop,
+                               tracks.buffer(0.5, join_style="mitre")])
+    shapely.prepare(closed)
+    for code, c in sides_.barriers(closed, [g["nose"][0] for g in here_], posts, LN[level_paths]):
+        line = shapely.intersection(shapely.linestrings(c), home)
+        # Nobody puts a crash barrier between a shop and its pavement.
+        near_ = htree.query(line, predicate="dwithin", distance=4.5)
+        if len(near_):
+            line = shapely.difference(line, shapely.union_all(shapely.buffer(htree.geometries[near_], 4.5, quad_segs=2)))
+        for q in shapely.get_parts(np.atleast_1d(line)):
+            if q.geom_type == "LineString" and q.length > 3:
+                e = shapely.get_coordinates(q)
+                rails.append((code, e, np.zeros(len(e))))
+    # Where a ramp keeps beside its road, a wall on the asphalt parts them; it ends where the usual barriers begin.
+    for g in wedges:
+        if g["wall"] is not None:
+            for q in shapely.get_parts(np.atleast_1d(shapely.intersection(shapely.linestrings(g["wall"]), home))):
+                if q.geom_type == "LineString" and q.length > 3:
+                    rails.append((verges.JERSEY, shapely.get_coordinates(q), np.zeros(shapely.get_num_coordinates(q))))
+    for q, u, gap_ in [g["nose"] for g in here_]:
+        # Red posts at the tip, in up to three rows behind each other: only those that stand clear of every lane.
+        rows_ = 0
+        for n, back in enumerate((0.5, 3.2, 5.9)):
+            spots = [q - u * back + right(u) * x for x in verges.spikes(round(gap_ * 10) / 10, back)]
+            if not len(driven_.query(shapely.points(spots), predicate="dwithin", distance=0.15)[0]):
+                rows_ |= 1 << n
+        if mine(q) and rows_:
+            add(SPIKE, q, turn(-u), 0, round(gap_ * 10), rows_)
+    wedges = verges.trimmed(wedges, driven, driven_)
+    strips = list(verges.hatching(wedges, mine))
+    hatched = [shapely.make_valid(shapely.polygons(np.vstack([a, b[::-1]]))) for g in wedges if g["wedge"] is not None for a, b in [g["wedge"]]]
+    if hatched:  # no arrow points into the paint that closes a wedge
+        on_road = [n for n, q in enumerate(props) if q[0] == ARROW]
+        n, _ = shapely.STRtree(hatched).query(shapely.points([props[k][1:3] for k in on_road]), predicate="within") if on_road else ((), ())
+        gone = {on_road[k] for k in n}
+        props = [q for n, q in enumerate(props) if n not in gone]
+    done_boxes = []
+    for k in knots:
+        if nbox[k] and mine(nat[k]):
+            around = [int(i) for i in rtree.query(shapely.points(nat[k]), predicate="dwithin", distance=30) if paved[i] and kind[i] <= 5 and not link[i] and top[i] < 0.02 and low[i] > -0.02 and not MODELLED[i]]
+            strips += verges.boxes(nat[k], around, LN, wide, A, done_boxes)
 
     # --- level footpaths, only where there is no street or pavement ----------------------------------------------------
     paths = [int(i) for i in ids if kind[i] in (10, 11, 12) and top[i] < 0.02 and low[i] > -0.02]
@@ -1205,6 +1430,7 @@ def tile(t):
     roof = shapely.intersection(decks.region(), room)
     if not roof.is_empty:
         A, P, M, red = (shapely.difference(q, roof) for q in (A, P, M, red))
+        flat = [(shapely.difference(g, roof), style) for g, style in flat]
         under = lambda x, y: shapely.contains_xy(roof, x, y)
         rails = [(k, q[:, :2], q[:, 2]) for k, c, z in rails for q in decks.outside(np.column_stack([c, z]))]
         cut = [(k, q, h) for k, c, h in zip(kc, kxy, kchunk) for q in decks.outside(np.asarray(c))]
@@ -1220,7 +1446,7 @@ def tile(t):
         # The model has its own barriers beside each ramp: none of the map's closes a lane there.
         mouths = decks.mouths()
         props = [v for v in props if not under(v[1], v[2]) and not (v[0] in (LIFT, GATE, BOLLARD, BLOCKS) and shapely.contains_xy(mouths, v[1], v[2]))]
-        piers, frames = ([v for v in q if not under(v[0], v[1])] for q in (piers, frames))
+        piers, frames, boards = ([v for v in q if not under(v[0], v[1])] for q in (piers, frames, boards))
     # --- cut to squares and pack ----------------------------------------------------------------------------------------
     cells = shapely.box(*np.array([(x0 + a * CELL, y1 - (c + 1) * CELL, x0 + (a + 1) * CELL, y1 - c * CELL) for c in range(40) for a in range(40)]).T)
     ctree = shapely.STRtree(cells)
@@ -1258,6 +1484,18 @@ def tile(t):
     left = left.buffer(-0.05, join_style="mitre").buffer(0.17, join_style="mitre", mitre_limit=1.5)
     if not roof.is_empty:  # ribbons end square to their road, so wedges stay open along the paving of the decks
         left = shapely.union(left, shapely.intersection(roof.buffer(2.6), FORECOURTS))
+    # No slit of sand where two ribbons meet at an angle or in different widths.
+    seams = []
+    for i in road:
+        for e, s in ((0, 0.0), (1, LEN[i])):
+            if kind[i] <= 6 and through[i, e, 0] >= 0 and LEN[i] > 2:
+                p, u, z = at(i, s)
+                if abs(z) < 0.02:
+                    r, w = right(u), wide(i, s) / 2 - 0.1
+                    seams.append(shapely.polygons([p - u * 0.4 - r * w, p + u * 0.4 - r * w, p + u * 0.4 + r * w, p - u * 0.4 + r * w]))
+    if seams:  # only the slits themselves: two faces in one plane would flicker
+        slits = shapely.difference(shapely.intersection(shapely.union_all(seams, grid_size=0.001), A), painted)
+        left = shapely.union_all([left, *[q.buffer(0.03, join_style="mitre", mitre_limit=1.5) for q in polygons(slits) if q.area > 0.002]], grid_size=0.001)
     left = shapely.intersection(left, A)
     d = collections.defaultdict(list)
     stone = shapely.union_all([shapely.intersection(q, room) for q in lots[ltree.query(room, predicate="intersects")] if PAVED.dwithin(q, 0.1) or STONE_BAYS.contains(q.representative_point())]
@@ -1273,21 +1511,27 @@ def tile(t):
         c = np.column_stack([c, z])
         w = c.copy()
         w[:, 2] *= 2
-        keep = shapely.get_coordinates(shapely.simplify(shapely.linestrings(w), 0.04), include_z=True)
+        keep = thinned(w, 0.04)
         d["e_k"].append(code)
         d["e_n"].append(len(keep))
         d["e_xy"].append(unit(keep[:, :2]))
         d["e_z"].append(np.round(keep[:, 2] * 50))  # centimetres: heights were doubled above
-    lamp = [q for q in props if q[0] <= SQUARE]
+    lamp = [q for q in props if q[0] <= SQUARE or 13 <= q[0] <= 19]
     loc = lambda q: unit(np.array([[q[0], q[1]]]))[0]
-    d["u"] = [(*loc(q[1:3]), round(q[3] * 100), round((q[4] % 6.2832) * 5000), q[0]) for q in lamp]
+    d["u"] = [(*loc(q[1:3]), round(q[3] * 100), round((q[4] % 6.2832) * 5000), q[0] if q[0] <= SQUARE else q[0] - 3 + 256 * q[5]) for q in lamp]
     d["v"] = [(*loc(q), round(q[2] * 100), round((q[3] % 6.2832) * 5000), round(q[4] * 100), q[5]) for q in piers]
-    d["g"] = [(*loc(q), round(q[2] * 100), round((q[3] % 6.2832) * 5000), round(q[4] * 100), q[5], q[6]) for q in frames]
+    turned = lambda a: round((a % 6.2832) * 5000)
+    d["gf"] = [(*loc(q), round(q[2] * 100), turned(q[3]), round(q[4] * 100), round(q[5] * 100), q[6]) for q in frames]
+    d["gp"] = [(*loc(q), round(q[2] * 100), turned(q[3]), *(round(v * 100) for v in q[4:8]), q[8] + 4 * q[9], q[10], round(q[11] * 100), round(q[12] * 100)) for q in boards]
     far = dict(rings=d, feet=feet)
 
     near = collections.defaultdict(list)
+    spot_of = lambda p: int(np.clip((y1 - p[1]) // CHUNK, 0, PER - 1)) * PER + int(np.clip((p[0] - x0) // CHUNK, 0, PER - 1))
     piece = []
-    for g, style in ((P, None), (M, 8), (red, 5)):
+    solid_ = lambda g: shapely.MultiPolygon(polygons(shapely.make_valid(g)))  # areas only, no stray lines
+    M = solid_(M)
+    kinds_ = [(solid_(shapely.intersection(M, solid_(g), grid_size=0.01)), style) for g, style in raised if style not in (None, 8)]
+    for g, style in ((P, None), (shapely.difference(M, shapely.union_all([g for g, _ in kinds_], grid_size=0.01), grid_size=0.01), 8), *kinds_, *flat, (red, 5)):
         piece += [(c, v, style) for c, v in squares(g)]
     if piece:
         c = shapely.centroid(np.array([v for _, v, _ in piece]))
@@ -1322,12 +1566,18 @@ def tile(t):
         near["k_k"].append(kc[k])
         near["k_n"].append(kn[k])
         near["k_xy"].append(unit(kxy[k]))
+    strips.sort(key=lambda v: spot_of(v[1][0]))
+    for what, a, b in strips:
+        near["h_c"].append(spot_of(a[0]))
+        near["h_k"].append(what)
+        near["h_n"].append(2 * len(a))
+        near["h_xy"].append(unit(np.stack([a, b], 1).reshape(-1, 2)))
     words = {"": 0}
     rows_ = []
     for k, x, y, z, a, m, n, text in props:
-        if not mine((x, y)):
+        if not mine((x, y)) and k != PLATE:  # the letters of a gantry stay with its frame, also across the border
             continue
-        q = int((y1 - y) // CHUNK) * PER + int((x - x0) // CHUNK)
+        q = spot_of((x, y))
         l = loc((x, y))
         rows_.append((q, k, *l, round(z * 100), round((a % 6.2832) * 5000), int(m), int(n), words.setdefault(text, len(words))))
     rows_.sort()
@@ -1337,7 +1587,8 @@ def tile(t):
         W = np.array(rows_, int).reshape(-1, 9)
         arrays = dict(q_c=np.array(near["q_c"], "u1"), q_s=np.array(near["q_s"], "u1"), q_a=np.array(near["q_a"], "u1"), q_r=np.array(near["q_r"], "u1"),
                       q_n=np.array(near["q_n"], "<u2"), q_xy=delta(near["q_xy"]), k_c=np.array(near["k_c"], "u1"), k_k=np.array(near["k_k"], "u1"),
-                      k_n=np.array(near["k_n"], "<u2"), k_xy=delta(near["k_xy"]), p_c=W[:, 0].astype("u1"), p_k=W[:, 1].astype("u1"),
+                      k_n=np.array(near["k_n"], "<u2"), k_xy=delta(near["k_xy"]),
+                      h_c=np.array(near["h_c"], "u1"), h_k=np.array(near["h_k"], "u1"), h_n=np.array(near["h_n"], "<u2"), h_xy=delta(near["h_xy"]), p_c=W[:, 0].astype("u1"), p_k=W[:, 1].astype("u1"),
                       p_xz=W[:, 2:4].astype("<i2").ravel(), p_y=W[:, 4].astype("<i2"), p_a=W[:, 5].astype("<u2"),
                       p_m=W[:, 6:8].clip(0, 255).astype("u1").ravel(), p_t=W[:, 8].astype("<u2"))
         size = pack(OUT / f"{t[0]}_{t[1]}.bin", dict(words=list(words)), {k: v for k, v in arrays.items() if v.size})
@@ -1352,6 +1603,18 @@ def polygons_of_lines(g):
 lived = urban()
 ptree = shapely.STRtree(shapely.points(lived))
 log("urban street points", len(lived))
+
+
+SIGNPOSTS = gantries.plan(R, net, LEN, street_of, at, ARABIC, goes)
+# Lines of the metro: course, metres along it, and how high above the ground its rails run, see metro.py.
+METRO = []
+for _l in json.loads((PUBLIC / "metro.json").read_text())["lines"]:
+    _p = np.array(_l["p"], float).reshape(-1, 4) * [1, -1, 1, 1]
+    if len(_p) > 1:
+        METRO.append((shapely.linestrings(_p[:, :2]), np.r_[0, np.cumsum(np.hypot(*np.diff(_p[:, :2], axis=0).T))], _p[:, 2] - _p[:, 3]))
+VIADUCTS = shapely.STRtree([q[0] for q in METRO])
+terrain_at(np.zeros((1, 2)))  # read once, before the tiles are shared out
+log("roads with gantries", len(SIGNPOSTS), "gantries", sum(map(len, SIGNPOSTS.values())), "to exits with a number", sum(bool(v.get("number")) for q in SIGNPOSTS.values() for v in q))
 
 
 def zlib_hash(s):
@@ -1376,7 +1639,8 @@ def PIECES(t, room):
         g = gok[k]
         c = gpts[gstart[g]:gstart[g + 1], :2]
         s = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]
-        w = gwidth[g, 0] + (gwidth[g, 1] - gwidth[g, 0]) * s / (s[-1] or 1)
+        # The tiles hold widths up to 255 / 8 m: beyond that the plain fill goes on, as a hard shoulder does.
+        w = np.minimum(gwidth[g, 0] + (gwidth[g, 1] - gwidth[g, 0]) * s / (s[-1] or 1), 255 / 8)
         n = normals(c) * (w / 2)[:, None]
         q = shapely.polygons(np.vstack([c + n, (c - n)[::-1]]))
         yield q if q.is_valid else shapely.make_valid(q)

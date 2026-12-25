@@ -13,7 +13,7 @@ import zlib
 import numpy as np
 
 import facts
-from common import PROJ, PUBLIC, english, load, project
+from common import PUBLIC, english, load, project
 
 import shapely
 

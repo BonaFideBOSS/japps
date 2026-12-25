@@ -420,7 +420,7 @@ export function DubaiDrive() {
         </div>
       </PlayPanel>
       <p className="dubai-credit">
-        Map data ©{" "}
+        ©{" "}
         <a
           href="https://www.openstreetmap.org/copyright"
           target="_blank"
@@ -428,7 +428,15 @@ export function DubaiDrive() {
         >
           OpenStreetMap contributors
         </a>
-        , Overture Maps, Microsoft and modified Copernicus Sentinel data 2026.
+        , Overture, Microsoft, modified Copernicus Sentinel data 2026,{" "}
+        <a
+          href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+          title="Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Copernicus DEM © DLR, Airbus
+        </a>
       </p>
     </>
   );

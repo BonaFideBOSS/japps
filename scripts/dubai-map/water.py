@@ -1,6 +1,5 @@
 """Stage 1: signed distance to the shoreline, 5 m pixels, positive in water."""
 import numpy as np
-import rasterio
 import shapely
 from rasterio.features import rasterize
 from rasterio.transform import from_origin

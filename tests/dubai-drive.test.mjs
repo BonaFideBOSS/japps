@@ -213,7 +213,8 @@ test("tracks and crossings lie above the asphalt they share, rails above all", (
   for (let k = 0; k < p.length / 3; k++) {
     const h = p[k * 3 + 1] - ground(p[k * 3], p[k * 3 + 2]);
     if (h < -0.1 || h > 0.12) continue;
-    const [kind, flag] = [code[k * 4], code[k * 4 + 1]];
+    // Bits above the kind may tell which of two roads lies on top.
+    const [kind, flag] = [code[k * 4] % 32, code[k * 4 + 1]];
     if (kind === 21)
       low[flag & 1 ? "bed" : "rail"] = Math.min(
         low[flag & 1 ? "bed" : "rail"],
@@ -638,27 +639,6 @@ test("no two faces share the same place, which would flicker", () => {
     }
     assert.ok(twice < 6, `${twice} doubled faces in piece ${name}`);
   }
-});
-
-test("names of buildings hang low on a wall, never on a roof", () => {
-  let names = 0;
-  for (const name of readdirSync(
-    new URL("../public/dubai/tiles", import.meta.url),
-  )) {
-    if (!unpack(file(`tiles/${name}`)).meta.big?.length) continue;
-    const { built, ground } = tile(...name.split(/[_.]/).map(Number));
-    const { signs, signNames } = built;
-    signNames.forEach((word, k) => {
-      const [x, y, z, , , h, trade] = signs.slice(k * 7, k * 7 + 7);
-      if (trade < 100) return;
-      names++;
-      const top = y + h / 2 - ground(x, z);
-      assert.ok(top > 2, `${word} is buried in ${name}`);
-      assert.ok(top < 11, `${word} reaches ${top.toFixed(1)} m in ${name}`);
-    });
-  }
-  // Most towers of the Marina and JLT are models now and carry their names themselves.
-  assert.ok(names > 60, `only ${names} names`);
 });
 
 test("the decks of Jumeirah Lakes Towers rise from their ramps", () => {

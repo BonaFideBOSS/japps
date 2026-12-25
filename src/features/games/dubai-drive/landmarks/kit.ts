@@ -1,7 +1,6 @@
 // Building blocks for hand-made models.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { loft, type Ring } from "../geometry";
 import { patch } from "../shaders";
 
 export { mergeGeometries };
@@ -115,25 +114,6 @@ export function outline(footprint: Point[], cx: number, cz: number): Point[] {
     area += x * v - u * z;
   });
   return area < 0 ? ring : ring.reverse();
-}
-
-export function skinned(
-  rings: Ring[],
-  color: number[],
-  roof: number[],
-  seed: number,
-  skin: THREE.Material,
-) {
-  const data = loft(rings, color, roof, seed);
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(data.position, 3));
-  for (const [name, [array, size]] of Object.entries(data.extra))
-    g.setAttribute(
-      name,
-      new THREE.BufferAttribute(array, size, !(array instanceof Float32Array)),
-    );
-  g.setIndex(new THREE.BufferAttribute(data.index, 1));
-  return new THREE.Mesh(g, skin);
 }
 
 export const scaled = (ring: Point[], s: number, dx = 0, dz = 0) =>

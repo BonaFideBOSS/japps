@@ -19,7 +19,7 @@ const { guessShare, qualityOf, savedChoice, saveChoice } = await import(
 );
 const { floats } = await import(`${game}/search.ts`);
 const { heap, outline } = await import(`${game}/rubble.ts`);
-const { ballAround, measure } = await import(`${game}/mesh.ts`);
+const { ballAround, measure, split, weld } = await import(`${game}/mesh.ts`);
 
 const device = { card: "", touch: false, cores: 8, memory: 8, texture: 16384 };
 
@@ -279,6 +279,36 @@ test("a point only has to look at the edges of a breakwater near it", () => {
   }
 });
 
+test("the longest breakwaters are ribbons of rock, and yards behind them level", () => {
+  // Three kilometres long, slanted, 12 m wide: a rectangle of open water around it.
+  const [along, across] = [
+    [2400, 1800],
+    [-7.2, 9.6],
+  ];
+  const ribbon = [
+    0,
+    0,
+    ...along,
+    along[0] + across[0],
+    along[1] + across[1],
+    ...across,
+  ];
+  const stones = [];
+  heap(ribbon, 0, 1.8, stones);
+  const count = stones.length / 5;
+  // About one for every two square metres, and a second row along the edge.
+  assert.ok(count > 25000 && count < 35000, `${count} boulders`);
+  const far = outline(ribbon, 20);
+  for (let i = 0; i < stones.length; i += 5)
+    assert.ok(far(stones[i], stones[i + 2]) > -2.5);
+  const yard = [];
+  heap([0, 0, 200, 0, 200, 200, 0, 200], 0, 1.8, yard);
+  for (let i = 0; i < yard.length; i += 5) {
+    const [x, z] = [yard[i], yard[i + 2]];
+    assert.ok(Math.min(x, z, 200 - x, 200 - z) < 15, `rock at ${x}, ${z}`);
+  }
+});
+
 test("meshes come from the worker with a ball around them", () => {
   const mesh = (position) => ({
     position: new Float32Array(position),
@@ -290,6 +320,42 @@ test("meshes come from the worker with a ball around them", () => {
   assert.deepEqual(a.ball, [2, 1, 0, Math.hypot(2, 1)]);
   assert.deepEqual(b.ball, [1, 1, 5, 4]);
   assert.deepEqual(ballAround(a.position), a.ball);
+});
+
+test("joining equal corners and cutting into pieces keeps every triangle", () => {
+  // Four squares side by side, each with corners of its own, as strips come.
+  const [position, code, index] = [[], [], []];
+  for (let k = 0; k < 4; k++) {
+    const x = k * 400 - 800;
+    position.push(x, 0, 0, x + 400, 0, 0, x + 400, 0, 9, x, 0, 9);
+    code.push(...[1, 2, 2, 1].flatMap((v) => [v, 0, 0, 7]));
+    index.push(...[0, 1, 2, 0, 2, 3].map((v) => v + k * 4));
+  }
+  const mesh = {
+    position: new Float32Array(position),
+    index: new Uint32Array(index),
+    extra: { aCode: [new Uint8Array(code), 4] },
+  };
+  const faces = (list) =>
+    list
+      .flatMap(({ position: p, index: q }) =>
+        Array.from({ length: q.length / 3 }, (_, t) =>
+          [0, 1, 2]
+            .map((c) => [...p.slice(q[t * 3 + c] * 3, q[t * 3 + c] * 3 + 3)])
+            .join("/"),
+        ),
+      )
+      .sort();
+  const joined = weld(mesh);
+  // The second square starts with another code than the first one ends with.
+  assert.equal(joined.position.length / 3, 16);
+  const same = weld({ ...mesh, extra: { aCode: [new Uint8Array(64), 4] } });
+  assert.equal(same.position.length / 3, 10);
+  for (const list of [[joined], [same], split(same, 2), split(same, 99, true)])
+    assert.deepEqual(faces(list), faces([mesh]));
+  assert.equal(split(same, 99, true).length, 4);
+  measure(same);
+  assert.ok(same.index instanceof Uint16Array);
 });
 
 test("the faint edge of painted ground keeps the colour of the paint", () => {

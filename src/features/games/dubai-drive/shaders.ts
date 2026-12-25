@@ -209,9 +209,14 @@ vec3 grade(vec3 c) {
   float l = dot(c, vec3(.27, .62, .11));
   c = max(mix(vec3(l), c, 1.08 - .5 * smoothstep(.8, 4., l)), 1e-5);
   c *= mix(vec3(.985, .99, 1.02), vec3(1.01, .995, .985), smoothstep(.02, .45, l));
-  vec3 toe = .22 * pow(c / .22, vec3(1.7));
+  // Shade is deepened as a whole. Colour by colour it would turn sand blue-black
+  // and the undersides of bridges orange; on photographs both are nearly grey.
+  l = max(dot(c, vec3(.27, .62, .11)), 1e-5);
+  c = mix(vec3(l), c, .9 + .1 * smoothstep(.03, .22, l));
+  // At night the eye and the camera lose more in the dark than by day.
+  float deep = mix(.5, .85, smoothstep(1.3, 2.2, toneMappingExposure));
+  c *= mix(pow(min(l / .22, 1.), deep), 1., smoothstep(0., .22, l));
   vec3 high = .96 - .46 * exp(-2.174 * (c - .5));
-  c = mix(toe, c, smoothstep(0., .22, c));
   return mix(c, high, step(.5, c));
 }
 #endif
@@ -300,6 +305,8 @@ vec3 skyLight(HemisphereLight l, vec3 n) {
   // Sunlit paving lights up the undersides of balconies, eaves and bridges.
   c += l.groundColor * max(-w.y, 0.) * 1.4;
   c += uSunColor * level * (.13 + .24 * sunward) * uDay * .8;
+  // Ground in the shade gets light from the sunlit walls and sand around it.
+  c += uSunColor * max(w.y, 0.) * .22 * uDay;
   return c * (1. + .12 * sunward * level);
 }
 /** Rough surfaces still mirror the sky when seen at a flat angle. */
@@ -323,8 +330,8 @@ vec3 skySheen(vec3 n, vec3 toEye, float rough) {
 /** Light of street lamps and shops at a point in the world with normal n. */
 export const lampShader = /* glsl */ `
 uniform sampler2D uLamps; uniform vec4 uLampBox;
-/** Lit streets are as bright as walls in the shade of dusk. */
-#define LAMPS 1.45
+/** Light of lamps on what they shine at, measured on pictures from moving cars. */
+#define LAMPS .8
 /** 1 where the lamp map tells the light, 0 beyond its rim. */
 float lampReach(vec3 p) {
   if (uLampBox.w < .5) return 0.;

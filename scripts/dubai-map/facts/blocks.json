@@ -2428,7 +2428,8 @@
       "glass": "black",
       "floors": 7,
       "height": 26,
-      "source": "photograph and data on propsearch.ae/dubai/banyan-tree-residences-bluewaters; colours by eye"
+      "source": "photograph and data on propsearch.ae/dubai/banyan-tree-residences-bluewaters; colours by eye",
+      "remove": true
     },
     {
       "id": "fe6ca5c9",
@@ -3731,6 +3732,50 @@
       "floors": 6,
       "height": 22,
       "source": "photograph and data on propsearch.ae/dubai/city-walk-building-23; colours by eye"
+    },
+    {
+      "id": "198abb88",
+      "name": "City Walk Building 21",
+      "look": "balcony_bands",
+      "wall": "#ecebe6",
+      "trim": "#5a4438",
+      "glass": "blue",
+      "floors": 7,
+      "height": 26,
+      "source": "second wing of the same building: seven storeys, seen on dated photographs of October and November 2023 (propsearch.ae)"
+    },
+    {
+      "id": "b15f2476",
+      "name": "City Walk Building 20",
+      "look": "balcony_bands",
+      "wall": "#a9acae",
+      "trim": "#ecebe6",
+      "glass": "black",
+      "floors": 7,
+      "height": 26,
+      "source": "second wing of the same building: seven storeys, seen on dated photographs of October and November 2023 (propsearch.ae)"
+    },
+    {
+      "id": "75959f9a",
+      "name": "City Walk Building 19",
+      "look": "balcony_bands",
+      "wall": "#55585c",
+      "trim": "#a9acae",
+      "glass": "black",
+      "floors": 7,
+      "height": 26,
+      "source": "second wing of the same building: seven storeys, seen on dated photographs of October and November 2023 (propsearch.ae)"
+    },
+    {
+      "id": "619325ed",
+      "name": "City Walk Building 18",
+      "look": "balcony_bands",
+      "wall": "#ecebe6",
+      "trim": "#a9acae",
+      "glass": "blue",
+      "floors": 7,
+      "height": 26,
+      "source": "second wing of the same building: seven storeys, seen on dated photographs of October and November 2023 (propsearch.ae)"
     },
     {
       "id": "17970435",

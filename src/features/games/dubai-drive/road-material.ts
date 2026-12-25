@@ -56,16 +56,17 @@ export function roadMaterial(clear?: THREE.IUniform<number>) {
       vertexHead: `
 attribute vec3 aRoad; attribute vec4 aTrim; attribute vec4 aCode;
 varying vec3 vRoad; varying vec4 vEnds; varying vec2 vLane; varying vec4 vCode;`,
-      vertexMain: `vRoad = aRoad; vEnds = vec4(aTrim.xy, position.xz); vLane = aTrim.zw; vCode = floor(aCode * 255. + .5);`,
-      // Crossings, tram beds and, above them, rails share a plane with asphalt.
-      nearer: `6e-7 * (vCode.x > 20.5 && vCode.x < 21.5 ? 2. - mod(vCode.y, 2.) : vCode.x < 8.5 ? mod(floor(vCode.y / 8. + .001), 2.) : 0.)`,
+      vertexMain: `vRoad = aRoad; vEnds = vec4(aTrim.xy, position.xz); vLane = aTrim.zw; vCode = floor(aCode * 255. + .5); float order = floor(vCode.x / 32.); vCode.x -= order * 32.;`,
+      // Of two roads that share the asphalt the one of the higher order is seen. Crossings, tram beds and, above
+      // them, rails share a plane with asphalt too and lie on top of it.
+      nearer: `4e-7 * order + 2e-6 * (vCode.x > 20.5 && vCode.x < 21.5 ? 2. - mod(vCode.y, 2.) : vCode.x < 8.5 ? mod(floor(vCode.y / 8. + .001), 2.) : 0.)`,
       fragmentHead: `varying vec3 vRoad; varying vec4 vEnds; varying vec2 vLane; varying vec4 vCode;
 vec2 grainN = vec2(0.);
 float bit(float f, float b) { return mod(floor(f / b + .001), 2.); }
 float line(float x, float half_, float w) { return clamp((half_ - abs(x)) / max(w, 1e-3) + .5, 0., 1.) * min(1., half_ * 2. / max(w, 1e-3)); }
 ${asphalt}${blocks}${clear ? "" : `${windShader}${sandShader}`}${clear ? "uniform float uClear;" : ""}`,
       color: /* glsl */ `${clear ? "if (length((vViewPosition * mat3(viewMatrix)).xz) < uClear) discard;" : ""}
-float kind = floor(vCode.x + .5), flags = floor(vCode.y + .5), count = max(floor(vCode.z + .5), 1.), ahead = floor(vCode.w / 16. + .01), extra = mod(floor(vCode.w + .5), 16.);
+float kind = floor(vCode.x + .5), flags = floor(vCode.y + .5), age = floor(vCode.z / 16. + .01), count = max(mod(floor(vCode.z + .5), 16.), 1.), ahead = floor(vCode.w / 16. + .01), extra = mod(floor(vCode.w + .5), 16.);
 float x = vRoad.x, s = vRoad.y, hw = vRoad.z;
 vec2 lp = vEnds.zw;
 float px = max(length(dFdx(lp)), length(dFdy(lp)));
@@ -76,12 +77,14 @@ bool drive = kind < 8.5 && bit(flags, 4.) < .5;
 if (drive || kind > 13.5 && kind < 14.5) {
   bool stones = bit(flags, 128.) > .5;
   c = stones ? blockPaving(lp, kind < 8.5 ? vec2(x + 40., s) : lp + 500., px, grainN) : asphalt(lp, px, grainN);
+  // Asphalt pales and warms as it ages; every road was laid in another year.
+  if (age > .5 && !stones) c *= mix(vec3(.94, .95, .97), vec3(1.34, 1.3, 1.22), (age - 1.) / 14.);
   // The black of a new surface bleaches to pale grey within ten years: streets
   // of one kind and width in a quarter were laid at about the same time. Whole
   // numbers only, so that neighbouring pixels agree.
-  if (!stones) {
-    float age = hash12(vec2(kind, count * 8. + ahead)) * .7 + .3 * noise4(lp * .0021).g;
-    c = mix(c * .74, c * 1.5 + vec3(.012, .011, .009), age * age * (3. - 2. * age));
+  else if (!stones) {
+    float old = hash12(vec2(kind, count * 8. + ahead)) * .7 + .3 * noise4(lp * .0021).g;
+    c = mix(c * .74, c * 1.5 + vec3(.012, .011, .009), old * old * (3. - 2. * old));
   }
   if (kind < 8.5) {
     float oneway = bit(flags, 1.), isLink = bit(flags, 2.);
@@ -94,8 +97,9 @@ if (drive || kind > 13.5 && kind < 14.5) {
     // Wear fades out towards junctions, where traffic turns every way.
     float worn = smoothstep(0., 9., ends) * step(0., k) * step(k, count) * smoothstep(.9, .35, wx) * (kind < 6.5 ? 1. : .45) * (stones ? .3 : 1.);
     vec4 along = noise4(vec2(floor(k) * 7.3 + 3., s * .05));
-    c *= 1. + (.07 * smoothstep(.15, .02, abs(side - .23)) - .03) * (.5 + along.b) * worn;
-    c *= 1. - (.04 + .26 * along.r * along.r * 1.6) * smoothstep(.13, .0, side) * worn; // oil line
+    // On photographs of Sheikh Zayed Road the asphalt is nearly even from edge to edge.
+    c *= 1. + (.05 * smoothstep(.15, .02, abs(side - .23)) - .02) * (.5 + along.b) * worn;
+    c *= 1. - (.02 + .17 * along.r * along.r) * smoothstep(.13, .0, side) * worn; // oil line
     // Trench repairs and overlays, sealed with bitumen.
     vec2 patchId = vec2(floor(k), floor(s / 17.));
     float roll = hash12(patchId + kind * 3.1 + count * 8.); // whole numbers only: neighbouring pixels must agree
@@ -122,26 +126,32 @@ if (drive || kind > 13.5 && kind < 14.5) {
     vec3 yellow = vec3(.66, .43, .055);
     float zebra = bit(flags, 8.);
     bool dual = ahead < count - .5;
+    // Main roads after pictures: dashes of 3 m with gaps of 9 m, others 3 m with gaps of 6 m.
+    float wayside = bit(extra, 8.), beat = mix(9., 12., wayside);
     if (zebra > .5) {
       paint = stripe((x + hw) / 1.05 + .25, .5, wx / 1.05) * step(.12, ends) * step(abs(x), hw - .2);
     } else if (plain < .5) {
       float stopAhead = bit(flags, 16.) * step(vEnds.y, 32.) * (1. - bit(flags, 64.));
       if (!dual) {
-        float dash = max(stripe((s + 1.5) / 9., .3334, ws / 9.), stopAhead);
+        float dash = max(stripe((s + 1.5) / beat, 3. / beat, ws / beat), stopAhead);
         float d = (k - floor(k + .5)) * laneW;
         // A lane that opens or ends gets its line once a car fits beside it.
         float inner = step(.5, k) * step(k, count - .5) * step(1.6, hw - abs(x));
-        paint = line(d, .06, wx) * inner * dash;
+        paint = line(d, mix(.06, .08, wayside), wx) * inner * dash;
         if (kind < 4.5 && !stones) {
-          float r = line(x + hw - max(onRight, .28), kind < 1.5 ? .1 : .07, wx) * (1. - bit(extra, 2.));
-          float l = line(x - hw + max(onLeft, .28), kind < 1.5 ? .1 : .07, wx) * (1. - bit(extra, 4.));
-          paint = max(paint, r);
-          // Main carriageways in Dubai are edged in yellow on both sides, smaller ones in white on the right.
-          tint = mix(tint, yellow, step(.001, l + r * step(kind, 2.5))); paint = max(paint, l);
+          float thin = mix(.07, .1, max(wayside, step(kind, 1.5)));
+          float r = line(x + hw - max(onRight, .28), thin, wx), l = line(x - hw + max(onLeft, .28), thin, wx);
+          // Where a ramp parts or joins, short white dashes take the place of the edge line.
+          float gapR = bit(extra, 2.), gapL = bit(extra, 4.);
+          paint = max(paint, max(r * gapR, l * gapL) * wayside * (1. - isLink) * stripe(s / 3., .5, ws / 3.));
+          r *= 1. - gapR; l *= 1. - gapL;
+          // Carriageways in Dubai are edged in yellow on both sides.
+          tint = mix(tint, yellow, step(.001, l + r)); paint = max(paint, max(l, r));
         }
       } else if (kind < 6.5 && hw > 2.7) {
         float dash = max(stripe((s + 1.5) / 9., .3334, ws / 9.), step(vEnds.y, 14.) * bit(flags, 16.));
-        float centre = kind < 3.5 ? line(abs(middle) - .14, .055, wx) : line(middle, .055, wx) * dash;
+        // Bit 2 marks streets inside one estate: nothing is painted down their middle.
+        float centre = kind < 3.5 ? line(abs(middle) - .14, .055, wx) : line(middle, .055, wx) * dash * (1. - step(4.5, kind) * bit(extra, 2.));
         paint = centre; tint = yellow;
         if (count > 2.5) {
           float d = (k - floor(k + .5)) * laneW;
@@ -149,8 +159,8 @@ if (drive || kind > 13.5 && kind < 14.5) {
           tint = mix(tint, vec3(.62, .615, .59), step(.001, inner)); paint = max(paint, inner);
         }
         if (kind < 4.5 && !stones) {
-          float e = line(hw - abs(x) - .28, .055, wx) * (1. - bit(extra, x < 0. ? 2. : 4.));
-          tint = mix(tint, vec3(.62, .615, .59), step(.001, e)); paint = max(paint, e);
+          float e = line(hw - abs(x) - .28, .07, wx) * (1. - bit(extra, x < 0. ? 2. : 4.));
+          tint = mix(tint, yellow, step(.001, e)); paint = max(paint, e);
         }
       }
       // Stop and give-way lines reach across the arriving lanes only.
@@ -166,7 +176,7 @@ if (drive || kind > 13.5 && kind < 14.5) {
     float bare = noise4(lp * 3.1).g * .5 + noise4(lp * 23.).r * .35 + noise4(lp * 85.).r * .35 * smoothstep(.03, .01, px);
     paint *= .93 - .5 * smoothstep(.62, .86, bare);
     c = mix(c, tint * (.86 + .2 * noise4(lp * 1.7).b), paint);
-    gRough = mix(.92 - .2 * worn * smoothstep(.15, .03, abs(side - .23)) * (.4 + along.b), .62, paint);
+    gRough = mix(.92 - .06 * worn * smoothstep(.15, .03, abs(side - .23)) * (.4 + along.b), .62, paint);
     grainN *= 1. - paint * .6;
   }
   // Sodium lamps: pools of amber, strongest over the main roads.
@@ -174,10 +184,12 @@ if (drive || kind > 13.5 && kind < 14.5) {
   // From a distance only the lit surface is left to see.
   float away = smoothstep(.02, .5, px);
   float pools = .5 + .5 * cos(s * .196 + x * .05);
-  busy *= mix(.2 + .26 * pools * pools, .8, away);
-  // The asphalt drinks the light; painted lines send it back.
-  busy *= mix(.58, 1.1, smoothstep(.12, .4, c.g));
-  gGlow = vec3(1., .5, .15) * c * uNight * busy * gFar;
+  busy *= mix(.05 + .06 * pools * pools, .3, away);
+  // The asphalt drinks the light: from a car it is nearly black, 40 of 255, and only
+  // painted lines send light back. From the air the streets are brown with golden lamps.
+  busy *= mix(.58, mix(3., 1.1, away), smoothstep(.12, .4, c.g));
+  // Highways are a deeper amber than streets.
+  gGlow = mix(vec3(1., .68, .32), bit(extra, 8.) > .5 ? vec3(1., .56, .2) : vec3(1., .6, .25), away) * c * uNight * busy * gFar;
   // Worn asphalt draws the light of lamps out into soft streaks, towards the eye.
   if (uNight > .9 && uMotion > .5 && gFar < LAMPS) {
     vec3 at_ = vRay + cameraPosition, to_ = normalize(vRay);
@@ -220,7 +232,7 @@ if (drive || kind > 13.5 && kind < 14.5) {
     c = mix(c, vec3(.32, .33, .35), r); gRough = mix(.9, .35, r);
   }
 }
-${clear ? "" : "if (uDust > .02) c = mix(c, vec3(.5, .385, .25), sandAt((vRay + cameraPosition).xz, px) * uDust * .5);"}
+${clear ? "" : "if (uDust > .02) c = mix(c, vec3(.5, .385, .25), sandAt((vRay + cameraPosition).xz, px) * uDust * .28);"}
 diffuseColor.rgb = c;`,
       normal: `normal = normalize(normal + (viewMatrix * vec4(grainN.x, 0., grainN.y, 0.)).xyz);`,
     },

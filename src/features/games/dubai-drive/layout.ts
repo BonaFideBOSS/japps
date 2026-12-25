@@ -31,6 +31,8 @@ export const Look = {
   metal: 25,
   rock: 26,
   patchwork: 27,
+  /** Sheds and warehouses described by a card; 28 are houses. */
+  hall: 29,
 } as const;
 
 /** What stands at pavement level, below the first full storey. */

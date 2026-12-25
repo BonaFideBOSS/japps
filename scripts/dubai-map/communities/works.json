@@ -1,0 +1,6953 @@
+[
+  {
+    "id": "quoz1",
+    "name": "Al Quoz Industrial Area 1 with Alserkal Avenue",
+    "areas": ["way/346472554"],
+    "years": "1980-2025",
+    "evidence": "seen",
+    "sources": [
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=X9XKAeV71jo",
+      "https://www.youtube.com/watch?v=hsC31HkrLRk",
+      "https://www.youtube.com/watch?v=xntRr9jHDrg"
+    ],
+    "photos": [
+      "works/yt still xntRr9jHDrg-3",
+      "hsC31HkrLRk-1..3",
+      "X9XKAeV71jo-1..3",
+      "22gCjFKpZlk-3",
+      "A0YYee9_vpQ-1"
+    ],
+    "text": "Old sheds with a beige block base and pale ribbed sheet stand wall to wall, many turned into galleries, gyms, storage and car studios with one strong colour on the front. Alserkal Avenue: about 60 equal sheds, corrugated sheet in silver grey and white over a grey base, gable to the lane, big black or glass doors, green painted walking strip on the asphalt, white shade sails over the lanes.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.4,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, cream sheet",
+        "share": 0.15,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 5.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cdb78c",
+        "roof": "gable",
+        "roof_colour": "#cfc8b8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.2,
+          "colour": "#c2ad85",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, blue sheet",
+        "share": 0.08,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 6,
+        "cladding": "ribbed sheet",
+        "colour": "#2f7fc2",
+        "roof": "gable",
+        "roof_colour": "#7f9fb8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.4,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.5,
+          "colour": "#2f7fc2",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0.8,
+        "stairs": false
+      },
+      {
+        "type": "showroom with shop front",
+        "share": 0.22,
+        "when": {
+          "area": [300, 4000]
+        },
+        "eaves": 8.5,
+        "cladding": "panels",
+        "colour": "#4a4d52",
+        "roof": "flat",
+        "roof_colour": "#cfcdc6",
+        "parapet": 1.2,
+        "base": {
+          "height": 4.2,
+          "material": "precast",
+          "colour": "#3a3d42"
+        },
+        "door": {
+          "width": 3,
+          "height": 2.6,
+          "colour": "#22252a",
+          "every": 12
+        },
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8f9296",
+        "office_glass": "blue",
+        "canopy": 1,
+        "band": {
+          "at": "eaves",
+          "height": 1.6,
+          "colour": "#2b2e33"
+        }
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.15,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 9,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "staff housing, long bar with galleries",
+        "share": 0.4,
+        "floors": [3, 5, 4],
+        "walls": [["#d8b98a", 0.4], ["#d9cdb2", 0.4], ["#e8e5dc", 0.2]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "clear",
+          "surround": "none",
+          "wall_share": 0.12
+        },
+        "entrance": "plain door",
+        "balcony": "steel rail",
+        "ground": "flats",
+        "ac": "window units",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 14.0,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "balcony_bands",
+        "trim": "#8f9296"
+      },
+      {
+        "type": "office block",
+        "share": 0.5,
+        "floors": [4, 7, 5],
+        "walls": [["#d6d2c6", 0.5], ["#a9b3ba", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1.2
+        },
+        "windows": {
+          "shape": "strip",
+          "frame": "#5a5f64",
+          "glass": "blue",
+          "surround": "band",
+          "wall_share": 0.45
+        },
+        "entrance": "canopy",
+        "balcony": "none",
+        "ground": "lobby",
+        "typical_roof_things": ["ac units", "water tank"],
+        "eaves": 17.2,
+        "ac": "none",
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "ribbon",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.5,
+        "colour": "#b8a585",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "black and white",
+      "walk": "one side",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 60,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line",
+      "paver": {
+        "colour": "#b98a80",
+        "pattern": "bond"
+      }
+    },
+    "places": [
+      {
+        "what": "shop",
+        "name": "Alserkal Avenue",
+        "at": [25.1414, 55.225],
+        "note": "sheds of silver grey ribbed sheet, eaves 7 m, gable 9 m, grey base 1 m, banners across the lanes",
+        "source": "https://www.youtube.com/watch?v=X9XKAeV71jo"
+      }
+    ]
+  },
+  {
+    "id": "quoz2",
+    "name": "Al Quoz Industrial Area 2",
+    "areas": ["way/87376403"],
+    "years": "1985-2020",
+    "evidence": "similar",
+    "sources": [
+      "https://www.youtube.com/watch?v=8U45xqvyzG4",
+      "https://www.youtube.com/watch?v=mZ5JACel3bQ"
+    ],
+    "photos": ["8U45xqvyzG4-3", "mZ5JACel3bQ-1,2", "teUHuBAYQkM-1"],
+    "text": "Mixed: long staff housing bars of 3 to 5 storeys in white and beige, hypermarkets, halls and depots. Wide sand verges full of buses and pick-ups.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.4,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.25,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "logistics hall",
+        "share": 0.15,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 10,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "showroom with shop front",
+        "share": 0.12,
+        "when": {
+          "area": [300, 4000]
+        },
+        "eaves": 8.5,
+        "cladding": "panels",
+        "colour": "#4a4d52",
+        "roof": "flat",
+        "roof_colour": "#cfcdc6",
+        "parapet": 1.2,
+        "base": {
+          "height": 4.2,
+          "material": "precast",
+          "colour": "#3a3d42"
+        },
+        "door": {
+          "width": 3,
+          "height": 2.6,
+          "colour": "#22252a",
+          "every": 12
+        },
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8f9296",
+        "office_glass": "blue",
+        "canopy": 1,
+        "band": {
+          "at": "eaves",
+          "height": 1.6,
+          "colour": "#2b2e33"
+        }
+      },
+      {
+        "type": "workshop row, cream sheet",
+        "share": 0.08,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 5.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cdb78c",
+        "roof": "gable",
+        "roof_colour": "#cfc8b8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.2,
+          "colour": "#c2ad85",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "staff housing, long bar with galleries",
+        "share": 0.6,
+        "floors": [3, 5, 4],
+        "walls": [["#d8b98a", 0.4], ["#d9cdb2", 0.4], ["#e8e5dc", 0.2]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "clear",
+          "surround": "none",
+          "wall_share": 0.12
+        },
+        "entrance": "plain door",
+        "balcony": "steel rail",
+        "ground": "flats",
+        "ac": "window units",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 14.0,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "balcony_bands",
+        "trim": "#8f9296"
+      },
+      {
+        "type": "staff housing, new closed bar",
+        "share": 0.4,
+        "floors": [4, 6, 5],
+        "walls": [["#eceae4", 0.5], ["#dcc79c", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "blue",
+          "surround": "none",
+          "wall_share": 0.18
+        },
+        "entrance": "plain door",
+        "balcony": "none",
+        "ground": "flats",
+        "ac": "split on walls",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 17.2,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "punched",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.5,
+        "colour": "#b8a585",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "grey",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 60,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": []
+  },
+  {
+    "id": "quoz3",
+    "name": "Al Quoz Industrial Area 3",
+    "areas": ["way/87386999"],
+    "years": "1980-2022",
+    "evidence": "seen",
+    "sources": [
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=A0YYee9_vpQ"
+    ],
+    "photos": [
+      "1723162281",
+      "1723161161",
+      "1721947129",
+      "1500476537",
+      "1500476937",
+      "1500477209",
+      "A0YYee9_vpQ-1"
+    ],
+    "text": "First row to Umm Suqeim Street and to Sheikh Zayed Road: car showrooms and furniture shops, two storeys with full-width glass and dark or brightly coloured panel bands 1.5 to 2 m high with letters, some with big letters on a steel frame on the roof. Behind them old sheds with cream walls, blue and green sheet, tyre shops with open bays.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.33,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "showroom with shop front",
+        "share": 0.3,
+        "when": {
+          "area": [300, 4000]
+        },
+        "eaves": 8.5,
+        "cladding": "panels",
+        "colour": "#4a4d52",
+        "roof": "flat",
+        "roof_colour": "#cfcdc6",
+        "parapet": 1.2,
+        "base": {
+          "height": 4.2,
+          "material": "precast",
+          "colour": "#3a3d42"
+        },
+        "door": {
+          "width": 3,
+          "height": 2.6,
+          "colour": "#22252a",
+          "every": 12
+        },
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8f9296",
+        "office_glass": "blue",
+        "canopy": 1,
+        "band": {
+          "at": "eaves",
+          "height": 1.6,
+          "colour": "#2b2e33"
+        }
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.15,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 9,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "workshop row, cream sheet",
+        "share": 0.1,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 5.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cdb78c",
+        "roof": "gable",
+        "roof_colour": "#cfc8b8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.2,
+          "colour": "#c2ad85",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, blue sheet",
+        "share": 0.07,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 6,
+        "cladding": "ribbed sheet",
+        "colour": "#2f7fc2",
+        "roof": "gable",
+        "roof_colour": "#7f9fb8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.4,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.5,
+          "colour": "#2f7fc2",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0.8,
+        "stairs": false
+      },
+      {
+        "type": "shed, green sheet",
+        "share": 0.05,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#6f9f45",
+        "roof": "gable",
+        "roof_colour": "#8a9a78",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#8c8677"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "office block",
+        "share": 0.5,
+        "floors": [4, 7, 5],
+        "walls": [["#d6d2c6", 0.5], ["#a9b3ba", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1.2
+        },
+        "windows": {
+          "shape": "strip",
+          "frame": "#5a5f64",
+          "glass": "blue",
+          "surround": "band",
+          "wall_share": 0.45
+        },
+        "entrance": "canopy",
+        "balcony": "none",
+        "ground": "lobby",
+        "typical_roof_things": ["ac units", "water tank"],
+        "eaves": 17.2,
+        "ac": "none",
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "ribbon",
+        "trim": "#f2f0ea"
+      },
+      {
+        "type": "staff housing, long bar with galleries",
+        "share": 0.3,
+        "floors": [3, 5, 4],
+        "walls": [["#d8b98a", 0.4], ["#d9cdb2", 0.4], ["#e8e5dc", 0.2]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "clear",
+          "surround": "none",
+          "wall_share": 0.12
+        },
+        "entrance": "plain door",
+        "balcony": "steel rail",
+        "ground": "flats",
+        "ac": "window units",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 14.0,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "balcony_bands",
+        "trim": "#8f9296"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.2,
+        "colour": "#cfc0a0",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "black and white",
+      "walk": "one side",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 30,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line",
+      "paver": {
+        "colour": "#b98a80",
+        "pattern": "bond"
+      }
+    },
+    "places": [
+      {
+        "what": "shop",
+        "name": "Al Madina Hypermarket",
+        "at": [25.122807, 55.222504],
+        "note": "two storeys, bands red, blue, beige, golden letters on the wall",
+        "source": "https://commons.wikimedia.org (panoramio series)"
+      }
+    ]
+  },
+  {
+    "id": "quoz4",
+    "name": "Al Quoz Industrial Area 4",
+    "areas": ["way/87383260"],
+    "years": "1985-2020",
+    "evidence": "seen",
+    "sources": [
+      "https://commons.wikimedia.org (panoramio series)",
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=F4BxevppFtk"
+    ],
+    "photos": [
+      "commons 59938324..59938505 (26 pictures)",
+      "1723160777",
+      "1723161305",
+      "F4BxevppFtk-1",
+      "XPRQ8k_ggws-1"
+    ],
+    "text": "Staff housing dominates: ochre and beige bars of 3 storeys round narrow courts with open steel galleries, plot walls 2.5 to 3 m, blue and white steel gates; Al Madina hypermarket is a two-storey box with red, blue and grey bands and golden letters. Around it bare ground with parked buses and lorries, and halls with cream or green sheet beside fronts of grey aluminium panels.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.35,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, cream sheet",
+        "share": 0.2,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 5.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cdb78c",
+        "roof": "gable",
+        "roof_colour": "#cfc8b8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.2,
+          "colour": "#c2ad85",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.2,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "showroom with shop front",
+        "share": 0.12,
+        "when": {
+          "area": [300, 4000]
+        },
+        "eaves": 8.5,
+        "cladding": "panels",
+        "colour": "#4a4d52",
+        "roof": "flat",
+        "roof_colour": "#cfcdc6",
+        "parapet": 1.2,
+        "base": {
+          "height": 4.2,
+          "material": "precast",
+          "colour": "#3a3d42"
+        },
+        "door": {
+          "width": 3,
+          "height": 2.6,
+          "colour": "#22252a",
+          "every": 12
+        },
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8f9296",
+        "office_glass": "blue",
+        "canopy": 1,
+        "band": {
+          "at": "eaves",
+          "height": 1.6,
+          "colour": "#2b2e33"
+        }
+      },
+      {
+        "type": "shed, green sheet",
+        "share": 0.08,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#6f9f45",
+        "roof": "gable",
+        "roof_colour": "#8a9a78",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#8c8677"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, blue sheet",
+        "share": 0.05,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 6,
+        "cladding": "ribbed sheet",
+        "colour": "#2f7fc2",
+        "roof": "gable",
+        "roof_colour": "#7f9fb8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.4,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.5,
+          "colour": "#2f7fc2",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0.8,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "staff housing, long bar with galleries",
+        "share": 0.8,
+        "floors": [3, 4, 3],
+        "walls": [["#d8b98a", 0.4], ["#d9cdb2", 0.4], ["#e8e5dc", 0.2]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "clear",
+          "surround": "none",
+          "wall_share": 0.12
+        },
+        "entrance": "plain door",
+        "balcony": "steel rail",
+        "ground": "flats",
+        "ac": "window units",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 10.8,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "balcony_bands",
+        "trim": "#8f9296"
+      },
+      {
+        "type": "staff housing, new closed bar",
+        "share": 0.2,
+        "floors": [4, 6, 5],
+        "walls": [["#eceae4", 0.5], ["#dcc79c", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "blue",
+          "surround": "none",
+          "wall_share": 0.18
+        },
+        "entrance": "plain door",
+        "balcony": "none",
+        "ground": "flats",
+        "ac": "split on walls",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 17.2,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "punched",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.8,
+        "colour": "#bfa983",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#3a6fb0", "#d8d8d4"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "grey",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 60,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line",
+      "paver": {
+        "colour": "#b5635c",
+        "pattern": "herringbone"
+      }
+    },
+    "places": []
+  },
+  {
+    "id": "rak2",
+    "name": "Ras Al Khor Industrial 2",
+    "areas": ["way/1270299999"],
+    "years": "1980-2015",
+    "evidence": "seen",
+    "sources": [
+      "https://commons.wikimedia.org (panoramio series)",
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=S3vkBae5xSg",
+      "https://www.youtube.com/watch?v=e7NBUb5lLbg"
+    ],
+    "photos": [
+      "commons series Ras Al Khor Industrial Area (52 pictures, about 2010-2016)",
+      "1377968621..1377972629",
+      "S3vkBae5xSg-1..3",
+      "koyhKo6S6sY-1..3",
+      "NCykTPZvuS0-3"
+    ],
+    "text": "The most typical shed quarter: block base 3 to 3.5 m in dusty beige, ribbed sheet above it in silver grey, cream or brown, low gables, eaves 6 to 9 m, sliding doors. Workshop courts with bright blue sheet on both sides of a lane of grey pavers. Lorries, cranes and used cars stand on both verges; asphalt dusty, kerb white or black and white, broken.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.38,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.4,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "shed, teal blue sheet on a high block base",
+        "share": 0.12,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#4f8ea3",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.8,
+          "material": "block",
+          "colour": "#c2a878"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, blue sheet",
+        "share": 0.17,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 6,
+        "cladding": "ribbed sheet",
+        "colour": "#2f7fc2",
+        "roof": "gable",
+        "roof_colour": "#7f9fb8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.4,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.5,
+          "colour": "#2f7fc2",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0.8,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, cream sheet",
+        "share": 0.18,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 5.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cdb78c",
+        "roof": "gable",
+        "roof_colour": "#cfc8b8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.2,
+          "colour": "#c2ad85",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "shed, brown sheet",
+        "share": 0.08,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#9b7a58",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.07,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 9,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "staff housing, long bar with galleries",
+        "share": 0.6,
+        "floors": [3, 5, 4],
+        "walls": [["#d8b98a", 0.4], ["#d9cdb2", 0.4], ["#e8e5dc", 0.2]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "clear",
+          "surround": "none",
+          "wall_share": 0.12
+        },
+        "entrance": "plain door",
+        "balcony": "steel rail",
+        "ground": "flats",
+        "ac": "window units",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 14.0,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "balcony_bands",
+        "trim": "#8f9296"
+      },
+      {
+        "type": "office block",
+        "share": 0.5,
+        "floors": [4, 7, 5],
+        "walls": [["#d6d2c6", 0.5], ["#a9b3ba", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1.2
+        },
+        "windows": {
+          "shape": "strip",
+          "frame": "#5a5f64",
+          "glass": "blue",
+          "surround": "band",
+          "wall_share": 0.45
+        },
+        "entrance": "canopy",
+        "balcony": "none",
+        "ground": "lobby",
+        "typical_roof_things": ["ac units", "water tank"],
+        "eaves": 17.2,
+        "ac": "none",
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "ribbon",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.5,
+        "colour": "#b8a585",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "black and white",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus", "neem"],
+      "trees_every": 70,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": []
+  },
+  {
+    "id": "rak3",
+    "name": "Ras Al Khor Industrial 3",
+    "areas": ["way/396551682"],
+    "years": "2005-2020",
+    "evidence": "similar",
+    "sources": ["https://kartaview.org", "https://www.openstreetmap.org"],
+    "photos": [],
+    "text": "Bigger and newer plots than area 2: halls of 450 to 4000 m2 with panel fronts, truck dealers with show windows.",
+    "halls": [
+      {
+        "type": "factory of precast panels",
+        "share": 0.4,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "showroom with shop front",
+        "share": 0.3,
+        "when": {
+          "area": [300, 4000]
+        },
+        "eaves": 8.5,
+        "cladding": "panels",
+        "colour": "#4a4d52",
+        "roof": "flat",
+        "roof_colour": "#cfcdc6",
+        "parapet": 1.2,
+        "base": {
+          "height": 4.2,
+          "material": "precast",
+          "colour": "#3a3d42"
+        },
+        "door": {
+          "width": 3,
+          "height": 2.6,
+          "colour": "#22252a",
+          "every": 12
+        },
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8f9296",
+        "office_glass": "blue",
+        "canopy": 1,
+        "band": {
+          "at": "eaves",
+          "height": 1.6,
+          "colour": "#2b2e33"
+        }
+      },
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.3,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "office block",
+        "share": 0.5,
+        "floors": [4, 7, 5],
+        "walls": [["#d6d2c6", 0.5], ["#a9b3ba", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1.2
+        },
+        "windows": {
+          "shape": "strip",
+          "frame": "#5a5f64",
+          "glass": "blue",
+          "surround": "band",
+          "wall_share": 0.45
+        },
+        "entrance": "canopy",
+        "balcony": "none",
+        "ground": "lobby",
+        "typical_roof_things": ["ac units", "water tank"],
+        "eaves": 17.2,
+        "ac": "none",
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "ribbon",
+        "trim": "#f2f0ea"
+      },
+      {
+        "type": "staff housing, new closed bar",
+        "share": 0.4,
+        "floors": [4, 6, 5],
+        "walls": [["#eceae4", 0.5], ["#dcc79c", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "blue",
+          "surround": "none",
+          "wall_share": 0.18
+        },
+        "entrance": "plain door",
+        "balcony": "none",
+        "ground": "flats",
+        "ac": "split on walls",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 17.2,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "punched",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "wall with railing",
+        "height": 2.2,
+        "colour": "#cbb896",
+        "top": "railing"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "planting",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "grey",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 60,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": []
+  },
+  {
+    "id": "rakport",
+    "name": "Dry port and customs, Ras Al Khor",
+    "areas": ["way/389509076"],
+    "years": "2000-2010",
+    "evidence": "typical",
+    "sources": ["https://kartaview.org", "https://www.openstreetmap.org"],
+    "photos": [],
+    "text": "Container yard with long sheds; mesh fence instead of walls.",
+    "halls": [
+      {
+        "type": "logistics hall",
+        "share": 0.7,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 9,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "none",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.3,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "railing",
+        "height": 2.4,
+        "colour": "#8b8e90",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "grey",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 60,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": []
+  },
+  {
+    "id": "ummramool",
+    "name": "Umm Ramool",
+    "areas": ["relation/18471720"],
+    "years": "1980-2020",
+    "evidence": "seen",
+    "sources": [
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=zDbym-xnJrs",
+      "https://www.youtube.com/watch?v=hP83AZXCjtE",
+      "https://www.youtube.com/watch?v=FiTASW1r1lU"
+    ],
+    "photos": [
+      "zDbym-xnJrs-1..3",
+      "hP83AZXCjtE-2",
+      "FiTASW1r1lU-2,3",
+      "1514727033",
+      "1514727161",
+      "1636657913"
+    ],
+    "text": "Garages, depots of couriers and airline suppliers. Gabled sheds in green, blue and grey sheet over a block base; along Nad Al Hamar Road and Marrakech Street two and three-storey offices with panel fronts, white walls and dense ficus trees 8 to 10 m high. Sand and parked cars at every wall. Flats and staff housing here: card of blocks.json for the same area.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.38,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "shed, green sheet",
+        "share": 0.12,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#6f9f45",
+        "roof": "gable",
+        "roof_colour": "#8a9a78",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#8c8677"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, blue sheet",
+        "share": 0.12,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 6,
+        "cladding": "ribbed sheet",
+        "colour": "#2f7fc2",
+        "roof": "gable",
+        "roof_colour": "#7f9fb8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.4,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.5,
+          "colour": "#2f7fc2",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0.8,
+        "stairs": false
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.18,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 9,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "showroom with shop front",
+        "share": 0.2,
+        "when": {
+          "area": [300, 4000]
+        },
+        "eaves": 9,
+        "cladding": "panels",
+        "colour": "#a8a49a",
+        "roof": "flat",
+        "roof_colour": "#cfcdc6",
+        "parapet": 1.2,
+        "base": {
+          "height": 4.2,
+          "material": "precast",
+          "colour": "#3a3d42"
+        },
+        "door": {
+          "width": 3,
+          "height": 2.6,
+          "colour": "#22252a",
+          "every": 12
+        },
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8f9296",
+        "office_glass": "blue",
+        "canopy": 1,
+        "band": {
+          "at": "eaves",
+          "height": 1.6,
+          "colour": "#2b2e33"
+        }
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.5,
+        "colour": "#d8d2c2",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "black and white",
+      "walk": "one side",
+      "verge": "sand",
+      "trees": ["ficus", "ghaf"],
+      "trees_every": 25,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line",
+      "paver": {
+        "colour": "#b98a80",
+        "pattern": "bond"
+      }
+    },
+    "places": []
+  },
+  {
+    "id": "qusais-works",
+    "name": "Al Qusais Industrial 1 to 5",
+    "areas": ["relation/18471784"],
+    "years": "1985-2020",
+    "evidence": "seen",
+    "sources": [
+      "https://kartaview.org",
+      "https://commons.wikimedia.org (panoramio series)",
+      "https://www.youtube.com/watch?v=wwxa5TYHzBQ",
+      "https://www.youtube.com/watch?v=ybVhGYNpd28",
+      "https://www.youtube.com/watch?v=bsO-8rTadr0"
+    ],
+    "photos": [
+      "commons series Al Qusais Industrial Area (27 pictures, 2007-2012)",
+      "wwxa5TYHzBQ-2,3",
+      "ybVhGYNpd28-2,3",
+      "bsO-8rTadr0-1",
+      "1648577129"
+    ],
+    "text": "Half flats, half workshops: blocks of 5 to 9 storeys in white and beige with shops below stand beside gabled sheds 7 to 9 m high whose sheet, mostly grey, some dark green and blue, reaches down to a low block base; between two sheds a lane of grey pavers with sliding doors and small rain canopies, two rows of air conditioners at the base. Big blue, black and white garage boards on the long sides. Sand verges with parked cars. Pavements red, kerbs black and white. The landfill hill of Al Qusais, grassed in terraces, rises 40 to 50 m behind. Flats and staff housing here: card of blocks.json for the same area. Mosque in a row of shops: yellow front #e8d391 with four tall white pointed arches, white battlements, wooden door, round-topped square minaret, no own yard.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.45,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 8,
+        "cladding": "ribbed sheet",
+        "colour": "#b6b7b1",
+        "roof": "gable",
+        "roof_colour": "#c4c5bf",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 1.4,
+          "material": "block",
+          "colour": "#a8a294"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 1,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, blue sheet",
+        "share": 0.12,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 6,
+        "cladding": "ribbed sheet",
+        "colour": "#2f7fc2",
+        "roof": "gable",
+        "roof_colour": "#7f9fb8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.4,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.5,
+          "colour": "#2f7fc2",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0.8,
+        "stairs": false
+      },
+      {
+        "type": "shed, green sheet",
+        "share": 0.08,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 9,
+        "cladding": "ribbed sheet",
+        "colour": "#4d5a4c",
+        "roof": "gable",
+        "roof_colour": "#8a9a78",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 1,
+          "material": "block",
+          "colour": "#8c8677"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, cream sheet",
+        "share": 0.1,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 5.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cdb78c",
+        "roof": "gable",
+        "roof_colour": "#cfc8b8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.2,
+          "colour": "#c2ad85",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.15,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 8,
+        "cladding": "panels",
+        "colour": "#d6c3b2",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "showroom with shop front",
+        "share": 0.1,
+        "when": {
+          "area": [300, 4000]
+        },
+        "eaves": 8.5,
+        "cladding": "panels",
+        "colour": "#4a4d52",
+        "roof": "flat",
+        "roof_colour": "#cfcdc6",
+        "parapet": 1.2,
+        "base": {
+          "height": 4.2,
+          "material": "precast",
+          "colour": "#3a3d42"
+        },
+        "door": {
+          "width": 3,
+          "height": 2.6,
+          "colour": "#22252a",
+          "every": 12
+        },
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8f9296",
+        "office_glass": "blue",
+        "canopy": 1,
+        "band": {
+          "at": "eaves",
+          "height": 1.6,
+          "colour": "#2b2e33"
+        }
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.5,
+        "colour": "#b8a585",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "black and white",
+      "walk": "both",
+      "verge": "sand",
+      "trees": ["ghaf", "neem"],
+      "trees_every": 25,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line",
+      "paver": {
+        "colour": "#b5706a",
+        "pattern": "bond"
+      }
+    },
+    "places": []
+  },
+  {
+    "id": "muhaisnah2",
+    "name": "Muhaisnah 2 (Sonapur)",
+    "areas": ["way/1134749305"],
+    "years": "1995-2015",
+    "evidence": "similar",
+    "sources": ["https://www.youtube.com/watch?v=L4_2SLt4m40"],
+    "photos": ["L4_2SLt4m40-3"],
+    "text": "Biggest quarter of staff housing: long bars of 2 to 4 storeys behind cream plot walls 3 m high, bus depots between them, hypermarkets in strong colours. Flats and staff housing here: card of blocks.json for the same area.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.4,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, cream sheet",
+        "share": 0.3,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 5.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cdb78c",
+        "roof": "gable",
+        "roof_colour": "#cfc8b8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.2,
+          "colour": "#c2ad85",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.3,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 3,
+        "colour": "#e3d3a4",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "grey",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 60,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": []
+  },
+  {
+    "id": "jai1",
+    "name": "Jebel Ali Industrial 1",
+    "areas": ["way/1154059847"],
+    "years": "1995-2022",
+    "evidence": "seen",
+    "sources": [
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=ZATp9IYqxMc",
+      "https://www.youtube.com/watch?v=phEDoK2qbgo"
+    ],
+    "photos": [
+      "1660172969..1660181161 (16 pictures)",
+      "ZATp9IYqxMc-1..3",
+      "phEDoK2qbgo-1..3",
+      "1660173881"
+    ],
+    "text": "High halls with plain rendered walls in dusty beige up to 8 m, white column strips and rain pipes every 6 m and only a band of cream sheet under the eaves; newer halls with turquoise glass bands. Between them staff housing of 4 to 6 storeys in yellow, white and grey, and shopping boxes (Shams Al Madina, Nesto). Verges of loose sand, 10 to 20 m wide, lorries everywhere.",
+    "halls": [
+      {
+        "type": "hall with rendered walls to the eaves",
+        "share": 0.4,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 9,
+        "cladding": "ribbed sheet",
+        "colour": "#d9cba0",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 7,
+          "material": "block",
+          "colour": "#b9a888"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false,
+        "band": {
+          "at": "eaves",
+          "height": 1.4,
+          "colour": "#d9cba0"
+        }
+      },
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.2,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.25,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "logistics hall",
+        "share": 0.1,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 10,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "showroom with shop front",
+        "share": 0.05,
+        "when": {
+          "area": [300, 4000]
+        },
+        "eaves": 8.5,
+        "cladding": "panels",
+        "colour": "#5fb0b4",
+        "roof": "flat",
+        "roof_colour": "#cfcdc6",
+        "parapet": 1.2,
+        "base": {
+          "height": 4.2,
+          "material": "precast",
+          "colour": "#3a3d42"
+        },
+        "door": {
+          "width": 3,
+          "height": 2.6,
+          "colour": "#22252a",
+          "every": 12
+        },
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8f9296",
+        "office_glass": "blue",
+        "canopy": 1,
+        "band": {
+          "at": "eaves",
+          "height": 1.6,
+          "colour": "#2b2e33"
+        }
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "staff housing, new closed bar",
+        "share": 0.6,
+        "floors": [4, 6, 5],
+        "walls": [["#e3c98e", 0.4], ["#ecebe6", 0.35], ["#8f9499", 0.25]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "blue",
+          "surround": "none",
+          "wall_share": 0.18
+        },
+        "entrance": "plain door",
+        "balcony": "none",
+        "ground": "flats",
+        "ac": "split on walls",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 17.2,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "punched",
+        "trim": "#f2f0ea"
+      },
+      {
+        "type": "staff housing, long bar with galleries",
+        "share": 0.4,
+        "floors": [3, 5, 4],
+        "walls": [["#d8b98a", 0.4], ["#d9cdb2", 0.4], ["#e8e5dc", 0.2]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "clear",
+          "surround": "none",
+          "wall_share": 0.12
+        },
+        "entrance": "plain door",
+        "balcony": "steel rail",
+        "ground": "flats",
+        "ac": "window units",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 14.0,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "balcony_bands",
+        "trim": "#8f9296"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.6,
+        "colour": "#c9b896",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "grey",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 60,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": [
+      {
+        "what": "shop",
+        "name": "Shams Al Madina and Al Saleh mall",
+        "at": [24.98244, 55.13762],
+        "note": "three storeys, concrete frame with folded blue-grey glass panels, brown lattice corner",
+        "source": "https://kartaview.org"
+      }
+    ]
+  },
+  {
+    "id": "jafzan",
+    "name": "Jebel Ali Free Zone north",
+    "areas": ["relation/18471647"],
+    "years": "1985-2024",
+    "evidence": "seen",
+    "sources": [
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=JQ02sk7aN2o",
+      "https://www.youtube.com/watch?v=ZYvb3z5MBKg",
+      "https://www.youtube.com/watch?v=mWFxMHD2Gac"
+    ],
+    "photos": [
+      "24976920..24976954 (13 pictures)",
+      "JQ02sk7aN2o-1..3",
+      "ZYvb3z5MBKg-1..3",
+      "TLdFWm6MYwo-1",
+      "4mJ4VMi7U50-3",
+      "mWFxMHD2Gac-1"
+    ],
+    "text": "A sea of pale halls: flat white and light grey roofs, some with solar panels, white or silver walls, offices of two to four storeys with blue glass at the front. Rows of light industrial units: concrete frame in pale beige with vertical blue strips, white block base, ribbed sheet between, steel car ports in front. Main roads with a clipped hedge, date palms and lawn in the median and black and white kerbs. The yellow and white cranes of the port stand 80 to 120 m high behind.",
+    "halls": [
+      {
+        "type": "logistics hall",
+        "share": 0.4,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 12,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "row of light industrial units",
+        "share": 0.35,
+        "when": {
+          "area": [600, 12000]
+        },
+        "eaves": 8,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcec8",
+        "roof": "gable",
+        "roof_colour": "#d6d5cf",
+        "pitch": 6,
+        "parapet": 1.2,
+        "base": {
+          "height": 3.4,
+          "material": "block",
+          "colour": "#efeee8"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b4b6b4",
+          "every": 15
+        },
+        "doors": "roller",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#efeee8",
+        "office_glass": "blue",
+        "canopy": 1.2,
+        "band": {
+          "at": "middle",
+          "height": 0.8,
+          "colour": "#4f93b8"
+        }
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.15,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#d8d5cb",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.1,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#d6d8d6",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "office block",
+        "share": 0.5,
+        "floors": [4, 7, 5],
+        "walls": [["#d6d2c6", 0.5], ["#a9b3ba", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1.2
+        },
+        "windows": {
+          "shape": "strip",
+          "frame": "#5a5f64",
+          "glass": "blue",
+          "surround": "band",
+          "wall_share": 0.45
+        },
+        "entrance": "canopy",
+        "balcony": "none",
+        "ground": "lobby",
+        "typical_roof_things": ["ac units", "water tank"],
+        "eaves": 17.2,
+        "ac": "none",
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "ribbon",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "railing",
+        "height": 2.4,
+        "colour": "#8b8e90",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "paved",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 10,
+      "kerb": "black and white",
+      "walk": "none",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "gravel",
+      "trees": ["date palm", "washingtonia"],
+      "trees_every": 18,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "white boards with black letters and hall numbers (LIU 1 to 6)"
+    },
+    "places": [
+      {
+        "what": "gate house",
+        "name": "JAFZA Gate 3 (gate 4 at 24.98899, 55.08852, gate 5 at 24.96812, 55.08416 alike)",
+        "at": [25.007522, 55.086399],
+        "note": "toll-like gate over ten lanes: silver round columns about 9 m high, blue wavy roof, sign board over the middle with two round shields",
+        "source": "https://www.youtube.com/watch?v=mWFxMHD2Gac"
+      }
+    ],
+    "not": ["way/914508042", "way/914508043", "way/301715570"]
+  },
+  {
+    "id": "jafzas",
+    "name": "Jebel Ali Free Zone south and Jebel Ali Industrial 2",
+    "areas": ["relation/18471654", "relation/18471645"],
+    "years": "2005-2024",
+    "evidence": "similar",
+    "sources": [
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=8ccAB9OsBdM"
+    ],
+    "photos": ["8ccAB9OsBdM-2", "1723646953"],
+    "text": "Younger and bigger than the north: logistics boxes of 5,000 to 40,000 m2 in white and light grey sheet, long dock rows, low stone-faced or panel offices at the corner, wide roads with roundabouts, little green. Flats and staff housing here: card of blocks.json for the same area.",
+    "halls": [
+      {
+        "type": "logistics hall",
+        "share": 0.65,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 13,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "row of light industrial units",
+        "share": 0.15,
+        "when": {
+          "area": [600, 12000]
+        },
+        "eaves": 8,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcec8",
+        "roof": "gable",
+        "roof_colour": "#d6d5cf",
+        "pitch": 6,
+        "parapet": 1.2,
+        "base": {
+          "height": 3.4,
+          "material": "block",
+          "colour": "#efeee8"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b4b6b4",
+          "every": 15
+        },
+        "doors": "roller",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#efeee8",
+        "office_glass": "blue",
+        "canopy": 1.2,
+        "band": {
+          "at": "middle",
+          "height": 0.8,
+          "colour": "#4f93b8"
+        }
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.2,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#d8d5cb",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "railing",
+        "height": 2.4,
+        "colour": "#8b8e90",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "paved",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 10,
+      "kerb": "black and white",
+      "walk": "none",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "gravel",
+      "trees": ["date palm", "washingtonia"],
+      "trees_every": 30,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "white boards with black letters and hall numbers (LIU 1 to 6)"
+    },
+    "places": [],
+    "not": ["way/1161112368"]
+  },
+  {
+    "id": "jai3nip",
+    "name": "Jebel Ali Industrial 3, National Industries Park and Dubai Techno Park",
+    "areas": ["relation/18471829", "way/874795167"],
+    "years": "2008-2025",
+    "evidence": "seen",
+    "sources": [
+      "https://www.youtube.com/watch?v=EdHObuoMZyk",
+      "https://www.youtube.com/watch?v=iTsYhXVoV5w",
+      "https://www.youtube.com/watch?v=zRH4zidNC5E"
+    ],
+    "photos": ["EdHObuoMZyk-3", "iTsYhXVoV5w-1..3", "zRH4zidNC5E-1..3"],
+    "text": "Factories on wide plots: grey or beige halls 10 to 12 m high, offices of two or three storeys with round or stepped glass fronts and flag-coloured panels, plot walls with iron rails, precast yards, silos and gantry cranes. Clipped hedges and big ficus along the main road, dunes and empty plots in between.",
+    "halls": [
+      {
+        "type": "factory of precast panels",
+        "share": 0.45,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 11,
+        "cladding": "panels",
+        "colour": "#b9b2a0",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "logistics hall",
+        "share": 0.4,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 12,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.15,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 9,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "office block",
+        "share": 0.5,
+        "floors": [4, 7, 5],
+        "walls": [["#d6d2c6", 0.5], ["#a9b3ba", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1.2
+        },
+        "windows": {
+          "shape": "strip",
+          "frame": "#5a5f64",
+          "glass": "blue",
+          "surround": "band",
+          "wall_share": 0.45
+        },
+        "entrance": "canopy",
+        "balcony": "none",
+        "ground": "lobby",
+        "typical_roof_things": ["ac units", "water tank"],
+        "eaves": 17.2,
+        "ac": "none",
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "ribbon",
+        "trim": "#f2f0ea"
+      },
+      {
+        "type": "staff housing, new closed bar",
+        "share": 0.4,
+        "floors": [4, 6, 5],
+        "walls": [["#eceae4", 0.5], ["#dcc79c", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "blue",
+          "surround": "none",
+          "wall_share": 0.18
+        },
+        "entrance": "plain door",
+        "balcony": "none",
+        "ground": "flats",
+        "ac": "split on walls",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 17.2,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "punched",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "wall with railing",
+        "height": 2.2,
+        "colour": "#cbb896",
+        "top": "railing"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "planting",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 8,
+      "kerb": "black and white",
+      "walk": "one side",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "sand",
+      "trees": ["ficus", "date palm"],
+      "trees_every": 14,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": []
+  },
+  {
+    "id": "dic",
+    "name": "Dubai Industrial City",
+    "areas": ["way/1154033398", "relation/21215434"],
+    "years": "2008-2025",
+    "evidence": "seen",
+    "sources": [
+      "https://www.youtube.com/watch?v=cIO6jYQKfNM",
+      "https://www.youtube.com/watch?v=1DQ7PXouM54",
+      "https://www.youtube.com/watch?v=9aStJ3rzBx4",
+      "https://www.youtube.com/watch?v=VjsP7aP0a_o"
+    ],
+    "photos": [
+      "cIO6jYQKfNM-1..3",
+      "1DQ7PXouM54-1..3",
+      "j8isoSn_VY8-2,3",
+      "Yv9jTxj8dEc-1,2",
+      "9aStJ3rzBx4-3",
+      "Sz-gW0H5t40-1,3",
+      "VjsP7aP0a_o-1,3"
+    ],
+    "text": "Open and young: wide plots, half of them still sand. Factories in white, light grey and beige with long two-storey office fronts and blue glass bands, plot walls with rails, hedges and car ports. Roundabouts with palms and stones, clipped hedges in the median, black and white kerbs. Staff city with ochre blocks of 5 storeys and green window reveals.",
+    "halls": [
+      {
+        "type": "factory of precast panels",
+        "share": 0.4,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#e2dfd6",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "logistics hall",
+        "share": 0.3,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 12,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "row of units, grey sheet",
+        "share": 0.3,
+        "when": {
+          "area": [600, 12000]
+        },
+        "eaves": 8.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcec8",
+        "roof": "gable",
+        "roof_colour": "#d6d5cf",
+        "pitch": 6,
+        "parapet": 1.2,
+        "base": {
+          "height": 3.4,
+          "material": "block",
+          "colour": "#efeee8"
+        },
+        "door": {
+          "width": 5,
+          "height": 5.5,
+          "colour": "#e4e4e0",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#efeee8",
+        "office_glass": "blue",
+        "canopy": 1.2,
+        "band": {
+          "at": "base",
+          "height": 2.5,
+          "colour": "#efeee8"
+        }
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "staff housing, new closed bar",
+        "share": 0.8,
+        "floors": [4, 6, 5],
+        "walls": [["#d99a45", 0.5], ["#cdbb98", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "blue",
+          "surround": "none",
+          "wall_share": 0.18
+        },
+        "entrance": "plain door",
+        "balcony": "none",
+        "ground": "flats",
+        "ac": "split on walls",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 17.2,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "punched",
+        "trim": "#f2f0ea"
+      },
+      {
+        "type": "office block",
+        "share": 0.2,
+        "floors": [4, 7, 5],
+        "walls": [["#d6d2c6", 0.5], ["#a9b3ba", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1.2
+        },
+        "windows": {
+          "shape": "strip",
+          "frame": "#5a5f64",
+          "glass": "blue",
+          "surround": "band",
+          "wall_share": 0.45
+        },
+        "entrance": "canopy",
+        "balcony": "none",
+        "ground": "lobby",
+        "typical_roof_things": ["ac units", "water tank"],
+        "eaves": 17.2,
+        "ac": "none",
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "ribbon",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "wall with railing",
+        "height": 2.2,
+        "colour": "#cbb896",
+        "top": "railing"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "planting",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 10,
+      "kerb": "black and white",
+      "walk": "one side",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "sand",
+      "trees": ["ghaf", "date palm", "ficus"],
+      "trees_every": 25,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": []
+  },
+  {
+    "id": "dicrows",
+    "name": "Dubai Industrial City, rows of equal halls (Saih Shuaib 2 and 3)",
+    "areas": ["relation/21215435", "relation/21215436"],
+    "years": "2010-2016",
+    "evidence": "similar",
+    "sources": ["https://www.youtube.com/watch?v=hMeHF7tGkJs"],
+    "photos": ["hMeHF7tGkJs-3", "VjsP7aP0a_o-1,3"],
+    "text": "Hundreds of equal gabled halls 16 m wide and 62 m long (from the map), set close in rows. An aerial still shows rows with walls and roofs in bright turquoise-blue sheet, red pavers and black asphalt; stills of units of 11,000 sq ft (1,020 m2, the same size) show grey sheet above a white base with grey pavers. Which rows have which colour is not known, so half and half; that both pictures show these rows is concluded from size and shape. Beside them bigger factories as in the rest of the city. Mosque between the rows (use the mapped mosque): ochre #cf8f45, white dome on a low drum, one square minaret about 25 m, big brown car port in front.",
+    "halls": [
+      {
+        "type": "turquoise row hall",
+        "share": 0.5,
+        "when": {
+          "area": [850, 1150]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#35a9cf",
+        "roof": "gable",
+        "roof_colour": "#4bb9da",
+        "pitch": 10,
+        "parapet": 0,
+        "base": {
+          "height": 1.2,
+          "material": "block",
+          "colour": "#d9d6cc"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#d8d8d2",
+          "every": 16
+        },
+        "doors": "roller",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0
+      },
+      {
+        "type": "grey row hall",
+        "share": 0.5,
+        "when": {
+          "area": [850, 1150]
+        },
+        "eaves": 7.5,
+        "cladding": "ribbed sheet",
+        "colour": "#c9cbc9",
+        "roof": "gable",
+        "roof_colour": "#d3d4d0",
+        "pitch": 10,
+        "parapet": 0,
+        "base": {
+          "height": 2.6,
+          "material": "block",
+          "colour": "#ecebe6"
+        },
+        "door": {
+          "width": 5,
+          "height": 5.5,
+          "colour": "#e2e3e0",
+          "every": 16
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.5,
+        "when": {
+          "area": [1150, 100000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#e2dfd6",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "logistics hall",
+        "share": 0.5,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 12,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 850]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "staff housing, new closed bar",
+        "share": 0.4,
+        "floors": [4, 6, 5],
+        "walls": [["#eceae4", 0.5], ["#dcc79c", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "blue",
+          "surround": "none",
+          "wall_share": 0.18
+        },
+        "entrance": "plain door",
+        "balcony": "none",
+        "ground": "flats",
+        "ac": "split on walls",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 17.2,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "punched",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "wall with railing",
+        "height": 2.2,
+        "colour": "#cbb896",
+        "top": "railing"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "paved",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 8,
+      "kerb": "black and white",
+      "walk": "one side",
+      "paver": {
+        "colour": "#a5483c",
+        "pattern": "herringbone"
+      },
+      "verge": "sand",
+      "trees": ["ficus", "neem", "date palm"],
+      "trees_every": 25,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": []
+  },
+  {
+    "id": "dip1",
+    "name": "Dubai Investment Park 1",
+    "areas": ["way/1093772525"],
+    "years": "1998-2020",
+    "evidence": "seen",
+    "sources": [
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=zg_bq2xQk38"
+    ],
+    "photos": [
+      "1634196761..1634198297 (12 pictures)",
+      "zg_bq2xQk38-1,2",
+      "dS1pyCrHc8M-2",
+      "notes/dip-jebel-ali.md"
+    ],
+    "text": "The green industrial park: halls 9 to 12 m high in grey, blue-grey and beige sheet and panels hide behind long rows of dense dark trees 8 to 10 m high, oleander and clipped drum-shaped trees. Low walls with iron rails, corner offices with blue glass, black and white kerbs, wide strips of sand between kerb and wall. Flats and staff housing here: card of blocks.json for the same area.",
+    "halls": [
+      {
+        "type": "factory of precast panels",
+        "share": 0.4,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 11,
+        "cladding": "panels",
+        "colour": "#b4b5b0",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "logistics hall",
+        "share": 0.35,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 12,
+        "cladding": "ribbed sheet",
+        "colour": "#c3cace",
+        "roof": "gable",
+        "roof_colour": "#8fa3b5",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.15,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 9,
+        "cladding": "ribbed sheet",
+        "colour": "#9fb0bd",
+        "roof": "gable",
+        "roof_colour": "#6f8fae",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "showroom with shop front",
+        "share": 0.1,
+        "when": {
+          "area": [300, 4000]
+        },
+        "eaves": 9,
+        "cladding": "panels",
+        "colour": "#4a4d52",
+        "roof": "flat",
+        "roof_colour": "#cfcdc6",
+        "parapet": 1.2,
+        "base": {
+          "height": 4.2,
+          "material": "precast",
+          "colour": "#3a3d42"
+        },
+        "door": {
+          "width": 3,
+          "height": 2.6,
+          "colour": "#22252a",
+          "every": 12
+        },
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8f9296",
+        "office_glass": "blue",
+        "canopy": 1,
+        "band": {
+          "at": "eaves",
+          "height": 1.6,
+          "colour": "#2b2e33"
+        }
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "wall with railing",
+        "height": 2.2,
+        "colour": "#c9b39a",
+        "top": "railing"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "planting",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 8,
+      "kerb": "black and white",
+      "walk": "one side",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "sand",
+      "trees": ["ficus", "neem", "date palm"],
+      "trees_every": 8,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": []
+  },
+  {
+    "id": "dip2",
+    "name": "Dubai Investment Park 2",
+    "areas": ["way/1093773633"],
+    "years": "2003-2024",
+    "evidence": "seen",
+    "sources": ["https://kartaview.org"],
+    "photos": ["1729963337..1729965689 (20 pictures)", "1681499081"],
+    "text": "Sandstone-coloured halls with grey stripes, 10 m high, dark blue glass offices, plastered walls 2 m with rails; hedges, drum-shaped clipped trees, tall casuarina rows, lawn banks in front of villas and labour housing. Roundabouts every 400 to 600 m. Flats and staff housing here: card of blocks.json for the same area.",
+    "halls": [
+      {
+        "type": "factory of precast panels",
+        "share": 0.5,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#c79f63",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true,
+        "band": {
+          "at": "middle",
+          "height": 1,
+          "colour": "#7d8288"
+        }
+      },
+      {
+        "type": "logistics hall",
+        "share": 0.3,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 11,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.2,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 9,
+        "cladding": "ribbed sheet",
+        "colour": "#b5b3aa",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "wall with railing",
+        "height": 2.1,
+        "colour": "#cdb594",
+        "top": "railing"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "planting",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 8,
+      "kerb": "black and white",
+      "walk": "one side",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "grass",
+      "trees": ["ficus", "ficus", "date palm"],
+      "trees_every": 8,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": []
+  },
+  {
+    "id": "khabisi",
+    "name": "Al Khabisi",
+    "areas": ["relation/14506844"],
+    "years": "1980-2020",
+    "evidence": "seen",
+    "sources": ["https://kartaview.org"],
+    "photos": [
+      "1208538961..1208260241 (12 pictures)",
+      "1704643401",
+      "1704642745"
+    ],
+    "text": "Car showrooms in one long line at Al Ittihad Road and Salah Al Din Street: single-storey glass halls 7 to 9 m high with white, black or red fascia bands and flat roofs, parking and red pavers in front; workshops behind them. Flats and staff housing here: card of blocks.json for the same area.",
+    "halls": [
+      {
+        "type": "showroom with shop front",
+        "share": 0.6,
+        "when": {
+          "area": [300, 4000]
+        },
+        "eaves": 8.5,
+        "cladding": "panels",
+        "colour": "#e4e4e2",
+        "roof": "flat",
+        "roof_colour": "#cfcdc6",
+        "parapet": 1.2,
+        "base": {
+          "height": 4.2,
+          "material": "precast",
+          "colour": "#3a3d42"
+        },
+        "door": {
+          "width": 3,
+          "height": 2.6,
+          "colour": "#22252a",
+          "every": 12
+        },
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "office_floors": 2,
+        "office_colour": "#8f9296",
+        "office_glass": "blue",
+        "canopy": 2,
+        "band": {
+          "at": "eaves",
+          "height": 1.8,
+          "colour": "#f2f2f0"
+        }
+      },
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.25,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.15,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 8,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "none",
+        "height": 0,
+        "colour": "#ffffff",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "paved",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "black and white",
+      "walk": "both",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 12,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "bays along the street",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line",
+      "paver": {
+        "colour": "#b5706a",
+        "pattern": "bond"
+      }
+    },
+    "places": []
+  },
+  {
+    "id": "garhoud",
+    "name": "Al Garhoud workshops and airport side",
+    "areas": ["relation/18471788"],
+    "years": "1980-2015",
+    "evidence": "similar",
+    "sources": ["https://kartaview.org"],
+    "photos": ["1699193625", "1834531273"],
+    "text": "The industrial part lies between Airport Road and the runway: catering, cargo and car service halls, 6 to 9 m, white and grey, behind mesh fences and flower beds. The rest of Garhoud is villas and hotels (card of region villas). Flats and staff housing here: card of blocks.json for the same area.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.35,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#dcdcd8",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.35,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 9,
+        "cladding": "panels",
+        "colour": "#dedbd2",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "showroom with shop front",
+        "share": 0.3,
+        "when": {
+          "area": [300, 4000]
+        },
+        "eaves": 8.5,
+        "cladding": "panels",
+        "colour": "#d8d8d6",
+        "roof": "flat",
+        "roof_colour": "#cfcdc6",
+        "parapet": 1.2,
+        "base": {
+          "height": 4.2,
+          "material": "precast",
+          "colour": "#3a3d42"
+        },
+        "door": {
+          "width": 3,
+          "height": 2.6,
+          "colour": "#22252a",
+          "every": 12
+        },
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8f9296",
+        "office_glass": "blue",
+        "canopy": 1,
+        "band": {
+          "at": "eaves",
+          "height": 1.6,
+          "colour": "#2b2e33"
+        }
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "railing",
+        "height": 2.4,
+        "colour": "#8b8e90",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "black and white",
+      "walk": "both",
+      "verge": "sand",
+      "trees": ["ficus", "date palm"],
+      "trees_every": 12,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line",
+      "paver": {
+        "colour": "#b5706a",
+        "pattern": "bond"
+      }
+    },
+    "places": []
+  },
+  {
+    "id": "airport",
+    "name": "Dubai International Airport: cargo village, free zone, hangars",
+    "areas": ["relation/18471754"],
+    "years": "1990-2015",
+    "evidence": "typical",
+    "sources": ["https://kartaview.org", "https://www.openstreetmap.org"],
+    "photos": ["1699192489"],
+    "text": "Hangars with white and light grey sheet, 20 to 30 m high, wide sliding doors; cargo terminal as long grey boxes with dock doors; terminals have own models. Flats and staff housing here: card of blocks.json for the same area.",
+    "halls": [
+      {
+        "type": "logistics hall",
+        "share": 0.6,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 12,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "hangar",
+        "share": 0.4,
+        "when": {
+          "area": [4000, 60000]
+        },
+        "eaves": 22,
+        "cladding": "ribbed sheet",
+        "colour": "#e4e6e5",
+        "roof": "arched",
+        "roof_colour": "#dfe1e0",
+        "doors": "sliding",
+        "door": {
+          "width": 60,
+          "height": 18,
+          "colour": "#d5d8d8",
+          "every": 70
+        },
+        "windows": "none",
+        "sign": "none",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d0d3d4",
+        "office_glass": "blue",
+        "canopy": 0
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "railing",
+        "height": 2.6,
+        "colour": "#8b8e90",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 8,
+      "kerb": "black and white",
+      "walk": "one side",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "sand",
+      "trees": ["ficus", "date palm"],
+      "trees_every": 9,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": []
+  },
+  {
+    "id": "jaddaf-yard",
+    "name": "Jaddaf boatyards and Dubai Creek drydock",
+    "areas": ["way/263601215"],
+    "years": "1970-2015",
+    "evidence": "seen",
+    "sources": [
+      "https://www.youtube.com/watch?v=YLwnBkwMgAI",
+      "https://www.youtube.com/watch?v=7DLuto13hEo"
+    ],
+    "photos": ["YLwnBkwMgAI-1..3", "7DLuto13hEo-1"],
+    "text": "Ship lifts and rail tracks on bare oily concrete, wooden dhows with red-brown hulls and white stripe on black steel cradles 5 to 6 m high, square workshop sheds of about 30 x 30 m in pale sheet, high floodlight masts with six lamps.",
+    "halls": [
+      {
+        "type": "square boat shed",
+        "share": 0.7,
+        "when": {
+          "area": [600, 4000]
+        },
+        "eaves": 9,
+        "cladding": "ribbed sheet",
+        "colour": "#cfd3d2",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 1.5,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, blue sheet",
+        "share": 0.3,
+        "when": {
+          "area": [200, 1000]
+        },
+        "eaves": 6,
+        "cladding": "ribbed sheet",
+        "colour": "#2f7fc2",
+        "roof": "gable",
+        "roof_colour": "#7f9fb8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.4,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.5,
+          "colour": "#2f7fc2",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0.8,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.4,
+        "colour": "#c9c2b0",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "grey",
+      "walk": "none",
+      "verge": "paved",
+      "trees": [],
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": []
+  },
+  {
+    "id": "hamriyaport",
+    "name": "Al Hamriya port and Deira wharfage",
+    "areas": ["relation/18471732"],
+    "years": "1975-2015",
+    "evidence": "similar",
+    "sources": ["https://www.youtube.com/watch?v=wLELzeWXRk8"],
+    "photos": ["wLELzeWXRk8-1..3"],
+    "text": "Dhow harbour: long quay with grey pavers and bollards, goods in heaps under tarpaulins, low sheds, blue water, brown dhows with raised bows side by side. At the entrance of the Deira wharfage a dark slanting sign wall like a ship's bow with golden lattice and a wooden wheel.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.6,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#d6d8d6",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, cream sheet",
+        "share": 0.4,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 5.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cdb78c",
+        "roof": "gable",
+        "roof_colour": "#cfc8b8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.2,
+          "colour": "#c2ad85",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "railing",
+        "height": 2.4,
+        "colour": "#8b8e90",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "grey",
+      "walk": "none",
+      "verge": "paved",
+      "trees": ["date palm"],
+      "trees_every": 20,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line",
+      "paver": {
+        "colour": "#a9a69f",
+        "pattern": "bond"
+      }
+    },
+    "places": []
+  },
+  {
+    "id": "dragonmart",
+    "name": "International City Dragon Mart",
+    "areas": ["way/396549384"],
+    "years": "2004-2015",
+    "evidence": "seen",
+    "sources": ["https://kartaview.org"],
+    "photos": ["1651675321..1651675769"],
+    "text": "Dragon Mart 1 is a hall 1.2 km long; its side wall is rendered in grey-brown (#a3957f), 12 m high, with white stepped caps like battlements every 12 m; white gate houses with roller doors 6 m high; car park with palms and orange boards in front. Dragon Mart 2 has a white and glass front of three storeys.",
+    "halls": [
+      {
+        "type": "mall hall with stepped wall",
+        "share": 1,
+        "when": {
+          "area": [3000, 1000000]
+        },
+        "eaves": 12,
+        "cladding": "block",
+        "colour": "#a3957f",
+        "roof": "flat",
+        "roof_colour": "#d2d0c8",
+        "parapet": 1.2,
+        "band": {
+          "at": "eaves",
+          "height": 0.8,
+          "colour": "#f0efea"
+        },
+        "doors": "roller",
+        "door": {
+          "width": 7,
+          "height": 6,
+          "colour": "#e9e8e2",
+          "every": 60
+        },
+        "windows": "none",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "none",
+        "height": 0,
+        "colour": "#ffffff",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "paved",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 8,
+      "kerb": "black and white",
+      "walk": "both",
+      "paver": {
+        "colour": "#a9a59c",
+        "pattern": "bond"
+      },
+      "verge": "sand",
+      "trees": ["washingtonia", "date palm"],
+      "trees_every": 9,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": []
+  },
+  {
+    "id": "textile",
+    "name": "Dubai Textile City",
+    "areas": ["way/100240918"],
+    "years": "2005-2008",
+    "evidence": "seen",
+    "sources": ["https://www.youtube.com/watch?v=KgGJjnOo7dY"],
+    "photos": ["KgGJjnOo7dY-1,3", "hjqWJyb1D90-1"],
+    "text": "57 equal white warehouses, about 40 x 115 m, 10 m high, along a palm avenue; front with a row of small dark blue windows under black company letters; lawn, clipped round trees, round fountain with a dark stone wall and steel letters at the entrance.",
+    "halls": [
+      {
+        "type": "white warehouse with window row",
+        "share": 1,
+        "when": {
+          "area": [900, 10000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#e9ebe9",
+        "roof": "gable",
+        "roof_colour": "#dfe0dc",
+        "pitch": 4,
+        "parapet": 0.6,
+        "doors": "roller",
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#c9ccca",
+          "every": 20
+        },
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#e9ebe9",
+        "office_glass": "green",
+        "canopy": 1
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "none",
+        "height": 0,
+        "colour": "#ffffff",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "lawn",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 8,
+      "kerb": "black and white",
+      "walk": "both",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "sand",
+      "trees": ["date palm", "ficus"],
+      "trees_every": 9,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": [],
+    "series": true
+  },
+  {
+    "id": "warsan1",
+    "name": "Warsan 1: halls beside International City",
+    "areas": ["way/100108364"],
+    "years": "2005-2015",
+    "evidence": "similar",
+    "sources": ["https://kartaview.org"],
+    "photos": ["1651676809", "1651676985"],
+    "text": "Dark long halls and depots behind tree belts, 10 m high; the flats of International City have a card of region blocks. Flats and staff housing here: card of blocks.json for the same area.",
+    "halls": [
+      {
+        "type": "factory of precast panels",
+        "share": 0.6,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.4,
+        "when": {
+          "area": [450, 3000]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "wall with railing",
+        "height": 2.2,
+        "colour": "#cbb896",
+        "top": "railing"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "planting",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 8,
+      "kerb": "black and white",
+      "walk": "one side",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "sand",
+      "trees": ["ficus", "neem", "date palm"],
+      "trees_every": 9,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": [],
+    "not": ["way/396549384", "way/100240918"]
+  },
+  {
+    "id": "warsan23",
+    "name": "Warsan 2 and 3: power plant, depots, stables, sewage works",
+    "areas": ["way/1154503843", "way/1270573515", "way/1154505627"],
+    "years": "1985-2020",
+    "evidence": "similar",
+    "sources": [
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=XbiXkKt9SqQ"
+    ],
+    "photos": ["1651677497..1651678121", "XbiXkKt9SqQ-1..3"],
+    "text": "Open sand with bus and lorry depots, driving schools and the power station of Al Aweer (rows of grey gas turbines with square chimneys about 35 m high in groups of three). Tree-lined road with big ficus.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.6,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.4,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 9,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "staff housing, new closed bar",
+        "share": 0.4,
+        "floors": [4, 6, 5],
+        "walls": [["#eceae4", 0.5], ["#dcc79c", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "blue",
+          "surround": "none",
+          "wall_share": 0.18
+        },
+        "entrance": "plain door",
+        "balcony": "none",
+        "ground": "flats",
+        "ac": "split on walls",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 17.2,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "punched",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.4,
+        "colour": "#c9c2b0",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 8,
+      "kerb": "black and white",
+      "walk": "one side",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 10,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": [],
+    "not": ["way/155312475"]
+  },
+  {
+    "id": "aweerpower",
+    "name": "Al Aweer power station",
+    "areas": ["way/155312475"],
+    "years": "1997-2015",
+    "evidence": "similar",
+    "sources": ["https://kartaview.org"],
+    "photos": ["1651677497", "1651677673"],
+    "text": "Gas turbines in rows: grey boxes 12 m high, square chimneys 30 to 40 m, white tanks, transformer yards; far seen from Manama Street as three groups of three stacks.",
+    "halls": [
+      {
+        "type": "turbine house",
+        "share": 1,
+        "when": {
+          "area": [300, 100000]
+        },
+        "eaves": 14,
+        "cladding": "ribbed sheet",
+        "colour": "#b9bdbd",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "none",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "none",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 0
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "railing",
+        "height": 2.6,
+        "colour": "#8b8e90",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "grey",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 60,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": []
+  },
+  {
+    "id": "dewajebelali",
+    "name": "Jebel Ali power and desalination plant",
+    "areas": ["way/592115432"],
+    "years": "1979-2015",
+    "evidence": "typical",
+    "sources": ["https://kartaview.org", "https://www.openstreetmap.org"],
+    "photos": [],
+    "text": "Power blocks and distillers at the sea, chimneys 60 to 100 m, white and light grey sheet halls 20 to 30 m, tanks. No picture looked at.",
+    "halls": [
+      {
+        "type": "turbine house",
+        "share": 0.6,
+        "when": {
+          "area": [900, 100000]
+        },
+        "eaves": 22,
+        "cladding": "ribbed sheet",
+        "colour": "#d5d8d6",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "none",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 0
+      },
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.4,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "railing",
+        "height": 2.6,
+        "colour": "#8b8e90",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "grey",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 60,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": []
+  },
+  {
+    "id": "ega",
+    "name": "Dubai Aluminium (EGA) Jebel Ali",
+    "areas": ["way/301715570"],
+    "years": "1979-2015",
+    "evidence": "typical",
+    "sources": ["https://kartaview.org", "https://www.openstreetmap.org"],
+    "photos": [],
+    "text": "Very long parallel pot rooms (up to 1 km) with sheet walls and ridge vents about 20 m high, silos, chimneys. No picture looked at.",
+    "halls": [
+      {
+        "type": "pot room",
+        "share": 1,
+        "when": {
+          "area": [900, 200000]
+        },
+        "eaves": 16,
+        "cladding": "ribbed sheet",
+        "colour": "#bfc4c4",
+        "roof": "gable",
+        "roof_colour": "#c9ccca",
+        "pitch": 12,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "rooflights",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "none",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 0
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "railing",
+        "height": 2.6,
+        "colour": "#8b8e90",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "grey",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus"],
+      "trees_every": 60,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": []
+  },
+  {
+    "id": "hitech",
+    "name": "Industrial High Tech Logistics area, Nadd Hessa",
+    "areas": ["way/364840300"],
+    "years": "2008-2018",
+    "evidence": "typical",
+    "sources": ["https://kartaview.org", "https://www.openstreetmap.org"],
+    "photos": [],
+    "text": "Few big halls with panel fronts and docks beside Silicon Oasis.",
+    "halls": [
+      {
+        "type": "logistics hall",
+        "share": 0.6,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 11,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.4,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#d8d5cb",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "wall with railing",
+        "height": 2.2,
+        "colour": "#cbb896",
+        "top": "railing"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "planting",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 8,
+      "kerb": "black and white",
+      "walk": "one side",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "sand",
+      "trees": ["ficus", "neem", "date palm"],
+      "trees_every": 9,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": []
+  },
+  {
+    "id": "expohalls",
+    "name": "Expo City halls",
+    "areas": ["way/499367597"],
+    "years": "2020-2025",
+    "evidence": "similar",
+    "sources": [
+      "https://www.youtube.com (stills listed in notes/expo-city.md)"
+    ],
+    "photos": ["notes/expo-city.md"],
+    "text": "Two-storey boxes in beige, grey and brown panels, flat roofs full of machines; exhibition halls in white and sand with long canopies; paved with pale grey-beige slabs, ghaf trees and date palms. Flats and staff housing here: card of blocks.json for the same area.",
+    "halls": [
+      {
+        "type": "pavilion box",
+        "share": 1,
+        "when": {
+          "area": [300, 100000]
+        },
+        "eaves": 11,
+        "cladding": "panels",
+        "colour": "#cbbd9c",
+        "roof": "flat",
+        "roof_colour": "#d5d1c6",
+        "parapet": 1.5,
+        "doors": "none",
+        "windows": "none",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 2
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "none",
+        "height": 0,
+        "colour": "#ffffff",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "paved",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 8,
+      "kerb": "flush",
+      "walk": "both",
+      "paver": {
+        "colour": "#b9b2a8",
+        "pattern": "slabs"
+      },
+      "verge": "sand",
+      "trees": ["ghaf", "date palm"],
+      "trees_every": 8,
+      "lamp": "low modern",
+      "lamp_colour": "#3a3a3a",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": []
+  },
+  {
+    "id": "maritimecity",
+    "name": "Dubai Maritime City and Drydocks World",
+    "years": "2008-2027",
+    "evidence": "seen",
+    "sources": [
+      "https://www.youtube.com/watch?v=3ZFuJrtDsFg",
+      "https://www.youtube.com/watch?v=n-vXTGgpXmY"
+    ],
+    "photos": ["3ZFuJrtDsFg-1..3", "n-vXTGgpXmY-1..3"],
+    "text": "In 2026 mostly a building site: wide empty roads, white plot fences, a dozen towers of 30 to 60 storeys going up along the middle road, few finished blocks; at the outer edge workshops of the ship yards and jack-up rigs with red and white legs beyond the water. Kerbs black and white, thin lamp poles with two arms.",
+    "halls": [
+      {
+        "type": "ship workshop",
+        "share": 0.6,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 12,
+        "cladding": "ribbed sheet",
+        "colour": "#c9ced0",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "logistics hall",
+        "share": 0.4,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 12,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.4,
+        "colour": "#eeeeea",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 14,
+      "kerb": "black and white",
+      "walk": "both",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "sand",
+      "trees": ["ghaf"],
+      "trees_every": 20,
+      "lamp": "tall double arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "brown direction boards, stop signs, red and white marker posts"
+    },
+    "places": [],
+    "ring": [
+      [25.252, 55.26],
+      [25.276, 55.258],
+      [25.279, 55.272],
+      [25.264, 55.28],
+      [25.252, 55.279]
+    ]
+  },
+  {
+    "id": "dwclogistics",
+    "name": "Dubai South logistics district and air freight centre",
+    "years": "2010-2025",
+    "evidence": "similar",
+    "sources": ["https://www.youtube.com/watch?v=LUrn7FG7SA0"],
+    "photos": ["LUrn7FG7SA0-1", "EiAq5WdL13A-1..3"],
+    "text": "Large single halls 12 to 15 m high in light grey sheet with company signs, precast walls inside, dock rows, much empty sand between the plots.",
+    "halls": [
+      {
+        "type": "logistics hall",
+        "share": 0.8,
+        "when": {
+          "area": [2500, 1000000]
+        },
+        "eaves": 14,
+        "cladding": "ribbed sheet",
+        "colour": "#dfe0dc",
+        "roof": "gable",
+        "roof_colour": "#e2e2dd",
+        "pitch": 4,
+        "parapet": 0.8,
+        "base": {
+          "height": 1.2,
+          "material": "precast",
+          "colour": "#c4c2ba"
+        },
+        "door": {
+          "width": 3,
+          "height": 3.2,
+          "colour": "#b8bbbd",
+          "every": 6
+        },
+        "doors": "roller",
+        "windows": "none",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 3,
+        "office_colour": "#8e969c",
+        "office_glass": "blue",
+        "canopy": 3
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.2,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 10,
+        "cladding": "panels",
+        "colour": "#d8d5cb",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "office block",
+        "share": 0.5,
+        "floors": [4, 7, 5],
+        "walls": [["#d6d2c6", 0.5], ["#a9b3ba", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1.2
+        },
+        "windows": {
+          "shape": "strip",
+          "frame": "#5a5f64",
+          "glass": "blue",
+          "surround": "band",
+          "wall_share": 0.45
+        },
+        "entrance": "canopy",
+        "balcony": "none",
+        "ground": "lobby",
+        "typical_roof_things": ["ac units", "water tank"],
+        "eaves": 17.2,
+        "ac": "none",
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "ribbon",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "railing",
+        "height": 2.4,
+        "colour": "#8b8e90",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "open",
+      "gate_colours": ["#2b2b2b"],
+      "car_shade": "steel roof",
+      "front": "paved",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 10,
+      "kerb": "black and white",
+      "walk": "none",
+      "paver": {
+        "colour": "#b78f86",
+        "pattern": "bond"
+      },
+      "verge": "gravel",
+      "trees": ["date palm", "washingtonia"],
+      "trees_every": 40,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "",
+      "signs": "white boards with black letters and hall numbers (LIU 1 to 6)"
+    },
+    "places": [],
+    "ring": [
+      [24.893, 55.105],
+      [24.925, 55.105],
+      [24.925, 55.135],
+      [24.893, 55.14]
+    ]
+  },
+  {
+    "id": "rak1",
+    "name": "Ras Al Khor Industrial 1",
+    "years": "1980-2015",
+    "evidence": "similar",
+    "sources": [
+      "https://commons.wikimedia.org (panoramio series)",
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=S3vkBae5xSg",
+      "https://www.youtube.com/watch?v=e7NBUb5lLbg"
+    ],
+    "photos": [
+      "commons series Ras Al Khor Industrial Area (52 pictures, about 2010-2016)",
+      "1377968621..1377972629",
+      "S3vkBae5xSg-1..3",
+      "koyhKo6S6sY-1..3",
+      "NCykTPZvuS0-3"
+    ],
+    "text": "As area 2: the older part of the same quarter, west of the Al Ain road junction. The most typical shed quarter: block base 3 to 3.5 m in dusty beige, ribbed sheet above it in silver grey, cream or brown, low gables, eaves 6 to 9 m, sliding doors. Workshop courts with bright blue sheet on both sides of a lane of grey pavers. Lorries, cranes and used cars stand on both verges; asphalt dusty, kerb white or black and white, broken.",
+    "halls": [
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.38,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.4,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "shed, teal blue sheet on a high block base",
+        "share": 0.12,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#4f8ea3",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.8,
+          "material": "block",
+          "colour": "#c2a878"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, blue sheet",
+        "share": 0.17,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 6,
+        "cladding": "ribbed sheet",
+        "colour": "#2f7fc2",
+        "roof": "gable",
+        "roof_colour": "#7f9fb8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.4,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.5,
+          "colour": "#2f7fc2",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0.8,
+        "stairs": false
+      },
+      {
+        "type": "workshop row, cream sheet",
+        "share": 0.18,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 5.5,
+        "cladding": "ribbed sheet",
+        "colour": "#cdb78c",
+        "roof": "gable",
+        "roof_colour": "#cfc8b8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.2,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.2,
+          "colour": "#c2ad85",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "shed, brown sheet",
+        "share": 0.08,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#9b7a58",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "factory of precast panels",
+        "share": 0.07,
+        "when": {
+          "area": [900, 20000]
+        },
+        "eaves": 9,
+        "cladding": "panels",
+        "colour": "#c8b48c",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "board over door",
+        "yard": "walled",
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0,
+        "stairs": true
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "staff housing, long bar with galleries",
+        "share": 0.6,
+        "floors": [3, 5, 4],
+        "walls": [["#d8b98a", 0.4], ["#d9cdb2", 0.4], ["#e8e5dc", 0.2]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "clear",
+          "surround": "none",
+          "wall_share": 0.12
+        },
+        "entrance": "plain door",
+        "balcony": "steel rail",
+        "ground": "flats",
+        "ac": "window units",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 14.0,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "balcony_bands",
+        "trim": "#8f9296"
+      },
+      {
+        "type": "office block",
+        "share": 0.5,
+        "floors": [4, 7, 5],
+        "walls": [["#d6d2c6", 0.5], ["#a9b3ba", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1.2
+        },
+        "windows": {
+          "shape": "strip",
+          "frame": "#5a5f64",
+          "glass": "blue",
+          "surround": "band",
+          "wall_share": 0.45
+        },
+        "entrance": "canopy",
+        "balcony": "none",
+        "ground": "lobby",
+        "typical_roof_things": ["ac units", "water tank"],
+        "eaves": 17.2,
+        "ac": "none",
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "ribbon",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.5,
+        "colour": "#b8a585",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "sand",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "black and white",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus", "neem"],
+      "trees_every": 70,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "on the verge",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": [],
+    "ring": [
+      [25.165, 55.327],
+      [25.187, 55.327],
+      [25.187, 55.35],
+      [25.165, 55.35]
+    ]
+  },
+  {
+    "id": "aweermarkets",
+    "name": "Al Aweer markets: cars, fruit and vegetables, workshops",
+    "years": "1980-2015",
+    "evidence": "seen",
+    "sources": [
+      "https://commons.wikimedia.org (panoramio series)",
+      "https://kartaview.org",
+      "https://www.youtube.com/watch?v=S3vkBae5xSg",
+      "https://www.youtube.com/watch?v=e7NBUb5lLbg"
+    ],
+    "photos": [
+      "commons series Ras Al Khor Industrial Area (52 pictures, about 2010-2016)",
+      "1377968621..1377972629",
+      "S3vkBae5xSg-1..3",
+      "koyhKo6S6sY-1..3",
+      "NCykTPZvuS0-3"
+    ],
+    "text": "Used-car showrooms round big car parks, the fruit and vegetable halls, and rows of repair shops with blue sheet canopies between them. Kerbs yellow and black inside the markets. ",
+    "halls": [
+      {
+        "type": "car showroom under a hung roof",
+        "share": 0.45,
+        "when": {
+          "area": [600, 8000]
+        },
+        "eaves": 5.5,
+        "cladding": "glass",
+        "colour": "#cfd6d8",
+        "roof": "flat",
+        "roof_colour": "#e4e4e0",
+        "parapet": 0.6,
+        "doors": "none",
+        "windows": "shop glass",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 4,
+        "band": {
+          "at": "eaves",
+          "height": 0.9,
+          "colour": "#c8352c"
+        }
+      },
+      {
+        "type": "open market hall",
+        "share": 0.2,
+        "when": {
+          "area": [4000, 60000]
+        },
+        "eaves": 9,
+        "cladding": "ribbed sheet",
+        "colour": "#e6e6e2",
+        "roof": "gable",
+        "roof_colour": "#e2e2de",
+        "pitch": 6,
+        "parapet": 0,
+        "doors": "none",
+        "windows": "rooflights",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 3
+      },
+      {
+        "type": "workshop row, blue sheet",
+        "share": 0.2,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 6,
+        "cladding": "ribbed sheet",
+        "colour": "#2f7fc2",
+        "roof": "gable",
+        "roof_colour": "#7f9fb8",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 2.4,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4,
+          "height": 4.5,
+          "colour": "#2f7fc2",
+          "every": 8
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "board over door",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0.8,
+        "stairs": false
+      },
+      {
+        "type": "old shed, block base and ribbed sheet",
+        "share": 0.15,
+        "when": {
+          "area": [300, 2500]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#cfcdc4",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0,
+        "stairs": false
+      },
+      {
+        "type": "small plastered office, guard room or store",
+        "share": 1,
+        "when": {
+          "area": [70, 300]
+        },
+        "eaves": 3.8,
+        "cladding": "block",
+        "colour": "#d6c8a8",
+        "roof": "flat",
+        "parapet": 0.5,
+        "doors": "none",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "canopy": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "staff housing, long bar with galleries",
+        "share": 0.6,
+        "floors": [3, 5, 4],
+        "walls": [["#d8b98a", 0.4], ["#d9cdb2", 0.4], ["#e8e5dc", 0.2]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d8d4",
+          "glass": "clear",
+          "surround": "none",
+          "wall_share": 0.12
+        },
+        "entrance": "plain door",
+        "balcony": "steel rail",
+        "ground": "flats",
+        "ac": "window units",
+        "ac_share": 1,
+        "typical_roof_things": ["water tank", "satellite dish"],
+        "eaves": 14.0,
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "balcony_bands",
+        "trim": "#8f9296"
+      },
+      {
+        "type": "office block",
+        "share": 0.5,
+        "floors": [4, 7, 5],
+        "walls": [["#d6d2c6", 0.5], ["#a9b3ba", 0.5]],
+        "roof": {
+          "kind": "flat",
+          "cover": "none",
+          "colour": "#c9c5ba",
+          "parapet": 1.2
+        },
+        "windows": {
+          "shape": "strip",
+          "frame": "#5a5f64",
+          "glass": "blue",
+          "surround": "band",
+          "wall_share": 0.45
+        },
+        "entrance": "canopy",
+        "balcony": "none",
+        "ground": "lobby",
+        "typical_roof_things": ["ac units", "water tank"],
+        "eaves": 17.2,
+        "ac": "none",
+        "end_walls": "as front",
+        "crown": "flat",
+        "look": "ribbon",
+        "trim": "#f2f0ea"
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "none",
+        "height": 0,
+        "colour": "#ffffff",
+        "top": "plain"
+      },
+      "back_wall": 2.5,
+      "gate": "steel sheet",
+      "gate_colours": ["#2f5f9a", "#8c8f90", "#7a4a34"],
+      "car_shade": "none",
+      "front": "paved",
+      "pool_share": 0
+    },
+    "street": {
+      "asphalt": true,
+      "width": 9,
+      "kerb": "yellow and black",
+      "walk": "none",
+      "verge": "sand",
+      "trees": ["ficus", "neem"],
+      "trees_every": 70,
+      "lamp": "tall single arm",
+      "lamp_colour": "#8b8e90",
+      "parking": "open car park",
+      "bins": "open steel skips 1.5 m at gates",
+      "signs": "company boards on gates; yellow dashed centre line"
+    },
+    "places": [
+      {
+        "what": "shop",
+        "name": "Ras Al Khor car market (Dubai Auto Zone, Al Aweer Auto Market)",
+        "at": [25.167246, 55.36887],
+        "note": "long low showrooms round a car park: flat white roof hung from white steel masts and ties about 9 m high, glass fronts, blue drum-shaped roof bodies at the ends, red or green sign bands; older rows with blue sheet canopies; kerbs yellow and black",
+        "source": "https://www.youtube.com/watch?v=mqKtlOHNxt0"
+      },
+      {
+        "what": "shop",
+        "name": "Al Aweer fruit and vegetable market",
+        "at": [25.174695, 55.387771],
+        "note": "wide halls, white space frame roof on green steel columns, open sides; only seen from inside",
+        "source": "https://www.youtube.com/watch?v=_ZaOd1TRDz4"
+      }
+    ],
+    "ring": [
+      [25.16, 55.364],
+      [25.186, 55.364],
+      [25.186, 55.396],
+      [25.16, 55.396]
+    ]
+  }
+]

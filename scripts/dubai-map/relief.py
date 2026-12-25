@@ -8,7 +8,6 @@ import gzip
 import json
 
 import numpy as np
-import shapely
 from scipy import ndimage as ndi
 
 from common import *

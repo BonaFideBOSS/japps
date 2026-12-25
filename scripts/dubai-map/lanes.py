@@ -179,7 +179,13 @@ def fill(seg):
     return most
 
 
-def grid(kind, oneway, width, n):
-    """Distance of the first lane from the right-hand edge, and the width of a lane."""
+def grid(kind, oneway, width, n, strips=None):
+    """Distance of the first lane from the right-hand edge, and the width of a lane.
+    `strips`: asphalt beside the lanes on the right and on the left where pictures show it, else zeros."""
     spare = np.maximum(width - n * 3.5, 0.5)
-    return spare * np.where(oneway & (kind <= 1), 0.64, 0.5), (width - spare) / np.maximum(n, 1)
+    share = np.where(oneway & (kind <= 1), 0.64, 0.5)
+    if strips is not None:
+        both = strips.sum(1)[:, None]
+        spare = np.where(both > 0, np.minimum(spare, np.maximum(both, 0.5)), spare)
+        share = np.where(both > 0, strips[:, :1] / np.maximum(both, 1e-9), share)
+    return spare * share, (width - spare) / np.maximum(n, 1)

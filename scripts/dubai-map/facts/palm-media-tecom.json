@@ -1617,40 +1617,48 @@
       "name": "Block 15, Dubai Knowledge Park",
       "style": "civic",
       "look": "arabic",
-      "wall": "#dcc8a2",
-      "trim": "#f2f0ea",
+      "wall": "#e9e0cc",
+      "trim": "#a7b3bb",
       "crown": "flat",
-      "source": "appearance recalled from photographs"
+      "source": "four storeys, cream-white with grey-teal bands and arcades: photographs of Blocks 16 and 17 (mdx.ac.ae), 15 and 19 of the same series after their floor plans",
+      "floors": 4,
+      "height": 19
     },
     {
       "id": "0c6c1a3e",
       "name": "Block 16, Dubai Knowledge Park",
       "style": "civic",
       "look": "arabic",
-      "wall": "#dcc8a2",
-      "trim": "#f2f0ea",
+      "wall": "#e9e0cc",
+      "trim": "#a7b3bb",
       "crown": "flat",
-      "source": "appearance recalled from photographs"
+      "source": "four storeys, cream-white with grey-teal bands and arcades: photographs of Blocks 16 and 17 (mdx.ac.ae), 15 and 19 of the same series after their floor plans",
+      "floors": 4,
+      "height": 19
     },
     {
       "id": "da62b38c",
       "name": "Block 17, Dubai Knowledge Park",
       "style": "civic",
       "look": "arabic",
-      "wall": "#dcc8a2",
-      "trim": "#f2f0ea",
+      "wall": "#e9e0cc",
+      "trim": "#a7b3bb",
       "crown": "flat",
-      "source": "appearance recalled from photographs"
+      "source": "four storeys, cream-white with grey-teal bands and arcades: photographs of Blocks 16 and 17 (mdx.ac.ae), 15 and 19 of the same series after their floor plans",
+      "floors": 4,
+      "height": 19
     },
     {
       "id": "f41aeada",
       "name": "Block 19, Dubai Knowledge Park",
       "style": "civic",
       "look": "arabic",
-      "wall": "#dcc8a2",
-      "trim": "#f2f0ea",
+      "wall": "#e9e0cc",
+      "trim": "#a7b3bb",
       "crown": "flat",
-      "source": "appearance recalled from photographs"
+      "source": "four storeys, cream-white with grey-teal bands and arcades: photographs of Blocks 16 and 17 (mdx.ac.ae), 15 and 19 of the same series after their floor plans",
+      "floors": 4,
+      "height": 19
     },
     {
       "id": "528f7d4e",

@@ -1,0 +1,179 @@
+[
+  {
+    "id": "school-government",
+    "name": "Government school",
+    "kind": "school",
+    "named": false,
+    "words": ["model school", "secondary school", "basic education", "مدرسة"],
+    "evidence": "typical",
+    "sources": ["https://www.openstreetmap.org"],
+    "walls": [["#d9c7a0", 0.6], ["#e6dfcd", 0.4]],
+    "roof": "#c9c5ba"
+  },
+  {
+    "id": "school-private",
+    "name": "Private school",
+    "kind": "school",
+    "named": false,
+    "words": [
+      "gems",
+      "international",
+      "british",
+      "american",
+      "academy",
+      "college",
+      "private"
+    ],
+    "evidence": "seen",
+    "sources": [
+      "https://www.youtube.com/watch?v=-uPovS8Cqe0",
+      "https://www.youtube.com/watch?v=wWmxg3N62ZU",
+      "https://www.openstreetmap.org"
+    ],
+    "walls": [["#f1f1ee", 0.5], ["#e0cfa8", 0.35], ["#c9ccce", 0.15]],
+    "roof": "#dcdad3"
+  },
+  {
+    "id": "kindergarten",
+    "name": "Kindergarten and nursery",
+    "kind": "school",
+    "named": true,
+    "words": ["nursery", "kindergarten"],
+    "evidence": "similar",
+    "sources": ["https://kartaview.org", "https://www.openstreetmap.org"],
+    "walls": [["#e8dcc0", 0.7], ["#f3f3f0", 0.3]],
+    "roof": "#c9c5ba"
+  },
+  {
+    "id": "health-centre",
+    "name": "Primary health centre of Dubai Health",
+    "kind": null,
+    "named": true,
+    "words": [
+      "health centre",
+      "health center",
+      "primary health",
+      "dubai health"
+    ],
+    "evidence": "typical",
+    "sources": ["https://www.openstreetmap.org"],
+    "walls": [["#e3dbc6", 0.6], ["#eef0ef", 0.4]],
+    "roof": "#c9c5ba"
+  },
+  {
+    "id": "supermarket-coop",
+    "name": "Union Coop hypermarket",
+    "kind": "supermarket",
+    "named": true,
+    "words": ["union coop", "تعاونية الاتحاد"],
+    "evidence": "seen",
+    "sources": [
+      "https://corporate.unioncoop.ae",
+      "https://www.youtube.com/watch?v=Q6ybXQswuTc",
+      "https://www.zawya.com/en/business/union-coop-opens-new-hypermarket-in-al-barsha-south-wuzu1ayb"
+    ],
+    "walls": [["#f2f2ef", 0.7], ["#8f9498", 0.3]],
+    "roof": "#e6e4dd"
+  },
+  {
+    "id": "supermarket-lulu",
+    "name": "Lulu hypermarket",
+    "kind": "supermarket",
+    "named": true,
+    "words": ["lulu"],
+    "evidence": "typical",
+    "sources": ["https://www.openstreetmap.org"],
+    "walls": [["#e9e6dc", 0.7], ["#c9ccd0", 0.3]],
+    "roof": "#e6e4dd"
+  },
+  {
+    "id": "supermarket-small",
+    "name": "Carrefour Market, Spinneys, Choithrams and other market of a community",
+    "kind": "supermarket",
+    "named": false,
+    "words": [
+      "carrefour",
+      "spinneys",
+      "choithrams",
+      "waitrose",
+      "viva",
+      "al maya",
+      "zoom"
+    ],
+    "evidence": "similar",
+    "sources": ["https://www.openstreetmap.org"],
+    "walls": [["#e3d3ae", 0.6], ["#eeeeea", 0.4]],
+    "roof": "#d9d5c8"
+  },
+  {
+    "id": "strip-mall",
+    "name": "Community mall and strip mall",
+    "kind": "mall",
+    "named": false,
+    "words": ["mall", "centre", "center", "plaza"],
+    "evidence": "seen",
+    "sources": ["https://kartaview.org", "https://www.openstreetmap.org"],
+    "walls": [["#d9c39a", 0.4], ["#eceae4", 0.3], ["#5a5d61", 0.3]],
+    "roof": "#d9d5c8"
+  },
+  {
+    "id": "post-office",
+    "name": "Post office (Emirates Post, 7X)",
+    "kind": null,
+    "named": true,
+    "words": ["post"],
+    "evidence": "typical",
+    "sources": ["https://www.openstreetmap.org"],
+    "walls": [["#e3dbc6", 1]],
+    "roof": "#c9c5ba"
+  },
+  {
+    "id": "police-station",
+    "name": "Police station",
+    "kind": null,
+    "named": true,
+    "words": ["police"],
+    "evidence": "seen",
+    "sources": [
+      "https://gulfnews.com/uae/government/futuristic-new-police-station-opens-in-dubai-1.86281677",
+      "https://www.youtube.com/watch?v=5-QF3Ngjq6w"
+    ],
+    "walls": [["#eef0ef", 0.7], ["#dcd3bd", 0.3]],
+    "roof": "#dcdad3"
+  },
+  {
+    "id": "fire-station",
+    "name": "Fire station of the Civil Defence",
+    "kind": null,
+    "named": true,
+    "words": ["civil defence", "civil defense", "fire station"],
+    "evidence": "similar",
+    "sources": [
+      "https://www.youtube.com/watch?v=c0i6DvvJK74",
+      "https://www.openstreetmap.org"
+    ],
+    "walls": [["#dcd3bd", 0.7], ["#eef0ef", 0.3]],
+    "roof": "#c9c5ba"
+  },
+  {
+    "id": "mosque",
+    "name": "Neighbourhood mosque",
+    "kind": "mosque",
+    "named": false,
+    "words": ["mosque", "masjid", "مسجد"],
+    "evidence": "seen",
+    "sources": [
+      "https://gulfnews.com/uae/dubai/dubai-opens-new-mosque-in-al-qusais-with-space-for-212-worshippers-1.500791492",
+      "https://gulfnews.com/uae/government/dubai-opens-new-al-bashaer-mosque-in-al-barsha-south-2-1.500546967",
+      "https://gulfnews.com/uae/people/dubais-al-barsha-south-2-gets-new-zamzam-mosque-1.500450833",
+      "https://kartaview.org"
+    ],
+    "walls": [
+      ["#e0cda2", 0.4],
+      ["#efece2", 0.3],
+      ["#cf9a52", 0.1],
+      ["#d8c9b4", 0.2]
+    ],
+    "roof": "#d8d3c4"
+  }
+]

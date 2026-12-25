@@ -4,6 +4,10 @@
 // same things flat on the wall further away, on the grid of layout.ts.
 import { Boards, type Busy, boardColor, type Front, frontOf } from "./boards";
 import type { Packed } from "./format";
+import { closeUp } from "./homes/close";
+import { doorAt, OFFICE, OFFICE_BAY, officeOf } from "./homes/halls";
+import type { Hall } from "./homes/style";
+import { aroundOf, houseOf } from "./homes/tile";
 import { Base, Look, rand, zoneOf } from "./layout";
 import {
   BAND,
@@ -310,6 +314,7 @@ function balconies(
   const tone = [...rim.map(Math.round), PLASTER];
   ring.forEach((run, r) => {
     if (!run.n || run.length < 2.4) return;
+    const before = ring[(r + ring.length - 1) % ring.length];
     const parts: { a: P2[]; b: P2[]; ends: boolean }[] = [];
     if (v.look === Look.bands) {
       // Slabs run right around the corners.
@@ -324,7 +329,6 @@ function balconies(
         const t = deep / Math.max(1 + dot, 0.6);
         b[at] = [a[at][0] + (mx + ox) * t, a[at][1] + (mz + oz) * t];
       };
-      const before = ring[(r + ring.length - 1) % ring.length];
       const after = ring[(r + 1) % ring.length];
       corner(before, before.nx.length - 1, 0, 0);
       corner(after, 0, run.nx.length - 1, a.length - 1);
@@ -335,6 +339,10 @@ function balconies(
     } else
       for (let c = 0; c < run.n; c++) {
         if (!zones(c, run)) continue;
+        // In an inner corner the wall before has a balcony at the same place.
+        const [x, z] = [before.p[0] - run.p[0], before.p[1] - run.p[1]];
+        const inner = x * run.nx[0] + z * run.nz[0] > 1;
+        if (!c && inner && before.n && zones(before.n - 1, before)) continue;
         const u = run.pier + c * run.bay;
         if (!f.clear(run, u + run.bay / 2, 4.5)) continue;
         const d = stepAt(run, u + run.bay / 2);
@@ -345,8 +353,30 @@ function balconies(
         });
       }
     for (const part of parts)
-      for (let y = first; y < v.to - 1.6; y += v.storey)
+      for (let y = first; y < v.to - 1.6; y += v.storey) {
         f.balcony(part.a, part.b, low + y, s.rail, tone, part.ends, y > 48);
+        if (s.block?.cooling !== "on balconies" || !part.ends || y > 40)
+          continue;
+        // The outdoor unit stands at one end of the balcony.
+        const [[ax, az], [bx, bz]] = [part.a[0], part.b[0]];
+        const [ex] = part.a.slice(-1);
+        const l = Math.hypot(ex[0] - ax, ex[1] - az) || 1;
+        const [c, d] = [(ex[0] - ax) / l, (ex[1] - az) / l];
+        const [mx, mz] = [(ax + bx) / 2 + c * 0.55, (az + bz) / 2 + d * 0.55];
+        box(
+          f.mesh,
+          mx,
+          low + y + 0.05,
+          mz,
+          0.42,
+          0.17,
+          0.58,
+          [214, 212, 204, PLANT],
+          0,
+          c,
+          d,
+        );
+      }
   });
 }
 
@@ -459,8 +489,9 @@ function pavement(
       .map((c, i) => Math.round(c * 0.72 + s.trim[i] * 0.28)),
     PLASTER,
   ];
-  // String course that closes the base.
-  if (v.to > G + 1 && !run.profile)
+  const front = run.base === Base.shops ? frontOf(s, run, G, f.busy) : null;
+  // String course that closes the base, unless a canopy reaches up to it.
+  if (v.to > G + 1 && !run.profile && (front?.high ?? 0) < G - 0.3)
     f.slab(
       f.strip(run, 0, L, 0),
       f.strip(run, 0, L, 0.14),
@@ -486,7 +517,6 @@ function pavement(
         stone,
       );
     }
-    const front = frontOf(s, run, G, f.busy);
     if (front) {
       parade(f, s, run, front, boards, ground);
       return;
@@ -496,7 +526,8 @@ function pavement(
       // A concrete canopy over the pavement.
       f.slab(
         f.strip(run, 0, L, 0),
-        f.strip(run, 0, L, 1.5),
+        // Further out than a first floor that hangs over the pavement.
+        f.strip(run, 0, L, Math.max(1.5, (s.block?.overhang ?? 0) + 0.3)),
         y - 0.02,
         y + 0.16,
         stone,
@@ -579,14 +610,16 @@ function windows(f: Fitter, s: Solid, v: Volume, run: Run) {
   if (!run.n || !f.clear(run, run.length / 2, 4.5)) return;
   const B = run.bay;
   const punched = look === Look.punched || look === Look.brick;
-  const cooled =
-    style === 1 &&
-    s.kind === 0 &&
-    v.to < 27 &&
-    rand(seed, 1) < 0.5 &&
-    look !== Look.curtain &&
-    look !== Look.arabic &&
-    s.glass === 1;
+  const cooling = s.block?.cooling ?? "none";
+  const cooled = s.block
+    ? (cooling === "split on walls" || cooling === "window units") && !run.end
+    : style === 1 &&
+      s.kind === 0 &&
+      v.to < 27 &&
+      rand(seed, 1) < 0.5 &&
+      look !== Look.curtain &&
+      look !== Look.arabic &&
+      s.glass === 1;
   if (!punched && !cooled && look !== Look.corners) return;
   const w = Math.min(B * 0.58, 1.5 + rand(seed, 0) * 0.6);
   const stone = [
@@ -614,18 +647,31 @@ function windows(f: Fitter, s: Solid, v: Volume, run: Run) {
         cooled &&
         zoneAt(look, c, run) === 0 &&
         y > 2 &&
-        hash(seed + c, k * 7 + run.length) < 0.4
+        hash(seed + c, k * 7 + run.length) < (s.block?.units ?? 0.4)
       )
-        f.block(
-          run,
-          u + (he - 0.5) * 0.6,
-          low + y + 0.22,
-          0.42,
-          0.36,
-          0.58,
-          [214, 212, 204, PLANT],
-          d + 0.05,
-        );
+        if (cooling === "window units")
+          // A box in the lower part of the window.
+          f.block(
+            run,
+            u,
+            low + y + 1,
+            0.36,
+            0.42,
+            0.46,
+            [196, 190, 176, PLANT],
+            d - 0.08,
+          );
+        else
+          f.block(
+            run,
+            u + (he - 0.5) * 0.6,
+            low + y + 0.22,
+            0.42,
+            0.36,
+            0.58,
+            [214, 212, 204, PLANT],
+            d + 0.05,
+          );
     }
 }
 
@@ -636,230 +682,12 @@ const zonesOf = (v: Volume) => {
 const zoneAt = (look: number, c: number, run: Run) =>
   zoneOf(look, c, run.n, run.odd);
 
-/** Garden wall around a villa: four corners and where its gate is. */
-export function yardOf(s: Solid) {
-  if (!s.yard) return null;
-  const p = s.volumes[0].loops[0];
-  const n = p.length / 2;
-  let best: number[] | null = null;
-  for (let i = 0; i < n; i++) {
-    const j = (i + 1) % n;
-    const [dx, dz] = [p[j * 2] - p[i * 2], p[j * 2 + 1] - p[i * 2 + 1]];
-    const l = Math.hypot(dx, dz);
-    if (l < 0.5) continue;
-    const [c, d] = [dx / l, dz / l];
-    let [x0, x1, z0, z1] = [Infinity, -Infinity, Infinity, -Infinity];
-    for (let k = 0; k < n; k++) {
-      const a = p[k * 2] * c + p[k * 2 + 1] * d;
-      const b = p[k * 2 + 1] * c - p[k * 2] * d;
-      [x0, x1, z0, z1] = [
-        Math.min(x0, a),
-        Math.max(x1, a),
-        Math.min(z0, b),
-        Math.max(z1, b),
-      ];
-    }
-    const size = (x1 - x0) * (z1 - z0);
-    if (!best || size < best[0]) best = [size, c, d, x0, x1, z0, z1];
-  }
-  if (!best) return null;
-  const [, c, d, x0, x1, z0, z1] = best;
-  const e = s.yard;
-  const at = (a: number, b: number): P2 => [a * c - b * d, b * c + a * d];
-  // Wound like a building: walls face outwards.
-  const corners = [
-    at(x0 - e, z0 - e),
-    at(x0 - e, z1 + e),
-    at(x1 + e, z1 + e),
-    at(x1 + e, z0 - e),
-  ];
-  let gate = 0;
-  if (s.street !== null) {
-    let most = -2;
-    for (let i = 0; i < 4; i++) {
-      const [a, b] = [corners[i], corners[(i + 1) % 4]];
-      const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-      const face =
-        (-(b[1] - a[1]) / l) * Math.cos(s.street) +
-        ((b[0] - a[0]) / l) * Math.sin(s.street);
-      if (face > most) {
-        most = face;
-        gate = i;
-      }
-    }
-  }
-  const side = hash(s.seed, 41) < 0.5 ? 0.24 : 0.76;
-  return { corners, gate, side, high: 1.9 + hash(s.seed, 42) * 0.7 };
-}
-
-const GATES = [
-  [92, 62, 40],
-  [58, 60, 62],
-  [120, 84, 52],
-  [206, 200, 188],
-];
-
-/** The garden wall as thin faces, part of every tile. */
-export function yardWalls(data: Packed, ground: Ground, mesh: Mesh) {
-  const f = new Fitter(() => 0);
-  f.mesh = mesh;
-  for (const s of solids(data, ground)) {
-    const yard = yardOf(s);
-    if (!yard) continue;
-    const { corners, gate, side, high } = yard;
-    const tone = [...s.wall.slice(0, 3), PLASTER];
-    for (let i = 0; i < 4; i++) {
-      const [a, b] = [corners[i], corners[(i + 1) % 4]];
-      const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const lerp = (t: number): P2 => [
-        a[0] + (b[0] - a[0]) * t,
-        a[1] + (b[1] - a[1]) * t,
-      ];
-      const put = (t0: number, t1: number, h: number, color: number[]) => {
-        const [p, q] = [lerp(t0), lerp(t1)];
-        const [y0, y1] = [ground(p[0], p[1]), ground(q[0], q[1])];
-        f.face(
-          mesh,
-          [
-            [p[0], y0 - 0.5, p[1]],
-            [q[0], y1 - 0.5, q[1]],
-            [q[0], y1 + h, q[1]],
-            [p[0], y0 + h, p[1]],
-          ],
-          [0, 0, l * (t1 - t0), h],
-          color,
-        );
-      };
-      if (i !== gate || l < 8) {
-        put(0, 1, high, tone);
-        continue;
-      }
-      const g = 1.9 / l;
-      put(0, side - g, high, tone);
-      put(side - g, side + g, high - 0.15, [
-        ...GATES[s.seed % 4],
-        s.seed % 4 === 0 ? TIMBER : METAL,
-      ]);
-      put(side + g, 1, high, tone);
-    }
-  }
-}
-
-/** Pillars, coping and a car porch for the garden, and the front door. */
-function garden(f: Fitter, s: Solid, ground: Ground) {
-  const { seed } = s;
-  const stone = [
-    ...s.wall.slice(0, 3).map((c) => Math.min(c + 12, 250)),
-    PLASTER,
-  ];
-  const yard = yardOf(s);
-  if (yard) {
-    const { corners, gate, side, high } = yard;
-    for (let i = 0; i < 4; i++) {
-      const [a, b] = [corners[i], corners[(i + 1) % 4]];
-      const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const [c, d] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
-      const at = (u: number): P2 => [a[0] + c * u, a[1] + d * u];
-      const cope = (u0: number, u1: number) => {
-        const [x, z] = at((u0 + u1) / 2);
-        const slope =
-          ground(...(at(u0) as [number, number])) -
-          ground(...(at(u1) as [number, number]));
-        if (u1 - u0 > 0.4 && Math.abs(slope) < 0.12)
-          box(
-            f.mesh,
-            x,
-            ground(x, z) + high - 0.05,
-            z,
-            (u1 - u0) / 2,
-            0.15,
-            0.14,
-            stone,
-            seed,
-            c,
-            d,
-          );
-      };
-      const post = (u: number, w: number, h: number) => {
-        const [x, z] = at(u);
-        const y = ground(x, z);
-        box(f.mesh, x, y - 0.4, z, w, w, h + 0.4, stone, seed, c, d);
-        box(f.mesh, x, y + h, z, w + 0.07, w + 0.07, 0.1, stone, seed, c, d);
-      };
-      post(0, 0.2, high + 0.15);
-      if (i !== gate || l < 8) {
-        cope(0.2, l - 0.2);
-        continue;
-      }
-      const u = side * l;
-      cope(0.2, u - 2.1);
-      cope(u + 2.1, l - 0.2);
-      post(u - 2.1, 0.24, high + 0.5);
-      post(u + 2.1, 0.24, high + 0.5);
-      if (s.yard >= 3.4) {
-        // Shade for the car behind the gate.
-        const [nx, nz] = [-d, c];
-        const deep = s.yard / 2 - 0.35;
-        const [x, z] = at(u);
-        const [mx, mz] = [x - nx * (s.yard / 2), z - nz * (s.yard / 2)];
-        const y = ground(mx, mz);
-        raised(
-          f.mesh,
-          mx,
-          y + 2.65,
-          mz,
-          1.75,
-          deep,
-          0.12,
-          hash(seed, 43) < 0.5
-            ? [214, 206, 188, PLASTER]
-            : [120, 92, 64, TIMBER],
-          seed,
-          c,
-          d,
-        );
-        for (const k of [-1.6, 1.6]) {
-          const [px, pz] = [x + c * k - nx * 0.45, z + d * k - nz * 0.45];
-          mast(
-            f.mesh,
-            px,
-            y - 0.3,
-            pz,
-            0.06,
-            0.06,
-            2.96,
-            [110, 112, 114, METAL],
-            seed,
-          );
-        }
-      }
-    }
-  }
-  // Porch and timber door on the side that faces the street.
-  const run = s.volumes[0].runs[0]
-    .filter((r) => r.front && r.nx.length === 1 && r.length > 3.6)
-    .sort((a, b) => b.length - a.length)[0];
-  if (!run || s.height < 3.4 || s.area < 80) return;
-  const u = run.length * (hash(seed, 44) < 0.5 ? 0.5 : 0.36);
-  const y = ground(...(along(run, u, 0.5).slice(0, 2) as [number, number]));
-  const d = Math.min(Math.max(s.yard - 1.2, 1.1), 2.2);
-  if (!f.clear(run, u, d + 1.4, 2)) return;
-  const w = Math.min(1.9, run.length / 2 - 0.2);
-  const h = s.height > 6 ? 3.1 : 2.75;
-  f.block(run, u, y - 0.3, w, d, 0.42, [206, 198, 182, PLASTER]);
-  f.block(run, u, y + h, w, d, 0.42, stone);
-  for (const k of [-1, 1]) {
-    const [x, z] = along(run, u + k * (w - 0.22), d - 0.24);
-    if (seed % 3 === 0) mast(f.mesh, x, y, z, 0.17, 0.14, h, stone, seed, 10);
-    else
-      box(f.mesh, x, y, z, 0.18, 0.18, h, stone, seed, run.nz[0], -run.nx[0]);
-  }
-  f.block(run, u, y + 0.12, 0.8, 0.1, 2.45, stone);
-  f.block(run, u, y + 0.12, 0.65, 0.05, 2.3, [104, 66, 40, TIMBER], 0.1);
-}
-
 function extras(f: Fitter, s: Solid, v: Volume, run: Run) {
-  const { low, seed } = s;
+  const { low, seed, hall } = s;
+  if (hall) {
+    hoods(f, s, hall, v, run);
+    return;
+  }
   if (v.look === Look.warehouse && run.n && f.clear(run, run.length / 2, 4.5)) {
     // Rain hoods over the roller doors, and wall lights.
     const h = Math.min(4.6, v.to * 0.7);
@@ -879,6 +707,42 @@ function extras(f: Fitter, s: Solid, v: Volume, run: Run) {
         TIMBER,
       ]);
   }
+}
+
+/** Rain hoods over the doors of a hall, and the way into its offices. */
+function hoods(f: Fitter, s: Solid, hall: Hall, v: Volume, run: Run) {
+  if (!f.clear(run, run.length / 2, 4.5)) return;
+  const office = officeOf(s);
+  const front = office?.run === run ? office : null;
+  if (hall.canopy) {
+    const half = Math.min(hall.door.width / 2 + 0.4, run.bay / 2 - 0.1);
+    const y = s.low + Math.min(hall.door.height, v.to - 0.4) + 0.2;
+    const tone = [...hall.door.color, METAL];
+    // Loading bays side by side share one roof.
+    const joined = hall.canopy > 2;
+    let from = -1;
+    for (let c = 0; c <= run.n; c++) {
+      const u = (c + 0.5) * run.bay;
+      const door =
+        doorAt(hall, s, run, c, hash12(c, s.seed)) &&
+        !(front && u + half > front.from && u - half < front.to);
+      if (door && from < 0) from = u - half;
+      if (from < 0 || (door && joined)) continue;
+      const to = (joined ? u - run.bay : u) + half;
+      f.block(run, (from + to) / 2, y, (to - from) / 2, hall.canopy, 0.1, tone);
+      from = -1;
+    }
+  }
+  if (!front) return;
+  // A glazed door under a small roof takes the place of a window in the middle.
+  const n = Math.floor((front.to - front.from) / OFFICE_BAY + 0.01);
+  const middle = (front.from + front.to) / 2;
+  const u = middle + (Math.floor(n / 2) + 0.5 - n / 2) * OFFICE_BAY;
+  const steel = [150, 152, 154, METAL];
+  f.block(run, u, s.low - 0.2, 1.25, 0.05, 2.85, steel, OFFICE);
+  for (const k of [-0.6, 0.6])
+    f.block(run, u + k, s.low, 0.56, 0.08, 2.5, [30, 36, 42, METAL], OFFICE);
+  f.block(run, u, s.low + 2.8, 1.7, 1.3, 0.18, steel, OFFICE);
 }
 
 /** Satellite dishes and aerials on the edges of older blocks. */
@@ -935,8 +799,19 @@ export function fitout(
     x >= x0 && x < x0 + PLOT && z >= z0 && z < z0 + PLOT;
   const boards = new Boards(data, null, busy);
   const sold = (run: Run) => boards.on(run).length > 0;
+  const near = {
+    around: (s: Solid) => aroundOf(data, s, (x, z) => (busy(x, z) & 2) > 0),
+    solid: f.mesh,
+    glass: f.glass,
+    busy,
+    ground,
+  };
   for (const s of solids(data, ground, wanted, sold)) {
-    if (s.style === 0) garden(f, s, ground);
+    const house = houseOf(data, s);
+    if (house) {
+      closeUp(near, s, house);
+      continue;
+    }
     if (s.style > 3 && s.style !== 5 && s.style !== 10) continue;
     if (s.height - s.base < 2.6 || s.area < 45) continue;
     for (const v of s.volumes) {

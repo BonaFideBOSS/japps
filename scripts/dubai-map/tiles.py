@@ -13,11 +13,16 @@ import shapely
 from scipy import ndimage as ndi
 
 import facts
+import areas
+import communities
 import decks
+import homes
 import roadtiles
 import nature
+import pins
 import looks
 import plots
+import register
 from blocks import tone
 import sites
 from common import *
@@ -72,8 +77,7 @@ ADDRESS = "80107933"  # its tower is modelled, its podium is mapped
 MALL, KHALIFA = "6616dedf", "289645fe"
 # Low glass pavilions with silver louvres around the foot of the Burj Khalifa.
 PAVILIONS = {"df711e1a", "c2773c31", "41f9e4a2"}
-FIX_HEIGHT = {"70745246": 4.0,  # Dubai Creek Tower: only the foundation exists
-              # Podiums of Jumeirah Beach Residence, guessed as tall as their towers.
+FIX_HEIGHT = {# Podiums of Jumeirah Beach Residence, guessed as tall as their towers.
               "ac85ae70": 21.0, "dfc4f470": 21.0, "19a10199": 21.0, "1963aae7": 21.0, "a6be8f59": 21.0, "f2b1bd8c": 21.0,
               "fe76e4de": 13.0,  # low shopping arcade beside Atlantis, an estimate
               # Two-storey shops on Bluewaters, lower than the lattice funnels over them; heights by eye.
@@ -123,8 +127,10 @@ def delta(chunks):
     """Delta-code each ring or line so gzip can do its work."""
     if not chunks:
         return np.zeros(0, "<i2")
-    out = [np.vstack([c[:1], np.diff(c, axis=0)]) for c in chunks]
-    return np.vstack(out).clip(-32768, 32767).astype("<i2").ravel()
+    out = np.vstack([np.vstack([c[:1], np.diff(c, axis=0)]) for c in chunks])
+    if np.abs(out).max() > 32767:  # a cut-off step would move all points after it
+        raise ValueError(f"a step of {np.abs(out).max()} does not fit into 16 bits")
+    return out.astype("<i2").ravel()
 
 
 def rings_of(poly):
@@ -187,7 +193,7 @@ def style_of(r, h, area, use):
         return 11
     if c in ("storage_tank", "silo"):
         return 9
-    if c in ("industrial", "warehouse", "hangar", "factory", "service") or (use == "industrial" and h < 25):
+    if c in ("industrial", "warehouse", "hangar", "factory", "service", "stable") or (use == "industrial" and h < 25):
         return 3
     if c in ("hotel", "dormitory") and 11 < h <= 75:
         return 1
@@ -233,11 +239,20 @@ held = json.load(open(CACHE / "places.json"))
 footprints = {}
 B = []  # (polygon, base, height, style, colour, look)
 big = {}  # large letters: row of B -> words
+plain = {}  # ordinary buildings: row of B -> what homes.py needs to know
 stat = collections.Counter()
 mosques = []
 # Small unnamed blocks on a raised deck are stairs and plant rooms.
 kiosk = set(np.flatnonzero((shapely.area(g) < 400) & shapely.dwithin(decks.region(), g, 1)).tolist())
 town = looks.Town(H["x"], H["y"])
+named = areas.outlines()
+among_towers = shapely.contains_xy(shapely.union_all([named[a][1] for a in homes.NO_VILLAS]), H["x"], H["y"])
+bare = np.array([not english(r["names"]) for r in rows])
+fixed = H["known"] | np.array([r["id"][:8] in facts.LOOK for r in rows]) | np.isin(H["cls"], ["roof", "carport", "shelter", "parking", "train_station"])
+on_street, kept = plots.on_streets(g, (H["area"] < 1000) & ~fixed, bare)
+for k, q in kept.items():
+    g[k] = q
+H["height"], most = plots.believable(g, H)
 doubled, podium = plots.stacked(rows, g, H["height"], H["known"])
 gone = []  # outlines that a hand-made model replaces: id, middle, area, height
 
@@ -254,7 +269,7 @@ for k, r in enumerate(rows):
         footprints[r["id"][:8]] = [[round(x, 1), round(-y, 1)] for x, y in shapely.get_coordinates(shapely.simplify(g[k], 0.5))]
         continue
     known = facts.LOOK.get(r["id"][:8], {})
-    if known.get("remove") or r["id"] in METRO or (k in doubled and not known):
+    if known.get("remove") or r["id"] in METRO or (k in doubled and not known) or k in on_street:
         stat["removed"] += 1
         if known.get("remove"):
             replaced(k, r)
@@ -267,12 +282,15 @@ for k, r in enumerate(rows):
         h = podium[k]
     use = str(H["use"][k])
     dress = lambda look, st, h: looks.complete(look, known, st, h, H["area"][k], town.zone[k], town.name[k], hash_id(r), use)
-    if town.zone[k] == "frond" and not known:  # tiled roofs need four corners, which nine in ten of these villas have
-        whole = shapely.oriented_envelope(g[k])
-        if shapely.area(g[k]) > 0.75 * shapely.area(whole):
-            g[k] = whole
     ps = part_of.get(r["id"], [])
     st = style_of(r, h, H["area"][k], use)
+    measured = bool(known.get("height") or H["known"][k] or r["id"][:8] in FIX_HEIGHT)
+    name = english(r["names"]) or ""
+    home = homes.dwelling(r["class"] or r["kind"], name) and not among_towers[k]
+    if st == 0 and not home and not known.get("style"):
+        st = 1 if re.search("residen|apart", name, re.I) else 5
+        if st == 5 and not measured:  # shops and pavilions have one storey or two, however tall their neighbours are
+            h = min(h, 3.5 + H["area"][k] ** 0.5 / 8)
     if st == 4 and not known.get("height"):  # prayer halls are low, however tall the towers around them
         h = min(h, 8 + H["area"][k] ** 0.5 / 6)
     if k in kiosk and not known.get("height"):
@@ -343,6 +361,8 @@ for k, r in enumerate(rows):
         continue
     if known.get("sign"):
         big[len(B)] = known["sign"]
+    if k not in kiosk:
+        plain[len(B)] = dict(k=k, key=hash_id(r), known=measured, most=most[k], home=home, podium=bool(ps) or k in podium, fact=known, kind=r["kind"], cls=r["class"], name=name)
     B.append((g[k], base, h, st, color_of(r, st, k, paint), look))
     stat["building"] += 1
 for extra in facts.ADDED:
@@ -351,6 +371,22 @@ for extra in facts.ADDED:
 log(dict(stat))
 # A test makes sure that something stands in each of these places, see landmarks/bodies.ts.
 (sites.HERE.parent / "removed.json").write_text("[\n" + ",\n".join(json.dumps(v) for v in sorted(gone)) + "\n]\n")
+# --- houses by community
+zone = collections.defaultdict(str, {i: town.zone[v["k"]] for i, v in plain.items()})
+tiled = dict(zip(plain, homes.roofs(np.array([B[i][0] for i in plain]), bands)))
+book = communities.Book(named)
+B, KIND, MASTER, stat = homes.settle(B, plain, zone, tiled, book, plots.streets(8)[0])
+log("houses by card", dict(stat.most_common()))
+log("building types", dict(homes.types(B, plain)))
+stat = homes.flats(B, plain, KIND, book)
+log("blocks by card", sum(stat.values()), dict(stat.most_common(40)))
+stat = homes.halls(B, plain, KIND, book)
+log("halls by card", sum(stat.values()), dict(stat.most_common(20)))
+register.basis(rows, g, B, KIND + [None] * (len(B) - len(KIND)), plain, book, facts.LOOK, sorted(gone))
+inside, smaller = plots.flush(B)
+inside -= set(big)
+log("solids inside others", len(inside), "towers flush with their podium", len(smaller), "small boxes on streets", len(on_street), "cut back to the kerb", len(kept))
+B = [(smaller.get(k, b[0]), *b[1:]) for k, b in enumerate(B)]
 irow, ig = load("infrastructure", ["id", "class", "subtype", "names", "height", "geometry"])
 # Modelled by hand: the water feature of Expo City, the promenade on the Palm's crescent, the dock at Hatta Dam.
 for r in irow:
@@ -388,12 +424,27 @@ barea = shapely.area(BG)
 bt = np.column_stack(tile_of(bx, by))
 far = collections.defaultdict(list)
 box = shapely.oriented_envelope(BG)
-front, yard = plots.fronts(BG, box, np.array([b[3] for b in B]), np.array([b[2] for b in B]), irow, ig)
+front = plots.fronts(BG)
+KIND += [None] * (len(B) - len(KIND))
+yard = homes.gardens(BG, KIND, np.array([b[2] for b in B]), front, plots.streets(8), plots.streets(11, 9), ig[np.isin(icls, ["wall", "fence", "hedge", "city_wall"])], MASTER)
+for k, m in MASTER.items():  # their doors face the house, not the street
+    front[k] = 1 + round((np.arctan2(by[k] - by[m], bx[m] - bx[k]) % (2 * np.pi)) / (2 * np.pi) * 254)
 yard[shapely.contains_xy(shapely.union_all(g[[r["id"][:8] in OPEN_PLOT for r in rows]]), bx, by)] = 0
 for k, (_, base, h, st, col, look) in enumerate(B):
+    if k in inside:
+        continue
     t = tuple(bt[k])
     d = tiles[t]
     rf = roof[k] if barea[k] > 260 and st not in (4,) else np.clip(np.array(col) * 0.95 + 8, 0, 255)
+    kind = 0
+    if KIND[k]:
+        rows_ = d["hs"]
+        if KIND[k] not in rows_:
+            rows_.append(KIND[k])
+        kind = rows_.index(KIND[k]) + 1
+        # The kind of a house says all about its walls, and a rough tone of the roof will do.
+        look = (0, 0, 0, look[3]) if st == 0 else look
+        rf = np.round(np.array(rf) / 14) * 14
     if k in big:
         d["w"].append(len(d["b_rings"]))
         d["wt"].append(big[k])
@@ -408,7 +459,8 @@ for k, (_, base, h, st, col, look) in enumerate(B):
         d["b_s"].append(st)
         d["b_c"].append(col)
         d["b_l"].append(look)
-        d["b_f"].append((front[k], yard[k]))
+        d["b_f"].append((front[k], kind))
+        d["b_y"].append(yard[k])
         d["b_r"].append(rf)
     q = shapely.get_coordinates(box[k])
     if len(q) >= 4:
@@ -419,6 +471,8 @@ for k, (_, base, h, st, col, look) in enumerate(B):
         s = min(1, max(barea[k] / (a * b), 0.45)) ** 0.5
         ang = np.arctan2(-e1[1], e1[0])  # z points south
         m = rel(np.array([[bx[k], by[k]]]), t)[0]
+        if KIND[k] and st == 0 and KIND[k][2] % 16 in (1, 2, 3, 6):
+            rf = KIND[k][3:6]  # tiles
         far[t].append((m[0], m[1], min(a * s * 5, 65535), min(b * s * 5, 65535), base * 10, h * 10,
                        round(((ang % np.pi) / np.pi) * 255), st, *[(int(u) * 2 + int(v)) // 3 for u, v in zip(col, rf)]))
 log("building solids", len(B))
@@ -432,12 +486,14 @@ for known in facts.LOOK.values():
         boards = [q for q in boards if wall.distance(shapely.Point(q[:2])) >= 1.5]
         boards += [[*(a + along * at), turn, w, c, n] for at, w, c, n in known["front"]["boards"]]
 for x, y, a, w, c, n in boards:
+    if not pins.board(n, x, y):
+        continue
     t = tuple(int(v) for v in tile_of(np.array(x), np.array(y)))
     m = rel(np.array([[x, y]]), t)[0]
     tiles[t]["sg"].append((m[0], m[1], round(a * 1000), round(w * 10), c))
     tiles[t]["st"].append(n)
 # The rest of the build needs none of this; it is worth more than a gigabyte.
-del prow, pg, part_of, held, H, B, BG, bc, bx, by, roof, barea, bt, box
+del prow, pg, part_of, held, H, B, KIND, MASTER, plain, book, BG, bc, bx, by, roof, barea, bt, box
 gc.collect()
 ndvi = nature.vegetation()
 
@@ -491,14 +547,14 @@ for r2, g2 in [*aland, (irow, ig)]:
         elif r["class"] in ("runway", "taxiway") and y == 1:
             apoly.append(q.buffer(30 if r["class"] == "runway" else 12.5, cap_style="flat"))  # code F, 60 and 25 m
             akind.append(17 if r["class"] == "runway" else 12)
-GROUNDS = [v for f in ("deck_grounds.json", "quays.json", "metro_grounds.json") for v in json.loads((CACHE / f).read_text())]
+GROUNDS = [v for f in ("deck_grounds.json", "quays.json", "metro_grounds.json", "islands.json") for v in json.loads((CACHE / f).read_text())]
 GROUNDS += sites.painted()
 for kd, q in GROUNDS:
     if kd < 0:  # lines, see below
         continue
     apoly += [v for v in shapely.get_parts(shapely.from_wkt(q)) if v.geom_type == "Polygon"]
     akind += [kd] * (len(apoly) - len(akind))
-rings = nature.roundabouts(pts, start, R["kind"], R["flag"], R["width"][:, 0])
+rings = nature.roundabouts(pts, start, R["kind"], R["flag"], R["width"][:, 0], g)
 apoly += list(rings)
 akind += [1] * len(rings)
 apoly, akind = np.array(apoly), np.array(akind)
@@ -595,15 +651,21 @@ gp = shapely.points(px, py)
 bad = np.zeros(len(gp), bool)
 orchard = [q for r, q in zip(*aland[0]) if r["class"] == "orchard"]
 bad[shapely.STRtree(orchard).query(gp, predicate="within")[0]] = True
-lawn = np.isin(akind, [4, 5, 6, 7, 11, 12, 14, 15, 16, 17, 20])
+lawn = np.isin(akind, [4, 5, 6, 7, 11, 12, 14, 15, 16, 17, 20, 21, 22, 23])
 bad[shapely.STRtree(apoly[lawn]).query(gp, predicate="within")[0]] = True
 bad[btree.query(gp, predicate="dwithin", distance=1.5)[0]] = True
 rl = shapely.linestrings(pts[:, :2], indices=np.repeat(np.arange(len(start) - 1), np.diff(start)))
-ok = R["kind"] <= 9
-rt = shapely.STRtree(rl[ok])
-i, j = rt.query(gp, predicate="dwithin", distance=11)
-dist = shapely.distance(gp[i], rl[ok][j])
-bad[i[dist < R["width"][ok].max(1)[j] / 2 + 1]] = True
+ok = (R["kind"] <= 9) | np.isin(R["kind"], (21, 23))  # streets and the tracks of trams
+rt, half = shapely.STRtree(rl[ok]), R["width"][ok].max(1) / 2
+
+
+def beside_roads(p, room):
+    """Which points lie on a street or tram track, or less than `room` metres beside one."""
+    i, j = rt.query(p, predicate="dwithin", distance=half.max() + room)
+    return np.isin(np.arange(len(p)), i[shapely.distance(p[i], rl[ok][j]) < half[j] + room])
+
+
+bad |= beside_roads(gp, 1)
 sd = np.load(CACHE / "sdf.npy", mmap_mode="r")
 bad |= sd[((TOP - py) / 5).astype(int), ((px - X0) / 5).astype(int)] > 124
 bad |= ~shapely.contains(emirate, gp)
@@ -613,6 +675,7 @@ bad |= shapely.dwithin(track, gp, 3.3)
 # No trunk stands in a parking bay or right in front of a car's nose.
 stall = shapely.points(spots[:, 1:3] + np.column_stack([np.sin(spots[:, 4]), -np.cos(spots[:, 4])]) * 2.4)
 stall = shapely.STRtree(stall)
+lanes = shapely.STRtree(plots.asphalt([*range(10), 21, 23], -0.3))
 bad[stall.query(gp, predicate="dwithin", distance=2.9)[0]] = True
 P[12] = np.column_stack([px[~bad], py[~bad]]).tolist()
 log("mapped trees", mapped_trees, "vegetation trees", (~bad).sum())
@@ -622,6 +685,7 @@ for kd, c in P.items():
     if kd < 2:
         in_bay = np.zeros(len(c), bool)
         in_bay[stall.query(shapely.points(c), predicate="dwithin", distance=2.2)[0]] = True
+        in_bay[lanes.query(shapely.points(c), predicate="within")[0]] = True
         c = c[~in_bay]
     c = c[shapely.contains_xy(border, c[:, 0], c[:, 1]) & ~shapely.contains_xy(decks.region(), c[:, 0], c[:, 1])]
     tx, ty = tile_of(c[:, 0], c[:, 1])
@@ -636,19 +700,18 @@ for kd, c in P.items():
         for s in np.split(o, cut):
             t = (int(tx[s[0]]), int(ty[s[0]]))
             tiles[t]["p"].append(np.column_stack([rel(c[s], t), np.full(len(s), kd)]))
-deck_plants = np.vstack([np.load(CACHE / "deck_plants.npy"), np.load(CACHE / "quay_plants.npy")])
+deck_plants = np.vstack([np.load(CACHE / "deck_plants.npy"), np.load(CACHE / "quay_plants.npy"), np.load(CACHE / "island_plants.npy")])
 near = shapely.points(deck_plants[:, :2])
-i, j = rt.query(near, predicate="dwithin", distance=11)
-bad = np.zeros(len(near), bool)
-bad[i[shapely.distance(near[i], rl[ok][j]) < R["width"][ok].max(1)[j] / 2 + 1.2]] = True
+bad = beside_roads(near, 1.2)
 bad[btree.query(near, predicate="dwithin", distance=1.0)[0]] = True
 bad |= sd[((TOP - deck_plants[:, 1]) / 5).astype(int), ((deck_plants[:, 0] - X0) / 5).astype(int)] > 124
 deck_plants = deck_plants[~bad]
-placed = np.vstack([nature.furnish(aland[0], aland[1], g, ndvi, sd, rings, rl[ok]),
+placed = np.vstack([nature.furnish(aland[0], aland[1], g, ndvi, sd, rings, rl[R["kind"] <= 9]),
                     nature.canopies([q for r, q in zip(irow, ig) if r["class"] == "parking" and q.geom_type == "Polygon"], g, spots), deck_plants])
 del ndvi
 in_bay = np.zeros(len(placed), bool)
 in_bay[stall.query(shapely.points(placed[:, :2]), predicate="dwithin", distance=2.2)[0]] = True
+in_bay[lanes.query(shapely.points(placed[:, :2]), predicate="within")[0]] = True
 placed = placed[(~in_bay | (placed[:, 2] == nature.SHADE)) & ~shapely.contains_xy(SITE, placed[:, :2])]
 placed = np.vstack([placed, sites.plants()])
 placed = placed[shapely.contains_xy(border, placed[:, 0], placed[:, 1]) & ~shapely.contains_xy(decks.region(), placed[:, 0], placed[:, 1])]
@@ -683,6 +746,9 @@ GROUP = [("food", "restaurant|cafe|food|bar|bakery|coffee|eat|pizza|dessert"), (
          ("learn", "school|university|college|education|nursery"), ("faith", "mosque|church|temple|religious|worship"),
          ("travel", "station|airport|transit|bus|parking|gas|fuel|port|ferry|transport"),
          ("leisure", "park|beach|museum|attraction|gym|sport|stadium|entertainment|theat|cinema|landmark|garden|golf")]
+# Traders write their telephone numbers into their names.
+PHONE = re.compile(r"[\s,;:/|&(-]*(?:\b(?:call|tel|whats ?app)\b|اتصل)?[\s.:]*(?<!\d)(?:(?:\+|00)?971|[0٠])[\s-]*(?:\d[\s-]?){7,9}(?!\d)"
+                   r"(?:\s*whats ?app)?[\s,;:/|).]*|\d{9,}", re.I)
 prw, plc = load("place", ["names", "confidence", "basic_category", "operating_status", "taxonomy", "geometry"])
 search = []
 for r, q in zip(prw, plc):
@@ -705,8 +771,11 @@ for r, q in zip(irow, ig):
         search.append((n, c.x, c.y, 7 if "st" in r["class"] else 8, 0.95))
 for v in {v["name"]: v for v in json.loads((PUBLIC / "metro.json").read_text())["stations"]}.values():
     search.append((v["name"] + " Metro Station", v["at"][0], -v["at"][1], 7, 1.0))
+search = [(PHONE.sub(" ", s[0]).strip(), *s[1:]) for s in search]
+mended = [(pins.right(*s[:3]), s[3:]) for s in search]
+search = [(*at, *rest) for at, rest in mended if at] + [(n, x, y, [k for k, _ in GROUP].index(kd) + 1, 1.0) for n, x, y, kd in pins.ADDED]
 seen, uniq = set(), []
-for s in sorted(search, key=lambda s: -s[4]):
+for s in sorted((s for s in search if s[0]), key=lambda s: -s[4]):
     key = (s[0].lower(), round(s[1] / 60), round(s[2] / 60))
     if key not in seen:
         seen.add(key)
@@ -722,7 +791,8 @@ districts = []
 for r, q in zip(drow, dg):
     n = english(r["names"])
     if n and r["subtype"] in ("macrohood", "neighborhood", "microhood", "locality") and emirate.contains(q):
-        districts.append([n, round(q.x), round(q.y), ["microhood", "neighborhood", "macrohood", "locality"].index(r["subtype"])])
+        n, x, y = pins.right(n, q.x, q.y) or ("", 0, 0)
+        n and districts.append([n, round(x), round(y), ["microhood", "neighborhood", "macrohood", "locality"].index(r["subtype"])])
 streets = {}
 for k in range(len(start) - 1):
     n = str(R["names"][R["name"][k]])
@@ -764,7 +834,8 @@ def write(item):
         b_xy=delta(d.get("b_xy")), b_z=arr(d, "b_z", "<u2"), b_n=arr(d, "b_n", "<u2"), b_rings=arr(d, "b_rings", "u1"),
         b_s=arr(d, "b_s", "u1"), b_c=arr(d, "b_c", "u1"), b_r=arr(d, "b_r", "u1"), b_l=arr(d, "b_l", "u1"),
         **road,
-        b_f=arr(d, "b_f", "u1"), sg=arr(d, "sg", "<i2"), w=arr(d, "w", "<u2"),
+        b_f=arr(d, "b_f", "u1"), hs=arr(d, "hs", "u1"),
+        b_y=np.array(d["b_y"]).T.astype("u1").ravel() if "b_y" in d else np.zeros(0, "u1"), sg=arr(d, "sg", "<i2"), w=arr(d, "w", "<u2"),
         a_xy=delta(d.get("a_xy")), a_n=arr(d, "a_n", "<u2"), a_rings=arr(d, "a_rings", "u1"), a_k=arr(d, "a_k", "u1"),
         l_xy=delta(d.get("l_xy")), l_n=arr(d, "l_n", "<u2"), l_k=arr(d, "l_k", "u1"),
         p=np.vstack(d["p"]).astype("<i2").ravel() if "p" in d else np.zeros(0, "<i2"),

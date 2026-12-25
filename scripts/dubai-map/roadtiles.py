@@ -1,11 +1,15 @@
 """Packs the road pieces and far-view street parts of stages 6 and 7 for tiles.py."""
 import collections
+import functools
 import pickle
 import zlib
 
 import numpy as np
 
+import areas
+import communities
 import decks
+import roadsides
 import sites
 from common import *
 
@@ -31,7 +35,9 @@ def split(p, size):
                 cur = [q]
         cur.append(b)
     out.append(np.array(cur))
-    return out
+    # A point right beside a cut would turn it askew once it is rounded, see street.py.
+    near = [np.minimum(*(np.hypot(*(q[:, :2] - e).T) for e in (q[0, :2], q[-1, :2]))) < 0.3 for q in out]
+    return [q[~n | (np.arange(len(q)) % (len(q) - 1) == 0)] if len(q) > 2 else q for q, n in zip(out, near)]
 
 
 def thin(p, slack=0.5):
@@ -50,7 +56,10 @@ def thin(p, slack=0.5):
 def delta(chunks, dtype="<i2"):
     if not chunks:
         return np.zeros(0, dtype)
-    return np.vstack([np.vstack([c[:1], np.diff(c, axis=0)]) for c in chunks]).clip(-32768, 32767).astype(dtype).ravel()
+    steps = np.vstack([np.vstack([c[:1], np.diff(c, axis=0)]) for c in chunks])
+    if np.abs(steps).max() > np.iinfo(dtype).max:  # clipped, the rest of the line would lie somewhere else
+        raise ValueError(f"a line takes a step of {np.abs(steps).max()} units, more than {dtype} can hold")
+    return steps.astype(dtype).ravel()
 
 
 class Streets:
@@ -91,6 +100,20 @@ class Streets:
 def signature(start):
     """Tells one build of the roads from another."""
     return zlib.crc32(start.tobytes())
+
+
+def unmarked(pts, start, kind, lanes, flag):
+    """Local two-way streets inside the estate of one developer: no line down the middle, unless it is mapped."""
+    out = (kind == 5) & (lanes <= 2) & (flag & 1 == 0)
+    pick = np.flatnonzero(out)
+    middle = pts[(start[pick] + start[pick + 1]) // 2, :2]
+    book = communities.Book(areas.outlines())
+    card = book.at(middle[:, 0], middle[:, 1], "houses")
+    out[pick] = [c >= 0 and bool(book.cards[c].get("series")) for c in card]
+    painted = [w[4] for w in pickle.load(open(CACHE / "osm_ways.pkl", "rb"))[0] if w[3].get("lane_markings") == "yes"]
+    lines = project(np.array([shapely.LineString([n[1:3] for n in w]) for w in painted]))
+    out[pick[shapely.STRtree(lines).query(shapely.points(middle), predicate="dwithin", distance=4)[0]]] = False
+    return out
 
 
 def late(M):
@@ -135,14 +158,14 @@ def collect(want=None, green=None):
     """Arrays of every tile (or only those in `want`), and the road names they refer to.
     `green` tells how planted the surroundings of each road are."""
     R = np.load(CACHE / "street.npz")
-    M = np.load(CACHE / "roads2.npz")
+    M = dict(np.load(CACHE / "roads2.npz"))  # read once, not for every piece
     pts, start = R["pts"], R["start"]
     kind, flag, width, phase, lanes, extra, name = (R[k] for k in ("kind", "flag", "width", "phase", "lanes", "extra", "name"))
     road, layout = R["road"], R["layout"]
     hidden, paved = late(M)
     bridged, low = shapely.union_all(sites.rings("bridged")), shapely.union_all(sites.rings("low"))
     flag = flag | np.where(np.isin(road, list(paved)), 128, 0).astype(flag.dtype)
-    sides = np.column_stack([R["pair"][:, 0] + 16 * R["trust"], R["pair"][:, 1]])
+    sides = np.column_stack([R["pair"][:, 0] + 16 * R["trust"] + 64 * R["layer"], R["pair"][:, 1]])
     far = pickle.load(open(CACHE / "street_tiles.pkl", "rb"))
     streets = Streets(pts, start, kind, width)
     d = collections.defaultdict(lambda: collections.defaultdict(list))
@@ -160,12 +183,17 @@ def collect(want=None, green=None):
         # Hundredths of a metre, so that curves stay smooth.
         e["r_xr"].append(np.round((c - coarse / 10) * 100) if k <= 8 or k >= 20 else np.zeros_like(c))
         e["r_f"].append(q[:, 3])
-        e["r_a"].append((k, f, min(round(w0 * 8), 255), min(round(w1 * 8), 255), round((ph % 9) * 28), ln))
+        e["r_a"].append((k, f, min(round(w0 * 8), 255), min(round(w1 * 8), 255), round((ph % 9) * 28) if k >= 20 else round((ph % 36) * 7), ln))
         e["r_l"].append(side)
-        e["r_g"].append(np.round(np.array(grid) * 100))
+        # A byte holds 31.9 m of asphalt: wider roads lose a little shoulder on both sides, their lanes stay in place.
+        over = np.maximum(np.array([w0, w1]) - 255 / 8, 0) / 2
+        e["r_g"].append(np.round((np.array(grid, float) - [over[0], 0, over[1], 0]) * 100))
         e["r_name"].append(nm)
         e["r_v"].append(0 if green is None else green[source])
+        e["r_w"].append(grown(int(M["side"][source]), k))
 
+    grown = functools.lru_cache(None)(lambda n, k: roadsides.LOOKS[n].growth(k) if n and k <= 5 else (0, 0, 0))  # planting after pictures
+    extra = np.where(unmarked(pts, start, kind, lanes, flag), extra | 2, extra)  # on two-way streets: no line down the middle, see road-material.ts
     a, b = pts[start[:-1], :2], pts[start[1:] - 1, :2]
     inside = shapely.contains_xy(border, a) & shapely.contains_xy(border, b)
     ta = np.column_stack([np.floor((pts[:, 0] - X0) / TILE), np.floor((TOP - pts[:, 1]) / TILE)]).astype(int)
@@ -223,6 +251,8 @@ def collect(want=None, green=None):
             kept = collections.defaultdict(list)
             for code, c, z in zip(rings["e_k"], rings["e_xy"], rings["e_z"]):
                 line = np.column_stack([cx + c[:, 0] * 0.04, cy - c[:, 1] * 0.04, z / 100])
+                if len(c) > 1:  # a step of `delta` holds 1310 m, a straight rail through the desert may be longer
+                    line = shapely.get_coordinates(shapely.segmentize(shapely.linestrings(line), 1000), include_z=True)
                 for p in streets.clear(line) if code == 3 and len(c) > 1 else [line]:
                     kept["e_k"].append(code)
                     kept["e_n"].append(len(p))
@@ -237,8 +267,8 @@ def pack_tile(d):
     many = lambda k, ty: np.concatenate(d[k]).astype(ty) if d.get(k) else np.zeros(0, ty)
     flat = lambda k, ty: np.array(d.get(k, ())).astype(ty).ravel()
     out = dict(r_xy=delta(d.get("r_xy")), r_z=many("r_z", "<i2"), r_f=many("r_f", "u1"), r_xr=many("r_xr", "i1").ravel(),
-               r_n=flat("r_n", "<u2"), r_a=flat("r_a", "u1"), r_name=flat("r_name", "<i4"), r_v=flat("r_v", "u1"), r_l=flat("r_l", "u1"), r_g=flat("r_g", "<i2"),
+               r_n=flat("r_n", "<u2"), r_a=flat("r_a", "u1"), r_name=flat("r_name", "<i4"), r_v=flat("r_v", "u1"), r_w=flat("r_w", "u1"), r_l=flat("r_l", "u1"), r_g=flat("r_g", "<i2"),
                f_xy=delta(d.get("f_xy")), f_n=flat("f_n", "<u2"), f_r=flat("f_r", "u1"),
                e_xy=delta(d.get("e_xy")), e_z=many("e_z", "<i2"), e_n=flat("e_n", "<u2"), e_k=flat("e_k", "u1"),
-               u=flat("u", "<i4"), v=flat("v", "<i4"), g=flat("g", "<i4"))
+               u=flat("u", "<i4"), v=flat("v", "<i4"), gf=flat("gf", "<i4"), gp=flat("gp", "<i4"))
     return {k: v for k, v in out.items() if v.size}

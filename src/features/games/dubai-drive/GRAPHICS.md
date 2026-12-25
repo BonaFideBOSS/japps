@@ -42,6 +42,24 @@ most. A frame at 60 per second lasts 16.7 ms, so a few stay free for driving.
    mapping and sharpening.
 5. `still-water.ts`: the towers upside down, only near the lakes and the Marina.
 
+## Main roads
+
+`verges.ts` draws what stands beside and above the main roads: guard rails with a real
+W profile, New Jersey walls, fences, seven kinds of lamps in their measured height,
+bent gantries with their plates, hatching where ramps part, yellow boxes. The map
+decides where (`scripts/dubai-map/roadsides.py`); the page only knows codes.
+
+- Rails, walls, gantries and big boards belong to the tile and go at 650 m. Posts,
+  borders and arrows of the plates go at 240 m, lettering, hatching and the ground of
+  the medians with the furniture of the street.
+- A lamp is one instanced mesh per kind, stretched to its height. Its pool of light
+  grows with it: a mast of 25 m lights 160 m of road.
+- Lettering is drawn at 72 pixels to the metre and only where there are letters; the
+  rest of a long plate borrows one pixel of its colour.
+- Two carriageways in one plane would flicker. The map build moves them apart, and where
+  a ramp begins or ends in the lanes of its road it says which of them lies on top
+  (`under` in `roads.ts`).
+
 ## Light, air and colour
 
 The look was measured, not guessed: brightness, contrast and colour by distance, in
@@ -50,9 +68,13 @@ spots. Everything here is a number or a few operations in shaders that ran befor
 there is no extra pass. `suns` in `world.ts` holds one set of values for day, dusk
 and night.
 
-- **Tone curve** (`grade` in `shaders.ts`): shadows fall away with a power of 1.7,
-  mid-tones are straight, white walls end at 96 %. At noon the light of the sky is an
-  eighth of that of the sun, so shaded walls are dark and slightly blue.
+- **Tone curve** (`grade` in `shaders.ts`): shadows fall away with a power of 1.5,
+  mid-tones are straight, white walls end at 96 %. The shadows are deepened by their
+  brightness, never colour by colour: that made sand in the shade blue-black and the
+  undersides of bridges orange. On 130 street pictures 3 to 6 % of the dark pixels are
+  warm; it was 31 % in the game. At noon the light of the sky is an eighth of that of
+  the sun; ground in the shade also gets some back from sunlit walls and sand
+  (`skyLight`). Sun is 4.5 times as bright as shade on grey surfaces, as on photographs.
 - **Air** (`airLeft`): the usual law thins with the distance, but its strength grows
   over the first eight kilometres. So towers stay crisp up to 2 or 3 km and sink into
   dust beyond. The dust comes from the desert: the air is 1.15 times as thick towards
@@ -67,6 +89,11 @@ and night.
   and never lilac (`uDusk` in `skyColor`). Nearly all light comes from the whole sky,
   and asphalt and paving mirror the west where they are seen at a flat angle
   (`skySheen`). The first lamps burn but light nothing yet.
+- **Night** is as from a moving car, measured on pictures of eight drives at night: the
+  asphalt of main roads is 40 to 85 of 255 and brown, lane lines 110, the sky 10 to 35.
+  Lamps are golden, not orange (`amber` and `deep` in `world.ts`); high masts spread their
+  light so wide that the ground stays dark (`lamp-light.ts`). The shadows of the tone curve
+  are deeper than by day.
 - **Lit rooms** at dusk are one in twelve of those lit at night, 1 to 2 % of the panes,
   dim and warm, none in fronts of mirror glass; shops and lobbies are lit. A finish of
   its own that lights panes must use `EARLY`, `awake` and `early` from `shaders.ts`.
@@ -164,17 +191,47 @@ one uniform, so moving the slider compiles nothing.
 - A distant plant is one quad with a photograph of its own mesh, taken from the
   right one of eight sides, level or from an angle above, and lit by the sun of
   the moment (`foliage.ts`).
-- Bridges, roads and houses come in pieces; what is out of view is not drawn.
+- Bridges, roads, garden walls and houses come in pieces; what is out of view is not
+  drawn.
+- Domes, minarets and boulders are plain from afar; the fine ones only stand near the
+  viewer.
+- Corners of roads that agree in every number are joined (`weld` in `mesh.ts`), which
+  halves them. An index takes two bytes for each corner wherever that is enough.
+- Pools of light under lamps have eight sides, and those that lie on the map of lamp light
+  as a whole are left out (`lamp-light.ts`): there they would add nothing.
+- Breakwaters are filled with boulders field by field and only up to 14 m from their edge
+  (`rubble.ts`): one of 7 km takes less than 0.2 seconds. The yards behind are level.
 - Furniture, railings and small parts of landmarks vanish by distance.
 - The metro (`metro/`) is one small file of measured lines and places. Viaducts
   always stand, a few triangles per metre; rails and handrails are made only near
   the viewer. Stations of one kind share their golden shell.
 - Tiles are asked for where the viewer will be in a few seconds.
 
+## Ordinary buildings
+
+`homes/` builds houses, flats and halls from their outline and one row of bytes
+per kind (`style.ts`), written by the map build from what photographs show of
+each community (`scripts/dubai-map/communities/`).
+
+- Shell, made with the tile and seen from afar: walls, roofs (`skeleton.ts` for
+  tiles, `halls.ts` for sheds), raised centres and bays (`massing.ts`). Windows,
+  doors, garages and gates are painted by the wall shader (`paint.ts`).
+- Garden walls (`plot.ts`) are drawn up to 420 m, or as far as they are visible.
+- On a slope the floor lies as high as the ground before the front door or the garage
+  (`level` in `solids.ts`); steps and ramps lead down from the others (`close.ts`).
+- Up close, with the balconies of towers: the inside of parapets, eaves,
+  cornices, porches, railings, coolers, lamps, bins and sun sails (`close.ts`,
+  `shell.ts`). What needs work for every house belongs here, not in the tile.
+- Lawns and paving of plots are painted into the ground picture of the tile.
+
+Two houses of one estate with the same outline look the same. Everything else is
+chosen by a number made from the place, so a house never changes between visits.
+What the cards cannot say, the map build guesses; see its README.
+
 ## Hand-made models
 
-Landmarks, whole districts and the metro are code: 1,300 models, 470 of them around
-Dubai Marina. All of them at once would be 600 MB, so they come and go.
+Landmarks, whole districts and the metro are code: 1,444 models, 509 of them within
+2.2 km of Dubai Marina. All of them at once would be 750 MB, so they come and go.
 
 1. `public/dubai/bodies.json` holds a plain body for every model with something above
    5 m: a few prisms with its height, outline and main surfaces. They stand from the
@@ -227,7 +284,12 @@ says which model carries it: the nearest one with "bridge" in its name.
   other corners (no normals, no colours), another side or a hole in it mean another
   shader. Its shader goes with its last material, so those are kept (`seeds`).
 - A tile that arrives is sorted before it is drawn, or all its small parts would go to
-  the graphics card at once. The page lets go of its numbers as soon as the card has them.
+  the graphics card at once. What shows from afar goes there through `dock.ts`, 2 MB per
+  frame, or four times as much while there is nothing to see yet. The boxes of the
+  skyline stay until all of it is there. Fine roads, lamps, garden walls, rails and roof
+  edges follow shortly before somebody can make them out, see `sort` in `world.ts`. Coarse
+  roads show wherever the fine ones are not there yet (`paved`). The page lets go of its
+  numbers as soon as the card has them.
 
 ## Measuring
 
@@ -290,3 +352,16 @@ cores were shared with other work, so the times are only good for comparison.
 | Most memory for hand-made models               |        | 142 MB |
 
 The longest work left is a new map tile being put up.
+
+Map pieces before and after they went through `dock.ts`, with corners joined, short
+indices and garden walls in pieces, without hand-made models.
+
+| Downtown to the Trade Centre, 3.4 km at 100 km/h, 70 % | Before  | After   |
+| ------------------------------------------------------ | ------- | ------- |
+| Most sent to the card in one frame                     | 17 MB   | 2.3 MB  |
+| Frames with more than 3 MB                             | 17      | none    |
+| Most in one frame while the place loads                | 41 MB   | 17 MB   |
+| Triangles per frame                                    | 1.77 M  | 1.62 M  |
+| Frames in which a stretch of road was missing          | 2392    | none    |
+| Numbers kept by the page after the drive               | 232 MB  | 135 MB  |
+| Most memory of the page                                | 1408 MB | 1078 MB |

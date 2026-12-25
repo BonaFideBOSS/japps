@@ -616,38 +616,6 @@
       "source": "seen in DubaiStreetsWalker PK_HZh6PGGM-2, PK_HZh6PGGM-3, 4SJ6uSoICBk-2, 7nYU1VdVoCU-1 (sand stone panels, pale green glass gables and a round green glass entrance canopy)"
     },
     {
-      "add": true,
-      "name": "Al Raffa Tower, tower part",
-      "lat": 25.25815,
-      "lon": 55.2965,
-      "width": 28,
-      "depth": 26,
-      "angle": 60,
-      "base": 13,
-      "height": 88,
-      "wall": "#cfc4b2",
-      "look": "balcony_stacks",
-      "glass": "black",
-      "crown": "stepped",
-      "source": "seen in DubaiStreetsWalker 6xxZFIS8Oao-2, Flh2apFA4aI-2, Flh2apFA4aI-3 (about 22 balcony rows counted above the podium; position on the podium, size and angle unsure)"
-    },
-    {
-      "add": true,
-      "name": "Al Raffa Tower, tower part",
-      "lat": 25.25815,
-      "lon": 55.2965,
-      "width": 28,
-      "depth": 26,
-      "angle": 60,
-      "base": 13,
-      "height": 88,
-      "wall": "#cfc4b2",
-      "look": "balcony_stacks",
-      "glass": "black",
-      "crown": "stepped",
-      "source": "seen in DubaiStreetsWalker 6xxZFIS8Oao-2, Flh2apFA4aI-2, Flh2apFA4aI-3 (about 22 balcony rows counted above the podium; position on the podium, size and angle unsure)"
-    },
-    {
       "id": "5a65972c",
       "remove": true
     },

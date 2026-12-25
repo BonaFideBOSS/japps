@@ -273,6 +273,9 @@ if (wet < 1. || beach > .02 && swash < 2.6) {
   float rag = (g2.b - .5) * .12 + (g1.r - .5) * .1;
   float hard = edge(cover.g, 0., clamp(px * .4, .04, .5));
   float lawn = edge(max(cover.r * (.72 + .28 * leafy), leafy * (.8 - cover.g)), rag, clamp(px * .4, .1, .5)) * (1. - hard);
+  // Watered lawns between ramps are a full green, no grass grows in their red beds (islands.py).
+  float lush = smoothstep(.085, .115, tint.g - max(tint.r, tint.b)) * paint.a;
+  lawn *= 1. - smoothstep(.12, .24, tint.r - 2. * tint.g) * paint.a;
   land = mix(land, tint * (.55 + .9 * loose.a), paint.a * (1. - green) * (1. - hard) * .9);
   // Lawns lie in dark soil, not in the pale sand of open plots.
   float bed = smoothstep(.02, .2, cover.r) * (1. - hard) * uHasPaint;
@@ -283,7 +286,8 @@ if (wet < 1. || beach > .02 && swash < 2.6) {
     grass *= mix(vec3(.5, .56, .5), vec3(1.5, 1.42, 1.2), smoothstep(.1, .85, blade.a)) * mix(1., .9 + .2 * step(.5, fract(gp.x * .13 + gp.y * .08)), green * smoothstep(.88, .92, paint.a));
     grass = mix(grass, grass * (.4 + seen / max(dot(seen, vec3(.3, .6, .1)), .02) * .6), .5);
     // Thin patches show the soil.
-    grass = mix(grass, land * vec3(.7, .66, .6), smoothstep(.62, .8, g1.a * .5 + g2.a * .3 + (1. - cover.r) * .22) * .55);
+    grass = mix(grass, land * vec3(.7, .66, .6), smoothstep(.62, .8, g1.a * .5 + g2.a * .3 + (1. - cover.r) * .22) * .55 * (1. - lush));
+    grass *= mix(vec3(1.), vec3(.74, 1.16, .5), lush);
     land = mix(land, grass, lawn);
     bump = mix(bump, blade.rg * .75 + turf.rg * .25, lawn);
   }

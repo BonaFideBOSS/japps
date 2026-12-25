@@ -1,8 +1,9 @@
 // Finds the exact spot on the walls for every shop board and for the
 // names of buildings. Runs in the worker; signs.ts draws the result.
 import type { Packed } from "./format";
+import { OFFICE, officeOf } from "./homes/halls";
 import { Base, Look } from "./layout";
-import { type Ground, hash } from "./mesh";
+import { CANOPY, type Ground, hash } from "./mesh";
 import { along, type Run, type Solid, stepAt } from "./solids";
 
 /** Numbers per sign: x, y, z, facing, width, height, trade. */
@@ -120,7 +121,7 @@ export function frontOf(s: Solid, run: Run, lift: number, busy: Busy) {
   if (!free(4.5, 1)) return null;
   const roll = hash(s.seed, 61);
   const deep = free(2.6, 2) ? 0.9 + Math.floor(roll * 3) * 0.35 : 0.4;
-  const tall = 1.02 + hash(s.seed, 62) * 0.45;
+  const tall = s.block?.boards || 1.02 + hash(s.seed, 62) * 0.45;
   return { deep, low, high: Math.min(low + tall, lift + 0.06) } as Front;
 }
 
@@ -254,8 +255,12 @@ export class Boards {
 
   /** Hang the boards and letters of one finished building. */
   hang(s: Solid) {
+    // A roof on posts has no wall to carry any.
+    if (s.style === CANOPY) return;
     const { place, names, q } = this;
     const v = s.volumes[0];
+    // Offices before the wall of a hall carry the boards that hang there.
+    const office = officeOf(s);
     if ((this.spots.size || s.bazaar) && s.base < 0.5)
       for (const run of v.runs[0]) {
         const front = frontOf(s, run, v.lift, this.busy);
@@ -272,7 +277,12 @@ export class Boards {
             Math.max(u, w / 2 + 0.2),
             run.length - w / 2 - 0.2,
           );
-          const deep = run.base === Base.shops ? 0.1 : 0.02;
+          const ahead =
+            office?.run === run &&
+            at + w / 2 > office.from &&
+            at - w / 2 < office.to;
+          const deep =
+            (run.base === Base.shops ? 0.1 : 0.02) + (ahead ? OFFICE : 0);
           const [x, z, k] = along(
             run,
             at,
@@ -326,10 +336,13 @@ export class Boards {
   private name(s: Solid, word: string) {
     const v = s.volumes[0];
     const reach = (r: Run) => r.length * (r.front ? 2.2 : 1);
-    const wall = [...v.runs[0]].sort((a, b) => reach(b) - reach(a))[0];
+    const office = officeOf(s);
+    const wall =
+      office?.run ?? [...v.runs[0]].sort((a, b) => reach(b) - reach(a))[0];
+    const [from, to] = office ? [office.from, office.to] : [0, wall.length];
     const mall = v.look === Look.mall;
     const long = word.length * 0.78 + 0.6;
-    const h = Math.min(mall ? 1.9 : 1, (wall.length * 0.8) / long, v.to * 0.2);
+    const h = Math.min(mall ? 1.9 : 1, ((to - from) * 0.8) / long, v.to * 0.2);
     if (h < 0.3) return;
     // Lobbies have their canopy in the middle bay, see fitout.ts.
     const doors = Math.max(Math.floor(wall.length / 5.6 + 0.5), 1);
@@ -337,21 +350,23 @@ export class Boards {
     const u =
       wall.base === Base.lobby
         ? ((Math.floor(doors / 2) + 0.5) * wall.length) / doors
-        : wall.length / 2;
+        : (from + to) / 2;
     const at = Math.min(Math.max(u, w / 2 + 0.2), wall.length - w / 2 - 0.2);
     let step = 0;
     for (let k = -2; k <= 2; k++)
       step = Math.max(step, stepAt(wall, at + (k * w) / 4));
-    const [x, z, k] = along(wall, at, 0.35 + step);
-    const over = v.lift ? v.lift + 0.35 : mall ? 7.4 : 4.6;
+    const [x, z, k] = along(wall, at, 0.35 + step + (office ? OFFICE : 0));
+    // On offices above the last windows, otherwise over the entrance.
+    const top = office ? office.high : v.to;
+    const over = office ? top - 0.7 : v.lift ? v.lift + 0.35 : mall ? 7.4 : 4.6;
     const glass = [Look.curtain, Look.fins, Look.ribbon] as number[];
-    const [r, g, b] = s.wall;
+    const [r, g, b] = office && s.hall ? s.hall.officeColor : s.wall;
     const pale = r + g + b > 480 && !glass.includes(v.look);
     // On a slope the entrance side may lie well above the lowest corner.
     const y = Math.max(s.low + v.from + over, (this.ground?.(x, z) ?? 0) + 3.6);
     this.place.push(
       x,
-      Math.min(y, s.low + v.to - h * 0.7),
+      Math.min(y, s.low + top - h * 0.7),
       z,
       Math.atan2(wall.nx[k], wall.nz[k]),
       w,

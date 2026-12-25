@@ -20,13 +20,13 @@ import {
   whenGrown,
 } from "./foliage";
 import { fetchPacked } from "./format";
-import type { Fitout, MeshData, TileData } from "./geometry";
+import type { MeshData, TileData } from "./geometry";
 import { Governor } from "./governor";
 import { BLOCK, heightAt, type MapIndex, STEP, TILE, toLatLon } from "./grid";
 import { type Label, LabelLayer } from "./labels";
 import { LampLight, onlyFar } from "./lamp-light";
 import { Town } from "./landmarks/town";
-import { casts, LIT, REFLECTED, shadowLayers, thrift } from "./layers";
+import { casts, extent, LIT, REFLECTED, shadowLayers, thrift } from "./layers";
 import {
   buildingMaterial,
   fitRange,
@@ -39,7 +39,7 @@ import {
   skylineMaterial,
   skyMaterial,
 } from "./materials";
-import { hash } from "./mesh";
+import { ballAround, hash } from "./mesh";
 import { NearGround } from "./near-ground";
 import { outdoorGeometries } from "./outdoor";
 import { setPacker, toTexture } from "./pictures";
@@ -48,8 +48,10 @@ import { landmarks, type Pose } from "./places";
 import {
   lampGeometries,
   mosqueGeometries,
+  poolGeometry,
   propGeometries,
   propMaterial,
+  stoneGeometry,
 } from "./props";
 import { PLAIN, type Quality, qualityOf } from "./quality";
 import { CityReflection } from "./reflections";
@@ -74,9 +76,11 @@ import {
 } from "./still-water";
 import { CHUNK, lampCold, lampHeads, lampPools } from "./street";
 import { letteringMaterial, streetMaterial } from "./street-material";
+import { lampOf } from "./verges";
 import { around, blow, rest, windUniforms } from "./wind";
 import type {
   BlockResult,
+  FitResult,
   Picture,
   Request,
   Response,
@@ -99,7 +103,6 @@ export interface Status {
 
 const BASE = "/dubai";
 const GROVE = 250;
-const NOWHERE = new THREE.Sphere();
 /** Squares that get real balconies, canopies and signs; PLOT in fitout.ts. */
 const PLOT = 250;
 
@@ -140,7 +143,7 @@ const suns: Record<
     seaward: "#acc4d6",
     ambient: 0.74,
     shade: "#eef2f8",
-    bounce: "#a88c66",
+    bounce: "#a08e76",
     night: 0,
     exposure: 0.9,
     haze: 1.4e-4,
@@ -172,7 +175,7 @@ const suns: Record<
     sky: "#080c16",
     horizon: "#15120f",
     seaward: "#0b0d13",
-    ambient: 0.3,
+    ambient: 0.45,
     shade: "#edeeef",
     bounce: "#a86a30",
     night: 1,
@@ -198,6 +201,7 @@ interface Block {
   textures: THREE.Texture[];
 }
 /** Plants of one kind in a 250 m square. */
+type P2 = [x: number, z: number];
 interface Grove {
   plant: Plant | "boulder";
   x: number;
@@ -216,8 +220,10 @@ interface Skyline {
   /** Mean height of the buildings per square metre of each tile. */
   built: number[];
 }
-/** Everything that is gathered anew around the camera. */
-const LEAFY = [...PLANTS.map(([, plant]) => plant), "boulder"] as const;
+/** What is gathered anew around the camera; a stone is a boulder further away. */
+type Leafy = Plant | "boulder" | "stone";
+/** Metres up to which boulders show all their facets, times `reach`. */
+const FACETS = 60;
 /** 0 for trees, 1 for large bushes, 2 for what is lost from sight first. */
 const plantSize = (plant: Plant) =>
   plant === "shrub" || plant === "scrub"
@@ -237,8 +243,9 @@ interface Tile {
   group: THREE.Group;
   plots: Map<number, Plot>;
   groves: Grove[];
+  /** Metres that rocks of long breakwaters lie outside of the tile. */
+  beyond: number;
   near: THREE.Object3D[];
-  /** Small things on roofs. */
   /** Small parts, shown up to `reach` metres, further from high up. */
   close: { mesh: THREE.Mesh; reach: number; rise: number }[];
   /** Plant stand-ins; bushes are left out first with distance. */
@@ -374,7 +381,7 @@ export class World {
   private nearGround: NearGround;
   private props = { ...propGeometries(), ...outdoorGeometries() };
   private lamps = lampGeometries();
-  private pool = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+  private pool = poolGeometry();
   private streetKeys: Set<string>;
   private signs: SignLayer;
   private mosque = mosqueGeometries();
@@ -724,7 +731,7 @@ export class World {
     show(foliage.edging.hedge, foliage.edgingMaterial, true);
     show(foliage.near.tree, foliage.nearMaterial, true);
     show(foliage.near.tree, foliage.leafShadowMaterial, true);
-    show(this.boulder, m.boulder, true);
+    show(this.rocks.boulder, m.boulder, true);
     show(wall, m.rail);
     show(blank({}), m.lid).receiveShadow = false;
     // three.js readies colours only: the first shadows would halt the picture.
@@ -739,7 +746,7 @@ export class World {
     // Meanwhile the map is on its way.
     const errand = window.setInterval(() => {
       if (this.disposed) return;
-      if (this.arrived.length) this.unpack(0);
+      this.unpack(0);
       this.plan();
     }, 60);
     try {
@@ -807,8 +814,9 @@ export class World {
   /** Hand over at most one finished piece per frame, so none feels heavy. */
   private unpack(dt: number) {
     const data = this.arrived.shift();
-    // Quiet frames add hand-made landmarks, for as long as nobody would notice.
-    if (!data) return this.town.work(dt);
+    // Quiet frames send to the graphics card what has come, and add hand-made
+    // landmarks, for as long as nobody would notice.
+    if (!data) return this.town.work(dt, this.haste);
     const job = this.jobs.get(data.id);
     this.jobs.delete(data.id);
     this.busy--;
@@ -1134,25 +1142,32 @@ export class World {
           uniforms,
         });
       }
-    if (result.roads) {
-      const roads = new THREE.Mesh(
-        toGeometry(result.roads),
-        this.materials.farRoad,
-      );
+    for (const data of result.roads) {
+      const roads = new THREE.Mesh(toGeometry(data), this.materials.farRoad);
       roads.layers.enable(REFLECTED);
       roads.position.set(BLOCK / 2, 0, BLOCK / 2);
       group.add(roads);
     }
-    this.scene.add(group);
-    this.blocks.set(key, {
-      heights,
-      relief,
-      group,
-      tiles,
-      textures: water ? [photo, water] : [photo],
-    });
+    const textures = water ? [photo, water] : [photo];
+    const block: Block = { heights, relief, group, tiles, textures };
+    this.town.dock
+      .bring(group.children, ...textures)
+      .then(() => this.raiseBlock(key, block));
+  }
+
+  /** Shows a block whose numbers and pictures are on the card. */
+  private raiseBlock(key: string, block: Block) {
+    if (this.disposed) return this.removeBlock(key, block);
+    const [bi, bj] = key.split("_").map(Number);
+    this.scene.add(block.group);
+    this.blocks.set(key, block);
+    for (const [name, t] of this.tiles)
+      if (typeof t === "object") this.applyPaint(name, t.paint, t.surface);
     for (let k = 0; k < 4; k++)
-      this.settleSkyline(`${bi * 2 + (k & 1)}_${bj * 2 + (k >> 1)}`, heights);
+      this.settleSkyline(
+        `${bi * 2 + (k & 1)}_${bj * 2 + (k >> 1)}`,
+        block.heights,
+      );
     this.town.settle();
     this.shifted = true;
     this.settleFlags();
@@ -1218,8 +1233,11 @@ export class World {
       const tops = add(data, this.materials.building, null);
       if (tops) close.push({ mesh: tops, reach: 150, rise: 5 });
     }
-    this.signs.add(key, x, z, tile);
-    add(tile.walls, this.materials.structure, "tiny");
+    // Garden walls are two metres high: lost from sight long before houses.
+    for (const data of tile.walls) {
+      const walls = add(data, this.materials.structure, "tiny");
+      if (walls) close.push({ mesh: walls, reach: 420, rise: 6 });
+    }
     const lanes = tile.roads.flatMap(
       (data) => add(data, this.materials.road, null) ?? [],
     );
@@ -1228,24 +1246,13 @@ export class World {
       lids.renderOrder = -50;
       lids.receiveShadow = false;
     }
-    const matrix = new THREE.Matrix4();
-    const turn = new THREE.Quaternion();
-    const up = new THREE.Vector3(0, 1, 0);
-    const at = new THREE.Vector3();
-    const size = new THREE.Vector3();
-    const instance = (
-      geometry: THREE.BufferGeometry,
-      material: THREE.Material,
-      count: number,
-      place: (k: number) => void,
-    ) => {
+    const crowd: Crowd = (geometry, material, count, place) => {
       if (!count) return null;
       const mesh = new THREE.InstancedMesh(geometry, material, count);
-      for (let k = 0; k < count; k++) {
-        place(k);
-        mesh.setMatrixAt(k, matrix.compose(at, turn, size));
-      }
-      mesh.computeBoundingSphere();
+      const rows = mesh.instanceMatrix.array as Float32Array;
+      for (let k = 0; k < count; k++) place(rows, k);
+      mesh.boundingSphere = ballOf(rows, geometry);
+      mesh.instanceMatrix.onUpload(letGo);
       casts(mesh, "tiny");
       group.add(mesh);
       return mesh;
@@ -1256,68 +1263,48 @@ export class World {
       { length: 4 },
       (): [Float32Array, number, number][][] => [[], [], []],
     );
+    const grow = (plant: Grove["plant"], source: Float32Array) => {
+      for (const square of squares(source, GROVE))
+        groves.push({
+          plant,
+          list: square.list,
+          source,
+          x: x + square.x,
+          z: z + square.z,
+        });
+    };
     PLANTS.forEach(([kind, plant], slot) => {
       const p = tile.points[kind];
       if (!p) return;
+      grow(plant, p);
       const size = plantSize(plant);
-      const cells = new Map<number, number[]>();
       for (let q = 0; q < p.length; q += 5) {
-        const u = Math.floor((p[q] + TILE / 2) / GROVE);
-        const v = Math.floor((p[q + 2] + TILE / 2) / GROVE);
-        const cell = cells.get(v * 16 + u);
-        if (cell) cell.push(q);
-        else cells.set(v * 16 + u, [q]);
         const part = (p[q] > 0 ? 1 : 0) + (p[q + 2] > 0 ? 2 : 0);
         stands[part][size].push([p, q, slot]);
       }
-      for (const [cell, list] of cells)
-        groves.push({
-          plant,
-          list,
-          source: p,
-          x: x - TILE / 2 + ((cell % 16) + 0.5) * GROVE,
-          z: z - TILE / 2 + (Math.floor(cell / 16) + 0.5) * GROVE,
-        });
     });
-    const rocks = tile.points[BOULDER];
-    if (rocks) {
-      const cells = new Map<number, number[]>();
-      for (let q = 0; q < rocks.length; q += 5) {
-        const u = Math.floor((rocks[q] + TILE / 2) / GROVE);
-        const v = Math.floor((rocks[q + 2] + TILE / 2) / GROVE);
-        const cell = cells.get(v * 16 + u) ?? [];
-        cells.set(v * 16 + u, cell);
-        cell.push(q);
-      }
-      for (const [cell, list] of cells)
-        groves.push({
-          plant: "boulder",
-          list,
-          source: rocks,
-          x: x - TILE / 2 + ((cell % 16) + 0.5) * GROVE,
-          z: z - TILE / 2 + (Math.floor(cell / 16) + 0.5) * GROVE,
-        });
-    }
+    if (tile.points[BOULDER]) grow("boulder", tile.points[BOULDER]);
     const woods: Tile["woods"] = [];
     for (const sizes of stands) {
-      const stand = sizes.flat();
-      const plants = instance(
+      const all = sizes.flat();
+      const plants = crowd(
         this.foliage.far,
         this.foliage.farMaterial,
-        stand.length,
-        (k) => {
-          const [p, q] = stand[k];
-          at.fromArray(p, q);
-          turn.setFromAxisAngle(up, p[q + 3]);
-          size.setScalar(p[q + 4]);
+        all.length,
+        (rows, k) => {
+          const [p, q] = all[k];
+          upright(rows, k, p, q);
         },
       );
       if (!plants) continue;
-      const slots = new Float32Array(stand.length * 3);
-      stand.forEach(([, , slot], k) => {
+      const slots = new Float32Array(all.length * 3);
+      all.forEach(([, , slot], k) => {
         slots[k * 3] = slot;
       });
-      plants.instanceColor = new THREE.InstancedBufferAttribute(slots, 3);
+      plants.instanceColor = new THREE.InstancedBufferAttribute(
+        slots,
+        3,
+      ).onUpload(letGo);
       plants.customDepthMaterial = this.foliage.shadowMaterial;
       plants.receiveShadow = true;
       plants.layers.set(0);
@@ -1327,32 +1314,21 @@ export class World {
       const tall = sizes[0].length;
       woods.push({
         mesh: plants,
-        counts: [tall, tall + sizes[1].length, stand.length],
+        counts: [tall, tall + sizes[1].length, all.length],
       });
     }
     for (const [kind, name] of EDGING) {
       const p = tile.points[kind];
       if (!p) continue;
       // Hedges are drawn whole, so only those of nearby squares.
-      const cells = new Map<number, number[]>();
-      for (let q = 0; q < p.length; q += 5) {
-        const cell =
-          Math.floor((p[q] + TILE / 2) / 500) * 8 +
-          Math.floor((p[q + 2] + TILE / 2) / 500);
-        const list = cells.get(cell) ?? [];
-        cells.set(cell, list);
-        list.push(q);
-      }
-      for (const list of cells.values()) {
-        const row = instance(
+      for (const { list } of squares(p, 500)) {
+        const row = crowd(
           this.foliage.edging[name],
           this.foliage.edgingMaterial,
           list.length,
-          (k) => {
-            const q = list[k];
-            at.fromArray(p, q);
-            turn.setFromAxisAngle(up, p[q + 3]);
-            size.set(1, p[q + 4], p[q + 4]);
+          (rows, k) => {
+            const size = p[list[k] + 4];
+            upright(rows, k, p, list[k], 1, size, size);
           },
         );
         if (!row) continue;
@@ -1361,51 +1337,47 @@ export class World {
         close.push({ mesh: row, reach: 480, rise: 2 });
       }
     }
+    const { prop, solar } = this.materials;
+    const put = (part: THREE.BufferGeometry, p: Float32Array, list: number[]) =>
+      crowd(part, prop, list.length, (rows, k) => {
+        upright(rows, k, p, list[k]);
+      });
+    const every = (p: Float32Array) =>
+      Array.from({ length: p.length / 5 }, (_, k) => k * 5);
     for (const [kind, p] of Object.entries(tile.points)) {
       const geometry = this.props[Number(kind)];
-      if (!geometry) continue;
-      const mesh = instance(
-        geometry,
-        this.materials.prop,
-        p.length / 5,
-        (k) => {
-          at.fromArray(p, k * 5);
-          turn.setFromAxisAngle(up, p[k * 5 + 3]);
-          size.setScalar(p[k * 5 + 4]);
-        },
-      );
+      const mesh = geometry && put(geometry, p, every(p));
       if (mesh && Number(kind) !== 4 && Number(kind) !== 6) near.push(mesh);
     }
-    this.addLamps(tile.lamps, group, near, instance, at, turn, size);
-    for (const [part, p] of [
-      [this.mosque.dome, tile.domes],
-      [this.mosque.minaret, tile.minarets],
-    ] as const)
-      instance(part, this.materials.prop, p.length / 5, (k) => {
-        at.fromArray(p, k * 5);
-        turn.setFromAxisAngle(up, p[k * 5 + 3]);
-        size.setScalar(p[k * 5 + 4]);
-      });
-    const s = tile.solar;
-    const tilt = new THREE.Quaternion().setFromAxisAngle(
-      new THREE.Vector3(1, 0, 0),
-      0.38,
-    );
-    const lay = new THREE.Quaternion().setFromAxisAngle(
-      new THREE.Vector3(0, 0, 1),
-      -0.38,
-    );
-    instance(this.panel, this.materials.solar, s.length / 6, (k) => {
-      at.set(s[k * 6], s[k * 6 + 1] + 1.5, s[k * 6 + 2]);
-      const [w, d] = [s[k * 6 + 3], s[k * 6 + 4]];
-      turn.setFromAxisAngle(up, s[k * 6 + 5]).multiply(w > d ? tilt : lay);
-      size.set(w, 1, d);
+    this.addLamps(tile.lamps, group, near, crowd);
+    // Domes and minarets are plain at first. The fine ones stand around them, in
+    // squares that show as far as the largest of them can be made out.
+    const { dome, minaret, plainDome, plainMinaret } = this.mosque;
+    for (const [plain, fine, reach, p] of [
+      [plainDome, dome, 45, tile.domes],
+      [plainMinaret, minaret, 230, tile.minarets],
+    ] as const) {
+      put(plain, p, every(p));
+      for (const { list } of squares(p, 500)) {
+        const mesh = put(fine, p, list);
+        const most = Math.max(...list.map((q) => p[q + 4]));
+        if (mesh) close.push({ mesh, reach: reach * most, rise: -0.5 });
+      }
+    }
+    const matrix = new THREE.Matrix4();
+    const tilted = new THREE.Euler(0, 0, 0, "YXZ");
+    crowd(this.panel, solar, tile.solar.length / 6, (rows, k) => {
+      const [x, y, z, w, d, turn] = tile.solar.subarray(k * 6, k * 6 + 6);
+      tilted.set(w > d ? 0.38 : 0, turn, w > d ? 0 : -0.38);
+      matrix.makeRotationFromEuler(tilted).scale(new THREE.Vector3(w, 1, d));
+      matrix.setPosition(x, y + 1.5, z).toArray(rows, k * 16);
     });
     group.traverse((o) => {
       o.matrixAutoUpdate = false;
       o.updateMatrix();
+      if (o instanceof THREE.Mesh && o.material === this.materials.building)
+        mirrored(o);
     });
-    this.scene.add(group);
 
     const l = tile.labels;
     const all: Label[] = tile.names.map((text, k) => ({
@@ -1418,32 +1390,64 @@ export class World {
     }));
     // Shops and offices stay searchable; shops show their name on the front.
     const labels = all.filter((label, k) => floats(l[k * 5 + 3], label.text));
-    const texture = paint && this.texture(paint, true);
-    const cover = surface && this.texture(surface, true);
-    this.tiles.set(key, {
+    const beyond = ({ x: gx, z: gz }: Grove) =>
+      Math.max(Math.abs(gx - x), Math.abs(gz - z)) - (TILE - GROVE) / 2;
+    const made: Tile = {
       group,
       streets: new Map(),
       plots: new Map(),
       groves,
+      beyond: Math.max(...groves.map(beyond), 0),
       near,
       close,
       woods,
       lanes,
       girders,
       data: { streetPoints: tile.streetPoints, streets: tile.streets },
-      paint: texture,
-      surface: cover,
+      paint: paint && this.texture(paint, true),
+      surface: surface && this.texture(surface, true),
       labels,
-    });
-    this.applyPaint(key, texture, cover);
-    for (const o of group.children)
-      if (o instanceof THREE.Mesh && o.material === this.materials.building)
-        mirrored(o);
+    };
+    // What only shows nearby waits until somebody comes near. All the rest goes
+    // to the card now, and until it is there the boxes of the skyline stay.
+    this.sort(made, i, j);
+    const later = new Set<THREE.Object3D>([
+      ...near,
+      ...lanes,
+      ...close.map(({ mesh }) => mesh),
+    ]);
+    this.town.dock
+      .bring(
+        group.children.filter((o) => !later.has(o)),
+        made.paint,
+        made.surface,
+      )
+      .then(() => {
+        this.signs.add(key, x, z, tile);
+        this.raiseTile(key, made);
+      });
+  }
+
+  /** Shows a tile whose numbers and paintings are on the card. */
+  private raiseTile(key: string, tile: Tile) {
+    if (this.disposed) return this.removeTile(key, tile);
+    const [i, j] = key.split("_").map(Number);
+    this.tiles.set(key, tile);
+    this.lightUp(tile.group);
+    this.scene.add(tile.group);
+    this.applyPaint(key, tile.paint, tile.surface);
     this.hideBoxes(i, j, true);
     this.changes++;
     this.stale();
-    // Before it is drawn, or all its small parts would go to the card at once.
+    // Before it is drawn, all its small parts are looked at once more.
     this.sincePlan = 1;
+  }
+
+  /** Lamps and their light only show after dark. */
+  private lightUp(root: THREE.Object3D) {
+    root.traverse((o) => {
+      if (o.userData.lamp) o.visible = this.night > 0;
+    });
   }
 
   /** Street lights of a tile: slim poles, their glow and light on the road. */
@@ -1451,33 +1455,27 @@ export class World {
     lamps: Float32Array,
     group: THREE.Group,
     near: THREE.Object3D[],
-    instance: (
-      geometry: THREE.BufferGeometry,
-      material: THREE.Material,
-      count: number,
-      place: (k: number) => void,
-    ) => THREE.InstancedMesh | null,
-    at: THREE.Vector3,
-    turn: THREE.Quaternion,
-    size: THREE.Vector3,
+    crowd: Crowd,
   ) {
-    const up = new THREE.Vector3(0, 1, 0);
     const kinds: number[][] = lampHeads.map(() => []);
-    for (let k = 0; k < lamps.length; k += 5) kinds[lamps[k + 4]].push(k);
+    for (let k = 0; k < lamps.length; k += 5)
+      kinds[lampOf(lamps[k + 4])[0]].push(k);
     const glow: number[] = [];
     const pools: number[] = [];
     const tint: number[] = [];
-    const amber = new THREE.Color("#ffa94a");
+    const amber = new THREE.Color("#ffc777");
     const white = new THREE.Color("#e4ecff");
+    // Masts of the main roads: neutral white, or a deeper amber on highways.
+    const plain = new THREE.Color("#f5efe6");
+    const deep = new THREE.Color("#ffc06a");
     kinds.forEach((list, kind) => {
-      const mesh = instance(
+      const mesh = crowd(
         this.lamps[kind],
         this.materials.street,
         list.length,
-        (n) => {
-          at.fromArray(lamps, list[n]);
-          turn.setFromAxisAngle(up, lamps[list[n] + 3]);
-          size.setScalar(1);
+        (rows, n) => {
+          const [, tall] = lampOf(lamps[list[n] + 4]);
+          upright(rows, n, lamps, list[n], 1, tall, 1);
         },
       );
       if (mesh) {
@@ -1487,21 +1485,25 @@ export class World {
       for (const k of list) {
         const [s, c] = [Math.sin(lamps[k + 3]), Math.cos(lamps[k + 3])];
         const cold = lampCold.includes(kind);
+        const tall = lampOf(lamps[k + 4])[1];
         for (const [y, z, x = 0] of lampHeads[kind]) {
           glow.push(
             lamps[k] + s * z + c * x,
-            lamps[k + 1] + y,
+            lamps[k + 1] + y * tall,
             lamps[k + 2] + c * z - s * x,
           );
-          tint.push(...(cold ? white : amber));
+          tint.push(
+            ...(cold ? (kind > 9 ? plain : white) : kind > 9 ? deep : amber),
+          );
         }
         const [wide, reach] = lampPools[kind];
         pools.push(
           lamps[k] + s * reach,
           lamps[k + 1] + 0.12,
           lamps[k + 2] + c * reach,
-          wide,
-          cold ? 1 : 0,
+          0,
+          wide * tall,
+          (cold ? 1 : 0) + (kind > 9 ? 2 : 0),
         );
       }
     });
@@ -1517,25 +1519,19 @@ export class World {
     );
     const points = new THREE.Points(geometry, this.materials.lamp);
     group.add(points);
-    const pool = instance(
+    const pool = crowd(
       this.pool,
       this.materials.pool,
-      pools.length / 5,
-      (n) => {
-        at.fromArray(pools, n * 5);
-        turn.identity();
-        size.setScalar(pools[n * 5 + 3]);
-      },
+      pools.length / 6,
+      (rows, n) => upright(rows, n, pools, n * 6),
     );
     if (pool) {
-      for (let n = 0; n < pools.length / 5; n++)
-        pool.setColorAt(n, pools[n * 5 + 4] ? white : amber);
+      for (let n = 0; n < pool.count; n++)
+        pool.setColorAt(n, [amber, white, deep, plain][pools[n * 6 + 5]]);
+      pool.instanceColor?.onUpload(letGo);
       // The same squares, seen from above, make the map of lamp light.
-      const light = new THREE.InstancedMesh(
-        this.pool,
-        this.lampLight.lamp,
-        pool.count,
-      );
+      const light = new THREE.InstancedMesh(this.pool, this.lampLight.lamp, 0);
+      light.count = pool.count;
       light.instanceMatrix = pool.instanceMatrix;
       light.instanceColor = pool.instanceColor;
       light.boundingSphere = pool.boundingSphere;
@@ -1546,7 +1542,6 @@ export class World {
       if (!o) continue;
       o.castShadow = false;
       o.userData.lamp = true;
-      o.visible = this.night > 0;
     }
   }
 
@@ -1567,6 +1562,7 @@ export class World {
 
   private removeTile(key: string, tile: Tile) {
     this.scene.remove(tile.group);
+    this.town.dock.forget(tile.group.children);
     const sharedGeometry = new Set<THREE.BufferGeometry>([
       ...Object.values(this.props),
       ...this.lamps,
@@ -1629,15 +1625,61 @@ export class World {
     return [pose.x + this.going.x * time, pose.z + this.going.z * time];
   }
 
-  /** Whether any of a mesh of tile `i`, `j` lies within so many metres. */
-  private within(mesh: THREE.Mesh, i: number, j: number, metres: number) {
-    const { center, radius } =
-      (mesh instanceof THREE.InstancedMesh
-        ? mesh.boundingSphere
-        : mesh.geometry.boundingSphere) ?? NOWHERE;
+  /** Metres on the ground to the nearest that a mesh of tile `i`, `j` reaches. */
+  private off(mesh: THREE.Mesh, i: number, j: number) {
+    const { center, radius } = extent(mesh);
     const { x, z } = this.controls.pose;
     const [cx, cz] = this.tileCentre(i, j);
-    return Math.hypot(center.x + cx - x, center.z + cz - z) < radius + metres;
+    return Math.hypot(center.x + cx - x, center.z + cz - z) - radius;
+  }
+
+  /**
+   * Decides what of a tile can be made out. Parts that soon will be are sent to the
+   * graphics card, and none shows before it is there. Returns up to which distance
+   * all fine roads are.
+   */
+  private sort(tile: Tile, i: number, j: number) {
+    const { pose, goal } = this.controls;
+    const { dock } = this.town;
+    /** Metres on which it can be sent before anybody gets there. */
+    const ahead = 120 + this.speed * 2;
+    const show = (part: THREE.Object3D, missing: number) => {
+      const there = missing < ahead && dock.has(part);
+      part.visible = there && missing < 0;
+      return there;
+    };
+    const rim = this.rim();
+    // The rim of the coarse roads moves with every picture, this does not.
+    const lanes = rim ? rim + 40 + this.speed * 0.5 : Number.NEGATIVE_INFINITY;
+    let paved = Number.POSITIVE_INFINITY;
+    for (const o of tile.lanes) {
+      const far = this.off(o, i, j);
+      if (!show(o, far - lanes) && far < lanes) paved = Math.min(paved, far);
+    }
+    for (const { mesh, x, z } of tile.girders)
+      mesh.visible = !this.town.carries(x, z);
+    const lamps = pose.altitude < 45 ? 800 : 1300;
+    const missing =
+      this.reach(i, j, TILE, !goal) - lamps * Math.max(thrift.reach, 0.8);
+    // Down here the same posts among the street furniture cast shadows.
+    const cast = pose.altitude > 100;
+    for (const o of tile.near) {
+      show(o, missing);
+      if (!o.userData.post || o.castShadow === cast) continue;
+      o.castShadow = cast;
+      this.shadowsStale[0] = this.shadowsStale[2] = true;
+    }
+    for (const { mesh, reach, rise } of tile.close)
+      show(
+        mesh,
+        this.off(mesh, i, j) - reach * thrift.reach - pose.altitude * rise,
+      );
+    for (const { mesh, counts } of tile.woods) {
+      const far = this.off(mesh, i, j);
+      const small = far < 260 * thrift.reach ? 2 : 1;
+      mesh.count = counts[far < 900 * thrift.reach ? small : 0];
+    }
+    return paved;
   }
 
   private plan() {
@@ -1646,9 +1688,6 @@ export class World {
       this.quality.blockRadius * this.reach_ + Math.min(pose.altitude, 9000);
     // From the street, houses hide most of what lies further away.
     const low = pose.altitude < 45;
-    const lanes = this.laneReach();
-    // The rim of the coarse roads moves with every picture, this plan does not.
-    const slack = 40 + this.speed * 0.5;
     const wanted: { score: number; run: () => void }[] = [];
     const cam = this.camera.position;
     const small = this.leastSize;
@@ -1667,6 +1706,9 @@ export class World {
     );
     let pending = raising ? 1 : 0;
     let ready = 0;
+    let paved = Number.POSITIVE_INFINITY;
+    let near = false;
+    const below = { ...pose, altitude: 0 };
     for (const [key, kind] of this.blockKinds) {
       const [i, j] = key.split("_").map(Number);
       const d = this.reach(i, j, BLOCK) - pose.altitude * 0.8;
@@ -1719,29 +1761,7 @@ export class World {
         ready++;
         if (Math.min(d, then) > radius * 1.35) this.removeTile(key, state);
         else {
-          for (const o of state.lanes)
-            o.visible = d < lanes && this.within(o, i, j, lanes + slack);
-          for (const { mesh, x, z } of state.girders)
-            mesh.visible = !this.town.carries(x, z);
-          const lamps = (low ? 800 : 1300) * Math.max(thrift.reach, 0.8);
-          for (const o of state.near) {
-            o.visible = d < lamps;
-            // Down here the same posts among the street furniture cast shadows.
-            if (o.userData.post) o.castShadow = pose.altitude > 100;
-          }
-          for (const { mesh, reach, rise } of state.close) {
-            const far = reach * thrift.reach + pose.altitude * rise;
-            mesh.visible = this.within(mesh, i, j, far);
-          }
-          for (const { mesh, counts } of state.woods) {
-            const { center, radius } = mesh.boundingSphere ?? NOWHERE;
-            const [cx, cz] = this.tileCentre(i, j);
-            const far =
-              Math.hypot(center.x + cx - pose.x, center.z + cz - pose.z) -
-              radius;
-            const small = far < 260 * thrift.reach ? 2 : 1;
-            mesh.count = counts[far < 900 * thrift.reach ? small : 0];
-          }
+          paved = Math.min(paved, this.sort(state, i, j));
           if (
             Math.min(d, then) < this.quality.streets * 1.4 &&
             this.streetKeys.has(key)
@@ -1749,21 +1769,26 @@ export class World {
             this.settleStreets(key, i, j, state, wanted);
           this.settlePlots(state, i, j);
         }
-      } else if (then < radius) {
-        pending++;
-        if (
-          !state &&
-          typeof this.blocks.get(`${i >> 2}_${j >> 2}`) === "object"
-        )
-          wanted.push({
-            score: then * 0.8 - 500,
-            run: () => this.requestTile(key, i, j),
-          });
+        continue;
       }
+      // As long as it is missing, the coarse roads have to do there.
+      paved = Math.min(paved, this.reach(i, j, TILE, false, below));
+      if (then >= radius) continue;
+      pending++;
+      near ||= then < 500;
+      if (!state && typeof this.blocks.get(`${i >> 2}_${j >> 2}`) === "object")
+        wanted.push({
+          score: then * 0.8 - 500,
+          run: () => this.requestTile(key, i, j),
+        });
     }
     wanted.sort((a, b) => a.score - b.score);
     for (const w of wanted.slice(0, Math.max(0, 5 - this.busy))) w.run();
     this.progress = ready + pending ? ready / (ready + pending) : 1;
+    // The circle moves on with the camera until the next plan.
+    this.paved = paved - this.speed * 0.5;
+    this.seen ||= this.progress > 0.97;
+    this.haste = near || !this.seen ? 4 : 1;
 
     this.settleLeaves();
     const [i, j] = [
@@ -1793,6 +1818,12 @@ export class World {
     }
   }
   private progress = 0;
+  /** Distance up to which all fine roads are on the graphics card. */
+  private paved = Number.POSITIVE_INFINITY;
+  /** Everything around the camera stood once, so the page shows the city. */
+  private seen = false;
+  /** How much more may be sent per frame while the place itself is missing. */
+  private haste = 4;
   private view = new THREE.Frustum();
   private viewing = new THREE.Matrix4();
   /** Radius per metre of distance below which a part cannot be made out. */
@@ -1844,7 +1875,7 @@ export class World {
             ).then(
               (result) => {
                 if (this.disposed || this.tiles.get(key) !== tile) return;
-                this.addStreet(tile, square, result as StreetResult);
+                this.addStreet(key, tile, square, result as StreetResult);
               },
               () => tile.streets.delete(square),
             );
@@ -1853,27 +1884,37 @@ export class World {
     }
   }
 
-  private addStreet(tile: Tile, square: number, result: StreetResult) {
+  private addStreet(
+    key: string,
+    tile: Tile,
+    square: number,
+    { street, text, letters }: StreetResult,
+  ) {
     const make = (data: MeshData | null, material: THREE.Material) => {
       if (!data) return null;
       const mesh = new THREE.Mesh(toGeometry(data), material);
       mesh.receiveShadow = true;
       mesh.matrixAutoUpdate = false;
-      tile.group.add(mesh);
-      mesh.updateMatrixWorld(true);
       return mesh;
     };
-    this.shifted = true;
-    const mesh = make(result.street, this.materials.street);
+    const mesh = make(street, this.materials.street);
     if (mesh) casts(mesh, "small");
-    let text: THREE.Mesh | null = null;
-    if (result.text && result.letters) {
-      const image = this.texture(result.letters, true);
-      image.colorSpace = THREE.SRGBColorSpace;
-      text = make(result.text, letteringMaterial(image));
-    }
-    tile.streets.set(square, { mesh, text });
-    this.shadowsStale[0] = true;
+    const image = text && letters && this.texture(letters, true);
+    if (image) image.colorSpace = THREE.SRGBColorSpace;
+    const made = { mesh, text: image && make(text, letteringMaterial(image)) };
+    const parts = [mesh, made.text].filter((o) => o !== null);
+    this.town.dock.bring(parts, image).then(() => {
+      // The tile may have been dropped meanwhile.
+      if (this.disposed || this.tiles.get(key) !== tile)
+        return this.dropStreet(made);
+      for (const o of parts) {
+        tile.group.add(o);
+        o.updateMatrixWorld(true);
+      }
+      tile.streets.set(square, made);
+      this.shifted = true;
+      this.shadowsStale[0] = true;
+    });
   }
 
   private dropStreet({ mesh, text }: Street) {
@@ -1903,15 +1944,23 @@ export class World {
     const moved = Math.hypot(pose.x - x, pose.z - z);
     if (moved < slack * 0.6 && tiles === this.changes) return;
     this.leafSpot = { x: pose.x, z: pose.z, tiles: this.changes };
-    const near = new Map<
-      Grove["plant"],
-      [Float32Array, number, number, number][]
-    >();
+    for (const mesh of this.leafy.values()) mesh.count = 0;
+    const gather = (plant: Leafy, p: Float32Array, q: number, at: P2) => {
+      let mesh = this.leafy.get(plant);
+      if (!mesh || mesh.count === mesh.instanceMatrix.count)
+        mesh = this.enlarge(plant, mesh);
+      const rows = mesh.instanceMatrix.array as Float32Array;
+      const k = mesh.count++;
+      upright(rows, k, p, q);
+      rows[k * 16 + 12] += at[0];
+      rows[k * 16 + 14] += at[1];
+    };
+    const { altitude } = pose;
+    const rock = (d: number) =>
+      Math.hypot(d, altitude) < FACETS * thrift.reach ? "boulder" : "stone";
     // Distances are taken through the air: from high up, less ground is near.
     const across = (reach: number) =>
-      pose.altitude > reach
-        ? 0
-        : Math.sqrt(reach ** 2 - pose.altitude ** 2) + slack;
+      altitude > reach ? 0 : Math.sqrt(reach ** 2 - altitude ** 2) + slack;
     const leaves = across(range);
     // Boulders are few triangles each and shape the shore from further away.
     const rocks = across(range * 2 + 60);
@@ -1919,22 +1968,21 @@ export class World {
     for (const [key, tile] of this.tiles) {
       if (typeof tile !== "object") continue;
       const [i, j] = key.split("_").map(Number);
-      if (this.reach(i, j, TILE) > most) continue;
-      const [cx, cz] = this.tileCentre(i, j);
+      if (this.reach(i, j, TILE) > most + tile.beyond * 1.5) continue;
+      const centre = this.tileCentre(i, j);
+      const [cx, cz] = centre;
       for (const { plant, x, z, list, source: p } of tile.groves) {
         const reach = plant === "boulder" ? rocks : leaves;
         const dx = Math.max(Math.abs(pose.x - x) - GROVE / 2, 0);
         const dz = Math.max(Math.abs(pose.z - z) - GROVE / 2, 0);
         if (Math.hypot(dx, dz) > reach) continue;
-        const all = near.get(plant) ?? [];
-        near.set(plant, all);
         const weight = plant === "boulder" ? 0 : this.foliage.weight[plant];
         for (const q of list) {
           const [px, pz] = [p[q] + cx, p[q + 2] + cz];
           const d = Math.hypot(px - pose.x, pz - pose.z);
           if (d >= reach || (weight && isThinned(px, pz))) continue;
-          all.push([p, q, cx, cz]);
-          spent[Math.floor(Math.hypot(d, pose.altitude) / 10)] += weight;
+          gather(plant === "boulder" ? rock(d) : plant, p, q, centre);
+          spent[Math.floor(Math.hypot(d, altitude) / 10)] += weight;
         }
       }
     }
@@ -1943,55 +1991,51 @@ export class World {
     while (k < spent.length && sum + spent[k] <= this.quality.leafage)
       sum += spent[k++];
     leafRange.value = Math.min(this.leafReach, Math.max(k * 10, 30));
-    const loose = pose.altitude < 60 ? this.scree(pose, 95 + slack) : null;
-    if (loose) {
-      const all = near.get("boulder") ?? [];
-      near.set("boulder", all);
+    const loose = altitude < 60 ? this.scree(pose, 95 + slack) : null;
+    if (loose)
       for (let q = 0; q < loose.length; q += 5)
-        all.push([loose, q, pose.x, pose.z]);
-    }
-    const matrix = new THREE.Matrix4();
-    const turn = new THREE.Quaternion();
-    const up = new THREE.Vector3(0, 1, 0);
-    const at = new THREE.Vector3();
-    const size = new THREE.Vector3();
-    for (const plant of LEAFY) {
-      const all = near.get(plant) ?? [];
-      let mesh = this.leafy.get(plant);
-      if (all.length > (mesh?.instanceMatrix.count ?? 0)) {
-        mesh?.removeFromParent();
-        mesh?.dispose();
-        mesh = new THREE.InstancedMesh(
-          plant === "boulder" ? this.boulder : this.foliage.near[plant],
-          plant === "boulder"
-            ? this.materials.boulder
-            : this.foliage.nearMaterial,
-          Math.ceil(all.length * 1.5) + 8,
-        );
-        // It surrounds the camera, so it is always in view.
-        mesh.frustumCulled = false;
-        mesh.receiveShadow = true;
-        if (plant === "boulder") casts(mesh, "small");
-        else if (this.rich) {
-          casts(mesh, "leaves");
-          mesh.customDepthMaterial = this.foliage.leafShadowMaterial;
-        }
-        this.leafy.set(plant, mesh);
-        this.scene.add(mesh);
-      }
-      if (!mesh) continue;
-      all.forEach(([p, q, cx, cz], k) => {
-        turn.setFromAxisAngle(up, p[q + 3]);
-        at.set(p[q] + cx, p[q + 1], p[q + 2] + cz);
-        mesh.setMatrixAt(k, matrix.compose(at, turn, size.setScalar(p[q + 4])));
-      });
-      mesh.count = all.length;
-      mesh.visible = all.length > 0;
-      mesh.instanceMatrix.needsUpdate = true;
+        gather(rock(Math.hypot(loose[q], loose[q + 2])), loose, q, [
+          pose.x,
+          pose.z,
+        ]);
+    for (const mesh of this.leafy.values()) {
+      const { count, instanceMatrix } = mesh;
+      mesh.visible = count > 0;
+      if (!count) continue;
+      instanceMatrix.addUpdateRange(0, count * 16);
+      instanceMatrix.needsUpdate = true;
     }
     this.shadowsStale[2] = true;
     this.shifted = true;
   }
+
+  /** Room for twice as many of a kind around the camera. */
+  private enlarge(plant: Leafy, old?: THREE.InstancedMesh) {
+    const stony = plant === "boulder" || plant === "stone";
+    const mesh = new THREE.InstancedMesh(
+      stony ? this.rocks[plant] : this.foliage.near[plant],
+      stony ? this.materials.boulder : this.foliage.nearMaterial,
+      (old?.instanceMatrix.count ?? 128) * 2,
+    );
+    mesh.count = old?.count ?? 0;
+    // It surrounds the camera, so it is always in view.
+    mesh.frustumCulled = false;
+    mesh.receiveShadow = true;
+    if (stony) casts(mesh, "small");
+    else if (this.rich) {
+      casts(mesh, "leaves");
+      mesh.customDepthMaterial = this.foliage.leafShadowMaterial;
+    }
+    if (old) {
+      mesh.instanceMatrix.array.set(old.instanceMatrix.array);
+      old.removeFromParent();
+      old.dispose();
+    }
+    this.leafy.set(plant, mesh);
+    this.scene.add(mesh);
+    return mesh;
+  }
+
   /**
    * Loose rock on the slopes of the mountains around the viewer: x and z from
    * there, height, turn and size. The same stones lie there every time.
@@ -2028,8 +2072,8 @@ export class World {
     return new Float32Array(out);
   }
 
-  private leafy = new Map<Grove["plant"], THREE.InstancedMesh>();
-  private boulder = boulderGeometry();
+  private leafy = new Map<Leafy, THREE.InstancedMesh>();
+  private rocks = { boulder: boulderGeometry(), stone: stoneGeometry() };
   private leafSpot = { x: -1e9, z: 0, tiles: -1 };
   /** Counts tiles put up and taken down. */
   private changes = 0;
@@ -2075,9 +2119,14 @@ export class World {
         ).then(
           (result) => {
             this.fitting--;
-            // The tile may have been dropped meanwhile.
-            if (this.disposed || !tile.group.parent) return;
-            tile.plots.set(key, this.addPlot(tile, result as Fitout));
+            const plot = this.makePlot(result as FitResult);
+            this.town.dock.bring(plot.children).then(() => {
+              // The tile may have been dropped meanwhile.
+              if (this.disposed || !tile.group.parent)
+                return this.dropPlot(plot);
+              tile.plots.set(key, plot);
+              this.addPlot(tile, plot);
+            });
           },
           () => {
             this.fitting--;
@@ -2088,36 +2137,37 @@ export class World {
   }
   private fitting = 0;
 
-  private addPlot(tile: Tile, { solid, glass, spill }: Fitout) {
+  private makePlot({ solid, glass, spill }: FitResult) {
     const group = new THREE.Group();
-    for (const [data, material] of [
-      [solid, this.materials.building],
-      [glass, this.materials.rail],
-    ] as const) {
-      if (!data) continue;
+    const add = (data: MeshData, material: THREE.Material) => {
       const mesh = new THREE.Mesh(toGeometry(data), material);
-      if (material !== this.materials.rail) casts(mesh, "small");
       mesh.receiveShadow = true;
       mesh.matrixAutoUpdate = false;
       group.add(mesh);
-    }
+      return mesh;
+    };
+    for (const data of solid)
+      casts(add(data, this.materials.building), "small");
+    if (glass) add(glass, this.materials.rail);
     if (spill) {
-      const mesh = new THREE.Mesh(toGeometry(spill), this.materials.spill);
-      mesh.matrixAutoUpdate = false;
+      const mesh = add(spill, this.materials.spill);
+      mesh.receiveShadow = false;
       mesh.userData.lamp = true;
-      mesh.visible = this.night > 0;
-      group.add(mesh);
       const light = new THREE.Mesh(mesh.geometry, this.lampLight.shop);
       light.layers.set(LIT);
       light.matrixAutoUpdate = false;
       group.add(light);
     }
+    return group;
+  }
+
+  private addPlot(tile: Tile, plot: THREE.Group) {
+    this.lightUp(plot);
     this.plots++;
     this.shifted = true;
-    tile.group.add(group);
-    group.updateMatrixWorld(true);
+    tile.group.add(plot);
+    plot.updateMatrixWorld(true);
     this.shadowsStale[0] = true;
-    return group;
   }
 
   private dropPlot(plot: THREE.Group) {
@@ -2145,10 +2195,7 @@ export class World {
       i + j,
     ).then(
       (result) => {
-        if (this.disposed) return;
-        this.addBlock(key, result);
-        for (const [tk, t] of this.tiles)
-          if (typeof t === "object") this.applyPaint(tk, t.paint, t.surface);
+        if (!this.disposed) this.addBlock(key, result);
       },
       () => this.retry(this.blocks, key),
     );
@@ -2262,7 +2309,8 @@ export class World {
     let calm = 0;
     while (calm < 4 && performance.now() < end) {
       await new Promise((done) => setTimeout(done, 200));
-      const quiet = this.progress > 0.995 && !this.busy && !this.arrived.length;
+      const waiting = this.busy + this.arrived.length > 0;
+      const quiet = this.progress > 0.995 && !waiting && !this.town.dock.busy;
       calm = quiet ? calm + 1 : 0;
     }
   }
@@ -2314,9 +2362,7 @@ export class World {
     this.haze.set(s.horizon);
     this.scene.background = this.haze;
     this.renderer.toneMappingExposure = s.exposure;
-    this.scene.traverse((o) => {
-      if (o.userData.lamp) o.visible = s.night > 0;
-    });
+    this.lightUp(this.scene);
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     const room = new THREE.Scene();
     const dome = new THREE.Mesh(this.sky.geometry, this.sky.material);
@@ -2370,6 +2416,14 @@ export class World {
   private laneReach() {
     const most = this.quality.tileRadius * this.reach_ * 0.95;
     return this.controls.pose.altitude < 45 ? Math.min(most, 1500) : most;
+  }
+
+  /** The same on the ground below the camera. */
+  private rim() {
+    const { altitude } = this.controls.pose;
+    return Math.sqrt(
+      Math.max(this.laneReach() ** 2 - (altitude * 0.8) ** 2, 0),
+    );
   }
 
   /** Applies what the governor decided. */
@@ -2461,9 +2515,6 @@ export class World {
     camera.near = THREE.MathUtils.clamp(pose.altitude * 0.04, 0.4, 60);
     camera.far = 140000 + pose.altitude * 4;
     camera.updateProjectionMatrix();
-    this.clear.value = Math.sqrt(
-      Math.max(this.laneReach() ** 2 - (pose.altitude * 0.8) ** 2, 0),
-    );
     shared.uTime.value = this.timer;
     blow(this.timer, this.night === 1 ? 1 : 0, y);
     this.town.openings.look(camera.position);
@@ -2475,6 +2526,7 @@ export class World {
       this.plan();
       this.signs.choose(pose.x, pose.z, pose.altitude);
     }
+    this.clear.value = Math.min(this.rim(), Math.max(this.paved, 0));
     this.signs.paint();
     const begun = performance.now();
     this.sinceShift += dt;
@@ -2766,7 +2818,7 @@ export class World {
     for (const g of Object.values(this.props)) g.dispose();
     for (const g of this.lamps) g.dispose();
     this.pool.dispose();
-    this.boulder.dispose();
+    for (const g of Object.values(this.rocks)) g.dispose();
     grids.clear();
     this.environment?.dispose();
     this.water.dispose();
@@ -2815,10 +2867,11 @@ function toGeometry(data: MeshData) {
     );
   g.setIndex(new THREE.BufferAttribute(data.index, 1));
   if (data.extra.aRoad) {
-    // Roads are lit as level ground.
-    const normal = new Int8Array(data.position.length);
-    for (let i = 1; i < normal.length; i += 3) normal[i] = 127;
-    g.setAttribute("normal", new THREE.BufferAttribute(normal, 3, true));
+    // Roads are lit as level ground. Four bytes for each corner, although three
+    // would do: some cards can only read steps of four.
+    const normal = new Int8Array((data.position.length / 3) * 4);
+    for (let i = 1; i < normal.length; i += 4) normal[i] = 127;
+    g.setAttribute("normal", new THREE.BufferAttribute(normal, 4, true));
   }
   // Measured by the worker, as it takes longer than all the rest.
   if (data.ball) {
@@ -2835,6 +2888,80 @@ const nothing = new Float32Array(0);
 /** Its length is kept in `count`. */
 function letGo(this: THREE.BufferAttribute) {
   this.array = nothing;
+}
+
+/** Puts up many copies of a shape; `place` writes the matrix of each. */
+type Crowd = (
+  geometry: THREE.BufferGeometry,
+  material: THREE.Material,
+  count: number,
+  place: (rows: Float32Array, k: number) => void,
+) => THREE.InstancedMesh | null;
+
+/**
+ * Writes the matrix of something that stands upright, x, y, z, turn and size from
+ * `p[q]` on, over that of another such thing. A tile brings thousands of them, for
+ * which three.js takes much longer.
+ */
+function upright(
+  rows: Float32Array,
+  k: number,
+  p: ArrayLike<number>,
+  q: number,
+  wide = p[q + 4],
+  high = wide,
+  deep = wide,
+) {
+  const [s, c] = [Math.sin(p[q + 3]), Math.cos(p[q + 3])];
+  const at = k * 16;
+  rows[at] = c * wide;
+  rows[at + 2] = -s * wide;
+  rows[at + 5] = high;
+  rows[at + 8] = s * deep;
+  rows[at + 10] = c * deep;
+  rows[at + 12] = p[q];
+  rows[at + 13] = p[q + 1];
+  rows[at + 14] = p[q + 2];
+}
+
+/** A ball around all copies of a shape. */
+function ballOf(rows: Float32Array, geometry: THREE.BufferGeometry) {
+  if (!geometry.boundingSphere) geometry.computeBoundingSphere();
+  const { center, radius } = geometry.boundingSphere ?? new THREE.Sphere();
+  const spots = new Float32Array((rows.length / 16) * 3);
+  let most = 0;
+  for (let at = 0, to = 0; at < rows.length; at += 16) {
+    for (let k = at; k < at + 12; k += 4)
+      most = Math.max(most, rows[k] ** 2 + rows[k + 1] ** 2 + rows[k + 2] ** 2);
+    spots[to++] = rows[at + 12];
+    spots[to++] = rows[at + 13];
+    spots[to++] = rows[at + 14];
+  }
+  const [x, y, z, reach] = ballAround(spots);
+  return new THREE.Sphere(
+    new THREE.Vector3(x, y, z),
+    reach + (center.length() + radius) * Math.sqrt(most),
+  );
+}
+
+/** Sorts things of a tile (x, y, z, turn, size) into squares of `size` metres. */
+function squares(p: Float32Array, size: number) {
+  const found = new Map<number, { x: number; z: number; list: number[] }>();
+  for (let q = 0; q < p.length; q += 5) {
+    const u = Math.floor((p[q] + TILE / 2) / size);
+    const v = Math.floor((p[q + 2] + TILE / 2) / size);
+    // The longest breakwaters reach far beyond their tile.
+    const key = (u + 128) * 256 + v + 128;
+    const known = found.get(key);
+    if (known) known.list.push(q);
+    else
+      found.set(key, {
+        x: (u + 0.5) * size - TILE / 2,
+        z: (v + 0.5) * size - TILE / 2,
+        list: [q],
+      });
+  }
+  return found.values();
 }
 
 /** Every ground tile has the same triangles, so they share index buffers. */
@@ -2885,6 +3012,8 @@ function groundGeometry(mesh: ReliefMesh, step: number) {
   coarse.setIndex(gridIndex(n, 4));
   fine.computeBoundingSphere();
   coarse.boundingSphere = fine.boundingSphere;
+  for (const a of Object.values(fine.attributes))
+    if (a instanceof THREE.BufferAttribute) a.onUpload(letGo);
   return { fine, coarse };
 }
 

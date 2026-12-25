@@ -2,6 +2,7 @@
 // mullions and their depth are ray-traced against the wall plane in the shader,
 // so detail costs no geometry or textures and never shimmers in the distance.
 import * as THREE from "three";
+import { hallFace, homeOpenings, homeParts, homeWalls } from "./homes/paint";
 import { gridOf, lookOf, TRIMS, zoneGlsl } from "./layout";
 import { patch } from "./shaders";
 
@@ -39,9 +40,10 @@ vec3 cityMirror(vec3 R, vec3 P) {
 const lin = (c: number[]) =>
   c.map((v) => ((v / 255) ** 2.2).toFixed(4)).join(", ");
 
-const parts = /* glsl */ `
+/** `far` leaves out what the boxes of the skyline never have, here and below. */
+const parts = (far = false) => /* glsl */ `
 const vec3 TRIM[16] = vec3[16](${TRIMS.map((c) => `vec3(${lin(c)})`).join(", ")});
-${zoneGlsl}
+${zoneGlsl}${far ? "" : homeParts}
 // Ray-traced opening in cell space: x coverage, y visible side wall, z sunlight
 // on the back. "wide" openings run on from bay to bay without side walls.
 vec3 hole(vec2 p, vec2 size, vec2 lo, vec2 hi, float depth, float wide, vec3 Vt, vec3 Lt, vec2 fw, float near, out vec2 q) {
@@ -89,6 +91,12 @@ float arch(vec2 q, float cx, float w, float spring, float point, float aa) {
   float rise = mix(sqrt(max(1. - x * x, 0.)), 1.25 * sqrt(max(1. - x, 0.)), point) * w;
   return smoothstep(aa, -aa, abs(q.x - cx) - w) * smoothstep(aa, -aa, q.y - spring - rise);
 }
+// The low core of a breakwater. Nearby it lies in the gaps between boulders, further
+// away it has to look like them: a grain of pale stones and their shadows.
+vec3 rubble(vec2 p) {
+  float stones = noise4(p * .8).r, patch_ = noise4(p * .09 + 5.).g;
+  return mix(vec3(.6, .53, .43), vec3(.43, .4, .36), patch_) * (.2 + 1.2 * stones);
+}
 void glassOf(float g, out vec3 body, out vec3 coat, out float f0) {
   body = vec3(.03, .034, .035); coat = vec3(1.); f0 = .1;
   if (g == 2.) { body = vec3(.014, .035, .06); coat = vec3(.62, .82, 1.); f0 = .24; }
@@ -101,7 +109,7 @@ void glassOf(float g, out vec3 body, out vec3 coat, out float f0) {
 }
 `;
 
-const facadeFragment = /* glsl */ `
+const facadeFragment = (far = false) => /* glsl */ `
 float style = floor(vColorB.a * 255. + .5);
 bool isRoof = style > 127.;
 if (isRoof) style -= 128.;
@@ -123,7 +131,10 @@ vec4 g4 = noise4(pw * 7.);
 gRough = .9;
 // Set by glass; the reflection itself is added once at the end.
 float gm = 0., f0 = .1; vec3 coat = vec3(1.), Ng = N, glint = vec3(0.);
-if (style > 39.) {
+${
+  far
+    ? ""
+    : /* glsl */ `if (style > 39.) {
   // Concrete, walls and piers.
   base *= .76 + .3 * g3.r + .14 * g4.g;
   if (style == 45.) {
@@ -135,12 +146,15 @@ if (style > 39.) {
     glint = (1. - max(rib, skin)) * (.1 + .9 * pow(1. - min(abs(dot(V, N)), 1.), 5.)) * skyColor(reflect(V, N) * vec3(1., sign(N.y), 1.));
     glint += (1. - max(rib, skin)) * vec3(1., .74, .46) * uNight * .5;
     gRough = .5;
-  } else if (style == 46.) {
-    // Clay tiles: rounded rows with a shadow under every course.
-    vec2 p = vWall.xy;
-    base = paintTone * (.72 + .36 * g3.r + .3 * (hash12(floor(p / vec2(.24, .34))) - .5) * smoothstep(.3, .05, fw.x));
-    base *= .7 + .3 * stripe(p.y / .34, .82, fw.y / .34);
-    base *= mix(.86, .62 + .38 * sin(fract(p.x / .24) * 3.1416), smoothstep(.2, .03, fw.x));
+  } else if (style == 46. || style == 52. || style == 53.) {
+    base = roofTiles(style, paintTone, vWall.xy, fw, seed, N, g1, g3);
+  } else if (style > 53.5) {
+    vec4 c = homeStuff(style, paintTone, vWall.xy, vWall.z, fw, seed, N, g3, g4);
+    if (c.a < .5) discard;
+    base = c.rgb;
+    if (style == 58.) glint = base * uDay * .3 * step(N.y, -.1);
+    if (style > 58.5 && style < 60.5) { gRough = .5; gMetal = .25; }
+    if (style == 63.) glint = vec3(1., .72, .4) * uNight * 5.;
   } else if (style == 47.) {
     base = paintTone * (.86 + .16 * g3.r); gRough = .38; gMetal = .45;
   } else if (style == 48.) {
@@ -189,7 +203,8 @@ if (style > 39.) {
   }
   // Undersides of slabs only see the shaded ground.
   if (N.y < -.7 && style != 51.) base *= .62;
-} else if (isRoof) {
+} else `
+}if (isRoof) {
   vec2 p = vWall.xy;
   float kind = hash12(vec2(seed, 21.));
   // Dubai roofs: white membrane, grey pavers, gravel or old bitumen, laid in
@@ -227,6 +242,7 @@ if (style > 39.) {
   }
   if (style == 6.) { gRough = .65; base = paintTone * (.8 + .25 * g1.r); }
   if (style == 2. || style == 13. || style == 14.) base *= .72;
+  if (style == 8.) base = rubble(vWorldP.xz);
   if (style == 12.) { base = vec3(.62, .43, .13); gMetal = .7; gRough = .35; }
   if (style == 15.) { // retail deck: plant yards, walkways, white membrane
     float zone = hash12(floor(p / vec2(38., 26.)) + seed);
@@ -250,7 +266,10 @@ if (style > 39.) {
   vec4 fit = floor(vFit * 65535. + .5);
   float L = fit.x * .02, B = max(fit.y * .001, .1), S = max(fit.z * .001, .5);
   float type = floor(fit.w / 8192.), odd = floor(mod(fit.w, 8192.) / 4096.), G = mod(fit.w, 4096.) * .01;
-  float n = floor(L / B + .01), P = .5 * (L - n * B);
+  bool home = look == 28.;
+  if (home || look == 29.) type = odd = G = 0.;
+  if (look == 29.) S = 100.;
+  float n = home ? floor((L - .7) / B + .1) : floor(L / B + .01), P = .5 * (L - n * B);
   float u = vWall.x, v = vWall.y;
   vec2 p = vec2(u - P, v - G), size = vec2(B, S);
   float c = clamp(floor(p.x / B), 0., max(n - 1., 0.)), s = floor(p.y / S);
@@ -285,14 +304,18 @@ if (style > 39.) {
   float roomy = 1., keep = 1., slab = 0.;
   vec3 wall = base, frameC = mix(vec3(.05), vec3(.5), step(.6, r.w));
   if (scheme == 3.) frameC = vec3(.14, .09, .06);
-  float joint = stripe(v / S, .012, fw.y / S);
+  float joint = home ? 0. : stripe(v / S, .012, fw.y / S);
+  // Windows repeat in cells of this size.
+  vec2 pp = p, ss = size;
   if (look < 17.5 && n > .5) {
     zone = patch_ ? step(2., look) : zoneOf(look, c, n, odd);
     // Accent colour, laid on the way architects do: bands, panels, window heads.
     bool light = dot(trim_, vec3(.33)) > dot(base, vec3(.33));
     if (look == 1. || look == 16.) {
-      if (scheme < 2.) wall = mix(wall, trim_, stripe((p.x - lo.x + .16) / B, (w0 + .32) / B, fw.x / B) * step(q0.y, hi.y + .16) * step(lo.y - .16, q0.y) * step(G + s * S + hi.y + .2, H));
-      else if (scheme < 4.) wall = mix(wall, trim_, stripe((p.x - lo.x) / B, w0 / B, fw.x / B) * .9);
+      // No frame where a bay has no window.
+      float has = step(.1, he);
+      if (scheme < 2.) wall = mix(wall, trim_, has * stripe((p.x - lo.x + .16) / B, (w0 + .32) / B, fw.x / B) * step(q0.y, hi.y + .16) * step(lo.y - .16, q0.y) * step(G + s * S + hi.y + .2, H));
+      else if (scheme < 4.) wall = mix(wall, trim_, has * stripe((p.x - lo.x) / B, w0 / B, fw.x / B) * .9);
       else if (H > 30.) {
         // Tall blocks: darker panels tie the windows into upright strips.
         wall = mix(wall, mix(wall, trim_, .25) * .72, stripe((p.x - lo.x) / B, w0 / B, fw.x / B) * step(S * 2., H - v));
@@ -357,6 +380,8 @@ if (style > 39.) {
       if (zone < .5) { wall = mix(base, trim_, stripe((p.x - lo.x + .14) / B, (w0 + .28) / B, fw.x / B) * step(q0.y, hi.y + .14) * step(lo.y - .14, q0.y) * step(4.5, n)); arched = hash12(vec2(strip_, seed + 9.)) > .55 ? 2. : 0.; frameC = vec3(.62); }
       wall = mix(wall, trim_, max(smoothstep(.16 + fw.y, .16, abs(v - H + .4)), smoothstep(.09 + fw.y, .09, abs(v - G - S))));
     }
+  } else if (home) {
+${far ? "" : homeWalls}
   } else if (look == 19.) {
     lo = vec2(.5 * B - .65, 1.2); hi = vec2(.5 * B + .65, min(4.8, H - 1.)); depth = .45; arched = 1.; frameC = vec3(.12, .08, .05);
     wall = mix(wall, vec3(.75, .7, .6), smoothstep(.25, .2, abs(v - H + .6)));
@@ -427,18 +452,19 @@ if (style > 39.) {
     float on = step(mix(.95, .42, busy), hash12(floor(cell * vec2(.34, 1.)) + seed * 3.7));
     vec3 lamp = mix(vec3(1., .7, .42), vec3(.82, .9, 1.), step(.55, hd));
     glint += early(lamp) * gm * (1. - sp) * mix((.02 + .22 * busy) * EARLY, awake(on, hash12(cell * 2.3 + 5.)), near * .7 + .3) * uNight * (.3 + 1.5 * hc) * mix(1., .5 + in_.r, near);
-  } else if (look < 21.) {
+  } else if (look < 21. || home) {
     // --- windows and balconies ---------------------------------------------------
     vec2 q;
-    vec3 h = hole(p, size, lo, hi, depth, wide, Vt, Lt, fw, near, q);
+    vec3 h = hole(pp, ss, lo, hi, depth, wide, Vt, Lt, fw, near, q);
+    vec2 cc = pp - floor(pp / ss) * ss;
     // Leave a few bays blank, as bathrooms and stairs do.
     if (look == 1. || look == 16. || look == 10.) keep = step(.1, he) * step(q0.y, S);
-    if (style == 0.) keep *= step(.22, hash12(cell + 7.7));
+    if (style == 0. && !home) keep *= step(.22, hash12(cell + 7.7));
     if (patch_) keep = step(4.5, n);
-    float open = h.x * body * keep * step(G + s * S + min(hi.y, 1.6), H);
+    float open = h.x * body * keep * step(G + s * S + (home ? hi.y + .25 : min(hi.y, 1.6)), H);
     if (arched > 0. && near > 0.) {
-      float a = arch(q, .5 * B, .5 * (hi.x - lo.x), hi.y - .5 * (hi.x - lo.x), 2. - arched, max(px, .01));
-      open *= mix(1., arch(q0, .5 * B, .5 * (hi.x - lo.x), hi.y - .5 * (hi.x - lo.x), 2. - arched, max(px, .01)), near);
+      float a = arch(q, .5 * ss.x, .5 * (hi.x - lo.x), hi.y - .5 * (hi.x - lo.x), 2. - arched, max(px, .01));
+      open *= mix(1., arch(cc, .5 * ss.x, .5 * (hi.x - lo.x), hi.y - .5 * (hi.x - lo.x), 2. - arched, max(px, .01)), near);
       h.y = max(h.y, (1. - a) * near);
     }
     vec2 e = min(q - lo, hi - q); if (wide > .5) e.x = 9.;
@@ -471,7 +497,7 @@ if (style > 39.) {
       float lattice = max(stripe((q0.x + q0.y) / .16, .4, da), stripe((q0.x - q0.y) / .16 + 60., .4, da));
       face = mix(face, frameC * 1.5, open * lattice); gm *= 1. - lattice;
     }
-    if (wide < .5 && depth < .5 && zone == 0. && look != 11.) {
+    if (wide < .5 && depth < .5 && zone == 0. && look != 11. && !home) {
       // Sills catch dust and throw a thin shadow.
       float sill = stripe((p.y - lo.y + .1) / S, .1 / S, fw.y / S) * stripe((p.x - lo.x + .1) / B, (hi.x - lo.x + .2) / B, fw.x / B);
       face = mix(face, wall * 1.15, sill * body * keep * .6);
@@ -505,7 +531,7 @@ if (style > 39.) {
     if (uNight > .5 && home * near > .3 && hd > .95) screen = vec3(.45, .66, 1.1) * (.75 + .35 * noise4(vec2(uTime * .3, he * 200.)).r);
     glint += screen * early(lamp) * glow * mix((1. - home) * .3 * EARLY, look == 13. ? on : awake(on, hash12(cell * 2.3 + 5.)), near * .6 + .4) * uNight * (look == 13. ? .8 : .4 + 1.5 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
     if (look == 18.) glint += gm * vec3(1., .74, .46) * uNight * .4;
-  } else if (look == 26.) face *= .5 + .9 * g3.r;
+  } else if (look == 26.) face = rubble(vec2(vWorldP.x + vWorldP.z, vWorldP.y * 2.));
   else if (look == 25.) { gRough = .42; gMetal = .35; face *= .8 + .3 * stripe(v / 2.4, .94, fw.y / 2.4); }
   else if (look == 24.) {
     float da = (fw.x + fw.y) / 2.6;
@@ -551,7 +577,10 @@ if (style > 39.) {
   }
 
   // --- pavement level -----------------------------------------------------------------
-  if (type > .5 && v < G) {
+  ${
+    far
+      ? ""
+      : /* glsl */ `if (type > .5 && v < G) {
     glint = vec3(0.); gm = 0.; gRough = .85; gMetal = 0.; Ng = N;
     float count = max(floor(L / 5.6 + .5), 1.), M = L / count;
     float m = clamp(floor(u / M), 0., count - 1.), x = u - m * M;
@@ -630,7 +659,8 @@ if (style > 39.) {
     // A string course closes the base.
     float ledge = smoothstep(G - .22 - fw.y, G - .22 + fw.y, v);
     face = mix(face, mix(base, trim_, .3) * dust, ledge); gm *= 1. - ledge; glint *= 1. - ledge;
-  } else if (look == 14. && v < 5.2 && n > .5) {
+  } else `
+  }if (look == 14. && v < 5.2 && n > .5) {
     // Roller doors and loading bays of warehouses, one in two or three bays.
     float door = step(.52, he), hh = min(4.6, H * .7), x = p.x - c * B - .5 * B;
     float o = door * step(abs(x), 2.1) * step(v, hh);
@@ -641,6 +671,15 @@ if (style > 39.) {
     float man = (1. - door) * step(abs(x - 1.), .5) * step(v, 2.15);
     face = mix(face, vec3(.16, .2, .24), man);
   }
+${
+  far
+    ? ""
+    : `if (home) {
+${homeOpenings}
+  } else if (look == 29.) {
+${hallFace}
+  }`
+}
   if (uNight > 0.) {
     // Street lamps reach the lowest floors; the rest of a tower stays dark.
     glint += face * vec3(1., .6, .27) * uNight * uNight * (.22 * gFar * exp(-v * .13) + .008) * (1. - gm);
@@ -654,7 +693,7 @@ if (style > 39.) {
   }
   // Streaks below ledges, splash marks at the base, sky light fading in canyons.
   face *= 1. - .25 * smoothstep(1.6, 0., v) * (.3 + .7 * g2.b);
-  face *= mix(.86, 1., smoothstep(0., 20., v));
+  if (!home) face *= mix(.86, 1., smoothstep(0., 20., v));
   if (look != 3. && look != 5.) face *= 1. - .16 * smoothstep(.55, .95, g2.r) * smoothstep(H - 9., H, v);
   base = face;
 }
@@ -663,13 +702,18 @@ if (gm > .01) {
   vec3 seen = cityMirror(reflect(V, Ng), vWorldP);
   glint += gm * fr * coat * mix(vec3(dot(seen, vec3(.3, .5, .2))), seen, .7);
 }
+// Pale walls, sand and paving light each other from all sides: near the ground
+// shade is never as dark as the open sky alone would make it.
+float among = isRoof ? 0. : style > 39.5 ? 1. : smoothstep(60., 20., H);
+glint += base * vec3(.105, .125, .155) * uDay * among * (1. - gm) * (1. - .55 * max(dot(N, uSun), 0.));
 gGlow += glint;
 diffuseColor.rgb = base;
 `;
 
 const varyings = `
 varying vec4 vWall; varying vec4 vColorB; varying vec4 vLook; varying vec4 vFit; varying vec3 vWorldP; varying vec3 vNormalW;`;
-const fragmentHead = `uniform float uFitRange;${varyings}${mirror}${parts}`;
+const fragmentHead = (far = false) =>
+  `uniform float uFitRange;${varyings}${mirror}${parts(far)}`;
 
 /** Trowelled plaster and concrete: uneven from afar, sandy from close by. */
 const plaster = /* glsl */ `
@@ -692,15 +736,15 @@ export function buildingMaterial(side: THREE.Side = THREE.FrontSide) {
       vertexMain: `vWall = aWall; vColorB = aColor; vLook = aLook; vFit = aFit;
 vNormalW = mat3(modelMatrix) * objectNormal;
 vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
-      fragmentHead,
+      fragmentHead: fragmentHead(),
       uniforms: { uFitRange: fitRange },
-      color: facadeFragment,
+      color: facadeFragment(),
       normal: plaster,
     },
   );
 }
 
-const far = Array.from({ length: 16 }, (_, style) => {
+const families = Array.from({ length: 16 }, (_, style) => {
   const look = lookOf(0, style);
   const { bay, storey } = gridOf(look, style, 128);
   return `vec3(${[look, bay, storey].map((v) => v.toFixed(2)).join(", ")})`;
@@ -750,7 +794,7 @@ attribute vec4 aBox;   // x, z, half width, half depth
 attribute vec4 aLift;  // base, top, angle, ground
 attribute vec4 aColor;
 uniform float uWhole;
-const vec3 FAR[16] = vec3[16](${far.join(", ")});${varyings}`,
+const vec3 FAR[16] = vec3[16](${families.join(", ")});${varyings}`,
       vertexNormal: `
 float ca = cos(aLift.z), sa = sin(aLift.z);
 objectNormal = vec3(normal.x * ca - normal.z * sa, normal.y, normal.x * sa + normal.z * ca);`,
@@ -774,9 +818,9 @@ if (normal.y > .5) vColorB.a += 128. / 255.;
 if (aLift.y < 0. && uWhole < .5) transformed *= 0.;
 vNormalW = objectNormal;
 vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
-      fragmentHead,
+      fragmentHead: fragmentHead(true),
       uniforms: { uFitRange: fitRange },
-      color: facadeFragment,
+      color: facadeFragment(true),
     },
   );
 }

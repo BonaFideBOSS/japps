@@ -7,11 +7,14 @@ import collections
 import gc
 import pickle
 import time
+import types
 
 import numpy as np
 import shapely
 
 import decks
+import forks
+import roadsides
 from common import *
 
 T0 = time.time()
@@ -28,6 +31,10 @@ reach_of = R["span"]  # the part of its source road that each road covers
 # Every roundabout is one way round, also where the map does not say so.
 _round = R["ring"] & (R["pair"][:, 1] > 0)
 R["pair"][_round] = np.column_stack([R["pair"][_round].sum(1), np.zeros(_round.sum(), int)])
+# Walls of the ramps are pale at the big interchanges of Sheikh Zayed Road, in aerial pictures; 8 marks them, see rise.py.
+for lat, lon, r in ((25.1804, 55.2498, 420), (25.1475, 55.2235, 420), (25.2048, 55.2709, 450)):
+    x, y = PROJ(lon, lat)
+    pts[(np.hypot(pts[:, 0] - x, pts[:, 1] - y) < r) & (pts[:, 2] > 0.02) & (pts[:, 3].astype(int) & 8 == 0), 3] += 8
 N = len(kind)
 XY = [pts[start[i]:start[i + 1], :2] for i in range(N)]
 S = [np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))] for c in XY]
@@ -40,6 +47,9 @@ joints = table["connectors"].to_pylist()
 del table
 link = (flag & 2) > 0
 oneway = (flag & 1) > 0
+sides = R["side"] if "side" in R else roadsides.assign(R["names"][R["name"]], kind, link, LN, through)[0]
+# Main roads after pictures: dashes of 3 m with gaps of 9 m, shoulders instead of kerbs.
+highway = (kind <= 1) | (kind <= 3) & np.array([q is not None and q.open for q in roadsides.LOOKS])[sides]
 for i in np.flatnonzero(kind <= 8):
     if {s["value"] for s in surface[row[i]] or []} & {"unpaved", "gravel", "dirt"}:
         flag[i] |= 4
@@ -230,7 +240,7 @@ for c, v in nodes.items():
         if over:
             todo.append((c, x, i, s, d, 0.0))
             against.append(sorted(over))
-trim = {}
+trim, plain = {}, collections.defaultdict(list)  # per arm: how far, and the stretches without paint
 for _ in range(4):
     if not todo:
         break
@@ -262,7 +272,7 @@ for _ in range(4):
                     more.append((c, x, q, 0.0 if o[1] == 0 else LEN[q], 1 if o[1] == 0 else -1, base + t))
                     more_against.append([w for w in rivals[k] if w != q])
             if t:
-                blank[i].append(tuple(sorted((s, s + d * t))))
+                plain[c, x].append((i, *sorted((s, s + d * t))))
             trim[c, x] = max(trim.get((c, x), 0), base + t)
     keep = [k for k, o in enumerate(more_against) if o]
     todo, against = [more[k] for k in keep], [more_against[k] for k in keep]
@@ -271,6 +281,34 @@ log("junction trims", len(trim))
 # --- give-way lines, gaps in edge lines, kerb radii --------------------------------------
 gaps = collections.defaultdict(list)
 corner = {}
+# Roads that part or join at a sharp angle, see forks.py.
+view = types.SimpleNamespace(LEN=LEN, S=S, P=[pts[start[i]:start[i + 1], :3] for i in range(N)], width=width, layout=R["layout"], lanes=lanes, through=through, D=D, oneway=oneway)
+gores, forked = [], set()
+for c, v in nodes.items():
+    main = pair[c][0] if pair[c] else ()
+    for y, (j, t, e) in enumerate(v):
+        x = next((x for x in main if v[x][2] == e and np.cos(ang[c][x] - ang[c][y]) > 0.8), None)
+        if y in main or x is None or c in box or not (oneway[j] and oneway[v[x][0]]) or ring[j] or ring[v[x][0]] or min(kind[j], kind[v[x][0]]) > 3 or kind[j] > 5:
+            continue
+        a, b = forks.Chain(view, *v[x]), forks.Chain(view, j, t, e)
+        ends = [abs(s_ - s0) + t0 for w in (a, b) if w.ok for i_, s0, d_, t0, t1 in w.parts for s_, c_ in on[i_] if c_ in box and 0 < (s_ - s0) * d_ < t1 - t0 + 0.5]
+        q = forks.fork(a, b, min(ends, default=1e9) - 16, bool(highway[v[x][0]]))
+        if q is None:
+            continue
+        forked.add((c, y))
+        # Only roads already split by another ramp have a stretch of their own edge to give up.
+        for i, lo, hi, d in a.ranges(*q["gap"]):
+            gaps[i].append((lo, hi, 1 if (q["side"] > 0) == (d > 0) else 2))
+        # A ramp has no inner line while it still lies on the main road.
+        for i, lo, hi, d in b.ranges(0, q["gap"][1]):
+            gaps[i].append((lo, hi, 2 if (q["side"] > 0) == (d > 0) else 1))
+        gores.append({k: q[k] for k in ("rim", "wedge", "fill", "nose", "wall", "inner")} | dict(road=int(v[x][0]), start=(int(v[x][0]), float(v[x][1])), gap=q["gap"], side=q["side"], branch=int(j), way=e))
+# Ramps keep their paint from the first metre and lie below the road that goes on, see `layers`.
+under = collections.defaultdict(list)
+for arm, v in plain.items():
+    for i, lo, hi in v:
+        (under if arm in forked else blank)[i].append((lo, hi))
+log("forks", len(gores), "with a gore", sum(g["wedge"] is not None for g in gores))
 for c, v in nodes.items():
     main = pair[c][0] if pair[c] else ()
     k2 = sorted(rank[i] for i, *_ in v)[2]
@@ -292,11 +330,11 @@ for c, v in nodes.items():
                 continue
             _, u = at(i, s)
             for y, (j, t, e) in enumerate(v):
-                if y in main:
+                if y in main or (c, y) in forked:
                     continue
-                side = 1 if np.cos(ang[c][y]) * u[1] - np.sin(ang[c][y]) * u[0] > 0 else 2  # 1 = right-hand side
+                side_ = 1 if np.cos(ang[c][y]) * u[1] - np.sin(ang[c][y]) * u[0] > 0 else 2  # 1 = right-hand side
                 r = width[j].mean() / 2 / max(abs(np.sin(ang[c][y] - ang[c][x])), 0.25) + corner[c] * 0.6
-                gaps[i].append((min(s, s + d * r), max(s, s + d * r), side))
+                gaps[i].append((min(s, s + d * r), max(s, s + d * r), side_))
 
 # --- distance along connected roads, so that dashes and lamps keep their rhythm -----------
 run = np.full(N, np.nan)
@@ -316,12 +354,13 @@ for i in np.flatnonzero(kind <= 8):
 run = np.nan_to_num(run)
 
 # --- cut the roads into painted pieces ----------------------------------------------------------
-PP, PM = [], []
+PP, PM, lower = [], [], []
 
 
 def part(i, a, b):
     s, c = S[i], pts[start[i]:start[i + 1]]
-    k = (s > a + 1e-6) & (s < b - 1e-6)
+    # Rounded to a centimetre, a point right beside a cut would turn it askew and leave a hole in a wide road.
+    k = (s > a + 0.3) & (s < b - 0.3)
     tips = []
     for v, o in ((a, 1), (b, 0)):
         n = int(np.clip(np.searchsorted(s, v + (1e-6 if o else -1e-6)), 1, len(s) - 1))
@@ -345,6 +384,32 @@ for i in rail:
         if j != i and abs(u @ v) > 0.96 and np.hypot(*(q - p)) > 2.5 and (np.abs(XY[j][0] - q).sum() > 0.1 and np.abs(XY[j][-1] - q).sum() > 0.1):
             beside[int(i)] = (1 if u[0] * (q - p)[1] - u[1] * (q - p)[0] > 0 else 2, np.hypot(*(q - p)) / 2)
 
+
+
+def across(i, s):
+    """How far the asphalt under a crossing reaches to the right and left of road i where other streets lie against it."""
+    p, u = at(i, s)
+    r, half = np.array([u[1], -u[0]]), wide(i, s) / 2
+    reach_ = [half, half]
+    beside_ = []
+    for j in di[dtree.query(shapely.points(p), predicate="dwithin", distance=half + 14)]:
+        if j == i or not flat[j]:
+            continue
+        t = float(shapely.line_locate_point(LN[j], shapely.points(p)))
+        q, v = at(j, t)
+        if abs(u @ v) < 0.75 or abs((q - p) @ u) > 2.5 or any(abs(z[0] - t) < 5 for z in zebra.get(j, ())):
+            continue
+        beside_.append(((q - p) @ r, wide(j, t) / 2 / abs(u @ v)))
+    for _ in range(3):  # one street may lie against the next
+        for o, w in beside_:
+            if o > 0 and o - w < reach_[0] + 0.5:
+                reach_[0] = max(reach_[0], min(o + w, 16))
+            if o < 0 and -o - w < reach_[1] + 0.5:
+                reach_[1] = max(reach_[1], min(w - o, 16))
+    return (reach_[0], reach_[1], half) if max(reach_) > half + 0.3 else None
+
+
+wider = 0
 for i in range(N):
     if LEN[i] < 0.05 or (kind[i] in (10, 11, 12) and flat[i]):
         continue  # level paths are fitted between the streets by the next stage
@@ -352,6 +417,7 @@ for i in range(N):
         PP.append(pts[start[i]:start[i + 1]])
         side, half = beside.get(i, (0, 0))
         PM.append((i, kind[i], flag[i], *width[i], half, 0, side, *R["layout"][i].ravel()))
+        lower.append(False)
         continue
     clean = lambda v: float(np.clip(v, 0, LEN[i]))
     bl = [(clean(a), clean(b)) for a, b in blank.get(i, ())]
@@ -369,7 +435,7 @@ for i in range(N):
     look = []
     for a, b in zip(keep[:-1], keep[1:]):
         m = (a + b) / 2
-        f, x = int(flag[i]) & 0x87 | bool(R["ring"][i]), 0  # lanes of a roundabout are parted in white
+        f, x = int(flag[i]) & 0x87 | bool(R["ring"][i]), 8 * bool(highway[i])  # lanes of a roundabout are parted in white
         if any(p <= m <= q for p, q in ze):
             f |= 8
         elif any(p <= m <= q for p, q in bl):
@@ -389,20 +455,72 @@ for i in range(N):
         else:
             joined.append(l)
     for a, b, f, x in joined:
+        lower.append(any(p <= (a + b) / 2 <= q for p, q in under.get(i, ())))
+        more = across(i, (a + b) / 2) if f & 8 and flat[i] else None
+        if more:  # stripes from kerb to kerb, also over the street that lies against this one
+            c, (r, l, half) = part(i, a, b), more
+            _, u = at(i, (a + b) / 2)
+            c[:, :2] += np.array([u[1], -u[0]]) * (r - l) / 2
+            g = [grid_at(i, v) for v in (a, b)]
+            PP.append(c)
+            PM.append((i, kind[i], f, r + l, r + l, (run[i] + a) % 36, lanes[i], x, g[0][0] + r - half, g[0][1], g[1][0] + r - half, g[1][1]))
+            wider += 1
+            continue
         PP.append(part(i, a, b))
-        PM.append((i, kind[i], f, wide(i, a), wide(i, b), (run[i] + a) % 9, lanes[i], x, *grid_at(i, a), *grid_at(i, b)))
-log("pieces", len(PP), "of", N)
+        PM.append((i, kind[i], f, wide(i, a), wide(i, b), (run[i] + a) % 36, lanes[i], x, *grid_at(i, a), *grid_at(i, b)))
+log("pieces", len(PP), "of", N, "crossings over several streets", wider)
 M = np.array(PM)
+
+
+def layers():
+    """How many other roads lie on top of each piece, at most 3. Where two are painted on the same ground, or on one
+    deck, the main road covers its ramps and the way that goes on the one that turns off; with equal heights a
+    graphics card would mix the paint of both."""
+    k, f, bare = M[:, 1], M[:, 2].astype(int), M[:, 7].astype(int) & 1 > 0
+    level = np.array([not q[:, 2].any() for q in PP])
+    pick = np.flatnonzero((k <= 8) & (f & 8 == 0) & ~(bare & level) & (M[:, 3:5].mean(1) > 1))
+    line = shapely.linestrings(np.vstack([PP[i][:, :2] for i in pick]), indices=np.repeat(np.arange(len(pick)), [len(PP[i]) for i in pick]))
+    body = shapely.buffer(line, M[pick, 3:5].mean(1) / 2 - 0.2, cap_style="flat", join_style="mitre")
+    a, b = shapely.STRtree(body).query(body, predicate="intersects")
+    a, b = a[a < b], b[a < b]
+    both = shapely.intersection(body[a], body[b])
+    m = shapely.area(both) > 0.5
+    a, b, spot = a[m], b[m], shapely.point_on_surface(both[m])
+
+    def height(q, p):
+        c = PP[pick[q]]
+        return 0.0 if level[pick[q]] else np.interp(shapely.line_locate_point(line[q], p), np.r_[0, np.cumsum(np.hypot(*np.diff(c[:, :2], axis=0).T))], c[:, 2])
+
+    on = collections.defaultdict(list)
+    for u, v, p in zip(a, b, spot):
+        if abs(height(u, p) - height(v, p)) < 0.5:
+            on[u].append(v)
+            on[v].append(u)
+    # The most important first. Each goes below the more important ones; of its equals it only has to differ.
+    rank = list(zip(bare[pick], f[pick] & 4, f[pick] & 2, np.array(lower)[pick], k[pick]))
+    out = {}
+    for q in sorted(on, key=lambda q: (rank[q], -M[pick[q], 6])):
+        laid = [o for o in on[q] if o in out]
+        least = max((out[o] + 1 for o in laid if rank[o] < rank[q]), default=0)
+        free = [v for v in range(4) if v not in {out[o] for o in laid}] or [3]
+        out[q] = next((v for v in free if v >= least), free[-1])
+    log("pieces that share asphalt", len(on), "layers", np.bincount(list(out.values())).tolist(),
+        "in one plane", sum(out[u] == out[v] for u, w in on.items() for v in w) // 2, "of", sum(map(len, on.values())) // 2, "pairs")
+    layer = np.zeros(len(PP), int)
+    layer[pick[list(out)]] = list(out.values())
+    return layer
+
+
 near = np.array([where[c] for c in nodes])
 np.savez(CACHE / "street.npz", pts=np.vstack(PP), start=np.r_[0, np.cumsum([len(p) for p in PP])], road=M[:, 0].astype(int),
          kind=M[:, 1].astype(int), flag=M[:, 2].astype(int), width=M[:, 3:5], phase=M[:, 5], lanes=M[:, 6].astype(int),
-         extra=M[:, 7].astype(int), layout=M[:, 8:12], pair=R["pair"][M[:, 0].astype(int)], trust=R["trust"][M[:, 0].astype(int)], name=R["name"][M[:, 0].astype(int)], names=R["names"])
+         extra=M[:, 7].astype(int), layout=M[:, 8:12], layer=layers(), pair=R["pair"][M[:, 0].astype(int)], trust=R["trust"][M[:, 0].astype(int)], name=R["name"][M[:, 0].astype(int)], names=R["names"])
 order = list(nodes)
 pickle.dump(dict(
     flag=flag, paved=D, run=run, stops=dict(stops), zebra=dict(zebra), blank=dict(blank), signals=signals, signs=signs,
     nodes=[[(i, s, d, ang[c][x], x in (pair[c][0] if pair[c] else ()), trim.get((c, x), 0)) for x, (i, s, d) in enumerate(nodes[c])] for c in order],
     at=near, box=np.array([c in box for c in order]), radius=np.array([corner[c] for c in order]),
-    signal_node=[g[3] for g in signals], ids={c: k for k, c in enumerate(order)},
+    side=sides, gores=gores, signal_node=[g[3] for g in signals], ids={c: k for k, c in enumerate(order)},
     loose=np.array([where[c] for c, v in arms.items() if len(v) == 2 and v[0][0] != v[1][0]
                     and tuple(through[v[0][0], 1 if v[0][2] < 0 else 0]) != (v[1][0], 1 if v[1][2] < 0 else 0)]).reshape(-1, 2),
 ), open(CACHE / "street_net.pkl", "wb"))

@@ -58,23 +58,34 @@ def code(b, row):
             KINDS.index(kind) if kind in KINDS else 0)
 
 
-LOOK, ADDED, SIGNS = {}, [], {}
-for path in sorted((Path(__file__).parent / "facts").glob("*.json")):
-    for b in json.load(open(path))["buildings"]:
-        b = {k: v for k, v in b.items() if v not in (None, "")}
-        for key, allowed in (("style", STYLES), ("look", LOOKS), ("glass", GLASS), ("crown", CROWNS)):
-            assert b.get(key, allowed[0]) in allowed, f"{path.name}: {b.get('name')}: {key} {b[key]}"
-        if "wall" in b:
-            b["wall"] = rgb(b["wall"])
-        if not b.get("height") and b.get("floors"):
-            b["height"] = b["floors"] * (3.9 if b.get("style") == "glass" else 3.4) + 2
-        if b.get("add"):
-            x, y = PROJ(b["lon"], b["lat"])
-            a = -np.radians(b.get("angle", 90) - 90)
-            c, s = np.cos(a), np.sin(a)
-            b["outline"] = shapely.Polygon([(x + u * c - v * s, y + u * s + v * c) for u, v in
-                                            (np.array([(-1, -1), (1, -1), (1, 1), (-1, 1)]) * (b["width"] / 2, b["depth"] / 2))])
-            ADDED.append(b)
-        else:
-            assert b["id"][:8] not in LOOK, f"{path.name}: {b['id'][:8]} {b.get('name')} is listed twice"
-            LOOK[b["id"][:8]] = b
+def read(folder):
+    """Facts by the first eight characters of an id, and the buildings to add."""
+    look, added, places = {}, [], {}
+    for path in sorted(Path(folder).glob("*.json")):
+        for b in json.loads(path.read_text())["buildings"]:
+            b = {k: v for k, v in b.items() if v not in (None, "")}
+            name = f"{path.name}: {b.get('name')}"
+            for key, allowed in (("style", STYLES), ("look", LOOKS), ("glass", GLASS), ("crown", CROWNS)):
+                assert b.get(key, allowed[0]) in allowed, f"{name}: {key} {b[key]}"
+            if "wall" in b:
+                b["wall"] = rgb(b["wall"])
+            if not b.get("height") and b.get("floors"):
+                b["height"] = b["floors"] * (3.9 if b.get("style") == "glass" else 3.4) + 2
+            if b.get("add"):
+                # Two of the same size would share all their walls and flicker.
+                place = b["lat"], b["lon"]
+                assert place not in places, f"{name} is added where {places[place]} stands already"
+                places[place] = name
+                x, y = PROJ(b["lon"], b["lat"])
+                a = -np.radians(b.get("angle", 90) - 90)
+                c, s = np.cos(a), np.sin(a)
+                b["outline"] = shapely.Polygon([(x + u * c - v * s, y + u * s + v * c) for u, v in
+                                                (np.array([(-1, -1), (1, -1), (1, 1), (-1, 1)]) * (b["width"] / 2, b["depth"] / 2))])
+                added.append(b)
+            else:
+                assert b["id"][:8] not in look, f"{name}: {b['id'][:8]} is listed twice"
+                look[b["id"][:8]] = b
+    return look, added
+
+
+LOOK, ADDED = read(Path(__file__).parent / "facts")

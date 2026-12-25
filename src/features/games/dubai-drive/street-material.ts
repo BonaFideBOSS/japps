@@ -47,6 +47,9 @@ export function streetMaterial() {
     "dubai-street",
     {
       uniforms: { uAtlas: { value: atlas } },
+      // Paint lies on asphalt, whatever the order of its road: pictures, bay lines, hatching and yellow boxes.
+      nearer:
+        "1.8e-6 * float(abs(vMat.a - 21.) < .5 || abs(vMat.a - 26.) < .5 || abs(vMat.a - 50.5) < .8)",
       vertexHead: `
 attribute vec4 aMat; attribute vec2 aUv;
 varying vec4 vMat; varying vec2 vPlace; varying vec3 vSpot, vEye;`,
@@ -124,6 +127,108 @@ if (code > 29.5 && code < 30.5) {
   c *= 1. - .22 * smoothstep(.68, .86, mid.g * .6 + broad.a * .4);
   c = mix(c, vec3(.4, .33, .24), .16 * smoothstep(.55, .9, broad.b * .6 + mid.a * .4));
   c *= 1. + (fine.g - .5) * .2 * fineOn;
+} else if (code > 56.5 && code < 58.5) {
+  // Lamp poles catch a little of their own light: below the head and at the foot.
+  gRough = .42; gMetal = .55; c *= .9 + .16 * mid.r;
+  vec3 tone = code < 57.5 ? vec3(1., .95, .88) : vec3(1., .6, .24);
+  gGlow = tone * (.12 + c) * uNight * (.62 * exp(-max(q.x, 0.) * .5) + .3 * exp(-max(q.y, 0.) * .32) + .035);
+} else if (code > 49.5 && code < 56.5) {
+  // --- main roads after pictures, see verges.ts ---
+  if (code < 50.5) {
+    // Hatching where roads part: broad white chevrons that point to the tip, between two yellow lines.
+    float w = vMat.r * 10.2, e = w - abs(q.x), wx = dq.x;
+    float bars = stripe((q.y - abs(q.x) * .9) / 3., .42, (dq.y + dq.x) / 3.) * step(.42, e);
+    float edge_ = joint(abs(e - .1), .1, wx);
+    float bare = noise4(lp * 3.1).g * .5 + noise4(lp * 23.).r * .5;
+    c = mix(vec3(.6, .595, .57), vec3(.66, .43, .055), step(.001, edge_)) * (.86 + .2 * mid.b);
+    alpha = max(bars, edge_) * (.94 - .5 * smoothstep(.62, .82, bare));
+  } else if (code < 51.5) {
+    // Yellow boxes: a frame filled with crossed lines.
+    vec2 half_ = vec2(vMat.r * 31.875, vMat.g * 31.875), e = half_ - abs(q);
+    float w = max(dq.x, dq.y), d = min(e.x, e.y);
+    vec2 k = vec2(q.x + q.y, q.x - q.y) * .7071;
+    float net_ = max(joint(abs(fract(k.x / 2. + .5) - .5) * 2., .07, w), joint(abs(fract(k.y / 2. + .5) - .5) * 2., .07, w));
+    float bare = noise4(lp * 3.1).g * .5 + noise4(lp * 23.).r * .5;
+    c = vec3(.66, .43, .055) * (.86 + .2 * mid.b);
+    alpha = max(net_ * step(.1, d), joint(abs(d - .1), .1, w)) * (.9 - .6 * smoothstep(.55, .8, bare));
+  } else if (code < 52.5) {
+    // Ground beside the lanes. Gravel and sand lie loose, lawn and beds are watered.
+    float kind = floor(vMat.r * 255. + .5), close_ = smoothstep(.05, .01, px), mids = smoothstep(.2, .04, px);
+    vec4 grit = noise4(lp * 31.), pebble = noise4(lp * 74.);
+    gRough = .95;
+    if (kind < 1.5 || kind > 5.5 && kind < 6.5) {
+      float sand_ = step(.5, kind) * step(kind, 1.5);
+      c = mix(vec3(.31, .272, .222), vec3(.44, .345, .225), sand_) * (.8 + .26 * broad.r + .14 * mid.g);
+      c *= 1. + (grit.r - .5) * mix(.62, .2, sand_) * mids + (pebble.g - .5) * mix(.7, .16, sand_) * close_;
+      // Pale chippings and dark ones, then blown sand over all.
+      c = mix(c, vec3(.47, .44, .4), smoothstep(.7, .82, grit.b) * close_ * .5 * (1. - sand_));
+      c = mix(c, vec3(.42, .325, .21), .5 * smoothstep(.5, .8, broad.b * .6 + mid.a * .4));
+      // Tufts that nobody planted.
+      float weed = smoothstep(.79, .86, noise4(lp * .7).b * .7 + grit.g * .3) * mids;
+      c = mix(c, vec3(.13, .15, .06), weed * .7);
+      grainN = (pebble.gb - .5) * close_ * .9 * (1. - sand_ * .6);
+    } else if (kind < 2.5) {
+      c = asphalt(lp, px, grainN) * 1.35;
+    } else if (kind < 3.5) {
+      vec3 h = bond(q, vec2(.2, .1));
+      c = mix(vec3(.3, .285, .26), vec3(.37, .35, .32), hash12(h.yz + 5.)) * (.86 + .22 * broad.g);
+      c *= 1. - .5 * joint(h.x, .004, px) * smoothstep(.03, .008, px);
+    } else {
+      // Lawn, mown and patchy; beds in rows of flowers.
+      float bed = step(7.5, kind), wild = step(4.5, kind) * step(kind, 5.5);
+      c = mix(vec3(.075, .125, .03), vec3(.15, .2, .055), .5 * broad.g + .5 * mid.b) * (.82 + .36 * mix(.5, grit.r, mids));
+      c = mix(c, vec3(.26, .22, .11), .5 * smoothstep(.62, .8, broad.r * .6 + mid.g * .4) * (1. - bed));
+      // Shrubs grow in clumps with dark gaps.
+      c = mix(c, mix(vec3(.05, .085, .025), vec3(.12, .16, .05), grit.g) * (.55 + .8 * smoothstep(.3, .7, noise4(lp * 5.2).r)), wild * smoothstep(.36, .5, broad.r * .5 + mid.r * .5));
+      float bloom = smoothstep(.45, .6, pebble.r) * bed;
+      vec3 tone = mix(vec3(.62, .05, .2), vec3(.72, .5, .62), step(.5, noise4(lp * .09).b));
+      c = mix(c, tone * (.7 + .5 * grit.b), mix(.3 * bed, bloom * .85, close_));
+      grainN = (grit.gb - .5) * mids * .8;
+    }
+    c *= 1. + (fine.g - .5) * .16 * fineOn;
+  } else if (code < 53.5) {
+    // Parapet with crowns in relief, one every 1.6 m between raised rims.
+    vec2 k = vec2(fract(q.x / 1.6) - .5, 0.) * 1.6; k.y = q.y - .5;
+    float body = step(abs(k.x), .3) * step(-.2, k.y) * step(k.y, .02 + .2 * abs(sin(k.x * 10.5 + 1.57)));
+    float ball = max(max(step(length(k - vec2(0., .3)), .055), step(length(k - vec2(.29, .27)), .05)), step(length(k + vec2(.29, -.27)), .05));
+    float rel = max(body - step(abs(k.y + .1), .025), ball) * smoothstep(.12, .03, max(dq.x, dq.y));
+    c *= (.84 + .24 * mid.r) * (1. + .16 * rel) * (1. - .34 * step(.5, rel) * joint(abs(abs(k.x) - .3), .02, dq.x));
+    c *= 1. - .4 * joint(abs(q.y - .13), .012, dq.y) - .4 * joint(abs(q.y - .98), .012, dq.y);
+    c *= 1. - .28 * smoothstep(.35, .0, q.y) * broad.g;
+  } else if (code < 54.5) {
+    // Cream steel fence of Jumeirah Street: bars in waves between straight posts.
+    float wave = sin(q.x * 2.1) * .055, veil = smoothstep(.03, .1, dq.y);
+    float bar = stripe((q.y - wave - .1) / .22, .2, dq.y / .22) * step(.12, q.y) * step(q.y, 1.16 + wave);
+    alpha = max(mix(bar, .24, veil), joint(abs(fract(q.x / 2.4) - .5) * 2.4, .045, dq.x));
+    gRough = .5;
+  } else if (code < 55.5) {
+    // Advertising: plain fields of colour, lit from inside at night.
+    float seed_ = floor(vMat.r * 255. + .5), pick_ = hash12(vec2(seed_, 3.)), hue = hash12(vec2(seed_, 11.));
+    vec3 a = .5 + .5 * cos(6.283 * (hue + vec3(0., .33, .67))), b = .5 + .5 * cos(6.283 * (hue + .45 + .2 * pick_ + vec3(0., .33, .67)));
+    float split = smoothstep(.0, .01, q.y - .34 - .3 * pick_ + (q.x - .5) * (hue - .5) * 1.2);
+    c = mix(mix(a, vec3(.9), .25), b * .5, split);
+    c = mix(c, vec3(.92), step(length((q - vec2(.5, .34 + .2 * pick_)) * vec2(1., 1.9)), .3) * .9);
+    float words = step(.2, q.x) * step(q.x, .8 - .3 * hash12(vec2(floor(q.y * 22.), pick_))) * step(.78, q.y) * step(q.y, .93) * step(.4, fract(q.y * 22.));
+    c = mix(c, vec3(.92), words) * .62; gRough = .35;
+    gGlow = c * uNight * 1.5;
+  } else {
+    // Kerbs of markets and petrol stations.
+    float e = min(fract(q.x), 1. - fract(q.x));
+    c = mix(vec3(.022), vec3(.62, .42, .05), stripe(q.x * .5, .5, dq.x * .5)) * (.82 + .3 * mid.r) * (1. - .65 * joint(e, .006, dq.x));
+  }
+} else if (code > 34.5 && code < 37.5) {
+  // Blocks of a community in the colour of its card.
+  float show = smoothstep(.035, .01, px), lines_ = smoothstep(.03, .008, px);
+  vec3 h = code < 35.5 ? zigzag(q) : code < 36.5 ? bond(q, vec2(.2, .1)) : bond(q, vec2(.6, .4));
+  float tone = mix(.5, hash12(h.yz + 17.), show), worn = smoothstep(.4, .75, broad.r * .6 + mid.b * .4);
+  // Dust takes the strength out of fired colours.
+  c = mix(vec3(dot(c, vec3(.3, .6, .1))), c, .68) * vec3(.74, .73, .71) * mix(vec3(1.), vec3(.9, .96, 1.), worn * .6) * (.86 + .28 * tone);
+  c *= 1. - .5 * joint(h.x, .004, px) * lines_;
+  c *= (1. - .08 * (1. - show)) * (.86 + .24 * broad.g);
+  c *= 1. - .18 * smoothstep(.68, .86, mid.g * .6 + broad.a * .4);
+  c = mix(c, vec3(.4, .33, .24), .12 * smoothstep(.55, .9, broad.b * .6 + mid.a * .4));
+  c *= 1. + (fine.g - .5) * .2 * fineOn;
+  gRough = .78;
 } else if (code > 30.5 && code < 31.5) {
   // Brushed steel sheets, seam by seam.
   float e = min(fract(q.x), 1. - fract(q.x));
@@ -177,15 +282,15 @@ else if (code < 3.5 || code > 31.5 && code < 32.5) {
   c *= 1. - .2 * smoothstep(.55, .9, noise4(vec2(q.x * 2.3, q.y * .09)).r);
   c = mix(c, c * vec3(.74, .68, .6), .5 * smoothstep(.5, .0, q.y) * blot.r * step(0., q.y));
 } else if (code < 6.5) {
-  // Retaining walls of stone-coloured precast panels with a fluted field.
-  vec2 size = vec2(2.4, 1.6), k = q / size, f = fract(k);
-  vec2 e = min(f, 1. - f) * size;
-  float d = min(e.x, e.y);
-  float field = smoothstep(.12, .15, d);
-  float rib = stripe(q.x / .16, .55, dq.x / .16);
-  c *= (.88 + .2 * hash12(floor(k))) * (.88 + .22 * noise4(q * 1.2).r) * (1. + (noise4(q * 58.).r - .5) * .25 * fineOn);
-  c *= 1. - field * .26 * (1. - rib) * smoothstep(.12, .03, dq.x);
-  c *= 1. - .6 * joint(d, .014, max(dq.x, dq.y));
+  // Retaining walls of rough, interlocking precast blocks: every second one is
+  // shifted by half its height, so that no joint runs through.
+  vec2 size = vec2(1.5, 1.5), k = q / size; k.y += .5 * mod(floor(k.x), 2.);
+  vec2 f = fract(k), e = min(f, 1. - f) * size;
+  float d = min(e.x + .06 * sin(f.y * 12.6), e.y), show = smoothstep(.12, .03, dq.x);
+  float rough = noise4(q * 2.6).r * .6 + noise4(q * 7.1).g * .4;
+  c *= (.8 + .26 * hash12(floor(k))) * (1. + (rough - .5) * mix(.2, .7, show)) * (1. + (noise4(q * 58.).r - .5) * .25 * fineOn);
+  c *= mix(vec3(1.), vec3(1.05, .97, .93), hash12(floor(k) + 7.));
+  c *= 1. - .55 * joint(d, .022, max(dq.x, dq.y));
 } else if (code < 7.5) {
   // Railings: upright bars between two rails.
   float bar = stripe(q.x / .13, .2, dq.x / .13);
@@ -304,7 +409,7 @@ if (code > 8.5 && code < 9.5) {
   float d = abs(fract((q.x - 6.5) / 26. + .5) - .5) * 26.;
   lit = max(lit, .035 + .3 * exp(-d * d * .032));
 }
-gGlow += code > 19.5 && code < 29.5 || code > 30.5 && code < 31.5 ? vec3(0.) : vec3(1., .8, .58) * c * uNight * lit;`,
+gGlow += code > 19.5 && code < 29.5 || code > 30.5 && code < 31.5 || code > 54.5 && code < 55.5 || code > 56.5 && code < 58.5 ? vec3(0.) : vec3(1., .8, .58) * c * uNight * lit;`,
       normal: `if (abs(grainN.x) + abs(grainN.y) > 0.) normal = normalize(normal + (viewMatrix * vec4(grainN.x, 0., grainN.y, 0.)).xyz);`,
     },
   );

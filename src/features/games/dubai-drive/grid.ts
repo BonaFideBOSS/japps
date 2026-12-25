@@ -6,7 +6,6 @@ export const TILE = 2000;
 export const STEP = 50;
 /** Terrain samples along one block edge. */
 export const NODES = BLOCK / STEP + 1;
-export const TILES_PER_BLOCK = BLOCK / TILE;
 
 export interface MapIndex {
   origin: [number, number];

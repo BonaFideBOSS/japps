@@ -7,7 +7,8 @@ export { hash } from "./hash";
 
 export interface MeshData {
   position: Float32Array;
-  index: Uint32Array;
+  /** Two bytes each wherever they are enough, see `measure`. */
+  index: Uint32Array | Uint16Array;
   /** Named extra attributes: [array, item size]. */
   extra: Record<
     string,
@@ -17,17 +18,25 @@ export interface MeshData {
   ball?: [number, number, number, number];
 }
 
-/** Measures every mesh in a finished answer, which the page would do slower. */
+/**
+ * Measures every mesh in a finished answer, which the page would do slower, and
+ * writes its index in half the bytes if that is enough.
+ */
 export function measure(value: unknown) {
   if (!value || typeof value !== "object" || ArrayBuffer.isView(value)) return;
   if (Array.isArray(value) && typeof value[0] === "number") return;
   const mesh = value as MeshData;
-  if (mesh.position instanceof Float32Array && mesh.extra && mesh.index)
-    mesh.ball = ballAround(mesh.position);
-  else for (const part of Object.values(value)) measure(part);
+  if (!(mesh.position instanceof Float32Array && mesh.extra && mesh.index)) {
+    for (const part of Object.values(value)) measure(part);
+    return;
+  }
+  mesh.ball = ballAround(mesh.position);
+  // The largest number of two bytes means something else to graphics cards.
+  if (mesh.position.length / 3 < 65536)
+    mesh.index = new Uint16Array(mesh.index);
 }
 
-export function ballAround(p: Float32Array): MeshData["ball"] {
+export function ballAround(p: Float32Array): NonNullable<MeshData["ball"]> {
   const low = [Infinity, Infinity, Infinity];
   const high = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < p.length; i += 3)
@@ -45,13 +54,25 @@ export function ballAround(p: Float32Array): MeshData["ball"] {
   return [x, y, z, Math.sqrt(most)];
 }
 
+/** Which of the 16 squares of 500 m of a tile a place lies in. */
+export const squareOf = (x: number, z: number) => {
+  const part = (v: number) => Math.min(Math.max(Math.floor(v / 500) + 2, 0), 3);
+  return part(z) * 4 + part(x);
+};
+
 /**
  * Halve a mesh across its longer side until no piece has more than `most`
- * triangles, so that what lies out of view need not be drawn.
+ * triangles, so that what lies out of view need not be drawn. Small things that
+ * only show nearby are cut into the 16 `squares` of the tile first.
  */
-export function split(mesh: MeshData | null, most: number): MeshData[] {
+export function split(
+  mesh: MeshData | null,
+  most: number,
+  squares = false,
+): MeshData[] {
   if (!mesh) return [];
   const { position, index } = mesh;
+  if (!squares && index.length <= most * 3) return [mesh];
   const pieces: MeshData[] = [];
   const middle = (t: number, axis: number) =>
     position[index[t] * 3 + axis] +
@@ -83,34 +104,84 @@ export function split(mesh: MeshData | null, most: number): MeshData[] {
     halve(low);
     halve(faces.filter((t) => middle(t, axis) >= half));
   };
-  halve(Array.from({ length: index.length / 3 }, (_, t) => t * 3));
+  if (!squares) halve(facesOf(index));
+  else {
+    const lists = Array.from({ length: 16 }, (): number[] => []);
+    for (const t of facesOf(index))
+      lists[squareOf(middle(t, 0) / 3, middle(t, 2) / 3)].push(t);
+    for (const list of lists) if (list.length) halve(list);
+  }
   return pieces;
+}
+
+/** Where the three numbers of every triangle start. */
+const facesOf = (index: ArrayLike<number>) =>
+  Array.from({ length: index.length / 3 }, (_, t) => t * 3);
+
+/**
+ * Joins corners that agree in every number. Strips cut along the creases of the
+ * ground bring all of theirs twice. Each needs a multiple of four bytes.
+ */
+export function weld(mesh: MeshData | null): MeshData | null {
+  if (!mesh) return null;
+  const { position, extra } = mesh;
+  const columns = [position, ...Object.values(extra).map(([data]) => data)];
+  const count = position.length / 3;
+  const words = columns.map(
+    ({ buffer, byteOffset, byteLength }) =>
+      new Uint32Array(buffer, byteOffset, byteLength / 4),
+  );
+  const sizes = words.map((list) => list.length / count);
+  const same = (a: number, b: number) =>
+    words.every((list, c) => {
+      const size = sizes[c];
+      for (let k = 0; k < size; k++)
+        if (list[a * size + k] !== list[b * size + k]) return false;
+      return true;
+    });
+  // Corners by a number made of all of theirs, plus one; 0 is a free place.
+  const table = new Int32Array(2 ** Math.ceil(Math.log2(count * 2)));
+  const first = new Uint32Array(count);
+  for (let v = 0; v < count; v++) {
+    let key = 0;
+    for (let c = 0; c < words.length; c++)
+      for (let k = v * sizes[c]; k < (v + 1) * sizes[c]; k++)
+        key = Math.imul(key ^ words[c][k], 0x9e3779b1) ^ (key >>> 15);
+    let at = key & (table.length - 1);
+    while (table[at] && !same(table[at] - 1, v)) at = (at + 1) % table.length;
+    if (!table[at]) table[at] = v + 1;
+    first[v] = table[at] - 1;
+  }
+  const index = mesh.index.map((v) => first[v]);
+  return cut({ ...mesh, index }, facesOf(index));
 }
 
 /** The part of a mesh that the given faces need. */
 function cut({ position, index, extra }: MeshData, faces: number[]): MeshData {
-  const place = new Map<number, number>();
+  const place = new Int32Array(position.length / 3).fill(-1);
+  const order = new Uint32Array(
+    Math.min(faces.length * 3, position.length / 3),
+  );
+  let count = 0;
   const part = new Uint32Array(faces.length * 3);
-  faces.forEach((t, k) => {
+  for (let k = 0; k < faces.length; k++)
     for (let c = 0; c < 3; c++) {
-      const from = index[t + c];
-      let to = place.get(from);
-      if (to === undefined) {
-        to = place.size;
-        place.set(from, to);
+      const from = index[faces[k] + c];
+      if (place[from] < 0) {
+        place[from] = count;
+        order[count++] = from;
       }
-      part[k * 3 + c] = to;
+      part[k * 3 + c] = place[from];
     }
-  });
   const take = <T extends Float32Array | Uint8Array | Int8Array | Uint16Array>(
     data: T,
     size: number,
   ) => {
-    const out = new (data.constructor as new (n: number) => T)(
-      place.size * size,
-    );
-    for (const [from, to] of place)
-      for (let c = 0; c < size; c++) out[to * size + c] = data[from * size + c];
+    const out = new (data.constructor as new (n: number) => T)(count * size);
+    for (let to = 0; to < count; to++) {
+      const from = order[to] * size;
+      for (let c = 0; c < size; c++) out[to * size + c] = data[from + c];
+    }
     return out;
   };
   return {
@@ -125,30 +196,59 @@ function cut({ position, index, extra }: MeshData, faces: number[]): MeshData {
   };
 }
 
+/** Numbers in a row that grows without being copied for every vertex. */
+class Pile {
+  data = new Float32Array(1024);
+  n = 0;
+  private grow() {
+    const more = new Float32Array(this.data.length * 2);
+    more.set(this.data);
+    this.data = more;
+  }
+  push(values: number[]) {
+    const k = values.length;
+    while (this.n + k > this.data.length) this.grow();
+    const { data, n } = this;
+    for (let i = 0; i < k; i++) data[n + i] = values[i];
+    this.n = n + k;
+  }
+  push3(x: number, y: number, z: number) {
+    if (this.n + 3 > this.data.length) this.grow();
+    const { data, n } = this;
+    data[n] = x;
+    data[n + 1] = y;
+    data[n + 2] = z;
+    this.n = n + 3;
+  }
+  get all() {
+    return this.data.subarray(0, this.n);
+  }
+}
+
 export class Mesh {
-  position: number[] = [];
+  private points = new Pile();
+  private a = new Pile();
+  private b = new Pile();
   index: number[] = [];
-  a: number[] = [];
-  b: number[] = [];
   /** Facade bytes given to every vertex while set, see facts.py. */
   look: number[] | null = null;
-  looks: number[] = [];
+  private looks = new Pile();
   /** Wall layout given to every vertex while set, see layout.ts. */
   fit: number[] | null = null;
-  fits: number[] = [];
+  private fits = new Pile();
   /** Hand-set normals (x, y, z in -127..127) where faces should look round. */
   smooth = new Map<number, [number, number, number]>();
 
   get count() {
-    return this.position.length / 3;
+    return this.points.n / 3;
   }
   vertex(x: number, y: number, z: number, a: number[], b: number[]) {
-    this.position.push(x, y, z);
-    for (const v of a) this.a.push(v);
-    for (const v of b) this.b.push(v);
-    if (this.look) for (const v of this.look) this.looks.push(v);
-    if (this.fit) for (const v of this.fit) this.fits.push(v);
-    return this.position.length / 3 - 1;
+    this.points.push3(x, y, z);
+    this.a.push(a);
+    this.b.push(b);
+    if (this.look) this.looks.push(this.look);
+    if (this.fit) this.fits.push(this.fit);
+    return this.points.n / 3 - 1;
   }
   quad(a: number, b: number, c: number, d: number) {
     this.index.push(a, b, c, a, c, d);
@@ -162,27 +262,28 @@ export class Mesh {
   ): MeshData | null {
     if (!this.index.length) return null;
     const extra: MeshData["extra"] = {
-      [nameA]: [new Float32Array(this.a), sizeA],
+      [nameA]: [this.a.all.slice(), sizeA],
     };
     if (nameB)
       extra[nameB] = [
-        bytes ? new Uint8Array(this.b) : new Float32Array(this.b),
+        bytes ? new Uint8Array(this.b.all) : this.b.all.slice(),
         sizeB,
       ];
     if (nameA === "aWall") extra.normal = [this.normals(), 4];
-    if (this.looks.length === this.count * 4)
-      extra.aLook = [new Uint8Array(this.looks), 4];
-    if (this.fits.length === this.count * 4)
-      extra.aFit = [new Uint16Array(this.fits), 4];
+    if (this.looks.n === this.count * 4)
+      extra.aLook = [new Uint8Array(this.looks.all), 4];
+    if (this.fits.n === this.count * 4)
+      extra.aFit = [new Uint16Array(this.fits.all), 4];
     return {
-      position: new Float32Array(this.position),
+      position: this.points.all.slice(),
       index: new Uint32Array(this.index),
       extra,
     };
   }
   /** One normal per vertex, from the first triangle that uses it. */
   private normals() {
-    const { position: p, index } = this;
+    const p = this.points.data;
+    const { index } = this;
     const out = new Int8Array(this.count * 4);
     for (let i = 0; i < index.length; i += 3) {
       const [a, b, c] = [index[i], index[i + 1], index[i + 2]];
@@ -196,11 +297,16 @@ export class Mesh {
       const x = uy * vz - uz * vy;
       const y = uz * vx - ux * vz;
       const z = ux * vy - uy * vx;
-      const l = Math.hypot(x, y, z);
+      const l = Math.sqrt(x * x + y * y + z * z) / 127;
       if (!l) continue;
-      for (const k of [a, b, c])
-        if (!out[k * 4 + 3])
-          out.set([(x / l) * 127, (y / l) * 127, (z / l) * 127, 1], k * 4);
+      for (let q = 0; q < 3; q++) {
+        const k = index[i + q] * 4;
+        if (out[k + 3]) continue;
+        out[k] = x / l;
+        out[k + 1] = y / l;
+        out[k + 2] = z / l;
+        out[k + 3] = 1;
+      }
     }
     for (const [k, n] of this.smooth) out.set(n, k * 4);
     return out;
@@ -276,6 +382,25 @@ export const PLASTER = 49;
 /** Sign band over a row of shops, and the lit ceiling of its canopy. */
 export const BAND = 50;
 export const SOFFIT = 51;
+/** Flat interlocking tiles and shingles, laid in courses. */
+export const FLAT_TILES = 52;
+export const SHINGLES = 53;
+/** Balusters, pierced panels and battlements, cut out by the shader. */
+export const BALUSTERS = 54;
+export const LATTICE = 55;
+export const MERLONS = 56;
+/** Beams with sky between them, sail cloth, and gates of cast ornament. */
+export const SLATS = 57;
+export const SAIL = 58;
+export const ORNAMENT = 59;
+/** Steel sheet with upright ribs, and rough stone blocks. */
+export const SHEET = 60;
+export const ASHLAR = 61;
+/** Slim upright bars of railings. */
+export const BARS = 62;
+/** The bright glass of a garden lantern, and clipped hedges. */
+export const LAMP = 63;
+export const HEDGE = 64;
 
 /** A box; `ca` and `sa` turn it. Half sizes w and d, full height h. */
 export function box(

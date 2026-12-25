@@ -460,6 +460,7 @@
       "look": "arabic",
       "wall": "#e8dbc2",
       "trim": "#dcd0b4",
+      "height": 20,
       "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
       "glass": "teal"
     },
@@ -470,6 +471,7 @@
       "look": "arabic",
       "wall": "#e8dbc2",
       "trim": "#dcd0b4",
+      "height": 20,
       "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
       "glass": "teal"
     },
@@ -480,6 +482,7 @@
       "look": "arabic",
       "wall": "#e8dbc2",
       "trim": "#dcd0b4",
+      "height": 20,
       "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
       "glass": "teal"
     },
@@ -490,6 +493,7 @@
       "look": "arabic",
       "wall": "#e8dbc2",
       "trim": "#dcd0b4",
+      "height": 20,
       "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
       "glass": "teal"
     },
@@ -530,6 +534,7 @@
       "look": "arabic",
       "wall": "#e8dbc2",
       "trim": "#dcd0b4",
+      "height": 20,
       "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
       "glass": "teal"
     },
@@ -540,6 +545,7 @@
       "look": "arabic",
       "wall": "#e8dbc2",
       "trim": "#dcd0b4",
+      "height": 20,
       "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
       "glass": "teal"
     },
@@ -1109,6 +1115,7 @@
       "trim": "#6d5a48",
       "glass": "clear",
       "crown": "flat",
+      "height": 31,
       "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
     },
     {

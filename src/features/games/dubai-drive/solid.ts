@@ -34,6 +34,28 @@ export const KERB_WHITE = 32;
 export const ARCHES = 33;
 /** Steel fence, 2 m high, in panels of 2.75 m with a curved top. */
 export const FENCE = 34;
+/** Paving blocks of a community; one more for each pattern in homes/style.ts. */
+export const LAID = 35;
+
+// --- main roads after pictures, see verges.ts ---
+/** Hatching between roads that part; the red byte holds its half width, 25 to the metre. */
+export const HATCH = 50;
+/** Yellow box in a junction: half width (8 to the metre) and length (4 to the metre) in red and green. */
+export const YELLOW_BOX = 51;
+/** Ground beside the lanes: the red byte holds its kind, see street.ts. */
+export const VERGE = 52;
+/** Bridge parapet with a row of crowns in relief. */
+export const CREST = 53;
+/** Five wavy bars between posts. */
+export const WAVES = 54;
+/** Advertising box on a lamp pole. */
+export const POSTER = 55;
+/** Kerb painted yellow and black. */
+export const KERB_YB = 56;
+
+/** Lamp poles, lit at night by their own white or amber lamp: u metres below the top, v above the foot. */
+export const MAST_WHITE = 57;
+export const MAST_AMBER = 58;
 
 /** Height of the street surface above the terrain. */
 export const ROAD = 0.05;
@@ -309,23 +331,6 @@ function clip(p: number[][], a: number, b: number, c: number) {
     }
   }
   return out;
-}
-
-/** Fractions along a line where it crosses a crease of the terrain. */
-export function creases(ax: number, az: number, bx: number, bz: number) {
-  const out: number[] = [];
-  const cross = (u: number, v: number) => {
-    if (Math.abs(u - v) < 1e-6) return;
-    const [lo, hi] = u < v ? [u, v] : [v, u];
-    for (let k = Math.ceil(lo / STEP); k * STEP < hi; k++) {
-      const t = (k * STEP - u) / (v - u);
-      if (t > 1e-4 && t < 1 - 1e-4) out.push(t);
-    }
-  };
-  cross(ax, bx);
-  cross(az, bz);
-  cross(ax - az, bx - bz);
-  return out.sort((a, b) => a - b);
 }
 
 /** Sweep a cross-section [out, up] along a line of [x, y, z] with side normals. */

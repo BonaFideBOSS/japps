@@ -3,6 +3,11 @@
 import earcut from "earcut";
 import { Boards, type Busy } from "./boards";
 import type { Packed } from "./format";
+import { flatsTop } from "./homes/flats";
+import { hallFront, spanRoof } from "./homes/halls";
+import type { House } from "./homes/massing";
+import { shell } from "./homes/shell";
+import { houseOf, outlines } from "./homes/tile";
 import { gridOf, Look, lookOf, packFit } from "./layout";
 import {
   CANOPY,
@@ -38,6 +43,8 @@ export interface Shells {
   tops: Mesh[];
   /** Boulders of breakwaters: x, y, z, turn, size. */
   stones: number[];
+  /** Houses with a garden to lay out, see homes/plot.ts. */
+  homes: [Solid, House][];
 }
 
 const PLAIN = [0, 0, 0, 0];
@@ -46,11 +53,26 @@ function wallsOf(
   mesh: Mesh,
   s: Solid,
   v: Volume,
-  parapet: number,
+  /** Height above the roof for each ring of walls. */
+  parapets: number[],
   foot: number,
 ) {
   const { seed, low } = s;
-  const top = low + v.to + parapet;
+  let top = 0;
+  // Upright strips in several colours, as wide as whole bays.
+  const { tones, width } = s.block?.strips ?? { tones: [], width: 0 };
+  let wall = 0;
+  let step = 0;
+  let pier = 0;
+  const paint = (u: number) => {
+    if (tones.length < 2 || !step) return s.wall;
+    let roll = hash(seed + wall * 3.7, Math.floor((u - pier) / step));
+    for (const { color, share } of tones) {
+      roll -= share;
+      if (roll < 0) return [...color, s.wall[3]];
+    }
+    return [...tones[0].color, s.wall[3]];
+  };
   const quad = (
     a: readonly number[],
     b: readonly number[],
@@ -64,10 +86,11 @@ function wallsOf(
   ) => {
     mesh.fit = fit;
     const H = v.to;
-    const p = mesh.vertex(a[0], y0, a[1], [u0, y0 - low, H, seed], s.wall);
-    mesh.vertex(b[0], y0, b[1], [u1, y0 - low, H, seed], s.wall);
-    mesh.vertex(b[0], y1, b[1], [u1, y1 - low, H, seed], s.wall);
-    mesh.vertex(a[0], y1, a[1], [u0, y1 - low, H, seed], s.wall);
+    const tone = paint((u0 + u1) / 2);
+    const p = mesh.vertex(a[0], y0, a[1], [u0, y0 - low, H, seed], tone);
+    mesh.vertex(b[0], y0, b[1], [u1, y0 - low, H, seed], tone);
+    mesh.vertex(b[0], y1, b[1], [u1, y1 - low, H, seed], tone);
+    mesh.vertex(a[0], y1, a[1], [u0, y1 - low, H, seed], tone);
     mesh.quad(p, p + 1, p + 2, p + 3);
     if (na && nb) {
       mesh.smooth.set(p, na);
@@ -76,11 +99,19 @@ function wallsOf(
       mesh.smooth.set(p + 3, na);
     }
   };
-  for (const ring of v.runs)
+  for (const [k, ring] of v.runs.entries()) {
+    top = low + v.to + parapets[k];
     for (let r = 0; r < ring.length; r++) {
       const run = ring[r];
       const profile = run.profile;
       const m = run.nx.length;
+      const bays = run.bay || 3.4;
+      wall = r;
+      pier = run.pier;
+      step = width ? Math.max(Math.round(width / bays), 1) * bays : 0;
+      const look = mesh.look;
+      if (run.end && run.n && look)
+        mesh.look = [Look.punched, ...look.slice(1)];
       let u = 0;
       const split = profile && v.lift ? low + v.lift : foot;
       if (!profile || v.lift)
@@ -95,20 +126,32 @@ function wallsOf(
             const k = 127 / (Math.hypot(x, z) || 1);
             return [x * k, 0, z * k];
           };
-          quad(
-            a,
-            b,
-            foot,
-            profile ? split : top,
-            u,
-            u + l,
-            run.fit,
-            bend(i - 1),
-            bend(i + 1),
-          );
+          const cuts = [0];
+          if (tones.length > 1 && step)
+            for (let c = pier + step; c < l - step * 0.4; c += step)
+              cuts.push(c);
+          cuts.push(l);
+          for (let c = 1; c < cuts.length; c++) {
+            const at = (t: number) => [
+              a[0] + ((b[0] - a[0]) * t) / l,
+              a[1] + ((b[1] - a[1]) * t) / l,
+            ];
+            quad(
+              at(cuts[c - 1]),
+              at(cuts[c]),
+              foot,
+              profile ? split : top,
+              u + cuts[c - 1],
+              u + cuts[c],
+              run.fit,
+              bend(i - 1),
+              bend(i + 1),
+            );
+          }
           u += l;
         }
       if (profile) stepped(run, profile, split, quad, top, mesh, s, v);
+      mesh.look = look;
       // Notched corners leave a gap between the walls that meet there.
       const next = ring[(r + 1) % ring.length];
       if (!profile && !next.profile) continue;
@@ -121,7 +164,11 @@ function wallsOf(
       if (Math.hypot(end[0] - begin[0], end[1] - begin[1]) > 0.03)
         quad(end, begin, split, top, 0, 0, PLAIN);
     }
+  }
 }
+
+const same = (p: number[], q: number[] = []) =>
+  p.length === q.length && p.every((v, i) => Math.abs(v - q[i]) < 0.02);
 
 function stepped(
   run: Run,
@@ -392,14 +439,22 @@ export function buildings(
   const minarets: number[] = [];
   mesh.look = PLAIN;
   mesh.fit = PLAIN;
+  for (const top of chunks) top.look = top.fit = PLAIN;
   const boards = new Boards(data, ground, busy);
   const stones: number[] = [];
+  const homes: Shells["homes"] = [];
   const sold = (run: Run) => boards.on(run).length > 0;
   for (const s of solids(data, ground, undefined, sold)) {
-    boards.hang(s);
     const part = (v: number) =>
       Math.min(Math.max(Math.floor(v / 500) + 2, 0), 3);
     const tops = chunks[part(s.z) * 4 + part(s.x)];
+    const house = houseOf(data, s);
+    if (house) {
+      shell(mesh, tops, house, s);
+      homes.push([s, house]);
+      continue;
+    }
+    boards.hang(s);
     const { style, seed, height, base, low, area, wall } = s;
     mesh.look = s.look;
     const canopy = style === CANOPY;
@@ -427,8 +482,13 @@ export function buildings(
     s.volumes.forEach((v, i) => {
       mesh.look = v.look === s.look[0] ? s.look : [v.look, ...s.look.slice(1)];
       // Flat roofs hide behind a parapet; towers end in a taller screen.
-      const parapet =
-        !solid || style === 4 || style === 8 || style === 11
+      const pitched =
+        !!s.hall && s.hall.roof !== "flat" && v.loops.length === 1;
+      const parapet = s.hall
+        ? pitched
+          ? 0
+          : s.hall.parapet
+        : !solid || style === 4 || style === 8 || style === 11
           ? 0
           : i < last
             ? 1.2
@@ -450,16 +510,23 @@ export function buildings(
           (s.crown !== FLAT &&
             hash(seed, 6) < (v.look === Look.arabic ? 0.4 : 0.16)));
       const y = low + v.to;
+      // Where the next part goes straight on, there is no roof edge.
+      const above = s.volumes[i + 1];
+      const parapets = v.tops.map((loop, k) =>
+        tiled || (above && (above.hangs || same(loop, above.tops[k])))
+          ? 0
+          : parapet,
+      );
       wallsOf(
         mesh,
         s,
         v,
-        tiled ? 0 : parapet,
+        parapets,
         i || base > 0 || canopy ? low + v.from : low - 1.5,
       );
       mesh.fit = PLAIN;
-      if (parapet && !tiled)
-        for (const loop of v.tops)
+      for (const [k, loop] of v.tops.entries())
+        if (parapets[k])
           parapetOf(
             tops,
             loop,
@@ -469,11 +536,22 @@ export function buildings(
             trim,
             seed,
           );
-      const under = canopy || (!i && base > 2) ? low + v.from : null;
+      const under = canopy || v.hangs || (!i && base > 2) ? low + v.from : null;
+      if (s.hall) {
+        const rise = pitched
+          ? spanRoof(mesh, s.hall, s, v.loops[0], y, turn)
+          : 0;
+        if (base === 0)
+          hallFront(mesh, s.hall, s, v, rise, (x, z) =>
+            outlines(data).other(s.index, x, z),
+          );
+        if (pitched) return;
+      }
       if (tiled) hip(mesh, v.loops[0], y, seed, s.crown === HIPPED);
       else roofOf(mesh, v.tops, y, turn, v.to, seed, s.roof, under);
       if (i < last || !solid || tiled) return;
       const flat = v.tops[0];
+      if (s.block) flatsTop(mesh, tops, s, v, y, parapet, trim);
       if (style === 4) {
         mosque(s, v, y, turn, domes, minarets);
         return;
@@ -506,6 +584,7 @@ export function buildings(
     names: boards.names,
     tops: chunks,
     stones,
+    homes,
   };
 }
 

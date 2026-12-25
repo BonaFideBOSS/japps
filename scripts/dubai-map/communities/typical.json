@@ -1,0 +1,791 @@
+[
+  {
+    "id": "typical-villa",
+    "name": "Private villa districts",
+    "zone": "villa",
+    "evidence": "typical",
+    "series": false,
+    "sources": ["https://propsearch.ae/dubai/al-barsha-2"],
+    "text": "Every owner built his own: cream and white villas of two storeys behind walls of two metres, half of them with a strip of tiles along the roof edge or a tiled hip, columned entrances, cast gates, sails over the cars.",
+    "houses": [
+      {
+        "type": "flat roof with cornice",
+        "share": 0.38,
+        "floors": 2,
+        "eaves": 8.6,
+        "walls": [
+          ["#ecdfc4", 0.35],
+          ["#e7d2ac", 0.25],
+          ["#f1ece1", 0.25],
+          ["#dcc3a0", 0.15]
+        ],
+        "second": {
+          "what": "band",
+          "colour": "#f3eee2",
+          "material": "plaster"
+        },
+        "roof": {
+          "kind": "flat",
+          "parapet": 0.9,
+          "coping": "cornice"
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#f1efe8",
+          "glass": "blue",
+          "surround": "band",
+          "wall_share": 0.15,
+          "group": 1
+        },
+        "entrance": "porch with two columns",
+        "door": "#6a4028",
+        "balcony": "balusters",
+        "garage": "none",
+        "extras": ["portal", "roof room"],
+        "typical_roof_things": ["water tank", "ac units", "satellite dish"]
+      },
+      {
+        "type": "strip of tiles round a flat roof",
+        "share": 0.24,
+        "floors": 2,
+        "eaves": 8.4,
+        "walls": [["#e9d3a8", 0.4], ["#efe4cb", 0.35], ["#dcb990", 0.25]],
+        "second": {
+          "what": "band",
+          "colour": "#f3eee2",
+          "material": "plaster"
+        },
+        "roof": {
+          "kind": "tiled edge",
+          "cover": "roman tile",
+          "colour": "#b0694a",
+          "pitch": 28,
+          "overhang": 0.6
+        },
+        "windows": {
+          "shape": "arched",
+          "frame": "#efe9dc",
+          "glass": "blue",
+          "surround": "arch",
+          "wall_share": 0.15,
+          "group": 1
+        },
+        "entrance": "arched porch",
+        "door": "#6a4028",
+        "balcony": "balusters",
+        "garage": "none",
+        "extras": ["bow window"],
+        "typical_roof_things": ["water tank", "ac units", "satellite dish"]
+      },
+      {
+        "type": "tiled hip roof",
+        "share": 0.18,
+        "floors": 2,
+        "eaves": 7.6,
+        "walls": [["#eadabb", 0.5], ["#e3c597", 0.3], ["#f0e8d8", 0.2]],
+        "second": {
+          "what": "band",
+          "colour": "#f3eee2",
+          "material": "plaster"
+        },
+        "roof": {
+          "kind": "hip",
+          "cover": "roman tile",
+          "colour": "#b26a48",
+          "pitch": 22,
+          "overhang": 0.6
+        },
+        "windows": {
+          "shape": "tall",
+          "frame": "#f1efe8",
+          "glass": "clear",
+          "surround": "band",
+          "wall_share": 0.15,
+          "group": 1
+        },
+        "entrance": "double-height portico",
+        "door": "#5b3a26",
+        "balcony": "balusters",
+        "garage": "none",
+        "extras": ["portal"],
+        "typical_roof_things": ["satellite dish"]
+      },
+      {
+        "type": "new white cube",
+        "share": 0.2,
+        "floors": 2,
+        "eaves": 8.8,
+        "walls": [["#f3f1ec", 0.6], ["#e4ddd0", 0.25], ["#d8d2c6", 0.15]],
+        "second": {
+          "what": "tower part",
+          "colour": "#b7a68e",
+          "material": "stone"
+        },
+        "roof": {
+          "kind": "flat",
+          "parapet": 0.9,
+          "coping": "plain"
+        },
+        "windows": {
+          "shape": "full height",
+          "frame": "#26272a",
+          "glass": "black",
+          "surround": "none",
+          "wall_share": 0.28
+        },
+        "entrance": "recess",
+        "door": "#5a3a26",
+        "balcony": "glass",
+        "garage": "none",
+        "raised": 0.5,
+        "extras": ["portal"],
+        "typical_roof_things": ["ac units"]
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.1,
+        "top": "plain",
+        "piers": 4.2,
+        "cap": "lamps"
+      },
+      "back_wall": 2.1,
+      "gate": "cast ornament",
+      "gate_colours": ["#2a2723", "#4a3322", "#8c7346"],
+      "car_shade": "fabric roof in the plot",
+      "front": "paved",
+      "pool_share": 0.15
+    }
+  },
+  {
+    "id": "typical-estate",
+    "name": "Estates of one developer",
+    "zone": "estate",
+    "evidence": "typical",
+    "series": true,
+    "text": "Repeated models of two storeys in sand and cream, low walls or open fronts, garages forward.",
+    "houses": [
+      {
+        "type": "flat roof with cornice, garage in front",
+        "share": 0.6,
+        "floors": 2,
+        "eaves": 7.6,
+        "walls": [["#e6d3ae", 0.4], ["#ecdfc6", 0.35], ["#d9bd92", 0.25]],
+        "second": {
+          "what": "band",
+          "colour": "#d9c59a",
+          "material": "plaster"
+        },
+        "roof": {
+          "kind": "flat",
+          "parapet": 0.8,
+          "coping": "cornice"
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#efe9dc",
+          "glass": "clear",
+          "surround": "band",
+          "wall_share": 0.13,
+          "group": 2
+        },
+        "entrance": "recess",
+        "door": "#6a4028",
+        "balcony": "none",
+        "garage": "double door",
+        "front": {
+          "storeys": 1,
+          "depth": 5.5,
+          "openings": "flat",
+          "roof": "balcony"
+        },
+        "raised": 0.6,
+        "typical_roof_things": ["water tank", "ac units"]
+      },
+      {
+        "type": "tiled hip roof",
+        "share": 0.4,
+        "floors": 2,
+        "eaves": 7.0,
+        "walls": [["#e6cfa2", 0.6], ["#dcb98c", 0.4]],
+        "second": {
+          "what": "band",
+          "colour": "#f3eee2",
+          "material": "plaster"
+        },
+        "roof": {
+          "kind": "hip",
+          "cover": "roman tile",
+          "colour": "#b87758",
+          "pitch": 21,
+          "overhang": 0.6
+        },
+        "windows": {
+          "shape": "arched",
+          "frame": "#efe9dc",
+          "glass": "clear",
+          "surround": "arch",
+          "wall_share": 0.13,
+          "group": 2
+        },
+        "entrance": "arched porch",
+        "door": "#6a4028",
+        "balcony": "steel rail",
+        "garage": "double door",
+        "front": {
+          "storeys": 1,
+          "depth": 5.5,
+          "openings": "segmental arch",
+          "roof": "tiled"
+        }
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "low wall",
+        "height": 1.0,
+        "top": "plain",
+        "piers": 5,
+        "cap": "plain"
+      },
+      "back_wall": 1.8,
+      "gate": "open",
+      "gate_colours": ["#3a2e24"],
+      "car_shade": "none",
+      "front": "lawn",
+      "pool_share": 0.2
+    }
+  },
+  {
+    "id": "typical-old",
+    "name": "Old quarters",
+    "zone": "old",
+    "evidence": "typical",
+    "series": false,
+    "text": "Small houses of one or two storeys from the seventies and eighties behind high plain walls, steel gates in white, green and brown.",
+    "houses": [
+      {
+        "type": "plain house",
+        "share": 0.75,
+        "floors": 2,
+        "eaves": 7.4,
+        "walls": [
+          ["#e4d4b6", 0.35],
+          ["#ece6d8", 0.35],
+          ["#d8c09a", 0.2],
+          ["#cfd6cf", 0.1]
+        ],
+        "roof": {
+          "kind": "flat",
+          "parapet": 0.9,
+          "coping": "plain"
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#d8d4ca",
+          "glass": "clear",
+          "surround": "none",
+          "wall_share": 0.1
+        },
+        "entrance": "plain door",
+        "door": "#6a4a30",
+        "balcony": "solid",
+        "garage": "none",
+        "typical_roof_things": ["water tank", "ac units", "satellite dish"]
+      },
+      {
+        "type": "house with battlements",
+        "share": 0.25,
+        "floors": 2,
+        "eaves": 7.8,
+        "walls": [["#dcc295", 0.6], ["#e8dcc2", 0.4]],
+        "roof": {
+          "kind": "flat",
+          "parapet": 1.0,
+          "coping": "merlons"
+        },
+        "windows": {
+          "shape": "arched",
+          "frame": "#7a5236",
+          "glass": "clear",
+          "surround": "arch",
+          "wall_share": 0.1
+        },
+        "entrance": "arched porch",
+        "door": "#6a4028",
+        "balcony": "balusters",
+        "garage": "none",
+        "typical_roof_things": ["water tank", "ac units", "satellite dish"]
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.2,
+        "top": "plain",
+        "cap": "plain"
+      },
+      "back_wall": 2.2,
+      "gate": "steel sheet",
+      "gate_colours": ["#efece4", "#6b4a2e", "#2f5a48"],
+      "car_shade": "fabric roof on the pavement",
+      "front": "paved",
+      "pool_share": 0
+    }
+  },
+  {
+    "id": "typical-oldtown",
+    "name": "Restored old town",
+    "zone": "oldtown",
+    "evidence": "typical",
+    "series": false,
+    "text": "Clay-coloured houses with battlements and wind towers.",
+    "houses": [
+      {
+        "type": "courtyard house",
+        "floors": 2,
+        "eaves": 7.6,
+        "walls": [["#cdae80", 0.4], ["#d8bd92", 0.35], ["#c5a275", 0.25]],
+        "second": {
+          "what": "band",
+          "colour": "#d8bd92",
+          "material": "plaster"
+        },
+        "roof": {
+          "kind": "flat",
+          "parapet": 1.1,
+          "coping": "merlons"
+        },
+        "windows": {
+          "shape": "tall",
+          "frame": "#5a3a22",
+          "glass": "clear",
+          "surround": "none",
+          "mashrabiya": true,
+          "wall_share": 0.08
+        },
+        "entrance": "recess",
+        "door": "#5a3a22",
+        "balcony": "none",
+        "garage": "none",
+        "extras": ["wind tower"]
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "none"
+      },
+      "back_wall": 0,
+      "gate": "none",
+      "front": "paved"
+    }
+  },
+  {
+    "id": "typical-frond",
+    "name": "Fronds of Palm Jumeirah",
+    "zone": "frond",
+    "evidence": "similar",
+    "series": true,
+    "text": "Large villas in cream and sand under tiled hips, side by side, garages to the street and gardens to the beach.",
+    "houses": [
+      {
+        "type": "garden and signature homes",
+        "share": 0.85,
+        "floors": 2,
+        "eaves": 7.6,
+        "walls": [["#ead9b8", 0.5], ["#efe0bf", 0.25], ["#e0c79a", 0.25]],
+        "second": {
+          "what": "band",
+          "colour": "#f3eee2",
+          "material": "plaster"
+        },
+        "roof": {
+          "kind": "hip",
+          "cover": "roman tile",
+          "colour": "#c08a6c",
+          "pitch": 21,
+          "overhang": 0.6
+        },
+        "windows": {
+          "shape": "arched",
+          "frame": "#efe9dc",
+          "glass": "clear",
+          "surround": "arch",
+          "wall_share": 0.16,
+          "group": 2
+        },
+        "entrance": "double-height portico",
+        "door": "#5b3a26",
+        "balcony": "balusters",
+        "garage": "double door",
+        "front": {
+          "storeys": 1,
+          "depth": 6,
+          "openings": "segmental arch",
+          "roof": "tiled"
+        }
+      },
+      {
+        "type": "rebuilt in white",
+        "share": 0.15,
+        "floors": 2,
+        "eaves": 9,
+        "walls": [["#f3f1ec", 0.8], ["#ddd6c9", 0.2]],
+        "roof": {
+          "kind": "flat",
+          "parapet": 0.8,
+          "coping": "plain"
+        },
+        "windows": {
+          "shape": "full height",
+          "frame": "#202225",
+          "glass": "black",
+          "surround": "none",
+          "wall_share": 0.34
+        },
+        "entrance": "recess",
+        "door": "#4a3020",
+        "balcony": "glass",
+        "garage": "double door",
+        "extras": ["portal"]
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "low wall",
+        "height": 1.4,
+        "top": "plain",
+        "piers": 4,
+        "cap": "lamps"
+      },
+      "back_wall": 1.6,
+      "gate": "cast ornament",
+      "gate_colours": ["#2a2723"],
+      "car_shade": "none",
+      "front": "paved",
+      "pool_share": 0.8
+    }
+  },
+  {
+    "id": "typical-else",
+    "name": "Anywhere else",
+    "zone": "",
+    "evidence": "typical",
+    "series": false,
+    "text": "Plain houses of one or two storeys, flat roofs, sand-coloured walls.",
+    "houses": [
+      {
+        "type": "plain house",
+        "share": 0.7,
+        "floors": 2,
+        "eaves": 7.6,
+        "walls": [["#e6d6b8", 0.4], ["#ece4d4", 0.35], ["#d8bf98", 0.25]],
+        "roof": {
+          "kind": "flat",
+          "parapet": 0.8,
+          "coping": "plain"
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#e8e2d2",
+          "glass": "clear",
+          "surround": "none",
+          "wall_share": 0.12
+        },
+        "entrance": "canopy",
+        "door": "#6a4a30",
+        "balcony": "none",
+        "garage": "none",
+        "typical_roof_things": ["water tank", "ac units", "satellite dish"]
+      },
+      {
+        "type": "house with cornice",
+        "share": 0.3,
+        "floors": 2,
+        "eaves": 7.8,
+        "walls": [["#e9d3a8", 0.5], ["#efe4cb", 0.5]],
+        "second": {
+          "what": "band",
+          "colour": "#f3eee2",
+          "material": "plaster"
+        },
+        "roof": {
+          "kind": "flat",
+          "parapet": 0.8,
+          "coping": "cornice"
+        },
+        "windows": {
+          "shape": "tall",
+          "frame": "#f1efe8",
+          "glass": "clear",
+          "surround": "band",
+          "wall_share": 0.13
+        },
+        "entrance": "porch with two columns",
+        "door": "#6a4028",
+        "balcony": "balusters",
+        "garage": "none",
+        "typical_roof_things": ["water tank", "ac units", "satellite dish"]
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.0,
+        "top": "plain",
+        "piers": 5,
+        "cap": "plain"
+      },
+      "back_wall": 2.0,
+      "gate": "steel sheet",
+      "gate_colours": ["#6b4a2e", "#e6e1d6", "#3a3b3d"],
+      "car_shade": "none",
+      "front": "paved",
+      "pool_share": 0
+    }
+  },
+  {
+    "id": "typical-shed",
+    "name": "Halls and workshops",
+    "zone": "shed",
+    "evidence": "typical",
+    "series": false,
+    "text": "Sheds of ribbed sheet or block walls, low gables, roller doors to the street, a few with offices in front.",
+    "houses": [
+      {
+        "type": "plain house",
+        "share": 0.7,
+        "floors": 2,
+        "eaves": 7.6,
+        "walls": [["#e6d6b8", 0.4], ["#ece4d4", 0.35], ["#d8bf98", 0.25]],
+        "roof": {
+          "kind": "flat",
+          "parapet": 0.8,
+          "coping": "plain"
+        },
+        "windows": {
+          "shape": "square",
+          "frame": "#e8e2d2",
+          "glass": "clear",
+          "surround": "none",
+          "wall_share": 0.12
+        },
+        "entrance": "canopy",
+        "door": "#6a4a30",
+        "balcony": "none",
+        "garage": "none",
+        "typical_roof_things": ["water tank", "ac units", "satellite dish"]
+      },
+      {
+        "type": "house with cornice",
+        "share": 0.3,
+        "floors": 2,
+        "eaves": 7.8,
+        "walls": [["#e9d3a8", 0.5], ["#efe4cb", 0.5]],
+        "second": {
+          "what": "band",
+          "colour": "#f3eee2",
+          "material": "plaster"
+        },
+        "roof": {
+          "kind": "flat",
+          "parapet": 0.8,
+          "coping": "cornice"
+        },
+        "windows": {
+          "shape": "tall",
+          "frame": "#f1efe8",
+          "glass": "clear",
+          "surround": "band",
+          "wall_share": 0.13
+        },
+        "entrance": "porch with two columns",
+        "door": "#6a4028",
+        "balcony": "balusters",
+        "garage": "none",
+        "typical_roof_things": ["water tank", "ac units", "satellite dish"]
+      }
+    ],
+    "halls": [
+      {
+        "type": "sheet hall with a gable to the street",
+        "share": 0.5,
+        "when": {
+          "area": [250, 100000]
+        },
+        "eaves": 7.5,
+        "cladding": "ribbed sheet",
+        "colour": [["#d9d4c4", 0.4], ["#c9ced0", 0.3], ["#e4e1d8", 0.3]],
+        "roof": "gable",
+        "pitch": 7,
+        "roof_colour": "#c4c2ba",
+        "parapet": 0,
+        "doors": "roller",
+        "door": {
+          "width": 4.2,
+          "height": 4.6,
+          "colour": "#8f9296",
+          "every": 14
+        },
+        "base": {
+          "height": 2.6,
+          "material": "block",
+          "colour": "#dcd6ca"
+        },
+        "windows": "rooflights",
+        "canopy": 1.2,
+        "office": "none"
+      },
+      {
+        "type": "row of units behind a flat front",
+        "share": 0.3,
+        "when": {
+          "area": [250, 100000]
+        },
+        "eaves": 7,
+        "cladding": "block",
+        "colour": [["#e2dccd", 0.5], ["#d5cdbb", 0.3], ["#cfd4d3", 0.2]],
+        "roof": "gable",
+        "pitch": 6,
+        "roof_colour": "#bdbab0",
+        "parapet": 1.4,
+        "doors": "roller",
+        "door": {
+          "width": 4,
+          "height": 4.2,
+          "colour": "#3b6ea5",
+          "every": 10
+        },
+        "sign": "board over door",
+        "band": {
+          "at": "eaves",
+          "height": 0.9,
+          "colour": "#3b6ea5"
+        },
+        "windows": "small squares",
+        "office": "none"
+      },
+      {
+        "type": "arched hall",
+        "share": 0.08,
+        "when": {
+          "area": [400, 100000]
+        },
+        "eaves": 6,
+        "cladding": "ribbed sheet",
+        "colour": "#cfd2cc",
+        "roof": "arched",
+        "roof_colour": "#cfd0ca",
+        "parapet": 0,
+        "doors": "sliding",
+        "door": {
+          "width": 5,
+          "height": 5,
+          "colour": "#9aa0a3",
+          "every": 18
+        },
+        "windows": "none"
+      },
+      {
+        "type": "hall with offices in front",
+        "share": 0.12,
+        "when": {
+          "area": [900, 100000]
+        },
+        "eaves": 9,
+        "cladding": "panels",
+        "colour": [["#dfe0dd", 0.6], ["#c8cccf", 0.4]],
+        "roof": "flat",
+        "roof_colour": "#cfcbc0",
+        "parapet": 1.2,
+        "doors": "roller",
+        "door": {
+          "width": 4.5,
+          "height": 4.8,
+          "colour": "#c9c9c4",
+          "every": 12
+        },
+        "office": "two-storey front",
+        "office_floors": 2,
+        "office_glass": "blue",
+        "windows": "high strip"
+      },
+      {
+        "type": "shed or depot",
+        "share": 0.3,
+        "when": {
+          "area": [900, 3000]
+        },
+        "eaves": 7,
+        "cladding": "ribbed sheet",
+        "colour": "#d6d3c8",
+        "roof": "gable",
+        "roof_colour": "#d4d2ca",
+        "pitch": 8,
+        "parapet": 0,
+        "base": {
+          "height": 3.0,
+          "material": "block",
+          "colour": "#b8a585"
+        },
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#b9b8b0",
+          "every": 14
+        },
+        "doors": "sliding",
+        "windows": "small squares",
+        "sign": "none",
+        "yard": "open",
+        "office": "none",
+        "canopy": 0
+      },
+      {
+        "type": "plain rendered or panel building",
+        "share": 0.3,
+        "when": {
+          "area": [900, 1000000]
+        },
+        "eaves": 7,
+        "cladding": "panels",
+        "colour": "#dccdaa",
+        "roof": "gable",
+        "roof_colour": "#d8d7d1",
+        "pitch": 5,
+        "parapet": 1,
+        "door": {
+          "width": 4.5,
+          "height": 5,
+          "colour": "#a9a69c",
+          "every": 18
+        },
+        "doors": "roller",
+        "windows": "high strip",
+        "sign": "none",
+        "yard": "walled",
+        "office": "none",
+        "office_floors": 2,
+        "office_colour": "#d9cdb2",
+        "office_glass": "blue",
+        "canopy": 0
+      }
+    ],
+    "plot": {
+      "street_wall": {
+        "kind": "high wall",
+        "height": 2.0,
+        "top": "plain",
+        "piers": 5,
+        "cap": "plain"
+      },
+      "back_wall": 2.0,
+      "gate": "steel sheet",
+      "gate_colours": ["#6b4a2e", "#e6e1d6", "#3a3b3d"],
+      "car_shade": "none",
+      "front": "paved",
+      "pool_share": 0
+    }
+  }
+]

@@ -341,6 +341,8 @@ const GONE = [
   ...["8573ed39", "f9bf4a74"],
   // An empty plot in Deira, and a low house at Al Seef that the map has 25 m high.
   ...["01091f11", "9ab8c938"],
+  // Barges in the Creek.
+  ...["5872126d", "71f0d2dc"],
   // Rings with nothing in the middle have no body, see HOLLOW in bodies.mjs.
   ...["1951ad83", "33aef9c5"],
   // Al Wasl Dome is a net; low walls stand in for it.

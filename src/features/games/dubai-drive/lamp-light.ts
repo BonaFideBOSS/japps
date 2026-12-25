@@ -30,8 +30,10 @@ const lampMaterial = () =>
 varying vec2 vAt; varying vec3 vTint; varying float vGround;
 void main() {
   vec4 p = modelMatrix * instanceMatrix * vec4(position, 1.);
-  // Tall masts over motorways carry stronger lamps than those on side streets.
-  vAt = position.xz * 2.; vTint = instanceColor * (.35 + instanceMatrix[0][0] * .03); vGround = p.y;
+  // Higher lamps are stronger, but masts over motorways spread their light so wide that
+  // the ground stays dark: 40 to 80 of 255 on pictures from moving cars.
+  float wide = instanceMatrix[0][0];
+  vAt = position.xz * 2.; vTint = instanceColor * min(.35 + wide * .03, 1.25) * mix(1., .28, smoothstep(26., 46., wide)); vGround = p.y;
   gl_Position = projectionMatrix * viewMatrix * p;
 }`,
     fragmentShader: /* glsl */ `
@@ -67,7 +69,20 @@ export function onlyFar(material: THREE.MeshBasicMaterial) {
     shader.uniforms.uLamps = shared.uLamps;
     shader.uniforms.uLampBox = shared.uLampBox;
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vSpot;")
+      .replace(
+        "#include <common>",
+        "#include <common>\nvarying vec3 vSpot; uniform vec4 uLampBox;",
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+#ifdef USE_INSTANCING
+// A pool that lies on the lamp map as a whole would not show at all, see lampReach,
+// and those are the nearest and largest ones, blended pixel by pixel.
+vec2 far_ = abs((modelMatrix * instanceMatrix[3]).xz - uLampBox.xy) + instanceMatrix[0][0] * .5;
+if (uLampBox.w > .5 && max(far_.x, far_.y) * uLampBox.z < .42) transformed *= 0.;
+#endif`,
+      )
       .replace(
         "#include <project_vertex>",
         `#include <project_vertex>

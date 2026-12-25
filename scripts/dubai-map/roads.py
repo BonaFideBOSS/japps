@@ -7,7 +7,9 @@ import numpy as np
 import shapely
 
 import decks
+import lanelines
 import lanes as known
+import roadsides
 import sites
 from common import *
 
@@ -31,6 +33,8 @@ def paved(s):
         return s["set"]
     f, b = s["lanes"][:2]
     n, k = f + b, s["kind"]
+    if s.get("strips"):
+        return n * LANE + sum(s["strips"])
     if s["link"] and k <= 4:
         return n * LANE + 1.6
     if k <= 4:
@@ -188,76 +192,24 @@ def side_of(big, small, opening):
     return 0 if right else more
 
 
-def bend(line, end, by, reach):
-    """Shift the last metres of a line sideways, to its left where `by` is positive."""
-    L = line.length
-    s = np.unique(np.r_[shapely.line_locate_point(line, shapely.points(shapely.get_coordinates(line))), np.linspace(0, reach, 13) if end == 0 else L - np.linspace(0, reach, 13)])
-    s = s[np.r_[True, np.diff(s) > 0.5]]
-    s[-1] = L
-    p = shapely.get_coordinates(shapely.line_interpolate_point(line, s))
-    d = shapely.get_coordinates(shapely.line_interpolate_point(line, np.minimum(s + 1, L))) - shapely.get_coordinates(shapely.line_interpolate_point(line, np.maximum(s - 1, 0)))
-    d /= np.hypot(*d.T)[:, None] + 1e-9
-    t = np.clip((s if end == 0 else L - s) / reach, 0, 1)
-    return shapely.linestrings(p + np.column_stack([-d[:, 1], d[:, 0]]) * (by * (1 - t * t * (3 - 2 * t)))[:, None])
-
-
-# A lane more or less: at a plain joint it opens over some 45 m; at a ramp the through
-# lanes run on straight and the smaller road moves over, as they do on the ground.
+# A lane more or less: at a plain joint it opens over a taper; at a ramp the through lanes run on
+# straight and the outer ones become the ramp, as they do on the ground. See lanelines.py.
 node, ring, through = joints(seg)
-at_node = {(i, e): c for c, v in node.items() for i, e, _ in v}
 busy = collections.Counter(c for s in seg if s["kind"] < 7 for c, _ in s["con"])
-slices, moves, tally = {}, [], collections.Counter()
-for (i, e), (j, f) in through.items():
-    a, b = seg[i], seg[j]
-    if i > j or a["kind"] > 6 or (a["kind"], a["link"], a["oneway"]) != (b["kind"], b["link"], b["oneway"]) or ring[i]:
-        continue
-    na, nb = a["lanes"][:2], b["lanes"][:2]
-    if na == (nb if e != f else nb[::-1]) or sum(na) == sum(nb):
-        continue
-    (big, x, u), (small, y, v) = sorted([(a, e, i), (b, f, j)], key=lambda q: -sum(q[0]["lanes"][:2]))
-    c = at_node[i, e]
-    other = [(k, z, h) for k, z, h in node[c] if (k, z) not in ((i, e), (j, f)) and seg[k]["kind"] < 7]
-    L = big["line"].length
-    if not other and busy[c] <= 2:
-        nf, nb = small["lanes"][:2] if x != y else small["lanes"][1::-1]
-        if big["oneway"]:
-            left = side_of(big, small, x == 0)
-            gain = (big["lanes"][0] - nf - left, left)
-        else:
-            gain = (big["lanes"][0] - nf, big["lanes"][1] - nb)
-        if min(gain) < 0 or L < 14:
-            tally["left as a step"] += 1
-            continue
-        slices.setdefault(u, {})[x] = (min(45.0, 0.45 * L) / L, gain)
-        tally["opens over a taper"] += 1
-    elif a["oneway"] and other and small["line"].length > 30:
-        way = next(h for k, z, h in node[c] if (k, z) == (v, y))  # heading away from the joint, along the smaller road
-        turnoff = {np.sign(np.sin(h - way)) for _, _, h in other if np.cos(h - way) > 0.72}
-        if len(turnoff) != 1 or any(np.cos(h - way) < 0.72 for _, _, h in other):
-            tally["at a crossing"] += 1
-            continue
-        # Positive: the ramp lies on the left of someone walking away from the joint.
-        lies = turnoff.pop() * (1 if y == 0 else -1)  # the same along the line of the road
-        by = -lies * min((big["lanes"][0] - small["lanes"][0]) * LANE / 2, 4.0)
-        moves.append((v, y, by))
-        tally["beside a ramp"] += 1
-for v, y, by in moves:
-    seg[v]["line"] = bend(seg[v]["line"], y, by, min(90.0, 0.45 * seg[v]["line"].length))
-whole, seg = seg, []
-for i, s in enumerate(whole):
-    t = slices.get(i, {})
-    stops = [w if e == 0 else 1 - w for e, (w, _) in t.items()]
-    part = known.divide(s, stops) if stops else [s]
-    for e, (_, gain) in t.items():
-        part[0 if e == 0 else -1]["open"] = (e, *gain)  # end that joins the smaller road, lanes on the right, on the left
-        # Arrows belong to the full width.
-        part[0 if e == 0 else -1]["lanes"] = (*part[0]["lanes"][:2], (), (), part[0]["lanes"][4])
-    seg += part
-del whole
+tapers, over, tally = lanelines.plan(seg, through, ring, node, side_of, busy)
+seg = lanelines.split(seg, tapers, over, known.divide)
 print("lane changes", dict(tally), "roads", len(seg))
 node, ring, through = joints(seg)
-for s in seg:
+# The look of its sides, see roadsides.py, tells how wide the shoulders are.
+ahead = np.full((len(seg), 2, 2), -1)
+for (i, e), o in through.items():
+    ahead[i, e] = o
+looks, _ = roadsides.assign([s["name"] for s in seg], np.array([s["kind"] for s in seg]), np.array([s["link"] for s in seg]), np.array([s["line"] for s in seg]), ahead)
+modelled = shapely.union_all([sites.cleared(), sites.own(), *sites.rings("plain")])
+shapely.prepare(modelled)
+for s, n in zip(seg, looks):
     if s["kind"] <= 8:
+        s["strips"] = None if shapely.intersects(modelled, s["line"]) else roadsides.strips(n, s["kind"], s["link"], s["oneway"])
         s["w"] = paved(s)
 lines = np.array([s["line"] for s in seg])
 kinds = np.array([s["kind"] for s in seg])
@@ -319,7 +271,8 @@ lim = np.maximum(gap.min(1) * 2, 3.4)
 print("widths narrowed", (lim < width[drive]).sum())
 # Mapped lanes stay, if need be narrower; where even that does not fit, the place is noted for review.
 count = np.maximum(lanes[drive], 1)
-floor = np.where(trust[drive] >= known.SPLIT, count * TIGHT + 0.5, 3.4)
+highway = np.array([s["kind"] <= 1 and s["oneway"] for s in seg])  # their lanes run on, mapped or not
+floor = np.where((trust[drive] >= known.SPLIT) | highway[drive], count * TIGHT + 0.5, 3.4)
 cap = np.full(len(seg), 99.0)
 cap[drive] = np.where((length > 12) & ~np.array(["keep" in seg[i] for i in drive]), np.maximum(lim, floor), 99)
 width = np.minimum(width, cap)
@@ -329,7 +282,7 @@ review = [dict(way=int(seg[i]["row"]), at=[round(float(v), 1) for v in seg[i]["l
 json.dump(review, open(CACHE / "lane-review.json", "w"))
 print("mapped lanes that do not fit between the mapped neighbours", len(review), "km", round(sum(q["length"] for q in review) / 1000, 1))
 # Estimated lanes give way to the space there is.
-less = (trust < known.SPLIT) & (kinds <= 8) & (lanes > 1) & (width < lanes * 2.9 + 0.3)
+less = (trust < known.SPLIT) & ~highway & (kinds <= 8) & (lanes > 1) & (width < lanes * 2.9 + 0.3)
 for i in np.flatnonzero(less):
     s, n = seg[i], max(int((width[i] - 0.3) / 2.9), 1)
     s["lanes"] = (n, 0, (), (), s["lanes"][4]) if s["oneway"] else (1, 1 if width[i] > 5.2 else 0, (), (), s["lanes"][4])
@@ -349,7 +302,7 @@ for (i, e), (j, f) in through.items():
     if alike(i, j) and abs(width[i] - width[j]) < 5:
         w_end[i, e] = (width[i] + width[j]) / 2
 # Where the first lane begins at both ends, and how wide lanes are there.
-right, lane = known.grid(kinds[:, None], single[:, None], w_end, lanes[:, None])
+right, lane = known.grid(kinds[:, None], single[:, None], w_end, lanes[:, None], np.array([s.get("strips") or (0, 0) for s in seg]))
 layout = np.stack([right, lane], 2)
 for i, s in enumerate(seg):
     if not s["open"]:
@@ -364,6 +317,15 @@ for i, s in enumerate(seg):
         m = W - m - n * w
     w_end[i, e] = W
     layout[i, e] = m - on_right * w, w
+# Every piece moves aside until its lanes meet those of the next one.
+lanelines.even(seg, through, layout, lanes)
+own_places = {i for i, s in enumerate(seg) if s["kind"] <= 4 and shapely.intersects(modelled, s["line"])}
+lanelines.apart(seg, through, w_end, own_places)
+for i, (a, b) in enumerate(lanelines.settle(seg, through, w_end, layout, lanes, own_places)):
+    if max(abs(a), abs(b)) > 0.03:
+        seg[i]["line"] = lanelines.shift(seg[i]["line"], a, b, shapely)
+lanelines.mouths(seg, through, node, w_end, layout, lanes, own_places)
+lines = np.array([s["line"] for s in seg])
 print("through pairs", len(through) // 2)
 
 # --- bridges and tunnels -------------------------------------------------------
@@ -612,6 +574,21 @@ print("street nodes lifted by service bridges only", len(pulled), [(round(up[q],
 tall = sorted(((round(h, 1), tuple(np.round(PROJ(*spot[q], inverse=True)[::-1], 4))) for q, h in src.items() if h > 2.5 * DECK), reverse=True)
 print("nodes above", 2.5 * DECK, "m:", len(tall), tall[:12])
 print("elevated nodes", len(up), "sunken", len(down))
+
+
+def thinned(p, slack):
+    """A road without the points that add nothing, in plan or in profile."""
+    w = np.column_stack([p[:, 0], p[:, 1], p[:, 2] * 2 + p[:, 3] * 40])
+    keep = [0]
+    for k in range(1, len(p) - 1):
+        u, v, q = w[keep[-1]], w[k + 1], w[keep[-1] + 1:k + 1]
+        n = v - u
+        t = ((q - u) @ n / (n @ n + 1e-9)).clip(0, 1)
+        if np.linalg.norm(q - u - t[:, None] * n, axis=1).max() > slack:
+            keep.append(k)
+    return p[[*keep, len(p) - 1]]
+
+
 P, start = [], [0]
 for s, (c, ids, lev, tun) in zip(seg, polys):
     z = np.array([up.get(q, 0) if up.get(q, 0) >= down.get(q, 0) else -down[q] for q in ids])
@@ -644,37 +621,47 @@ for s, (c, ids, lev, tun) in zip(seg, polys):
     p = np.array(pts)
     if s["kind"] <= 12:
         p[:, 2] = [ease(v, DECK if v > 0 else 6.2) for v in p[:, 2]]
-    # Drop points that add nothing, in plan or in profile.
-    if len(p) > 2 and "keep" not in s:
-        w = np.column_stack([p[:, 0], p[:, 1], p[:, 2] * 2 + p[:, 3] * 40])
-        keep = [0]
-        for k in range(1, len(p) - 1):
-            u, v, q = w[keep[-1]], w[k + 1], w[keep[-1] + 1:k + 1]
-            n = v - u
-            t = ((q - u) @ n / (n @ n + 1e-9)).clip(0, 1)
-            if np.linalg.norm(q - u - t[:, None] * n, axis=1).max() > 0.18:
-                keep.append(k)
-        keep.append(len(p) - 1)
-        p = p[keep]
-    P.append(p)
+    P.append(p if "keep" in s else thinned(p, 0.18))
 print("points before smoothing", sum(map(len, P)))
 
 
 # --- curves -----------------------------------------------------------------------
+def courses(p, before, after):
+    """Length and direction of all pieces of a road and of the next ones at both ends, and the tangent at every point:
+    that of the circle through it and both neighbours."""
+    q = p[:, :2]
+    d = np.diff(np.vstack([before if before is not None else q[0] * 2 - q[1], q, after if after is not None else q[-1] * 2 - q[-2]]), axis=0)
+    ln = np.hypot(*d.T) + 1e-9
+    u = d / ln[:, None]
+    tan = u[:-1] * ln[1:, None] + u[1:] * ln[:-1, None]
+    return ln, u, tan / (np.hypot(*tan.T)[:, None] + 1e-9)
+
+
+def pinned(p, before, after, most=120.0, aside=1.5):
+    """The same road with a point on every long straight where the bend beside it ends. `smooth` lays a curve through all
+    points; without these a straight of 2 km beside a short piece swings out by 16 m. A bend reaches one and a half
+    times as far as the shorter piece, `most` metres, or until the curve would lie `aside` metres off."""
+    ln, u, tan = courses(p, before, after)
+    out = [p[:1]]
+    for k, l in enumerate(ln[1:-1]):
+        way = u[k + 1]
+        a, b = (min(1.5 * max(ln[n], 5.0), most, aside / (0.148 * abs(v[0] * way[1] - v[1] * way[0]) + 1e-6)) for n, v in ((k, tan[k]), (k + 2, tan[k + 1])))
+        at = np.array([t for t, short in ((a / l, a), (1 - b / l, b)) if short < 0.45 * l])
+        if len(at):
+            q = p[k] + (p[k + 1] - p[k]) * at[:, None]
+            q[:, 3] = p[k, 3] if p[k, 3] == p[k + 1, 3] else 0
+            out.append(q)
+        out.append(p[k + 1:k + 2])
+    return np.vstack(out)
+
+
 def smooth(p, before, after, kind):
     """Spline through the mapped points; sharp bends get a small radius."""
     n = len(p)
-    q = p[:, :2]
-    ext = np.vstack([before if before is not None else q[0] * 2 - q[1], q, after if after is not None else q[-1] * 2 - q[-2]])
-    d = np.diff(ext, axis=0)
-    ln = np.hypot(*d.T) + 1e-9
-    u = d / ln[:, None]
+    ln, u, tan = courses(p, before, after)
     turn = np.degrees(np.arctan2(u[:-1, 0] * u[1:, 1] - u[:-1, 1] * u[1:, 0], (u[:-1] * u[1:]).sum(1)))
     if np.abs(turn).max() < (1.2 if kind <= 4 else 2.5):
         return p
-    # Tangent at each vertex: the circle through it and both neighbours.
-    tan = u[:-1] * ln[1:, None] + u[1:] * ln[:-1, None]
-    tan /= np.hypot(*tan.T)[:, None] + 1e-9
     sharp = np.abs(turn) > 48
     # Both roads at a joint leave it along the same line, so their edges meet.
     p = [*p]
@@ -744,17 +731,21 @@ def distinct(p, least):
 
 
 P = [distinct(p, 0.3) for p in P]
-Q = []
-for i, p in enumerate(P):
-    if kinds[i] in (9, 10, 12) or "keep" in seg[i]:
-        Q.append(p)
-        continue
-    near = []
-    for e in (0, 1):
-        o = through.get((i, e))
-        near.append(None if o is None else P[o[0]][1, :2] if o[1] == 0 else P[o[0]][-2, :2])
-    Q.append(distinct(smooth(p, *near, kinds[i]), 0.12))
-P = Q
+curved = ~np.isin(kinds, (9, 10, 12)) & ~np.array(["keep" in s for s in seg])
+
+
+def beyond(i, e):
+    """The next point of the road that carries on at end e of road i, as if it began right here: `shift` has moved
+    the ends sideways, each by its own amount."""
+    j, f = through.get((i, e), (None, 0))
+    if j is None:
+        return None
+    q = P[j][:, :2] if f == 0 else P[j][::-1, :2]
+    return q[1] - q[0] + P[i][0 if e == 0 else -1, :2]
+
+
+P = [pinned(p, beyond(i, 0), beyond(i, 1)) if curved[i] else p for i, p in enumerate(P)]
+P = [thinned(distinct(smooth(p, beyond(i, 0), beyond(i, 1), kinds[i]), 0.12), 0.015) if curved[i] else p for i, p in enumerate(P)]
 
 
 def clear_streets(P):
@@ -804,6 +795,6 @@ for i, s in enumerate(seg):
         turn[i, d, :len(t)] = t
 # `layout`: first lane from the right-hand edge and lane width at both ends; `span`: part of the source road.
 np.savez(CACHE / "roads2.npz", pair=pair, trust=trust, turn=turn, layout=layout, span=np.array([s["span"] for s in seg]), pts=np.vstack(P), start=start, kind=kinds, width=w_end, lanes=lanes, flag=flag,
-         row=np.array([s["row"] for s in seg]), through=link_to, ring=ring,
+         row=np.array([s["row"] for s in seg]), through=link_to, ring=ring, side=looks,
          name=np.array([lookup[s["name"]] for s in seg]), names=np.array(names))
 print("points", start[-1], "names", len(names), "km", round(shapely.length(lines[kinds <= 8]).sum() / 1000))

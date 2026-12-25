@@ -22,7 +22,7 @@ import {
 import { greensAt, readGreens, SPOTS } from "./greens";
 import { decodeHeights, decodeRelief, decodeStill } from "./grid";
 import { paintGround, paintSurface, SURFACE } from "./ground-paint";
-import { measure } from "./mesh";
+import { measure, split } from "./mesh";
 import { FINE, groundMesh, type ReliefMesh } from "./relief";
 import { buildStreet, drawLettering } from "./street";
 
@@ -63,8 +63,10 @@ export type BlockResult = {
   still: Uint8Array | null;
   photo: Picture;
   water: ImageBitmap | null;
-  roads: MeshData | null;
+  roads: MeshData[];
 };
+/** Balconies, porches and shop fronts of a square, see fitout.ts. */
+export type FitResult = Omit<Fitout, "solid"> & { solid: MeshData[] };
 /** Kerbs and furniture of one square, with the lettering of its signs. */
 export type StreetResult = {
   street: MeshData | null;
@@ -84,7 +86,7 @@ export type Response =
         | BlockResult
         | TileResult
         | ReliefMesh
-        | Fitout
+        | FitResult
         | StreetResult
         | Picture;
     }
@@ -228,7 +230,7 @@ async function unpackedTile(base: string, name: string) {
 async function run(
   r: Request,
 ): Promise<
-  BlockResult | TileResult | ReliefMesh | Fitout | StreetResult | Picture
+  BlockResult | TileResult | ReliefMesh | FitResult | StreetResult | Picture
 > {
   const name = `${r.i}_${r.j}`;
   if (r.type === "pack") {
@@ -262,13 +264,15 @@ async function run(
       terrain(r.base, r.i >> 2, r.j >> 2),
       unpackedTile(r.base, name),
     ]);
-    return fitout(
+    const { solid, ...rest } = fitout(
       packed,
       tileGround(h.heights, r.i, r.j),
       busy,
       r.x ?? 0,
       r.z ?? 0,
     );
+    // No piece weighs more than what goes to the graphics card in one frame.
+    return { solid: split(solid, 18000), ...rest };
   }
   if (r.type === "block") {
     const [h, photo, water, packed] = await Promise.all([
@@ -285,7 +289,7 @@ async function run(
       still: h.still?.slice() ?? null,
       photo,
       water,
-      roads: packed && buildMajorRoads(packed, h.heights),
+      roads: split(packed && buildMajorRoads(packed, h.heights), 16000),
     };
   }
   const [h, packed, trees] = await Promise.all([
@@ -299,15 +303,15 @@ async function run(
     trees ? greensAt(trees, r.i, r.j) : undefined,
   );
   const packing = r.packing ?? null;
-  const paint = r.size ? paintGround(packed, r.size, tile.beds) : null;
+  const { beds, yards, points } = tile;
+  const paint = r.size ? paintGround(packed, r.size, beds, yards) : null;
+  const surface = paintSurface(packed, beds, yards, points);
+  // They are in the paintings now; the page has no use for so long a list.
+  tile.beds = tile.yards = [];
   return {
     tile,
     paint: packPaint(paint, r.size ?? 0, packing),
-    surface: pack(
-      paintSurface(packed, tile.beds, tile.points),
-      SURFACE,
-      packing,
-    ),
+    surface: pack(surface, SURFACE, packing),
   };
 }
 

@@ -687,17 +687,6 @@ function square(m: Model) {
   m.fine = false;
 }
 
-/** One of the lines of beds needs lamps at its foot. */
-export const BEDPALMS: Point[] = BEDS.flatMap(([a, b]) => {
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  return [2.2, l - 2.2].map(
-    (s): Point => [
-      a[0] + ((b[0] - a[0]) * s) / l,
-      a[1] + ((b[1] - a[1]) * s) / l,
-    ],
-  );
-});
-
 export const lakesidePark = () =>
   place(STRIP, 420, (m) => {
     floor(m);

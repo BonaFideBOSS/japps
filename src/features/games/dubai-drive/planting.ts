@@ -8,11 +8,17 @@ import { hash } from "./hash";
 
 const CELL = 2;
 const CELLS = TILE / CELL;
+/** Marks no further apart hit every square, however a road runs across them. */
+const DOTS = (CELL / 2) * Math.SQRT2 - 0.01;
 const BUILT = 1;
 const ROAD = 2;
 /** Parking, pitches, pools and other ground that is in use. */
 const USED = 4;
 const PLANTED = 8;
+/** Kinds of painted ground on which nothing grows by rule, see ground-paint.ts. */
+const USED_GROUND = [
+  4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23,
+];
 
 /** Bits for what stands on a 2 m square; 0 where plants may grow. */
 export type Busy = ((x: number, z: number) => number) & {
@@ -85,8 +91,7 @@ export function occupied({ arrays, meta }: Packed): Busy {
     let ring = 0;
     for (let k = 0; k < a_k.length; k++) {
       const counts = a_n.subarray(ring, ring + a_rings[k]);
-      if ([4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19].includes(a_k[k]))
-        fill(xy, at, counts, USED);
+      if (USED_GROUND.includes(a_k[k])) fill(xy, at, counts, USED);
       for (const n of counts) at += n;
       ring += a_rings[k];
     }
@@ -99,13 +104,13 @@ export function occupied({ arrays, meta }: Packed): Busy {
     let at = 0;
     for (let k = 0; k < r_n.length; k++) {
       const w = r_a[k * 6 + 2] / 16 + 0.4;
-      const lanes = Math.max(Math.ceil((w * 2) / 1.6), 1);
+      const lanes = Math.max(Math.ceil((w * 2) / DOTS), 1);
       for (let i = at + 1; i < at + r_n[k]; i++) {
         const ax = xy[i * 2 - 2];
         const az = xy[i * 2 - 1];
         const [dx, dz] = [xy[i * 2] - ax, xy[i * 2 + 1] - az];
         const l = Math.hypot(dx, dz) || 1;
-        const steps = Math.ceil(l / 1.6);
+        const steps = Math.ceil(l / DOTS);
         for (let s = 0; s <= steps; s++)
           for (let q = 0; q <= lanes; q++) {
             const o = ((q / lanes) * 2 - 1) * w;
@@ -189,6 +194,21 @@ export function plant(
   return { plants, beds };
 }
 
+/** Plants that pictures of main roads show, by the numbers of roadsides.py. */
+const SEEN = [
+  -1,
+  PALM,
+  TREE,
+  GHAF,
+  FLAME,
+  WASHINGTONIA,
+  BALL,
+  SHRUB,
+  HEDGE,
+  BOUGAINVILLEA,
+  FLOWERS,
+];
+
 type Put = (
   kind: number,
   x: number,
@@ -197,6 +217,156 @@ type Put = (
   scale?: number,
 ) => void;
 
+/**
+ * Clipped rows are laid only where 8 m or more run through, so a hedge never
+ * ends up as a lone block. One queue per side and row.
+ */
+function rows(put: Put) {
+  const runs: number[][][] = [];
+  return (
+    slot: number,
+    kind: number,
+    step: number,
+    [x, z]: readonly [number, number],
+    turn: number,
+    scale: number,
+  ) => {
+    runs[slot] ??= [];
+    const run = runs[slot];
+    const last = run[run.length - 1];
+    if (last && (step - last[0] > 1 || last[1] !== kind)) run.length = 0;
+    run.push([step, kind, x, z]);
+    if (run.length === 4)
+      for (const [, k, u, v] of run) put(k, u, v, turn, scale);
+    else if (run.length > 4) put(kind, x, z, turn, scale);
+  };
+}
+
+/** Ends, half width and road of every stretch of asphalt and track. */
+function stretches({ r_n, r_a }: Packed["arrays"], xy: Float32Array) {
+  const out: number[][] = [];
+  let at = 0;
+  for (let k = 0; k < r_n.length; at += r_n[k++]) {
+    const half = Math.max(r_a[k * 6 + 2], r_a[k * 6 + 3]) / 16;
+    for (let i = at + 1; i < at + r_n[k]; i++)
+      out.push([...xy.subarray(i * 2 - 2, i * 2 + 2), half, k]);
+  }
+  return out;
+}
+
+/**
+ * Metres from the middle of a road at (px, pz) along (nx, nz) to the asphalt or
+ * the track that comes next, 0 where something crosses the way there.
+ */
+function reach(
+  list: number[][],
+  px: number,
+  pz: number,
+  nx: number,
+  nz: number,
+  half: number,
+) {
+  let far = Number.POSITIVE_INFINITY;
+  for (const [ax, az, bx, bz, wide] of list) {
+    const [ex, ez] = [bx - ax, bz - az];
+    const [ux, uz] = [ax - px, az - pz];
+    const l = Math.hypot(ex, ez) || 1e-6;
+    const cross = nx * ez - nz * ex;
+    if (Math.abs(cross) > l * 0.3) {
+      const s = (ux * nz - uz * nx) / cross;
+      const t = (ux * ez - uz * ex) / cross;
+      if (s > -0.05 && s < 1.05 && t > half)
+        far = Math.min(far, t - (wide * l) / Math.abs(cross));
+      continue;
+    }
+    // A street or a footpath that runs across the median.
+    const ahead = Math.max(ux * nx + uz * nz, (bx - px) * nx + (bz - pz) * nz);
+    if (Math.abs(ux * nz - uz * nx) < wide + 0.8 && ahead > half) return 0;
+  }
+  return far;
+}
+
+/**
+ * Trees, hedges and flowers that pictures show between the carriageways of a
+ * road. The strip is measured from edge to edge: most are too narrow for the
+ * squares of `busy`. `bed` is the first byte of roadsides.py.
+ */
+function median(
+  arrays: Packed["arrays"],
+  line: Float32Array,
+  k: number,
+  all: number[][],
+  bed: number,
+  busy: Busy,
+  put: Put,
+  beds: Beds,
+) {
+  const half = arrays.r_a[k * 6 + 2] / 16;
+  const lamps = arrays.u ?? [];
+  const [known, tree] = [bed & 7, SEEN[bed >> 3]];
+  const edging = known === 4 ? HEDGE : known === 3 ? FLOWERS : -1;
+  /** Those of a list that lie within 30 m of a stretch of this road. */
+  const close = (list: number[][], part: Float32Array) => {
+    let [x0, z0, x1, z1] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < part.length; i += 2) {
+      [x0, x1] = [Math.min(x0, part[i] - 30), Math.max(x1, part[i] + 30)];
+      z0 = Math.min(z0, part[i + 1] - 30);
+      z1 = Math.max(z1, part[i + 1] + 30);
+    }
+    return list.filter(
+      ([ax, az, bx, bz, , j]) =>
+        j !== k &&
+        Math.max(ax, bx) > x0 &&
+        Math.min(ax, bx) < x1 &&
+        Math.max(az, bz) > z0 &&
+        Math.min(az, bz) < z1,
+    );
+  };
+  const around = close(all, line);
+  const row = rows(put);
+  // Marked at the end, or each step would stop the next one.
+  const taken: [number, number][] = [];
+  let walked = 0;
+  for (let i = 2; i < line.length; i += 2) {
+    const l = Math.hypot(line[i] - line[i - 2], line[i + 1] - line[i - 1]);
+    if (l < 0.5) continue;
+    const dx = (line[i] - line[i - 2]) / l;
+    const dz = (line[i + 1] - line[i - 1]) / l;
+    walked += l;
+    const others = close(around, line.subarray(i - 2, i + 2));
+    const last = Math.floor(walked / 2);
+    for (let step = Math.ceil((walked - l) / 2); step <= last; step++) {
+      const s = step * 2 - (walked - l);
+      const [px, pz] = [line[i - 2] + dx * s, line[i - 1] + dz * s];
+      // The other carriageway lies to the left.
+      const wide = reach(others, px, pz, dz, -dx, half) - half;
+      const spot = (o: number): [number, number] => [px + dz * o, pz - dx * o];
+      const [x, z] = spot(half + wide / 2);
+      if (wide < 1.4 || wide > 16 || busy(x, z) & ~ROAD) continue;
+      for (const o of [-0.8, 0, 0.8]) taken.push(spot(half + wide / 2 + o));
+      beds.push(x - dx * 1.05, z - dz * 1.05, x + dx * 1.05, z + dz * 1.05);
+      beds.push(Math.min(wide - 0.5, 9), known < 4 && wide > 3 ? 0 : 1);
+      if (tree >= 0 && step % 5 === 0) {
+        // Lamps stand in the same line.
+        let free = true;
+        for (let q = 0; q < lamps.length && free; q += 5)
+          free = Math.hypot(lamps[q] * 0.04 - x, lamps[q + 1] * 0.04 - z) > 1.6;
+        if (free) put(tree, x, z);
+      }
+      if (edging >= 0 && step % 23 > 2)
+        row(
+          0,
+          edging,
+          step,
+          [x, z],
+          Math.atan2(-dz, dx) || 1e-6,
+          wide < 4 ? 0.7 : 0.9,
+        );
+    }
+  }
+  for (const [x, z] of taken) busy.mark(x, z, PLANTED);
+}
+
 function streets(
   arrays: Packed["arrays"],
   names: string[],
@@ -204,7 +374,7 @@ function streets(
   put: Put,
   beds: Beds,
 ) {
-  const { r_n, r_a, r_z, r_name, r_v } = arrays;
+  const { r_n, r_a, r_z, r_name, r_v, r_w } = arrays;
   if (!r_n) return;
   const xy = decodeLines(arrays.r_xy, r_n, 0.1);
   const near = (x: number, z: number) => {
@@ -223,15 +393,27 @@ function streets(
   };
   let at = 0;
   let budget = 14000;
+  let all: number[][] | undefined;
   for (let k = 0; k < r_n.length && budget > 0; k++) {
     const kind = r_a[k * 6];
     const flag = r_a[k * 6 + 1];
     const from = at;
     at += r_n[k];
     // Links, building sites, motorway carriageways and decks stay bare.
-    if (kind < 1 || kind > 5 || flag & 6 || r_z[from] || r_z[at - 1]) continue;
+    const [bed, verge, every] = r_w
+      ? [r_w[k * 3], r_w[k * 3 + 1], r_w[k * 3 + 2]]
+      : [0, 0, 0];
+    if (kind < 1 && bed < 2 && !verge) continue;
+    if (kind > 5 || flag & 6 || r_z[from] || r_z[at - 1]) continue;
+    const known = bed & 7;
+    const row_ = [SEEN[verge & 15], SEEN[verge >> 4]].filter((v) => v >= 0);
     const half = r_a[k * 6 + 2] / 16;
     const oneway = (flag & 1) === 1;
+    if (known > 1 && oneway && !(flag & 8)) {
+      all ??= stretches(arrays, xy);
+      const line = xy.subarray(from * 2, at * 2);
+      median(arrays, line, k, all, bed, busy, put, beds);
+    }
     const green = r_v ? r_v[k] / 255 : 0.4;
     const nature = character(
       names[r_name[k]] ?? "",
@@ -253,26 +435,7 @@ function streets(
     ]);
     const lush = green > 0.42;
     let walked = 0;
-    // Clipped rows are laid only where 8 m or more run through, so a hedge
-    // never ends up as a lone block. One queue per side and row.
-    const runs: number[][][] = [];
-    const row = (
-      slot: number,
-      kind: number,
-      step: number,
-      [x, z]: [number, number],
-      turn: number,
-      scale: number,
-    ) => {
-      runs[slot] ??= [];
-      const run = runs[slot];
-      const last = run[run.length - 1];
-      if (last && (step - last[0] > 1 || last[1] !== kind)) run.length = 0;
-      run.push([step, kind, x, z]);
-      if (run.length === 4)
-        for (const [, k, u, v] of run) put(k, u, v, turn, scale);
-      else if (run.length > 4) put(kind, x, z, turn, scale);
-    };
+    const row = rows(put);
     for (let i = from + 1; i < at; i++) {
       const [ax, az] = [xy[i * 2 - 2], xy[i * 2 - 1]];
       const l = Math.hypot(xy[i * 2] - ax, xy[i * 2 + 1] - az);
@@ -301,6 +464,8 @@ function streets(
             pz + nz * o,
           ];
           if (oneway && stop & ROAD && free < 15) {
+            // Bare or planted as pictures show it, see `median`.
+            if (known) continue;
             // The strip between two carriageways.
             const c = half + 0.4 + free / 2 + 0.3;
             const [x, z] = spot(c);
@@ -340,6 +505,24 @@ function streets(
           }
           // Verges lie beyond the pavement.
           if (free < 5) continue;
+          if (row_.length || known) {
+            // Rows behind the barrier, only where pictures show them.
+            if (side === (oneway ? -1 : side) && row_.length) {
+              const each = Math.max(Math.round(every / 2), 2);
+              const [u, v] = spot(half + 5.3 + (step % 3) * 0.4);
+              for (const [i, plant] of row_.entries()) {
+                if (plant === HEDGE) {
+                  if (step % 31 > 3)
+                    row(12 + side, HEDGE, step, spot(half + 7.6), turn, 0.86);
+                } else if (step % (each * row_.length) === i * each) {
+                  put(plant, u, v);
+                  busy.mark(u, v, PLANTED);
+                  budget--;
+                }
+              }
+            }
+            continue;
+          }
           const [x, z] = spot(half + 4.9);
           if (!near(x, z)) continue;
           const gap = kind === 5 ? 8 : 5;
@@ -380,7 +563,7 @@ const GARDENS = 9000;
  * shade trees and palms along the walls, bushes and bougainvillea below them.
  */
 function gardens(arrays: Packed["arrays"], busy: Busy, put: Put) {
-  const { b_n, b_rings, b_s } = arrays;
+  const { b_n, b_rings, b_s, b_f } = arrays;
   if (!b_n) return;
   const xy = decodeLines(arrays.b_xy, b_n, 0.1);
   let villas = 0;
@@ -393,7 +576,8 @@ function gardens(arrays: Packed["arrays"], busy: Busy, put: Put) {
     const from = at;
     for (let r = 0; r < b_rings[k]; r++) at += b_n[ring++];
     const seed = hash(xy[from * 2], xy[from * 2 + 1]);
-    if (b_s[k] !== 0 || n < 4 || seed > 0.92) continue;
+    // Houses of a known kind bring their own garden, see homes/plot.ts.
+    if (b_s[k] !== 0 || b_f?.[k * 2 + 1] || n < 4 || seed > 0.92) continue;
     // Some owners plant little; most leave no corner free.
     const many = Math.round(most * (seed < 0.6 ? 1 : 0.55));
     for (let t = 0; t < many; t++) {

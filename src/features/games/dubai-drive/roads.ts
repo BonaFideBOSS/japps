@@ -17,6 +17,7 @@ import {
   Solid,
   sweep,
 } from "./solid";
+import { barrier, gantries } from "./verges";
 
 /** Across, along, half width, distance to both ends, lane coordinate, lane width. */
 export const ROAD_SIZE = 7;
@@ -44,6 +45,8 @@ export interface Lanes {
   backward: number;
   /** 3 mapped, 2 mapped total, 1 carried on along the road, 0 usual for the class. */
   trust: number;
+  /** Roads that lie on top of this one where they share the asphalt, 0 to 3. */
+  under: number;
   /** First lane from the right-hand edge and lane width, at both ends. */
   right: [number, number];
   width: [number, number];
@@ -55,7 +58,8 @@ export function lanesOf(arrays: Packed["arrays"], k: number): Lanes {
   if (r_l && r_g)
     return {
       forward: r_l[k * 2] % 16,
-      trust: r_l[k * 2] >> 4,
+      trust: (r_l[k * 2] >> 4) & 3,
+      under: r_l[k * 2] >> 6,
       backward: r_l[k * 2 + 1],
       right: [r_g[k * 4] / 100, r_g[k * 4 + 2] / 100],
       width: [r_g[k * 4 + 1] / 100, r_g[k * 4 + 3] / 100],
@@ -72,16 +76,28 @@ export function lanesOf(arrays: Packed["arrays"], k: number): Lanes {
     forward: total || (flag & 1 ? half * 2 : half),
     backward: total || flag & 1 ? 0 : half,
     trust: 0,
+    under: 0,
     right: [spare[0] * share, spare[1] * share],
     width: [(ends[0] - spare[0]) / count, (ends[1] - spare[1]) / count],
   };
+}
+
+/** How worn the asphalt of a road looks, 1 to 15; a road without a name is in between. */
+function age(name: string | undefined) {
+  if (!name) return 5;
+  // Both carriageways of a highway were laid at once.
+  const plain = name.replace(/\s*\(.*/, "").toLowerCase();
+  let h = 7;
+  for (let i = 0; i < plain.length; i++)
+    h = (h * 31 + plain.charCodeAt(i)) % 65521;
+  return 2 + (h % 11);
 }
 
 /** Plain asphalt without markings, see road-material.ts. */
 const FILL = 14;
 const concrete: Look = [190, 184, 172, CONCRETE];
 const pale: Look = [204, 199, 188, CONCRETE];
-const sandstone: Look = [205, 183, 146, PANELS];
+const sandstone: Look = [198, 172, 146, PANELS];
 /** Walls under ramps that rise.py marks as bare concrete. */
 const bare: Look = [193, 191, 185, PANELS];
 const steel: Look = [168, 172, 174, METAL];
@@ -117,7 +133,7 @@ export function roads(
   fills(arrays, ground, surface);
   barriers(arrays, ground, rails, trim);
   piers(arrays, ground, solid);
-  frames(arrays, ground, rails);
+  gantries(arrays, ground, rails, trim);
   if (!arrays.r_n) return { surface, solid, lid, streets, girders };
   const { r_n, r_z, r_f, r_a, r_name, r_xr } = arrays;
   const streetNames = meta.streets as string[];
@@ -128,7 +144,8 @@ export function roads(
     const flag = r_a[k * 6 + 1];
     const w0 = r_a[k * 6 + 2] / 16;
     const w1 = r_a[k * 6 + 3] / 16;
-    const phase = r_a[k * 6 + 4] / 28;
+    // Railways keep half the gap between their tracks here, roads where their dashes begin.
+    const phase = r_a[k * 6 + 4] / (kind >= 20 ? 28 : 7);
     const lanes = lanesOf(arrays, k);
     const extra = r_a[k * 6 + 5] >> 4;
     let line: number[][] = [];
@@ -168,10 +185,13 @@ export function roads(
       }
     // Level junction areas are drawn once, by fills().
     if (level && kind <= 8 && extra & 1) continue;
+    const name = streetNames[r_name[k]];
+    // A main road covers the ramps that begin or end in its lanes. Crossings lie on all of them.
+    const order = kind <= 8 && !(flag & 8) ? 3 - lanes.under : 0;
     const code = [
-      kind,
+      kind + 32 * order,
       kind === 21 ? 1 : flag,
-      lanes.forward + lanes.backward,
+      lanes.forward + lanes.backward + (kind <= 8 ? age(name) * 16 : 0),
       kind >= 20 ? 0 : (extra % 16) + lanes.forward * 16,
     ];
     /** Lane coordinate and lane width at `x` across and `s` along; 0 is the first lane line on the right. */
@@ -182,11 +202,13 @@ export function roads(
       return [(x + half - right) / wide, wide];
     };
     // Merging decks overlap; small steps keep the wider road steadily on top.
-    const step = level || kind > 8 ? 0 : 0.012 * (8 - kind) + 0.003 * (k % 4);
+    const step = level || kind > 8 ? 0 : 0.012 * (8 - kind);
     // Tracks and crossings lie on asphalt that other streets draw as well.
     const tram = kind === 21;
     const proud = tram || (kind <= 8 && flag & 8) ? 0.012 : 0;
-    const lift = (kind === 9 || kind === 12 ? ROAD - 0.02 : ROAD) + proud;
+    // By order too: close to the eye a shader's bias is no more than the rounding of coordinates.
+    const lift =
+      (kind === 9 || kind === 12 ? ROAD - 0.02 : ROAD) + proud + 0.003 * order;
     const edge = line.map((p, i) => {
       const w = w0 + ((w1 - w0) * along[i]) / total;
       const lx = p[0] + n[i][0] * w;
@@ -242,18 +264,20 @@ export function roads(
     }
     if (tram) tramRails(surface, line, n, edge, along, phase, lift, ground);
     if (level) continue;
-    if (kind >= 20) {
+    // Trams climb between low walls like a footbridge, not in the metro's trough.
+    const track = kind >= 20 && kind !== 21;
+    if (track) {
       rail(line, n, edge, kind, phase, extra, solid);
       if (line.some((p) => p[1] < 0)) trench(line, edge, solid, lid, ground);
     } else deck(line, n, edge, along, kind, solid, ground);
     if (line.some(carried)) {
       const own = new Solid();
-      if (kind >= 20) rail(line, n, edge, kind, phase, extra, own, true);
+      if (track) rail(line, n, edge, kind, phase, extra, own, true);
       else deck(line, n, edge, along, kind, own, ground, true);
       const [x, , z] = line.filter(carried)[line.filter(carried).length >> 1];
       if (own.count) girders.push({ solid: own, x, z });
     }
-    if (kind >= 20) continue;
+    if (track) continue;
     trench(line, edge, solid, lid, ground);
   }
   return { surface, solid, lid, streets, girders };
@@ -654,33 +678,19 @@ function barriers(
     for (const p of line) p[1] += ground(p[0], p[2]) + ROAD;
     const n = offsets(line);
     const kind = e_k[k];
-    if (kind === 0 || kind === 2) {
-      const h = kind ? 0.86 : 1.02;
+    if (barrier(kind, line, solid, trim, posts)) continue;
+    if (kind === 0) {
       const half: [number, number][] = [
         [0.3, -0.05],
         [0.29, 0.1],
         [0.15, 0.36],
-        [0.1, h],
-        [0, h],
+        [0.1, 1.02],
+        [0, 1.02],
       ];
-      for (const sign of [1, -1])
-        sweep(solid, line, n, half, kind ? concrete : pale, sign);
-    } else if (kind === 1) {
-      const beam: [number, number][] = [
-        [0.05, 0.44],
-        [0.09, 0.5],
-        [0.05, 0.6],
-        [0.09, 0.7],
-        [0.05, 0.76],
-      ];
-      for (const sign of [1, -1]) sweep(solid, line, n, beam, steel, sign);
-      posts(line, 4, (x, y, z, a) => {
-        trim.place(x, y, z, a);
-        trim.box(0.09, 0.95, 0.07, 0, -0.25, 0, steel);
-      });
+      for (const sign of [1, -1]) sweep(solid, line, n, half, pale, sign);
     } else if (kind === 4) {
       // The fence down the median of Sheikh Zayed Road.
-      const pale: Look = [168, 172, 174, FENCE];
+      const pale: Look = [196, 200, 202, FENCE];
       sweep(
         solid,
         line,
@@ -781,7 +791,7 @@ function piers(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
     }
     const r = Math.min(0.62 + half * 0.1, 1);
     const cap = Math.min(half, 3.2);
-    const start = Math.max(top - 1.7, 0.5);
+    const start = Math.max(top - 2.6, 0.5);
     solid.turned(
       [
         [r, -0.5],
@@ -790,11 +800,11 @@ function piers(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
       10,
       concrete,
     );
-    // The cap grows out of the column and widens across the road only.
+    // Like a goblet: the cap grows out of the column in a curve, mostly across the road.
     const sides = 10;
     const grow = Math.max(cap - r, 0);
-    const levels = [0, 1].map(
-      (t) => [grow * t ** 1.5, start + (top - start) * t] as const,
+    const levels = [0, 0.45, 0.8, 1].map(
+      (t) => [grow * t ** 2.1, start + (top - start) * t] as const,
     );
     for (let l = 1; l < levels.length; l++) {
       const [e0, y0] = levels[l - 1];
@@ -824,58 +834,6 @@ function piers(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
           solid.index.push(q - 2, q - 1, q, q, q - 1, q + 1);
         }
       }
-    }
-  }
-}
-
-/** Where the panels of a direction sign hang: centre, width and height. */
-export function signPanel(
-  half: number,
-  type: number,
-  count: number,
-  i: number,
-) {
-  const height = 3.1;
-  // Models face the driver, whose right-hand side is +x.
-  if (type === 1) {
-    const width = Math.min(5.6, half * 1.5);
-    return { x: half - width / 2 - 0.2, y: 5.7, width, height };
-  }
-  const room = (half * 2 - 1) / count;
-  const width = Math.min(room - 0.4, 6.8);
-  return { x: -half + 0.5 + room * (i + 0.5), y: 5.7, width, height };
-}
-
-/** Gantries over main roads. Their lettering appears with the near detail. */
-function frames(arrays: Packed["arrays"], ground: Ground, solid: Solid) {
-  const { g } = arrays;
-  if (!g) return;
-  const grey: Look = [176, 180, 182, METAL];
-  const blue: Look = [18, 62, 128, PLAIN];
-  for (let k = 0; k < g.length; k += 7) {
-    const [x, z] = [g[k] * 0.04, g[k + 1] * 0.04];
-    const half = g[k + 4] / 100;
-    const [type, count] = [g[k + 5], g[k + 6]];
-    solid.place(x, ground(x, z) + ROAD + g[k + 2] / 100, z, g[k + 3] / 5000);
-    // Wide roads get a full portal, others a single arm from the right.
-    const left = type === 1 ? half - Math.min(5.6, half * 1.5) - 0.4 : -half;
-    const width = half - left;
-    solid.box(0.5, 9.4, 0.5, half, -0.3, -0.35, grey);
-    if (!type) solid.box(0.5, 9.4, 0.5, -half, -0.3, -0.35, grey);
-    // A light truss: four chords and slanted struts.
-    for (const y of [6.3, 7.9])
-      for (const d of [-0.1, -0.6])
-        solid.box(width, 0.13, 0.13, (half + left) / 2, y, d, grey);
-    const bays = Math.max(Math.round(width / 1.7), 1);
-    for (let i = 0; i < bays; i++) {
-      const [a, b] = [i, i + 1].map((q) => left + (width * q) / bays);
-      const [p, q] = i % 2 ? [6.35, 7.95] : [7.95, 6.35];
-      for (const d of [-0.1, -0.6])
-        solid.tube([a, p, d], [b, q, d], 0.045, 0.045, 4, grey);
-    }
-    for (let i = 0; i < count; i++) {
-      const s = signPanel(half, type, count, i);
-      solid.box(s.width, s.height, 0.08, s.x, s.y, 0.06, blue);
     }
   }
 }
@@ -984,6 +942,8 @@ export function buildMajorRoads(
     line = drape(line, ground);
     const o = offsets(line);
     const w = a[k * 2 + 1] / 16;
+    // Eight more: the white light of main roads, see road-material.ts.
+    const code = [a[k * 2], 1, 2, a[k * 2] < 2 ? 40 : 32];
     for (let i = 0; i < line.length; i++) {
       const p = line[i];
       const y = ground(p[0], p[2]) + p[1] - 0.25;
@@ -992,14 +952,14 @@ export function buildMajorRoads(
         y,
         p[2] + o[i][1] * w,
         [-w, 0, w, 99, 99, 0, w],
-        [a[k * 2], 1, 2, 32],
+        code,
       );
       mesh.vertex(
         p[0] - o[i][0] * w,
         y,
         p[2] - o[i][1] * w,
         [w, 0, w, 99, 99, 2, w],
-        [a[k * 2], 1, 2, 32],
+        code,
       );
       if (i && line[i - 1][1] >= -0.1 && p[1] >= -0.1)
         mesh.index.push(v - 2, v, v - 1, v - 1, v, v + 1);

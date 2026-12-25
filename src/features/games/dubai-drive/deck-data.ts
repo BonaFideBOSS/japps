@@ -205,8 +205,8 @@ export const deckData = [
       90, 54.95, -30.55, 90,
     ],
     towers: [
-      { name: "Laguna Tower", box: [-9.6, -84.2, 24.1, -37.0] },
       { name: "Dubai Gate 2", box: [29.9, -18.3, 69.8, 14.9] },
+      { name: "Laguna Tower", box: [-9.6, -84.2, 24.1, -37.0] },
       { name: "Lakeside Residence", box: [-66.3, -21.4, -28.4, 15.3] },
     ],
   },
@@ -447,9 +447,9 @@ export const deckData = [
       -33.04, 90, 46.58, -30.54, 90, 46.58, -28.04, 90,
     ],
     towers: [
-      { name: "Wind Tower 2", box: [28.7, -18.7, 69.5, 23.1] },
       { name: "Lake View Tower", box: [0.4, -77.3, 25.3, -36.3] },
       { name: "Wind Tower 1", box: [-79.0, -17.7, -35.6, 24.0] },
+      { name: "Wind Tower 2", box: [28.7, -18.7, 69.5, 23.1] },
     ],
   },
   {
@@ -1019,7 +1019,7 @@ export const deckData = [
     ring: 17.9,
     half: [14.4, 14.4],
     foot: 70.0,
-    end: 78.2,
+    end: 78.8,
     runs: [false, false, false, false, false],
     aisles: [26.9, 26.7],
     gates: [
@@ -3721,9 +3721,9 @@ export const deckData = [
       270, 25.86, -41.68, 270, 25.86, -39.18, 270,
     ],
     towers: [
+      { name: "Reef Tower", box: [26.3, -16.2, 66.6, 12.0] },
       { name: "O2 Residence", box: [-19.8, -82.4, 11.4, -39.1] },
       { name: "Madina Tower", box: [-68.6, -18.8, -27.5, 13.8] },
-      { name: "Reef Tower", box: [26.3, -16.2, 66.6, 12.0] },
     ],
   },
   {
@@ -4759,8 +4759,8 @@ export const deckData = [
       29.09, -38.16, 90, 29.09, -35.66, 90, 29.09, -33.16, 90,
     ],
     towers: [
-      { name: "Green Lakes 1", box: [36.2, -20.2, 73.1, 12.8] },
       { name: "Green Lakes 2", box: [-19.0, -78.4, 17.9, -45.4] },
+      { name: "Green Lakes 1", box: [36.2, -20.2, 73.1, 12.8] },
       { name: "Green Lakes 3", box: [-64.2, -18.8, -27.3, 14.2] },
     ],
   },
@@ -5689,7 +5689,7 @@ export const deckData = [
     ring: 19.0,
     half: [14.4, 14.4],
     foot: 73.0,
-    end: 81.8,
+    end: 81.2,
     runs: [false, false, false, false, false],
     aisles: [26.9, 26.9],
     gates: [
@@ -5955,9 +5955,9 @@ export const deckData = [
       90, 24.13, -38.19, 90, 24.13, -35.69, 90, 24.13, -33.19, 90,
     ],
     towers: [
-      { name: "Jumeirah Bay 1", box: [35.0, -7.9, 75.9, 22.6] },
       { name: "Jumeirah Bay 2", box: [-24.4, -72.6, 2.6, -30.3] },
       { name: "Jumeirah Bay 3", box: [-74.2, -12.4, -28.5, 15.9] },
+      { name: "Jumeirah Bay 1", box: [35.0, -7.9, 75.9, 22.6] },
     ],
   },
   {

@@ -2,11 +2,20 @@
 // has no dependency on the renderer, so it can be tested on its own.
 import { buildings } from "./buildings";
 import { decksNear, takenByDeck } from "./decks";
-import { yardWalls } from "./fitout";
 import type { Packed } from "./format";
 import type { Greens } from "./greens";
 import { TILE } from "./grid";
-import { type Ground, hash, Mesh, type MeshData, split } from "./mesh";
+import { plotGround, plotOf, plotPlants, plotWalls } from "./homes/plot";
+import { aroundOf } from "./homes/tile";
+import {
+  type Ground,
+  hash,
+  Mesh,
+  type MeshData,
+  split,
+  squareOf,
+  weld,
+} from "./mesh";
 import { occupied, plant } from "./planting";
 import { lines, ROAD_SIZE, roads, splitRoad } from "./roads";
 import { BOULDER } from "./rubble";
@@ -35,8 +44,8 @@ export interface TileData {
   rails: MeshData[];
   /** Posts and benches that only show from nearby. */
   trims: MeshData[];
-  /** Garden walls. */
-  walls: MeshData | null;
+  /** Garden walls by squares of 500 m. */
+  walls: MeshData[];
   lids: MeshData | null;
   /** Instances: x, y, z, rotation, scale per item, keyed by kind. */
   points: Record<number, Float32Array>;
@@ -54,6 +63,8 @@ export interface TileData {
   streetPoints: Float32Array;
   /** Strips of lawn and soil for the ground paint. */
   beds: number[];
+  /** Paving and lawns of gardens, see plotGround. */
+  yards: number[];
 }
 
 export function buildTile(
@@ -144,8 +155,20 @@ export function buildTile(
 
   const shells = buildings(data, ground, busy);
   if (shells.stones.length) points[BOULDER] = shells.stones;
-  const walls = new Mesh();
-  yardWalls(data, ground, walls);
+  const walls = Array.from({ length: 16 }, () => new Mesh());
+  const yards: number[] = [];
+  for (const [s, house] of shells.homes) {
+    plotOf(
+      s,
+      house,
+      aroundOf(data, s, (x, z) => (busy(x, z) & 2) > 0),
+    );
+    plotWalls(walls[squareOf(s.x, s.z)], s, house, ground);
+    plotGround(s, house, yards);
+    plotPlants(s, house, busy, (kind, x, z, size) =>
+      add(kind, x, z, hash(z, x) * 6.283, size),
+    );
+  }
   const solar: number[] = [];
   const s = arrays.s ?? [];
   for (let i = 0; i < s.length; i += 5) {
@@ -170,22 +193,23 @@ export function buildTile(
   const instances: Record<number, Float32Array> = {};
   for (const [kind, list] of Object.entries(points))
     instances[Number(kind)] = new Float32Array(list);
+  // No piece weighs more than about 2 MB, which goes to the card in one frame.
+  const wall = (m: Mesh) => split(m.build("aWall", 4, "aColor"), 18000);
+  const lanes = splitRoad(surface.build("aRoad", ROAD_SIZE, "aCode"));
   return {
-    buildings: split(shells.mesh.build("aWall", 4, "aColor"), 18000),
-    tops: shells.tops
-      .map((m) => m.build("aWall", 4, "aColor"))
-      .filter((m) => m !== null),
+    buildings: wall(shells.mesh),
+    tops: shells.tops.flatMap(wall),
     signs: new Float32Array(shells.signs),
     signNames: shells.names,
-    roads: split(splitRoad(surface.build("aRoad", ROAD_SIZE, "aCode")), 20000),
+    roads: split(weld(lanes), 16000),
     structures: split(solid.build(), 30000),
     girders: made.girders.flatMap(({ solid, x, z }) => {
       const data = solid.build();
       return data ? [{ data, x, z }] : [];
     }),
-    rails: split(rails.build(), 12000),
-    trims: split(trim.build(), 9000),
-    walls: walls.build("aWall", 4, "aColor"),
+    rails: split(rails.build(), 12000, true),
+    trims: split(trim.build(), 9000, true),
+    walls: walls.flatMap(wall),
     lids: lid.build("aNone", 1),
     points: instances,
     lamps: new Float32Array(lamps),
@@ -197,5 +221,6 @@ export function buildTile(
     streets: meta.streets as string[],
     streetPoints: new Float32Array(streets),
     beds,
+    yards,
   };
 }

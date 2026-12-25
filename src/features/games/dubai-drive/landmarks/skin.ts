@@ -10,8 +10,6 @@ export const METAL = 1;
 export const GLASS = 2;
 /** Openings set back into a wall. */
 export const WINDOWS = 3;
-/** Open balconies between white slabs, glazing behind. */
-export const BALCONY = 4;
 export const GRASS = 5;
 /** Etched gold plates of the Dubai Frame. */
 export const GOLD = 6;

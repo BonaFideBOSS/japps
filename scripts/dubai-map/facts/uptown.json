@@ -49,7 +49,8 @@
       "trim": "#8f9296",
       "glass": "black",
       "crown": "flat",
-      "source": "under construction until 2028 (DMCC, April 2026; OpenStreetMap, September 2026): bare concrete frame, height as mapped"
+      "source": "shell of 59 m on 24 December 2026, modelled after photographs (landmarks/uptown-raw.ts)",
+      "remove": true
     },
     {
       "id": "f601723d",
@@ -62,7 +63,8 @@
       "trim": "#8f9296",
       "glass": "black",
       "crown": "flat",
-      "source": "under construction until 2028 (DMCC, April 2026; OpenStreetMap, September 2026): bare concrete frame, height as mapped"
+      "source": "shell of 59 m on 24 December 2026, modelled after photographs (landmarks/uptown-raw.ts)",
+      "remove": true
     },
     {
       "id": "6b197c6e",

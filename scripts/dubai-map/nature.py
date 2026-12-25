@@ -59,8 +59,8 @@ def lattice(q, dx, dy, inset):
     return p[shapely.contains_xy(shapely.buffer(q, -inset * 0.5), p[:, 0], p[:, 1])], t
 
 
-def roundabouts(pts, start, kind, flag, width):
-    """Islands of ring junctions: polygon inside the carriageway."""
+def roundabouts(pts, start, kind, flag, width, buildings=()):
+    """Islands of ring junctions: polygon inside the carriageway. A block with streets round it is none."""
     ok = np.flatnonzero((flag & 1 > 0) & (kind >= 1) & (kind <= 6) & (np.abs(np.maximum.reduceat(np.abs(pts[:, 2]), start[:-1])) < 0.1))
     lines = shapely.linestrings(pts[:, :2], indices=np.repeat(np.arange(len(start) - 1), np.diff(start)))
     rings = shapely.get_parts(shapely.polygonize(shapely.get_parts(shapely.node(shapely.multilinestrings(lines[ok])))))
@@ -68,7 +68,12 @@ def roundabouts(pts, start, kind, flag, width):
     rings = rings[(area > 90) & (area < 9000) & (4 * np.pi * area / edge ** 2 > 0.86)]
     half = np.median(width[ok]) / 2 + 0.6
     inner = shapely.buffer(rings, -half)
-    return inner[shapely.area(inner) > 12]
+    inner = inner[shapely.area(inner) > 12]
+    if len(buildings):
+        i, b = shapely.STRtree(buildings).query(inner, predicate="intersects")
+        built = np.bincount(i, shapely.area(shapely.intersection(inner[i], shapely.make_valid(buildings[b]))), len(inner))
+        inner = inner[built < 0.25 * shapely.area(inner)]
+    return inner
 
 
 def furnish(land_use, land, buildings, ndvi, sdf, rings, roads):

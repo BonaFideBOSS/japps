@@ -82,8 +82,11 @@ test("direction, counts and trust are kept apart in the tiles", () => {
         lanes.width[e] > 1.9 && lanes.width[e] < 6.6,
         `lane of ${lanes.width[e]} m on a road of ${half[e] * 2} m`,
       );
-      // A lane that opens may still lie outside the asphalt, never the others.
-      assert.ok(lanes.right[e] > -4 * 3.8 && lanes.right[e] < 6);
+      // A lane that opens may still lie outside the asphalt, never the others;
+      // on the right there is room for a shoulder or for a road that joins.
+      const free = half[e] * 2 - lanes.width[e] * count;
+      assert.ok(lanes.right[e] > -4 * 3.8);
+      assert.ok(lanes.right[e] < Math.max(6, free + 0.5));
     }
   }
   assert.ok(mapped / roads.filter((r) => r.kind <= 3).length > 0.7);

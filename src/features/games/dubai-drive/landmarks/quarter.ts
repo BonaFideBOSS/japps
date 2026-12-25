@@ -211,9 +211,11 @@ export class Quarter extends THREE.Mesh {
     this.waiting.push(piece);
   }
 
-  /** Sends up to so many bytes and says how many it were. */
-  send(most: number) {
-    let sent = 0;
+  /**
+   * Sends up to so many bytes, counting what others `sent` in this frame, and says
+   * how many it are now.
+   */
+  send(most: number, sent = 0) {
     while (this.waiting.length && sent < most) {
       const [piece] = this.waiting;
       const helping = piece.due[0];

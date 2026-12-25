@@ -4,12 +4,11 @@
 import * as THREE from "three";
 import { shared } from "./shaders";
 
-/** Layers of the array, with the width in metres each one covers. */
-export const GRAVEL = 0; // 3 m of packed sand with stones
-export const RIPPLES = 1; // 3 m of wind-blown sand
-export const LAWN = 2; // 1.6 m of clipped grass
-export const ROCK = 3; // 8 m of broken rock
-export const CONCRETE = 4; // 3 m of worn concrete or asphalt
+/**
+ * Layers of the array, with the width in metres each one covers: 0 packed sand
+ * with stones (3), 1 wind-blown sand (3), 2 clipped grass (1.6), 3 broken rock
+ * (8), 4 worn concrete or asphalt (3).
+ */
 const LAYERS = 5;
 
 const bake = /* glsl */ `

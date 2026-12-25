@@ -72,7 +72,8 @@ export class Town {
   readonly raiser: Raiser;
   private wishes: Wishes;
   private shelf: Shelf;
-  private dock: Dock;
+  /** The map around the models goes to the card through it as well. */
+  readonly dock: Dock;
   private gl: WebGL2RenderingContext;
   private finishes = new Finishes();
   private quarters = new Map<string, Quarter>();
@@ -402,19 +403,18 @@ export class Town {
 
   // ----- every frame -----
 
-  /** Does a little of whatever there is to do. */
-  work(dt: number) {
+  /**
+   * Does a little of whatever there is to do. While nothing can be seen yet, `haste`
+   * times as much may go to the graphics card.
+   */
+  work(dt: number, haste = 1) {
     const start = performance.now();
     // Where frames take long anyway, a little more hurts nobody.
     const most = Math.min(Math.max(dt * 160, 3), 14);
     const spare = (share = 1) => performance.now() - start < most * share;
     this.raiser.ask(dt);
     while (this.chores.length && spare(0.6)) this.chores.shift()?.();
-    // One helping for each frame, whoever needs it.
-    let sent = 0;
-    for (const quarter of this.quarters.values())
-      if (sent < HELPING && quarter.busy) sent += quarter.send(HELPING - sent);
-    if (!sent) this.dock.send();
+    this.send(HELPING * haste);
     for (const check of this.later.splice(0)) check();
     // Small models go to the card with the next picture, so only a few.
     for (let k = 0; k < 8 && spare(); k++) {
@@ -423,6 +423,16 @@ export class Town {
       this.present(next.part, next.parcel);
     }
   }
+
+  /** One helping for each frame: of the quarters and of the dock in turns. */
+  private send(most: number) {
+    this.dockFirst = !this.dockFirst;
+    let sent = this.dockFirst ? this.dock.send(most) : 0;
+    for (const quarter of this.quarters.values())
+      if (quarter.busy) sent = quarter.send(most, sent);
+    if (!this.dockFirst) this.dock.send(most, sent);
+  }
+  private dockFirst = false;
 
   /** Moves on what fades; true while there is any. */
   fade(dt: number) {
