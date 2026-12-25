@@ -1,6 +1,7 @@
 // Red lights that warn aircraft of tall buildings, blinking at night. All of
 // them are one draw call; the graphics card does the blinking.
 import * as THREE from "three";
+import { MIRRORED } from "./layers";
 import { shared } from "./shaders";
 
 /** Buildings from this height on carry them, in metres. */
@@ -56,6 +57,7 @@ void main() {
     this.points = new THREE.Points(new THREE.BufferGeometry(), material);
     this.points.frustumCulled = false;
     this.points.userData.lamp = true;
+    this.points.layers.enable(MIRRORED);
     this.points.visible = false;
     this.raise([]);
   }

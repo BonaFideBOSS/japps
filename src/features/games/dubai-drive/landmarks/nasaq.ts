@@ -12,6 +12,16 @@ import { pearlShops } from "./nasaq-pearl-shops";
 import { streetThings } from "./nasaq-scene";
 import { westside } from "./nasaq-westside";
 import { yards } from "./nasaq-yards";
+import {
+  core,
+  crown,
+  LONG,
+  longFront,
+  shortFront,
+  WIDE,
+} from "./nasaq-zumurud";
+import { lowBlock } from "./nasaq-zumurud-low";
+import { supermarket } from "./nasaq-zumurud-shop";
 
 const middle = (a: Point, b: Point): Point => [
   (a[0] + b[0]) / 2,
@@ -43,6 +53,12 @@ const fence = (x: number): Point => {
 const bends = (from: number, end: number) =>
   [-709, -720, -748, -760].filter((x) => x < from - 4 && x > end + 4);
 
+/** Front of Zumurud Tower to Nasaq Street, left to right as seen from it. */
+const ZUMURUD: [Point, Point] = [
+  [-597.86, 851.18],
+  [-573.1, 873],
+];
+
 const YARDS: Point = [-612, 880];
 const GROUND: Point = [-655, 960];
 
@@ -72,6 +88,26 @@ export const nasaq: { group: THREE.Group; at: Point }[] = [
   part("Westside Marina", HOUSE, (m) => {
     m.at(0, walk(HOUSE), 0, along(...WESTSIDE), () => westside(m));
   }),
+  part(
+    "Zumurud Tower",
+    middle(...ZUMURUD),
+    (m, to) => {
+      const [x, z] = to(ZUMURUD[0]);
+      m.at(x, walk(ZUMURUD[1]), z, along(...ZUMURUD), () => {
+        longFront(m, true);
+        m.at(LONG, 0, -WIDE, Math.PI, () => longFront(m, false));
+        m.at(LONG, 0, 0, Math.PI / 2, () => {
+          supermarket(m);
+          shortFront(m, 4.75);
+        });
+        m.at(0, 0, -WIDE, -Math.PI / 2, () => shortFront(m, 31));
+        crown(m);
+        core(m);
+        lowBlock(m);
+      });
+    },
+    [120, 260],
+  ),
   part("Fence and school of Al Rahim Mosque", FENCE, (m, to) => {
     const y = ([x, z]: Point) => walk([x + FENCE[0], z + FENCE[1]]);
     schoolHouse(m, PLANS.school.map(to), walk([-718, 1012]), [

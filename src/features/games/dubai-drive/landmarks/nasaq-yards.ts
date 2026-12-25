@@ -27,7 +27,7 @@ import { rows } from "./street-signs";
 
 const CREAM = paint("#d8cdb4", 0.14);
 const CAP = paint("#e0d7c1", 0.14);
-const PINK = paint("#dccfbd", 0.12);
+const PINK = paint("#ded5cb", 0.12);
 const ORANGE = paint("#b98a63", 0.06);
 const WHITE = metal("#e2ddd0", 0.06);
 
@@ -221,53 +221,77 @@ export function yards(m: Street, to: Place) {
     m,
     to,
     [
-      [-589, 878.6],
-      [-581.7, 884.8],
-      [-573.3, 884.5],
-      [-566, 881],
+      [-588.4, 879.4],
+      [-579.9, 887.5],
+      [-575.8, 887],
+      [-572.4, 886.8],
+      [-566, 881.8],
       [-560.5, 877],
     ],
-    1.5,
+    1.42,
     3.4,
   );
   bed(
     m,
     to,
     [
-      [-586.6, 874.2],
-      [-580.6, 879.4],
-      [-573.8, 879.6],
-      [-567.4, 876.6],
+      [-588.6, 876.6],
+      [-580.2, 884.3],
+      [-576.3, 870.9],
     ],
-    2.05,
-    2.4,
+    1.81,
+    2.2,
   );
   for (const i of count(0, 26)) {
     const t = i / 26;
     const p: Point =
-      t < 0.5
-        ? off([-588, 876.6], [-581.4, 882.6], t * 2 * 8.8, 0)
-        : off([-581, 882.8], [-563, 877.2], (t - 0.5) * 2 * 18, 0);
-    plant(m, at(p, 1.42), i % 5 === 1 ? "paradise" : i % 3 ? "bush" : "grass", {
-      wide: 0.8,
-      high: 0.55 + (0.3 * ((i * 7) % 4)) / 3,
+      t < 0.35
+        ? off([-587, 878], [-580.6, 884.2], (t / 0.35) * 8, 0)
+        : t < 0.7
+          ? off([-579, 886.3], [-566.6, 880.6], ((t - 0.35) / 0.35) * 13, 0)
+          : off([-581, 883], [-577.6, 871.6], ((t - 0.7) / 0.3) * 11.5, 0);
+    plant(m, at(p, t < 0.7 ? 1.3 : 1.7), i % 7 === 1 ? "grass" : "bush", {
+      wide: 0.7,
+      high: 0.4 + (0.36 * ((i * 7) % 4)) / 3,
       green: "olive",
-      petals: i % 5 === 1 ? ["orange"] : [],
       seed: i,
     });
   }
-  for (const [p, high] of [
-    [[-583.6, 878.6], 4.2],
-    [[-576, 881.6], 3.8],
-  ] as [Point, number][])
-    tree(m, at(p, 1.4), "frangipani", { high, wide: 3.4 });
+  tree(m, at([-581.9, 884.7], 1.3), "frangipani", { high: 3.4, wide: 2.8 });
   // Plain wall along the bend, lamps on it, trees behind.
   bed(m, to, [...bedLine].reverse(), 1.32, 0.5);
-  for (const p of [
-    [-611.6, 855.6],
-    [-619.4, 848.6],
-  ] as Point[])
-    tree(m, at(p, 0.6), "round", { high: 5.4, wide: 5 });
+  tree(m, at([-614.6, 837.4], 0), "olive", { high: 5.6, wide: 3.6 });
+  // Garden of Westside Marina behind its wall: dense dark trees, a shrub that
+  // hangs over the wall, a grey shed.
+  const row = (s: number, back: number): Point =>
+    off([-580.5, 904.5], [-611.4, 876.6], s, back);
+  for (const [s, back, high, wide] of [
+    [36, -2.8, 6.6, 5.4],
+    [40, -3, 8.2, 6.2],
+    [44.5, -2.6, 8, 6],
+    [49, -3.1, 7.6, 6.2],
+    [53.5, -2.7, 6.4, 5.6],
+  ])
+    tree(m, at(row(s, back), 0.3), "round", { high, wide, green: "dark" });
+  for (const s of [33.5, 36.5, 39.5])
+    plant(m, at(row(s, -0.7), 0.5), "bush", {
+      high: 2.6,
+      wide: 3.4,
+      green: "lime",
+      seed: s * 7,
+    });
+  stretch(m, to, row(17.4, -1.3), row(21.6, -1.3), (l) => {
+    const [body, roof] = [paint("#3c3f44", 0.06), paint("#8e9398", 0.08)];
+    chest(m, [0, l], [0.2, 2.35], [-2.6, 0], body);
+    for (const s of [0, 1])
+      m.box(
+        [l / 2, 2.55, -0.62 - s * 1.36],
+        [l + 0.4, 0.06, 1.5],
+        roof,
+        0,
+        s ? -0.38 : 0.38,
+      );
+  });
   for (const k of count(0, 5)) {
     const p = off([-626.8, 844.9], [-589, 878.6], 4 + k * 8.4);
     near(m, () => m.box(at(p, 1.37), [0.14, 0.2, 0.14], lamp("#ffe9c4", 0.7)));

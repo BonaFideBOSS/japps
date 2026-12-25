@@ -28,7 +28,15 @@ import { type Label, LabelLayer } from "./labels";
 import { LampLight, onlyFar } from "./lamp-light";
 import { mirrorLevel } from "./landmarks/khalifa-pool-levels";
 import { Town } from "./landmarks/town";
-import { casts, extent, LIT, REFLECTED, shadowLayers, thrift } from "./layers";
+import {
+  casts,
+  extent,
+  LIT,
+  MIRRORED,
+  REFLECTED,
+  shadowLayers,
+  thrift,
+} from "./layers";
 import {
   buildingMaterial,
   fitRange,
@@ -176,12 +184,15 @@ const suns: Record<
     azimuth: 140,
     sun: "#9fb0d0",
     power: 0.07,
-    sky: "#080c16",
-    horizon: "#15120f",
-    seaward: "#0b0d13",
-    ambient: 0.45,
-    shade: "#edeeef",
-    bounce: "#a86a30",
+    // Deep blue above, pale from dust and lamps along the horizon: measured on
+    // photographs of Jumeirah Lakes Towers and Downtown.
+    sky: "#17213f",
+    horizon: "#28242c",
+    seaward: "#1b1d2a",
+    ambient: 0.46,
+    // Blue from the sky, amber from the streets.
+    shade: "#ccd6f4",
+    bounce: "#94785a",
     night: 1,
     exposure: 2.35,
     haze: 9e-5,
@@ -1374,7 +1385,7 @@ export class World {
       const mesh = geometry && put(geometry, p, every(p));
       if (mesh && Number(kind) !== 4 && Number(kind) !== 6) near.push(mesh);
     }
-    this.addLamps(tile.lamps, group, near, crowd);
+    this.addLamps(tile.lamps, tile.quayLights, group, near, crowd);
     // Domes and minarets are plain at first. The fine ones stand around them, in
     // squares that show as far as the largest of them can be made out.
     const { dome, minaret, plainDome, plainMinaret } = this.mosque;
@@ -1479,6 +1490,7 @@ export class World {
   /** Street lights of a tile: slim poles, their glow and light on the road. */
   private addLamps(
     lamps: Float32Array,
+    quays: Float32Array,
     group: THREE.Group,
     near: THREE.Object3D[],
     crowd: Crowd,
@@ -1489,11 +1501,11 @@ export class World {
     const glow: number[] = [];
     const pools: number[] = [];
     const tint: number[] = [];
-    const amber = new THREE.Color("#ffc777");
+    const amber = new THREE.Color("#ffb55c");
     const white = new THREE.Color("#e4ecff");
     // Masts of the main roads: neutral white, or a deeper amber on highways.
-    const plain = new THREE.Color("#f5efe6");
-    const deep = new THREE.Color("#ffc06a");
+    const plain = new THREE.Color("#fff0d8");
+    const deep = new THREE.Color("#ffa340");
     kinds.forEach((list, kind) => {
       const mesh = crowd(
         this.lamps[kind],
@@ -1533,6 +1545,14 @@ export class World {
         );
       }
     });
+    // The lamps of promenades are drawn with their quays, see quays.ts.
+    const soft = new THREE.Color("#ffdca8");
+    for (let k = 0; k < quays.length; k += 3) {
+      const [x, y, z] = [quays[k], quays[k + 1], quays[k + 2]];
+      glow.push(x, y, z);
+      tint.push(...soft);
+      pools.push(x, y - 3.8, z, 0, 21, 3);
+    }
     if (!glow.length) return;
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute(
@@ -1544,6 +1564,8 @@ export class World {
       new THREE.BufferAttribute(new Float32Array(tint), 3),
     );
     const points = new THREE.Points(geometry, this.materials.lamp);
+    // The long lights on lakes and canals come from the lamps along them.
+    points.layers.enable(MIRRORED);
     group.add(points);
     const pool = crowd(
       this.pool,
@@ -2367,7 +2389,8 @@ export class World {
     this.night = s.night;
     shared.uNight.value = s.night;
     // Painted light pales against a sky that is still bright.
-    this.materials.pool.opacity = 0.2 * s.night ** 2;
+    this.materials.pool.opacity =
+      (time === "night" ? 0.42 : 0.2) * s.night ** 2;
     this.materials.spill.opacity = 0.36 * s.night;
     // At dusk a lamp is a bright point, not yet a ball of light.
     this.materials.lamp.opacity = s.night ** 1.4;

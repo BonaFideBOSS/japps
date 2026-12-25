@@ -89,11 +89,20 @@ and night.
   and never lilac (`uDusk` in `skyColor`). Nearly all light comes from the whole sky,
   and asphalt and paving mirror the west where they are seen at a flat angle
   (`skySheen`). The first lamps burn but light nothing yet.
-- **Night** is as from a moving car, measured on pictures of eight drives at night: the
-  asphalt of main roads is 40 to 85 of 255 and brown, lane lines 110, the sky 10 to 35.
-  Lamps are golden, not orange (`amber` and `deep` in `world.ts`); high masts spread their
-  light so wide that the ground stays dark (`lamp-light.ts`). The shadows of the tone curve
-  are deeper than by day.
+- **Night** follows 262 photographs of lakes, streets and towers after dark. Their mean
+  colour strength is 15 (CIELAB C\*), a fifth of the picture is strongly coloured, and in
+  busy streets only 2 to 4 % is nearly black. So the tone curve keeps colours after dark
+  (`late` in `grade`), the sky is deep blue and paler along the horizon, clouds are lit
+  from below, and what lamps shine at throws light back at hedges, trees and walls
+  (`strayLight`, the lamp map read coarsely). High above the streets little of the city's
+  glow is left (`gDim`). Asphalt stays dark, lane lines and lamps stand out.
+- **Lit rooms** at night are 3 to 14 % of the panes, half of them dim, one in ten bright,
+  each with its own colour (`roomLight`): homes from orange to yellow, offices mostly white
+  with a touch of green or blue, lit from the ceiling, in groups as wide as a room. Far
+  off, where a pixel holds many rooms, groups keep their own mean, so nothing sparkles.
+- **Lakes and canals** at night are black and draw every lamp out into a long line: the
+  small mirror picture is smeared up and down once (`still-water.ts`), and nearby each
+  ripple shows a sharp piece of it. Lamps on promenades light their ground and the water.
 - **Lit rooms** at dusk are one in twelve of those lit at night, 1 to 2 % of the panes,
   dim and warm, none in fronts of mirror glass; shops and lobbies are lit. A finish of
   its own that lights panes must use `EARLY`, `awake` and `early` from `shaders.ts`.

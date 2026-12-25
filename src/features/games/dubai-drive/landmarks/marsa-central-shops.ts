@@ -7,7 +7,7 @@ import type { Point } from "./kit";
 import { BROWN, FOOT, RING_A } from "./marsa-central";
 import { before, hung, RAIL } from "./marsa-kit";
 import { shopFront } from "./shop-front";
-import { climber, potted } from "./street-green";
+import { climber, planter, potted } from "./street-green";
 import {
   chair,
   near as close,
@@ -415,8 +415,29 @@ function sayorah(m: Street, l: number) {
     open: [2],
     frame: "#2a2c2b",
     transom: 0,
-    room: { bright: 1.3, tone: 0.45 },
+    // Shelves up to the glass in warm light, no posters.
+    room: {
+      bright: 1.35,
+      tone: 0.4,
+      window: "none",
+      wood: "#c9b48c",
+      goods: "#c98a3a",
+      cell: [0.09, 0.26],
+    },
   });
+  // Grey boxes with tall ficus hedges stand before it.
+  for (let i = 0; i < 3; i++)
+    planter(m, [27.4 + i * 1.42, 0, 4.1], 0, {
+      long: 1.34,
+      deep: 0.72,
+      high: 0.74,
+      color: "#646b71",
+      hedge: 1.02,
+      green: "ficus",
+      seed: 5 + i,
+    });
+  // A white counter at the corner towards the tea kiosk.
+  m.box([-1.7, 0, 0.9], [2.7, 1.12, 1.1], paint("#eceae5", 0.15));
 
   // Grey ribs up to the restaurant at the corner.
   field(m, [31.6, 33.35], [0, LOW], z, paint("#3c3e42"), 0.3);

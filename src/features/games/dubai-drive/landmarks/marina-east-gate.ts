@@ -1,5 +1,5 @@
-// Between Al Seba Street and the ramps to Sheikh Zayed Road: Manchester Tower,
-// Opal, Escan, Marina Suites, Marina Park and Stella di Mare.
+// Between Al Seba Street and the ramps to Sheikh Zayed Road: Opal, Escan, Marina
+// Suites, Marina Park and Stella di Mare. Manchester Tower is in seba-manchester.ts.
 import { louvres, metal, paint, turned } from "./coat";
 import type { Point } from "./kit";
 import {
@@ -13,70 +13,10 @@ import {
   House,
   loggia,
   shops,
-  TEAL,
   windows,
 } from "./marina-east-kit";
 import { PLANS } from "./marina-east-plans";
 import type { Place } from "./marina-west-kit";
-
-/** Manchester Tower: tan, bowed balconies in a tall groove, glass corners. */
-function manchester(p: Place) {
-  const tan = "#c3a586";
-  const skin = paint(tan, 0.14);
-  const F = 3.3;
-  const h = new House(p, PLANS.manchester, F, skin, {
-    p: { look: blank(tan) },
-    w: { look: windows(tan, "#3f6660", 3, 0.4, 0.48) },
-    l: { look: loggia(tan, { band: 0.36, inside: "#4b4037", pier: 0.24 }) },
-    g: { look: curtain(tan, "#3d6a66", { band: 0.2, pane: 1.3 }), out: 0.4 },
-    r: {
-      look: loggia("#b39678", { band: 0.1, inside: "#4b4037" }),
-      out: -0.6,
-      slab: { out: 1, swell: 0.7, edge: skin, rail: TEAL },
-    },
-    b: {
-      look: loggia(tan, { band: 0.1, inside: "#4b4037" }),
-      slab: { out: 0.8, edge: skin, rail: TEAL },
-    },
-  });
-  const foot = 5.4;
-  const steps = [
-    foot,
-    foot + F * 5,
-    foot + F * 13,
-    foot + F * 21,
-    foot + F * 29,
-  ];
-  h.body(0, foot, shops(tan, foot));
-  // The glass corners move in and out from one stack of floors to the next.
-  const long = [
-    "l3 w3 l3 w3 l3 l3 w3 l3 w3 l3",
-    "g3 w3 b4 w2 r6 w2 r6 w2 b4 w3 g3",
-    "l3 w3 b4 w2 r6 w2 r6 w2 b4 w3 l3",
-    "g3 w3 b4 w2 r6 w2 r6 w2 b4 w3 g3",
-  ];
-  const short = [
-    "l3 w3 l3 l3 w3 l3",
-    "b3 w3 r8 w3 b3",
-    "l3 w3 r8 w3 l3",
-    "b3 w3 r8 w3 b3",
-  ];
-  for (let i = 0; i < 4; i++)
-    h.walls(
-      [long[i], short[i], long[i], short[i]],
-      steps[i],
-      steps[i + 1],
-      i === 3 ? undefined : null,
-    );
-  h.body(steps[4], steps[4] + 1.6, skin).belt(
-    steps[4] + 1.4,
-    steps[4] + 2,
-    0.9,
-  );
-  h.belt(steps[1] - 0.3, steps[1] + 0.5, 0.35);
-  h.shopfront(3, 5.4, tan, ["#1f7a4a", "#2b2f33"]);
-  h.shopfront(2, 5.4, tan, ["#2b2f33", "", "#6a2c33", ""]);
-}
 
 /** Opal Tower: white ribs, blue glass, two tilted wings on the roof. */
 function opal(p: Place) {
@@ -447,7 +387,6 @@ function diMare(p: Place) {
 }
 
 export function gate(p: Place) {
-  manchester(p);
   opal(p);
   escan(p);
   suites(p);

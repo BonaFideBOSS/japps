@@ -456,10 +456,17 @@ ${far ? "" : towerBay}
     glint += gm * uSunColor * pow(max(dot(reflect(V, Ng), uSun), 0.), 900.) * 14. * GLINT;
     gRough = mix(.5, .3, gm);
     // Whole office floors go dark; a few stay lit.
-    float busy = step(.74, hash12(vec2(s, seed * 1.7)));
-    float on = step(mix(.95, .42, busy), hash12(floor(cell * vec2(.34, 1.)) + seed * 3.7));
+    float busy = step(uDusk.r > 0. ? .74 : .86, hash12(vec2(s, seed * 1.7)));
+    vec2 desk = floor(cell * vec2(.34, 1.)) + seed * 3.7;
+    float on = step(uDusk.r > 0. ? mix(.95, .42, busy) : mix(.966, .5, busy), hash12(desk));
     vec3 lamp = mix(vec3(1., .7, .42), vec3(.82, .9, 1.), step(.55, hd));
-    glint += early(lamp) * gm * (1. - sp) * mix((.02 + .22 * busy) * EARLY, awake(on, hash12(cell * 2.3 + 5.)), near * .7 + .3) * uNight * (.3 + 1.5 * hc) * mix(1., .5 + in_.r, near);
+    if (uDusk.r > 0.) glint += early(lamp) * gm * (1. - sp) * mix((.02 + .22 * busy) * EARLY, awake(on, hash12(cell * 2.3 + 5.)), near * .7 + .3) * uNight * (.3 + 1.5 * hc) * mix(1., .5 + in_.r, near);
+    else if (uNight > 0.) {
+      // From the street one sees the lamps under the ceilings, so the upper part shines.
+      float crisp = 1. - smoothstep(1.1, 3., px), high = mix(1., mix(.3, 1.45, smoothstep(.45, .75, fract(p.y / S))) * (.7 + .6 * stripe(p.x / 1.25, .45, fw.x / 1.25)), 1. - smoothstep(.7, 1.6, px));
+      vec3 few = roomsLight(1.) * (.03 + .5 * busy) * (.4 + 1.2 * hash12(floor(cell * .25) + seed));
+      glint += gm * (1. - sp) * mix(few, on * roomLight(hash12(desk * 1.7 + 3.), hash12(desk * 2.3 + 5.), 1.) * high * 1.3, crisp) * uNight;
+    }
   } else if (look < 21. || home || own) {
     // --- windows and balconies ---------------------------------------------------
     vec2 q;
@@ -537,7 +544,13 @@ ${far ? "" : towerBay}
     // In one home of twenty a television is all the light there is.
     vec3 screen = vec3(1.);
     if (uNight > .5 && home * near > .3 && hd > .95) screen = vec3(.45, .66, 1.1) * (.75 + .35 * noise4(vec2(uTime * .3, he * 200.)).r);
-    glint += lights_ * screen * early(lamp) * glow * mix((1. - home) * .3 * EARLY, look == 13. ? on : awake(on, hash12(cell * 2.3 + 5.)), near * .6 + .4) * uNight * (look == 13. ? .8 : .4 + 1.5 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
+    if (uDusk.r > 0. || look == 13.) glint += lights_ * screen * early(lamp) * glow * mix((1. - home) * .3 * EARLY, look == 13. ? on : awake(on, hash12(cell * 2.3 + 5.)), near * .6 + .4) * uNight * (look == 13. ? .8 : .4 + 1.5 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
+    else if (uNight > 0.) {
+      // Far off, where a pixel holds many rooms, groups of them keep their own brightness.
+      float crisp = 1. - smoothstep(1.1, 3., px);
+      vec3 few = roomsLight(0.) * (1. - home) * .65 * (.3 + 1.4 * hash12(floor(cell * .5) + seed)), lamp_ = roomLight(hash12(cell * 1.7 + seed), hc, 0.);
+      glint += lights_ * screen * glow * mix(few, on * lamp_ * mix(vec3(1.), mix(in_.rgb * 2.4 * (1.1 - in_.a * .5), cloth * 2.2, cover), near), crisp) * uNight;
+    }
     if (look == 18.) glint += gm * vec3(1., .74, .46) * uNight * .4;
   } else if (look == 26.) face = rubble(vec2(vWorldP.x + vWorldP.z, vWorldP.y * 2.));
   else if (look == 25.) { gRough = .42; gMetal = .35; face *= .8 + .3 * stripe(v / 2.4, .94, fw.y / 2.4); }
@@ -692,6 +705,7 @@ ${homeOpenings}
 ${hallFace}
   }`
 }
+  gDim = mix(1., .34, smoothstep(4., 42., v) * LATE);
   if (uNight > 0.) {
     // Street lamps reach the lowest floors; the rest of a tower stays dark.
     glint += face * vec3(1., .6, .27) * uNight * uNight * (.22 * gFar * exp(-v * .13) + .008) * (1. - gm);
@@ -708,7 +722,7 @@ ${hallFace}
   if (!home) face *= mix(.86, 1., smoothstep(0., 20., v));
   if (look != 3. && look != 5.) face *= 1. - .16 * smoothstep(.55, .95, g2.r) * smoothstep(H - 9., H, v);
   // Shops and lobbies of these towers are lit all evening.
-  if (own) { face *= mix(1., mix(.6, .36, smoothstep(5., 45., v)), uNight); glint += gm * step(15.5, extra) * vec3(1., .8, .54) * (uNight * .55 + uDay * .02); H = tall_; }
+  if (own) { face *= mix(1., mix(.6, .36, smoothstep(5., 45., v)), uNight - LATE); glint += gm * step(15.5, extra) * vec3(1., .8, .54) * (uNight * .55 + uDay * .02); H = tall_; }
   base = face;
 }
 if (gm > .01) {

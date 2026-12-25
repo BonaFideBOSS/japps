@@ -154,6 +154,8 @@ export function quay(
   ground: Ground,
   /** Takes the posts and benches, which only show from nearby. */
   trim = solid,
+  /** Takes the place of every lamp as x, y, z of its light. */
+  lights: number[] = [],
 ) {
   const { bands, rail, hand, tall, bow, row } = WALKS[kind];
   const wide = bands.reduce((s, [w]) => s + w, 0);
@@ -235,6 +237,12 @@ export function quay(
     // Local z looks at the water.
     const out = n % 2 ? trim : solid;
     out.place(x - Math.sin(turn) * row, y, z - Math.cos(turn) * row, turn);
+    if (n % 2 === 0)
+      lights.push(
+        x - Math.sin(turn) * row,
+        y + (kind < 10 ? 5.3 : kind > 15 ? 3.95 : kind < 13 ? 4.75 : 4.2),
+        z - Math.cos(turn) * row,
+      );
     if (n++ % 2) bench(out, kind > 15);
     else if (kind < 10) coneLamp(solid);
     else if (kind > 15) tiltedLamp(solid);

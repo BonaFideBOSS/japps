@@ -11,8 +11,8 @@ import { Street } from "./street-kit";
 /** Origin of the plan of the Marina in the world; x runs east, z south. */
 export const PLAN: Point = [-13600, 13200];
 
-/** The pavements of the map lie so far above its ground. */
-const PAVED = 0.2;
+/** The paving of these models lies so far above the ground, a finger over that of the map. */
+export const PAVED = 0.235;
 
 /** One model with its middle at a place of the plan. */
 export const marsaPart = (

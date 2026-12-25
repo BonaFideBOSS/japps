@@ -2,9 +2,10 @@
 // footway on a round white edge; its wall and stairs are in kg-wall.ts. The road
 // leans in its curve. Places are in the plan of the marina, heights above the
 // street of the corner; measured on photographs of December 2026.
-import { metal, paint, paved, turned } from "./coat";
+import { metal, paint, paved } from "./coat";
 import { plan } from "./kg-ground";
 import { count } from "./kg-kit";
+import { pier } from "./kg-pier";
 import {
   barrier,
   CAST,
@@ -45,8 +46,22 @@ const at = way(
 );
 /** The line begins so many metres before the one that all numbers count from. */
 const START = 49.6;
+/** How far its real middle runs to the right of the mapped one. */
+const MIDDLE: Point[] = [
+  [58, 0],
+  [62, 0.2],
+  [77, 1.3],
+  [84, 1.9],
+  [91, 2.8],
+  [98, 3.4],
+  [105, 4],
+  [118, 5.1],
+  [133, 6.2],
+  [147, 6.9],
+  [160, 7.3],
+];
 export const place = (s: number, right: number, y: number) =>
-  at(s + START, right, y);
+  at(s + START, right + level(MIDDLE, s), y);
 
 export const [FROM, STAIRS] = [-46, 56];
 const [DECK, TO] = [66, 160];
@@ -59,12 +74,13 @@ const EDGE: Point[] = [
   [39, 7.6],
   [47, 8.6],
   [54, 9.6],
-  [62, 10.5],
-  [80, 10],
-  [95, 9.5],
-  [125, 9.6],
-  [145, 9],
-  [160, 8.6],
+  [62, 10.4],
+  [77, 9.8],
+  [84, 9.4],
+  [91, 8.9],
+  [105, 8.5],
+  [124, 8.1],
+  [160, 8.1],
 ];
 /** The other edge of the road, to the left. */
 const FAR: Point[] = [
@@ -72,11 +88,9 @@ const FAR: Point[] = [
   [0, 14],
   [45, 13.4],
   [62, 12.4],
-  [80, 13],
-  [100, 14.6],
-  [125, 14.6],
-  [145, 11],
-  [160, 8],
+  [98, 12.8],
+  [124, 12.1],
+  [160, 12.1],
 ];
 /** Height of the asphalt at its edge towards the plaza. */
 const RISE: Point[] = [
@@ -88,10 +102,14 @@ const RISE: Point[] = [
   [24, 3.45],
   [40, 4.28],
   [52, 4.85],
-  [62, 5.18],
-  [80, 5.42],
-  [130, 5.45],
-  [160, 5.46],
+  [62, 5.25],
+  [77, 5.95],
+  [91, 6.7],
+  [105, 7.3],
+  [118, 7.75],
+  [133, 8.25],
+  [147, 8.7],
+  [160, 9.05],
 ];
 /** How much it leans up to the other side, metres for each metre. */
 const LEAN: Point[] = [
@@ -110,19 +128,25 @@ const on = (s: number, right: number, up = 0) =>
   place(s, right, road(s, right) + up);
 /** Outer edge of the footway on the bridge, and its height. */
 const OUT: Point[] = [
-  [66, 15.2],
-  [128, 15.2],
-  [160, 11.7],
+  [66, 14.6],
+  [77, 14.5],
+  [91, 14],
+  [105, 13.5],
+  [124, 12.8],
+  [147, 12.8],
+  [160, 11.2],
 ];
-const walk = (s: number) =>
-  level(
-    [
-      [66, 5.15],
-      [130, 5.15],
-      [160, 5.45],
-    ],
-    s,
-  );
+const walk = (s: number) => height(s) - 0.3;
+/** From the footway down to the underside. */
+const DEEP: Point[] = [
+  [66, 2.35],
+  [75, 2.45],
+  [84, 2.55],
+  [97, 2.72],
+  [112, 2.8],
+  [133, 3.05],
+  [160, 3.2],
+];
 
 const CONCRETE = paint("#cbbfa8", 0.1);
 const DARK = metal("#55575a", 0.05);
@@ -142,18 +166,55 @@ function bridge(m: Street) {
       ring.map(([u, v]) => place(s, out(s) - 0.12 + u, walk(s) - 0.24 + v)),
     paint("#ececea", 0.15),
   );
-  // Underside: a shallow trough of concrete down to the girder.
+  // The girder: its sides fall inwards in a hollow curve to a flat underside.
+  const near_ = (s: number): Point[] => {
+    const [r, y, d] = [out(s), walk(s), level(DEEP, s)];
+    return [
+      [r - 6.5, y - d],
+      [r - 5.2, y - 0.3 - (d - 0.3) * 0.58],
+      [r - 3.7, y - 0.3 - (d - 0.3) * 0.25],
+      [r - 1.7, y - 0.42],
+      [r - 0.45, y - 0.4],
+    ];
+  };
+  const far_ = (s: number): Point[] => {
+    const r = level(FAR, s) + 4;
+    const y = road(s, -r) - 0.3;
+    const d = level(DEEP, s) - 0.2;
+    return [
+      [-r, y + 0.32],
+      [-r, y - 0.4],
+      [3.7 - r, y - 0.3 - (d - 0.3) * 0.25],
+      [5.2 - r, y - 0.3 - (d - 0.3) * 0.58],
+      [6.5 - r, y - d],
+    ];
+  };
+  skin(
+    m,
+    line,
+    (s) => [...far_(s), ...near_(s)].map(([r, y]) => place(s, r, y)),
+    paint("#b9ab90", 0.1),
+  );
+  // A dark joint between the tube and the girder.
   skin(
     m,
     line,
     (s) => [
-      place(s, -edge(s) - 6, road(s, -8) - 0.6),
-      place(s, -8, road(s, -8) - 1.75),
-      place(s, 6.5, road(s, 6) - 1.75),
-      place(s, out(s) - 2.4, walk(s) - 0.75),
-      place(s, out(s) - 0.2, walk(s) - 0.45),
+      place(s, out(s) - 0.8, walk(s) - 0.44),
+      place(s, out(s) - 0.33, walk(s) - 0.44),
     ],
-    paint("#b6a98f", 0.1),
+    paint("#4c4439", 0.05),
+  );
+  // Where the arch over the canal begins, a wall below the deck closes it.
+  const [l, r] = [-level(FAR, TO) - 3, out(TO)];
+  m.sheet(
+    1,
+    1,
+    (u, v) =>
+      v
+        ? place(TO - 0.05, l + (r - l) * u, height(TO) - 0.7)
+        : place(TO - 0.05, -4.5 + 5 * u, -2.3),
+    paint("#bdbbb0", 0.2),
   );
   // Leaning railing: panes of eight level bars between pairs of bent posts.
   near(m, () => {
@@ -209,20 +270,26 @@ function bridge(m: Street) {
   );
   for (const s of [86.9, 115.4, 143])
     coneLamp(m, place(s, edge(s) + 0.35, road(s, edge(s)) + 0.86));
-  for (const s of [92, 116, 141])
-    for (const right of [9.6, -9]) {
-      const [x, , z] = place(s, right, 0);
-      turned(
-        m,
-        [x, -0.8, z],
-        [
-          [1.15, 0],
-          [1.15, road(s, right) - 0.4],
-        ],
-        CONCRETE,
-        18,
-      );
-    }
+  // One pair of columns carries it over the street below.
+  const s = 117;
+  for (const right of [-5.1, 1.6]) {
+    const [x, , z] = place(s, right, 0);
+    const [p, , q] = place(s + 1, right, 0);
+    const top = walk(s) - level(DEEP, s) + 0.065 * (out(s) - 6.5 - right);
+    pier(m, [x, z], Math.atan2(p - x, q - z) + Math.PI, {
+      shape: [
+        [-0.8, -1.4, 1.4],
+        [1.6, -1.42, 1.42],
+        [2.7, -1.55, 1.55],
+        [3.7, -1.78, 1.78],
+        [top - 0.62, -2.1, 2.1],
+      ],
+      deep: 2.3,
+      ribs: [0.12, 0.17],
+      vee: 0.42,
+      collar: 0.75,
+    });
+  }
 }
 
 /** Median, the far side and paint on the asphalt. */

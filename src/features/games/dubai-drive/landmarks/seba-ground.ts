@@ -380,6 +380,12 @@ export function sebaGround(middle: Point): THREE.Object3D {
     "granite",
     { up: WALK + 0.004, along: way(222), from: to(at(214, 9)), worn: 0.55 },
   );
+  // Dark granite between the pavement and the first garden wall of Pearl Marina.
+  g.lay(
+    [...trace(NORTH_BACK, 279, 290), at(290, 9), at(279, 9)].map(to),
+    "granite",
+    { up: WALK + 0.004, along: way(285), hue: "#6d5a55", worn: 0.5 },
+  );
   // Sandstone before Al Husn.
   g.lay(
     [

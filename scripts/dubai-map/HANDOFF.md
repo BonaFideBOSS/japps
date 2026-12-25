@@ -35,7 +35,7 @@ names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: th
 ## Next
 
 - Marina first, photograph by photograph: nothing generic may be left in a place of which photographs exist, houses behind the first row included; then the same for the five Marina packs.
-- Night after real photographs of different places (289 night viewpoints of the packs have solved cameras), then construction sites at work, seasons and weather, more sounds.
+- Night, second round: `roomLight`, `strayLight`, `gDim` and `LATE` in `shaders.ts` and the drawn-out lamps in `still-water.ts` follow 262 night photographs (mean colour strength 15, a fifth of the picture strongly coloured, 2 to 4 % nearly black in busy streets). Still to do: lit rooms in hand models with their own window finishes, crowns and edges of single towers after pictures, palms wound with lamps, judges who have not built it. Then construction sites at work, seasons and weather, more sounds.
 - New foot and cycle bridges, boards of the renamed metro stations, sites of the Blue Line, Dubai Islands, the closed Floating Bridge.
 - Parks and halls (Global Village, IMG Worlds, Dubai Parks, World Trade Centre), hotels, hospitals, campuses.
 - Road equipment: Salik gates (22 points), speed cameras (496 mapped), message signs, mesh fences.
@@ -60,3 +60,4 @@ names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: th
 - Lanes of the map at McDonald's in Cluster M lie 9 m off; the slip road there is drawn 5 m wide instead of 14 to 16.
 - Cameras of the ledger are good to 2 to 15 m, some stations to 60 m.
 - Measured only with software graphics: frame rates on real computers and phones are unknown until the owner runs `#bench`.
+- Mapped raised footpaths can still stand on top of a bridge that a model brings (found in Cluster M): `bridged` in a site file takes them away. 1,469 such paths exist, those of Jumeirah Lakes Towers and the Marina are checked.

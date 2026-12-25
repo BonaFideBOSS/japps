@@ -419,11 +419,12 @@ if (shore > -3.) {
   if (mirror * wet > 0.) {
     // Still water between towers mirrors them, not the open sky.
     vec3 R = reflect(V, normalize(vec3(waveN.x * .6, 1., waveN.z * .6)));
-    float fres = .02 + .8 * pow(1. - clamp(-V.y, 0., 1.), 5.);
+    // After dark its ripples show as much of the black sky as of the shore.
+    float fres = (.02 + .8 * pow(1. - clamp(-V.y, 0., 1.), 5.)) * mix(1., .7, LATE);
     vec4 seen_ = uMirrorOn > 0. ? towers(vWorldP, V, waveN) : vec4(0.);
     vec3 calm = sea * mix(.42 + .8 * max(uSun.y, 0.) * gSunny, .4 + .5 * max(uSun.y, 0.), inlandish) * uDay + fres * mix(cityMirror(vec3(R.x, abs(R.y) + .01, R.z), vWorldP), seen_.rgb, seen_.a);
-    calm += sea * uNight * mix(.12, .03, lagoon);
-    if (uNight > .05) calm += streaks(V, abs(R.y), waveN, gp) * uNight * .5 * smoothstep(1., .55, abs(V.y) * 2.2);
+    calm += sea * mix(uNight * mix(.12, .03, lagoon), .012, LATE);
+    if (uNight > .05) calm += streaks(V, abs(R.y), waveN, gp) * uNight * .5 * smoothstep(1., .55, abs(V.y) * 2.2) * (1. - LATE * uMirrorOn);
     surface_ = mix(surface_, calm, mirror);
   }
   // The last of a wave is so thin that the sand shows through.
@@ -525,7 +526,8 @@ void main() {
         lit += here * (sheet * mix(.98, .62, under) + sunlit * mix(side, side * .35, under) * (1. + .25 * i));
         whole += here;
       }
-      lit = lit * mix(1., .06, uNight) + whole * vec3(.02, .014, .009) * step(.99, uNight);
+      // At night the city lights them from below and the moon their rims.
+      lit = lit * mix(1., .06, uNight) + whole * (vec3(.033, .029, .029) + vec3(.05, .055, .06) * pow(max(dot(d, uLight), 0.), 12.)) * step(.99, uNight);
       c = mix(c, lit / max(whole, 1e-3), whole * .92 * far * cloudy * smoothstep(.0, .05, d.y));
     }
   }

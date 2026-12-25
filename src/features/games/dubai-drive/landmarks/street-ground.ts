@@ -44,6 +44,10 @@ const LAID = {
   marble: 18,
   /** Fired bricks of 20 by 10 cm in running bond, pale sand in their joints. */
   clay: 19,
+  /** Small tiles of 10 cm, each a shade of its own. */
+  mosaic: 20,
+  /** Lawn of low succulents: dense cushions of small thick leaves. */
+  succulents: 21,
 } as const;
 export type Laid = keyof typeof LAID;
 
@@ -69,6 +73,8 @@ const HUES: Record<Laid, string> = {
   slate: "#5f6668",
   marble: "#5a6064",
   clay: "#7d4a41",
+  mosaic: "#b3b1aa",
+  succulents: "#474a2b",
 };
 
 export interface Look {
@@ -163,6 +169,20 @@ if (kind < .5) {
   c = mix(c, vec3(.4, .335, .265) * (.75 + .5 * n2.g), seam(d, .0085, px) * (.62 + .3 * n2.b));
   lean = ((step(size * .5, f) * 2. - 1.) * step(e, e.yx) * smoothstep(.013, .003, d) * .45 + (vec2(h1, h2) - .5) * .05) * mix(.2, 1., close);
   gRough = .84;
+} else if (kind > 19.5 && kind < 20.5) {
+  vec2 cell = floor(at / .1), f = mod(at, .1), e = min(f, .1 - f); float h1 = hash12(cell + 9.), h2 = hash12(cell + 71.);
+  c *= (1. + (h1 - .5) * .2 * mid) * (.85 + .24 * n1.g + .1 * (n2.r - .5));
+  c = mix(c, c * vec3(.86, .87, .92), step(.9, h2) * .6 * mid);
+  c *= 1. - worn * .3 * smoothstep(.62, .84, noise4(at * .55 + 17.).b);
+  c = mix(c, c * .5, seam(min(e.x, e.y), .006, px) * .8) * (1. + grain * .25);
+  lean = (vec2(h1, h2) - .5) * .02 * close; gRough = .5 + .25 * n2.g;
+} else if (kind > 20.5 && kind < 21.5) {
+  vec4 clump = noise4(at * 17.), twig = noise4(at * 118. + clump.rg * 3.);
+  float tip = smoothstep(.45, .85, twig.r) * (1. - smoothstep(.003, .02, px));
+  c *= .55 + .7 * clump.r * (.65 + .5 * n1.g) + .5 * tip;
+  // Earth shows where the cushions have not closed.
+  c = mix(c, vec3(.075, .055, .035), smoothstep(.62, .8, noise4(at * 2.1 + 40.).g) * .55 * worn);
+  lean = (twig.gb - .5) * .9 * close + (clump.gb - .5) * .35 * mid; gRough = .95;
 } else if (kind < 4.5 || kind > 14.5) {
   // Blocks and bricks: which one, and where on it.
   vec2 size = vec2(.1, .2), cell, f, p = at;

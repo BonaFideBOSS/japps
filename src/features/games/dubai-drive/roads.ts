@@ -1102,6 +1102,8 @@ export function lines(
   ground: Ground,
   solid: Solid,
   trim: Solid,
+  /** Takes x, y, z of the lamps on the quays. */
+  lights: number[],
 ) {
   if (!arrays.l_n) return;
   const { l_n, l_k } = arrays;
@@ -1123,7 +1125,7 @@ export function lines(
     for (let i = 0; i < l_n[k]; i++, at++)
       line.push([xy[at * 2], 0, xy[at * 2 + 1], 0]);
     if (isQuay(kind)) {
-      quay(solid, line, kind, ground, trim);
+      quay(solid, line, kind, ground, trim, lights);
       continue;
     }
     if (!looks[kind]) continue;

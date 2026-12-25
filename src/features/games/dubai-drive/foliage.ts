@@ -1161,6 +1161,8 @@ float leaf_ = smoothstep(-.01, .015, diffuseColor.g - diffuseColor.r) * (1. - pe
 diffuseColor.rgb *= mix(vec3(1.05), vec3(1.14, 1.28, 1.36) * mix(1.7, 1., smoothstep(20., 350., length(vRay))), leaf_);
 diffuseColor.a *= vThere;
 gGlow = diffuseColor.rgb * vec3(1., .66, .34) * uNight * .09 * gFar;
+// Leaves let light through and pass it on from one to the next: a lit street has green trees.
+if (LATE > 0.) gGlow += diffuseColor.rgb * strayLight(vRay + cameraPosition) * leaf_ * 2.4;
 if (uNight > .2 && uMotion > .5 && leaf_ < .9) {
   // Small lamps in the beds shine up the stems wherever a street is lit.
   vec3 at_ = vRay + cameraPosition;

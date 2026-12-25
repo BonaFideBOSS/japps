@@ -231,6 +231,7 @@ gRough = .75;
 // Floodlights stand at the foot, to one side, and fade with height.
 vec3 flood = vec3(1., .94, .85) * uNight * (.2 + .5 * max(dot(N, vec3(.62, -.37, .69)), 0.) + .35 * max(-N.y, 0.))
   * mix(1., .5, smoothstep(5., 190., vUp)) * (.85 + .3 * g1.r);
+gDim = mix(1., .34, smoothstep(4., 42., vUp) * LATE);
 if (kind == 0.) {
   base *= .86 + .14 * g1.r + .08 * g2.g;
   gGlow += base * vTint.a * flood;
@@ -274,10 +275,22 @@ if (kind == 0.) {
   gRough = mix(.75, .35, pane);
   // Shops and lobbies, 4.55 m high, are lit before the flats and offices above.
   bool open_ = abs(size.y - 4.55) < .06;
-  float on = step(open_ ? .08 : .84, hash12(cell * vec2(1.3, 1.7) + 21.));
+  // Panes of one room, some four metres wide, are lit together.
+  vec2 room_ = uDusk.r > 0. ? cell : vec2(floor(cell.x / max(floor(4.4 / size.x + .3), 1.)), cell.y);
+  float on = step(open_ ? .08 : uDusk.r > 0. ? .84 : .9, hash12(room_ * vec2(1.3, 1.7) + 21.));
   if (!open_) on = awake(on, fract(h1 * 17.3 + h2 * 5.1));
   vec3 lamp = mix(vec3(1., .66, .34), vec3(.9, .93, 1.), step(.6, h2));
-  gGlow += pane * (open_ ? lamp : early(lamp)) * mix(.06 * EARLY, on, near * .6 + .4) * uNight * (.3 + 1.3 * h1);
+  if (open_ || uDusk.r > 0.) gGlow += pane * (open_ ? lamp : early(lamp)) * mix(.06 * EARLY, on, near * .6 + .4) * uNight * (.3 + 1.3 * h1);
+  else if (uNight > 0.) {
+    float office = step(size.x, 2.6), crisp = 1. - smoothstep(1.1, 3., px);
+    // Rows of lamps under the ceilings of offices; curtains, half drawn, at home.
+    vec2 in2 = (q - lo) / w;
+    float tubes = mix(.25, 1.5, smoothstep(.4, .72, in2.y)) * (.7 + .6 * stripe(q.x / 1.25, .45, fw.x / 1.25));
+    float drapes = (.7 + .5 * in2.y) * mix(1., .5, step(.4, h1) * step(in2.x, .2 + .55 * h2));
+    float high = mix(1., mix(drapes, tubes, office), near);
+    vec3 few = roomsLight(office) * .1 * (.4 + 1.2 * hash12(floor(room_ * .5) + 4.));
+    gGlow += pane * mix(few, on * roomLight(hash12(room_ * 1.7 + 3.), hash12(room_ * 2.3 + 5.), office) * high, crisp) * uNight;
+  }
 } else if (kind == 3.) {
   base *= .93 + .07 * g1.r;
   float seam = stripe(vAt.x / 6., .02, fw.x / 6.);

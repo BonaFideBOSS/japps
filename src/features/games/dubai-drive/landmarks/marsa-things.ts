@@ -12,13 +12,15 @@ import {
   type Vec,
 } from "./coat";
 import type { Point } from "./kit";
+import { lens } from "./marsa-lights";
 import { shade } from "./street-core";
 import { near, pool, rod, type Street } from "./street-kit";
 import { letters, rows, shape, trafficSign } from "./street-signs";
 
-const BLACK = metal("#33373c", 0.03);
+const BLACK = paint("#3f464d", 0.08);
 export const GREY = metal("#8f9496", 0.05);
-const PALE = metal("#c3c4bf", 0.06);
+/** Galvanised steel that has gone dull. */
+const PALE = paint("#8a887f", 0.12);
 const DARK = "#1c1d1f";
 
 /** A bar of four sides between two points, `r` metres from its middle to an edge. */
@@ -72,6 +74,8 @@ export function diamondFence(m: Street, path: Point[], y: number) {
       near(m, () => {
         for (const e of [-1, 1])
           m.box([e * h, 0, 0], [0.13, 0.014, 0.13], BLACK);
+        // Two posts share a pad of concrete.
+        m.box([h + 0.06, -0.02, 0], [0.4, 0.028, 0.3], paint("#a19f98", 0.05));
         const at = (i: number) => -h + 0.045 + (i + 0.5) * p;
         const r = 0.0105;
         for (let i = 0; i < 7; i++) {
@@ -156,6 +160,8 @@ export function flexPost(m: Street, [x, y, z]: Vec, lean = 0, way = 0) {
   });
 }
 
+const COLORS = ["red", "amber", "green"] as const;
+
 /** Signal with three lights under black visors, on a grey post. */
 export function signal(
   m: Street,
@@ -163,14 +169,17 @@ export function signal(
   turn: number,
   {
     high = 3.7,
-    lit = 0,
+    way = 0,
     heads = 1,
     arm = 0,
+    walk = 0,
     color = GREY,
   }: {
     high?: number;
-    /** Which light is on: 0 red, 1 amber, 2 green. */
-    lit?: 0 | 1 | 2;
+    /** The approach it belongs to, 0 to 3: they get green one after the other. */
+    way?: number;
+    /** Turn of a small head for people on foot, seen from the signal itself. */
+    walk?: number;
     /** One head, or a second one that looks the other way. */
     heads?: 1 | 2;
     /** Metres of a mast arm over the lanes with two more heads. */
@@ -179,22 +188,21 @@ export function signal(
   } = {},
 ) {
   const box = paint("#141516");
-  const colors = ["#ff2a1f", "#ffb01f", "#2fe36b"];
   const head = (px: number, py: number, pz: number, t: number) =>
     m.at(px, py, pz, t, () => {
       m.box([0, 0, 0.1], [0.3, 0.92, 0.16], box);
       for (const i of [0, 1, 2]) {
         const h = 0.76 - i * 0.29;
-        const on = i === lit;
         m.bar(
           [
             [0, h, 0.18],
             [0, h, 0.19],
           ],
           0.1,
-          on ? lamp(colors[i], 1) : paint("#2a2c2b"),
+          paint("#2a2c2b"),
           12,
         );
+        lens(m, [0, h, 0.196], 0.094, COLORS[i], way);
         near(m, () =>
           m.sheet(
             6,
@@ -226,6 +234,12 @@ export function signal(
     shade(m, [0, 0, 0], 0.2, 0.2, 0, { round: true });
     head(0.02, high - 1.05, 0.06, 0);
     if (heads === 2) head(-0.02, high - 1.05, -0.06, Math.PI);
+    if (walk)
+      m.at(0, high - 1.5, 0, walk, () => {
+        m.box([0, 0, 0.13], [0.27, 0.56, 0.14], box);
+        lens(m, [0, 0.41, 0.202], 0.105, "stop");
+        lens(m, [0, 0.15, 0.202], 0.105, "walk");
+      });
     if (arm) {
       m.bar(
         [

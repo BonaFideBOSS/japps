@@ -397,11 +397,17 @@ function pearlWalls(m: Street, to: To) {
       );
     }
   };
-  run(281.5, 288.6, 0.1, 2.5);
+  run(281.5, 287.1, 0.9, 2.5);
   run(291.2, 295.4, 0.05, 1.25);
   run(290.8, 299, 1.7, 2.45);
   run(301.4, 307.6, 0.1, 3.1);
   run(315.4, 327, 0.1, 2.35);
+  // It turns the corner beside the forecourt of the gym.
+  wall(m, to, [at(327, 7.7), at(326.6, 11.5), at(326.2, 19)], 2.35, white, {
+    deep: 0.28,
+    cap: 0.12,
+    foot: "#5b4c48",
+  });
   const stone = paint("#6d5a55", 0.04);
   for (const [s, w] of [
     [289.9, 2.6],

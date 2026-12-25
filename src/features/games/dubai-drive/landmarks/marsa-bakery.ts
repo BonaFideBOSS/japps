@@ -6,7 +6,7 @@ import type { Point } from "./kit";
 import { before } from "./marsa-kit";
 import { ROOMS, roomPane } from "./shop-room";
 import { near as close, pool, type Street } from "./street-kit";
-import { letters } from "./street-signs";
+import { letters, picture } from "./street-signs";
 
 const [SILL, BAR, TOP] = [0.78, 4.6, 7.2];
 const INK = { color: "#eef1ee", off: 0.03 } as const;
@@ -126,5 +126,32 @@ export function bakery(m: Street, a: Point, b: Point) {
     // White pillar at the end of the glass.
     m.box([l + 0.35, 0, 0.1], [0.62, TOP + 0.3, 0.62], paint("#dfe0dd", 0.12));
     pool(m, [l / 2, 0.03, 1.6], 8, "#ffe0b0");
+  });
+}
+
+/** The side towards the side road: print of leaves on the glass near the corner. */
+export function bakerySide(m: Street, a: Point, b: Point) {
+  before(m, a, b, (l) => {
+    m.box([l / 2, 0, 0.02], [l, SILL - 0.05, 0.3], paved("#2b2c2f", 1.25, 0.8));
+    m.box([l / 2, SILL - 0.06, 0.06], [l, 0.06, 0.4], paint("#77797b", 0.04));
+    m.box([l / 2, SILL, 0.02], [l, TOP - SILL, 0.05], metal("#2b3236", 0.04));
+    const from = l - 11;
+    m.box(
+      [from + 5.5, SILL, 0.05],
+      [11, BAR - SILL, 0.02],
+      paint("#8fae6a", 0.2),
+    );
+    for (let i = 0; i < 4; i++)
+      picture(m, [from + 1.4 + i * 2.75, (SILL + BAR) / 2, 0.075], 0, {
+        w: 2.7,
+        h: BAR - SILL - 0.1,
+        seed: 1 + i * 6,
+        colors: ["#7fa35a", "#d9cf7a"],
+      });
+    const steel = metal("#8d9294", 0.05);
+    const n = Math.round(l / 1.38);
+    for (let i = 0; i <= n; i++)
+      m.box([(i * l) / n, SILL, 0.09], [0.035, TOP - SILL, 0.04], steel);
+    m.box([l / 2, BAR, 0.08], [l, 0.12, 0.08], paint("#1b1c1e"));
   });
 }

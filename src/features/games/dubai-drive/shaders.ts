@@ -23,6 +23,7 @@ export const shared = {
   uNoise: { value: null as THREE.Texture | null },
   uWaves: { value: null as THREE.Texture | null },
   /** The city as still water shows it, see still-water.ts. */
+  uStreaks: { value: null as THREE.Texture | null },
   uMirror: { value: null as THREE.Texture | null },
   uMirrorView: { value: new THREE.Matrix4() },
   uMirrorOn: { value: 0 },
@@ -155,6 +156,19 @@ float hash12(vec2 p) {
 #define EARLY (uDusk.r > 0. ? .08 : 1.)
 float awake(float on, float own) { return uDusk.r > 0. ? on * step(.92, own) : on; }
 vec3 early(vec3 lamp) { return uDusk.r > 0. ? vec3(.74, .48, .25) : lamp; }
+// Deep in the night, not at dusk.
+#define LATE (uDusk.r > 0. ? 0. : uNight)
+// Light of one room, measured on photographs of the lakes and Downtown: half of the
+// rooms are dim, one in ten is bright. Homes shine from orange to yellow, some white
+// or like a screen; offices mostly white with a touch of green or blue. "hue" and
+// "power" are random numbers of the room.
+vec3 roomLight(float hue, float power, float office) {
+  vec3 warm = mix(vec3(1., .41, .09), vec3(1., .7, .28), fract(hue * 7.31));
+  vec3 cold = mix(vec3(.82, 1., .78), vec3(.2, .68, 1.), fract(hue * 5.17));
+  return mix(warm, cold, step(mix(.66, .16, office), hue)) * (.05 + .6 * power * power * power);
+}
+// Mean of that over many rooms.
+vec3 roomsLight(float office) { return mix(vec3(.19, .12, .06), vec3(.11, .17, .18), office); }
 // How strongly the disc of the sun glints in glass: not at all once it has set.
 #define GLINT (uSun.y > 0. ? 1. - uNight : 0.)
 vec4 noise4(vec2 p) { return texture2D(uNoise, p * .00390625); }
@@ -193,7 +207,7 @@ vec3 skyColor(vec3 d) {
     c *= 1. - vec3(0., .64, .82) * exp(-max(h, .035) * 8.5) * west;
   }
   // City light caught by the dust at night.
-  if (uNight > .99) c += vec3(.017, .012, .008) * exp(-h * 14.) + vec3(.006, .006, .007) * exp(-h * 2.5);
+  if (uNight > .99) c += vec3(.02, .015, .012) * exp(-h * 12.) + vec3(.008, .008, .009) * exp(-h * 2.5);
   return c;
 }
 `;
@@ -207,14 +221,17 @@ export const grade = /* glsl */ `
 vec3 grade(vec3 c) {
   c = max(c, 0.) * toneMappingExposure;
   float l = dot(c, vec3(.27, .62, .11));
-  c = max(mix(vec3(l), c, 1.08 - .5 * smoothstep(.8, 4., l)), 1e-5);
+  // After dark colours stay strong, in dim corners as well as in the lights: on 256
+  // photographs a fifth of the picture has strong colours.
+  float late = smoothstep(1.9, 2.2, toneMappingExposure);
+  c = max(mix(vec3(l), c, mix(1.08 - .5 * smoothstep(.8, 4., l), 1.5 - .3 * smoothstep(2., 12., l), late)), 1e-5);
   c *= mix(vec3(.985, .99, 1.02), vec3(1.01, .995, .985), smoothstep(.02, .45, l));
   // Shade is deepened as a whole. Colour by colour it would turn sand blue-black
   // and the undersides of bridges orange; on photographs both are nearly grey.
   l = max(dot(c, vec3(.27, .62, .11)), 1e-5);
-  c = mix(vec3(l), c, .9 + .1 * smoothstep(.03, .22, l));
-  // At night the eye and the camera lose more in the dark than by day.
-  float deep = mix(.5, .85, smoothstep(1.3, 2.2, toneMappingExposure));
+  c = mix(vec3(l), c, mix(.9 + .1 * smoothstep(.03, .22, l), 1., late));
+  // At night a camera loses a little more in the dark than by day.
+  float deep = mix(.5, .62, late);
   c *= mix(pow(min(l / .22, 1.), deep), 1., smoothstep(0., .22, l));
   vec3 high = .96 - .46 * exp(-2.174 * (c - .5));
   return mix(c, high, step(.5, c));
@@ -303,11 +320,11 @@ vec3 skyLight(HemisphereLight l, vec3 n) {
   vec3 c = mix(l.groundColor, l.skyColor, smoothstep(0., 1., up));
   float sunward = dot(w.xz, normalize(uSun.xz + 1e-4)) * step(0., uSun.y);
   // Sunlit paving lights up the undersides of balconies, eaves and bridges.
-  c += l.groundColor * max(-w.y, 0.) * 1.4;
+  c += l.groundColor * max(-w.y, 0.) * mix(1.4, .3, LATE);
   c += uSunColor * level * (.13 + .24 * sunward) * uDay * .8;
   // Ground in the shade gets light from the sunlit walls and sand around it.
   c += uSunColor * max(w.y, 0.) * .22 * uDay;
-  return c * (1. + .12 * sunward * level);
+  return c * (1. + .12 * sunward * level) * gDim;
 }
 /** Rough surfaces still mirror the sky when seen at a flat angle. */
 vec3 skySheen(vec3 n, vec3 toEye, float rough) {
@@ -330,8 +347,10 @@ vec3 skySheen(vec3 n, vec3 toEye, float rough) {
 /** Light of street lamps and shops at a point in the world with normal n. */
 export const lampShader = /* glsl */ `
 uniform sampler2D uLamps; uniform vec4 uLampBox;
+/** Share of the city's glow that gets here: at night little of it is left high above the streets. */
+float gDim = 1.;
 /** Light of lamps on what they shine at, measured on pictures from moving cars. */
-#define LAMPS .8
+#define LAMPS (uDusk.r > 0. ? .8 : 1.3)
 /** 1 where the lamp map tells the light, 0 beyond its rim. */
 float lampReach(vec3 p) {
   if (uLampBox.w < .5) return 0.;
@@ -358,6 +377,22 @@ vec3 lampLight(vec3 p, vec3 n) {
   facing += (1. - abs(n.y)) * .5 * clamp(dot(n.xz, to), -.8, 1.);
 #endif
   return c.rgb * facing * below * cover;
+}
+/**
+ * What the lit ground and fronts around a place throw back at it, whichever way it
+ * looks: hedges, trees, walls and the undersides of bridges keep their colours.
+ */
+vec3 strayLight(vec3 p) {
+  float cover = lampReach(p);
+  if (cover <= 0.) return vec3(0.);
+  vec2 l = (p.xz - uLampBox.xy) * uLampBox.z + .5;
+  l.y = 1. - l.y;
+  // The mean over some twenty metres.
+  vec4 c = textureLod(uLamps, l, log2(20. * uLampBox.z * float(textureSize(uLamps, 0).x)));
+  float sum = dot(c.rgb, vec3(1.));
+  if (sum < .002) return vec3(0.);
+  float h = p.y - c.a / sum;
+  return c.rgb * cover * exp(-max(h - 4., 0.) * .055) * smoothstep(-9., -3., h);
 }
 `;
 const lights = THREE.ShaderChunk.lights_fragment_begin
@@ -544,7 +579,7 @@ ${edits.color ?? ""}`,
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
 totalEmissiveRadiance += gGlow;
-if (uNight > .2) totalEmissiveRadiance += diffuseColor.rgb * (LAMPS * uNight * uNight) * lampLight(vRay + cameraPosition, inverseTransformDirection(normal, viewMatrix));`,
+if (uNight > .2) totalEmissiveRadiance += diffuseColor.rgb * (LAMPS * uNight * uNight) * (lampLight(vRay + cameraPosition, inverseTransformDirection(normal, viewMatrix)) + .8 * LATE * strayLight(vRay + cameraPosition));`,
       )
       .replace("#include <lights_fragment_begin>", lights)
       .replace(

@@ -15,7 +15,8 @@ import {
 import { column as round } from "./jlt-rim";
 import type { Point } from "./kit";
 
-const SOFFIT = paint("#e4ded2", 0.5);
+// Tubes under the ceiling tinge the walkway green after dark.
+const SOFFIT = paint("#e2e4c8", 1);
 const BAND = paint("#5d6269", 0.2);
 const STEEL = metal("#8f9499");
 const TIMBER = paint("#7a5236");

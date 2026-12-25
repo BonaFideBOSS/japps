@@ -2,6 +2,7 @@
   "origin": [-13100, 13500],
   "about": "Promenades of Jumeirah Lakes Towers: the models pave them and draw beds, stairs and the footbridge between Clusters A and M; hedges, trees and palms of the beds stand here",
   "ways": [408009443],
+  "bridged": [[[-700, 1065], [-580, 1065], [-580, 1140], [-700, 1140]]],
   "clear": [
     [
       [-702.5, 1074.6],

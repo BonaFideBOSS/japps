@@ -60,7 +60,7 @@ vec2 inland(vec2 p) {
 `;
 
 export const stillWater = /* glsl */ `
-uniform sampler2D uMirror; uniform mat4 uMirrorView; uniform float uMirrorOn;
+uniform sampler2D uMirror, uStreaks; uniform mat4 uMirrorView; uniform float uMirrorOn;
 /**
  * The towers in the water; the waves of normal n pull the picture about. It was
  * taken for one height of water: elsewhere what stands 120 m away is right.
@@ -70,7 +70,18 @@ vec4 towers(vec3 P, vec3 V, vec3 n) {
   vec2 side = normalize(vec2(-V.z, V.x) + 1e-5);
   vec2 uv = q.xy / q.w + vec2(dot(n.xz, side) * .22, dot(n.xz, vec2(side.y, -side.x)) * .4);
   vec2 rim = smoothstep(vec2(0.), vec2(.04), uv) * smoothstep(vec2(1.), vec2(.96), uv);
-  return vec4(texture2D(uMirror, clamp(uv, .002, .998), .8).rgb, uMirrorOn * rim.x * rim.y);
+  vec3 seen = texture2D(uMirror, clamp(uv, .002, .998), .8).rgb;
+  if (LATE > 0.) {
+    // Every ripple catches the lamps at another height. Nearby one sees the single
+    // ripples flash; further out they run together into long lines of light.
+    vec2 lean = vec2(dot(n.xz, side) * .3, dot(n.xz, vec2(side.y, -side.x)));
+    vec2 torn = q.xy / q.w + lean;
+    vec3 flash_ = texture2D(uMirror, clamp(torn, .002, .998), .4).rgb;
+    flash_ *= .25 + .75 * smoothstep(.02, .25, max(flash_.r, max(flash_.g, flash_.b)));
+    vec3 line_ = texture2D(uStreaks, clamp(q.xy / q.w + lean * vec2(.5, .2), .002, .998)).rgb;
+    seen = mix(flash_, line_, mix(.45, .9, smoothstep(12., 140., length(P - cameraPosition))));
+  }
+  return vec4(seen, uMirrorOn * rim.x * rim.y);
 }
 // At night every lamp on the far bank draws a long trembling line on the water.
 vec3 streaks(vec3 V, float up, vec3 n, vec2 p) {
@@ -149,6 +160,45 @@ export class StillWater {
     generateMipmaps: true,
     minFilter: THREE.LinearMipmapLinearFilter,
   });
+  /** The same picture drawn out upwards and downwards, half as wide. */
+  private streaks = [0, 1].map(
+    () =>
+      new THREE.WebGLRenderTarget(4, 4, {
+        type: THREE.HalfFloatType,
+        depthBuffer: false,
+      }),
+  );
+  private smear = new THREE.ShaderMaterial({
+    depthTest: false,
+    depthWrite: false,
+    toneMapped: false,
+    uniforms: {
+      uImage: { value: null },
+      uStep: { value: 0 },
+      uFirst: { value: 1 },
+    },
+    vertexShader:
+      "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }",
+    fragmentShader: /* glsl */ `
+varying vec2 vUv; uniform sampler2D uImage; uniform float uStep, uFirst;
+vec3 light(vec2 at) {
+  vec3 c = min(texture2D(uImage, clamp(at, .001, .999)).rgb, 40.);
+  // Lamps and signs draw lines; of dim walls the ripples leave next to nothing.
+  float strong = max(c.r, max(c.g, c.b));
+  if (uFirst > .5) c = max(mix(vec3(dot(c, vec3(.27, .62, .11))), c, 1.35), 0.);
+  return uFirst > .5 ? c * (.12 + .88 * smoothstep(.03, .3, strong) + 5. * smoothstep(.3, 1.5, strong)) : c;
+}
+void main() {
+  vec3 sum = vec3(0.); float all = 0.;
+  for (float i = -6.; i < 7.; i++) {
+    float w = exp(-abs(i) * .3);
+    sum += light(vUv + vec2(0., i * uStep)) * w; all += w;
+  }
+  gl_FragColor = vec4(sum / all, 1.);
+}`,
+  });
+  private sheet = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.smear);
+  private flat = new THREE.Camera();
   private camera = new THREE.PerspectiveCamera();
   private view = new THREE.Matrix4();
   private look = new THREE.Vector3();
@@ -157,6 +207,8 @@ export class StillWater {
     this.camera.layers.set(MIRRORED);
     shared.uMirror.value = this.target.texture;
     shared.uMirrorView.value = this.view;
+    shared.uStreaks.value = this.streaks[1].texture;
+    this.sheet.frustumCulled = false;
   }
 
   /**
@@ -249,6 +301,22 @@ export class StillWater {
     shadowMap.autoUpdate = false;
     renderer.setRenderTarget(this.target);
     renderer.render(scene, camera);
+    if (shared.uNight.value === 1) {
+      orient(this.flat, isReversed(renderer));
+      const wide = Math.max(width >> 1, 2);
+      const [first, second] = this.streaks;
+      for (const [from, to, step] of [
+        [this.target, first, 2.2],
+        [first, second, 21],
+      ] as const) {
+        if (to.width !== wide || to.height !== height) to.setSize(wide, height);
+        this.smear.uniforms.uImage.value = from.texture;
+        this.smear.uniforms.uStep.value = step / 450;
+        this.smear.uniforms.uFirst.value = to === first ? 1 : 0;
+        renderer.setRenderTarget(to);
+        renderer.render(this.sheet, this.flat);
+      }
+    }
     renderer.setRenderTarget(null);
     shadowMap.autoUpdate = shadows;
     view
@@ -259,6 +327,9 @@ export class StillWater {
   }
 
   dispose() {
+    for (const t of this.streaks) t.dispose();
+    this.smear.dispose();
+    this.sheet.geometry.dispose();
     this.target.dispose();
   }
 }

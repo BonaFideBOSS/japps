@@ -4,7 +4,6 @@ import { grow, louvres, paint } from "./coat";
 import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
 import {
-  BLUE,
   blank,
   CLEAR,
   curtain,
@@ -223,59 +222,6 @@ function orra(p: Place) {
   });
 }
 
-/** Zumurud Tower: pink stone, blue balconies in a deep bay, a glass turret. */
-function zumurud(p: Place) {
-  const pink = "#cfae94";
-  const skin = paint(pink, 0.14);
-  const F = 3.3;
-  const h = new House(p, PLANS.zumurud, F, skin, {
-    p: { look: blank(pink) },
-    w: { look: windows(pink, "#2c4c68", 3, 0.42, 0.5) },
-    l: {
-      look: loggia(pink, { band: 0.1, inside: "#5a4b40", depth: 1.7 }),
-      rail: BLUE,
-    },
-    r: { look: windows(pink, "#33505c", 2.4, 0.42, 0.12) },
-    c: {
-      look: loggia(pink, { band: 0.1, inside: "#5a4b40" }),
-      slab: { out: 1.3, edge: skin, rail: "solid", high: 0.4, thick: 0.6 },
-    },
-  });
-  const foot = 5;
-  const mid = foot + F * 8;
-  const top = foot + F * 28;
-  h.body(0, foot, shops(pink, foot));
-  const long = "c2 w6 l5 l5 l5 w6 c2";
-  const wide = "c2 w3 l5 l5 l5 l5 l5 w3 c2";
-  const ends = "c2 r15 c2";
-  h.walls([wide, ends, wide, ends], foot, mid, null);
-  h.walls([long, ends, long, ends], mid, top);
-  const glass = curtain("#5d7f98", "#2a5a80", { pane: 1.4, band: 0.1 });
-  h.body(top, top + 5, glass(37, F), undefined, -0.7);
-  h.on(3, (m, l) => {
-    m.box([-l / 2 + 3.2, top - F, -4], [6, 17, 8], glass(6, F));
-    m.box([-l / 2 + 0.6, top - F, -4], [0.9, 17.8, 8.6], skin);
-  });
-  h.sign(3, 2, 4.4, "ZUMURUD TOWER", 0.7, "#5c4636", false, 0.4);
-  // Nine storeys against its north-western end.
-  const low: Point[] = [
-    [-613.6, 837.3],
-    [-600.8, 848.6],
-    [-587.6, 833.9],
-    [-600.5, 822.6],
-  ];
-  const b = new House(p, low, F, skin, {
-    b: { look: loggia(pink, { band: 0.34, inside: "#4d5a60", pane: 4 }) },
-    r: { look: windows(pink, "#33505c", 2.4, 0.42, 0.12) },
-  });
-  b.body(0, foot, shops(pink, foot)).walls(
-    ["b1", "", "b1", "r1"],
-    foot,
-    foot + F * 8,
-  );
-  b.body(foot + F * 8, foot + F * 8 + 1.2, skin);
-}
-
 /** Jannah Place: two offset blocks, ribbons of blue glass, slanted corners. */
 function jannahPlace(p: Place) {
   const white = "#e3e2de";
@@ -423,7 +369,6 @@ export function round(p: Place) {
   hut(p);
   maris(p);
   orra(p);
-  zumurud(p);
   jannahPlace(p);
   living(p);
 }

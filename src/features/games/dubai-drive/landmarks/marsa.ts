@@ -1,11 +1,14 @@
 // Houses round the junction of Al Marsa and Al Sayorah Street in Dubai Marina,
 // their shops, kiosks and garden walls.
 import type { Point } from "./kit";
+import { bakery, bakerySide } from "./marsa-bakery";
+import { byblosGlass, dreamsB, marinaSail } from "./marsa-behind";
 import { blockA, blockB } from "./marsa-central";
 import { centralShops } from "./marsa-central-shops";
 import { diamond } from "./marsa-diamond";
 import { diamondShops } from "./marsa-diamond-shops";
 import { dreamGarden, dreamShops } from "./marsa-dream";
+import { junctionGround } from "./marsa-ground";
 import { marsaPart } from "./marsa-kit";
 import {
   betweenBlocks,
@@ -15,6 +18,8 @@ import {
   smokeShop,
   teaKiosk,
 } from "./marsa-outlet";
+import { alongTheTram, junctionThings, sideRoadSigns } from "./marsa-street";
+import { wavesTower } from "./marsa-waves";
 import type { Street } from "./street-kit";
 
 /** Things with a front of their own: place in the plan, and where they look. */
@@ -28,7 +33,52 @@ const facing = (
 /** Towards Al Marsa Street. */
 const MARSA = 0.84;
 
+/** Middle of the ground of the junction. */
+const GROUND: Point = [-430, 915];
+
 export const marsa = [
+  marsaPart(
+    "Paving at the junction of Al Marsa Street",
+    GROUND,
+    () => {},
+    [90, 400],
+    () => {
+      const mesh = junctionGround();
+      mesh.position.set(-GROUND[0], 0, -GROUND[1]);
+      return [mesh];
+    },
+  ),
+  marsaPart(
+    "Fences and signals at the junction of Al Marsa Street",
+    GROUND,
+    junctionThings,
+    [70, 240],
+  ),
+  marsaPart(
+    "Guard rails of the tram at Al Sayorah Street",
+    [-420, 885],
+    alongTheTram,
+    [170, 420],
+  ),
+  marsaPart("Marina Sail", [-435, 690], marinaSail, [150, 600]),
+  marsaPart(
+    "Blue glass of Marina Byblos",
+    [-466, 762],
+    byblosGlass,
+    [150, 600],
+  ),
+  marsaPart("Southern end of Dreams Tower B", [-442, 822], dreamsB, [130, 420]),
+  marsaPart("The Waves A", [-527, 791], wavesTower, [170, 700]),
+  marsaPart(
+    "Signs at Al Thamaneen Street",
+    [-330, 831],
+    sideRoadSigns,
+    [70, 220],
+  ),
+  marsaPart("Bakery at Millennium Place", [-316, 797], (m, near) => {
+    bakery(m, near([-316.9, 799]), near([-304.8, 785.3]));
+    bakerySide(m, near([-354.4, 766.4]), near([-316.9, 799]));
+  }),
   marsaPart(
     "Central 1 Dubai, block A",
     [-424, 891],

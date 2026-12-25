@@ -131,6 +131,19 @@ const NORTH = soft(
   ]),
   2,
 );
+/**
+ * Before Panoramic the pavement steps back behind bays for cars; NORTH is the
+ * edge of the lane there.
+ */
+const [STEP] = plan([[-1227.3, 889.6]]);
+const BAY = 1.75;
+const recessed = ([x, z]: Point): Point => [x + 0.29 * BAY, z - 0.957 * BAY];
+const BAYS = [STEP, ...NORTH.filter(([x]) => x > STEP[0])];
+const WALK = [
+  ...NORTH.filter(([x]) => x < STEP[0]),
+  STEP,
+  ...BAYS.map(recessed),
+];
 const SOUTH = plan([
   [-1183, 912.4],
   [-1167.6, 916.4],
@@ -323,6 +336,19 @@ function marks(m: Street) {
     ]),
   );
   for (const line of yellow) stroke(m, soft(line, 3), 0.18, YELLOW);
+  // White lines of the bays before Panoramic, a cross line every 5.5 m.
+  const by = (k: number) =>
+    BAYS.map(([x, z]): Point => [x + 0.29 * k, z - 0.957 * k]);
+  stroke(m, by(0.12), 0.12, WHITE, { up: 0.034 });
+  const [px, pz] = plan([[-1198.1, 888]])[0];
+  for (const k of count(-3, 5)) {
+    const q = 5.5 * k;
+    const on = (z: number): Point => [
+      px + 0.9457 * q - 0.3251 * z,
+      pz + 0.3251 * q + 0.9457 * z,
+    ];
+    stroke(m, [on(8.95), on(10.2)], 0.1, WHITE, { up: 0.034 });
+  }
   const white = (list: Point[], wide = 0.12) =>
     stroke(m, plan(list), wide, WHITE);
   white([
@@ -513,18 +539,57 @@ export function northWalk() {
     [-1275, 853],
   ]);
   const split = plan([[-1212, 0]])[0][0];
-  const west = NORTH.filter(([x]) => x < split);
-  const east = NORTH.filter(([x]) => x >= split);
-  const [mid] = plan([[-1212, 894.6]]);
+  const west = WALK.filter(([x]) => x < split);
+  const east = WALK.filter(([x]) => x >= split);
+  const mid = recessed(plan([[-1212, 894.6]])[0]);
   g.lay([...west, mid, ...inner], "basket", { up: KERB, along, worn: 0.6 });
   const line = [mid, ...east];
   const back = (by: number) =>
     line.map(([x, z]): Point => [x + by * 0.29, z - by * 0.957]);
-  g.between(back(0.42), back(3.5), "clay", { up: KERB, hue: "#6f5753" });
-  g.between(back(0), back(0.42), "border", { up: KERB });
-  g.between(back(3.5), back(3.95), "bricks", { up: KERB, hue: "#85807a" });
-  g.between(back(3.95), back(4.2), "border", { up: KERB, hue: "#3f4446" });
-  g.between(back(4.2), back(7.4), "slate", { up: KERB });
+  g.between(back(1.97), back(0.42), "clay", { up: KERB, hue: "#6f5753" });
+  g.between(back(0.42), back(0), "border", { up: KERB });
+  g.between(back(2.42), back(1.97), "bricks", { up: KERB, hue: "#85807a" });
+  g.between(back(2.7), back(2.42), "border", { up: KERB, hue: "#3f4446" });
+  // Before Panoramic: red blocks at the wall next door, slabs of slate in two
+  // greys along its shop, which stands a little askew.
+  const yard = plan([
+    [-1204.9, 892],
+    [-1203.88, 889.02],
+    [-1199.7, 890.51],
+    [-1199.89, 893.72],
+  ]);
+  const edge = back(2.7);
+  const from = edge.findIndex(([x]) => x > yard[0][0]);
+  g.between(
+    [...back(4.2).slice(0, from), yard[0]],
+    [...edge.slice(0, from), yard[0]],
+    "slate",
+    { up: KERB },
+  );
+  g.lay(
+    [...yard, ...edge.slice(from).filter(([x]) => x < yard[3][0])],
+    "basket",
+    {
+      up: KERB,
+      along: 0.096,
+      worn: 0.4,
+      hue: "#6b4642",
+    },
+  );
+  g.lay(
+    [
+      ...yard.slice(2),
+      ...edge.slice(from).filter(([x]) => x > yard[3][0]),
+      ...plan([
+        [-1183.85, 895.96],
+        [-1193.68, 892.58],
+        [-1193.05, 890.73],
+        [-1199.62, 890.22],
+      ]),
+    ],
+    "slate",
+    { up: KERB, along: 0.096 },
+  );
   return g.build();
 }
 
@@ -571,7 +636,9 @@ export function kgGround(m: Street) {
   );
   s.kerb([...NEAR].reverse())
     .kerb([...FAR])
-    .kerb([...NORTH]);
+    .kerb([...WALK]);
+  // Bays of grey blocks before Panoramic, with white lines.
+  s.lay([...BAYS, ...BAYS.map(recessed).reverse()], "blocks", 0.02, 0.5);
   // The island: pale slabs, grey blocks and a round bed of gravel.
   s.lay(ISLAND, "blocks", ISLE, 0.6);
   s.strip([...ISLAND, ISLAND[0]], "concrete", [0, -1.05], ISLE + 0.014);

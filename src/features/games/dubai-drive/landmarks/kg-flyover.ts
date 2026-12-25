@@ -1,45 +1,65 @@
-// The high flyover behind KG Tower: a box girder with a fascia of pale plates, a
-// steel rail, barriers between its carriageways and columns that open upwards
-// with ribs, one of them doubled to a portal over the lane. Places are in the
-// plan of the marina, heights above the street of the corner; measured on
-// photographs of 25 December 2026.
+// The high flyover behind KG Tower: a deep box girder with a fascia of pale plates,
+// a steel rail, barriers between its carriageways, hammerheads every 32 m and a
+// portal across the lane. Places are in the plan of the marina, heights above the
+// street of the corner; measured on photographs of December 2026, from above and
+// from the street together.
 import { lamp, metal, paint, paved, turned, type Vec } from "./coat";
 import { plan } from "./kg-ground";
 import { count } from "./kg-kit";
-import { barrier, CAST, skin, steps, surface, type Way, way } from "./kg-way";
+import { CONCRETE, type Pier, pier, SHADE } from "./kg-pier";
+import {
+  barrier,
+  CAST,
+  level,
+  skin,
+  steps,
+  surface,
+  type Way,
+  way,
+} from "./kg-way";
 import type { Point } from "./kit";
-import { near, rod, type Street } from "./street-kit";
+import { rod, type Street } from "./street-kit";
 import { board } from "./street-signs";
 
 /** Its edge towards the plaza, from the south-east to the north-west. */
-const EDGE = plan([
-  [-1161, 1037],
-  [-1205, 997],
-  [-1249.5, 956.5],
-  [-1260, 947.1],
-  [-1272.5, 936.2],
-  [-1288.3, 923.3],
-  [-1304, 909.8],
-  [-1317, 898.2],
-  [-1328, 888.6],
-  [-1339, 878.5],
-  [-1348.5, 867.5],
-  [-1357.5, 856.5],
-  [-1366, 847.5],
-  [-1375, 838],
-]);
-const line = way(EDGE);
+const line = way(
+  plan([
+    [-1099.9, 1084.7],
+    [-1171.5, 1019.6],
+    [-1210.9, 983.8],
+    [-1250.8, 947.5],
+    [-1260.2, 939.1],
+    [-1271.3, 929.4],
+    [-1285.4, 917.7],
+    [-1299.5, 905.7],
+    [-1312.8, 896.2],
+    [-1324.2, 887.6],
+    [-1335.1, 878.1],
+    [-1344.7, 867.6],
+    [-1353.8, 857.1],
+    [-1362.4, 848.3],
+    [-1371.4, 839],
+  ]),
+);
 /** Metres along the edge, metres behind it, height. */
 const place: Way = (s, back, y) => line(s, -back, y);
-const [FROM, TO] = [59.5, 291];
-const TOP = 16.5;
+const [FROM, TO] = [4, 366];
+/** Height of the asphalt; past the bend it falls a little. */
+const TOP: Point[] = [
+  [250, 17.29],
+  [284, 17.05],
+  [299, 16.92],
+  [327, 16.82],
+  [366, 16.73],
+];
+const top = (s: number) => level(TOP, s);
 /** Barriers: the first between the carriageways, the last at the far edge. */
 const BACK = [8.9, 18.3, 26.6];
 const WIDE = 27.4;
+/** Middle of the columns, and the underside of the girder below the asphalt. */
+const [AXIS, DEEP] = [13.7, 3.55];
 
-const CONCRETE = paint("#cdc0a6", 0.12);
-const SHADE = paint("#b9ac93", 0.14);
-const PLATES = paved("#d6cbb4", 1.22, 2.4, 0.1);
+const PLATES = paved("#d8cdb6", 0.97, 3.2, 0.1);
 const DARK = metal("#6f7274", 0.05);
 
 function girder(m: Street) {
@@ -48,32 +68,19 @@ function girder(m: Street) {
     // The near side is seen from the plaza, the far one from behind.
     const run = out > 0 ? at : [...at].reverse();
     const p = (b: number, y: number) => (s: number) =>
-      place(s, back + out * b, y);
-    skin(m, run, (s) => [p(0, 15.6)(s), p(0, 16.65)(s)], PLATES);
-    skin(
-      m,
-      run,
-      (s) => [p(0, 16.65)(s), p(0.38, 16.65)(s), p(0.4, TOP)(s)],
-      CAST,
-    );
-    skin(
-      m,
-      run,
-      (s) => [
-        p(2.4, 13.45)(s),
-        p(1.35, 13.6)(s),
-        p(1.25, 15.5)(s),
-        p(0, 15.6)(s),
-      ],
-      SHADE,
-    );
+      place(s, back + out * b, top(s) + y);
+    skin(m, run, (s) => [p(0, -0.79)(s), p(0, 0.15)(s)], PLATES);
+    skin(m, run, (s) => [p(0.9, -1)(s), p(0, -0.79)(s)], PLATES);
+    skin(m, run, (s) => [p(0, 0.15)(s), p(0.38, 0.15)(s), p(0.4, 0)(s)], CAST);
+    skin(m, run, (s) => [p(3.1, -1.4)(s), p(0.9, -1)(s)], SHADE);
+    skin(m, run, (s) => [p(3.2, -DEEP)(s), p(3.1, -1.4)(s)], CONCRETE);
   };
   edge(0, 1);
   edge(WIDE, -1);
   skin(
     m,
     at,
-    (s) => [place(s, WIDE - 2.4, 13.45), place(s, 2.4, 13.45)],
+    (s) => [place(s, WIDE - 3.2, top(s) - DEEP), place(s, 3.2, top(s) - DEEP)],
     SHADE,
   );
   // Both ends are closed where the bridge of the map goes on.
@@ -84,15 +91,22 @@ function girder(m: Street) {
       1,
       (u, v) =>
         v
-          ? place(s, back(u), 15.6)
-          : place(s, 2.2 + back(u) * (1 - 4.4 / WIDE), 13.45),
+          ? place(s, back(u), top(s) - 0.9)
+          : place(s, 3.2 + back(u) * (1 - 6.4 / WIDE), top(s) - DEEP),
       SHADE,
     );
-    m.sheet(1, 1, (u, v) => place(s, back(u), v ? TOP - 0.02 : 15.6), CONCRETE);
+    m.sheet(
+      1,
+      1,
+      (u, v) => place(s, back(u), top(s) - (v ? 0.02 : 0.9)),
+      CONCRETE,
+    );
   }
   // Thin rail on both edges, and the barriers.
   for (const back of [0.2, WIDE - 0.2]) {
-    const line = steps(FROM, TO, 2.05).map((s) => place(s, back, 16.65));
+    const line = steps(FROM, TO, 2.05).map((s) =>
+      place(s, back, top(s) + 0.15),
+    );
     for (const y of [0.16, 0.52, 0.9])
       rod(
         m,
@@ -101,7 +115,9 @@ function girder(m: Street) {
         DARK,
         4,
       );
+    m.fine = true;
     for (const p of line) m.blade(p, 0.06, 0.92, 0.8, DARK);
+    m.fine = false;
   }
   for (const back of BACK)
     barrier(
@@ -109,22 +125,18 @@ function girder(m: Street) {
       (s, r, y) => place(s, -r, y),
       steps(FROM, TO, 6),
       () => -back,
-      () => [TOP, TOP],
-      () => TOP + 0.9,
+      (s) => [top(s), top(s)],
+      (s) => top(s) + 0.9,
       0.32,
     );
-  for (const s of [163.1, 169.8]) {
-    const [x, y, z] = place(s, 0.45, TOP);
-    m.box([x, y, z], [0.5, 1.15, 0.34], paint("#a9adae", 0.05), 0.75);
-  }
   // Paint on the asphalt.
   const mark = (from: number, to: number, back: number, hex: string) =>
     skin(
       m,
       steps(from, to, 6),
       (s) => [
-        place(s, back - 0.07, TOP + 0.014),
-        place(s, back + 0.07, TOP + 0.014),
+        place(s, back - 0.07, top(s) + 0.014),
+        place(s, back + 0.07, top(s) + 0.014),
       ],
       paint(hex, 0.02),
     );
@@ -134,99 +146,128 @@ function girder(m: Street) {
     for (const back of [4.5, 13.6, 22.5]) mark(s, s + 3, back, "#cfd0cc");
 }
 
-/**
- * A column that opens towards the deck, ribbed on its broad sides. `turn` lays
- * its width; `wide` and `deep` are its measures at the foot and on top.
- */
-function column(
-  m: Street,
-  [x, z]: Point,
-  turn: number,
-  [y0, y1]: Point,
-  wide: Point,
-  deep: Point,
-) {
-  const open = ([a, b]: Point, t: number) =>
-    a + (b - a) * Math.max((t - 0.42) / 0.58, 0) ** 2.3;
-  const y = (t: number) => y0 + (y1 - y0) * t;
-  const rows = 9;
-  m.at(x, 0, z, turn, () => {
-    for (const s of [1, -1]) {
-      const side = (u: number, v: number, t: number, out = 0): Vec => [
-        u * open(wide, t) * s,
-        y(t),
-        (v * open(deep, t) + out) * s,
-      ];
-      m.sheet(1, rows, (u, t) => side(u - 0.5, 0.5, t), CONCRETE);
-      m.sheet(1, rows, (u, t) => side(0.5, 0.5 - u, t), CONCRETE);
-      near(m, () => {
-        for (const k of count(-4, 4))
-          m.sheet(
-            1,
-            rows,
-            (u, t) => {
-              const h = 0.06 + t * 0.92;
-              const [px, py, pz] = side(k / 10, 0.5, h, 0.02);
-              return [px + (u - 0.5) * 0.08 * s, py, pz];
-            },
-            SHADE,
-          );
-      });
-    }
-  });
-}
+/** Reach of a hammerhead to both sides, from the foot up to its cap. */
+const STEM: Pier["shape"] = [
+  [-0.8, -1.85, 1.85],
+  [6.2, -1.85, 1.85],
+  [7.6, -2.05, 2.05],
+  [9, -2.5, 2.5],
+  [10.2, -3.15, 3.15],
+  [11.2, -4.1, 4.1],
+  [11.9, -5.2, 5.2],
+  [12.4, -6.5, 6.5],
+];
+/** The same for the outer columns of the portal, which open to one side only. */
+const SIDE: Pier["shape"] = [
+  [-0.8, -1.35, 1.5],
+  [5.5, -1.35, 1.5],
+  [7.5, -1.35, 1.75],
+  [9.3, -1.35, 2.25],
+  [10.7, -1.35, 2.9],
+  [11.7, -1.35, 3.6],
+];
 
 function columns(m: Street) {
-  const along = (s: number) => {
+  const turn = (s: number) => {
     const [a, b] = [place(s, 0, 0), place(s + 1, 0, 0)];
-    return Math.atan2(a[2] - b[2], b[0] - a[0]);
+    return Math.atan2(b[0] - a[0], b[2] - a[2]);
   };
-  for (const s of [80, 194, 232.5, 256.5, 279]) {
-    const [x, , z] = place(s, 6.6, 0);
-    column(m, [x, z], along(s), [-0.8, 13.5], [3.2, 8], [2, 5.4]);
+  const put = (s: number, back: number, look: Pier) => {
+    const [x, , z] = place(s, back, 0);
+    pier(m, [x, z], turn(s), look);
+  };
+  for (const s of [15.8, 48.3, 80.8, 113.3, 145.8, 178.3, 274.4, 314.8, 342]) {
+    // Where the road falls the columns are shorter, all with the same head.
+    const fall = top(s) - 17.25;
+    const shape = STEM.map(([y, l, r]): [number, number, number] => [
+      y < 0 ? y : y + fall,
+      l,
+      r,
+    ]);
+    put(s, AXIS, { shape, deep: 2.6, ribs: [1.8, 0.6] });
+    const [x, , z] = place(s, AXIS, 0);
+    const y = 12.4 + fall;
+    const ring = (w: number, d: number): Point[] => [
+      [-w, d - 0.7],
+      [-w + 0.8, d],
+      [w - 0.8, d],
+      [w, d - 0.7],
+      [w, 0.7 - d],
+      [w - 0.8, -d],
+      [0.8 - w, -d],
+      [-w, 0.7 - d],
+    ];
+    m.at(x, 0, z, turn(s), () => {
+      m.tower(
+        [
+          { y, p: ring(7, 1.3) },
+          { y: y + 1.15, p: ring(7.6, 1.45) },
+        ],
+        CONCRETE,
+        CONCRETE,
+      );
+      m.plate({ y, p: ring(7, 1.3) }, SHADE);
+      m.box([0, y + 1.15, 0], [14.2, 0.2, 2.2], paint("#6d6250", 0.04));
+    });
   }
-  // The portal: a beam on three columns, the first beside the lane.
-  const [a, b, c] = plan([
-    [-1255.9, 939.3],
-    [-1265.3, 947.6],
-    [-1277, 958],
-  ]);
-  const turn = Math.atan2(a[1] - c[1], c[0] - a[0]);
-  const l = Math.hypot(c[0] - a[0], c[1] - a[1]);
-  m.at(a[0], 0, a[1], turn, () => {
-    m.solid(
-      [
-        [-1.05, -1.1],
-        [l + 2, -1.1],
-        [l + 2, 1.1],
-        [-1.05, 1.1],
-      ],
-      11.3,
-      13.2,
-      CONCRETE,
-      CONCRETE,
-    );
-    for (const u of [l * 0.36, l * 0.62, l])
-      m.box([u, 13.2, 0], [1.6, 0.36, 1.6], SHADE);
+  // The portal: a beam across the lane and the raised road on three columns.
+  const s = 211.6;
+  put(s, -2.65, { shape: SIDE, deep: 2.7, ribs: [0.9, 0.35], aside: 0.35 });
+  put(s, 15.4, {
+    shape: SIDE.map(([y, , r]) => [y, -r, r]),
+    deep: 2.7,
+    ribs: [1.1, 0.4],
   });
-  column(m, a, turn, [-0.6, 11.35], [2, 2.5], [2, 2]);
-  column(m, b, turn, [5.2, 11.35], [2, 4.4], [2, 2]);
-  column(m, c, turn, [0, 11.35], [2, 4.4], [2, 2]);
+  put(s, 33.4, {
+    shape: SIDE.map(([y, l, r]) => [y, -r, -l]),
+    deep: 2.7,
+    ribs: [0.9, 0.35],
+    aside: -0.35,
+  });
+  const [x, , z] = place(s, 0, 0);
+  m.at(x, 0, z, turn(s), () => {
+    const ring: Point[] = [
+      [-4.1, -1],
+      [-4.1, 1],
+      [-3.7, 1.42],
+      [34.4, 1.42],
+      [34.8, 1],
+      [34.8, -1],
+      [34.4, -1.42],
+      [-3.7, -1.42],
+    ];
+    m.solid(ring, 11.68, 13.6, CONCRETE, CONCRETE);
+    m.plate({ y: 11.68, p: ring }, SHADE);
+  });
+  // Lights let into the underside, five beside every column.
+  m.fine = true;
+  for (const s of [21, 53, 86, 118, 151, 183, 217, 249, 281, 315, 347])
+    for (const k of count(0, 4)) {
+      const [x, y, z] = place(s, 5.6 + k * 4.1, top(s) - DEEP - 0.03);
+      m.box([x, y, z], [0.95, 0.03, 0.5], paint("#8a7d66", 0.04), turn(s));
+      m.box(
+        [x, y - 0.012, z],
+        [0.75, 0.02, 0.34],
+        lamp("#f3e3bd", 0.8),
+        turn(s),
+      );
+    }
+  m.fine = false;
 }
 
 /** Masts with two heads behind the first barrier. */
 function masts(m: Street) {
   const steel = metal("#b7b6b0", 0.05);
-  for (const s of [97, 138, 179.4, 217.9, 251.7, 284.6]) {
-    const [x, y, z] = place(s, 9.5, TOP);
+  for (const s of [32, 69, 106, 143, 180, 217.4, 256, 292.1, 323.6]) {
+    const [x, y, z] = place(s, 9.5, top(s));
     m.box([x, y, z], [0.6, 0.35, 0.6], CAST);
     turned(
       m,
       [x, y, z],
       [
         [0.15, 0.3],
-        [0.08, 13.1],
-        [0, 13.15],
+        [0.08, 9.3],
+        [0, 9.35],
       ],
       steel,
       8,
@@ -235,8 +276,8 @@ function masts(m: Street) {
     rod(
       m,
       [
-        [p[0], y + 13, p[2]],
-        [q[0], y + 13, q[2]],
+        [p[0], y + 9.2, p[2]],
+        [q[0], y + 9.2, q[2]],
       ],
       0.05,
       steel,
@@ -244,12 +285,12 @@ function masts(m: Street) {
     );
     for (const e of [p, q]) {
       m.box(
-        [e[0], y + 12.92, e[2]],
+        [e[0], y + 9.12, e[2]],
         [0.75, 0.16, 0.4],
         paint("#cfcfca", 0.1),
         0.8,
       );
-      m.box([e[0], y + 12.9, e[2]], [0.6, 0.02, 0.32], lamp("#ffe6bf", 1), 0.8);
+      m.box([e[0], y + 9.1, e[2]], [0.6, 0.02, 0.32], lamp("#ffe6bf", 1), 0.8);
     }
   }
 }
@@ -261,25 +302,25 @@ function boards(m: Street) {
     return Math.atan2(a[0] - b[0], a[2] - b[2]) + (back ? Math.PI : 0);
   };
   const steel = metal("#8f9496", 0.05);
-  const s = 241.8;
-  const foot = place(s, 0.7, TOP);
+  const s = 318;
+  const foot = place(s, 7.1, top(s));
   rod(
     m,
     [
-      [0.7, 0],
-      [0.75, 4.2],
-      [1.1, 5.6],
-      [2, 6.5],
-      [3, 6.7],
-      [5.4, 6.75],
+      [7.1, 0],
+      [7.1, 5.4],
+      [7.35, 6.4],
+      [8.1, 7.1],
+      [9, 7.35],
+      [11.6, 7.4],
     ].map(([back, y]) => place(s, back, foot[1] + y)),
     0.17,
     steel,
     8,
   );
-  board(m, place(s, 4, foot[1] + 7.5), turn(s), {
-    w: 3.3,
-    h: 2.1,
+  board(m, place(s, 10, foot[1] + 7.6), turn(s), {
+    w: 3.4,
+    h: 2.4,
     color: "#d9dad7",
     rows: [
       { words: "مبنى 42 | 52", high: 0.32, color: "#26282a" },
@@ -287,9 +328,9 @@ function boards(m: Street) {
       { words: "↗", high: 0.4, color: "#26282a", air: 0.1 } as never,
     ],
   });
-  const g = 164.6;
+  const g = 241;
   for (const back of [9.4, 12]) {
-    const [x, y, z] = place(g, back, TOP);
+    const [x, y, z] = place(g, back, top(g));
     turned(
       m,
       [x, y, z],
@@ -302,7 +343,7 @@ function boards(m: Street) {
       10,
     );
   }
-  board(m, place(g, 10.8, TOP + 9.3), turn(g, true), {
+  board(m, place(g, 10.8, top(g) + 9.3), turn(g, true), {
     w: 4.6,
     h: 4.4,
     color: "#0d7a50",
@@ -310,8 +351,8 @@ function boards(m: Street) {
     // No photograph shows its face, so it stays without words.
     rows: [],
   });
-  const small = 257.8;
-  board(m, place(small, 0.3, TOP + 1.7), turn(small), {
+  const small = 333;
+  board(m, place(small, 0.3, top(small) + 1.7), turn(small), {
     w: 1.1,
     h: 0.75,
     color: "#0d7a50",
@@ -333,7 +374,7 @@ export function kgFlyover(m: Street) {
   ].map(([a, b]) =>
     surface(
       at,
-      (s): [Vec, Vec] => [place(s, a, TOP), place(s, b, TOP)],
+      (s): [Vec, Vec] => [place(s, a, top(s)), place(s, b, top(s))],
       "asphalt",
     ),
   );

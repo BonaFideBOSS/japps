@@ -1,13 +1,12 @@
 // Both sides of Al Seba Street at the southern end: DEC Towers, Al Sheebani,
-// Jannah, Signature, Marina Star, The Belvedere, The Zen, Trident Waterfront.
-import { louvres, metal, paint, turned } from "./coat";
+// Signature, Marina Star, The Zen, Trident Waterfront.
+import { louvres, paint, turned } from "./coat";
 import type { Point } from "./kit";
 import {
   blank,
   CLEAR,
   curtain,
   DARK,
-  door,
   frame,
   House,
   loggia,
@@ -56,46 +55,6 @@ function dec(p: Place) {
       m.box([0, top + 5, -22], [16, 0.8, 33], skin);
     });
   }
-}
-
-/** Jannah Marina Bay Suites: a tall portal of white panels before blue glass. */
-function jannah(p: Place) {
-  const white = "#e2e0d9";
-  const skin = paint(white, 0.14);
-  const F = 3.4;
-  const h = new House(p, PLANS.jannah, F, skin, {
-    p: { look: blank(white) },
-    w: { look: windows(white, "#2d4a66", 3.4, 0.36, 0.5) },
-    g: { look: curtain("#27466e", "#1f4474", { band: 0.08 }) },
-    b: {
-      look: curtain("#27466e", "#1f4474", { band: 0.08 }),
-      slab: { out: 1.3, free: [0.2, 0.2], edge: skin, rail: CLEAR },
-    },
-    l: { look: loggia(white, { band: 0.12 }), rail: CLEAR },
-  });
-  const foot = 4.8;
-  const top = foot + F * 8;
-  h.body(0, foot, shops(white, foot));
-  h.walls(
-    [
-      "g3 b8 g3",
-      "p2 w20 p1 w18",
-      "p1 w8 p1",
-      "w1",
-      "l6 w3 l6",
-      "w1",
-      "l6 w3 l6",
-      "p1",
-    ],
-    foot,
-    top,
-  );
-  h.on(0, (m, l) => {
-    frame(m, [-l / 2 - 0.4, l / 2 + 0.4], [0, top + 5], 1.5, 1.9, skin, -2.5);
-    m.box([-l / 2 - 3.4, 0, -1.5], [0.9, top + 5, 9], skin);
-    door(m, 0, 9, 3.8, skin, 1.8);
-  });
-  h.body(top, top + 1.2, skin);
 }
 
 /** Signature Hotel Apartments: a drum of grey metal rings, dark top band. */
@@ -203,41 +162,6 @@ function star(p: Place) {
     16,
   );
   low.belt(16, 17, 0, CLEAR);
-}
-
-/** The Belvedere: sand plaster, loggias, a rounded eastern end. */
-function belvedere(p: Place) {
-  const sand = "#d8bd93";
-  const skin = paint(sand, 0.14);
-  const F = 3.3;
-  const h = new House(p, PLANS.belvedere, F, skin, {
-    p: { look: blank(sand) },
-    w: { look: windows(sand, "#2f4c5c", 3.4, 0.36, 0.5) },
-    b: {
-      look: loggia(sand, { band: 0.1, inside: "#5f5142", depth: 1.2 }),
-      slab: { out: 0.7, edge: skin, rail: metal("#38627a"), high: 1.1 },
-    },
-    r: { look: loggia(sand, { band: 0.34, depth: 1 }) },
-  });
-  const foot = 4;
-  const top = foot + F * 6;
-  h.body(0, foot, windows("#b98a6c", "#3b3632", 3.6, 0.4, 0.6)(40, foot));
-  h.walls(
-    [
-      "w1",
-      "b5 w3 b6 w3 w3 b5 w3 b6 w3",
-      "r1",
-      "r1",
-      "r1",
-      "r1",
-      "w3 b5 w3 b6 w3 w3 b5 w3 b6 w3",
-      "w3 b5 w3",
-      "w1",
-    ],
-    foot,
-    top,
-  );
-  h.belt(top, top + 1.3, 1);
 }
 
 /** The Zen: round corners of blue glass and balconies, two fins on the roof. */
@@ -391,10 +315,8 @@ function substation(p: Place) {
 
 export function seba(p: Place) {
   dec(p);
-  jannah(p);
   signature(p);
   star(p);
-  belvedere(p);
   theZen(p);
   trident(p);
   substation(p);

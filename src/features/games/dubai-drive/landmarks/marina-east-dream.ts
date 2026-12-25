@@ -1,4 +1,4 @@
-// The Waves, ARY Marina View, Marina Byblos, Marina Sail and the Dream Towers.
+// The Waves B, ARY Marina View, Marina Byblos and the Dream Towers.
 import { metal, paint } from "./coat";
 import type { Point } from "./kit";
 import {
@@ -20,81 +20,6 @@ const mid = (a: Point, b: Point): Point => [
   (a[0] + b[0]) / 2,
   (a[1] + b[1]) / 2,
 ];
-
-/** The Waves A: a round tower with a sail over a strip of blue glass. */
-function wavesA(p: Place) {
-  const white = "#d3d7d9";
-  const skin = paint(white, 0.14);
-  const F = 3.3;
-  const h = new House(p, PLANS.waves1, F, skin);
-  const foot = 5;
-  const deck = foot + F * 3;
-  const top = foot + F * 25;
-  const slots = loggia(white, {
-    band: 0.5,
-    inside: "#34393c",
-    pane: 7,
-    pier: 0.08,
-  });
-  h.body(0, foot, shops(white, foot)).wrap(foot, deck, slots, null);
-  const slab: Slab = { out: 1.3, edge: skin, rail: CLEAR, thick: 0.5 };
-  const back = loggia(white, {
-    band: 0.12,
-    inside: "#3b5868",
-    pane: 4,
-    pier: 0.05,
-  });
-  const glass = curtain("#7fa3b8", "#1f5f94", { band: 0.06, pane: 1.3 });
-  curved(p, evenly(h.path(4, 8), 10), deck, top, F, back, slab);
-  curved(p, evenly(h.path(11, 0), 14), deck, top, F, back, slab);
-  curved(
-    p,
-    evenly(h.path(8, 11), 3),
-    deck,
-    top,
-    F,
-    windows(white, "#2f5a78", 2.4, 0.36, 0.4),
-  );
-  curved(p, evenly(h.path(1, 4), 5), deck, top + F, F, glass);
-  h.m.plate({ y: top - 0.9, p: p.ring(h.ring) }, paint("#b9b3a6"));
-  // Round lantern set back, a thin hoop around it.
-  const lantern = h.ring.map(
-    ([x, z]): Point => [-527 + (x + 527) * 0.78, 790.5 + (z - 790.5) * 0.78],
-  );
-  new House(p, lantern, F, skin).body(top, top + 5.4, glass(60, F), skin);
-  h.belt(top, top + 0.8, 1.4, skin);
-  // The pier left of the glass runs up into a sail that bends over the roof.
-  h.on(1, (m, l) => m.box([-l / 2 + 0.6, 0, -0.9], [3, top + 9, 3.4], skin));
-  const edge = evenly(p.ring(h.path(1, 7)), 16);
-  h.m.sheet(
-    16,
-    1,
-    (u, v) => {
-      const [x, z] = edge[Math.round(u * 16)];
-      return [x, top + (u < 0.3 ? F : 0) + v * (1.5 + 14 * (1 - u) ** 1.7), z];
-    },
-    skin,
-  );
-  hoop(p, h, top + 2.6);
-}
-
-/** Thin steel hoop that floats around the roof of a round tower. */
-function hoop(p: Place, h: House, y: number) {
-  const m = p.m;
-  m.fine = true;
-  const path = evenly([...p.ring(h.ring), p.ring(h.ring)[0]], 24);
-  const [cx, cz] = path.reduce(
-    (s, q) => [s[0] + q[0] / 25, s[1] + q[1] / 25],
-    [0, 0],
-  );
-  m.bar(
-    path.map(([x, z]) => [cx + (x - cx) * 1.12, y, cz + (z - cz) * 1.12]),
-    0.08,
-    metal("#c8cdd0"),
-    4,
-  );
-  m.fine = false;
-}
 
 /** The Waves B: eleven storeys with a round nose and a tall white blade. */
 function wavesB(p: Place) {
@@ -240,74 +165,6 @@ function byblos(p: Place) {
   });
 }
 
-/** Marina Sail: cream slab with stacks of round balconies, terracotta base. */
-function sail(p: Place) {
-  const cream = "#e0cda1";
-  const skin = paint(cream, 0.14);
-  const clay = paint("#b98a62", 0.2);
-  const F = 3.2;
-  const base = new House(p, PLANS.sail, 4, clay, {
-    p: { look: blank("#b98a62") },
-    w: { look: windows("#b98a62", "#4a3d33", 3.6, 0.4, 0.4) },
-    s: { look: windows("#b98a62", "#4a3d33", 9, 0.6, 0.12) },
-  });
-  base.walls(
-    ["s1", "p2 w5 p2 w5 p2", "", "p3 w5 p3", "s1", "p1", "s1"],
-    -2,
-    8.4,
-    clay,
-  );
-  base.belt(8, 9.3, 0.2, clay).belt(4.1, 4.5, 0.15, clay);
-  const ring: Point[] = [
-    [-432.1, 701.9],
-    [-415.8, 716.6],
-    [-388.2, 685.7],
-    [-404.5, 671],
-  ];
-  const round = {
-    out: 1,
-    swell: 0.8,
-    edge: paint("#cfa97c", 0.14),
-    rail: "solid" as const,
-    high: 0.9,
-  };
-  const h = new House(p, ring, F, skin, {
-    p: { look: blank(cream) },
-    w: { look: windows(cream, "#3f7f86", 2.6, 0.42, 0.42) },
-    v: { look: windows(cream, "#3f7f86", 2, 0.5, 0.66) },
-    r: {
-      look: loggia("#b99a72", { band: 0.1, inside: "#6a5540" }),
-      out: -0.9,
-      slab: round,
-    },
-    b: {
-      look: loggia(cream, { band: 0.1, inside: "#6a5540" }),
-      slab: { ...round, swell: 0.3 },
-    },
-  });
-  const foot = 5.4;
-  const top = foot + F * 23;
-  h.body(-1, foot, shops(cream, foot));
-  const long = "w3 b4 w3 b4 w3 b4 w3 b4 w3 b4 w3 b4 w3";
-  const end = "p1 w3 p1 r4 p1 w3 v2 p1";
-  h.walls([end, long, end, long], foot, top);
-  h.body(top, top + 1.2, skin);
-  h.on(2, (m, l) => {
-    m.box([l / 2 - 5, foot, -6], [9.6, top - foot + 6.5, 11.4], skin);
-    m.box([-4, top, -26], [6, 5, 7], skin);
-    m.box([-4, top + 5, -26], [8, 0.5, 9], skin);
-  });
-  h.shopfront(1, foot, cream, [
-    "",
-    "#3a2c28",
-    "#d8d2c4",
-    "",
-    "#1f6f7f",
-    "#3a2c28",
-  ]);
-  h.shopfront(2, foot, cream, ["#1f8f8a", "#c9c2b4"]);
-}
-
 /** Dream Tower 1: bands of tan balconies, two horns, a green glass lens. */
 function dream(p: Place) {
   const tan = "#cbb08d";
@@ -434,10 +291,8 @@ function dream(p: Place) {
 }
 
 export function dreams(p: Place) {
-  wavesA(p);
   wavesB(p);
   ary(p);
   byblos(p);
-  sail(p);
   dream(p);
 }

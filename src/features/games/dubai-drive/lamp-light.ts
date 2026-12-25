@@ -124,6 +124,9 @@ export class LampLight {
     this.target = new THREE.WebGLRenderTarget(quality.lamps, quality.lamps, {
       type: THREE.HalfFloatType,
       depthBuffer: false,
+      // Read coarsely as well, for the light that is thrown back.
+      generateMipmaps: true,
+      minFilter: THREE.LinearMipmapLinearFilter,
     });
     this.camera.layers.set(LIT);
     this.camera.up.set(0, 0, -1);

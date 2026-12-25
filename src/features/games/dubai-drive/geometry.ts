@@ -52,6 +52,8 @@ export interface TileData {
   points: Record<number, Float32Array>;
   /** x, y, z, rotation and type of every street lamp. */
   lamps: Float32Array;
+  /** x, y, z of the light of every lamp on a quay. */
+  quayLights: Float32Array;
   /** x, y, z, rotation, scale of mosque parts. */
   domes: Float32Array;
   minarets: Float32Array;
@@ -82,7 +84,8 @@ export function buildTile(
   const [rails, trim] = [new Solid(), new Solid()];
   const made = roads(data, street, rails, trim);
   const { surface, solid, lid, streets } = made;
-  lines(data, street, solid, trim);
+  const quayLights: number[] = [];
+  lines(data, street, solid, trim, quayLights);
 
   const points: Record<number, number[]> = {};
   const [ox, oz] = ground.origin ?? [0, 0];
@@ -220,6 +223,7 @@ export function buildTile(
     lids: lid.build("aNone", 1),
     points: instances,
     lamps: new Float32Array(lamps),
+    quayLights: new Float32Array(quayLights),
     domes: new Float32Array(shells.domes),
     minarets: new Float32Array(shells.minarets),
     solar: new Float32Array(solar),
