@@ -10,6 +10,11 @@ themselves are never part of the game or of this repository; they are only looke
 "Used" means that the place was built or corrected after it. What still differs or is guessed stands in
 [PROGRESS.md](PROGRESS.md).
 
+On 25 December 2026 every picture and every video frame of all packs was read once more, one by one, against the
+published version. The result is stricter than the marks below: 1,518 viewpoints with everything fixed that can be seen
+there, and 5,676 details that are missing or different. They stand in the [ledger](ledger/README.md) and are being built
+area by area. A viewpoint only counts as verified when somebody other than its builder has compared it.
+
 ## 21 to 23 December 2026
 
 - [x] 20 screenshots of Jumeirah Lakes Towers, 9 street photos of Cluster M, 2 of the McDonald's
@@ -99,6 +104,11 @@ themselves are never part of the game or of this repository; they are only looke
 - [x] 055 Dubai Creek: 23 pictures (Dubai Creek crossing)
 - [x] 056 Deira and souks: 71 pictures (Deira - Old Baladiya and souks)
 - [x] 057 Deira and souks: 24 pictures (Deira - Old Baladiya and souks)
+
+## 25 December 2026
+
+- [~] Dubai Drive, citywide: the owner's mission for the whole city with inventories of the game of 23 December (names, solids,
+  boards, roads, views, brands, own examples). The tables stay outside the repository; what they lead to stands in the ledger
 
 ## Links
 

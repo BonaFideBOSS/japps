@@ -2,6 +2,8 @@
 
 Builds the static files in `public/dubai` that Dubai Drive streams in the browser. It only needs to run again to refresh the map; the site itself never runs it.
 
+What was compared with reality and what is still open stands in the [ledger](ledger/README.md), the next steps in [HANDOFF.md](HANDOFF.md).
+
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r scripts/dubai-map/requirements.txt
 export DUBAI_WORK=/path/with/8GB/free
