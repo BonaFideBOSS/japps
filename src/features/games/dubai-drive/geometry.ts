@@ -20,6 +20,7 @@ import { occupied, plant } from "./planting";
 import { lines, ROAD_SIZE, roads, splitRoad } from "./roads";
 import { BOULDER } from "./rubble";
 import { ROAD, Solid } from "./solid";
+import { placesOf, towersOf } from "./towers/tile";
 
 export { loft, type Ring } from "./buildings";
 export { type Fitout, fitout, PLOT } from "./fitout";
@@ -65,6 +66,8 @@ export interface TileData {
   beds: number[];
   /** Paving and lawns of gardens, see plotGround. */
   yards: number[];
+  /** x, z, radius and height of the towers with parts for close by. */
+  towers: Float32Array;
 }
 
 export function buildTile(
@@ -155,6 +158,10 @@ export function buildTile(
 
   const shells = buildings(data, ground, busy);
   if (shells.stones.length) points[BOULDER] = shells.stones;
+  if (shells.palms.length) {
+    points[1] ??= [];
+    points[1].push(...shells.palms);
+  }
   const walls = Array.from({ length: 16 }, () => new Mesh());
   const yards: number[] = [];
   for (const [s, house] of shells.homes) {
@@ -222,5 +229,6 @@ export function buildTile(
     streetPoints: new Float32Array(streets),
     beds,
     yards,
+    towers: placesOf(towersOf(data)),
   };
 }

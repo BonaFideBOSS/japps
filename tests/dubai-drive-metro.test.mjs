@@ -85,7 +85,7 @@ test("the metro has every open station of both lines once", () => {
     codes("green"),
     Array.from({ length: 20 }, (_, i) => 11 + i),
   );
-  assert.deepEqual(codes("palm"), [1, 2, 3, 4, 5]);
+  assert.deepEqual(codes("palm"), [1, 2, 3, 5]);
 });
 
 test("viaducts are unbroken and gentle", () => {

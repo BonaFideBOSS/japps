@@ -4,9 +4,16 @@
     {
       "id": "8f25c185",
       "name": "Dubai Tower",
-      "height": 186.3,
+      "height": 160,
       "floors": 45,
-      "source": "roof height published by CTBUH (tip 210 m), read 2026-12; its place lies in this outline"
+      "source": "roof height published by CTBUH (tip 210 m), read 2026-12; its place lies in this outline | propsearch.ae (45 storeys, 186 m), CTBUH Dubai Tower; words on the wall: City Premiere HOTEL APARTMENTS and سيتي بريميير للشقق الفندقية (white letters at mid height round the corner,",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "crown": "spire",
+      "podium": 2,
+      "wall": "#8d9299",
+      "trim": "#8f9296"
     },
     {
       "id": "62637798",
@@ -33,16 +40,30 @@
     {
       "id": "fc2ce25a",
       "name": "Mayfair Residency",
-      "height": 88,
-      "floors": 28,
-      "source": "height published by CTBUH; its place lies in this outline"
+      "height": 73,
+      "floors": 22,
+      "source": "height published by CTBUH; its place lies in this outline | propsearch.ae/dubai/mayfair-tower (22 storeys, place exactly here)",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "glass": "teal",
+      "crown": "stepped",
+      "podium": 4,
+      "wall": "#d8d0c2",
+      "trim": "#c9c4b8"
     },
     {
       "id": "5ceede38",
       "name": "The Signature",
       "height": 190,
-      "floors": 49,
-      "source": "height published by CTBUH"
+      "floors": 45,
+      "source": "height published by CTBUH | propsearch.ae (completed May 2013, Koschany + Zimmer), CTBUH list; words on the wall: DAMAC MAISON, HOTEL APARTMENTS (silver letters on the podium); large silver D on the roof, west side",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "crown": "flat",
+      "podium": 5,
+      "wall": "#a9b0b4",
+      "trim": "#3b6ea5"
     },
     {
       "id": "bd9e4ab6",

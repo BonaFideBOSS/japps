@@ -20,10 +20,6 @@ import { boards, clipped, ribs, steel, walkSkin } from "./marina-walk-skin";
 type Bank = "west" | "east";
 /** Terraces: metres along the bank, paving behind it, colour of the parasols. */
 export const TERRACES: [Bank, number, number, number][] = [
-  ["east", 619, 18.4, 0],
-  ["east", 866, 25.2, 1],
-  ["east", 950, 21.6, 0],
-  ["east", 1064, 14.8, 2],
   ["east", 1426, 16.5, 0],
   ["east", 1475, 19.5, 1],
   ["east", 1516, 26, 3],
@@ -473,11 +469,12 @@ export function cabin(m: Model, long: number) {
   m.box([long * 0.2, 0, 1.33], [1.1, 2.15, 0.05], GLASS);
 }
 
-/** Red ring on a blue board that hangs on the railing. */
+/** Red ring on the bars of the railing, a small blue plate above the rail. */
 export function lifeRing(m: Model, f: Frame, o: Point) {
-  const [x, y, z] = lies(f, 0.56, o);
+  const [x, y, z] = lies(f, 0.2, o);
   m.at(x, y, z, facing(f) + Math.PI, () => {
-    m.box([0, 0.32, 0], [0.72, 0.78, 0.03], paint("#1d3a78", 0.1));
+    m.box([0, 0.98, -0.24], [0.06, 0.52, 0.03], paint("#8f9598"));
+    m.box([0, 1.28, -0.22], [0.36, 0.5, 0.02], paint("#1d4a98", 0.2));
     const n = 16;
     m.sheet(
       n,
@@ -487,7 +484,7 @@ export function lifeRing(m: Model, f: Frame, o: Point) {
         const r = 0.27 + Math.cos(b) * 0.055;
         return [
           Math.cos(a) * r,
-          0.72 + Math.sin(a) * r,
+          0.62 + Math.sin(a) * r,
           0.07 + Math.sin(b) * 0.055,
         ];
       },
@@ -497,7 +494,7 @@ export function lifeRing(m: Model, f: Frame, o: Point) {
     for (let i = 0; i < 4; i++) {
       const a = (i / 4 + 0.125) * Math.PI * 2;
       m.box(
-        [Math.cos(a) * 0.27, 0.66 + Math.sin(a) * 0.27, 0.07],
+        [Math.cos(a) * 0.27, 0.56 + Math.sin(a) * 0.27, 0.07],
         [0.12, 0.12, 0.125],
         INK,
       );

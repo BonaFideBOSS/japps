@@ -1,18 +1,22 @@
 // JW Marriott Hotel Marina: a tan slab with a square gateway, 165 m, and a
 // lower hollow-fronted wing beside it. The height is measured on two photographs
 // against the mapped length of the slab; columns are read off the same pictures.
+import * as THREE from "three";
 import {
   type Finish,
   facade,
   grow,
   lamp,
-  Model,
   metal,
   paint,
   type Vec,
 } from "./coat";
+import { glowSkin, lit } from "./glow";
 import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
+import { Solid } from "./solid";
+import { Street } from "./street-kit";
+import { letters } from "./street-signs";
 
 export const JW_MARRIOTT: Point = [-13573.6, 13219.9];
 const WING: Point[] = [
@@ -61,7 +65,7 @@ const STACKS: Point[] = [
 ];
 
 export function jwMarriott() {
-  const m = new Model(1000);
+  const m = new Street(1000);
   const tan = paint("#c9a87e", 0.45);
   const wall = facade("#c9a87e", "#4c6474", {
     pane: 4.1,
@@ -283,5 +287,87 @@ export function jwMarriott() {
     new Faces().slab(path, y - 0.5, y, true).into(m, tan);
     new Faces().band(path, y + 0.05, y + 1.05).into(m, rail);
   }
-  return m.build();
+  m.at(0, 0, 0, turn, () =>
+    letters(m, "EMAAR", [(g0 + g1) / 2, 41, D - 0.28], 0, {
+      high: 3.6,
+      wide: 17,
+      font: "bold",
+      color: "#1f1e1d",
+      deep: 0.3,
+      light: "back",
+      glow: "#ffffff",
+      strong: 1,
+    }),
+  );
+  const group = m.build();
+  group.add(evening(turn, L, D, [g0, g1, high], [change, top]));
+  return group;
+}
+
+/**
+ * After dark the slab is all gold: a string of lamps beside every stack of
+ * balconies, a line along the roof and down to the water, blue in the gateway.
+ */
+function evening(
+  turn: number,
+  long: number,
+  deep: number,
+  [g0, g1, high]: number[],
+  [from, top]: Point,
+) {
+  const glow = new Solid();
+  glow.place.makeRotationY(turn);
+  /** A lit field on a long side; `z` is its place across the slab. */
+  const field = (x0: number, x1: number, y0: number, y1: number, z: number) => {
+    const [a, b] = z > 0 ? [x0, x1] : [x1, x0];
+    glow.polygon([
+      new THREE.Vector3(a, y0, z),
+      new THREE.Vector3(b, y0, z),
+      new THREE.Vector3(b, y1, z),
+      new THREE.Vector3(a, y1, z),
+    ]);
+  };
+  const end = (x: number, z0: number, z1: number, y0: number, y1: number) => {
+    const [a, b] = x < long / 2 ? [z0, z1] : [z1, z0];
+    glow.polygon([
+      new THREE.Vector3(x, y0, a),
+      new THREE.Vector3(x, y0, b),
+      new THREE.Vector3(x, y1, b),
+      new THREE.Vector3(x, y1, a),
+    ]);
+  };
+  const beside = STACKS.flatMap(([a, b]) => [a - 0.45, b + 0.45]);
+  glow.finish(lit("#ffae35", "#c5a47a"));
+  for (const z of [-0.05, deep + 0.05]) {
+    for (const x of beside)
+      for (let y = from + F; y < top - 5; y += F)
+        field(x - 0.22, x + 0.22, y + 0.9, y + 1.7, z + Math.sign(z) * 0.05);
+  }
+  glow.finish(lit("#ffc24d", "#a9b8bc"));
+  for (const z of [-0.18, deep + 0.18]) {
+    field(-0.4, long + 0.2, top + 7.2, top + 8.1, z);
+    field(-0.5, 0.1, 14, top + 7.2, z);
+  }
+  for (const x of [-0.56, long + 0.34])
+    end(x, -0.1, deep + 0.1, top + 7.2, top + 8.1);
+  for (const [z0, z1] of [
+    [-0.18, 0.4],
+    [deep - 0.4, deep + 0.18],
+  ])
+    end(-0.56, z0, z1, 14, top + 7.2);
+  glow.finish(lit("#2b5dff", "#cfb087"));
+  for (const [x, s] of [
+    [g0 + 0.1, 1],
+    [g1 - 0.1, -1],
+  ])
+    for (const z of [2.4, 7, 11.6]) {
+      const [a, b] = s > 0 ? [z + 2.6, z] : [z, z + 2.6];
+      glow.polygon([
+        new THREE.Vector3(x, 0.4, a),
+        new THREE.Vector3(x, 0.4, b),
+        new THREE.Vector3(x, high - 1, b),
+        new THREE.Vector3(x, high - 1, a),
+      ]);
+    }
+  return glow.build(glowSkin());
 }

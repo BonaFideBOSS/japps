@@ -1,0 +1,1724 @@
+{
+  "area": "Hotels and flats on the trunk and the crescent of Palm Jumeirah, modelled by hand",
+  "buildings": [
+    {
+      "id": "e482166d",
+      "name": "Rixos",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-east.ts"
+    },
+    {
+      "id": "96aaf0e5",
+      "name": "Rixos",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-east.ts"
+    },
+    {
+      "id": "54c15538",
+      "name": "Rixos",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-east.ts"
+    },
+    {
+      "id": "6d855ad2",
+      "name": "Rixos",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-east.ts"
+    },
+    {
+      "id": "d8577b1b",
+      "name": "Rixos",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-east.ts"
+    },
+    {
+      "id": "f7413669",
+      "name": "The Crescent Resort",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-east.ts"
+    },
+    {
+      "id": "b05c18ff",
+      "name": "Muraba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-east.ts"
+    },
+    {
+      "id": "54483d31",
+      "name": "Royal Central",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-east.ts"
+    },
+    {
+      "id": "ada3f3b7",
+      "name": "Royal Bay",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-east.ts"
+    },
+    {
+      "id": "d2242386",
+      "name": "Azizi Mina",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-east.ts"
+    },
+    {
+      "id": "a8ac21e1",
+      "name": "Anantara",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "af9e0537",
+      "name": "Anantara",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "ec73c71f",
+      "name": "Anantara",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "41f94dd9",
+      "name": "Anantara",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "0f4ce9de",
+      "name": "Anantara",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "e2155d6b",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "840291e4",
+      "name": "Serenia Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "ca5d20cb",
+      "name": "Serenia Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "3a3be08a",
+      "name": "Serenia Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "d321fb2e",
+      "name": "Hall west of Waldorf",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-north.ts"
+    },
+    {
+      "id": "e07d476b",
+      "name": "Hall west of Waldorf",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-north.ts"
+    },
+    {
+      "id": "06286278",
+      "name": "Hall west of Waldorf",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-north.ts"
+    },
+    {
+      "id": "6c1ba21c",
+      "name": "Ellington Beach House",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-north.ts"
+    },
+    {
+      "id": "976d00b1",
+      "name": "C Central",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-north.ts"
+    },
+    {
+      "id": "50764429",
+      "name": "The Retreat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-north.ts"
+    },
+    {
+      "id": "563735d9",
+      "name": "End of the crescent",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-north.ts"
+    },
+    {
+      "id": "10572147",
+      "name": "End of the crescent",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-north.ts"
+    },
+    {
+      "id": "af83d1b2",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "600e12e5",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "06ebecbf",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "0c5011ab",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "4e9365ea",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "48a02c04",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "844ec19f",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "8850540b",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "c979335b",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "f3d72176",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "91f1f9a0",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "9ad560f9",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "30585687",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "070f6b32",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "eb136efc",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "9aae19be",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "3668923f",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "71dd8e11",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "d8513913",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "91724415",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "63d36b24",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "e7a33781",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "12c3fd3b",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "57138e79",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "0f8430da",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "d13f2c13",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "3e9f2d0e",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "23f3f926",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "a403465d",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "8dbead86",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "15c66750",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "a0883739",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "3c1fc60d",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "91850951",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "1d590c3d",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "d760a372",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "358aad52",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "99ee597b",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "3f995d65",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "551e626c",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "792f125b",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "f54749d8",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "a8748eb8",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "0644bfd5",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "893c14fd",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "93dc39f3",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "cc18696e",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "c237804c",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "01e6e90f",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "bab67415",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "aa117456",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "b88d7e62",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "9f613286",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "ef050bba",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "8177bd2f",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "9e97db4f",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "cf4bd181",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "4177ce8f",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "907aea02",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "bfea6c94",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "afab1ee7",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "86d2f6dd",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "f7149e99",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "193f4847",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "4e505bc7",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "b48c6485",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "e18a6992",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "0df2bead",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "b510c50a",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "a94124a4",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "9ca1503e",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "ec359559",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "1a9673a1",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "803b86d6",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "45702224",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "84062a53",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "80a61eb0",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "c8038952",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "0d8341be",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "4508d443",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "66f6784b",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "1f3814c7",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "7ce22522",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "258ba3ef",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "8056a3c1",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "7674d59e",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "ea0c1590",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "3c69e30e",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "c01bce90",
+      "name": "Anantara villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "1b3da0d6",
+      "name": "Alef east",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-west.ts"
+    },
+    {
+      "id": "f695d3ed",
+      "name": "Alef west",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-west.ts"
+    },
+    {
+      "id": "ea16f235",
+      "name": "W Dubai",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-west.ts"
+    },
+    {
+      "id": "18000cb1",
+      "name": "Brown flats at the park",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
+    },
+    {
+      "id": "32078166",
+      "name": "Brown flats, beach side",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
+    },
+    {
+      "id": "e2b4648a",
+      "name": "Brown flats, beach side",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
+    },
+    {
+      "id": "5eeb4150",
+      "name": "Tumbi",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
+    },
+    {
+      "id": "69f08cab",
+      "name": "Dark glass block",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
+    },
+    {
+      "id": "a422906c",
+      "name": "Dark glass block, beach side",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
+    },
+    {
+      "id": "48e83f30",
+      "name": "Cooling plant",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-gate.ts"
+    },
+    {
+      "id": "17b66b4c",
+      "name": "Shoreline beach club",
+      "height": 8.1,
+      "source": "same building as 6edcb039, 8.1 m; street pictures KartaView 2023"
+    },
+    {
+      "id": "3497d37b",
+      "name": "Riva Beach Club",
+      "height": 8.1,
+      "source": "same building as 6edcb039, 8.1 m; street pictures KartaView 2023"
+    },
+    {
+      "id": "fda33aef",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "eee135ca",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "f95d59b9",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "f3e7adbf",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "7f244072",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "e12e5a2d",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "5894dd72",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "ba3bf911",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "e0ce1ce2",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "ed6c3308",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "aa768bff",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "b78ef06e",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "87932697",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "ee0b016c",
+      "name": "Site of Orla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "3d2f63b2",
+      "name": "Site of SLS Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "d44d5d85",
+      "name": "Site of SLS Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "38fb7018",
+      "name": "Site of SLS Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "2c8c7c85",
+      "name": "Site of SLS Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "224066c8",
+      "name": "Torn down for new villas",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "7357aff9",
+      "name": "Torn down for new villas",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "8f6b17d4",
+      "name": "Torn down for new villas",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "eb927581",
+      "name": "Torn down for new villas",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "98a56be2",
+      "name": "Torn down for new villas",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "1c510af6",
+      "name": "Torn down for new villas",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
+    },
+    {
+      "id": "107133bf",
+      "name": "Site sheds of Six Senses",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "81e3a846",
+      "name": "Site sheds of Six Senses",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "2adce5fd",
+      "name": "Site sheds of Six Senses",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "7d53c743",
+      "name": "Site sheds of Six Senses",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "e5aee175",
+      "name": "Grandeur Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "f0056fd2",
+      "name": "Grandeur Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "a67643f9",
+      "name": "Sofitel The Palm",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "6d2b710d",
+      "name": "Sofitel The Palm",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "58fde8d5",
+      "name": "Sofitel The Palm",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "4cfe3e2c",
+      "name": "Sofitel The Palm",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "a06b3708",
+      "name": "Sofitel The Palm",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "6a2d0862",
+      "name": "Sofitel The Palm",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "e9abc54a",
+      "name": "Sofitel The Palm",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "8f0ab3f5",
+      "name": "Sofitel The Palm",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "0b179cb1",
+      "name": "Sofitel The Palm",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "8bd72643",
+      "name": "Koru villas",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "fc332068",
+      "name": "Koru villas",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "e2a78048",
+      "name": "Koru villas",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "3d9e7d46",
+      "name": "Sarai Apartments",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "74b97b66",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "6b384509",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "7fb4faa7",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "221f6891",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "1c534fe2",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "e30354ea",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "16a0ee03",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "9d626bae",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "c7241db3",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "f98fee76",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "61a97174",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "001fbe5d",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "3641c5ed",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "a099c1b9",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "1ea90e07",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "6f4ae932",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "47dc7a35",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "d96c614c",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "325f20cd",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "cdd01198",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "6dfcd792",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "788e382a",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "8bd0bae4",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "c8460c5a",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "101f20f9",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "74560e50",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "d140f158",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "a76a404a",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "d8d1e289",
+      "name": "Site of The Alba",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
+    },
+    {
+      "id": "0c1e2d59",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "804b9462",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "0d3a8ceb",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "dd17b7f3",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "d5beca72",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "34d68e22",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "e19b8cb7",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "dcc798a9",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "c29132a3",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "f3077083",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "45844501",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "aefcb408",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "c6bc6004",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "dd4fbc2a",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "2a58c060",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "0f7a6314",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "522f8d06",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "0179bb08",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "597ae0bd",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "5ef9d11c",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "54cf2c1b",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "fd27e27d",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "8bd3aadf",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "b86b39a1",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "a5c928a4",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "5648085a",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "f5289b23",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "c9e7bca5",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "09323868",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "aa532c8e",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "72aa8791",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "b1ac46c1",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "3f528d48",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "510756de",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "49ad7e9c",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "d8d53d54",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "f1944034",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "a6d40d21",
+      "name": "Royal Residences",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "49dd08b8",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "d71b4c9a",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "9a92dd3d",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "8c23368c",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "fd49bb69",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "1b0ad9b3",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "c76e2727",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "fc0af1dc",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "ffa6ea0f",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "57052b6f",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "db6ef71a",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "af40e8c3",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "727f3faf",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "996b84cb",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "68a6f114",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "f7b22dfd",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "5c86bb49",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "daffa0de",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "f93cc37b",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "df1a8f58",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "e55ed073",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "dc139fcd",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "7fb604a3",
+      "name": "XXII Carat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "9955325b",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "6c460c25",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "45914c4c",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "d3245461",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "eab2cce2",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "341cea92",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "eb2e2582",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "aa280678",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "a52d9c4b",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "df5e144d",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "46523266",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "772bbf16",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "d9f38f85",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "60a91be0",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "6cbc3cab",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "6ecd2e66",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "2c493e84",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "a973acd4",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "23a1b8f8",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "e881cecb",
+      "name": "One&Only The Palm villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
+    },
+    {
+      "id": "59eaccbe",
+      "name": "Anantara over-water villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "a43bfe25",
+      "name": "Anantara over-water villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "56edf376",
+      "name": "Anantara over-water villa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-anantara.ts"
+    },
+    {
+      "id": "b547a570",
+      "name": "inside of a model",
+      "remove": true
+    },
+    {
+      "id": "06bb1895",
+      "name": "inside of a model",
+      "remove": true
+    },
+    {
+      "id": "ea1e688b",
+      "name": "inside of a model",
+      "remove": true
+    }
+  ]
+}

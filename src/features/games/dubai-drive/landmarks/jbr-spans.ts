@@ -9,7 +9,7 @@ import { boards, dress } from "./marina-walk-skin";
 /** Where they cross the middle of the street, and how far the plaza is. */
 const SPANS: { at: Point; plaza: number; sea: number }[] = [
   { at: [-505, -57.5], plaza: -22, sea: 10 },
-  { at: [-432, -144.5], plaza: -26.4, sea: 11 },
+  { at: [-475, -93], plaza: -23.2, sea: 11 },
 ];
 /** Lays local x from the plaza towards the sea. */
 const TURN = 2.443;

@@ -3,9 +3,16 @@ import * as THREE from "three";
 import { Model } from "./coat";
 import type { Point } from "./kit";
 import {
+  AFLOAT,
+  afloat,
+  BUOY,
+  berthLights,
+  buoy,
+  charterDeck,
+  KIOSK,
+} from "./marina-walk-afloat";
+import {
   anchor,
-  bird,
-  creamBoard,
   dolphinArch,
   flowerPots,
   jellyfish,
@@ -13,10 +20,30 @@ import {
   ribsOfStone,
   roundTrees,
   seaState,
-  shells,
   smartColumn,
 } from "./marina-walk-art";
+import { northShops } from "./marina-walk-cafes";
 import { POCKETS } from "./marina-walk-data";
+import {
+  blueArches,
+  bluePalm,
+  climbBoard,
+  darkDisplay,
+  displayHouse,
+  facets,
+  goldenGate,
+  gullColumn,
+  hedgeLetters,
+  shellGate,
+} from "./marina-walk-gallery";
+import {
+  cubeTrees,
+  GARDEN,
+  garden,
+  grates,
+  LENS,
+  lens,
+} from "./marina-walk-garden";
 import { LEVEL, type Quay } from "./marina-walk-kit";
 import {
   bikeDock,
@@ -30,16 +57,9 @@ import {
   terrace,
   waterStation,
 } from "./marina-walk-life";
-import {
-  FOUNTAIN,
-  fountainSquare,
-  gym,
-  PIER,
-  pierWalk,
-  playground,
-  SETTS,
-  seating,
-} from "./marina-walk-plaza";
+import { gym, PIER, pierWalk, playground } from "./marina-walk-play";
+import { FOUNTAIN, fountainSquare, SETTS, seating } from "./marina-walk-plaza";
+import { eastShops, shopsOf } from "./marina-walk-shops";
 import { dress, mown } from "./marina-walk-skin";
 
 export type Quays = { west: Quay; east: Quay };
@@ -52,7 +72,11 @@ const ART: [Bank, number, number, (m: Model) => void, turn?: number][] = [
   ["east", 2281, 2.7, anchor],
   ["east", 841, 9.4, ribsOfStone, 0.5],
   ["east", 3630, 2, flowerPots],
-  ["east", 1182, 2.7, shells],
+  ["east", 1240, 2.5, shellGate],
+  ["east", 1236.4, 1.6, climbBoard],
+  ["east", 1190, 2.2, blueArches, 1.2],
+  ["east", 1071.6, 2, climbBoard],
+  ["east", 1049.6, 1.7, climbBoard],
   ["west", 507, 4.4, jellyfish],
   ["east", 1124, 3, kiosk],
   ["east", 2230, 6.6, kiosk],
@@ -136,6 +160,19 @@ export const restaurants = (quays: Quays): Part[] =>
       within: 800,
       passing: true,
       build: () => dress(terrace(quays[bank], place, at)),
+    };
+  });
+
+/** Shops and restaurants by name, each stretch with parts of the street kit. */
+export const named = (quays: Quays): Part[] =>
+  [...eastShops, ...northShops].map(([mid, build]) => {
+    const { x, z } = quays.east.at(mid);
+    return {
+      name: "Restaurants on Marina Walk",
+      at: [x, z],
+      within: 700,
+      passing: true,
+      build: shopsOf(quays.east, mid, build),
     };
   });
 
@@ -312,6 +349,21 @@ const GYM: Point[] = [
   [-105, -30],
 ];
 
+/** Pieces that stand free: name, place, turn, metres above the walk. */
+const GALLERY: [string, number, number, number, (m: Model) => void, number?][] =
+  [
+    ["Blue palm", 850.4, -789.6, 0.4, bluePalm],
+    ["Letters in the hedge", 846.2, -792.2, 2.35, hedgeLetters],
+    ["Column with a gull", 856.4, -776.6, 0.7, gullColumn],
+    ["Golden gate", 863, -786.4, 0.3, goldenGate, 0.03],
+    ["Facets", 824.4, -830.6, 0.5, facets],
+    ["Dark display", 814.4, -617.6, 1.5, darkDisplay],
+    ["Display house", 827.2, -664.4, -0.78, displayHouse],
+    ["Display house", 833.4, -712.6, 0.68, displayHouse],
+    ["Display house", 768.4, -905.8, -1.36, displayHouse],
+    ["Display house", 681.6, -932.4, 0.35, displayHouse],
+  ];
+
 /** Squares, seating steps, playgrounds and the outdoor gym. */
 export function places(quays: Quays): Part[] {
   const stand = (
@@ -337,7 +389,41 @@ export function places(quays: Quays): Part[] {
     },
   });
   const { x, z } = quays.east.at(1331);
+  const mid = quays.east.at((LENS[0] + LENS[1]) / 2);
+  const island: Point = [mid.x, mid.z];
   return [
+    stand(
+      "Garden of Marina Walk",
+      GARDEN,
+      420,
+      0,
+      (m) => garden(m, quays.east),
+      1200,
+    ),
+    stand("Pontoons with their cabins", AFLOAT, 420, 0, afloat, 1200),
+    stand("Charter kiosk of Marina Walk", KIOSK, 420, 0, (m) =>
+      m.at(0, 0, 0, Math.PI + 0.12, () => charterDeck(m)),
+    ),
+    stand("Buoy of Marina Walk", BUOY, 300, 0, buoy),
+    stand("Lights of the berths", [-105, 215], 500, 0, (m) =>
+      berthLights(m, [0, 0], [35, -45]),
+    ),
+    stand("Cube trees of Marina Walk", [565, -768], 420, 0, (m) =>
+      cubeTrees(
+        m,
+        [3333, 3346, 3361, 3372, 3380, 3385].map((s): Point => {
+          const f = quays.west.at(s);
+          const l = Math.hypot(...f.left) / 2.5;
+          return [f.x - f.left[0] / l - 565, f.z - f.left[1] / l + 768];
+        }),
+      ),
+    ),
+    stand("Hedges of Marina Walk", island, 320, 0, (m) => {
+      lens(m, quays.east, island);
+      m.fine = true;
+      grates(m, island);
+      m.fine = false;
+    }),
     stand(
       "Fountain of Marina Walk",
       FOUNTAIN,
@@ -346,8 +432,11 @@ export function places(quays: Quays): Part[] {
       fountainSquare,
       1500,
     ),
-    stand("Bird of Marina Walk", [857.2, -777.3], 420, LEVEL, (m) =>
-      m.at(0, 0, 0, 2.4, () => bird(m)),
+    ...GALLERY.map(([name, x, z, turn, build, up = 0]) =>
+      stand(name, [x, z], 420, LEVEL + up, (m) => {
+        m.fine = true;
+        m.at(0, 0, 0, turn, () => build(m));
+      }),
     ),
     stand("Terrace of Pier 7", PIER, 300, 0, pierWalk, 2000),
     stand(
@@ -358,23 +447,19 @@ export function places(quays: Quays): Part[] {
       (m) => seating(m, quays.east, [x, z]),
       1200,
     ),
-    stand("Round shrubs of Marina Walk", [829, -780], 420, LEVEL, (m) =>
-      roundTrees(m, [
-        [3.4, -14],
-        [-0.6, -6.4],
-        [-2.6, 1.6],
-        [-2.4, 9.8],
-        [0.2, 17.6],
-        [4.4, 25],
-      ]),
+    stand("Round shrubs of Marina Walk", [829, -780], 420, LEVEL - 0.5, (m) =>
+      roundTrees(
+        m,
+        [874, 885, 896, 907, 918, 929].map((s): Point => {
+          const f = quays.east.at(s);
+          const l = Math.hypot(...f.left) / 2;
+          return [f.x - f.left[0] / l - 829, f.z - f.left[1] / l + 780];
+        }),
+      ),
     ),
     stand("Smart column on Marina Walk", [836.6, -920.4], 420, LEVEL, (m) =>
       m.at(0, 0, 0, 2.2, () => smartColumn(m)),
     ),
-    stand("Board on Marina Walk", [823, -688], 300, LEVEL, (m) => {
-      m.at(0, 0, 0, 1.1, () => creamBoard(m));
-      m.at(16, 0, -132, 0.8, () => creamBoard(m));
-    }),
     ...PLAYGROUNDS.map((ring) =>
       stand("Playground on Marina Walk", ring[0], 170, 0, (m) =>
         playground(m, ring, ring[0]),

@@ -138,6 +138,7 @@ export function roads(
   const { r_n, r_z, r_f, r_a, r_name, r_xr } = arrays;
   const streetNames = meta.streets as string[];
   const xy = decodeLines(arrays.r_xy, r_n, 0.1);
+  const beds = sunken(arrays, xy);
   let at = 0;
   for (let k = 0; k < r_n.length; k++) {
     const kind = r_a[k * 6];
@@ -278,7 +279,7 @@ export function roads(
       if (own.count) girders.push({ solid: own, x, z });
     }
     if (track) continue;
-    trench(line, edge, solid, lid, ground);
+    trench(line, edge, solid, lid, ground, (x, z) => bedAt(beds, k, x, z));
   }
   return { surface, solid, lid, streets, girders };
 }
@@ -424,7 +425,9 @@ function deck(
   const foot = kind >= 10;
   const over = foot ? 0.1 : 0.42;
   const depth = foot ? 0.35 : 0.5;
-  const belly = foot ? 0.5 : 1.5;
+  /** Low bridges are slim, so that a lorry still fits below. */
+  const belly = (i: number) =>
+    foot ? 0.5 : Math.min(1.5, Math.max(0.6, line[i][1] - 4.3));
   const raised = (i: number) => line[i][1] > 0.02;
   const bridge = (i: number) =>
     (line[i - 1][3] & 1 && line[i][3] & 1) ||
@@ -448,35 +451,38 @@ function deck(
       const [s, t] = [along[i - 1], along[i]];
       const strip = (
         o0: (w: number) => number,
-        y0: number,
+        y0: (i: number) => number,
         o1: (w: number) => number,
-        y1: number,
+        y1: (i: number) => number,
         look: Look,
       ) => {
-        const a = tip(e, m, o0(e.w), y0);
-        const b = tip(f, o, o0(f.w), y0);
-        const c = tip(f, o, o1(f.w), y1);
-        const d = tip(e, m, o1(e.w), y1);
+        const a = tip(e, m, o0(e.w), y0(i - 1));
+        const b = tip(f, o, o0(f.w), y0(i));
+        const c = tip(f, o, o1(f.w), y1(i));
+        const d = tip(e, m, o1(e.w), y1(i - 1));
         const uv = [
-          [s, y0],
-          [t, y0],
-          [t, y1],
-          [s, y1],
+          [s, y0(i - 1)],
+          [t, y0(i)],
+          [t, y1(i)],
+          [s, y1(i - 1)],
         ] as const;
         if (side > 0) solid.face([a, b, c, d], look, uv);
         else solid.face([d, c, b, a], look, [uv[3], uv[2], uv[1], uv[0]]);
       };
       const rim = () => over;
       const inner = (w: number) => -w * 0.5;
+      const top = () => 0;
+      const side_ = () => -depth;
+      const low = (i: number) => -belly(i);
       // The concrete strip on which the barrier stands.
-      strip(rim, 0, () => 0, 0, pale);
+      strip(rim, top, top, top, pale);
       if (span) {
-        strip(rim, -depth, rim, 0, concrete);
-        strip(inner, -belly, rim, -depth, concrete);
-        strip((w) => -w, -belly, inner, -belly, concrete);
+        strip(rim, side_, rim, top, concrete);
+        strip(inner, low, rim, side_, concrete);
+        strip((w) => -w, low, inner, low, concrete);
         continue;
       }
-      strip(rim, -0.3, rim, 0, concrete);
+      strip(rim, () => -0.3, rim, top, concrete);
       const a = tip(e, m, over - 0.06, -0.3);
       const b = tip(f, o, over - 0.06, -0.3);
       const c: typeof a = [b[0], ground(b[0], b[2]) - 0.3, b[2]];
@@ -524,48 +530,81 @@ function trench(
   solid: Solid,
   lid: Mesh,
   ground: Ground,
+  /** How deep the next road lies at a place beside this one, if there is one. */
+  next?: (x: number, z: number) => number | null,
 ) {
   solid.place(0, 0, 0);
+  const deep = (i: number) =>
+    i > 0 && i < line.length && Math.min(line[i - 1][1], line[i][1]) <= -0.02;
+  const covered = (i: number) =>
+    deep(i) && !!(line[i - 1][3] & 2 && line[i][3] & 2);
+  /** Room under a cover: a metre of concrete and paving stays above it. */
+  const roof = (i: number) => Math.min(5.2, Math.max(-line[i][1] - 1, 0.5));
   for (let i = 1; i < line.length; i++) {
+    if (!deep(i)) continue;
     const [a, b] = [line[i - 1], line[i]];
-    if (Math.min(a[1], b[1]) > -0.02) continue;
     const [ea, eb] = [edge[i - 1], edge[i]];
-    const covered = !!(a[3] & 2 && b[3] & 2);
     const len = Math.hypot(b[0] - a[0], b[2] - a[2]);
     for (const side of ["l", "r"] as const) {
-      const [p, q] = side === "l" ? [eb, ea] : [ea, eb];
-      const top = (e: Edge) =>
-        covered
-          ? e[`${side}y`] + 5.2
-          : ground(e[`${side}x`], e[`${side}z`]) + 0.5;
-      const at = (e: Edge, y: number) =>
-        [e[`${side}x`], y, e[`${side}z`]] as const;
-      solid.face(
-        [
-          at(p, p[`${side}y`] - 0.1),
-          at(q, q[`${side}y`] - 0.1),
-          at(q, top(q)),
-          at(p, top(p)),
-        ],
-        pale,
-        [
-          [0, 0],
-          [len, 0],
-          [len, top(q) - q[`${side}y`]],
-          [0, top(p) - p[`${side}y`]],
-        ],
-      );
+      const [p, q] = side === "l" ? [i, i - 1] : [i - 1, i];
+      const [e, f] = [edge[p], edge[q]];
+      const ends = [p, q].map((k, j) => {
+        const [x, y, z] = [
+          [e, f][j][`${side}x`],
+          [e, f][j][`${side}y`],
+          [e, f][j][`${side}z`],
+        ];
+        const top = covered(i) ? y + roof(k) : ground(x, z) + 0.5;
+        return [x, y, z, top, line[k][0], line[k][1], line[k][2]];
+      });
+      // In steps, so that a wall ends where another road joins the cutting.
+      const n = next ? Math.ceil(len / 4) : 1;
+      const at = (t: number) => ends[0].map((v, j) => v + (ends[1][j] - v) * t);
+      for (let s = 0; s < n; s++) {
+        const [u, v, m] = [at(s / n), at((s + 1) / n), at((s + 0.5) / n)];
+        const out = 1 + 0.4 / Math.max(Math.hypot(m[0] - m[4], m[2] - m[6]), 1);
+        const bed = next?.(
+          m[4] + (m[0] - m[4]) * out,
+          m[6] + (m[2] - m[6]) * out,
+        );
+        if (typeof bed === "number") {
+          // Beside a road as deep as this one stands no wall, beside a higher one only one up to that.
+          if (bed - m[5] < 0.25) continue;
+          for (const w of [u, v])
+            w[3] = Math.min(w[3], ground(w[0], w[2]) + bed);
+        }
+        solid.face(
+          [
+            [u[0], u[1] - 0.1, u[2]],
+            [v[0], v[1] - 0.1, v[2]],
+            [v[0], v[3], v[2]],
+            [u[0], u[3], u[2]],
+          ],
+          pale,
+          [
+            [(len * s) / n, 0],
+            [(len * (s + 1)) / n, 0],
+            [(len * (s + 1)) / n, v[3] - v[1]],
+            [(len * s) / n, u[3] - u[1]],
+          ],
+        );
+      }
     }
-    if (covered) {
+    if (covered(i)) {
+      const [u, v] = [roof(i - 1), roof(i)];
       solid.face(
         [
-          [ea.lx, ea.ly + 5.2, ea.lz],
-          [ea.rx, ea.ry + 5.2, ea.rz],
-          [eb.rx, eb.ry + 5.2, eb.rz],
-          [eb.lx, eb.ly + 5.2, eb.lz],
+          [ea.lx, ea.ly + u, ea.lz],
+          [ea.rx, ea.ry + u, ea.rz],
+          [eb.rx, eb.ry + v, eb.rz],
+          [eb.lx, eb.ly + v, eb.lz],
         ],
         pale,
       );
+      if (deep(i - 1) && !covered(i - 1))
+        mouth(solid, ground, ea, roof(i - 1), [b[0] - a[0], b[2] - a[2]]);
+      if (deep(i + 1) && !covered(i + 1))
+        mouth(solid, ground, eb, roof(i), [a[0] - b[0], a[2] - b[2]]);
       continue;
     }
     // A lid marks where the terrain must be left open.
@@ -574,6 +613,101 @@ function trench(
     lid.vertex(eb.rx, ground(eb.rx, eb.rz) + 0.04, eb.rz, [0], []);
     lid.vertex(eb.lx, ground(eb.lx, eb.lz) + 0.04, eb.lz, [0], []);
     lid.quad(v, v + 3, v + 2, v + 1);
+  }
+}
+
+/** Stretches of all roads of a tile that lie below the ground: both ends, half width and road. */
+function sunken({ r_n, r_a, r_z, r_xr }: Packed["arrays"], xy: Float32Array) {
+  const out: number[][] = [];
+  let at = 0;
+  for (let k = 0; k < r_n.length; at += r_n[k++]) {
+    if (r_a[k * 6] > 8) continue;
+    const half = Math.min(r_a[k * 6 + 2], r_a[k * 6 + 3]) / 16;
+    for (let i = at + 1; i < at + r_n[k]; i++) {
+      const [y0, y1] = [i - 1, i].map(
+        (j) => r_z[j] / 10 + r_xr[j * 3 + 2] / 100,
+      );
+      if (Math.min(y0, y1) < -0.02)
+        out.push([
+          ...[xy[i * 2 - 2], y0, xy[i * 2 - 1]],
+          ...[xy[i * 2], y1, xy[i * 2 + 1], half, k],
+        ]);
+    }
+  }
+  return out;
+}
+
+/** How deep the asphalt of another sunken road lies at a place, null where there is none. */
+function bedAt(beds: number[][], own: number, x: number, z: number) {
+  let best: number | null = null;
+  for (const [ax, ay, az, bx, by, bz, half, k] of beds) {
+    if (k === own) continue;
+    const [dx, dz] = [bx - ax, bz - az];
+    const t = ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1);
+    if (t < 0 || t > 1) continue;
+    if (Math.hypot(x - ax - dx * t, z - az - dz * t) > half) continue;
+    best = Math.max(best ?? -99, ay + (by - ay) * t);
+  }
+  return best;
+}
+
+/** The end of a cover: an edge beam from wall to wall and a parapet for the road above. `way` leads in under the cover. */
+function mouth(
+  solid: Solid,
+  ground: Ground,
+  e: Edge,
+  roof: number,
+  way: number[],
+) {
+  const l = Math.hypot(way[0], way[1]) || 1;
+  const [dx, dz] = [way[0] / l, way[1] / l];
+  // From the left to the right of someone who drives in.
+  let ends = [
+    [e.lx, e.lz, e.ly + roof],
+    [e.rx, e.rz, e.ry + roof],
+  ];
+  if ((ends[1][0] - ends[0][0]) * dz - (ends[1][1] - ends[0][1]) * dx > 0)
+    ends = ends.reverse();
+  const [p, q] = ends;
+  const wide = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+  const [ox, oz] = [(q[0] - p[0]) / wide, (q[1] - p[1]) / wide];
+  /** A point `out` metres before the mouth, at both ends of the beam; heights from its soffit or from the ground. */
+  const at = (k: number, out: number, y: number, low = false) => {
+    const m = k ? 0.2 : -0.2;
+    const [x, z, soffit] = ends[k];
+    return [
+      x + ox * m - dx * out,
+      (low ? soffit : ground(x, z)) + y,
+      z + oz * m - dz * out,
+    ] as [number, number, number];
+  };
+  const rows: [number, number, boolean, number, number, boolean, Look][] = [
+    [-0.3, -0.02, true, 0.14, -0.02, true, concrete],
+    [0.14, -0.02, true, 0.14, 0.12, false, concrete],
+    [0.14, 0.12, false, 0, 0.12, false, concrete],
+    [0, 0.12, false, 0, 1, false, pale],
+    [0, 1, false, -0.3, 1, false, pale],
+    [-0.3, 1, false, -0.3, -0.1, false, pale],
+  ];
+  for (const [o0, y0, low0, o1, y1, low1, look] of rows)
+    solid.face(
+      [
+        at(0, o0, y0, low0),
+        at(1, o0, y0, low0),
+        at(1, o1, y1, low1),
+        at(0, o1, y1, low1),
+      ],
+      look,
+      [
+        [0, 0],
+        [wide, 0],
+        [wide, 1],
+        [0, 1],
+      ],
+    );
+  for (const k of [0, 1]) {
+    const c = [at(k, 0, -0.1), at(k, -0.3, -0.1), at(k, -0.3, 1), at(k, 0, 1)];
+    solid.face(k ? c : c.reverse(), pale);
   }
 }
 

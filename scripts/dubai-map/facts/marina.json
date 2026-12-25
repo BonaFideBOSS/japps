@@ -1109,8 +1109,16 @@
       "id": "b6c9356d",
       "name": "52|42 Tower 1",
       "floors": 52,
-      "height": 198,
-      "source": "listed as Fifty Two, Dubai Marina, in a copy of Wikipedia's list; the map has the same figures"
+      "height": 190,
+      "source": "landmarks/marina-west-pair.ts draws it | CTBUH list; propsearch.ae/dubai/fifty-two-forty-two (52 and 42 storeys, March 2021); words on the wall: EMAAR (white letters on the crown, both long sides, and large on the podium towards the road)",
+      "remove": true,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "glass": "blue",
+      "crown": "stepped",
+      "podium": 8,
+      "wall": "#d9cbb0",
+      "trim": "#dcd0b4"
     },
     {
       "id": "5dd70f2f",
@@ -3425,6 +3433,27 @@
       "glass": "black",
       "crown": "dome",
       "source": "seen in DubaiStreetsWalker axPKgNQHFs0-1: same stone, dark glass in two-storey openings with arches at the top, small lattice dome"
+    },
+    {
+      "id": "e2cdaf1d",
+      "name": "52|42 Tower 2",
+      "remove": true,
+      "source": "landmarks/marina-west-pair.ts draws it | propsearch.ae/dubai/fifty-two-forty-two, CTBUH list; words on the wall: EMAAR (white letters on the crown)",
+      "floors": 42,
+      "height": 116,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "glass": "blue",
+      "crown": "stepped",
+      "podium": 8,
+      "wall": "#d9cbb0",
+      "trim": "#dcd0b4"
+    },
+    {
+      "id": "a14a9cdc",
+      "name": "52|42 podium",
+      "remove": true,
+      "source": "landmarks/marina-west-pair.ts draws it"
     }
   ]
 }

@@ -5601,12 +5601,9 @@
     },
     {
       "id": "83b2d740",
-      "name": "Holiday Inn Dubai Festival City",
-      "look": "punched",
-      "wall": "#ecebe6",
-      "trim": "#8f6a4c",
-      "glass": "blue",
-      "source": "photograph and data on propsearch.ae/dubai/holiday-inn-dubai-festival-city; colours by eye"
+      "name": "Holiday Inn",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-festival-towers.ts"
     },
     {
       "id": "b67f551e",
@@ -8086,65 +8083,55 @@
     },
     {
       "id": "a1c1e346",
-      "name": "Serenia Living Tower 1",
-      "floors": 18,
-      "height": 62,
-      "look": "balcony_bands",
-      "wall": "#e9e6df",
-      "trim": "#c9c4b8",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "floors from skyscrapercenter.com, metres computed there; shadow in the Sentinel-2 picture of 13 December 2026 agrees within about 5 m; white curved balcony bands, photograph of May 2026 on propsearch.ae/dubai/serenia-living"
+      "name": "Serenia Living",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
     },
     {
       "id": "e9dee201",
-      "name": "Serenia Living Tower 2",
-      "floors": 20,
-      "height": 68,
-      "look": "balcony_bands",
-      "wall": "#e9e6df",
-      "trim": "#c9c4b8",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "floors from skyscrapercenter.com, metres computed there; shadow in the Sentinel-2 picture of 13 December 2026 agrees within about 5 m; white curved balcony bands, photograph of May 2026 on propsearch.ae/dubai/serenia-living"
+      "name": "Serenia Living",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
     },
     {
       "id": "f51dd014",
-      "name": "Serenia Living Tower 3",
-      "floors": 15,
-      "height": 51,
-      "look": "balcony_bands",
-      "wall": "#e9e6df",
-      "trim": "#c9c4b8",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "floors from skyscrapercenter.com, metres computed there; shadow in the Sentinel-2 picture of 13 December 2026 agrees within about 5 m; white curved balcony bands, photograph of May 2026 on propsearch.ae/dubai/serenia-living"
+      "name": "Serenia Living",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
     },
     {
       "id": "92280b96",
-      "name": "Serenia Living Tower 4",
-      "floors": 13,
-      "height": 45,
-      "look": "balcony_bands",
-      "wall": "#e9e6df",
-      "trim": "#c9c4b8",
-      "glass": "blue",
-      "crown": "flat",
-      "source": "floors from skyscrapercenter.com, metres computed there; shadow in the Sentinel-2 picture of 13 December 2026 agrees within about 5 m; white curved balcony bands, photograph of May 2026 on propsearch.ae/dubai/serenia-living"
+      "name": "Serenia Living",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-serenia.ts"
     },
     {
       "id": "3f94be61",
       "name": "Creek Vista Heights, taller tower",
       "floors": 64,
       "height": 228,
-      "source": "skyscrapercenter.com: 235.9 m, roof 227.6 m, 64 floors (its list puts this tower on the western outline, but the shadow in the Sentinel-2 picture of 13 December 2026 is a tenth longer here)"
+      "source": "skyscrapercenter.com: 235.9 m, roof 227.6 m, 64 floors (its list puts this tower on the western outline, but the shadow in the Sentinel-2 picture of 13 December 2026 is a tenth longer here) | propsearch.ae/dubai/sobha-creek-vistas-heights: towers of 55 and 65 storeys, photographs of March and April 2026; CTBUH heights",
+      "style": "apartment",
+      "look": "grid",
+      "glass": "blue",
+      "crown": "frame",
+      "podium": 5,
+      "wall": "#dcdfe2",
+      "trim": "#c9c4b8"
     },
     {
       "id": "44d6a629",
       "name": "Creek Vista Heights, lower tower",
       "floors": 58,
       "height": 207,
-      "source": "skyscrapercenter.com: 215.4 m, roof 207.2 m, 58 floors; shadow in the Sentinel-2 picture of 13 December 2026: 207 to 215 m"
+      "source": "skyscrapercenter.com: 215.4 m, roof 207.2 m, 58 floors; shadow in the Sentinel-2 picture of 13 December 2026: 207 to 215 m | propsearch.ae/dubai/sobha-creek-vistas-heights: towers of 55 and 65 storeys, photographs of March and April 2026; CTBUH heights",
+      "style": "apartment",
+      "look": "grid",
+      "glass": "blue",
+      "crown": "frame",
+      "podium": 5,
+      "wall": "#dcdfe2",
+      "trim": "#c9c4b8"
     },
     {
       "id": "b97269f6",
@@ -8165,14 +8152,26 @@
       "name": "Dubai Creek Gate Tower 1",
       "floors": 30,
       "height": 108,
-      "source": "shadow in the Sentinel-2 picture of 13 December 2026: 105 to 112 m"
+      "source": "shadow in the Sentinel-2 picture of 13 December 2026: 105 to 112 m | propsearch.ae/dubai/dubai-creek-gate: 30 and 36 storeys, complete November 2021, photographs",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "glass": "blue",
+      "crown": "frame",
+      "wall": "#d3cfc5",
+      "trim": "#4b4e52"
     },
     {
       "id": "58903fd5",
       "name": "Dubai Creek Gate Tower 2",
-      "floors": 37,
+      "floors": 36,
       "height": 130,
-      "source": "shadow in the Sentinel-2 picture of 13 December 2026: 125 to 135 m"
+      "source": "shadow in the Sentinel-2 picture of 13 December 2026: 125 to 135 m | propsearch.ae/dubai/dubai-creek-gate: 30 and 36 storeys, complete November 2021, photographs",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "glass": "blue",
+      "crown": "frame",
+      "wall": "#d3cfc5",
+      "trim": "#4b4e52"
     },
     {
       "id": "b9068745",
@@ -8313,7 +8312,8 @@
       "trim": "#8f9296",
       "glass": "black",
       "crown": "flat",
-      "source": "skyscrapercenter.com: Sobha One, 248.7 m, 67 floors, 2026; no outline in the map; place, size and height of the five linked towers measured in the shadow in the Sentinel-2 picture of 13 December 2026 (10 m pixels, +-8 m); white frames and dark glass from photographs on propsearch.ae/dubai/sobha-one"
+      "source": "skyscrapercenter.com: Sobha One, 248.7 m, 67 floors, 2026; no outline in the map; place, size and height of the five linked towers measured in the shadow in the Sentinel-2 picture of 13 December 2026 (10 m pixels, +-8 m); white frames and dark glass from photo | propsearch.ae/dubai/sobha-one: five towers of 66, 54, 36, 36 and 48 storeys; photographs of 2025 and the developer's model",
+      "podium": 6
     },
     {
       "id": "creek-palace",
@@ -8338,7 +8338,16 @@
       "id": "87d12402",
       "name": "site shed",
       "remove": true,
-      "source": "shed of the building site where a tower stands now, shadow in the Sentinel-2 picture of 13 December 2026"
+      "source": "shed of the building site where a tower stands now, shadow in the Sentinel-2 picture of 13 December 2026 | propsearch.ae/dubai/sobha-one: five towers of 66, 54, 36, 36 and 48 storeys; photographs of 2025 and the developer's model",
+      "floors": 36,
+      "height": 131,
+      "style": "apartment",
+      "look": "grid",
+      "glass": "black",
+      "crown": "frame",
+      "podium": 6,
+      "wall": "#e4e2dc",
+      "trim": "#6d5a48"
     },
     {
       "id": "9c78245e",

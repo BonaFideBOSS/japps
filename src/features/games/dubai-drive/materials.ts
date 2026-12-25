@@ -37,6 +37,8 @@ vec2 layer(mat2 turn, vec2 p, vec2 gone) { return (texture2D(uWaves, turn * p - 
 // could shimmer; calm_ tells how much slope was lost that way, which widens the
 // sun's glitter instead. still is 1 on sheltered water, where only ripples run.
 float calm_ = 0., gust_ = .7;
+/** A place on the water and how many metres of it a pixel shows, for the sparks of the sun. */
+vec2 spot_ = vec2(0.); float foot_ = 9.;
 vec3 waves(vec2 p, float t, float dist, float still) {
   vec4 rough = noise4(p * .021), broad = noise4(p * .0043 + 7.);
   // Gusts darken patches of water as they pass; their edges are ragged.
@@ -60,15 +62,17 @@ vec3 waves(vec2 p, float t, float dist, float still) {
   calm_ = smoothstep(5., 400., dist);
   return normalize(vec3(-w.x, 1., -w.y));
 }
-// The satellite sees what comes out of the water: turquoise over sand, blue
-// off shore, green in the creek and the marina. Only its haze is taken out.
+// Light that comes out of the water, measured on pictures of the Palm from the
+// air: sage green over a shelf of sand, emerald where the sand falls away, deep
+// green-blue beyond it and a little bluer out at sea.
+const vec3 SLOPE = vec3(.002, .198, .096), SHELF = vec3(.06, .234, .117), LAP = vec3(.155, .288, .164);
+// The satellite tells how deep it is: its green rises over every sand bank, all of its
+// colours over boats and piers.
 vec3 seaColor(vec3 photo) {
-  float l = dot(photo, vec3(.33));
-  vec3 c = max(photo - vec3(.006, .004, .004), .002) * vec3(.22, 1.36, 1.12);
-  c = mix(vec3(dot(c, vec3(.33))), c, 1.15);
-  // Deep water swallows the light: only shoals and shallows are bright.
-  c *= mix(.88, 1.2, smoothstep(.07, .18, l));
-  return max(c, vec3(.003, .012, .018)) * (1. - .45 * smoothstep(.17, .42, l));
+  float green = photo.g * .8, blue = smoothstep(.72, 1.02, photo.b / max(photo.g, .004));
+  vec3 deep = vec3(.001, .072, mix(.06, .092, blue)) * pow(clamp(green / .036, .5, 2.2), .45);
+  float bank = smoothstep(.95, .68, photo.r / max(photo.g, .004));
+  return mix(mix(deep, SLOPE, smoothstep(.058, .105, green) * bank), SHELF, smoothstep(.1, .17, green) * bank);
 }
 vec3 seaLight(vec3 sea, vec3 V, vec3 n, float dist) {
   vec3 R = reflect(V, n); R.y = abs(R.y) + .01;
@@ -89,7 +93,17 @@ vec3 seaLight(vec3 sea, vec3 V, vec3 n, float dist) {
   float thin = clamp(dot(n.xz, -normalize(uSun.xz + 1e-4)) * 2.2, 0., 1.) * max(dot(V, uSun), 0.);
   vec3 c = sea * (.42 + .5 * dusk_ + .8 * max(uSun.y, 0.) * gSunny) * (1. + thin * 1.3) * uDay * (1. - fres) + s * fres;
   // Glitter: sharp sparks close by, a broad shining path far away.
-  float tight = mix(520., 130., calm_), spark = pow(max(dot(normalize(R), uSun), 0.), tight) * mix(14., 2.6, calm_);
+  float toSun = max(dot(normalize(R), uSun), 0.), spark = pow(toSun, mix(520., 130., calm_)) * mix(14., 2.6, calm_);
+  // From the air it is a crowd of white grains half a metre wide, dense in the middle
+  // of that path and gone 34 degrees from it. The noise is above level_ in just that
+  // share of all places.
+  float grainy = smoothstep(.25, .7, calm_) * smoothstep(4., 1.6, foot_);
+  if (grainy > 0. && dusk_ + uNight <= 0.) {
+    float share = (.0006 + .4 * pow(smoothstep(.83, .99, toSun), 1.8)) * (.6 + .5 * min(gust_, 1.)), odds = log((1. - share) / share);
+    float level_ = .5 + .094 * odds / (1. + .1 * abs(odds));
+    float grain = noise4(spot_ * 1.61 + uTime * vec2(1.7, -1.3)).r * .5 + noise4(spot_ * 3.7 - uTime * vec2(1.4, 2.1)).g * .5;
+    spark = mix(spark, mix(smoothstep(level_ - .03, level_ + .07, grain), share, smoothstep(.45, 1.3, foot_)) * 1.15, grainy);
+  }
   return c + uSunColor * spark * (1. - max(uNight, dusk_)) * gSunny;
 }
 `;
@@ -196,7 +210,7 @@ float shore = uWet > 1.5 ? (texture2D(uShore, vGround.xy).r - .502) * 80.5 : (uW
 // The satellite's pixels along the shore are half water; paint them as sand,
 // or, where no sea has ever thrown any, as a narrow bank of trodden soil.
 float brim = smoothstep(mix(-38., -15., vCalm.x), mix(-12., -5., vCalm.x), shore);
-photo = mix(photo, mix(vec3(.53, .485, .41), vec3(.33, .305, .25), vCalm.x) * mix(1., clamp(light_ / .4, .6, 1.3), .5), brim * .85);
+photo = mix(photo, mix(vec3(.53, .452, .365), vec3(.33, .305, .25), vCalm.x) * mix(1., clamp(light_ / .4, .6, 1.3), .5), brim * .85);
 light_ = dot(photo, vec3(.33));
 float leafy = smoothstep(.0, .02, photo.g - photo.r) * (1. - brim);
 // Shadows caught by the satellite would darken the street a second time.
@@ -211,7 +225,7 @@ if (shore < 45.) g1 = noise4(gp * .21);
 if (shore < 4.) g2 = noise4(gp * 1.3);
 float lagoon = 1. - smoothstep(330., 420., distance(gp, vec2(170., 170.)));
 edge_ = shore;
-if (shore > -8. && shore < 44. && uHasPaint > .5) surf(gp, shore, beach, 1. - max(vCalm.x, lagoon), uTime, px, g0, g1);
+if (shore > -8. && shore < 44. && uHasPaint > .5) surf(gp, shore, beach * (1. - .75 * smoothstep(.25, .55, vCalm.x)), 1. - max(vCalm.x, lagoon), uTime, px, g0, g1);
 float swash = edge_;
 wet = smoothstep(-.5, .5, swash / max(fwidth(swash), .15));
 
@@ -341,16 +355,26 @@ if (wet < 1. || beach > .02 && swash < 2.6) {
 }
 if (shore > -3.) {
   float t = uTime;
-  vec3 sea = seaColor(seen * 1.25);
-  // The photo's pixels at the edge are half sand: ease them into the shallows.
-  vec3 shallow = mix(sea, vec3(.09, .29, .27), .6);
-  sea = mix(shallow, sea, mix(1., smoothstep(2., 34., shore), beach));
-  sea = mix(sea, vec3(.3, .33, .25), beach * exp(-max(swash, 0.) * .35) * .8);
-  sea = min(sea, vec3(.16, .3, .32));
+  spot_ = gp; foot_ = px;
+  // Along quays and rocks the photo's pixels are half land and no sand lies there.
+  float off = max(swash, 0.), sandy = uHasPaint > .5 ? smoothstep(.012, .12, textureLod(uSurface, vGround.zw, 5.).b) : .75;
+  float inlandish = smoothstep(.62, .85, vCalm.x);
+  sandy *= 1. - inlandish;
+  vec3 bed = seen * 1.25;
+  bed = mix(min(bed, vec3(.06, .055, .05)), bed, max(sandy, smoothstep(14., 34., shore)));
+  vec3 sea = seaColor(bed);
+  // The shelf along a beach is 6 to 26 m wide with a ragged rim, as the photo shows it.
+  float rim = 6. + 20. * smoothstep(.034, .096, seen.g) + (g0.a - .5) * 8. + (g1.g - .5) * 5.;
+  float fall_ = 1. - smoothstep(rim - 3., min(rim + 21., 39.), off), shelf = 1. - smoothstep(rim - 1.6, rim + 2.4, off);
+  sea = mix(sea, SLOPE, fall_ * max(sandy, .4 * (1. - inlandish)));
+  vec3 flat_ = mix(LAP, SHELF, smoothstep(0., 11., off));
+  // Weed grows on it in patches.
+  flat_ *= mix(vec3(1.), vec3(.62, .74, .5), smoothstep(.55, .74, g1.r * .5 + g0.g * .5));
+  sea = mix(sea, flat_, shelf * sandy);
   // The lake below the Burj Khalifa has a painted turquoise floor.
   sea = mix(sea, mix(vec3(.022, .41, .42), vec3(.014, .34, .38), g0.r), lagoon);
   vec2 calmer = vCalm;
-  sea = mix(sea, mix(vec3(.022, .12, .11), vec3(.018, .078, .066), calmer.y), min(calmer.x * 1.3, 1.) * (1. - lagoon));
+  sea = mix(sea, mix(vec3(.022, .12, .11), vec3(.018, .078, .066), calmer.y), inlandish * (1. - lagoon));
   if (dist < 9000.) waveN = mix(waves(gp, t, dist, max(calmer.x, lagoon)), waveN, 1. - smoothstep(-.5, 1.5, shore));
   waveN = normalize(vec3(waveN.xz * (1. - .5 * max(calmer.x, lagoon)), waveN.y).xzy);
   if (abs(rise_) > .004) {
@@ -379,13 +403,13 @@ if (shore > -3.) {
   // Backs of waves are lit through, their fronts show the depth. Nearby the
   // mirror tells them apart; further out, where they run together, this does.
   float back_ = dot(waveN.xz, normalize(V.xz + 1e-4)) * mix(.8, 6., smoothstep(30., 450., dist));
-  sea *= 1. + .7 * back_ / (1. + abs(back_));
+  sea *= 1. + (.7 - .45 * smoothstep(.2, .5, calmer.x)) * back_ / (1. + abs(back_));
   // The steepest waves of the open sea break into white caps.
   float crest_ = mix(.06, .017, smoothstep(60., 450., dist)), cap = smoothstep(crest_, crest_ * 1.8, 1. - waveN.y) * smoothstep(1400., 400., dist) * (1. - max(calmer.x, lagoon));
   sea = mix(sea, vec3(.5, .54, .55), cap * .55);
   // Foam catches what light there is, at night that of the city and the moon.
   vec3 surface_ = seaLight(sea, V, waveN, dist) + vec3(.03, .032, .036) * froth_ * foam_ * uNight * (1. - lagoon);
-  float mirror = max(lagoon, calmer.x);
+  float mirror = max(lagoon, inlandish);
   if (uNight > .8 && mirror < 1.) {
     // Towards the city the sea carries its lights as well, broken by the swell.
     surface_ += vec3(.0035, .0045, .006) * uNight;
@@ -397,7 +421,7 @@ if (shore > -3.) {
     vec3 R = reflect(V, normalize(vec3(waveN.x * .6, 1., waveN.z * .6)));
     float fres = .02 + .8 * pow(1. - clamp(-V.y, 0., 1.), 5.);
     vec4 seen_ = uMirrorOn > 0. ? towers(vWorldP, V, waveN) : vec4(0.);
-    vec3 calm = sea * (.4 + .5 * max(uSun.y, 0.)) * uDay + fres * mix(cityMirror(vec3(R.x, abs(R.y) + .01, R.z), vWorldP), seen_.rgb, seen_.a);
+    vec3 calm = sea * mix(.42 + .8 * max(uSun.y, 0.) * gSunny, .4 + .5 * max(uSun.y, 0.), inlandish) * uDay + fres * mix(cityMirror(vec3(R.x, abs(R.y) + .01, R.z), vWorldP), seen_.rgb, seen_.a);
     calm += sea * uNight * mix(.12, .03, lagoon);
     if (uNight > .05) calm += streaks(V, abs(R.y), waveN, gp) * uNight * .5 * smoothstep(1., .55, abs(V.y) * 2.2);
     surface_ = mix(surface_, calm, mirror);

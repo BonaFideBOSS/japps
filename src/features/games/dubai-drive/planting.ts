@@ -5,6 +5,7 @@ import { type Greens, SPOT, SPOTS } from "./greens";
 import { TILE } from "./grid";
 import type { Beds } from "./ground-paint";
 import { hash } from "./hash";
+import { feetOf, towersOf } from "./towers/tile";
 
 const CELL = 2;
 const CELLS = TILE / CELL;
@@ -85,6 +86,10 @@ export function occupied({ arrays, meta }: Packed): Busy {
       ring += rings;
     }
   }
+  // Podiums of described towers may be wider than what the map knows.
+  for (const tower of towersOf({ arrays, meta }))
+    for (const foot of feetOf(tower))
+      fill(Float32Array.from(foot), 0, [foot.length / 2], BUILT);
   if (a_n) {
     const xy = decodeLines(arrays.a_xy, a_n, 0.1);
     let at = 0;
@@ -254,6 +259,14 @@ function stretches({ r_n, r_a }: Packed["arrays"], xy: Float32Array) {
   return out;
 }
 
+/** Whether a place lies on one of the `stretches`. */
+function paved([ax, az, bx, bz, wide]: number[], x: number, z: number) {
+  const [dx, dz] = [bx - ax, bz - az];
+  const t = ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1);
+  const s = Math.min(Math.max(t, 0), 1);
+  return Math.hypot(x - ax - dx * s, z - az - dz * s) < wide + 0.3;
+}
+
 /**
  * Metres from the middle of a road at (px, pz) along (nx, nz) to the asphalt or
  * the track that comes next, 0 where something crosses the way there.
@@ -343,6 +356,7 @@ function median(
       const spot = (o: number): [number, number] => [px + dz * o, pz - dx * o];
       const [x, z] = spot(half + wide / 2);
       if (wide < 1.4 || wide > 16 || busy(x, z) & ~ROAD) continue;
+      if (others.some((road) => paved(road, x, z))) continue;
       for (const o of [-0.8, 0, 0.8]) taken.push(spot(half + wide / 2 + o));
       beds.push(x - dx * 1.05, z - dz * 1.05, x + dx * 1.05, z + dz * 1.05);
       beds.push(Math.min(wide - 0.5, 9), known < 4 && wide > 3 ? 0 : 1);

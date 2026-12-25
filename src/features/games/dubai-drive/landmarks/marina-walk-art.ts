@@ -340,6 +340,43 @@ export function letters(
   return wide;
 }
 
+/** One letter as flat strips, its foot at a point, turned in its own plane. */
+export function strokes(
+  m: Model,
+  char: string,
+  [x, y]: Point,
+  turn: number,
+  high: number,
+  f: Finish,
+) {
+  const { w, s } = FONT[char];
+  const [c, d] = [Math.cos(turn) * high, Math.sin(turn) * high];
+  const at = ([u, v]: Point): Point => {
+    const k = u - w / 2;
+    return [x + k * c - v * d, y + k * d + v * c];
+  };
+  const list: Vec[] = [];
+  for (const [a, b] of s) {
+    const [p, q] = [at(a), at(b)];
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    const h = (high * 0.075) / l;
+    const [nx, ny] = [(p[1] - q[1]) * h, (q[0] - p[0]) * h];
+    const e = 0.4 * h;
+    const [ex, ey] = [(q[0] - p[0]) * e, (q[1] - p[1]) * e];
+    const quad: Vec[] = [
+      [p[0] - nx - ex, p[1] - ny - ey, 0.02],
+      [q[0] - nx + ex, q[1] - ny + ey, 0.02],
+      [q[0] + nx + ex, q[1] + ny + ey, 0.02],
+      [p[0] + nx - ex, p[1] + ny - ey, 0.02],
+    ];
+    list.push(
+      ...quad,
+      ...[...quad].reverse().map(([u, v]): Vec => [u, v, -0.02]),
+    );
+  }
+  quads(m, list, f);
+}
+
 /** A body along a line of circles: middle and radii across and up. */
 function body(
   m: Model,
@@ -981,45 +1018,6 @@ export function dolphinArch(m: Model) {
   }
 }
 
-/** Lace of turquoise steel in the shape of a shell, taller than a man. */
-export function shells(m: Model) {
-  const teal = metal("#1fa3ad", 0.35);
-  for (const [x, high, turn] of [
-    [0, 2.7, 0.3],
-    [0.95, 1.3, -0.5],
-  ]) {
-    m.at(x, 0, 0, turn, () => {
-      const edge = (t: number, s: number): Vec => [
-        s * high * 0.2 * Math.sin(Math.PI * t ** 0.8) + 0.06 * high * t,
-        t * high,
-        0.1 * high * Math.sin(Math.PI * t),
-      ];
-      for (const s of [-1, 1])
-        m.bar(
-          Array.from({ length: 10 }, (_, i) => edge(i / 9, s)),
-          0.045,
-          teal,
-          5,
-        );
-      for (let i = 1; i < 9; i++) {
-        const [a, b] = [edge(i / 9, -1), edge(Math.min((i + 1) / 9, 1), 1)];
-        m.bar(
-          [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.06, a[2] + 0.12], b],
-          0.035,
-          teal,
-          4,
-        );
-        m.bar(
-          [edge(i / 9, 1), edge(Math.min((i + 0.7) / 9, 1), -1)],
-          0.028,
-          teal,
-          4,
-        );
-      }
-    });
-  }
-}
-
 /** Letters of white steel at Dubai Harbour, a metre and a half high. */
 export function seaState(m: Model) {
   letters(m, "#SEA STATE OF MIND", [0, 0.12, 0], {
@@ -1140,11 +1138,4 @@ export function smartColumn(m: Model) {
       5,
     );
   }
-}
-
-/** Upright slab of cream metal with a dark screen, as tall as two people. */
-export function creamBoard(m: Model) {
-  m.box([0, 0, 0], [1.2, 0.35, 0.5], paint("#e2d8b0", 0.3));
-  m.box([0, 0.35, 0], [1.05, 2.9, 0.32], paint("#ead9a0", 0.35));
-  m.box([0, 0.8, 0.17], [0.8, 2.1, 0.02], lamp("#7ea9b8", 0.5));
 }

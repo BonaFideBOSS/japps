@@ -205,8 +205,8 @@ export const deckData = [
       90, 54.95, -30.55, 90,
     ],
     towers: [
-      { name: "Dubai Gate 2", box: [29.9, -18.3, 69.8, 14.9] },
       { name: "Laguna Tower", box: [-9.6, -84.2, 24.1, -37.0] },
+      { name: "Dubai Gate 2", box: [29.9, -18.3, 69.8, 14.9] },
       { name: "Lakeside Residence", box: [-66.3, -21.4, -28.4, 15.3] },
     ],
   },
@@ -448,8 +448,8 @@ export const deckData = [
     ],
     towers: [
       { name: "Lake View Tower", box: [0.4, -77.3, 25.3, -36.3] },
-      { name: "Wind Tower 1", box: [-79.0, -17.7, -35.6, 24.0] },
       { name: "Wind Tower 2", box: [28.7, -18.7, 69.5, 23.1] },
+      { name: "Wind Tower 1", box: [-79.0, -17.7, -35.6, 24.0] },
     ],
   },
   {
@@ -4759,8 +4759,8 @@ export const deckData = [
       29.09, -38.16, 90, 29.09, -35.66, 90, 29.09, -33.16, 90,
     ],
     towers: [
-      { name: "Green Lakes 2", box: [-19.0, -78.4, 17.9, -45.4] },
       { name: "Green Lakes 1", box: [36.2, -20.2, 73.1, 12.8] },
+      { name: "Green Lakes 2", box: [-19.0, -78.4, 17.9, -45.4] },
       { name: "Green Lakes 3", box: [-64.2, -18.8, -27.3, 14.2] },
     ],
   },
@@ -5217,8 +5217,8 @@ export const deckData = [
       -36.4, 270, 42.56, -45.97, 90, 42.56, -43.47, 90,
     ],
     towers: [
-      { name: "Al Seef Tower 3", box: [26.5, -8.1, 77.0, 24.9] },
       { name: "Al Seef Tower 2", box: [-22.0, -74.4, 9.4, -32.3] },
+      { name: "Al Seef Tower 3", box: [26.5, -8.1, 77.0, 24.9] },
       { name: "Tamweel Tower", box: [-75.2, -11.5, -32.1, 23.6] },
     ],
   },

@@ -108,6 +108,12 @@ def own():
     return shapely.make_valid(shapely.union_all([shapely.make_valid(shapely.Polygon(r)) for r in rings]))
 
 
+def cut():
+    """Parts of mapped outlines whose place a model takes, "cut": the building stays, without them."""
+    rings = [[(o[0] + x, -(o[1] + z)) for x, z in ring] for o, v in _parts("cut") for ring in v]
+    return shapely.make_valid(shapely.union_all([shapely.make_valid(shapely.Polygon(r)) for r in rings]))
+
+
 def painted():
     """Ground painted after pictures, "painted": [[kind, ring], ...] with the kinds of KIND in tiles.py (1 lawn, 2 garden, 6 sand, 13 stone)."""
     return [(k, shapely.to_wkt(shapely.make_valid(shapely.Polygon([(o[0] + x, -(o[1] + z)) for x, z in ring])))) for o, v in _parts("painted") for k, ring in v]

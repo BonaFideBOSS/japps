@@ -25,6 +25,8 @@ const YELLOW = paint("#e0b52c", 0.1);
 const POST = steel("#aeb1b2", 0.1);
 const LIGHT = lamp("#7fa8ff", 0.8);
 const BOX = paint("#d8d8d3", 0.06);
+const DARK = paint("#2f2b29", 0.05);
+const RUST = paint("#7d5238");
 
 const read = (text: string) => {
   const v = text.split(" ").map((n) => Number.parseInt(n, 10) / 10);
@@ -105,40 +107,63 @@ function strip({ a, b, wide }: Jetty): Point[] {
   ];
 }
 
-function pile(m: Model, [x, z]: Point, north: boolean) {
+function pile(m: Model, [x, z]: Point, north: boolean, yellow: boolean) {
   m.fine = false;
   round(
     m,
     [x, 0, z],
     [
-      [0.24, -0.4],
-      [0.24, 2.5],
+      [0.24, north ? 0.4 : -0.4],
+      [0.24, 2.7],
     ],
     north ? CONE : PILE,
     9,
   );
+  // White paint gives way to rust near the water.
+  if (north)
+    round(
+      m,
+      [x, 0, z],
+      [
+        [0.245, -0.4],
+        [0.245, 0.4],
+      ],
+      RUST,
+      9,
+    );
   round(
     m,
     [x, 0, z],
     [
-      [0.27, 2.48],
-      [0.24, 2.62],
-      [0.001, 3.05],
+      [0.27, 2.68],
+      [0.24, 2.82],
+      [0.001, 3.3],
     ],
-    north ? YELLOW : CONE,
+    yellow ? YELLOW : CONE,
     9,
   );
 }
 
 /** Pedestal with water and power, and a dock box beside it. */
-function supply(m: Model, [x, z]: Point, turn: number, box: boolean) {
+function supply(
+  m: Model,
+  [x, z]: Point,
+  turn: number,
+  box: boolean,
+  dark: boolean,
+) {
   m.fine = true;
   m.box([x, TOP, z], [0.2, 0.86, 0.16], POST, turn);
   m.box([x, TOP + 0.86, z], [0.26, 0.1, 0.2], POST, turn);
   m.box([x, TOP + 0.76, z], [0.21, 0.07, 0.17], LIGHT, turn);
   if (!box) return;
   const [c, s] = [Math.cos(turn), Math.sin(turn)];
-  m.box([x + c * 0.9, TOP, z - s * 0.9], [0.95, 0.55, 0.55], BOX, turn);
+  m.box(
+    [x + c * 0.95, TOP, z - s * 0.95],
+    dark ? [1.15, 0.62, 0.6] : [0.95, 0.55, 0.55],
+    dark ? DARK : BOX,
+    turn,
+  );
 }
 
 /** Aluminium bridge from the promenade down to a deck. */
@@ -295,6 +320,7 @@ function basinDocks(quays: { west: Quay; east: Quay }, basin: number) {
           far,
           [a[0] + dx * s - dz * 1.42, a[1] + dz * s + dx * 1.42],
           north,
+          north && Math.round(s / 17) % 3 === 1,
         );
       return;
     }
@@ -303,13 +329,14 @@ function basinDocks(quays: { west: Quay; east: Quay }, basin: number) {
         far,
         [b[0] - dx * 0.6 - dz * 0.85, b[1] - dz * 0.6 + dx * 0.85],
         north,
+        north && i % 9 === 0,
       );
     const root: Point = [
       a[0] - dx * 0.35 - dz * 0.95,
       a[1] - dz * 0.35 + dx * 0.95,
     ];
     const { m, at } = square(root);
-    supply(m, local(root, at), -turn, i % 2 === 0);
+    supply(m, local(root, at), -turn, i % 2 === 0, north && i % 4 === 0);
     // Cleats along the finger.
     m.fine = true;
     for (const s of [l * 0.35, l * 0.75])

@@ -3617,5 +3617,780 @@
     "at": [25.20485, 55.270778],
     "do": "remove",
     "why": "12 km off"
+  },
+  {
+    "name": "Tiger Tower",
+    "at": [25.043301, 55.193623],
+    "do": "rename",
+    "as": "Manara Tower",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "The Centrum 1",
+    "at": [25.039399, 55.193597],
+    "do": "rename",
+    "as": "The Centrium 1",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "The Centrum 4",
+    "at": [25.040523, 55.193226],
+    "do": "rename",
+    "as": "The Centrium 4",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Jeewar Tower",
+    "at": [25.059199, 55.209513],
+    "do": "rename",
+    "as": "Jeewar by Badr",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Elite Sport Residence 5",
+    "at": [25.040811, 55.221917],
+    "do": "rename",
+    "as": "Elite 5 Sports Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Lootah Bldg",
+    "at": [25.044909, 55.22749],
+    "do": "rename",
+    "as": "Lootah Avenue",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Elite Sports Residence 9",
+    "at": [25.034368, 55.222762],
+    "do": "rename",
+    "as": "Elite 9 Sports Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Coral International Hotel",
+    "at": [25.042211, 55.222119],
+    "do": "rename",
+    "as": "Treppan Hotel & Suites by Fakhruddin",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Elite 8 sports city",
+    "at": [25.03965, 55.204652],
+    "do": "rename",
+    "as": "Elite 8 Sports Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "The Centrum 2",
+    "at": [25.039792, 55.19347],
+    "do": "rename",
+    "as": "The Centrium 2",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "The Centrum 3",
+    "at": [25.040199, 55.193335],
+    "do": "rename",
+    "as": "The Centrium 3",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Emerald Tower",
+    "at": [25.052707, 55.201453],
+    "do": "rename",
+    "as": "Emerald Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Al Yousef Towers",
+    "at": [25.050566, 55.21777],
+    "do": "rename",
+    "as": "Al Yousuf Tower 1",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Al Yousef Towers",
+    "at": [25.050512, 55.217379],
+    "do": "rename",
+    "as": "Al Yousuf Tower 2",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Elite Sports Residence 10",
+    "at": [25.036204, 55.206303],
+    "do": "rename",
+    "as": "Elite 10 Sports Residence, blocks A and B",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Zenith J1",
+    "at": [25.061854, 55.20206],
+    "do": "rename",
+    "as": "Konnichiwa by Zenith",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Karama Medica Centre",
+    "at": [25.066265, 55.210607],
+    "do": "rename",
+    "as": "Atlantis Staff Accommodation",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "St. Regis Residences Downtown",
+    "at": [25.1929, 55.283531],
+    "do": "rename",
+    "as": "The St. Regis Residences, Financial Center Road",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Dubai Mall Zaabeel Parking Garage",
+    "at": [25.200723, 55.281407],
+    "do": "rename",
+    "as": "Downtown Views I",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "W Downtown The Residences",
+    "at": [25.188811, 55.280325],
+    "do": "rename",
+    "as": "W Residences Dubai Downtown",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Mashreqbank HQ",
+    "at": [25.196495, 55.284614],
+    "do": "rename",
+    "as": "Mashreq Bank headquarters",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Abyaar Tower",
+    "at": [25.110352, 55.177547],
+    "do": "rename",
+    "as": "Varazze Tower",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Space Club Dubai",
+    "at": [25.199814, 55.268716],
+    "do": "rename",
+    "as": "Sofitel Dubai Downtown",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Art 14 XIV",
+    "at": [25.188503, 55.283321],
+    "do": "rename",
+    "as": "ART XIV",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Mayfair Residency",
+    "at": [25.181755, 55.278012],
+    "do": "rename",
+    "as": "Mayfair Tower",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Cavo Dubai",
+    "at": [25.188221, 55.281554],
+    "do": "rename",
+    "as": "Ramee Dream Hotel",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Dukes The Palm Dubai Hotel",
+    "at": [25.11208, 55.137728],
+    "do": "rename",
+    "as": "Dukes The Palm, a Royal Hideaway Hotel",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Al Hatoon Tower",
+    "at": [25.100588, 55.178132],
+    "do": "rename",
+    "as": "Hotoon Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Crown Time Residence",
+    "at": [25.097763, 55.171293],
+    "do": "rename",
+    "as": "La Porta Living",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "New Golden Mile 3",
+    "at": [25.112601, 55.139728],
+    "do": "rename",
+    "as": "Cheval Maison The Palm Dubai",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Rotana Towers",
+    "at": [25.212985, 55.275261],
+    "do": "rename",
+    "as": "Towers Rotana",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Nasma Tower",
+    "at": [25.294458, 55.36181],
+    "do": "rename",
+    "as": "Nasmah Tower",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "API Towers",
+    "at": [25.291063, 55.362192],
+    "do": "rename",
+    "as": "API Residency",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Zafrana",
+    "at": [25.29501, 55.361882],
+    "do": "rename",
+    "as": "Zaafranah",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Jumera Tower",
+    "at": [25.213554, 55.277867],
+    "do": "rename",
+    "as": "Jumeira Tower",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Burjman Office Tower",
+    "at": [25.251226, 55.300891],
+    "do": "rename",
+    "as": "Centrepoint Bur Dubai with Al Falasi Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Daoud Abdulrahman Building",
+    "at": [25.10837, 55.197745],
+    "do": "rename",
+    "as": "Dawoud Abdulrahman Building",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Marriott Executive Apartments Dubai Creek Tower 1",
+    "at": [25.258108, 55.324109],
+    "do": "rename",
+    "as": "Marriott Executive Apartments Dubai Creek, Tower A",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Saheel 2",
+    "at": [25.285883, 55.360266],
+    "do": "rename",
+    "as": "Saheel Tower 2",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Element Al Jaddaf",
+    "at": [25.219958, 55.332719],
+    "do": "rename",
+    "as": "Element by Westin Al Jaddaf",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Matter Plaza",
+    "at": [25.288391, 55.363537],
+    "do": "rename",
+    "as": "Mattar Plaza",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "A Fahad 9",
+    "at": [25.224012, 55.277758],
+    "do": "rename",
+    "as": "Al Fahad 9",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Doctor Sulaiman Al Habib",
+    "at": [25.232655, 55.320936],
+    "do": "rename",
+    "as": "Dr. Sulaiman Al Habib Hospital",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Papa Johns - Nakheel Mall",
+    "at": [25.115129, 55.13881],
+    "do": "rename",
+    "as": "Papa Johns - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Etisalat and Nakheel Mall",
+    "at": [25.114669, 55.138979],
+    "do": "rename",
+    "as": "Etisalat and Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Nakheel Mall Monorail Station",
+    "at": [25.114794, 55.137809],
+    "do": "rename",
+    "as": "Palm Jumeirah Mall Monorail Station",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Thrifty Car Rental - Nakheel Mall Palm",
+    "at": [25.114172, 55.138682],
+    "do": "rename",
+    "as": "Thrifty Car Rental - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "BinSina Pharmacy Nakheel Mall Palm Jumeirah",
+    "at": [25.114362, 55.138752],
+    "do": "rename",
+    "as": "BinSina Pharmacy Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Rivoli EyeZone Optical & Sunglasses store - Nakheel Mall",
+    "at": [25.11438, 55.138742],
+    "do": "rename",
+    "as": "Rivoli EyeZone Optical & Sunglasses store - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Rotai Massage Chair - Nakheel Mall - Palm Jumeirah",
+    "at": [25.114444, 55.139416],
+    "do": "rename",
+    "as": "Rotai Massage Chair - Palm Jumeirah Mall - Palm Jumeirah",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Chattels & More - Nakheel Mall",
+    "at": [25.114083, 55.139416],
+    "do": "rename",
+    "as": "Chattels & More - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Jashanmal Department Store - Nakheel Mall",
+    "at": [25.114353, 55.139406],
+    "do": "rename",
+    "as": "Jashanmal Department Store - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Saya Caffe Nakheel Mall",
+    "at": [25.113712, 55.139387],
+    "do": "rename",
+    "as": "Saya Caffe Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "BODY NAKHEEL MALL",
+    "at": [25.114416, 55.138781],
+    "do": "rename",
+    "as": "BODY Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Al Jaber Gallery Gifts & Souvenirs Shop - Nakheel Mall, Palm Jumeirah",
+    "at": [25.114389, 55.13892],
+    "do": "rename",
+    "as": "Al Jaber Gallery Gifts & Souvenirs Shop - Palm Jumeirah Mall, Palm Jumeirah",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "ADL - Nakheel Mall",
+    "at": [25.114154, 55.138524],
+    "do": "rename",
+    "as": "ADL - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Aramex Nakheel Mall",
+    "at": [25.113071, 55.138515],
+    "do": "rename",
+    "as": "Aramex Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "The Cellar Door - Nakheel Mall The Palm Jumeriah",
+    "at": [25.113351, 55.138832],
+    "do": "rename",
+    "as": "The Cellar Door - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Theatre By Rhodes Nakheel Mall",
+    "at": [25.114234, 55.137641],
+    "do": "rename",
+    "as": "Theatre By Rhodes Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Amer Center - Nakheel mall palm jumeirah",
+    "at": [25.124608, 55.138869],
+    "do": "remove",
+    "why": "kilometres away from the mall"
+  },
+  {
+    "name": "Nakheel Mall",
+    "at": [25.124752, 55.13875],
+    "do": "remove",
+    "why": "kilometres away from the mall"
+  },
+  {
+    "name": "Gloria Jean's Coffees Nakheel Mall",
+    "at": [25.114498, 55.139029],
+    "do": "rename",
+    "as": "Gloria Jean's Coffees Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Applebees at the Pointe",
+    "at": [25.098767, 55.124344],
+    "do": "remove",
+    "why": "The Pointe was closed in 2023 and torn down"
+  },
+  {
+    "name": "Anantara World Islands Dubai Resort",
+    "at": [25.194256, 55.176564],
+    "do": "remove",
+    "why": "closed for good in April 2026"
+  },
+  {
+    "name": "Golden Sands Hotel Creek",
+    "at": [25.259883, 55.318118],
+    "do": "remove",
+    "why": "the hotel is the Mövenpick Dubai Creek since January 2026"
+  },
+  {
+    "name": "Golden Sands Hotel Creek",
+    "at": [25.269872, 55.295337],
+    "do": "remove",
+    "why": "the hotel is the Mövenpick Dubai Creek since January 2026"
+  },
+  {
+    "name": "Hilton Dubai Creek",
+    "at": [25.259937, 55.318187],
+    "do": "remove",
+    "why": "the hotel is the Mövenpick Dubai Creek since January 2026"
+  },
+  {
+    "name": "Deira Enrichment Project",
+    "at": [25.277336, 55.301157],
+    "do": "rename",
+    "as": "Dubai Gold District",
+    "why": "name of the quarter since January 2026"
+  },
+  {
+    "name": "Al Jadaf",
+    "at": [25.216354, 55.340956],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Creek Metro Station",
+    "at": [25.218991, 55.338953],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "RGT Marine LLC",
+    "at": [25.216797, 55.340132],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Vincitore Realty",
+    "at": [25.210678, 55.335098],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Otrix Glass & Aluminum LLC",
+    "at": [25.215401, 55.332878],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Thamvos Advertisers",
+    "at": [25.215238, 55.333771],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Al Jadaf Marine Transport Station",
+    "at": [25.216273, 55.341005],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Sea Zone UAE",
+    "at": [25.210706, 55.33484],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Empire Marine",
+    "at": [25.211427, 55.335902],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Dominator Pest Control",
+    "at": [25.209207, 55.335316],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Aluwood Mena",
+    "at": [25.213965, 55.332381],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Emarat",
+    "at": [25.212745, 55.336181],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Al Munira Electrical Material and Ship Spare Parts Co",
+    "at": [25.214633, 55.33255],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Excellcia International - Best Carpenters in Dubai",
+    "at": [25.215454, 55.334128],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "XTL Marine LLC - Complete Yachting Solution",
+    "at": [25.216988, 55.334873],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Lalizas",
+    "at": [25.211383, 55.33363],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Navi Safe Engineering Services LLC",
+    "at": [25.213305, 55.335109],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Papaya National High School",
+    "at": [25.214127, 55.333492],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Thamvos Interiors",
+    "at": [25.215238, 55.333761],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Silverstone Rent A Car LLC",
+    "at": [25.213703, 55.332629],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "ASM - Al Suwaidi Marine LLC",
+    "at": [25.209433, 55.33474],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Blastline & Group of Companies",
+    "at": [25.213703, 55.333224],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Blazer Marine",
+    "at": [25.216526, 55.340221],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Mano Interiors LLC",
+    "at": [25.213568, 55.332887],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Tafasil Interior Decor",
+    "at": [25.211031, 55.333739],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Conwy Marine",
+    "at": [25.215452, 55.338415],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Kimmatic Aluminium Machinery LLC",
+    "at": [25.215608, 55.333414],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Dovetail Interiors Design LLC",
+    "at": [25.215346, 55.333423],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Portofino Marine Services",
+    "at": [25.212727, 55.335476],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "IIBM - Business Setup Consultants",
+    "at": [25.210398, 55.335584],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Buildron interiors LLC",
+    "at": [25.210959, 55.334394],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Nice Two Kitchens and Refrigeration",
+    "at": [25.216896, 55.340122],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Gumwood Interiors LLC",
+    "at": [25.211727, 55.332687],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Love & Solar Co., Limited-UAE",
+    "at": [25.214884, 55.338137],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Aquatours",
+    "at": [25.216491, 55.337989],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "شركة ريكمال كوميونيكيشن",
+    "at": [25.213387, 55.335179],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Gulf Circl Maritime LLC",
+    "at": [25.211555, 55.333719],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Gama Ship Repairs",
+    "at": [25.217872, 55.338615],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "HMS Advanced Technical Services",
+    "at": [25.216402, 55.334813],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Ocean Pearl",
+    "at": [25.210634, 55.334086],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Al Jadaf",
+    "at": [25.216635, 55.337731],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Custom Timber Industries LLC",
+    "at": [25.217016, 55.334992],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Nautical Lines Marine",
+    "at": [25.209189, 55.335306],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Seatronix",
+    "at": [25.21724, 55.338803],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Skybridge Events & Conferences",
+    "at": [25.21168, 55.335823],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "RDI Ceylon Boats Building",
+    "at": [25.213993, 55.332153],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Moon Island Marine Maintenance",
+    "at": [25.21122, 55.334553],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Bab Marakesh Spa",
+    "at": [25.216273, 55.340896],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Al Naseeb Ship and Boat Maintenance",
+    "at": [25.217439, 55.33787],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Deco Wood Renovation",
+    "at": [25.216265, 55.338415],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Slow Living",
+    "at": [25.211716, 55.336091],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
   }
 ]

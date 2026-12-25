@@ -536,3 +536,48 @@ export function parasol(
     );
   });
 }
+
+/** Distance along an edge of the nearest point, and how far off it lies. */
+export function project([ax, az]: Point, [bx, bz]: Point, [x, z]: Point) {
+  const l = Math.hypot(bx - ax, bz - az);
+  const t = Math.min(
+    Math.max(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / l, 0),
+    l,
+  );
+  return {
+    t,
+    l,
+    off: Math.hypot(ax + ((bx - ax) * t) / l - x, az + ((bz - az) * t) / l - z),
+  };
+}
+
+/** An outline without the corner that a line cuts off, from edge to edge. */
+export function notched(ring: Point[], cut: Point[]): Point[] {
+  const n = ring.length;
+  const edge = (p: Point) => {
+    let [best, at] = [1e9, 0];
+    ring.forEach((a, i) => {
+      const { off } = project(a, ring[(i + 1) % n], p);
+      if (off < best) [best, at] = [off, i];
+    });
+    return at;
+  };
+  const size = (r: Point[]) =>
+    Math.abs(
+      r.reduce((s, [x, z], i) => {
+        const [u, v] = r[(i + 1) % r.length];
+        return s + x * v - u * z;
+      }, 0),
+    );
+  const around = (line: Point[]) => {
+    const [i, j] = [edge(line[0]), edge(line[line.length - 1])];
+    const rest: Point[] = [];
+    for (let k = (j + 1) % n; ; k = (k + 1) % n) {
+      rest.push(ring[k]);
+      if (k === i) break;
+    }
+    return [...rest, ...line];
+  };
+  const [one, two] = [around(cut), around([...cut].reverse())];
+  return size(one) > size(two) ? one : two;
+}

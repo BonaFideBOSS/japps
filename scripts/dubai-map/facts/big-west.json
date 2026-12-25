@@ -1,0 +1,88 @@
+{
+  "area": "Large places in the west, modelled as a whole",
+  "buildings": [
+    {
+      "id": "b3d93c0a",
+      "name": "Ibn Battuta Mall",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-battuta.ts"
+    },
+    {
+      "id": "fcc922ba",
+      "name": "Ibn Battuta Mall",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-battuta.ts"
+    },
+    {
+      "id": "b69b1ef7",
+      "name": "Ibn Battuta Mall",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-battuta.ts"
+    },
+    {
+      "id": "6136d0e5",
+      "name": "Dubai Hills Mall",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-hills.ts"
+    },
+    {
+      "id": "a92f6a23",
+      "name": "Dubai Hills Mall",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-hills.ts"
+    },
+    {
+      "id": "836b15aa",
+      "name": "Dubai Hills Mall",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-hills.ts"
+    },
+    {
+      "id": "497ef427",
+      "name": "Dubai Hills Mall",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-hills.ts"
+    },
+    {
+      "id": "d9d93cf3",
+      "name": "Dubai Hills Mall",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-hills.ts"
+    },
+    {
+      "id": "620c3881",
+      "name": "Festival Plaza",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-festival.ts"
+    },
+    {
+      "id": "17c52465",
+      "name": "Dubai Exhibition Centre",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-dec.ts"
+    },
+    {
+      "id": "4776f99c",
+      "name": "Dubai Exhibition Centre",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-dec.ts"
+    },
+    {
+      "id": "38cef25e",
+      "name": "Connect Conference Centre | C3",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-dec.ts"
+    },
+    {
+      "id": "7e0d0a6d",
+      "name": "Dubai Expo Mall",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-dec.ts"
+    },
+    {
+      "id": "3f6ec330",
+      "name": "inside of a model",
+      "remove": true
+    }
+  ]
+}

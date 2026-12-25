@@ -293,10 +293,14 @@ if (kind == 0.) {
 } else if (kind == 6.) {
   // Coursed stone with darker joints.
   vec2 size = vGrid.x > 0. ? vGrid.xy * 12.75 : vec2(1.2, .6);
-  vec2 q = vAt / size; q.x += .5 * step(.5, fract(q.y * .5));
-  float joint = max(stripe(q.x, .03, fw.x / size.x), stripe(q.y, .05, fw.y / size.y));
-  base *= (.8 + .2 * g1.r + .12 * (hash12(floor(q)) - .5) * smoothstep(.5, .1, px)) * (1. - .25 * joint);
-  base *= .92 + .14 * noise4(vAt * 6.).r;
+  // Slabs hung on a wall have thin straight joints, two of them to a storey.
+  float hung = step(.5, vGrid.z);
+  vec2 q = vAt / size; q.x += .5 * step(.5, fract(q.y * .5)) * (1. - hung);
+  vec2 wide = mix(vec2(.03, .05), vec2(.024, .0085), hung);
+  float joint = max(stripe(q.x, wide.x, fw.x / size.x), stripe(q.y, wide.y, fw.y / size.y));
+  joint = max(joint, hung * stripe(q.y - vGrid.w, wide.y, fw.y / size.y));
+  base *= (mix(.8 + .2 * g1.r, .92 + .08 * g1.r, hung) + mix(.12, .07, hung) * (hash12(floor(q)) - .5) * smoothstep(.5, .1, px)) * (1. - mix(.25, .62, hung) * joint);
+  base *= mix(.92 + .14 * noise4(vAt * 6.).r, 1., hung);
   gGlow += base * vTint.a * flood * smoothstep(26., 0., vUp);
   if (vGrid.x > 0.) {
     gRough = .52;

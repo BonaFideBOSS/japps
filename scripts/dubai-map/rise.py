@@ -12,11 +12,13 @@ sites/<name>.json, "rise": [{"axis": [[x, z], ...] the middle of the bridge, "to
             "opens": 1 where the last lane begins on the right along this stretch, 0 on the left}],
  "heights": {way: [[x, z, metres above the ground], ...]} for ramps whose course is right; between the points it rises evenly,
  "grey": [rings in which the walls under ramps are bare concrete instead of sandstone]}.
+In the end `ramps.clear` parts ramps from the roads that they lie in.
 """
 import numpy as np
 import shapely
 
 import lanes as known
+import ramps
 import sites
 from common import CACHE, WORK, pq, terrain_at
 
@@ -54,8 +56,10 @@ def redraw(q, line):
     if a > b:
         a, b, line = b, a, line[::-1]
     s = np.r_[0, np.cumsum(np.hypot(*np.diff(q[:, :2], axis=0).T))]
-    z = np.interp(np.linspace(a, b, len(line)), s, q[:, 2])
-    return np.vstack([q[s < a - 0.5], np.column_stack([line, z, np.zeros(len(line))]), q[s > b + 0.5]])
+    t = np.linspace(a, b, len(line))
+    z = np.interp(t, s, q[:, 2])
+    carried = q[np.clip(np.searchsorted(s, t, "right") - 1, 0, len(q) - 1), 3]  # a bridge stays one
+    return np.vstack([q[s < a - 0.5], np.column_stack([line, z, carried]), q[s > b + 0.5]])
 
 
 def cut(R, parts, i, at):
@@ -263,7 +267,16 @@ def names():
     return lambda row: sites.made_of(src[int(row)].as_py(), ids[int(row)].as_py()) if row >= 0 else set()
 
 
+def modelled(R):
+    """Roads at places that are modelled as a whole."""
+    room = shapely.union_all([sites.cleared(), sites.own(), *sites.rings("plain")])
+    shapely.prepare(room)
+    lines = shapely.linestrings(R["pts"][:, :2], indices=np.repeat(np.arange(len(R["kind"])), np.diff(R["start"])))
+    return np.flatnonzero((R["kind"] <= 8) & shapely.intersects(room, lines))
+
+
 if __name__ == "__main__":
     roads = dict(np.load(CACHE / "roads2.npz", allow_pickle=True))
     of = names()
-    np.savez(CACHE / "roads2.npz", **relevel(roads, sites.rises(), lambda i: of(roads["row"][i])))
+    roads = relevel(roads, sites.rises(), lambda i: of(roads["row"][i]))
+    np.savez(CACHE / "roads2.npz", **ramps.clear(roads, modelled(roads)))

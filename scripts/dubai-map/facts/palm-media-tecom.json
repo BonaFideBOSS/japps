@@ -3,293 +3,183 @@
   "buildings": [
     {
       "id": "85ff24b6",
-      "name": "Al Habool, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Habool",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "0120f211",
-      "name": "Al Das, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Das",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "4d53a47c",
-      "name": "Al Msalli, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Msalli",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "90a04839",
-      "name": "Al Anbara, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Anbara",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "01662cd4",
-      "name": "Al Sarrood, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Sarrood",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "df4da628",
-      "name": "Al Hallawi, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Hallawi",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "17b7306e",
-      "name": "Al Nabat, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Nabat",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "0980d241",
-      "name": "Al Haseer, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Haseer",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "737fd0d0",
-      "name": "Al Tamr, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Tamr",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "b3451ee6",
-      "name": "Palm Terrace, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Palm Terrace",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "37dbb75f",
-      "name": "Al Hatimi, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Hatimi",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "6cc6adf8",
-      "name": "Al Shahla, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Shahla",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "8c32c34e",
-      "name": "Abu Keibal, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Abu Keibal",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "a4fc8735",
-      "name": "Jash Hamad, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Jash Hamad",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "97267b5d",
-      "name": "Jash Falqa, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Jash Falqa",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "e43e62b7",
-      "name": "Al Sultana, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Sultana",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "667447d7",
-      "name": "Al Dabas, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Dabas",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "29501686",
-      "name": "Al Hamri, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Hamri",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "a325df16",
-      "name": "Al Khushkar, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Khushkar",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "6f18d728",
-      "name": "Al Basari, Shoreline Apartments",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a3",
-      "trim": "#f2f0ea",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "Al Basari",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "3dbb152d",
       "name": "Golden Mile 1",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#d7bd94",
-      "crown": "stepped",
-      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "0e90e720",
       "name": "Golden Mile 2",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#d7bd94",
-      "crown": "stepped",
-      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "1a7092d9",
       "name": "Golden Mile 3",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#d7bd94",
-      "crown": "stepped",
-      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "1668240f",
       "name": "Golden Mile 4",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#d7bd94",
-      "crown": "stepped",
-      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "6628db8d",
       "name": "Golden Mile 5",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#d7bd94",
-      "crown": "stepped",
-      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "5271dc53",
       "name": "Golden Mile 6",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#d7bd94",
-      "crown": "stepped",
-      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "50f8c9d0",
       "name": "Golden Mile 7",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#d7bd94",
-      "crown": "stepped",
-      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "cf2c1b36",
       "name": "Golden Mile 8",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#d7bd94",
-      "crown": "stepped",
-      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "8b5fcfaf",
       "name": "Golden Mile 9",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#d7bd94",
-      "crown": "stepped",
-      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "cb30856b",
       "name": "Golden Mile 10",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#d7bd94",
-      "crown": "stepped",
-      "source": "sandy-coloured, arched windows, carved balconies, like old city-wall towers (Bayut, Provident)"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-shoreline.ts"
     },
     {
       "id": "ab580884",
@@ -359,163 +249,105 @@
     },
     {
       "id": "99ba17c1",
-      "name": "Aquamarine, Tiara Residences",
-      "style": "apartment",
-      "look": "balcony_bands",
-      "wall": "#e8e6e1",
-      "trim": "#f2f0ea",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Tiara Aquamarine",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "e710ed9a",
-      "name": "Diamond, Tiara Residences",
-      "style": "apartment",
-      "look": "balcony_bands",
-      "wall": "#e8e6e1",
-      "trim": "#f2f0ea",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Tiara Diamond",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "177ebe65",
-      "name": "Emerald, Tiara Residences",
-      "style": "apartment",
-      "look": "balcony_bands",
-      "wall": "#e8e6e1",
-      "trim": "#f2f0ea",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Tiara Emerald",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "27b4c53c",
-      "name": "Ruby, Tiara Residences",
-      "style": "apartment",
-      "look": "balcony_bands",
-      "wall": "#e8e6e1",
-      "trim": "#f2f0ea",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Tiara Ruby",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "70aedaf5",
-      "name": "Sapphire, Tiara Residences",
-      "style": "apartment",
-      "look": "balcony_bands",
-      "wall": "#e8e6e1",
-      "trim": "#f2f0ea",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Tiara Sapphire",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "188b79e8",
-      "name": "Amber, Tiara Residences",
-      "style": "apartment",
-      "look": "balcony_bands",
-      "wall": "#e8e6e1",
-      "trim": "#f2f0ea",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Tiara Amber",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "69b17dca",
-      "name": "Tanzanite, Tiara Residences",
-      "style": "apartment",
-      "look": "balcony_bands",
-      "wall": "#e8e6e1",
-      "trim": "#f2f0ea",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Tiara Tanzanite",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "f97bc47b",
-      "name": "Caribbean, Oceana",
-      "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#e6decd",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Oceana Caribbean",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "de447c8b",
-      "name": "Atlantic, Oceana",
-      "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#e6decd",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Oceana Atlantic",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "2d8b9ef3",
-      "name": "Aegean, Oceana",
-      "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#e6decd",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Oceana Aegean",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "9576d021",
-      "name": "Adriatic, Oceana",
-      "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#e6decd",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Oceana Adriatic",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "aa5b8796",
-      "name": "Pacific, Oceana",
-      "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#e6decd",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Oceana Pacific",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "6833da55",
-      "name": "Southern, Oceana",
-      "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#e6decd",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Oceana Southern",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "10e8422b",
-      "name": "Baltic, Oceana",
-      "style": "apartment",
-      "look": "balcony_stacks",
-      "wall": "#e6decd",
-      "glass": "blue",
-      "source": "appearance recalled from photographs"
+      "name": "Oceana Baltic",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-towers.ts"
     },
     {
       "id": "e9174663",
       "name": "Fairmont The Palm",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc9a8",
-      "trim": "#f2f0ea",
-      "source": "appearance recalled from photographs"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
     },
     {
       "id": "2512d8e5",
       "name": "Fairmont North Residence",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc9a8",
-      "trim": "#f2f0ea",
-      "source": "appearance recalled from photographs"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
     },
     {
       "id": "3c93cb18",
       "name": "Fairmont South Residence",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc9a8",
-      "trim": "#f2f0ea",
-      "source": "appearance recalled from photographs"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
     },
     {
       "id": "cfddac3c",
@@ -543,25 +375,21 @@
     },
     {
       "id": "e8649860",
-      "name": "Hilton Dubai Palm Jumeirah",
-      "floors": 14,
-      "height": 59,
-      "source": "skyscrapercenter.com (CTBUH)"
+      "name": "Hilton",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
     },
     {
       "id": "53842fd9",
-      "name": "Marriott Resort Palm Jumeirah",
-      "floors": 14,
-      "height": 56,
-      "source": "skyscrapercenter.com (CTBUH) for the floors; height estimated from the Hilton of the same block"
+      "name": "Marriott",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
     },
     {
       "id": "c4ab1b68",
-      "name": "NH Collection Dubai The Palm (Seven Palm)",
-      "floors": 14,
-      "height": 51,
-      "style": "apartment",
-      "source": "two 14-storey towers joined at the top (developer's brochure)"
+      "name": "NH Collection and Seven Palm",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-hotels.ts"
     },
     {
       "id": "f5ab8a22",
@@ -576,13 +404,9 @@
     },
     {
       "id": "0e7ab09d",
-      "name": "One at Palm Jumeirah",
-      "style": "apartment",
-      "look": "balcony_bands",
-      "wall": "#e4e2dd",
-      "glass": "black",
-      "crown": "stepped",
-      "source": "appearance recalled from photographs"
+      "name": "One at Palm",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-coast-gate.ts"
     },
     {
       "id": "a25771d1",
@@ -594,60 +418,39 @@
     },
     {
       "id": "6ea62a00",
-      "name": "Raffles The Palm Dubai",
-      "style": "apartment",
-      "look": "arcade",
-      "wall": "#e8dcc3",
-      "trim": "#f2f0ea",
-      "crown": "dome",
-      "source": "17th-century European palace style, domes and columns, seven room floors (Forbes Travel Guide, The Week)"
+      "name": "Raffles",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-west.ts"
     },
     {
       "id": "392125bd",
-      "name": "Kempinski Hotel & Residences Palm Jumeirah",
-      "style": "apartment",
-      "look": "arcade",
-      "wall": "#e6dac2",
-      "trim": "#f2f0ea",
-      "source": "eight floors (meetings-conventions.com); appearance recalled from photographs"
+      "name": "Kempinski",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-west.ts"
     },
     {
       "id": "88e65c9e",
       "name": "Jumeirah Zabeel Saray",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#dcc7a0",
-      "trim": "#f2f0ea",
-      "crown": "dome",
-      "source": "Ottoman-palace design; appearance recalled from photographs"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
     },
     {
       "id": "935adf10",
-      "name": "Waldorf Astoria Dubai Palm Jumeirah",
-      "style": "apartment",
-      "look": "arcade",
-      "wall": "#ebe4d5",
-      "trim": "#f2f0ea",
-      "source": "appearance recalled from photographs"
+      "name": "Waldorf Astoria",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-north.ts"
     },
     {
       "id": "52d42920",
-      "name": "Th8 Palm",
-      "style": "apartment",
-      "look": "balcony_bands",
-      "wall": "#ebe9e4",
-      "trim": "#f2f0ea",
-      "source": "appearance recalled from photographs"
+      "name": "TH8",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-west.ts"
     },
     {
       "id": "ee8e94ac",
       "name": "One&Only The Palm",
-      "floors": 3,
-      "height": 12,
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#ece5d6",
-      "source": "low buildings among gardens; height estimated; appearance recalled from photographs"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-south.ts"
     },
     {
       "id": "891637a9",
@@ -1710,36 +1513,72 @@
     {
       "id": "b8a1936b",
       "name": "The One Tower",
-      "floors": 51,
+      "floors": 47,
       "height": 207,
-      "source": "Bayut"
+      "source": "Bayut | propsearch.ae/dubai/the-one-tower (47 storeys, August 2014, Dewan); words on the wall: no name on the wall; the whole west side carries one giant advertisement (Ellington, Turkish Airlines and othe",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "flat",
+      "podium": 7,
+      "wall": "#41708a",
+      "trim": "#a7b3bb"
     },
     {
       "id": "8e401123",
       "name": "i-Rise Tower",
       "floors": 37,
-      "height": 136,
-      "source": "Cushman & Wakefield"
+      "height": 139,
+      "source": "Cushman & Wakefield | propsearch.ae/dubai/i-rise (37 storeys, March 2011), OpenStreetMap; words on the wall: no name read; large letters on the glass offer offices for rent; red letters of a business centre on the podiu",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "black",
+      "crown": "slope",
+      "podium": 9,
+      "wall": "#6f7a86",
+      "trim": "#f2f0ea"
     },
     {
       "id": "1307bfc6",
       "name": "Tameem House",
-      "height": 145,
-      "source": "Cushman & Wakefield"
+      "height": 110,
+      "source": "Cushman & Wakefield | propsearch.ae/dubai/tameem-house (30 storeys), CTBUH list, OpenStreetMap relation 7290230",
+      "floors": 30,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "flat",
+      "podium": 7,
+      "wall": "#2f5f92",
+      "trim": "#f2f0ea"
     },
     {
       "id": "70a57964",
       "name": "Smart Heights",
       "floors": 26,
-      "height": 123,
-      "source": "Cushman & Wakefield"
+      "height": 101,
+      "source": "Cushman & Wakefield | propsearch.ae/dubai/smart-heights (26 storeys); words on the wall: DAMAC (white letters on the white roof edge, towards the road)",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "slope",
+      "podium": 6,
+      "wall": "#3c6f96",
+      "trim": "#f2f0ea"
     },
     {
       "id": "2a1fdb1a",
       "name": "DAMAC Executive Heights",
-      "floors": 24,
-      "height": 102,
-      "source": "24 floors of offices (Bayut)"
+      "floors": 25,
+      "height": 97,
+      "source": "24 floors of offices (Bayut) | propsearch.ae/dubai/executive-heights (25 storeys)",
+      "style": "glass",
+      "look": "ribbon",
+      "glass": "blue",
+      "crown": "flat",
+      "podium": 6,
+      "wall": "#d9d0c0",
+      "trim": "#dcd0b4"
     },
     {
       "id": "5209222a",

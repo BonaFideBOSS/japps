@@ -7,8 +7,11 @@ import {
   sixSenses,
 } from "./marina-north-arcade";
 import { cayan, ciel, damacHeights } from "./marina-north-canal";
-import { homes, pavilions } from "./marina-north-emaar";
+import { districtEight } from "./marina-north-district";
+import { dusit } from "./marina-north-dusit";
+import { hall, homes } from "./marina-north-emaar";
 import { grosvenorHouse } from "./marina-north-grosvenor";
+import { habtoor } from "./marina-north-habtoor";
 import {
   addressBay,
   bayview,
@@ -27,13 +30,16 @@ import {
   terminalA,
   terminalB,
 } from "./marina-north-harbour";
+import { irisBlue } from "./marina-north-iris";
 import {
   group,
+  inscribe,
   MARINA,
   type Sign,
   type Tower,
-  words,
 } from "./marina-north-kit";
+import { liv } from "./marina-north-liv";
+import { marriottHarbour } from "./marina-north-marriott";
 import {
   cavalli,
   landmarkGroup,
@@ -45,12 +51,12 @@ import {
   vanguard,
 } from "./marina-north-media";
 import {
-  emiratesCrown,
-  marinaHeights,
-  marriottHarbour,
-  princess,
-  torch,
-} from "./marina-north-princess";
+  bayside,
+  promenadeFlats,
+  suites,
+  timePlace,
+} from "./marina-north-point";
+import { emiratesCrown, princess } from "./marina-north-princess";
 import {
   elite,
   leReve,
@@ -58,21 +64,14 @@ import {
   oceanHeights,
   tamani,
 } from "./marina-north-row";
+import { avant, marinascape, oceanic } from "./marina-north-scape";
 import {
   annex,
   ariyana,
-  avant,
-  bayside,
   bunyan,
   diamondFive,
   diamondSix,
   diamondThree,
-  habtoor,
-  marinascape,
-  oceanic,
-  promenadeFlats,
-  suites,
-  timePlace,
 } from "./marina-north-shore";
 import {
   aeternitas,
@@ -81,14 +80,9 @@ import {
   pinnacle,
   sulafa,
 } from "./marina-north-spine";
-import {
-  dusit,
-  irisBlue,
-  marinaTerrace,
-  marinaTower,
-  numberNine,
-  pelagos,
-} from "./marina-north-west";
+import { marinaTerrace } from "./marina-north-terrace";
+import { marinaHeights, torch } from "./marina-north-torch";
+import { marinaTower, numberNine, pelagos } from "./marina-north-west";
 
 const quarter = (
   name: string,
@@ -99,10 +93,10 @@ const quarter = (
   name,
   at: [MARINA[0] + at[0], MARINA[1] + at[1]] as Point,
   build: () =>
-    group(at, reach, (m, objects) => {
+    group(at, reach, (m) => {
       const signs: Sign[] = [];
       for (const tower of towers) tower(m, signs);
-      for (const s of signs) objects.push(words(...s));
+      for (const s of signs) inscribe(m, s);
     }),
 });
 
@@ -155,7 +149,14 @@ export const marinaNorth = [
     alSeef,
     marinaArcade,
   ),
-  quarter("Houses of Dubai Marina Towers", [930, -760], 520, homes, pavilions),
+  quarter(
+    "Houses of Dubai Marina Towers",
+    [930, -760],
+    520,
+    homes,
+    hall,
+    districtEight,
+  ),
   quarter(
     "Iris Blue and Marina Terrace",
     [527, -775],
@@ -163,6 +164,7 @@ export const marinaNorth = [
     irisBlue,
     marinaTerrace,
   ),
+  quarter("LIV Marina", [490, -770], 1000, liv),
   quarter("Marina Tower and No.9", [535, -640], 1000, marinaTower, numberNine),
   quarter("Pelagos and Dusit Princess", [480, -590], 1000, pelagos, dusit),
   quarter(

@@ -18,6 +18,7 @@ import {
   zoneOf,
 } from "./layout";
 import { CANOPY, type Ground, hash, ringArea } from "./mesh";
+import { replaced } from "./towers/tile";
 
 /** One flat wall, or several short ones that together make a curve. */
 export interface Run {
@@ -544,7 +545,9 @@ export function* solids(
   const { b_n, b_rings, b_z, b_s, b_c, b_r, b_l, b_f, b_y } = arrays;
   const known = outlines(data);
   const { xy } = known;
+  const gone = replaced(data);
   for (let k = 0; k < b_rings.length; k++) {
+    if (gone.has(k)) continue;
     const [x, z] = [known.x[k], known.z[k]];
     if (wanted && !wanted(x, z)) continue;
     const first = known.point[k];

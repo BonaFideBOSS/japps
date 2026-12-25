@@ -70,9 +70,29 @@ export class Quay {
       });
     });
     this.length = s;
+    // The ways down to a low quay need lines of their own.
+    for (const [a, b] of bank.low ?? [])
+      for (const k of [a, a + 2, a + 4, a + 6, b - 6, b - 4, b - 2, b])
+        this.points.push(this.between(k));
+    this.points.sort((a, b) => a.s - b.s);
+  }
+
+  /** The edge sinks within six metres where the bank says so. */
+  private sunk(f: Frame): Frame {
+    let drop = 0;
+    for (const [a, b, deep] of this.bank.low ?? []) {
+      const t = Math.min(Math.max(Math.min(f.s - a, b - f.s) / 6, 0), 1);
+      drop = Math.max(drop, deep * t * t * (3 - 2 * t));
+    }
+    const [x, y, z] = f.rise;
+    return drop ? { ...f, rise: [x - drop, y, z] } : f;
   }
 
   at(s: number): Frame {
+    return this.sunk(this.between(s));
+  }
+
+  private between(s: number): Frame {
     const { points } = this;
     let [lo, hi] = [0, points.length - 1];
     while (hi - lo > 1) {
@@ -98,7 +118,7 @@ export class Quay {
     const inner = this.points.filter(
       ({ s }) => s > from + 0.25 && s < to - 0.25,
     );
-    return [this.at(from), ...inner, this.at(to)];
+    return [this.at(from), ...inner.map((f) => this.sunk(f)), this.at(to)];
   }
 }
 
@@ -217,8 +237,11 @@ const tube = ([d, y]: Point, r: number, sides: number): Point[] =>
     return [d + Math.cos(a) * r, y + Math.sin(a) * r];
   });
 
+/** Painted white before the hotel and round Pier 7. */
+const WHITE = steel("#e4e6e7", 0.3);
+
 /** The railing seen from afar: flat bars, flat posts, the fat handrail. */
-export function railFar(m: Model, frames: Frame[], o: Point) {
+export function railFar(m: Model, frames: Frame[], o: Point, white = false) {
   for (const [d, y] of BARS)
     loft(
       m,
@@ -228,9 +251,9 @@ export function railFar(m: Model, frames: Frame[], o: Point) {
         [d, y - 0.013],
         [d, y + 0.013],
       ],
-      BAR,
+      white ? WHITE : BAR,
     );
-  loft(m, frames, o, tube(HAND, 0.047, 5), GRIP);
+  loft(m, frames, o, tube(HAND, 0.047, 5), white ? WHITE : GRIP);
   loft(
     m,
     frames,
@@ -259,7 +282,7 @@ export const handrail = (m: Model, frames: Frame[], o: Point) =>
   );
 
 /** One post: a curved plate of steel; x runs inland from the edge. */
-export function post(m: Model, far: boolean) {
+export function post(m: Model, far: boolean, white = false) {
   const list = far ? [POST[0], POST[3], POST[5], POST[6]] : POST;
   const c: Vec[] = [];
   const half = 0.024;
@@ -282,7 +305,7 @@ export function post(m: Model, far: boolean) {
       c.push([a, y0, t], [a, y0, -t], [b, y1, -t], [b, y1, t]);
     }
   }
-  quads(m, c, FIN);
+  quads(m, c, white ? WHITE : FIN);
   if (far) return;
   m.box([0.36, 0, 0], [0.38, 0.018, 0.15], LINK);
   for (const d of [0.2, 0.52])
@@ -291,9 +314,10 @@ export function post(m: Model, far: boolean) {
 }
 
 /** Round bars for whoever stands at the railing. */
-export function railNear(m: Model, frames: Frame[], o: Point) {
-  for (const bar of BARS) loft(m, frames, o, tube(bar, 0.019, 4), BAR);
-  loft(m, frames, o, tube(HAND, 0.05, 10), GRIP);
+export function railNear(m: Model, frames: Frame[], o: Point, white = false) {
+  for (const bar of BARS)
+    loft(m, frames, o, tube(bar, 0.019, 4), white ? WHITE : BAR);
+  loft(m, frames, o, tube(HAND, 0.05, 10), white ? WHITE : GRIP);
 }
 
 const POLE = metal("#a9adaf");
@@ -322,9 +346,30 @@ function round(
 
 export { round };
 
-const NAVY = paint("#2b2f63", 0.12);
+const NAVY = paint("#2c1b60", 0.16);
 const LINES = paint("#e9e9f2", 0.35);
-/** Two small banners on a lamp that tell who may use which lane. */
+/** A flat round picture on a board, seen from both sides. */
+function dot(
+  m: Model,
+  x: number,
+  y: number,
+  r: number,
+  f: Finish,
+  out = 0.018,
+) {
+  const c: Vec[] = [];
+  for (const e of [-1, 1])
+    for (let i = 0; i < 4; i++) {
+      const at = (k: number): Vec => {
+        const a = ((k * e) / 8) * Math.PI * 2;
+        return [x + Math.cos(a) * r, y + Math.sin(a) * r, out * e];
+      };
+      c.push([x, y, out * e], at(i * 2), at(i * 2 + 1), at(i * 2 + 2));
+    }
+  quads(m, c, f);
+}
+
+/** Two violet boards on a lamp that tell who may use which lane. */
 export function banners(
   m: Model,
   x: number,
@@ -333,17 +378,76 @@ export function banners(
   turn: number,
 ) {
   m.at(x, y, z, turn, () => {
-    for (const [e, h] of [
-      [-1, 3],
-      [1, 3.35],
-    ]) {
-      m.box([e * 0.3, h, 0], [0.4, 0.82, 0.025], NAVY);
-      m.box([e * 0.27, h + 0.82, 0], [0.48, 0.025, 0.03], POLE);
-      for (let i = 0; i < 3; i++)
-        for (const t of [-0.016, 0.016])
-          m.box([e * 0.3, h + 0.52 - i * 0.2, t], [0.15, 0.15, 0.004], LINES);
+    for (const e of [-1, 1]) {
+      m.box([e * 0.39, 2.9, 0], [0.56, 1.3, 0.025], NAVY);
+      for (const h of [2.92, 4.17])
+        m.box([e * 0.36, h, 0], [0.64, 0.03, 0.035], POLE);
+      for (let i = 0; i < 4; i++)
+        dot(m, e * 0.39, 3.95 - i * 0.29, 0.115, LINES);
     }
   });
+}
+
+/** A violet cloth with a white flower on the water side of a lamp. */
+export function cloth(m: Model, [x, y, z]: Vec, turn: number) {
+  m.at(x, y, z, turn, () => {
+    m.box([-0.5, 2.7, 0], [0.8, 1.8, 0.02], paint("#3a2366", 0.2));
+    for (const h of [2.68, 4.5]) m.box([-0.46, h, 0], [0.92, 0.03, 0.04], POLE);
+    const c: Vec[] = [];
+    for (const e of [-1, 1])
+      for (let i = 0; i < 8; i++) {
+        const at = (r: number, k: number): Vec => {
+          const a = ((i + k) / 8) * Math.PI * 2 * e;
+          return [-0.5 + Math.cos(a) * r, 3.65 + Math.sin(a) * r, 0.016 * e];
+        };
+        c.push(at(0.05, 0), at(0.17, -0.2), at(0.27, 0), at(0.17, 0.2));
+      }
+    quads(m, c, LINES);
+  });
+}
+
+/** Red plate with two crossed-out pictures: no bicycles, no scooters. */
+export function ban(m: Model, [x, y, z]: Vec, turn: number) {
+  m.at(x, y, z, turn, () => {
+    m.box([0, 2.5, 0.09], [0.42, 0.86, 0.02], paint("#c62a2a", 0.25));
+    for (const h of [2.75, 3.12]) {
+      dot(m, 0, h, 0.15, paint("#f1efec", 0.3), 0.108);
+      m.box(
+        [0, h - 0.12, 0.112],
+        [0.03, 0.24, 0.006],
+        paint("#c62a2a"),
+        0,
+        0.8,
+      );
+    }
+  });
+}
+
+/** Slim square pole with a flat disc on top; its light shines up against it. */
+export function discLamp(m: Model, [x, y, z]: Vec) {
+  m.box([x, y, z], [0.13, 4.9, 0.13], POLE);
+  round(
+    m,
+    [x, y, z],
+    [
+      [0.08, 4.8],
+      [0.2, 4.98],
+    ],
+    GLASS,
+    8,
+  );
+  round(
+    m,
+    [x, y, z],
+    [
+      [0.2, 5.02],
+      [0.56, 5.1],
+      [0.56, 5.15],
+      [0.001, 5.19],
+    ],
+    paint("#d6d8d6", 0.75),
+    14,
+  );
 }
 
 /** Steel pole with a glass cone, wide side up, and a flat lid. */
@@ -381,8 +485,10 @@ export function lampPost(m: Model, [x, y, z]: Vec) {
   );
 }
 
-const SLATS = ribs("#b55a28", 0.042, "#3a2114");
-const MOULD = paint("#a9aeb1", 0.12);
+const SLATS = ribs("#c9662a", 0.042, "#3a2114");
+const MOULD = paint("#aeb8b8", 0.12);
+/** Half the thickness of the moulded ends. */
+const CAST = 0.06;
 /** The seat from its front edge to the top of the back; depth, then height. */
 const SEAT: Point[] = [
   [0.4, 0.4],
@@ -421,7 +527,7 @@ export function bench(m: Model, x: number, y: number, z: number, turn: number) {
     for (const e of [-0.92, 0.92]) {
       const c: Vec[] = [];
       const foot = [0.24, 0.2, 0.06, -0.02, -0.08, -0.14, -0.2];
-      for (const t of [-0.035, 0.035])
+      for (const t of [-CAST, CAST])
         for (let i = 1; i < SEAT.length; i++) {
           const [[d0, h0], [d1, h1]] = [SEAT[i - 1], SEAT[i]];
           const low = (k: number) => (k > 3 ? 0.44 - (k - 3) * 0.05 + 0.16 : 0);
@@ -437,17 +543,17 @@ export function bench(m: Model, x: number, y: number, z: number, turn: number) {
       for (let i = 1; i < SEAT.length; i++) {
         const [[d0, h0], [d1, h1]] = [SEAT[i - 1], SEAT[i]];
         rim.push(
-          [e - 0.035, h0 + 0.03, d0 + 0.02],
-          [e + 0.035, h0 + 0.03, d0 + 0.02],
-          [e + 0.035, h1 + 0.03, d1 + 0.02],
-          [e - 0.035, h1 + 0.03, d1 + 0.02],
+          [e - CAST, h0 + 0.03, d0 + 0.02],
+          [e + CAST, h0 + 0.03, d0 + 0.02],
+          [e + CAST, h1 + 0.03, d1 + 0.02],
+          [e - CAST, h1 + 0.03, d1 + 0.02],
         );
       }
       rim.push(
-        [e - 0.035, 0, 0.24],
-        [e + 0.035, 0, 0.24],
-        [e + 0.035, 0.43, 0.42],
-        [e - 0.035, 0.43, 0.42],
+        [e - CAST, 0, 0.24],
+        [e + CAST, 0, 0.24],
+        [e + CAST, 0.43, 0.42],
+        [e - CAST, 0.43, 0.42],
       );
       quads(m, rim, MOULD);
     }
@@ -479,4 +585,16 @@ export function bin(m: Model, at: Vec) {
     DARK,
     14,
   );
+}
+
+const RUST = ribs("#8a4630", 0.085, "#2a1511");
+const LID = paint("#7d3d2a", 0.1);
+/** Litter box of upright flat bars in rust red, open on both long sides. */
+export function litterBox(m: Model, [x, y, z]: Vec, turn: number) {
+  m.at(x, y, z, turn, () => {
+    m.box([0, 0.05, 0], [0.74, 0.62, 0.54], RUST);
+    for (const e of [-0.34, 0.34]) m.box([e, 0.67, 0], [0.06, 0.24, 0.54], LID);
+    m.box([0, 0.67, 0], [0.62, 0.24, 0.3], paint("#1a1514"));
+    m.box([0, 0.91, 0], [0.8, 0.07, 0.6], LID);
+  });
 }

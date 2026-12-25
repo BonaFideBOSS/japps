@@ -10,8 +10,15 @@
     {
       "id": "d627e810",
       "name": "Uniestate Sports Tower",
-      "height": 64.0,
-      "source": "height published: https://skyscrapercenter.com/company/6992, read 2026-12"
+      "height": 64,
+      "source": "height published: read 2026-12 | Propsearch: 15 storeys, completed April 2017, Barajeel; CTBUH 63.9 m; photograph",
+      "floors": 17,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "glass": "green",
+      "crown": "stepped",
+      "wall": "#dfe3e8",
+      "trim": "#a7b3bb"
     },
     {
       "id": "2ba3f1dd",
@@ -252,7 +259,8 @@
       "style": "deck",
       "wall": "#b9b2a4",
       "height": 3,
-      "source": "only the foundation exists; no shadow"
+      "source": "anchor blocks of the Dubai Creek Tower, covered or removed during 2026; only the round foundation is left",
+      "remove": true
     },
     {
       "id": "dbdc1b3f",
@@ -260,7 +268,8 @@
       "style": "deck",
       "wall": "#b9b2a4",
       "height": 3,
-      "source": "only the foundation exists; no shadow"
+      "source": "anchor blocks of the Dubai Creek Tower, covered or removed during 2026; only the round foundation is left",
+      "remove": true
     },
     {
       "id": "ac1a30da",

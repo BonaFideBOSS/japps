@@ -1,373 +1,35 @@
-// Towers on the western bank of the northern basin, from Iris Blue down to
-// Marina Shores by the bridge.
+// Towers on the western bank of the northern basin, from Marina Tower down to
+// Dusit Princess by the bridge.
 import {
   facade,
   grow,
   lamp,
   leaf,
   louvres,
+  type Model,
   metal,
   paint,
   panels,
   type Vec,
-  weave,
 } from "./coat";
-import { boxy, Faces, panel, wall } from "./jlt-kit";
+import { Faces, panel } from "./jlt-kit";
 import type { Point } from "./kit";
 import {
   block,
   body,
   decked,
-  each,
   fit,
   floors,
   from,
   hoop,
   looks,
-  mast,
-  middle,
   on,
   plot,
+  type Side,
   type Strip,
   shop,
-  sized,
-  swell,
   type Tower,
 } from "./marina-north-kit";
-
-const IRIS: Point[] = [
-  [533.9, -850],
-  [511.5, -827.7],
-  [524.6, -814.6],
-  [547.1, -836.9],
-];
-const IRIS_BASE: Point[] = [
-  [489.7, -808.7],
-  [532.8, -770.2],
-  [542.5, -773.7],
-  [558.5, -833.2],
-  [532.7, -856.3],
-];
-
-/** Iris Blue, 148 m: rows of balconies in a frame of tan stone. */
-export const irisBlue: Tower = (m, signs) => {
-  const F = 3.55;
-  const foot = 16;
-  const top = 139;
-  const tan = paint("#c0b19c", 0.16);
-  const { glass, deep } = looks(F);
-  const navy = glass("#1f3a58", "#5d6670", 1.6, 0.08);
-  const open = deep("#beb09a", "#1d2b38", 0.24, 4.6, 0.05);
-  const rows = facade("#c0b19c", "#27435c", {
-    pane: 4.4,
-    storey: F,
-    band: 0.36,
-    pier: 0.12,
-    depth: 0.5,
-  });
-  const broad: Strip[] = [
-    { w: 0.05, f: tan, z: 0.6 },
-    { w: 0.05, f: navy, z: -0.3 },
-    { w: 0.4, f: open },
-    { w: 0.04, f: tan, z: 0.4 },
-    { w: 0.36, f: open },
-    { w: 0.05, f: navy, z: -0.3 },
-    { w: 0.05, f: tan, z: 0.6 },
-  ];
-  const narrow: Strip[] = [
-    { w: 0.14, f: tan, z: 0.4 },
-    { w: 0.22, f: navy, z: -0.4 },
-    { w: 0.12, f: tan, z: 0.4 },
-    { w: 0.22, f: rows, z: -0.2 },
-    { w: 0.08, f: navy, z: -0.8 },
-    { w: 0.22, f: tan, z: 0.4 },
-  ];
-  body(m, IRIS, foot, top, [broad, narrow], tan, tan, 315);
-  for (const s of [from(IRIS, 315)[0], from(IRIS, 135)[0]])
-    decked(
-      m,
-      s,
-      broad,
-      [2, 4],
-      floors(foot, F, 34, 1),
-      1.2,
-      paint("#cbbda4"),
-      metal("#7f97a3", 0.05),
-    );
-  // A blue storey and a pale box with one raised edge close the top.
-  m.solid(grow(IRIS, -0.4), top, top + 3.6, navy, tan);
-  const [s] = from(IRIS, 135);
-  on(m, s, () => {
-    const f = new Faces();
-    const h = s.w / 2;
-    const d = 18.6;
-    const side = (x: number): Vec[] => [
-      [x, top + 3.6, 0.6],
-      [x, top + 6, 0.6],
-      [x, top + 8.6, -d],
-      [x, top + 3.6, -d],
-    ];
-    for (const x of [-h - 0.3, h + 0.3]) {
-      const [a, b, c, e] = side(x);
-      f.quad(a, b, c, e);
-    }
-    f.quad(
-      [-h - 0.3, top + 3.6, 0.6],
-      [h + 0.3, top + 3.6, 0.6],
-      [h + 0.3, top + 6, 0.6],
-      [-h - 0.3, top + 6, 0.6],
-    );
-    f.quad(
-      [-h - 0.3, top + 3.6, -d],
-      [h + 0.3, top + 3.6, -d],
-      [h + 0.3, top + 8.6, -d],
-      [-h - 0.3, top + 8.6, -d],
-    );
-    f.quad(
-      [-h - 0.3, top + 6, 0.6],
-      [h + 0.3, top + 6, 0.6],
-      [h + 0.3, top + 8.6, -d],
-      [-h - 0.3, top + 8.6, -d],
-    );
-    f.into(m, paint("#cfc0a4", 0.2));
-  });
-  // Parking decks over the shops of the walk; a pergola and palms on the roof.
-  const stone = paint("#c9c3b6", 0.2);
-  for (const [k, w] of from(IRIS_BASE, 222).entries())
-    on(m, w, () => {
-      const h = w.w / 2;
-      const f = new Faces();
-      panel(m, -h, h, 5.6, foot, 0, stone);
-      panel(m, -h, h, 0, 5.6, -1.4, shop("#3f4448", "#4f707c"));
-      for (const y of [7.2, 10.2, 13.2])
-        panel(
-          m,
-          -h + 1.2,
-          h - 1.2,
-          y,
-          y + 1.7,
-          0.05,
-          fit(
-            facade("#c9c3b6", "#2b2e30", {
-              pane: 5.6,
-              storey: 1.7,
-              band: 0,
-              pier: 0.16,
-              depth: 1.2,
-            }),
-            w.w,
-          ),
-        );
-      const n = Math.max(1, Math.round(w.w / 8));
-      for (let i = 0; i <= n; i++)
-        block(
-          f,
-          [-h + (i * w.w) / n - 0.4, -h + (i * w.w) / n + 0.4],
-          [0, 5.6],
-          [-1.4, 0.05],
-        );
-      block(f, [-h, h], [5, 5.9], [-1.4, 1.2]);
-      f.into(m, stone);
-      m.fine = true;
-      block(f, [-h, h], [foot + 0.95, foot + 1.05], [-0.4, -0.3]);
-      f.into(m, metal("#a9b3b5"));
-      m.fine = false;
-      if (k === 0) signs.push(["IRIS BLUE", 9, "#2b4a78", w, 10, 15.2, 0.3]);
-      if (k === 2) signs.push(["IRIS BLUE", 11, "#2b4a78", w, 0, 15.2, 0.3]);
-    });
-  m.plate({ y: foot, p: IRIS_BASE }, paint("#b5ab98"));
-};
-
-const TERRACE: Point[] = [
-  [510.2, -750.4],
-  [517.9, -710.1],
-  [525, -711.1],
-  [531.3, -714.4],
-  [535.9, -719.2],
-  [538.8, -725.3],
-  [539.6, -732],
-  [538.2, -738.6],
-  [534.8, -744.4],
-  [529.7, -748.8],
-  [523.5, -751.5],
-  [516.8, -752],
-];
-const TERRACE_BASE: Point[] = [
-  [463, -750],
-  [463, -711],
-  [487, -706],
-  [542, -706],
-  [547, -722],
-  [546, -752],
-  [512, -757],
-];
-
-/** Marina Terrace, 183 m: a half-round of blue glass against a white wall, cut on a slant. */
-export const marinaTerrace: Tower = (m, signs) => {
-  const F = 3.75;
-  const foot = 13;
-  const top = 157;
-  const white = paint("#e2e4e3", 0.18);
-  const { glass, deep, punch } = looks(F);
-  const sea = glass("#2a6590", "#7fa0b4", 1.6, 0.09);
-  const open = deep("#a9bcc6", "#1d3c55", 0.24, 5, 0.03);
-  const window = facade("#e2e4e3", "#2f5a7a", {
-    pane: 2.7,
-    storey: F,
-    band: 0.56,
-    pier: 0.42,
-    depth: 0.2,
-  });
-  const small = punch("#e2e4e3", "#3b5f78", 3.4, 0.7, 0.6);
-  const all = from(TERRACE, 259);
-  // The flat wall: two white slabs, a blue groove, balconies near the top.
-  on(m, all[0], () => {
-    const w = all[0].w;
-    front(m, w, foot, top, [
-      { w: 0.13, f: small },
-      { w: 0.28, f: window, z: 0.5 },
-      { w: 0.14, f: sea, z: -0.4 },
-      { w: 0.28, f: window, z: 0.5 },
-      { w: 0.13, f: small },
-    ]);
-    const slab = new Faces();
-    for (const x of [-w * 0.21, w * 0.21])
-      for (const y of floors(128, F, 7, 0))
-        slab.slab(
-          [
-            [x - 4.6, 0.5],
-            ...swell(x - 4.6, x + 4.6, 1.3, 1.6, 6),
-            [x + 4.6, 0.5],
-          ],
-          y - 0.2,
-          y + 0.9,
-          true,
-        );
-    slab.into(m, white);
-  });
-  function front(
-    model: typeof m,
-    w: number,
-    y0: number,
-    y1: number,
-    strips: Strip[],
-  ) {
-    let x = -w / 2;
-    const f = new Faces();
-    const total = strips.reduce((a, b) => a + b.w, 0);
-    for (const { w: share, f: look, z = 0 } of strips) {
-      const e = x + (share / total) * w;
-      panel(model, x, e, y0, y1, z, fit(look, e - x));
-      if (z > 0)
-        for (const v of [x, e])
-          f.quad([v, y0, 0], [v, y0, z], [v, y1, z], [v, y1, 0]);
-      x = e;
-    }
-    f.into(model, white);
-  }
-  // The round side: glass by the walls, balconies between.
-  const round = [...TERRACE.slice(1), TERRACE[0]];
-  wall(m, round.slice(0, 4), foot, top, sea);
-  wall(m, round.slice(3, 9), foot, top, open);
-  wall(m, round.slice(8), foot, top, sea);
-  m.fine = true;
-  const slab = new Faces();
-  const rail = new Faces();
-  const c: Point = [517, -731];
-  const bow = round.slice(3, 9).map(([x, z]): Point => {
-    const l = Math.hypot(x - c[0], z - c[1]);
-    return [x + ((x - c[0]) / l) * 1.1, z + ((z - c[1]) / l) * 1.1];
-  });
-  for (const y of floors(foot, F, 38, 1)) {
-    slab.slab([round[3], ...bow, round[8]], y - 0.25, y, true);
-    rail.band(bow, y + 0.05, y + 1);
-  }
-  slab.into(m, paint("#c3cfd4"));
-  rail.into(m, metal("#6f97ae", 0.05));
-  m.fine = false;
-  m.plate({ y: top, p: TERRACE }, white);
-  // The slanted top rises towards the south behind the same glass.
-  const lift = (z: number) => {
-    const t = Math.min(1, Math.max(0, (z + 752) / 42));
-    return top + 7 + 19 * t ** 1.5;
-  };
-  const loop = [...round, round[0]];
-  m.sheet(
-    loop.length - 1,
-    1,
-    (u, v) => {
-      const [x, z] = loop[Math.round(u * (loop.length - 1))];
-      return [x, top + v * (lift(z) - top), z];
-    },
-    sea,
-    [110, 22],
-  );
-  const lid = new Faces();
-  const at = (i: number): Vec => [round[i][0], lift(round[i][1]), round[i][1]];
-  for (let i = 1; i + 1 < round.length; i++)
-    lid.quad(at(0), at(i), at(i + 1), at(i + 1));
-  lid.into(m, louvres("#c5d0d4", 3, 0.7));
-  m.bar([at(0), at(4), at(7), at(10)], 0.45, paint("#dfe5e7", 0.5), 5);
-  // A line of blue light climbs the northern edge at night.
-  m.box([510.6, foot, -751], [0.5, top - foot, 0.5], lamp("#2f55ff", 0.8));
-  signs.push(["DAMAC", 17, "#f2f5f6", all[0], 0, 165, 0.5]);
-  signs.push(["MARINA TERRACE", 9, "#6b7780", all[0], -9.5, 124, 0.9]);
-  signs.push(["MARINA TERRACE", 9, "#6b7780", all[0], 9.5, 124, 0.9]);
-  // Parking house with long openings and a garden; glass halls on the water side.
-  const stone = paint("#c8bfae", 0.18);
-  m.solid(TERRACE_BASE, 0, foot, stone, paint("#a9a293"));
-  for (const s of from(TERRACE_BASE, 270))
-    on(m, s, () => {
-      const h = s.w / 2;
-      const f = new Faces();
-      const water = s.heading > 20 && s.heading < 200;
-      if (water) {
-        panel(
-          m,
-          -h,
-          h,
-          0.1,
-          foot - 1.6,
-          0.12,
-          facade("#8fa3a8", "#2f6f74", {
-            pane: 2,
-            storey: 5.4,
-            band: 0.09,
-            pier: 0.05,
-            depth: 0.1,
-          }),
-        );
-        block(f, [-h, h], [5.2, 5.8], [0, 2.4]);
-        f.into(m, paint("#d5dadb", 0.3));
-        return;
-      }
-      if (s.w < 12) return;
-      for (const [y, x0, x1] of [
-        [8.4, -0.62, 0.05],
-        [8.4, 0.16, 0.8],
-        [5, -0.62, 0.05],
-        [5, 0.16, 0.8],
-      ])
-        panel(m, x0 * h, x1 * h, y, y + 1.7, 0.05, paint("#23211e"));
-      panel(m, h * 0.2, h * 0.75, 0.2, 3.4, 0.05, paint("#1d1c1a"));
-      panel(m, -h * 0.5, -h * 0.1, 0.2, 3.2, 0.05, shop());
-      m.box([0, foot, -1.4], [s.w * 0.9, 1.1, 1.2], leaf("#3f6b2c"));
-      m.fine = true;
-      panel(
-        m,
-        -h,
-        h,
-        foot + 0.2,
-        foot + 2.6,
-        -0.4,
-        weave("#5fa58c", "#7f9f92", 0.3),
-      );
-      m.fine = false;
-      if (s.heading > 255)
-        signs.push(["MARINA TERRACE", 12, "#6f6a60", s, 2, 11.6, 0.35]);
-      f.into(m, stone);
-    });
-};
 
 const MT: Point[] = [
   [527.6, -681.6],
@@ -386,140 +48,232 @@ const MT_BASE: Point[] = [
   [549, -704],
 ];
 
-/** Marina Tower, 145 m: tan uprights over black glass, an open cage on top. */
-export const marinaTower: Tower = (m) => {
+/** An upright bar of a frame, x from its middle. */
+const bar = (f: Faces, x: number, w: number, y: Point, z: Point) =>
+  block(f, [x - w / 2, x + w / 2], y, z);
+
+/** Marina Tower, 145 m: tan uprights over dark glass, a lower wing, a cage on top. */
+export const marinaTower: Tower = (m, signs) => {
   const F = 3.5;
   const foot = 18;
-  const tan = paint("#c4b294", 0.18);
+  const [wing, top, box] = [74, 111, 126];
+  const tan = paint("#b99c80", 0.18);
   const { deep, glass } = looks(F);
-  const strip = glass("#25333f", "#6d6353", 1.4, 0.12);
-  const open = deep("#c4b294", "#22252a", 0.3, 3.2, 0.12);
-  const ribs = (n: number): Strip[] =>
-    Array.from(
+  const strip = glass("#3a4b58", "#6f6a66", 1.2, 0.12);
+  const blue = glass("#4f7488", "#8fa3ad", 1.5, 0.1);
+  const open = deep("#cbb8a2", "#2b3033", 0.34, 4.6, 0.04);
+  /** Uprights with glass between them, balconies at one end. */
+  const ribs = (n: number, last = true): Strip[] => [
+    ...Array.from(
       { length: n * 2 + 1 },
       (_, i): Strip =>
-        i % 2
-          ? { w: 1.5, f: i % 4 === 1 ? open : strip, z: -0.6 }
-          : { w: 1, f: tan, z: 0.2 },
-    );
-  const [s] = from(MT, 107);
-  const [w, d] = [s.w, from(MT, 197)[0].w];
-  const stages: [Point[], number, number][] = [
-    [plot(s, [-w / 2, w / 2], [-d, 0]), foot, 102],
-    [plot(s, [-w * 0.42, w * 0.5], [-d * 0.92, -d * 0.06]), 102, 122],
-    [plot(s, [-w * 0.36, w * 0.4], [-d * 0.84, -d * 0.16]), 122, 132],
+        i % 2 ? { w: 1.3, f: strip, z: -0.35 } : { w: 1.45, f: tan, z: 0.25 },
+    ),
+    ...(last
+      ? [
+          { w: 4.8, f: open, z: -0.4 },
+          { w: 0.8, f: tan, z: 0.25 },
+        ]
+      : []),
   ];
-  for (const [plan, y0, y1] of stages) {
-    body(m, plan, y0, y1, [ribs(4), ribs(6)], tan, tan, 107);
-    for (const [k, q] of from(plan, 107).entries())
-      decked(
-        m,
-        q,
-        ribs(k % 2 ? 6 : 4),
-        k % 2 ? [1, 5, 9] : [1, 5],
-        floors(y0, F, Math.round((y1 - y0) / F), 1),
-        1.1,
-        paint("#cbb999"),
-        metal("#8f9da0", 0.05),
-      );
+  const turned = (list: Strip[]) => [...list].reverse();
+  const [s] = from(MT, 107);
+  const deep_ = from(MT, 197)[0].w;
+  const h = s.w / 2;
+  const shaft = plot(s, [-h + 4.6, h], [-deep_, -7]);
+  const slab = paint("#d6c8b6", 0.12);
+  const rail = metal("#a9b7b8", 0.05);
+  body(
+    m,
+    shaft,
+    foot,
+    top,
+    [ribs(4), turned(ribs(9)), ribs(4), ribs(9)],
+    tan,
+    tan,
+    107,
+  );
+  for (const [k, q] of from(shaft, 107).entries()) {
+    const list = [ribs(4), turned(ribs(9)), ribs(4), ribs(9)][k];
+    const i = k === 1 ? 1 : list.length - 2;
+    decked(m, q, list, [i], floors(foot, F, 26, 1), 1.3, slab, rail);
   }
-  // The cage: posts and rails of white steel, lit from inside.
-  const cage = plot(s, [-w * 0.3, w * 0.34], [-d * 0.78, -d * 0.22]);
-  const white = paint("#e4e2da", 0.9);
-  m.solid(sized(cage, 0.72), 132, 138, strip, tan);
-  for (const q of from(cage, 107))
+  // The lower wing towards the water: blue glass left and right of balconies.
+  const front: Strip[] = [
+    { w: 1.2, f: tan, z: 0.3 },
+    { w: 4, f: blue },
+    { w: 1.3, f: tan, z: 0.3 },
+    { w: 1.6, f: blue },
+    { w: 4.4, f: open, z: -0.3 },
+    { w: 1.4, f: tan, z: 0.3 },
+    { w: 1.6, f: blue },
+    { w: 1.3, f: tan, z: 0.3 },
+    { w: 4, f: blue },
+  ];
+  const flank: Strip[] = [
+    { w: 3.6, f: blue },
+    { w: 1.2, f: tan, z: 0.3 },
+    { w: 3.4, f: open, z: -0.3 },
+    { w: 0.8, f: tan, z: 0.3 },
+  ];
+  const low = plot(s, [-h, h - 1.6], [-9, 0]);
+  const walls = [front, turned(flank), front, flank];
+  body(m, low, foot, wing, walls, tan, paint("#a99a88"), 107);
+  const [f0, , , f3] = from(low, 107);
+  decked(m, f0, front, [4], floors(foot, F, 16, 1), 1.4, slab, rail);
+  decked(m, f3, flank, [2], floors(foot, F, 16, 1), 1.2, slab, rail);
+  m.fine = true;
+  for (const x of [-7, -2, 3.4])
+    on(m, s, () => m.box([x, wing, -3], [2.2, 1.7, 2], leaf("#557a3a"), 0.4));
+  m.fine = false;
+  // Above: a smaller box of silver glass behind fins, then an open cage.
+  const silver = facade("#a9aba9", "#7f949e", {
+    pane: 1.5,
+    storey: F,
+    band: 0.14,
+    pier: 0.2,
+    depth: 0.2,
+  });
+  const upper = plot(s, [-h + 7.2, h - 1.6], [-26, -9.4]);
+  m.solid(upper, top, box, silver, paint("#9a968e"));
+  const steel = paint("#b7b1a8", 0.5);
+  for (const [k, q] of from(upper, 107).entries())
     on(m, q, () => {
       const f = new Faces();
-      const n = Math.round(q.w / 3);
+      const n = Math.round(q.w / 2.9);
       for (let i = 0; i <= n; i++) {
         const x = -q.w / 2 + (i * q.w) / n;
-        block(f, [x - 0.22, x + 0.22], [131, 145 - (i % 2)], [-0.45, 0]);
+        // The posts towards the water stand free above everything.
+        const proud = k === 0 && i < n - 1;
+        const y1 = proud ? 146 - (i % 2) * 1.6 : box + 1.2;
+        bar(f, x, 0.62, [top - 1, y1], [-0.4, proud ? 1.2 : 0.35]);
       }
-      for (const y of [134.5, 137.4, 140.3, 143])
-        block(f, [-q.w / 2, q.w / 2], [y, y + 0.45], [-0.4, 0.05]);
-      f.into(m, white);
+      const e = q.w / 2 - 0.9;
+      for (const x of [-e, e]) bar(f, x, 0.6, [box, 141.4], [-1.5, -0.9]);
+      for (let i = 1; i < 4; i++)
+        bar(f, -e + (i * e) / 2, 0.36, [box, 141], [-1.4, -1]);
+      for (const y of [129.2, 132.4, 135.6, 138.6])
+        block(f, [-e, e], [y, y + 0.34], [-1.5, -0.95]);
+      block(f, [-e - 0.4, e + 0.4], [141, 141.8], [-1.8, -0.8]);
+      f.into(m, steel);
     });
-  // Podium: pale stone, parking behind slots, flats with terraces to the walk.
-  const stone = paint("#c9beab", 0.2);
-  m.solid(MT_BASE, 0, foot, stone, paint("#aba291"));
+  on(m, from(upper, 107)[0], () => {
+    const f = new Faces();
+    const e = from(upper, 107)[0].w / 2 - 1;
+    // Slats of the open roof, and the machines below them.
+    for (let i = 0; i < 9; i++)
+      block(f, [-e, e], [141.1, 141.5], [-2.6 - i * 1.6, -2.3 - i * 1.6]);
+    f.into(m, steel);
+    m.box([0, box, -8.4], [e * 1.3, 6.4, 9], louvres("#8e8a84", 3, 0.5));
+  });
+  podium(m, signs);
+};
+
+/** Podium of Marina Tower: flats behind terraces between pairs of stone uprights. */
+function podium(m: Model, signs: Parameters<Tower>[1]) {
+  const foot = 18;
+  const stone = paint("#c3bdb1", 0.2);
+  const pale = paint("#d9dcdc", 0.2);
+  m.solid(MT_BASE, 0, foot - 0.4, stone, paint("#aba498"));
   for (const q of from(MT_BASE, 107))
     on(m, q, () => {
       const h = q.w / 2;
       const f = new Faces();
-      const water = q.heading > 20 && q.heading < 150;
-      panel(m, -h + 0.6, h - 0.6, 0.1, 4.6, 0.05, shop("#23272a", "#4c5d63"));
-      if (water) {
-        const n = Math.max(1, Math.round(q.w / 7));
+      if (q.heading > 20 && q.heading < 150) {
+        const n = Math.max(1, Math.round(q.w / 8.6));
+        const step = q.w / n;
+        for (let i = 0; i <= n; i++) {
+          const x = -h + i * step;
+          for (const e of [-0.62, 0.62])
+            if (Math.abs(x + e) < h)
+              bar(f, x + e, 0.95, [0, foot + 0.4], [0, 1]);
+        }
+        f.into(m, stone);
         for (let i = 0; i < n; i++) {
-          const [x0, x1] = [-h + (i * q.w) / n, -h + ((i + 1) * q.w) / n];
-          for (const y of [6.6, 10.2, 13.8]) {
-            panel(
-              m,
-              x0 + 0.8,
-              x1 - 0.8,
-              y,
-              y + 2.7,
-              0.05,
-              facade("#c9beab", "#2c6474", {
-                pane: 1.8,
-                storey: 2.7,
-                band: 0.02,
-                pier: 0.05,
-                depth: 0.12,
-              }),
-            );
-            f.slab(
-              boxy(x0 + 0.6, x1 - (i % 2 ? 2.4 : 0.6), 1.9),
-              y - 0.35,
-              y,
-              true,
-            );
-            m.fine = true;
-            f.into(m, stone);
-            new Faces()
-              .band(boxy(x0 + 0.6, x1 - (i % 2 ? 2.4 : 0.6), 1.85), y, y + 1)
-              .into(m, metal("#88a3a8", 0.05));
-            m.fine = false;
+          const [a, b] = [-h + i * step + 1.1, -h + (i + 1) * step - 1.1];
+          panel(m, a, b, 0.1, 4.2, 0.06, shop("#1d1f20", "#4c5d63"));
+          for (const y of [5.6, 9.2, 12.8]) {
+            panel(m, a, b, y, y + 2.6, 0.06, rooms);
+            block(f, [a, b], [y - 0.75, y + 0.55], [0, 1.6 - (i % 2) * 0.5]);
           }
-          // Steel awnings and brass lamps over the terraces.
-          panel(m, x0 + 1, x1 - 1, 4.8, 5.8, 0.4, paint("#1d1c1b", 0.2));
+          block(f, [a, b], [15.9, foot + 0.1], [0, 0.9]);
+          f.into(m, pale);
+          panel(m, a, b, 4.2, 4.9, 0.1, paint("#17181a", 0.1));
+          // Awnings of steel laths that rise outwards.
           m.sheet(
             1,
             1,
-            (u, v): Vec => [
-              x0 + 0.7 + (x1 - x0 - 1.4) * u,
-              4.3 + 0.7 * v,
-              3.2 - 3.2 * v,
-            ],
-            louvres("#a9b1b3", 2, 0.3),
+            (u, v): Vec => [a + (b - a) * u, 3.5 + 0.55 * v, 0.1 + 2.3 * v],
+            louvres("#b9bfc1", 2, 0.24),
           );
-          m.box([x0, 2.2, 0.2], [0.4, 0.9, 0.35], lamp("#d9a35c", 0.8));
-        }
-      } else {
-        for (const y of [6.6, 10.4, 14.2])
+          // Half round lamps of copper on the uprights.
+          for (const x of [a - 0.55, b + 0.55]) {
+            m.box([x, 2.3, 1.08], [0.36, 0.62, 0.2], paint("#a4623a"));
+            m.box([x, 2.24, 1.1], [0.26, 0.05, 0.16], lamp("#ffcf8f", 1));
+          }
+          m.fine = true;
           panel(
             m,
-            -h * 0.84,
-            h * 0.84,
-            y,
-            y + 1.6,
-            0.05,
-            fit(
-              facade("#c9beab", "#26282a", {
-                pane: 5,
-                storey: 1.6,
-                band: 0,
-                pier: 0.2,
-                depth: 1,
-              }),
-              q.w,
-            ),
+            a,
+            b,
+            6.2,
+            6.7,
+            1.62 - (i % 2) * 0.5,
+            metal("#c9cfd0", 0.04),
           );
+          m.fine = false;
+        }
+        if (q.heading < 80 || q.w < 15) return;
+        // Black boards of the two restaurants beside the glass house.
+        const x = h - step;
+        for (const [u, text, wide] of [
+          [x - step + 1.4, "wagyu", 1.9],
+          [x + 1.4, "SHAFRAN", 1.9],
+        ] as const) {
+          m.box([u, 5, 1.1], [2.4, 2.4, 0.12], paint("#141414", 0.1));
+          signs.push([text, wide, "#f3f0ea", q, u, 5.7, 1.2]);
+        }
+        signs.push([
+          "Restaurant SHAFRAN Alma-Ata",
+          5,
+          "#f3f0ea",
+          q,
+          x + step / 2,
+          4.55,
+          0.2,
+        ]);
+        signs.push([
+          "wagyu sushi restaurant",
+          4.6,
+          "#f3f0ea",
+          q,
+          x - step / 2,
+          4.55,
+          0.2,
+        ]);
+      } else {
+        for (const y of [6.6, 10.4, 14.2])
+          panel(m, -h * 0.84, h * 0.84, y, y + 1.6, 0.05, fit(slits, q.w));
+        panel(m, -h * 0.6, -h * 0.1, 0.1, 3.6, 0.05, shop());
+        block(f, [-h, h], [foot - 1.1, foot], [0, 0.4]);
+        f.into(m, stone);
       }
-      block(f, [-h, h], [foot - 0.7, foot + 0.3], [0, 0.4]);
-      f.into(m, stone);
     });
-};
+}
+const rooms = facade("#8f989b", "#2f3d42", {
+  pane: 2,
+  storey: 2.6,
+  band: 0.03,
+  pier: 0.06,
+  depth: 0.4,
+});
+const slits = facade("#c3bdb1", "#26282a", {
+  pane: 5,
+  storey: 1.6,
+  band: 0,
+  pier: 0.2,
+  depth: 1,
+});
 
 const NINE: Point[] = [
   [528.7, -625.7],
@@ -528,93 +282,124 @@ const NINE: Point[] = [
   [547.1, -608.9],
 ];
 
-/** No.9, 123 m: black glass pinstriped with silver, balconies at the corners. */
+/** No.9: black glass between grey uprights, balconies at the corners, a steel cage. */
 export const numberNine: Tower = (m, signs) => {
-  const F = 3.3;
+  const F = 3.5;
   const foot = 12;
-  const top = 120;
-  const silver = metal("#c9cccd", 0.25);
+  /** Where the corners end, and the bays between them. */
+  const [low, high] = [139, 148];
+  const grey = paint("#8f867e", 0.16);
   const { glass, deep } = looks(F);
-  const black = glass("#1d2933", "#30363b", 1.5, 0.05);
-  const open = deep("#a9a598", "#1a1d20", 0.26, 4, 0.03);
-  const face: Strip[] = [
-    { w: 0.19, f: open, z: -0.6 },
-    { w: 0.17, f: black },
-    { w: 0.28, f: black, z: 0.9 },
-    { w: 0.17, f: black },
-    { w: 0.19, f: open, z: -0.6 },
-  ];
-  body(m, NINE, foot, top, [face], black, silver, 313);
-  for (const s of from(NINE, 313)) {
-    decked(
-      m,
-      s,
-      face,
-      [0, 4],
-      floors(foot, F, 33, 1),
-      1.2,
-      paint("#c2beb0"),
-      metal("#6f7d83", 0.05),
-    );
+  const black = glass("#1b2634", "#2b3138", 1.5, 0.05);
+  const open = deep("#a39b93", "#191c20", 0.36, 4.6, 0.03);
+  const brown = deep("#6f655e", "#1b1f24", 0.3, 4, 0.05);
+  const corner = 4.7;
+  const slab = paint("#b8b1a9", 0.12);
+  const rail = metal("#7d8789", 0.05);
+  const list = from(NINE, 133);
+  for (const [k, s] of list.entries()) {
+    const face: Strip[] = [
+      { w: corner, f: open, z: -0.5 },
+      { w: 0.8, f: grey, z: 0.4 },
+      { w: 3.1, f: black },
+      { w: 0.7, f: grey, z: 0.4 },
+      { w: s.w - corner * 2 - 10, f: k % 2 ? brown : black },
+      { w: 0.7, f: grey, z: 0.4 },
+      { w: 3.9, f: black },
+      { w: 0.8, f: grey, z: 0.4 },
+      { w: corner, f: open, z: -0.5 },
+    ];
     on(m, s, () => {
+      const h = s.w / 2;
       const f = new Faces();
-      for (const [x, z, y] of [
-        [-0.31, 0.5, 122],
-        [-0.22, 0.5, 121],
-        [-0.14, 1.4, 123],
-        [-0.05, 1.4, 124],
-        [0.05, 1.4, 124],
-        [0.14, 1.4, 123],
-        [0.22, 0.5, 121],
-        [0.31, 0.5, 122],
-      ])
-        block(f, [x * s.w - 0.22, x * s.w + 0.22], [foot, y], [0, z]);
-      f.into(m, silver);
-      panel(m, -s.w * 0.31, s.w * 0.31, top, top + 2.4, 0.3, black);
+      let x = -h;
+      for (const { w, f: look, z = 0 } of face) {
+        const e = x + w;
+        const side_ = x < -h + 0.1 || e > h - 0.1;
+        const y1 = side_ ? low : high;
+        if (look === grey)
+          bar(f, x + w / 2, w, [foot, high + 2.4], [-0.6, 0.6]);
+        else panel(m, x, e, foot, y1, z, fit(look, w));
+        x = e;
+      }
+      // A second, thinner upright beside each of them.
+      for (const u of [-h + corner + 1.7, h - corner - 1.7])
+        bar(f, u, 0.45, [foot, high + 1], [-0.4, 0.5]);
+      f.into(m, grey);
     });
+    decked(m, s, face, [0, 8], floors(foot, F, 37, 1), 1.2, slab, rail);
   }
-  m.box(
-    [middle(NINE)[0], top, middle(NINE)[1]],
-    [9, 3.4, 9],
-    paint("#53585b"),
-    from(NINE, 313)[0].turn,
+  // Roofs: the four corners lower, the cross between them higher.
+  m.plate({ y: low, p: NINE }, paint("#77736e"));
+  const [a, b] = [list[0], list[1]];
+  for (const [s, d] of [
+    [a, b.w],
+    [b, a.w],
+  ] as [Side, number][]) {
+    const h = s.w / 2 - corner;
+    const ring = plot(s, [-h, h], [-d + 0.3, -0.3]);
+    m.solid(ring, low - 0.2, high, black, paint("#77736e"));
+  }
+  // The cage: a frame of flat steel with a net of thin bars, open on top.
+  const steel = paint("#a8a5a0", 0.45);
+  const cage = (x: Point, z: Point, y1: number, n: number) => {
+    const ring = plot(a, x, z);
+    for (const q of from(ring, 133))
+      on(m, q, () => {
+        const f = new Faces();
+        const h = q.w / 2;
+        hoop(f, [-h, h], [high, y1], [-0.8, 0], 0.95);
+        f.into(m, steel);
+        for (let i = 1; i < n; i++)
+          bar(f, -h + (i * q.w) / n, 0.2, [high, y1 - 0.9], [-0.6, -0.4]);
+        for (let y = high + 2.2; y < y1 - 1.4; y += 2.2)
+          block(f, [-h, h], [y, y + 0.2], [-0.6, -0.4]);
+        f.into(m, steel);
+      });
+  };
+  cage([-3.5, 5.5], [-17.5, -8], 164, 4);
+  cage([-8, -3.5], [-15, -7], 156, 2);
+  m.solid(
+    plot(a, [-7, 5], [-16, -8.6]),
+    high,
+    high + 5,
+    louvres("#6c6a68", 3, 0.5),
+    grey,
   );
-  // Two low wings of stone and glass by the water, terraces on top.
-  const [s] = from(NINE, 133);
+  lowWings(m, signs, a);
+};
+
+/** Two low wings of stone and glass by the water with terraces on top. */
+function lowWings(m: Model, signs: Parameters<Tower>[1], s: Side) {
   const stone = paint("#cfc6b4", 0.2);
+  const dark = paint("#1b1c1e", 0.12);
   for (const [x, y] of [
     [[-27, -13], 8.6],
-    [[-13, 13], foot],
+    [[-13, 13], 12],
     [[13, 25], 9.8],
   ] as [Point, number][]) {
-    const plan = plot(s, x, [-16, x[0] === -13 ? 3 : 7]);
-    m.solid(plan, 0, y, stone, paint("#b3aa98"));
+    const main = x[0] === -13;
+    const plan = plot(s, x, [-16, main ? 3 : 7]);
+    m.solid(plan, 0, y, main ? dark : stone, paint("#a9a194"));
     for (const q of from(plan, 133).slice(0, 4))
       on(m, q, () => {
         const h = q.w / 2;
-        panel(
-          m,
-          -h + 0.5,
-          h - 0.5,
-          0.1,
-          y - 1.6,
-          0.05,
-          facade("#3a3f42", "#2c4650", {
-            pane: 2.2,
-            storey: 3.9,
-            band: 0.12,
-            pier: 0.06,
-            depth: 0.2,
-          }),
-        );
+        panel(m, -h + 0.5, h - 0.5, 0.1, y - 1.6, 0.05, hall);
         const f = new Faces();
         block(f, [-h, h], [3.7, 4.4], [0, 1.4]);
         block(f, [-h - 0.2, h + 0.2], [y - 1.4, y], [0, 0.5]);
-        f.into(m, stone);
+        f.into(m, main ? dark : stone);
       });
   }
-  signs.push(["No.9", 6, "#e4e6e6", s, 0, 9, 3.4]);
-};
+  signs.push(["No.9", 6, "#e4e6e6", s, 0, 11.3, 3.7]);
+}
+const hall = facade("#3a3f42", "#2c4650", {
+  pane: 2.2,
+  storey: 3.9,
+  band: 0.12,
+  pier: 0.06,
+  depth: 0.2,
+});
 
 const PELAGOS: Point[] = [
   [461.5, -640.6],
@@ -701,140 +486,4 @@ export const pelagos: Tower = (m, signs) => {
         );
       m.box([0, foot + 1, -1.2], [s.w * 0.8, 1.2, 1.4], leaf("#3d6a30"));
     });
-};
-
-const DUSIT: Point[] = [
-  [495.5, -573.4],
-  [487.3, -563.2],
-  [491.6, -550.2],
-  [501.7, -541.4],
-  [515, -557.9],
-];
-
-/** Dusit Princess Residences, 174 m: a black flame opens between white wings. */
-export const dusit: Tower = (m, signs) => {
-  const F = 3.9;
-  const foot = 9;
-  const top = 146;
-  const white = paint("#e3e4df", 0.18);
-  const { ribbon, glass, deep } = looks(F);
-  const band = ribbon("#e3e4df", "#27435c", 0.5, 3.2);
-  const dark = glass("#1f2c38", "#39424a", 1.5, 0.05);
-  const slabs = deep("#d9d9d0", "#1b242c", 0.28, 4, 0.04);
-  const all = from(DUSIT, 129);
-  each(m, all, (s) => {
-    const h = s.w / 2;
-    panel(m, -h, h, foot, top, 0, dark);
-    // White wings start broad at the foot and thin out in a long curve.
-    const wing = (side: number, foot_: number, head: number, power: number) =>
-      m.sheet(
-        1,
-        16,
-        (u, v): Vec => {
-          const wide = foot_ + (head - foot_) * v ** power;
-          const x = -h + wide * s.w * u;
-          return [side > 0 ? -x : x, foot + v * (top - foot), 0.35];
-        },
-        band,
-        [s.w * 0.6 * (side > 0 ? -1 : 1), top - foot],
-      );
-    const way = Math.round(s.heading);
-    if (way > 100 && way < 150) {
-      wing(1, 0.86, 0.3, 1.5);
-      wing(-1, 0.05, 0.04, 1);
-    } else if (way > 200 && way < 280) {
-      wing(-1, way > 240 ? 0.62 : 0.2, 0.06, 0.8);
-      wing(1, way > 240 ? 0.05 : 0.55, 0.12, 0.8);
-      panel(m, -h * 0.36, h * 0.36, foot, top, 0.12, slabs);
-    } else {
-      panel(m, -h, -h * 0.24, foot, top - 6, 0.35, band);
-      panel(m, h * 0.24, h, foot, top - 6, 0.35, band);
-      panel(m, -h * 0.24, h * 0.1, foot, top, 0.2, slabs);
-    }
-  });
-  // Balconies on the dark part of the south-western corner.
-  for (const s of all.filter((q) => q.heading > 200 && q.heading < 280))
-    decked(
-      m,
-      s,
-      [
-        { w: 0.32, f: dark },
-        { w: 0.36, f: dark },
-        { w: 0.32, f: dark },
-      ],
-      [1],
-      floors(foot, F, 35, 1),
-      1.4,
-      paint("#d9d9d0"),
-      metal("#7f8b90", 0.05),
-    );
-  // The crest: a curved blade higher on the west, and a mast.
-  const c = middle(DUSIT);
-  const lift = (x: number, z: number) =>
-    160 -
-    10 * Math.min(1, Math.max(0, (x - 487 + (z + 573) * 0.4) / 34)) ** 1.3;
-  const loop = [...DUSIT, DUSIT[0]];
-  const steps = loop.slice(0, -1).flatMap((a, i): Point[] => {
-    const b = loop[i + 1];
-    return [0, 1, 2].map((k) => [
-      a[0] + ((b[0] - a[0]) * k) / 3,
-      a[1] + ((b[1] - a[1]) * k) / 3,
-    ]);
-  });
-  const ring = [...steps, steps[0]];
-  m.sheet(
-    ring.length - 1,
-    1,
-    (u, v) => {
-      const [x, z] = ring[Math.round(u * (ring.length - 1))];
-      return [x, top + v * (lift(x, z) - top), z];
-    },
-    dark,
-    [75, 14],
-  );
-  m.plate({ y: top + 2, p: DUSIT }, paint("#8f9294"));
-  m.run(
-    ring.map(([x, z]): Vec => [x, lift(x, z), z]),
-    [
-      [-0.35, -0.6],
-      [0.35, -0.6],
-      [0.35, 0.3],
-      [-0.35, 0.3],
-      [-0.35, -0.6],
-    ],
-    white,
-  );
-  mast(m, [c[0] + 3, c[1] - 1], top, 174, 0.7);
-  // White boxes by the quay carry the name of the hotel.
-  const [s] = from(DUSIT, 129);
-  const stone = paint("#d7d5cc", 0.22);
-  for (const [x, z, y] of [
-    [[-16, 22], [-6, 9], foot],
-    [[-6, 26], [-10, 5], 13],
-  ] as [Point, Point, number][]) {
-    const plan = plot(s, x, z);
-    m.solid(plan, 0, y, stone, paint("#b9b6ab"));
-    for (const q of from(plan, 129))
-      on(m, q, () => {
-        panel(
-          m,
-          -q.w / 2 + 0.6,
-          q.w / 2 - 0.6,
-          0.1,
-          y - 3.4,
-          0.05,
-          facade("#4a4d4e", "#2c4048", {
-            pane: 2.4,
-            storey: 4.2,
-            band: 0.1,
-            pier: 0.05,
-            depth: 0.3,
-          }),
-        );
-        const f = new Faces();
-        block(f, [-q.w / 2 - 0.4, q.w / 2 + 0.4], [y - 3, y], [0, 0.6]);
-        f.into(m, stone);
-      });
-  }
-  signs.push(["dusit princess", 9, "#7a4a86", s, 14, 11.3, 5.9]);
 };

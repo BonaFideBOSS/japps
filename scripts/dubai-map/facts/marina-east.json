@@ -365,6 +365,54 @@
       "id": "1b4e2bbe",
       "name": "kiosk beside La Verda",
       "remove": true
+    },
+    {
+      "id": "7e12a27c",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "f089e835",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "b8e446ff",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "f93ae48e",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "665cc8c7",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "53cee518",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "624af063",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "c9158d7a",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "ae60c055",
+      "height": 24.7,
+      "wall": "#b4b7b8",
+      "trim": "#a3a7a9",
+      "look": "warehouse",
+      "source": "photographs of 25 December 2026"
     }
   ]
 }

@@ -14,6 +14,7 @@ import {
   windows,
 } from "./marina-west-kit";
 import { PLANS } from "./marina-west-plans";
+import { bayPodium } from "./marina-west-podium";
 
 const lid = paint("#98938a");
 const GREY = "#bcbfc0";
@@ -170,6 +171,7 @@ const cream = paint(CREAM, 0.18);
 
 /** The base of Bay Central: dark glass between pale posts over shops. */
 function bayBase(place: Place) {
+  // West of the frames on the bay, which stand in a file of their own.
   const line: Point[] = [
     [-252, -44],
     [-246, -28],
@@ -177,17 +179,11 @@ function bayBase(place: Place) {
     [-196, -25],
     [-168, -28],
     [-146, -39],
-    [-131, -56],
-    [-122, -78],
-    [-119, -103],
-    [-121, -126],
-    [-130, -148],
   ];
   const ring: Point[] = [
     ...line,
-    [-146, -158],
-    [-163, -153],
-    [-176, -133],
+    [-157, -48.4],
+    [-141.6, -67],
     [-196, -100],
     [-222, -80],
     [-244, -56],
@@ -256,8 +252,18 @@ function bayBase(place: Place) {
     }
     place.m.fine = false;
   }
+  bayPodium(place);
   // Towards the street the parking floors are closed.
-  const back = [line[line.length - 1], ...ring.slice(line.length), line[0]];
+  const back: Point[] = [
+    [-131, -149],
+    [-146, -158],
+    [-163, -153],
+    [-176, -133],
+    [-196, -100],
+    [-222, -80],
+    [-244, -56],
+    line[0],
+  ];
   for (let i = 0; i + 1 < back.length; i++) {
     const [a, b] = [back[i], back[i + 1]];
     place.wall(

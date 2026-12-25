@@ -2141,6 +2141,28 @@
       "id": "63849c6b",
       "remove": true,
       "source": "modelled in landmarks/downtown-mall.ts after pictures of 2026"
+    },
+    {
+      "id": "1b84c705",
+      "name": "Lake Ride tickets",
+      "remove": true,
+      "source": "modelled in landmarks/lake-bank.ts after pictures of December 2026"
+    },
+    {
+      "id": "94a17fd8",
+      "name": "Boardwalk tickets",
+      "remove": true,
+      "source": "modelled in landmarks/lake-bank.ts after pictures of December 2026"
+    },
+    {
+      "id": "41f9e4a2",
+      "remove": true,
+      "source": "offices beside the Burj Khalifa, modelled in landmarks/burj-offices.ts"
+    },
+    {
+      "id": "df711e1a",
+      "remove": true,
+      "source": "low house beside the Burj Khalifa, modelled in landmarks/burj-offices.ts"
     }
   ]
 }

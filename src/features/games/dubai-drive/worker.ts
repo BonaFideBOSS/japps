@@ -25,10 +25,13 @@ import { paintGround, paintSurface, SURFACE } from "./ground-paint";
 import { measure, split } from "./mesh";
 import { FINE, groundMesh, type ReliefMesh } from "./relief";
 import { buildStreet, drawLettering } from "./street";
+import type { TowerParts } from "./towers/near-by";
+import { closeTower } from "./towers/raise";
+import { towersOf } from "./towers/tile";
 
 export type Request = {
   id: number;
-  type: "block" | "tile" | "relief" | "fit" | "street" | "pack";
+  type: "block" | "tile" | "relief" | "fit" | "tower" | "street" | "pack";
   i: number;
   j: number;
   base: string;
@@ -49,6 +52,8 @@ export type Request = {
   /** Corner of a fit-out square inside its tile. */
   x?: number;
   z?: number;
+  /** Number of a described tower in its tile. */
+  tower?: number;
 };
 
 /** A picture for the graphics card: packed, plain pixels or an image. */
@@ -87,6 +92,7 @@ export type Response =
         | TileResult
         | ReliefMesh
         | FitResult
+        | TowerParts
         | StreetResult
         | Picture;
     }
@@ -230,7 +236,13 @@ async function unpackedTile(base: string, name: string) {
 async function run(
   r: Request,
 ): Promise<
-  BlockResult | TileResult | ReliefMesh | FitResult | StreetResult | Picture
+  | BlockResult
+  | TileResult
+  | ReliefMesh
+  | FitResult
+  | TowerParts
+  | StreetResult
+  | Picture
 > {
   const name = `${r.i}_${r.j}`;
   if (r.type === "pack") {
@@ -273,6 +285,20 @@ async function run(
     );
     // No piece weighs more than what goes to the graphics card in one frame.
     return { solid: split(solid, 18000), ...rest };
+  }
+  if (r.type === "tower") {
+    const [h, { packed }] = await Promise.all([
+      terrain(r.base, r.i >> 2, r.j >> 2),
+      unpackedTile(r.base, name),
+    ]);
+    const { solid, glass } = closeTower(
+      towersOf(packed)[r.tower ?? 0],
+      tileGround(h.heights, r.i, r.j, h.relief),
+    );
+    return {
+      solid: solid.build("aWall", 4, "aColor"),
+      glass: glass.build("aWall", 4, "aColor"),
+    };
   }
   if (r.type === "block") {
     const [h, photo, water, packed] = await Promise.all([

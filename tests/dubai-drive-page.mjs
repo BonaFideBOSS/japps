@@ -55,6 +55,7 @@ export async function pageAt(pose, goal = null) {
     ...{ lamps: props.lampGeometries(), mosque: props.mosqueGeometries() },
     ...{ pool: box, panel: box, boulder: box, rocks: any(() => box) },
     signs: { add() {}, remove() {} },
+    nearTowers: { add() {}, remove() {}, plan() {}, work() {} },
     town: {
       ...{ plan: () => false, carries: () => false, work() {}, settle() {} },
       dock: { bring: async () => {}, has: () => true, forget() {} },

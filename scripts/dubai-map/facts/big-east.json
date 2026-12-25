@@ -1,0 +1,67 @@
+{
+  "area": "Large places in the east, modelled as a whole",
+  "buildings": [
+    {
+      "id": "343375bd",
+      "name": "Festival City Mall",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-festival-towers.ts"
+    },
+    {
+      "id": "df26234e",
+      "name": "Shops beside IKEA",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-festival-towers.ts"
+    },
+    {
+      "id": "ec1b7f72",
+      "name": "IKEA",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-festival-towers.ts"
+    },
+    {
+      "id": "c297eeb9",
+      "name": "Pavilion beside IKEA",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-festival-towers.ts"
+    },
+    {
+      "id": "acf4a438",
+      "name": "Car park of City Centre Deira",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-deira.ts"
+    },
+    {
+      "id": "2fba3939",
+      "name": "Link to Aloft",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-deira.ts"
+    },
+    {
+      "id": "0a314289",
+      "name": "Aloft City Centre Deira",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-deira.ts"
+    },
+    {
+      "id": "48bec2b9",
+      "name": "inside of a model",
+      "remove": true
+    },
+    {
+      "id": "7f6d731c",
+      "name": "inside of a model",
+      "remove": true
+    },
+    {
+      "id": "c297ecb9",
+      "name": "inside of a model",
+      "remove": true
+    },
+    {
+      "id": "51154c70",
+      "name": "inside of a model",
+      "remove": true
+    }
+  ]
+}

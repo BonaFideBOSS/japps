@@ -1,15 +1,6 @@
 // The southern tip of Dubai Marina: Marina First, Panoramic, Al Husn, Pearl
-// Marina, KG Tower, Rove, The First Collection Marina and Studio One.
-import {
-  finned,
-  louvres,
-  metal,
-  oval,
-  paint,
-  panels,
-  turned,
-  weave,
-} from "./coat";
+// Marina and Studio One. KG Tower and the hotels beside it are in kg-corner.ts.
+import { finned, louvres, metal, paint, panels, turned } from "./coat";
 import type { Point } from "./kit";
 import {
   blank,
@@ -25,7 +16,7 @@ import {
   windows,
 } from "./marina-east-kit";
 import { PLANS } from "./marina-east-plans";
-import { type Place, same, sheer } from "./marina-west-kit";
+import { type Place, same } from "./marina-west-kit";
 
 /**
  * Marina First, seven floors over shops: silver panels, bowed bands of blue
@@ -303,183 +294,6 @@ function pearl(p: Place) {
   h.sign(3, -4, 4, "THE MARKET", 0.8, "#fff0c8", true, 0.35);
 }
 
-/** KG Tower: white, stepped balconies, a banded glass drum with a spire. */
-function kg(p: Place) {
-  const white = "#e3e2dc";
-  const skin = paint(white, 0.14);
-  const F = 3.25;
-  const slab = { out: 1.5, edge: skin, rail: CLEAR };
-  const h = new House(p, PLANS.kg, F, skin, {
-    p: { look: blank(white) },
-    w: { look: windows(white, "#33506a", 3.2, 0.42, 0.5) },
-    b: { look: loggia(white, { band: 0.12 }), slab },
-    r: { look: loggia(white, { band: 0.12 }), slab: { ...slab, swell: 0.8 } },
-    g: { look: curtain("#3c5a68", "#234a5c", { pane: 1.4 }) },
-    c: { look: curtain(white, "#2c5f86", { band: 0.36, pane: 1.4 }) },
-  });
-  const foot = 5;
-  const top = foot + F * 19;
-  h.body(0, foot, shops("#dcdad2", foot));
-  h.walls(
-    [
-      "c1",
-      "w3 b4 w3 p2 g3 p2 w3 g2 p2 w3 b4 w3 b3",
-      "w3 b5 w3",
-      "r1",
-      "b1",
-      "w2 b5 w3 b5 w2 r4",
-      "w3 b5 w3",
-    ],
-    foot,
-    top,
-  );
-  // Broad side to the street: two high bays of balconies between white piers.
-  h.belt(top - F * 3 - 0.4, top - F * 3 + 0.5, 1.3).belt(top, top + 1, 1.9);
-  h.on(5, (m, l) => {
-    m.box([0, top - F * 3, -2.5], [l * 0.3, F * 3 + 3, 6], skin);
-    m.sheet(
-      20,
-      1,
-      (u, v) => {
-        const a = u * Math.PI * 2;
-        return [Math.cos(a) * 2.8 * v, top - 3 + Math.sin(a) * 1.8 * v, 0.62];
-      },
-      metal("#33689a"),
-    );
-    door(m, 0, 8, 4, skin, 5);
-  });
-  h.sign(5, 0, 4.2, "KG TOWER", 0.9, "#2c3f94", false, 5.2);
-
-  // Copper spire over the drum at the north-western end.
-  const [x, z] = p.ring([[-1236, 917]])[0];
-  const copper = metal("#b9805e", 0.2);
-  p.m.solid(
-    oval(6.4, 6.4, 20).map(([u, v]): Point => [x + u, z + v]),
-    foot,
-    top + 5,
-    curtain(white, "#2c5f86", { band: 0.36, pane: 1.4 })(40, F),
-    skin,
-  );
-  turned(
-    p.m,
-    [x, top + 5, z],
-    [
-      [5.4, 0],
-      [5, 5],
-      [5.6, 5.1],
-      [4.2, 6.6],
-      [4.6, 6.8],
-      [3.1, 8.6],
-      [3.4, 8.8],
-      [1.9, 10.6],
-      [0.5, 15],
-      [0.1, 20],
-    ],
-    copper,
-    16,
-  );
-}
-
-/** Rove Dubai Marina: 13 columns of windows between blades, dark lace base. */
-function rove(p: Place) {
-  const stone = "#dedad2";
-  const skin = paint(stone, 0.14);
-  const blade = paint("#aaa59f", 0.12);
-  const F = 3.35;
-  const h = new House(p, PLANS.rove, F, skin, {
-    p: { look: blank(stone) },
-    w: { look: windows("#b9b4ad", "#36464c", 3.5, 0.22, 0.42, 0.35) },
-  });
-  const foot = 9.6;
-  const top = foot + F * 16;
-  // The tower comes down to the ground behind its low base.
-  h.body(-1, foot, windows(stone, "#2e3234", 3.5, 0.12, 0.3)(38, 4.8), skin);
-  h.walls(["w3 p1 w3 p10", "w1", "p1", "w1", "w3 p1 w3 p8", "w1"], foot, top);
-  h.body(top, top + 3.8, skin);
-  for (const k of [0, 1, 4, 5])
-    h.on(k, (m, l) => {
-      const n = Math.round(l / 3.5);
-      for (let i = 0; i <= n; i++) {
-        const x = -l / 2 + (i * l) / n;
-        if ((k === 0 || k === 4) && x > (k === 0 ? 0 : -1)) continue;
-        for (const s of [-0.45, 0.45])
-          m.box([x + s, foot, 0.4], [0.16, top - foot + 5, 0.8], blade);
-      }
-    });
-  const base = paint("#6f6a66");
-  const deck: Point[] = [
-    [-1144, 926],
-    [-1180, 915.5],
-    [-1196, 970],
-    [-1185, 981],
-    [-1160, 984],
-  ];
-  const b = new House(p, deck, 4.6, base);
-  b.body(0, 8.6, windows("#5c5855", "#2e3234", 3.2, 0.1, 0.12)(30, 4.3), base);
-  b.belt(8.6, 9.6, 2.2, paint("#8f8a86", 0.2));
-  for (let k = 0; k < deck.length; k++)
-    b.on(k, (m, l) => {
-      m.sheet(
-        1,
-        1,
-        (u, v) => [-l / 2 + u * l, 3.8 + v * 4.6, 0.7],
-        weave("#a7a29b", "#2b2927", 0.55, 0.25),
-        [l, 4.6],
-      );
-    });
-}
-
-/** The First Collection Marina: blue mirror glass in a pale portal. */
-function wyndham(p: Place) {
-  const F = 3.6;
-  const pale = "#d9d5cb";
-  const skin = paint(pale, 0.14);
-  const slab = { out: 1.4, edge: paint("#cfcbc1"), rail: CLEAR };
-  const h = new House(p, PLANS.wyndham, F, skin, {
-    p: { look: blank(pale) },
-    g: { look: sheer("#3a5c92", "#2a5aa6", 1.5), out: 0.3 },
-    b: {
-      look: loggia("#a9aaa8", { band: 0.1, inside: "#26384e" }),
-      slab,
-      y: [undefined, 102],
-    },
-    d: { look: loggia(pale, { band: 0.1, inside: "#2b3a4a" }), slab },
-  });
-  const foot = 8;
-  const top = 115;
-  h.body(0, foot, curtain("#8d9296", "#34506a", { pane: 2.4 })(40, 4));
-  h.walls(
-    [
-      "p4 d6 p3 d6 p4",
-      "p1 g18 b9 g18 p1",
-      "p4 d6 p3 d6 p4",
-      "p1 g18 b9 g18 p1",
-    ],
-    foot,
-    top,
-  );
-  for (const k of [1, 3])
-    h.on(k, (m, l) => {
-      m.box([0, 102, 0.2], [l * 0.2, top - 102, 0.6], paint("#2d4c82"));
-      frame(m, [-l / 2, l / 2], [top - 2, top + 8], 1.4, 0.6, skin, -1);
-      m.fine = true;
-      for (let x = -l / 2 + 2; x < l / 2 - 1; x += 2.6)
-        m.box([x, top, -1.4], [0.5, 6.4, 1.2], skin, 0, 0);
-      m.fine = false;
-    });
-  h.on(0, (m, l) => m.box([0, top, -26.5], [l * 0.6, 5, 40], skin));
-  // Hotel base towards the road: a grey box with tall panes.
-  h.on(2, (m, l) => {
-    m.box(
-      [-2, -2.5, 7],
-      [l + 6, 13.5, 14],
-      curtain("#7d8488", "#34506a", { pane: 3 })(34, 4.5),
-    );
-    m.box([-2, 11, 7], [l + 7, 0.8, 15], STEEL);
-    door(m, 8, 7, 4, STEEL, 17);
-  });
-}
-
 /**
  * Studio One: a white frame, blue glass corners and three stacks of balconies
  * on the narrow fronts; the side to the DEC Towers is mostly blank. Walls:
@@ -548,8 +362,5 @@ export function tip(p: Place) {
   panoramic(p);
   husn(p);
   pearl(p);
-  kg(p);
-  rove(p);
-  wyndham(p);
   studioOne(p);
 }

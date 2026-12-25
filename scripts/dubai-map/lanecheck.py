@@ -44,7 +44,7 @@ def pieces(t):
         p = np.cumsum(c[first[k]:first[k + 1]], 0) * 0.1 + fine[first[k]:first[k + 1], :2] * 0.01
         z = a["r_z"][first[k]:first[k + 1]].mean() / 10
         if len(p) > 1 and not look[k, 5] >> 4 & 1:
-            out.append((p * [1, -1] + [x, y], *look[k, :2], side[k, 0] % 16, side[k, 1], side[k, 0] >> 4, z))
+            out.append((p * [1, -1] + [x, y], *look[k, :2], side[k, 0] % 16, side[k, 1], side[k, 0] >> 4 & 3, z))
     return out
 
 

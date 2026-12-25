@@ -1531,9 +1531,8 @@
     {
       "id": "5763e284",
       "name": "Dubai Hills Mall",
-      "style": "mall",
-      "sign": "DUBAI HILLS MALL",
-      "source": "name on the mall"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-hills.ts"
     },
     {
       "id": "8fe062a3",

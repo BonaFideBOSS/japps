@@ -1,10 +1,11 @@
 // The three towers of Marina Gate and the stacked boxes at their foot. Water
 // lies in the south-west; the street and the entrances are in the north-east.
 import * as THREE from "three";
-import { facade, louvres, Model, metal, paint, type Vec } from "./coat";
+import { facade, louvres, type Model, metal, paint } from "./coat";
 import { glowSkin, lit } from "./glow";
-import { Faces, name, panel } from "./jlt-kit";
+import { Faces, panel } from "./jlt-kit";
 import type { Point } from "./kit";
+import { BASE, podium } from "./marina-gate-podium";
 import {
   balconies,
   block,
@@ -13,17 +14,15 @@ import {
   floors,
   from,
   front,
-  hoop,
+  inscribe,
   looks,
   MARINA,
   on,
-  place,
-  type Side,
   shop,
   sides,
-  swell,
 } from "./marina-north-kit";
 import { Solid } from "./solid";
+import { Street } from "./street-kit";
 
 const AT: Point = [760, -1000];
 export const GATE: Point = [MARINA[0] + AT[0], MARINA[1] + AT[1]];
@@ -81,24 +80,6 @@ const TOWERS: Gate[] = [
 ];
 /** The towers rise out of the podium here. */
 const FOOT = 30;
-
-/** Outline of the podium, from its eastern corner along the street. */
-const BASE: Point[] = [
-  [867.8, -960.6],
-  [724.5, -1076.7],
-  [686, -1026.4],
-  [698.5, -1007.5],
-  [702.5, -994.6],
-  [701.4, -978.5],
-  [695.3, -946.2],
-  [698.1, -941.1],
-  [724.9, -942.1],
-  [743, -938.1],
-  [779.8, -920.3],
-  [800.7, -922.1],
-  [827.2, -932.9],
-  [842.6, -931],
-];
 
 const luck = (seed: number) => {
   let state = seed * 7919;
@@ -255,28 +236,10 @@ function tower(m: Model, lines: Solid, shift: THREE.Matrix4, gate: Gate) {
   m.box([cx, top - 3.5, cz], [15, 3, 15], paint("#9a9c9b"), walls[0].turn);
 }
 
-/** Walks along a path, one step of about `wide` metres at a time. */
-function along(
-  path: Point[],
-  wide: number,
-  build: (s: Side, i: number) => void,
-) {
-  let i = 0;
-  sides(path)
-    .slice(0, -1)
-    .forEach((s) => {
-      const n = Math.max(1, Math.round(s.w / wide));
-      for (let k = 0; k < n; k++) {
-        const w = s.w / n;
-        const [x, z] = place(s, [-s.w / 2 + w * (k + 0.5), 0]);
-        build({ ...s, x, z, w }, i++);
-      }
-    });
-}
-
-function podium(m: Model) {
+/** Brown slats, and glass boxes over the three driveways. */
+function driveways(m: Model) {
+  const wall = sides(BASE);
   const cream = paint("#c2ab8b", 0.2);
-  const brown = paint("#5d3d33", 0.12);
   const inside = facade("#8d8272", "#3f6577", {
     pane: 2.4,
     storey: 3.4,
@@ -284,108 +247,6 @@ function podium(m: Model) {
     pier: 0.06,
     depth: 0.4,
   });
-  const water = BASE.slice(2, 12);
-  const wall = sides(BASE);
-  const show = facade("#574b42", "#2f6a92", {
-    pane: 2.4,
-    storey: 6.7,
-    band: 0.05,
-    pier: 0.03,
-    depth: 0.1,
-  });
-  // Shops behind columns, a cream terrace above them.
-  along(water, 7.6, (s, i) =>
-    on(m, s, () => {
-      const f = new Faces();
-      const h = s.w / 2;
-      panel(m, -h, h, 0, 3.7, -1.2, shop());
-      block(f, [-h - 0.7, -h + 0.7], [0, 3.7], [-1.2, 0]);
-      block(f, [-h - 0.4, h + 0.4], [3.7, 5.2], [-1.2, 1.4]);
-      f.into(m, cream);
-      panel(m, -h, h, 5.2, 10.3, -2.6, fit(inside, s.w));
-      panel(m, -h, h, 10.3, FOOT, -3.4, fit(inside, s.w));
-      m.bar(
-        [
-          [-h, 5.2, -0.6],
-          [-h, 10.2, -0.6],
-        ],
-        0.42,
-        cream,
-        8,
-      );
-      m.fine = true;
-      new Faces().band(swell(-h, h, 1.3, 0), 5.25, 6.3).into(m, teal);
-      if (i % 2) panel(m, -h + 0.9, h - 0.9, 3.9, 4.8, 1.45, paint("#3b3330"));
-      m.fine = false;
-    }),
-  );
-  // Three rows of boxes, two storeys each, pushed in and out; a fourth in places.
-  const boxes = [new Faces(), new Faces()];
-  const dice = luck(11);
-  const n = 21;
-  for (const [row, y] of [10.4, 17.1, 23.8, 30.5].entries())
-    along(water, 7.6, (s, i) => {
-      const t = i / n;
-      const roll = dice();
-      const wild = [dice(), dice(), dice()];
-      if (row === 3 && !((t > 0.4 && t < 0.56) || (t > 0.7 && t < 0.86)))
-        return;
-      if (row === 2 && t < 0.12) return;
-      if (row < 3 && roll < 0.08) return;
-      const z = [1.2, 0.4, -0.6, -1.6][row] - 1.5 * wild[0];
-      on(m, s, () => {
-        const h = s.w / 2;
-        hoop(
-          boxes[wild[1] < (t < 0.35 ? 0.7 : 0.34) ? 1 : 0],
-          [-h - 0.25, h + 0.25],
-          [y - 0.3, y + 6.75],
-          [-3.4, z],
-          0.5,
-        );
-        for (const [k, f] of boxes.entries()) f.into(m, k ? brown : cream);
-        // Most boxes are closed by tall panes, the others are terraces.
-        const closed = wild[2] < 0.6;
-        if (closed) panel(m, -h, h, y, y + 6.5, z - 0.5, fit(show, s.w));
-        m.fine = true;
-        const f = new Faces();
-        block(f, [-h, h], [y + 3, y + 3.35], [-3.4, z - (closed ? 0.42 : 0.6)]);
-        f.into(m, paint("#8f8576"));
-        f.band(swell(-h + 0.3, h - 0.3, z - 0.2, 0), y + 0.25, y + 1.3);
-        if (!closed)
-          f.band(swell(-h + 0.3, h - 0.3, z - 0.75, 0), y + 3.35, y + 4.4);
-        f.into(m, teal);
-        m.fine = false;
-      });
-    });
-  // Cladding of folded copper scales at the eastern end.
-  const scales = facade("#5a3b31", "#33211c", {
-    pane: 3.2,
-    storey: 1.5,
-    band: 0.55,
-    pier: 0.06,
-    depth: 0.35,
-  });
-  for (const s of [wall[11], wall[12], wall[13]])
-    on(m, s, () => {
-      panel(m, -s.w / 2, s.w / 2, 7, 31, 0, fit(scales, s.w));
-      panel(m, -s.w / 2, s.w / 2, 0, 6.2, -1.2, shop());
-      const f = new Faces();
-      block(f, [-s.w / 2, s.w / 2], [6.2, 7], [-1.2, 0.4]);
-      f.into(m, cream);
-      m.fine = true;
-      // Steps of raised scales run across the wall.
-      const w = 3.2;
-      for (let c = 0; c * w < s.w - 1; c++)
-        for (let r = c % 2; r < 14; r += 2)
-          block(
-            f,
-            [-s.w / 2 + c * w, Math.min(-s.w / 2 + (c + 1) * w, s.w / 2)],
-            [7.6 + r * 1.58, 8.3 + r * 1.58],
-            [0, 0.45],
-          );
-      f.into(m, paint("#6d483c", 0.05));
-      m.fine = false;
-    });
   // The street front: brown slats, and glass boxes over the three driveways.
   on(m, wall[0], () => {
     const w = wall[0].w;
@@ -449,7 +310,6 @@ function podium(m: Model) {
     block(f, [4, side.w / 2], [5.4, 6.4], [-1.5, 1.2]);
     f.into(m, cream);
   });
-  m.plate({ y: FOOT - 0.4, p: BASE }, paint("#a59c8b"));
 }
 const lampWarm = {
   ...paint("#ffd9a0"),
@@ -458,33 +318,28 @@ const lampWarm = {
 };
 
 export function marinaGate() {
-  const m = new Model(1300);
+  const m = new Street(1300);
   const lines = new Solid().finish(lit("#ffa43a", "#5c4336"));
   const shift = new THREE.Matrix4().makeTranslation(-AT[0], 0, -AT[1]);
-  const signs: THREE.Object3D[] = [];
   m.at(-AT[0], 0, -AT[1], 0, () => {
     podium(m);
+    driveways(m);
     for (const gate of TOWERS) tower(m, lines, shift, gate);
-  });
-  for (const { ring, top, sign } of TOWERS.slice(1)) {
-    const s = from(ring, 220)[0];
-    const [x, z] = place(s, [-s.w / 2 + sign[1] / 2 + 2, 0.3]);
-    signs.push(
-      name(sign[0], sign[1], "#f4f7f8", [
-        [[x - AT[0], top - 5, z - AT[1]] as Vec, s.turn],
-      ]),
-    );
-  }
-  const street = sides(BASE)[0];
-  const [x, z] = place(street, [-street.w / 2 + 15, 0.6]);
-  signs.push(
-    name(
+    for (const { ring, top, sign } of TOWERS.slice(1)) {
+      const s = from(ring, 220)[0];
+      const x = -s.w / 2 + sign[1] / 2 + 2;
+      inscribe(m, [sign[0], sign[1], "#f4f7f8", s, x, top - 5]);
+    }
+    const street = sides(BASE)[0];
+    inscribe(m, [
       "MARINA GATE",
       11,
       "#d9d2c6",
-      [[[x - AT[0], 19, z - AT[1]] as Vec, street.turn]],
-      { reach: 500 },
-    ),
-  );
-  return finished(m, lines.build(glowSkin()), ...signs);
+      street,
+      15 - street.w / 2,
+      19,
+      0.6,
+    ]);
+  });
+  return finished(m, lines.build(glowSkin()));
 }

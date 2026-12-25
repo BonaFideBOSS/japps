@@ -2,7 +2,9 @@
 // from Dorra Bay in the south to Al Habtoor Business Tower in the north, and
 // the six Dubai Marina Towers by the north basin.
 import { marinaBay } from "./marina-west-bay";
+import { marinaCorner } from "./marina-west-fattan";
 import { type Spot, spot } from "./marina-west-kit";
+import { marinaPair } from "./marina-west-pair";
 import { marinaShores, parkIsland } from "./marina-west-park";
 import { marinaPromenade } from "./marina-west-promenade";
 import { marinaQuays } from "./marina-west-quays";
@@ -28,4 +30,7 @@ export const marinaWest: Spot[] = [
   ),
   spot("Al Mass, Fairooz and Murjan Tower", [945, -860], sixTowersNorth),
   spot("Al Mesk, Anbar and Al Yass Tower", [935, -675], sixTowersSouth),
+  ...[...marinaCorner, marinaPair].map(
+    ({ name, build, at }): Spot => [name, build, at],
+  ),
 ];

@@ -30,8 +30,11 @@ const make = (
   grid,
 });
 
-/** Bands of paving, read off by the distance from the water. */
-export const deck = (style: 0 | 1 | 2 = 0) =>
+/**
+ * Bands of paving, read off by the distance from the water: 1 long pale planks,
+ * 2 with granite instead of the violet band, 3 grey blocks throughout.
+ */
+export const deck = (style: 0 | 1 | 2 | 3 = 0) =>
   make(KIND.deck, "#ad9d80", "#a07468", 0, [style, 0, 0, 0]);
 /** Panels of dark pebbles with a pale wave and a ring, below a smooth cope. */
 export const wall = make(KIND.wall, "#b9b1a0", "#5a5148");
@@ -62,6 +65,8 @@ export const mural = make(MURAL, "#b9ab94", "#6f6250");
 export const mown = make(116, "#5f7d36", "#7f9443");
 /** String lights wound round a trunk; nothing by day. */
 export const wrapped = make(WRAP, "#ffc06a", "#ffc06a", 1);
+/** The same in white. */
+export const frosted = make(WRAP, "#eef2ff", "#eef2ff", 1);
 /** Level lines of light, one every `every` metres (2.5 at most) or `floors` times that; nothing by day. */
 export const nightLines = (hex: string, every: number, floors = 1, glow = 1) =>
   make(LINES, hex, hex, glow, [Math.round(every * 100), floors, 0, 0]);
@@ -94,9 +99,13 @@ if (kind_ > 99.5) {
     if (d < .97) {
       c = vec3(.43, .405, .35); size = vec2(4., 9.); gap = .016; tone = .05;
       c *= .86 + .22 * g1.g; c *= 1. - .16 * smoothstep(.12, .0, d) * g0.r;
+    } else if (style > 2.5) {
+      c = vec3(.34, .345, .34); size = vec2(.2, .1); tone = .3; c *= .75 + .5 * g1.b;
+    } else if (style > 1.5 && d < 1.96) {
+      c = vec3(.44, .43, .405); size = vec2(.2, .1); tone = .26;
     } else if (d < 1.5) {
       c = vec3(.215, .175, .18); size = vec2(.1, .1); gap = .009; tone = .34;
-    } else if (style > .5) {
+    } else if (style > .5 && style < 1.5) {
       // Long pale planks of stone by the yacht club.
       c = vec3(.5, .475, .425); size = vec2(.9, .3); tone = .12;
       if (d < 1.95) { c = vec3(.17, .16, .155); size = vec2(.2, .1); }

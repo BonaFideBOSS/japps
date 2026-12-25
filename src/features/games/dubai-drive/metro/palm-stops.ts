@@ -1,5 +1,5 @@
 // The Palm Jumeirah Monorail: two slim beams with a steel walk between them on
-// Y-shaped piers, and its five stops, none of which looks like another.
+// Y-shaped piers, and its four stops, none of which looks like another.
 
 import {
   every,
@@ -447,61 +447,6 @@ function railing(m: Model, line: Vec[], high = 1.1, bars = 5) {
   m.fine = was;
 }
 
-/** Strokes of capitals in a square, as pairs of points. */
-const GLYPHS: Record<string, number[][]> = {
-  T: [
-    [0, 1, 1, 1],
-    [0.5, 0, 0.5, 1],
-  ],
-  H: [
-    [0, 0, 0, 1],
-    [1, 0, 1, 1],
-    [0, 0.5, 1, 0.5],
-  ],
-  E: [
-    [0, 0, 0, 1],
-    [0, 0, 0.9, 0],
-    [0, 0.5, 0.75, 0.5],
-    [0, 1, 0.9, 1],
-  ],
-  P: [
-    [0, 0, 0, 1],
-    [0, 1, 0.9, 1],
-    [0, 0.5, 0.9, 0.5],
-    [0.9, 0.5, 0.9, 1],
-  ],
-  O: [
-    [0, 0, 0, 1],
-    [1, 0, 1, 1],
-    [0, 0, 1, 0],
-    [0, 1, 1, 1],
-  ],
-  I: [[0.5, 0, 0.5, 1]],
-  N: [
-    [0, 0, 0, 1],
-    [1, 0, 1, 1],
-    [0, 1, 1, 0],
-  ],
-};
-
-/** Plain capitals on a wall that faces +z, centred on x. */
-function write(m: Model, text: string, size: number, finish: Finish) {
-  const step = size * 0.95;
-  [...text].forEach((c, i) => {
-    const x = (i - (text.length - 1) / 2) * step - size * 0.3;
-    for (const [a, b, d, e] of GLYPHS[c] ?? [])
-      m.bar(
-        [
-          [x + a * size * 0.6, b * size, 0],
-          [x + d * size * 0.6, e * size, 0],
-        ],
-        size * 0.055,
-        finish,
-        3,
-      );
-  });
-}
-
 /** Two rails of light under a ceiling. */
 const lights = (m: Model, x0: number, x1: number, y: number, z: number) => {
   for (const s of [1, -1])
@@ -947,148 +892,7 @@ function shell(m: Model, rail: number, s: number) {
   m.fine = false;
 }
 
-// ----- The Pointe -----
-
 const RUST = paint("#64504a", 0.35);
-const SAIL = fabric("#e7e0d1", 0.4);
-const TERRAZZO = paint("#dcdad4", 0.3);
-
-/**
- * An open deck on the roofs beside the line, level with the trains, under big
- * frames of brown steel with sails. It closed in July 2023; what stands there
- * now was not seen.
- */
-function pointe(m: Model, rail: number) {
-  // The mapped buildings on both sides are ten metres high.
-  const deck = max(rail + 1.05, 10.2);
-  const [x0, x1] = [-34, 10.4];
-  const [rows, beam, apex] = [[-27, 3], deck + 5.9, deck + 15];
-  for (const s of [1, -1]) {
-    const z = (a: number, b: number): Point => (s > 0 ? [a, b] : [-b, -a]);
-    block(m, [x0, x1], [deck - 0.5, deck], z(3.55, 9.4), PALE, TERRAZZO);
-    for (const [a, b] of [
-      [-30, -21],
-      [-3.4, 7],
-    ])
-      block(m, [a, b], [deck - 0.4, deck - 0.01], z(9.4, 27), PALE, TERRAZZO);
-    // Platform doors: panes in grey steel under a deep head.
-    m.box([-12, deck, s * 3.75], [38, 2.3, 0.16], PLATFORM);
-    m.box([-12, deck + 2.3, s * 3.75], [38.4, 0.75, 0.4], SILVER);
-    for (const x of rows) {
-      m.box([x, deck - 1, s * 27.4], [1.7, apex - deck + 1.6, 1.7], RUST);
-      m.box([x, beam - 0.35, s * 22], [0.8, 0.7, 31], RUST);
-      for (const [a, b] of [
-        [16, 27],
-        [38, 27.8],
-      ])
-        m.bar(
-          [
-            [x, beam, s * a],
-            [x, apex, s * b],
-          ],
-          0.42,
-          RUST,
-          4,
-        );
-      m.bar(
-        [
-          [x, deck, s * 8.2],
-          [x, beam, s * 14.6],
-        ],
-        0.45,
-        RUST,
-        4,
-      );
-      // Cloth stretched in the triangle, its edges drawn inwards.
-      const out = x < -10 ? -0.5 : 0.5;
-      m.sheet(
-        8,
-        5,
-        (u, v) => {
-          const t = v * 0.93;
-          const pull = 0.35 * sin(t * PI);
-          const w = 9.4 * (1 - t) * (1 - pull * 0.5) + 0.35;
-          return [
-            x + out,
-            beam +
-              0.5 +
-              (apex - beam - 1) * t +
-              0.5 * (2 * u - 1) ** 2 * (1 - t),
-            s * 27.4 + (out > 0 ? 1 : -1) * w * (1 - 2 * u),
-          ];
-        },
-        SAIL,
-      );
-    }
-    for (const a of [6.8, 16, 27.4, 37.6])
-      m.box([-12, beam - 0.3, s * a], [a > 30 ? 31 : 39, 0.6, 0.6], RUST);
-    for (const x of [-17, -7])
-      m.box([x, beam - 0.25, s * 17], [0.4, 0.5, 20], RUST);
-    // Sails hang in the grid, high and low at opposite corners.
-    for (const [a, b] of [
-      [7.2, 15.6],
-      [16.4, 26.4],
-    ])
-      for (let k = 0; k < 3; k++)
-        m.sheet(
-          4,
-          4,
-          (u, v) => {
-            const [p, q] = [2 * u - 1, 2 * v - 1];
-            const draw = 1 - 0.14 * (1 - q * q);
-            const pull = 1 - 0.14 * (1 - p * p);
-            return [
-              -22 + k * 10 + p * 4.7 * draw,
-              beam - 0.6 + 0.55 * p * q,
-              s * ((a + b) / 2) - q * ((b - a) / 2) * pull,
-            ];
-          },
-          SAIL,
-        );
-    m.fine = true;
-    for (const x of every(-30, 6, 3.6))
-      m.box([x, deck, s * 3.66], [0.16, 2.3, 0.14], SILVER);
-    for (const x of [-24, -6])
-      m.box([x, deck + 2.42, s * 4], [5.4, 0.5, 0.08], NAVY);
-    const y = deck;
-    railing(m, [
-      [x0, y, s * 3.8],
-      [x0, y, s * 9.3],
-      [-30, y, s * 9.3],
-      [-30, y, s * 26.8],
-    ]);
-    railing(m, [
-      [-21, y, s * 26.8],
-      [-21, y, s * 9.3],
-      [-3.4, y, s * 9.3],
-      [-3.4, y, s * 26.8],
-    ]);
-    railing(m, [
-      [7, y, s * 26.8],
-      [7, y, s * 9.3],
-      [x1, y, s * 9.3],
-      [x1, y, s * 3.8],
-    ]);
-    // The name reads from the land on the left and from the sea on the left.
-    m.at(
-      rows[s < 0 ? 0 : 1] + (s < 0 ? -1 : 1),
-      beam + 2.2,
-      s * 27.4,
-      s < 0 ? -PI / 2 : PI / 2,
-      () => write(m, "THE POINTE", 1.25, INK),
-    );
-    m.fine = false;
-  }
-}
-
-const INK = paint("#33405e");
-const PLATFORM = facade("#a7a9a8", "#4c5a60", {
-  pane: 1.8,
-  storey: 2.4,
-  band: 0.06,
-  pier: 0.12,
-  depth: 0.1,
-});
 
 // ----- Atlantis Aquaventure -----
 
@@ -1301,7 +1105,6 @@ const STOPS: Record<number, (m: Model, rail: number) => void> = {
   1: gateway,
   2: ittihad,
   3: mall,
-  4: pointe,
   5: aquaventure,
 };
 

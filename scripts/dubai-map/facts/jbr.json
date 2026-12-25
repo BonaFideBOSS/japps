@@ -129,7 +129,8 @@
       "style": "glass",
       "look": "curtain",
       "glass": "green",
-      "source": "OpenStreetMap 14 floors; green glass seen on bayut's street picture of Bahar 5"
+      "source": "landmarks/marina-west-fattan.ts draws it",
+      "remove": true
     },
     {
       "id": "258927ec",
@@ -229,14 +230,28 @@
     {
       "id": "703b3366",
       "name": "slatted pavilion",
-      "remove": true,
-      "source": "drawn by landmarks/jbr-walk.ts"
+      "source": "outline of the map behind the gate of Smoky Beach, not seen; height estimated",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#574539",
+      "trim": "#8f867b",
+      "glass": "clear",
+      "crown": "flat"
     },
     {
       "id": "2b68b4b3",
       "name": "slatted pavilion",
-      "remove": true,
-      "source": "drawn by landmarks/jbr-walk.ts"
+      "source": "outline of the map behind the gate of Smoky Beach; jbr-21 shows a dark slatted house there, height estimated",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#574539",
+      "trim": "#8f867b",
+      "glass": "clear",
+      "crown": "flat"
     },
     {
       "id": "0a04a68a",
@@ -349,15 +364,9 @@
     },
     {
       "id": "d5defd4c",
-      "floors": 1,
-      "height": 4.2,
-      "style": "commercial",
-      "look": "panels",
-      "glass": "clear",
-      "crown": "flat",
-      "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "name": "Retro Beach",
+      "remove": true,
+      "source": "drawn by landmarks/beach-barrels.ts"
     },
     {
       "id": "82efe5c0",
@@ -373,15 +382,9 @@
     },
     {
       "id": "e4c9f52f",
-      "floors": 1,
-      "height": 4.2,
-      "style": "commercial",
-      "look": "panels",
-      "glass": "clear",
-      "crown": "flat",
-      "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "name": "blue slatted house",
+      "remove": true,
+      "source": "drawn by landmarks/beach-barrels.ts"
     },
     {
       "id": "9efd3263",
@@ -397,15 +400,9 @@
     },
     {
       "id": "c8f4a40a",
-      "floors": 1,
-      "height": 4.2,
-      "style": "commercial",
-      "look": "panels",
-      "glass": "clear",
-      "crown": "flat",
-      "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "name": "house for beach guests",
+      "remove": true,
+      "source": "drawn by landmarks/beach-barrels.ts"
     },
     {
       "id": "0c3b6bb7",
@@ -459,51 +456,27 @@
     },
     {
       "id": "793c9c59",
-      "floors": 1,
-      "height": 4.2,
-      "style": "commercial",
-      "look": "panels",
-      "glass": "clear",
-      "crown": "flat",
-      "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "name": "small slatted house",
+      "remove": true,
+      "source": "drawn by landmarks/beach-barrels.ts"
     },
     {
       "id": "60dd582b",
-      "floors": 2,
-      "height": 9,
-      "style": "commercial",
-      "look": "panels",
-      "glass": "clear",
-      "crown": "flat",
-      "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "name": "Pavilion at The Beach, rear house",
+      "remove": true,
+      "source": "drawn by landmarks/beach-pavilion.ts"
     },
     {
       "id": "e569519d",
-      "floors": 2,
-      "height": 9,
-      "style": "commercial",
-      "look": "panels",
-      "glass": "clear",
-      "crown": "flat",
-      "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "name": "Pavilion at The Beach",
+      "remove": true,
+      "source": "drawn by landmarks/beach-pavilion.ts"
     },
     {
       "id": "dc235443",
-      "floors": 1,
-      "height": 4.2,
-      "style": "commercial",
-      "look": "panels",
-      "glass": "clear",
-      "crown": "flat",
-      "wall": "#cfc7b8",
-      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
-      "trim": "#c9c4b8"
+      "name": "house for beach guests",
+      "remove": true,
+      "source": "drawn by landmarks/beach-barrels.ts"
     },
     {
       "id": "ed2fd97d",

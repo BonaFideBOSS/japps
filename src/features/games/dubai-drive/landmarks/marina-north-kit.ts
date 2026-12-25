@@ -9,13 +9,15 @@ import {
   facade,
   grow,
   lamp,
-  Model,
+  type Model,
   metal,
   paint,
   type Vec,
 } from "./coat";
-import { boxy, Faces, name, wall } from "./jlt-kit";
+import { boxy, Faces, name, panel, wall } from "./jlt-kit";
 import type { Point } from "./kit";
+import { Street } from "./street-kit";
+import { type LetterLook, letters, widthOf } from "./street-signs";
 
 /** World position of the origin of all plans. */
 export const MARINA: Point = [-13600, 13200];
@@ -346,7 +348,7 @@ export function group(
   reach: number,
   build: (m: Model, signs: THREE.Object3D[]) => void,
 ) {
-  const m = new Model(reach);
+  const m = new Street(reach);
   const signs: THREE.Object3D[] = [];
   m.at(-x, 0, -z, 0, () => build(m, signs));
   const all = m.build();
@@ -368,13 +370,41 @@ export const words = (
   y: number,
   out = 0.3,
   /** Small names go early: 30 m of distance for each metre of width. */
-  reach = Math.min(1100, wide * 30),
+  more: number | LetterLook = Math.min(1100, wide * 30),
 ) => {
   const [u, v] = place(s, [x, out]);
+  const reach = typeof more === "number" ? more : undefined;
   return name(text, wide, color, [[[u, y, v], s.turn]], { reach });
 };
 
 export type Sign = Parameters<typeof words>;
+
+const isDark = (hex: string) => {
+  const v = Number.parseInt(hex.slice(1), 16);
+  return (v >> 16) * 0.3 + ((v >> 8) & 255) * 0.6 + (v & 255) * 0.1 < 128;
+};
+
+/**
+ * The same name in raised letters that go into the model itself: pale ones
+ * shine after dark, dark ones stand before a glow.
+ */
+export function inscribe(
+  m: Model,
+  [text, wide, color, s, x, y, out = 0.3, more]: Sign,
+) {
+  const look = typeof more === "object" ? more : {};
+  const [u, v] = place(s, [x, out]);
+  const dark = isDark(color);
+  letters(m, text, [u, y, v], s.turn, {
+    high: wide / widthOf(text, { ...look, high: 1 }),
+    wide,
+    color,
+    deep: Math.min(0.18, wide / 40),
+    light: dark ? "back" : "front",
+    glow: dark ? "#fff0d8" : color,
+    ...look,
+  });
+}
 /** Builds one tower; what it is called is written on it later. */
 export type Tower = (m: Model, signs: Sign[]) => void;
 
@@ -535,4 +565,150 @@ export function each(
   build: (s: Side, k: number) => void,
 ) {
   for (const [k, s] of walls.entries()) on(m, s, () => build(s, k));
+}
+
+/** Middle of a stretch of a path, as a wall to build on. */
+export function pieces(path: Point[], wide: number): Side[] {
+  const list: Side[] = [];
+  for (const s of sides(path).slice(0, -1)) {
+    const n = Math.max(1, Math.round(s.w / wide));
+    for (let k = 0; k < n; k++) {
+      const w = s.w / n;
+      const [x, z] = place(s, [-s.w / 2 + w * (k + 0.5), 0]);
+      list.push({ ...s, x, z, w });
+    }
+  }
+  return list;
+}
+
+/** The path moved outwards by `d` metres, its corners kept. */
+export const beside = (path: Point[], d: number): Point[] => {
+  const all = sides(path).slice(0, -1);
+  return path.map((p, i): Point => {
+    const near = [all[i - 1], all[i]].filter(Boolean);
+    const [x, z] = [0, 1].map((k) =>
+      near.reduce(
+        (s, { turn }) => s + (k ? Math.cos(turn) : Math.sin(turn)),
+        0,
+      ),
+    );
+    const k = (d * near.length) / (x * x + z * z || 1);
+    return [p[0] + x * k, p[1] + z * k];
+  });
+};
+/** Rounds the corners of a path by cutting them twice. */
+export const soft = (path: Point[], turns = 2): Point[] => {
+  let line = path;
+  for (let t = 0; t < turns; t++)
+    line = line.flatMap((p, i): Point[] => {
+      const q = line[i + 1];
+      if (!q) return [p];
+      const mix = (k: number): Point => [
+        p[0] + (q[0] - p[0]) * k,
+        p[1] + (q[1] - p[1]) * k,
+      ];
+      return i === 0 ? [p, mix(0.75)] : [mix(0.25), mix(0.75)];
+    });
+  return line;
+};
+
+/** A slab between two lines that run side by side, however they bend. */
+export function shelf(
+  f: Faces,
+  edge: Point[],
+  back: Point[],
+  y0: number,
+  y1: number,
+) {
+  const at = ([x, z]: Point, y: number): Vec => [x, y, z];
+  for (let i = 1; i < edge.length; i++) {
+    const [a, b, c, d] = [edge[i - 1], edge[i], back[i], back[i - 1]];
+    f.quad(at(a, y0), at(b, y0), at(b, y1), at(a, y1));
+    f.quad(at(a, y1), at(b, y1), at(c, y1), at(d, y1));
+    f.quad(at(d, y0), at(c, y0), at(b, y0), at(a, y0));
+  }
+}
+
+/**
+ * A box with blank flanks and one open front at z: glass behind a frame, rails
+ * before every storey and round the terrace on its roof.
+ */
+export function box(
+  m: Model,
+  [x0, x1]: Point,
+  [y0, y1]: Point,
+  z: number,
+  {
+    wall,
+    glass,
+    rail,
+    deep = 12,
+    back = 0.6,
+    storey = 4.4,
+  }: {
+    wall: Finish;
+    glass: Finish;
+    rail: Finish;
+    deep?: number;
+    /** Metres the glass stands behind the frame. */
+    back?: number;
+    storey?: number;
+  },
+) {
+  const f = new Faces();
+  block(f, [x0, x1], [y0, y1], [z - deep, z - back - 0.1]);
+  hoop(f, [x0, x1], [y0, y1], [z - back - 0.15, z], 0.5);
+  const n = Math.max(1, Math.round((y1 - y0) / storey));
+  const at = (i: number) => y0 + ((y1 - y0) * i) / n;
+  for (let i = 1; i < n; i++)
+    block(
+      f,
+      [x0 + 0.4, x1 - 0.4],
+      [at(i) - 0.4, at(i) + 0.1],
+      [z - back - 0.1, z - 0.05],
+    );
+  f.into(m, wall);
+  panel(m, x0 + 0.5, x1 - 0.5, y0 + 0.5, y1 - 0.5, z - back, glass);
+  m.fine = true;
+  for (let i = 0; i < n; i++) {
+    const y = at(i) + (i ? 0.1 : 0.5);
+    panel(m, x0 + 0.5, x1 - 0.5, y, y + 1.05, z - 0.1, rail);
+  }
+  f.band(
+    [
+      [x0 + 0.1, z - 6],
+      [x0 + 0.1, z - 0.2],
+      [x1 - 0.1, z - 0.2],
+      [x1 - 0.1, z - 6],
+    ],
+    y1,
+    y1 + 1.1,
+  );
+  f.into(m, rail);
+  m.fine = false;
+}
+
+/** Posts and slats of timber over a terrace. */
+export function pergola(
+  m: Model,
+  [x0, x1]: Point,
+  [z0, z1]: Point,
+  [y0, y1]: Point,
+  f: Finish,
+) {
+  const s = new Faces();
+  for (const x of [x0, x1 - 0.18])
+    for (const z of [z0, z1 - 0.18])
+      block(s, [x, x + 0.18], [y0, y1], [z, z + 0.18]);
+  for (const z of [z0, z1 - 0.18])
+    block(s, [x0 - 0.4, x1 + 0.4], [y1, y1 + 0.24], [z, z + 0.18]);
+  s.into(m, f);
+  m.fine = true;
+  const n = Math.round((x1 - x0) / 0.7);
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + ((x1 - x0 - 0.12) * i) / n;
+    block(s, [x, x + 0.12], [y1 + 0.24, y1 + 0.4], [z0 - 0.4, z1 + 0.4]);
+  }
+  s.into(m, f);
+  m.fine = false;
 }

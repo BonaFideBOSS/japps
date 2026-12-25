@@ -2,6 +2,7 @@
 // Sayorah and Braih Street: rails in a bed of yellow blocks, pale strips to walk
 // on, steel railings on black and white kerbs, black fences at the stops and
 // striped crossings (photos MARINA-052, -098, -122, -154, clip 35790809).
+import * as THREE from "three";
 import { Model, metal, paint, paved, type Vec } from "./coat";
 import type { Point } from "./kit";
 import { TRACK } from "./marina-street-data";
@@ -13,6 +14,7 @@ import {
   near,
   tramRail,
 } from "./marina-street-kit";
+import { crossing, crossingWords } from "./tram-crossing";
 
 const SITE: Point = [-13600, 13200];
 /** Top of the paving: just over the island that the map draws there. */
@@ -21,10 +23,10 @@ const TOP = 0.225;
 const BLOCKS = paved("#bb9c66", 0.4, 0.2);
 const RAIL = metal("#6f7274");
 const GROOVE = paint("#2e2d2c");
-const YELLOW = paint("#d8c13a", 0.15);
+const _YELLOW = paint("#d8c13a", 0.15);
 const DARK = paint("#4b4a48");
-const RED = paint("#b4322d", 0.1);
-const WHITE = paint("#e8e6df", 0.1);
+const _RED = paint("#b4322d", 0.1);
+const _WHITE = paint("#e8e6df", 0.1);
 
 /** What stands on both kerbs from one distance to the next. */
 type Edge = "rail" | "fence" | "open";
@@ -156,36 +158,42 @@ function stretch(p: number, q: number) {
       else near(m, () => archFence(m, on));
     }
   }
+  let words = new THREE.Group();
   near(m, () => {
-    for (const d of CROSSINGS) if (d >= p && d < q) crossing(m, d, mid);
+    words = crossings(
+      m,
+      CROSSINGS.filter((d) => d >= p && d < q),
+      mid,
+    );
   });
-  return m.build();
+  const group = m.build();
+  group.add(words);
+  return group;
 }
 
-/** Yellow and dark stripes across the track, between red and white edges. */
-function crossing(m: Model, d: number, mid: ReturnType<typeof place>) {
-  const at = place(d);
-  const next = place(d + 1);
-  const turn = heading([at.x, at.z], [next.x, next.z]);
-  m.at(at.x - mid.x, 0, at.z - mid.z, turn, () => {
+/** The crossings of a stretch with their words, which lie on the ground. */
+function crossings(m: Model, ds: number[], mid: ReturnType<typeof place>) {
+  const words = new THREE.Group();
+  for (const d of ds) {
+    const at = place(d);
+    const next = place(d + 1);
+    const turn = heading([at.x, at.z], [next.x, next.z]);
     const platform = PLATFORMS.some(([a, b]) => d > a - 6 && d < b + 6);
     const left = platform ? -Math.min(at.left - 0.4, 5.5) : 0.4 - at.left;
-    const n = Math.round((at.right - 0.4 - left) / 0.55);
-    const w = (at.right - 0.4 - left) / n;
-    for (let i = 0; i < n; i++)
-      m.box(
-        [0, TOP - 0.03, left + (i + 0.5) * w],
-        [2.8, 0.05, w],
-        i % 2 ? DARK : YELLOW,
-      );
-    for (const s of [1, -1])
-      for (let i = 0; i < n; i++)
-        m.box(
-          [s * 1.6, TOP - 0.03, left + (i + 0.5) * w],
-          [0.36, 0.05, w],
-          i % 2 ? RED : WHITE,
-        );
-  });
+    const across: Point = [left + 0.75, at.right - 1.15];
+    m.at(at.x - mid.x, 0, at.z - mid.z, turn, () =>
+      crossing(m, 0, across, TOP),
+    );
+    for (const round of [0, Math.PI]) {
+      const [a, b] = across;
+      const side = new THREE.Group();
+      side.add(crossingWords([0], round ? [-b, -a] : across, TOP));
+      side.position.set(at.x - mid.x, 0, at.z - mid.z);
+      side.rotation.y = turn + round;
+      words.add(side);
+    }
+  }
+  return words;
 }
 
 /** All of it, in lengths of some 120 metres that are built one by one. */

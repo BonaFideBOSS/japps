@@ -12,9 +12,16 @@
     {
       "id": "8db82058",
       "name": "Dubai Creek Tower",
-      "floors": 27,
+      "floors": 29,
       "height": 117,
-      "source": "Wikipedia: Dubai Creek Tower (Deira), 27 floors, 117 m"
+      "source": "Wikipedia: Dubai Creek Tower (Deira), 27 floors, 117 m | propsearch.ae/dubai/dubai-creek-tower-deira and CTBUH: 117 m, 29 storeys, 1995; photographs",
+      "style": "glass",
+      "look": "balcony_stacks",
+      "glass": "blue",
+      "crown": "dome",
+      "podium": 3,
+      "wall": "#d8d4c8",
+      "trim": "#f2f0ea"
     },
     {
       "id": "0e384e53",
@@ -65,9 +72,8 @@
     {
       "id": "ddfd56ba",
       "name": "City Centre Deira",
-      "style": "mall",
-      "sign": "City Centre Deira",
-      "source": "name on the map and its shops"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-deira.ts"
     },
     {
       "id": "0466e03a",

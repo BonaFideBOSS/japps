@@ -6,6 +6,7 @@ from rasterio.transform import from_origin
 from scipy import ndimage as ndi
 
 from common import *
+import sites
 
 W, H = NX * BLOCK, NY * BLOCK
 TOP = Y0 + H
@@ -27,6 +28,7 @@ wet = [x for x in wet if not x.is_empty]
 tree = shapely.STRtree(wet)
 N, PAD = BLOCK // RES, 12
 out = np.full((NY * N, NX * N), 1, np.uint8)
+LAND = shapely.make_valid(shapely.union_all(sites.rings("land")))  # beaches that are wider today than on the map
 for j in range(NY):
     for i in range(NX):
         x0, y1 = X0 + i * BLOCK - PAD * RES, TOP - j * BLOCK + PAD * RES
@@ -36,7 +38,7 @@ for j in range(NY):
         if not hit:
             continue
         # Supersample so the shoreline keeps sub-pixel accuracy.
-        m = rasterize([(x, 1) for x in hit], out_shape=(size * 2, size * 2),
+        m = rasterize([(x, 1) for x in hit] + [(x, 0) for x in shapely.get_parts(LAND) if x.intersects(area)], out_shape=(size * 2, size * 2),
                       transform=from_origin(x0, y1, RES / 2, RES / 2), dtype="uint8")
         d = (ndi.distance_transform_edt(m) - ndi.distance_transform_edt(1 - m)) * RES / 2
         d = (d[::2, ::2] + d[1::2, ::2] + d[::2, 1::2] + d[1::2, 1::2]) / 4

@@ -16,8 +16,10 @@ import {
   type Vec,
 } from "./coat";
 import { grille } from "./grille";
-import { name, panel } from "./jlt-kit";
+import { name } from "./jlt-kit";
 import type { Point } from "./kit";
+
+export { THE_BRIDGE, theBridge } from "./jbr-bridge";
 
 /** Turn that lays local x along the way from a to b. */
 const heading = (a: Point, b: Point) => Math.atan2(a[1] - b[1], b[0] - a[0]);
@@ -531,99 +533,6 @@ export function movenpickBridge() {
       [[out[0] + px, out[1], out[2] + pz], turn],
     ]),
   );
-  return group;
-}
-
-// ----- The Bridge restaurant -----
-
-export const THE_BRIDGE: Point = [-14225.8, 13298.4];
-
-/** White restaurant across the street, with a shop on the ground at the sea. */
-export function theBridge() {
-  const m = new Model(700);
-  const white = paint("#dcd6c9", 0.5);
-  const trim = paint("#e4dfd3", 0.6);
-  const [W, D, shop] = [57, 16.4, 36.5];
-  slab(m, [0, W], [6.7, 11], [0, D], white);
-  slab(m, [0, shop], [6.62, 6.7], [0, D], paint("#d9cba6", 0.9));
-  // Beams run from the podium to the shop under the floor.
-  for (let i = 0; i < 5; i++) {
-    const z = 0.35 + (i * (D - 0.7)) / 4;
-    slab(m, [0, shop], [6.05, 6.65], [z - 0.35, z + 0.35], white);
-  }
-  for (const x of [6, 14, 22, 30])
-    for (const z of [2.4, 6.3, 10.2, 14])
-      m.box([x, 6.55, z], [0.45, 0.07, 0.45], downlight);
-  // The shop on the ground, and the stair tower beside it.
-  slab(m, [shop, W], [-1, 6.7], [0, D], paint("#3a3d42", 0.25));
-  slab(m, [39.3, 47.9], [-1, 11.4], [D, D + 8.5], white);
-  const glass = facade("#4c4f52", "#66787c", {
-    pane: 2.2,
-    storey: 3.6,
-    band: 0.05,
-    pier: 0.05,
-    depth: 0.2,
-  });
-  for (const back of [false, true])
-    m.at(back ? W : 0, 0, back ? 0 : D, back ? Math.PI : 0, () => {
-      const at = (x: number) => (back ? W - x : x);
-      const span = (x0: number, x1: number): Point =>
-        back ? [at(x1), at(x0)] : [x0, x1];
-      const window = facade("#e9e3d6", "#2f3a3f", {
-        pane: 1.5,
-        storey: 2.1,
-        band: 0.02,
-        pier: 0.07,
-        depth: 0.25,
-      });
-      for (const [x0, x1] of [
-        [3, 13.5],
-        [24.5, 35],
-        [38, 46],
-      ]) {
-        const [l, r] = span(x0, x1);
-        panel(m, l, r, 7.6, 9.7, 0.04, window);
-        slab(m, [l - 0.3, r + 0.3], [7.3, 7.6], [0, 0.35], trim);
-        slab(m, [l - 0.2, r + 0.2], [9.7, 9.9], [0, 0.25], trim);
-      }
-      // Middle bay with a small gable.
-      const [l, r] = span(16.2, 21.8);
-      slab(m, [l, r], [6.4, 12.6], [-1, 0.9], white);
-      const c = (l + r) / 2;
-      m.tower(
-        [
-          {
-            y: 12.6,
-            p: rect(r - l + 0.8, 2.6).map(([x, z]): Point => [x + c, z]),
-          },
-          { y: 13.7, p: rect(0.6, 2.6).map(([x, z]): Point => [x + c, z]) },
-        ],
-        trim,
-        trim,
-      );
-      panel(m, c - 0.8, c + 0.8, 7.3, 9.6, 0.94, window);
-      slab(m, [0, l], [11, 11.3], [-0.5, 0.35], trim);
-      slab(m, [r, W], [11, 11.3], [-0.5, 0.35], trim);
-      balustrade(m, 0.3, l - 0.2, 11.3, 0, trim);
-      balustrade(m, r + 0.2, W - 0.3, 11.3, 0, trim);
-      // Shop windows, a yellow board and white posters.
-      const [s0, s1] = span(shop + 0.6, W - 0.6);
-      panel(m, s0, s1, 0.2, 3.9, 0.05, glass);
-      panel(m, s0, s1, 4.4, 6.2, 0.06, paint("#3a3d42", 0.3));
-      const [y0, y1] = span(shop + 1, shop + 6);
-      slab(m, [y0, y1], [0.4, 5.9], [0, 0.12], paint("#f2b91d", 0.9));
-      const [w0, w1] = span(shop + 6.4, shop + 9);
-      slab(m, [w0, w1], [0.6, 5.7], [0, 0.12], paint("#f3f2ee", 0.9));
-    });
-  slab(m, [W - 0.05, W + 0.05], [0.3, 3.8], [1, D - 1], glass);
-  const group = m.build();
-  group.add(
-    name("The Bridge", 6, "#a3252b", [
-      [[10.5, 7.05, D + 0.42], 0],
-      [[10.5, 7.05, -0.42], Math.PI],
-    ]),
-  );
-  group.rotation.y = heading(THE_BRIDGE, [-14268.2, 13260.3]);
   return group;
 }
 

@@ -154,6 +154,89 @@ def footpath(line, bridged, low):
     return out
 
 
+def passages(pts, start, kind, width, lanes, layout, pick):
+    """Where one road runs above another, by piece: [(from, to, bit)] in metres along it. A raised road that stands on
+    walls becomes a bridge there (1), a cutting below a road on the ground gets a cover (2). `pick`: pieces to look at."""
+    own = np.repeat(np.arange(len(kind)), np.diff(start))
+    a = np.flatnonzero((own[:-1] == own[1:]) & (pick & ~np.isin(kind, (9, 12)))[own[:-1]])
+    p, q = pts[a, :3], pts[a + 1, :3]
+    # Only what lies near something raised or sunken, in squares of 40 m.
+    cells = lambda m: [np.floor((p[m, :2] + (q[m, :2] - p[m, :2]) * t) / 40).astype(np.int64) for t in np.linspace(0, 1, 9)]
+    code = lambda c: c[:, 0] * 1000003 + c[:, 1]
+    high = np.maximum(np.abs(p[:, 2]), np.abs(q[:, 2])) > 1.5
+    near = np.unique(np.concatenate([code(c + (i, j)) for c in cells(high) for i in (-1, 0, 1) for j in (-1, 0, 1)]))
+    a = a[np.any([np.isin(code(c), near) for c in cells(slice(None))], axis=0)]
+    # Steps of 3 m.
+    long = np.hypot(*(pts[a + 1, :2] - pts[a, :2]).T)
+    n = np.maximum(np.ceil(long / 3).astype(int), 1)
+    of, k = np.repeat(a, n), np.arange(n.sum()) - np.repeat(np.r_[0, np.cumsum(n)[:-1]], n)
+    lo, hi = (pts[of, :3] + (pts[of + 1, :3] - pts[of, :3]) * (t / np.repeat(n, n))[:, None] for t in (k, k + 1))
+    i, both = own[of], pts[of, 3].astype(int) & pts[of + 1, 3].astype(int)
+    z, half, foot, rail = (lo[:, 2] + hi[:, 2]) / 2, width[i].mean(1) / 2, (kind[i] >= 10) & (kind[i] < 20), kind[i] >= 20
+    line = shapely.linestrings(np.stack([lo[:, :2], hi[:, :2]], 1))
+    body = shapely.buffer(line, half, cap_style="flat")
+    walled = (z > 0.3) & ~rail & (both & 5 == 0) & (np.minimum(lo[:, 2], hi[:, 2]) <= 5.6)
+    ground = np.abs(z) <= 0.3
+    tree = shapely.STRtree(body)
+    up, down = tree.query(body, predicate="intersects")
+    m = (i[up] != i[down]) & (walled[up] | ground[up] & (z[down] < -2.4) & (both[down] & 2 == 0))
+    up, down = up[m], down[m]
+    room = z[up] - z[down] > np.where(foot[down], 2.9, np.where(rail[down], 4.6, 3.6))
+    up, down = up[room], down[room]
+    u = (hi - lo)[:, :2] / (np.hypot(*(hi - lo)[:, :2].T)[:, None] + 1e-9)
+    aside = np.abs((u[up] * u[down]).sum(1)) > 0.94
+    # A ramp beside a road may stand on its shoulder: only lanes below ask for a bridge.
+    c = (lo + hi)[:, :2] / 2
+    off = (c[up] - c[down])[:, 0] * u[down][:, 1] - (c[up] - c[down])[:, 1] * u[down][:, 0]  # to the right of the lower road
+    first, lane = layout[i[down]].reshape(-1, 2, 2).mean(1).T
+    right = half[down] - first
+    m = ~aside | (np.abs(off) - half[up] - 0.42 < np.where(off > 0, right, lane * lanes[i[down]] - right) - 0.3)
+    up, down = up[m], down[m]
+    at = np.r_[0, np.cumsum(np.hypot(*np.diff(pts[:, :2], axis=0).T))]
+    begin = at[start[:-1]][i]
+    s0 = at[of] + np.repeat(long, n) * k / np.repeat(n, n) - begin
+    s1 = s0 + np.hypot(*(hi - lo)[:, :2].T)
+    out = collections.defaultdict(list)
+    bridge = np.unique(up[walled[up]])
+    for v in bridge:
+        out[int(i[v])].append((s0[v] - 1.5, s1[v] + 1.5, 1))
+    # The cover also carries the pavements of the road above.
+    side = np.zeros(len(i))
+    w = ground[up]
+    np.maximum.at(side, down[w], np.where(foot[up[w]], 0.6, 2.4))
+    for v in np.unique(down[w]):
+        out[int(i[v])].append((s0[v] - side[v], s1[v] + side[v], 2))
+    return {i: spans(v) for i, v in out.items()}
+
+
+def spans(ranges, gap=9.0):
+    """Ranges of one kind joined where hardly anything lies between them."""
+    out = []
+    for bit in (1, 2):
+        for a, b, _ in sorted(r for r in ranges if r[2] == bit):
+            if out and out[-1][2] == bit and a - out[-1][1] < gap:
+                out[-1][1] = max(out[-1][1], b)
+            else:
+                out.append([a, b, bit])
+    return out
+
+
+def marked(p, ranges):
+    """A road with the bits of `passages` on its points; both ends of every range become points of it."""
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T))]
+    ends = np.clip([v for a, b, _ in ranges for v in (a, b)], 0, s[-1])
+    t = np.r_[s, [v for v in np.unique(ends) if np.abs(s - v).min() > 0.3]]
+    order = np.argsort(t, kind="stable")
+    t, old = t[order], np.r_[np.ones(len(s), bool), np.zeros(len(t) - len(s), bool)][order]
+    k = np.clip(np.searchsorted(s, t, "right") - 1, 0, len(s) - 2)
+    q = np.column_stack([np.interp(t, s, p[:, c]) for c in range(3)] + [p[k, 3].astype(int) & p[k + 1, 3].astype(int)])
+    q[old] = p
+    for a, b, bit in ranges:
+        m = (t >= a - 0.31) & (t <= b + 0.31)
+        q[m, 3] = q[m, 3].astype(int) | bit
+    return q
+
+
 def collect(want=None, green=None):
     """Arrays of every tile (or only those in `want`), and the road names they refer to.
     `green` tells how planted the surroundings of each road are."""
@@ -198,12 +281,16 @@ def collect(want=None, green=None):
     inside = shapely.contains_xy(border, a) & shapely.contains_xy(border, b)
     ta = np.column_stack([np.floor((pts[:, 0] - X0) / TILE), np.floor((TOP - pts[:, 1]) / TILE)]).astype(int)
     lo, hi = np.minimum.reduceat(ta, start[:-1]), np.maximum.reduceat(ta, start[:-1])
+    near = np.ones(len(kind), bool) if want is None else np.any([(lo <= np.add(t, 1)).all(1) & (hi >= np.subtract(t, 1)).all(1) for t in want], axis=0)
+    below = passages(pts, start, kind, width, lanes, layout, near)
     for i in range(len(kind)):
         if int(road[i]) in hidden:
             continue
         if want is not None and not any(lo[i, 0] <= t[0] <= hi[i, 0] and lo[i, 1] <= t[1] <= hi[i, 1] for t in want):
             continue
         p = pts[start[i]:start[i + 1]]
+        if i in below:
+            p = marked(p, below[i])
         if not inside[i]:  # finer pieces make a cleaner cut at the border
             p = np.vstack([p[:1], *[u + (v - u) * np.linspace(0, 1, max(2, int(np.hypot(*(v - u)[:2]) / 60) + 1))[1:, None]
                                     for u, v in zip(p[:-1], p[1:])]])

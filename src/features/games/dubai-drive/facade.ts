@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { hallFace, homeOpenings, homeParts, homeWalls } from "./homes/paint";
 import { gridOf, lookOf, TRIMS, zoneGlsl } from "./layout";
 import { patch } from "./shaders";
+import { towerBay, towerParts, towerSurface, towerWall } from "./towers/paint";
 
 /** What glass sees: the sky, a broken skyline and the ground. */
 export const mirror = /* glsl */ `
@@ -43,7 +44,7 @@ const lin = (c: number[]) =>
 /** `far` leaves out what the boxes of the skyline never have, here and below. */
 const parts = (far = false) => /* glsl */ `
 const vec3 TRIM[16] = vec3[16](${TRIMS.map((c) => `vec3(${lin(c)})`).join(", ")});
-${zoneGlsl}${far ? "" : homeParts}
+${zoneGlsl}${far ? "" : homeParts}${far ? "" : towerParts}
 // Ray-traced opening in cell space: x coverage, y visible side wall, z sunlight
 // on the back. "wide" openings run on from bay to bay without side walls.
 vec3 hole(vec2 p, vec2 size, vec2 lo, vec2 hi, float depth, float wide, vec3 Vt, vec3 Lt, vec2 fw, float near, out vec2 q) {
@@ -134,7 +135,9 @@ float gm = 0., f0 = .1; vec3 coat = vec3(1.), Ng = N, glint = vec3(0.);
 ${
   far
     ? ""
-    : /* glsl */ `if (style > 39.) {
+    : /* glsl */ `if (style > 69.5) {
+${towerSurface}
+} else if (style > 39.) {
   // Concrete, walls and piers.
   base *= .76 + .3 * g3.r + .14 * g4.g;
   if (style == 45.) {
@@ -270,6 +273,9 @@ ${
   if (home || look == 29.) type = odd = G = 0.;
   if (look == 29.) S = 100.;
   float n = home ? floor((L - .7) / B + .1) : floor(L / B + .01), P = .5 * (L - n * B);
+  bool own = look == 30.;
+  float extra = 0., tall_ = H, gaps = 0., across_ = 1., lights_ = 1.;
+  ${far ? "" : `if (own) {${towerWall}  }`}
   float u = vWall.x, v = vWall.y;
   vec2 p = vec2(u - P, v - G), size = vec2(B, S);
   float c = clamp(floor(p.x / B), 0., max(n - 1., 0.)), s = floor(p.y / S);
@@ -382,6 +388,8 @@ ${
     }
   } else if (home) {
 ${far ? "" : homeWalls}
+  } else if (own) {
+${far ? "" : towerBay}
   } else if (look == 19.) {
     lo = vec2(.5 * B - .65, 1.2); hi = vec2(.5 * B + .65, min(4.8, H - 1.)); depth = .45; arched = 1.; frameC = vec3(.12, .08, .05);
     wall = mix(wall, vec3(.75, .7, .6), smoothstep(.25, .2, abs(v - H + .6)));
@@ -452,7 +460,7 @@ ${far ? "" : homeWalls}
     float on = step(mix(.95, .42, busy), hash12(floor(cell * vec2(.34, 1.)) + seed * 3.7));
     vec3 lamp = mix(vec3(1., .7, .42), vec3(.82, .9, 1.), step(.55, hd));
     glint += early(lamp) * gm * (1. - sp) * mix((.02 + .22 * busy) * EARLY, awake(on, hash12(cell * 2.3 + 5.)), near * .7 + .3) * uNight * (.3 + 1.5 * hc) * mix(1., .5 + in_.r, near);
-  } else if (look < 21. || home) {
+  } else if (look < 21. || home || own) {
     // --- windows and balconies ---------------------------------------------------
     vec2 q;
     vec3 h = hole(pp, ss, lo, hi, depth, wide, Vt, Lt, fw, near, q);
@@ -507,8 +515,8 @@ ${far ? "" : homeWalls}
       float drop = Lt.z > 0. ? 1.5 * max(Lt.y, .1) / max(Lt.z, .15) : 1.;
       float under = smoothstep(S - .25 - drop, S - .1 - drop, q0.y);
       face *= mix(1., .55, under * painted * body); face *= 1. - .3 * smoothstep(S - 1.4, S, q0.y) * body;
-      vec3 rim = rail < .5 ? (dot(trim_, vec3(.33)) > .5 ? trim_ : mix(base, vec3(.75), .35)) * dust : base * dust;
-      float across = look == 6. ? 1. : stripe((p.x - .1) / B, 1. - .2 / B, fw.x / B);
+      vec3 rim = own ? trim_ * dust : rail < .5 ? (dot(trim_, vec3(.33)) > .5 ? trim_ : mix(base, vec3(.75), .35)) * dust : base * dust;
+      float across = own ? across_ : look == 6. ? 1. : stripe((p.x - .1) / B, 1. - .2 / B, fw.x / B);
       float tray = stripe((p.y + .22) / S, .24 / S, fw.y / S) * across * body * painted;
       float guard = stripe(p.y / S, 1.05 / S, fw.y / S) * across * body * painted;
       if (rail < .5) face = mix(face, rim, guard);
@@ -529,7 +537,7 @@ ${far ? "" : homeWalls}
     // In one home of twenty a television is all the light there is.
     vec3 screen = vec3(1.);
     if (uNight > .5 && home * near > .3 && hd > .95) screen = vec3(.45, .66, 1.1) * (.75 + .35 * noise4(vec2(uTime * .3, he * 200.)).r);
-    glint += screen * early(lamp) * glow * mix((1. - home) * .3 * EARLY, look == 13. ? on : awake(on, hash12(cell * 2.3 + 5.)), near * .6 + .4) * uNight * (look == 13. ? .8 : .4 + 1.5 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
+    glint += lights_ * screen * early(lamp) * glow * mix((1. - home) * .3 * EARLY, look == 13. ? on : awake(on, hash12(cell * 2.3 + 5.)), near * .6 + .4) * uNight * (look == 13. ? .8 : .4 + 1.5 * hc) * mix(vec3(1.), mix(in_.rgb * 1.7 * (1.1 - in_.a * .5), cloth * 1.6, cover), near);
     if (look == 18.) glint += gm * vec3(1., .74, .46) * uNight * .4;
   } else if (look == 26.) face = rubble(vec2(vWorldP.x + vWorldP.z, vWorldP.y * 2.));
   else if (look == 25.) { gRough = .42; gMetal = .35; face *= .8 + .3 * stripe(v / 2.4, .94, fw.y / 2.4); }
@@ -548,19 +556,23 @@ ${far ? "" : homeWalls}
     float solid = stripe(v / storey, .2, fw.y / storey);
     float tier = stripe(ub / 11.2, .09, fw.x / 11.2);
     float w = vWorldP.y;
-    float band = 1. - smoothstep(5.5, 6.2, min(abs(w - 78.), abs(w - 590.)));
-    band = max(band, 1. - smoothstep(6.5, 7.2, min(min(abs(w - 160.), abs(w - 278.)), min(abs(w - 402.), abs(w - 504.)))));
+    float band = 1. - smoothstep(4., 4.6, min(abs(w - 78.), abs(w - 590.)));
+    band = max(band, 1. - smoothstep(4.6, 5.2, min(min(abs(w - 160.), abs(w - 278.)), min(abs(w - 402.), abs(w - 504.)))));
     float top = smoothstep(624., 640., w);
-    vec3 steel_ = vec3(.36, .385, .41);
-    face = mix(vec3(.028, .038, .046), vec3(.1, .11, .118), solid);
+    vec3 steel_ = vec3(.74, .76, .77);
+    face = mix(vec3(.4, .485, .51), vec3(.58, .61, .61), solid);
+    // A fine golden line runs round every storey.
+    face = mix(face, vec3(.62, .5, .34), .8 * stripe(v / storey + .62, .045, fw.y / storey));
     fin = max(fin, tier);
-    face = mix(face, steel_ * .85, fin * .8);
-    vec3 louvre = vec3(.17, .145, .115) * (.5 + .7 * stripe(v / .55, .55, fw.y / .55));
+    face = mix(face, steel_ * .9, fin * .8);
+    vec3 louvre = vec3(.6, .53, .43) * (.55 + .6 * stripe(v / .55, .55, fw.y / .55));
     face = mix(face, louvre, band * (1. - fin * .4));
     face = mix(face, steel_ * (.6 + .4 * stripe(v / 3.7, .8, fw.y / 3.7)), top);
+    // Silver by day; after dark only its own lights show.
+    face *= mix(1., .13, uNight);
     gm = (1. - fin * .6) * (1. - band * .9) * (1. - solid * .45) * (1. - top * .5);
     Ng = normalize(N + (T * (hash12(cell + 3.) - .5) + vec3(0., hash12(cell + 9.) - .5, 0.)) * .02 * near);
-    f0 = .24; coat = vec3(.9, .97, 1.);
+    f0 = .32; coat = vec3(.9, .97, 1.);
     glint += (gm + fin) * uSunColor * pow(max(dot(reflect(V, Ng), uSun), 0.), 260.) * 5. * GLINT;
     gRough = .38; gMetal = fin * .5;
     float on = step(.8, hash12(cell * vec2(.37, 1.3) + seed * 3.7));
@@ -695,6 +707,8 @@ ${hallFace}
   face *= 1. - .25 * smoothstep(1.6, 0., v) * (.3 + .7 * g2.b);
   if (!home) face *= mix(.86, 1., smoothstep(0., 20., v));
   if (look != 3. && look != 5.) face *= 1. - .16 * smoothstep(.55, .95, g2.r) * smoothstep(H - 9., H, v);
+  // Shops and lobbies of these towers are lit all evening.
+  if (own) { face *= mix(1., mix(.6, .36, smoothstep(5., 45., v)), uNight); glint += gm * step(15.5, extra) * vec3(1., .8, .54) * (uNight * .55 + uDay * .02); H = tall_; }
   base = face;
 }
 if (gm > .01) {
@@ -704,7 +718,7 @@ if (gm > .01) {
 }
 // Pale walls, sand and paving light each other from all sides: near the ground
 // shade is never as dark as the open sky alone would make it.
-float among = isRoof ? 0. : style > 39.5 ? 1. : smoothstep(60., 20., H);
+float among = isRoof ? 0. : style > 39.5 && style < 69.5 ? 1. : smoothstep(60., 20., H);
 glint += base * vec3(.105, .125, .155) * uDay * among * (1. - gm) * (1. - .55 * max(dot(N, uSun), 0.));
 gGlow += glint;
 diffuseColor.rgb = base;
@@ -726,6 +740,8 @@ if (close_ > 0. && !isRoof && abs(N.y) < .5) {
 
 /** Within this many metres balconies and other details are real geometry. */
 export const fitRange = { value: 200 };
+/** The same for towers with a description of their own. */
+export const towerRange = { value: 500 };
 
 export function buildingMaterial(side: THREE.Side = THREE.FrontSide) {
   return patch(
@@ -737,7 +753,7 @@ export function buildingMaterial(side: THREE.Side = THREE.FrontSide) {
 vNormalW = mat3(modelMatrix) * objectNormal;
 vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
       fragmentHead: fragmentHead(),
-      uniforms: { uFitRange: fitRange },
+      uniforms: { uFitRange: fitRange, uTowers: towerRange },
       color: facadeFragment(),
       normal: plaster,
     },
@@ -761,10 +777,10 @@ export function railMaterial() {
     }),
     "dubai-rail",
     {
-      vertexHead: `attribute vec4 aWall; attribute vec4 aColor; varying vec3 vWorldP; varying vec3 vNormalW; varying vec3 vRail;`,
-      vertexMain: `vRail = vec3(aWall.xy, aColor.r); vNormalW = mat3(modelMatrix) * objectNormal;
+      vertexHead: `attribute vec4 aWall; attribute vec4 aColor; varying vec3 vWorldP; varying vec3 vNormalW; varying vec3 vRail; varying vec4 vTint;`,
+      vertexMain: `vRail = vec3(aWall.xy, aColor.r + aColor.a); vTint = aColor; vNormalW = mat3(modelMatrix) * objectNormal;
 vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
-      fragmentHead: `varying vec3 vWorldP; varying vec3 vNormalW; varying vec3 vRail;${mirror}`,
+      fragmentHead: `varying vec3 vWorldP; varying vec3 vNormalW; varying vec3 vRail; varying vec4 vTint;${mirror}`,
       color: /* glsl */ `
 vec3 V = normalize(vWorldP - cameraPosition), N = normalize(vNormalW);
 if (dot(V, N) > 0.) N = -N;
@@ -774,6 +790,7 @@ vec2 fw = fwidth(vRail.xy);
 if (vRail.z > .5) {
   gGlow = fr * cityMirror(reflect(V, N), vWorldP);
   diffuseColor = vec4(.1, .15, .15, .3 + .6 * fr);
+  if (vTint.a > .5) diffuseColor = vec4(pow(vTint.rgb, vec3(2.2)) * .55, .5 + .45 * fr);
 } else {
   // Steel uprights; blending turns them into a grey veil further away.
   float bar = max(stripe(vRail.x / .13, .16, fw.x / .13), stripe(vRail.y - .06, .04, fw.y));

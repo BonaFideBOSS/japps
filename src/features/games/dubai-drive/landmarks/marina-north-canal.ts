@@ -10,6 +10,7 @@ import {
   oval,
   paint,
   panels,
+  weave,
 } from "./coat";
 import { Faces, panel } from "./jlt-kit";
 import type { Point } from "./kit";
@@ -409,32 +410,40 @@ export function damacHeights(m: Model, signs: Sign[] = []) {
     m.box([0, roof + 9, 0], [wide(roof) * 1.5, 0.6, 14.4], white);
   });
   const deck: Side4 = from(HEIGHTS, 318);
-  // Parking floors behind slotted white stone; the lobby cuts into the south.
-  const stone = panels("#cfd0cb", 1.8, 0.9, 0, 0.12);
-  const mesh = facade("#a9aaa4", "#3a3f41", {
+  // Parking floors behind grey-sand stone; strips and slots of slanted lattice.
+  const stone = panels("#b3aca0", 1.8, 0.9, 0, 0.12);
+  const mesh = facade("#a29c90", "#3a3f41", {
     pane: 0.9,
     storey: 1.9,
     band: 0.16,
     pier: 0.3,
     depth: 0.25,
   });
+  const lace = weave("#c4bdb0", "#3a3d3c", 0.55, 0.2);
+  const hall = shop("#4c6a66", "#1f6a66");
   each(m, deck, (s, k) => {
-    panel(m, -s.w / 2, s.w / 2, k === 2 ? 6 : 0, 21, 0, stone);
+    const h = s.w / 2;
+    const f = new Faces();
     if (k === 2) {
-      panel(m, -s.w / 2, s.w / 2, 0, 6, -4, shop("#1f3a33", "#2c5a4c"));
-      const f = new Faces();
-      f.slab(
-        [
-          [-s.w / 2, -4],
-          [-s.w / 2, 0],
-          [s.w / 2, 0],
-          [s.w / 2, -4],
-        ],
-        5.7,
-        6,
-      );
-      f.into(m, paint("#b9bab5"));
-    } else
+      // Towards the bay: a glass hall on a plinth turns the corner to the right.
+      panel(m, -h, 4.6, 0, 21, 0, stone);
+      panel(m, 4.6, h, 6.6, 21, 0, stone);
+      for (let i = 0; i < 7; i++)
+        panel(m, -h + 0.9 + i * 1.55, -h + 2 + i * 1.55, 3.4, 20, 0.05, lace);
+      for (const y of [10.4, 13.4, 16.4])
+        panel(m, -3.6, 5.4, y, y + 1.5, 0.05, lace);
+    } else if (k === 3) {
+      panel(m, -h, -h + 11, 6.6, 21, 0, stone);
+      panel(m, -h + 11, h, 0, 21, 0, stone);
+      // Short dark slits lie scattered over the narrow end.
+      for (let i = 0; i < 16; i++) {
+        const x = -h + 2 + ((i * 7.3) % (s.w - 6));
+        const y = 8.4 + ((i * 4.7) % 11);
+        block(f, [x, x + 2 + (i % 3)], [y, y + 0.28], [-0.1, 0.05]);
+      }
+      f.into(m, paint("#3a3b3a"));
+    } else {
+      panel(m, -h, h, 0, 21, 0, stone);
       for (const y of [6.4, 10.6, 14.8])
         for (const [a, b] of k === 0
           ? [[-0.44, 0.44]]
@@ -443,7 +452,37 @@ export function damacHeights(m: Model, signs: Sign[] = []) {
               [0.03, 0.44],
             ])
           panel(m, a * s.w, b * s.w, y, y + 2, 0.06, mesh);
+    }
+    if (k < 2) return;
+    const [x0, x1] = k === 2 ? [4.6, h] : [-h, -h + 11];
+    panel(m, x0, x1, 1.2, 6.6, -2, hall);
+    block(f, [x0, x1], [0, 1.2], [-2, 0.4]);
+    block(f, [x0, x1], [6.2, 6.7], [-2, 0.02]);
+    if (k === 2) block(f, [x0 - 0.3, x0], [1.2, 6.6], [-2, 0]);
+    else block(f, [x1, x1 + 0.3], [1.2, 6.6], [-2, 0]);
+    f.into(m, paint("#d6d2c8", 0.2));
+    m.fine = true;
+    f.band(
+      [
+        [x0, 0.3],
+        [x1, 0.3],
+      ],
+      1.25,
+      2.3,
+    );
+    f.into(m, metal("#86ada4", 0.05));
+    m.fine = false;
   });
+  const [px, pz] = place(deck[2], [deck[2].w / 2 - 0.9, -0.9]);
+  m.bar(
+    [
+      [px, 1.2, pz],
+      [px, 6.4, pz],
+    ],
+    0.55,
+    paint("#e6e4de", 0.2),
+    12,
+  );
   m.plate({ y: 20.8, p: HEIGHTS }, paint("#a8a99f"));
   signs.push(["DAMAC HEIGHTS", 12, "#e9edee", deck[0], -6, 18.6, 0.3]);
   signs.push(["DAMAC HEIGHTS", 11, "#eef0ef", deck[2], 5, 17, 0.3]);
@@ -559,8 +598,9 @@ export function cayan(m: Model, signs: Sign[] = []) {
     [592.5, -990.9],
   ];
   const black = louvres("#34393c", 4, 0.28, 0.1);
+  const grey = louvres("#949b9f", 4, 0.42, 0.18);
   m.solid(grow(wing, -0.6), 0, 5.2, shop(), white);
-  m.solid(wing, 5.2, 14.5, black, paint("#9b9d99"));
+  m.solid(wing, 5.2, 14.5, grey, paint("#b0b3b0"));
   const upper: Point[] = [
     [580, -976],
     [592, -972],
@@ -581,8 +621,47 @@ export function cayan(m: Model, signs: Sign[] = []) {
       m.fine = false;
     });
   }
+  // The end towards DAMAC Heights is white: two storeys of smooth panels, tall
+  // dark windows, and beside each of them strips pierced with upright slots.
+  const plain = paint("#e2e2dd", 0.2);
+  const dark = shop("#3c4042", "#39464b");
+  for (const s of sides(wing).slice(4, 7)) {
+    on(m, s, () => {
+      const h = s.w / 2;
+      const n = Math.max(1, Math.round(s.w / 5.4));
+      panel(m, -h, h, 0, 9.8, 0.12, plain);
+      block(f, [-h, h], [9.8, 10.3], [0, 0.3]);
+      block(f, [-h, h], [4.9, 5.15], [0.1, 0.2]);
+      f.into(m, plain);
+      for (let i = 0; i < n; i++) {
+        const x = -h + ((i + 0.5) * s.w) / n;
+        for (const y of [0.1, 5.3]) {
+          panel(m, x - 1, x + 1, y, y + 4.3, 0.15, dark);
+          m.fine = true;
+          for (const e of [-1, 1])
+            for (let c = 0; c < 4; c++)
+              for (let r = 0; r < 9; r++)
+                block(
+                  f,
+                  [
+                    x + e * 1.45 + c * 0.17 - 0.3,
+                    x + e * 1.45 + c * 0.17 - 0.22,
+                  ],
+                  [
+                    y + 0.15 + r * 0.46 + (c % 2) * 0.23,
+                    y + 0.45 + r * 0.46 + (c % 2) * 0.23,
+                  ],
+                  [0.1, 0.135],
+                );
+          f.into(m, paint("#33383b"));
+          m.fine = false;
+        }
+      }
+    });
+  }
   const name = sides(wing)[3];
-  signs.push(["CAYAN TOWER", 10, "#dfe3e4", name, 0, 11, 0.4]);
+  signs.push(["CAYAN TOWER", 10, "#f4f6f6", name, 0, 10.2, 0.4]);
+  signs.push(["برج كيان", 8, "#f4f6f6", name, 0, 12.3, 0.4]);
   // Dark box beside the foot that carries the name towards the bridge.
   const [west] = from(CAYAN, 310);
   on(m, west, () => {
@@ -600,5 +679,6 @@ export function cayan(m: Model, signs: Sign[] = []) {
     );
     f.into(m, paint("#33383b"));
   });
-  signs.push(["CAYAN TOWER", 13, "#e6eaeb", west, 0, 8.5, 6.4]);
+  signs.push(["CAYAN TOWER", 13, "#e6eaeb", west, 0, 7.6, 6.4]);
+  signs.push(["برج كيان", 10, "#e6eaeb", west, 0, 10, 6.4]);
 }

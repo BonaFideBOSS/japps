@@ -491,19 +491,15 @@
     },
     {
       "id": "e76271ae",
-      "height": 9,
-      "style": "industrial",
-      "look": "plain",
-      "wall": "#c98f78",
-      "source": "utility plants between the hotels, pink walls in S10_00-04-51 (right edge); height estimated"
+      "name": "Palm Water",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
     },
     {
       "id": "e159ed4a",
-      "height": 12,
-      "style": "industrial",
-      "look": "plain",
-      "wall": "#c98f78",
-      "source": "utility plants between the hotels, pink walls in S10_00-04-51 (right edge); height estimated"
+      "name": "Cooling plant of Empower",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/palm-crescent-sofitel.ts"
     },
     {
       "id": "5f0e64ef",
@@ -1127,14 +1123,8 @@
     },
     {
       "id": "9c8b0b00",
-      "height": 18,
-      "floors": 5,
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#cf9f7b",
-      "trim": "#dcd0b4",
-      "crown": "stepped",
-      "source": "pink plaster, five storeys, behind the Marina Residences in video S02_00-01-23"
+      "name": "inside of a model",
+      "remove": true
     },
     {
       "id": "db9b013a",

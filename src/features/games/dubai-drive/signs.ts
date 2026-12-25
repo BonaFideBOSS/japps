@@ -220,7 +220,7 @@ export class SignLayer {
     };
     if (letters) {
       fit(name, used - 8, 58);
-      pen.fillStyle = trade > LETTERS ? "#2b2f36" : "#f6f4ec";
+      pen.fillStyle = known ?? (trade > LETTERS ? "#2b2f36" : "#f6f4ec");
       pen.fillText(name, used / 2, HIGH / 2 + 2);
     } else {
       const arabic = SAME.find(([, e]) => e.test(name))?.[0];

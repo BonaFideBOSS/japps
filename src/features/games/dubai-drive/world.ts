@@ -76,6 +76,7 @@ import {
 } from "./still-water";
 import { CHUNK, lampCold, lampHeads, lampPools } from "./street";
 import { letteringMaterial, streetMaterial } from "./street-material";
+import { NearTowers, type TowerParts } from "./towers/near-by";
 import { lampOf } from "./verges";
 import { around, blow, rest, windUniforms } from "./wind";
 import type {
@@ -388,6 +389,8 @@ export class World {
   private panel = new THREE.BoxGeometry(1, 0.06, 1);
   /** Hand-made models and what stands in for them. */
   private town: Town;
+  /** Balconies of the towers that were described one by one. */
+  private nearTowers: NearTowers;
   private labelLayer: LabelLayer;
   private timer = 0;
   private lastFrame = 0;
@@ -544,6 +547,17 @@ export class World {
     for (const [i, j] of index.roads) this.roadKeys.add(`${i}_${j}`);
     this.streetKeys = new Set(index.streets);
     this.town = this.foundTown(quality.foliage.full);
+    this.nearTowers = new NearTowers({
+      gl: this.renderer.getContext() as WebGL2RenderingContext,
+      scene: this.scene,
+      prepare: (object) => this.prepare(object),
+      ask: (key, tower) => {
+        const [i, j] = key.split("_").map(Number);
+        const who = (i >> 2) + (j >> 2);
+        return this.ask<TowerParts>({ type: "tower", i, j, tower }, who);
+      },
+      onChange: () => this.stale(),
+    });
     const known = new Set(landmarks.map((l) => l.name));
     this.farLabels = [
       ...landmarks.slice(0, -1).map((l) => ({
@@ -1424,6 +1438,7 @@ export class World {
       )
       .then(() => {
         this.signs.add(key, x, z, tile);
+        this.nearTowers.add(key, x, z, tile.towers);
         this.raiseTile(key, made);
       });
   }
@@ -1585,6 +1600,7 @@ export class World {
       if (street !== "loading") this.dropStreet(street);
     this.applyPaint(key, null, null);
     this.signs.remove(key);
+    this.nearTowers.remove(key);
     tile.paint?.dispose();
     tile.surface?.dispose();
     this.tiles.delete(key);
@@ -1704,6 +1720,7 @@ export class World {
       this.view,
       goal && new THREE.Vector3(goal.x, goal.altitude, goal.z),
     );
+    this.nearTowers.plan(cam);
     let pending = raising ? 1 : 0;
     let ready = 0;
     let paved = Number.POSITIVE_INFINITY;
@@ -2487,6 +2504,7 @@ export class World {
       : 0;
     this.unpack(dt);
     this.town.fade(dt);
+    this.nearTowers.work(dt);
     this.lastFrame = now;
     this.timer += dt * this.pace;
     this.sincePlan += dt;
@@ -2805,6 +2823,7 @@ export class World {
     this.canvas.removeEventListener("webglcontextlost", this.contextLost);
     for (const w of this.workers) w.terminate();
     this.town.dispose();
+    this.nearTowers.dispose();
     for (const [key, t] of this.tiles)
       if (typeof t === "object") this.removeTile(key, t);
     for (const [key, b] of this.blocks)

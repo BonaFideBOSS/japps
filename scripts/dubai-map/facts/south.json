@@ -55,38 +55,26 @@
     {
       "id": "f616c4b0",
       "name": "Dubai Exhibition Centre South",
-      "style": "civic",
-      "look": "panels",
-      "wall": "#dedfdd",
-      "crown": "flat",
-      "source": "photo memory of the building"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-dec.ts"
     },
     {
       "id": "52807547",
       "name": "Dubai Exhibition Centre South",
-      "style": "civic",
-      "look": "panels",
-      "wall": "#dedfdd",
-      "crown": "flat",
-      "source": "photo memory of the building"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-dec.ts"
     },
     {
       "id": "edc3c11f",
       "name": "Dubai Exhibition Centre North",
-      "style": "civic",
-      "look": "panels",
-      "wall": "#dedfdd",
-      "crown": "flat",
-      "source": "photo memory of the building"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-dec.ts"
     },
     {
       "id": "02277408",
       "name": "Dubai Exhibition Centre North",
-      "style": "civic",
-      "look": "panels",
-      "wall": "#dedfdd",
-      "crown": "flat",
-      "source": "photo memory of the building"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-dec.ts"
     },
     {
       "id": "3b2d0d07",

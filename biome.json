@@ -26,5 +26,11 @@
   },
   "css": {
     "parser": { "tailwindDirectives": true }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["scripts/dubai-map/towers/*.json"],
+      "json": { "formatter": { "lineWidth": 160 } }
+    }
+  ]
 }

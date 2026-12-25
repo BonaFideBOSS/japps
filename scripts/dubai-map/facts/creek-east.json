@@ -178,22 +178,20 @@
     {
       "id": "ddec4223",
       "name": "InterContinental Dubai Festival City",
-      "wall": "#d9cbb4",
-      "glass": "blue",
-      "source": "colours and facade from general knowledge"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-festival-towers.ts"
     },
     {
       "id": "a058358a",
       "name": "Crowne Plaza Dubai Festival City",
-      "wall": "#d9cbb4",
-      "source": "colours and facade from general knowledge"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-festival-towers.ts"
     },
     {
       "id": "f00e68a8",
       "name": "Festival Tower",
-      "style": "glass",
-      "glass": "blue",
-      "source": "colours and facade from general knowledge"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-festival-towers.ts"
     },
     {
       "id": "5cc6f196",
@@ -207,9 +205,8 @@
     {
       "id": "351a6840",
       "name": "City Centre Mirdif",
-      "style": "mall",
-      "sign": "City Centre Mirdif",
-      "source": "name on the map and its shops"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-mirdif.ts"
     },
     {
       "id": "4cc2940c",

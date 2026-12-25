@@ -122,12 +122,9 @@ export const BRIDGES: Bridge[] = [
     ground: 3.16,
     middle: "wall",
     feet: [160, 296],
-    ends: [84, 452],
-    open: [
-      [84, 160],
-      [296, 396],
-    ],
-    columns: [106, 152, 314, 354, 388],
+    ends: [160, 452],
+    open: [[296, 396]],
+    columns: [314, 354, 388],
   },
 ];
 

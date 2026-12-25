@@ -19,7 +19,14 @@
       "name": "Saeed Tower 1",
       "height": 150,
       "floors": 34,
-      "source": "CTBUH list (150 m, 34 floors)"
+      "source": "CTBUH list (150 m, 34 floors) | propsearch.ae/dubai/saeed-tower-1: 34 storeys, photographs; KartaView street pictures 2023; words on the wall: SAEED TOWER I برج سعيد",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "glass": "teal",
+      "crown": "flat",
+      "podium": 2,
+      "wall": "#e9e0c9",
+      "trim": "#dcd0b4"
     },
     {
       "id": "e90b0909",

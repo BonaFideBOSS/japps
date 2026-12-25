@@ -3,7 +3,13 @@
 // metres above the water, so these models are placed, not stood on the ground.
 import * as THREE from "three";
 import { adopt, type Point } from "./kit";
-import { CELL, type Cell, fittings, pavement } from "./marina-walk-bank";
+import {
+  CELL,
+  type Cell,
+  fittings,
+  type Kind,
+  pavement,
+} from "./marina-walk-bank";
 import { EAST, WEST } from "./marina-walk-data";
 import { docks, gatesOf } from "./marina-walk-docks";
 import { LEVEL, Quay } from "./marina-walk-kit";
@@ -13,6 +19,7 @@ import {
   fittingsBySign,
   HARBOUR,
   harbour,
+  named,
   type Part,
   places,
   pockets,
@@ -33,16 +40,35 @@ const quays = () => {
   return known;
 };
 
+/** What the furniture looks like, in metres along each bank. */
+const KINDS: Record<"west" | "east", Kind> = {
+  east: {
+    disc: [[650, 1052]],
+    box: [[690, 1420]],
+    white: [[2696, 2850]],
+    cloth: [[2850, 2990]],
+    ban: [
+      [650, 1120],
+      [1420, 1560],
+    ],
+  },
+  west: { frost: [[1100, 1700]], open: [[3330, 3387]] },
+};
+
 /** Cells of a bank in groups of three. */
 function along(name: "west" | "east", style: Cell["style"]): Part[] {
   const quay = quays()[name];
-  const gates = gatesOf(name);
+  // Besides the gangways there is the way to the deck of the charter kiosk.
+  const gates = [...gatesOf(name), ...(name === "east" ? [1350] : [])];
   // Steps to sit on and art stand where benches would.
   const bare =
     name === "east"
       ? [
           [1300, 1358],
           [1046, 1073],
+          [856, 951],
+          [965, 984],
+          [984, 1003],
           [1176, 1190],
           [2272, 2290],
           [3620, 3641],
@@ -61,6 +87,7 @@ function along(name: "west" | "east", style: Cell["style"]): Part[] {
           style,
           gates,
           bare,
+          kind: KINDS[name],
         });
       const { x, z } = quay.at((from + end) / 2);
       const at: Point = [Math.round(x), Math.round(z)];
@@ -144,6 +171,7 @@ export function marinaWalk(): [THREE.Group, number, number][] {
     ...places(quays()),
     ...art(quays()),
     ...restaurants(quays()),
+    ...named(quays()),
     {
       name: "Signs and lawns of Marina Walk",
       at: [0, 0],
@@ -154,7 +182,11 @@ export function marinaWalk(): [THREE.Group, number, number][] {
     { name: "Al Rahim Mosque", at: RAHIM, build: rahimMosque },
     { name: "Dubai Harbour letters", at: HARBOUR, build: harbour },
     ...along("west", () => 0),
-    ...along("east", (s) => (s > 3250 && s < 3480 ? 1 : 0)),
+    ...along("east", (s) => {
+      if (s > 3250 && s < 3480) return 1;
+      if (s < 702 || s > 1050) return 0;
+      return s < 735 ? 3 : 2;
+    }),
   ];
   return list.map(({ name, at: [x, z], build, passing, within }) => {
     const group = new THREE.Group();

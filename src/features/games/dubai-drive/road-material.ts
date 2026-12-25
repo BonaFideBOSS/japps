@@ -73,6 +73,7 @@ float px = max(length(dFdx(lp)), length(dFdy(lp)));
 float wx = max(fwidth(x), 1e-4), ws = max(fwidth(s), 1e-4);
 vec3 c;
 gRough = .93;
+float ends = min(vEnds.x, vEnds.y);
 bool drive = kind < 8.5 && bit(flags, 4.) < .5;
 if (drive || kind > 13.5 && kind < 14.5) {
   bool stones = bit(flags, 128.) > .5;
@@ -81,9 +82,11 @@ if (drive || kind > 13.5 && kind < 14.5) {
   if (age > .5 && !stones) c *= mix(vec3(.94, .95, .97), vec3(1.34, 1.3, 1.22), (age - 1.) / 14.);
   // The black of a new surface bleaches to pale grey within ten years: streets
   // of one kind and width in a quarter were laid at about the same time. Whole
-  // numbers only, so that neighbouring pixels agree.
+  // numbers only, so that neighbouring pixels agree. A junction is paved in one
+  // go: there the shades of its streets meet.
   else if (!stones) {
-    float old = hash12(vec2(kind, count * 8. + ahead)) * .7 + .3 * noise4(lp * .0021).g;
+    float own = kind < 8.5 ? smoothstep(0., 16., ends) : 1.;
+    float old = mix(.42, hash12(vec2(kind, count * 8. + ahead)), own) * .7 + .3 * noise4(lp * .0021).g;
     c = mix(c * .74, c * 1.5 + vec3(.012, .011, .009), old * old * (3. - 2. * old));
   }
   if (kind < 8.5) {
@@ -93,7 +96,6 @@ if (drive || kind > 13.5 && kind < 14.5) {
     float onRight = x + hw - k * laneW, onLeft = hw - x - (count - k) * laneW;
     float middle = (k - ahead) * laneW; // across from the line between the two directions
     float inLane = fract(k), side = abs(inLane - .5);
-    float ends = min(vEnds.x, vEnds.y);
     // Wear fades out towards junctions, where traffic turns every way.
     float worn = smoothstep(0., 9., ends) * step(0., k) * step(k, count) * smoothstep(.9, .35, wx) * (kind < 6.5 ? 1. : .45) * (stones ? .3 : 1.);
     vec4 along = noise4(vec2(floor(k) * 7.3 + 3., s * .05));
@@ -113,10 +115,11 @@ if (drive || kind > 13.5 && kind < 14.5) {
     // Paving joints between lanes and across the carriageway.
     float joint = line((inLane - (inLane > .5 ? 1. : 0.)) * laneW - .13, .008, wx) + line(mod(s + 31. * along.g, 74.) - 37., .012, ws) * .8;
     c *= 1. - .4 * clamp(joint, 0., 1.) * worn * smoothstep(.05, .01, px);
-    // Sand and rubber gather along the kerb, darkest in the last hand's breadth.
-    float rim = hw - abs(x) + (along.a - .5) * .5;
-    c = mix(c, vec3(.17, .152, .128), .42 * smoothstep(1., .12, rim) * smoothstep(1.2, .3, wx) * (kind < 1.5 ? .5 : 1.));
-    c *= 1. - .4 * smoothstep(.14, .03, hw - abs(x)) * smoothstep(.2, .05, wx);
+    // Sand and rubber gather along the kerb, darkest in the last hand's breadth. In a
+    // junction the kerb turns away and leaves the edge of the street in mid-road.
+    float rim = hw - abs(x) + (along.a - .5) * .5, kerb = smoothstep(1., 7., ends);
+    c = mix(c, vec3(.17, .152, .128), .42 * kerb * smoothstep(1., .12, rim) * smoothstep(1.2, .3, wx) * (kind < 1.5 ? .5 : 1.));
+    c *= 1. - .4 * kerb * smoothstep(.14, .03, hw - abs(x)) * smoothstep(.2, .05, wx);
     // Hairline cracks sealed in black.
     float web = abs(noise4(lp * .33 + noise4(lp * 1.7).rg * .5).b - .5);
     c *= 1. - .5 * smoothstep(.012, .004, web) * smoothstep(.62, .75, noise4(lp * .021 + 5.).a) * smoothstep(.06, .015, px);
@@ -233,6 +236,8 @@ if (drive || kind > 13.5 && kind < 14.5) {
   }
 }
 ${clear ? "" : "if (uDust > .02) c = mix(c, vec3(.5, .385, .25), sandAt((vRay + cameraPosition).xz, px) * uDust * .28);"}
+// The underside of a road is bare concrete: no line shows from below.
+if (!gl_FrontFacing) { c = vec3(.3, .285, .26) * (.85 + .3 * noise4(lp * .35).b); gRough = .95; gGlow = vec3(0.); grainN = vec2(0.); }
 diffuseColor.rgb = c;`,
       normal: `normal = normalize(normal + (viewMatrix * vec4(grainN.x, 0., grainN.y, 0.)).xyz);`,
     },

@@ -7,7 +7,7 @@ import {
   facade,
   grow,
   lamp,
-  Model,
+  type Model,
   metal,
   paint,
   type Vec,
@@ -15,6 +15,7 @@ import {
 import { around, bow, boxy, Faces, facing, panel, side, wall } from "./jlt-kit";
 import { mergeGeometries, type Point } from "./kit";
 import { before, outward } from "./silicon-hub-kit";
+import { Street } from "./street-kit";
 
 /** Origin of the outlines in marina-west-plans.ts. */
 const ORIGIN: Point = [-13600, 13200];
@@ -440,12 +441,12 @@ export type Shop = [
 
 /** Buildings that stand together, in one model around `at`. */
 export class Place {
-  readonly m: Model;
+  readonly m: Street;
   readonly words = new Words();
   readonly at: Point;
   constructor(at: Point, reach = 560) {
     this.at = at;
-    this.m = new Model(reach);
+    this.m = new Street(reach, 420);
   }
 
   /** A mapped outline moved to the middle of this place. */

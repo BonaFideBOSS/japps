@@ -25,6 +25,7 @@ import plots
 import register
 from blocks import tone
 import sites
+import towers
 from common import *
 
 OUT = PUBLIC / "tiles"
@@ -262,6 +263,8 @@ def replaced(k, r):
     gone.append([r["id"][:8], round(c.x), round(-c.y), round(float(H["area"][k])), round(facts.LOOK.get(r["id"][:8], {}).get("height") or float(H["height"][k]))])
 
 
+CUT = sites.cut()
+FIRST = list(g)  # the outlines as mapped, for the shop boards
 for k, r in enumerate(rows):
     if r["id"][:8] in SKIP:
         replaced(k, r)
@@ -363,6 +366,8 @@ for k, r in enumerate(rows):
         big[len(B)] = known["sign"]
     if k not in kiosk:
         plain[len(B)] = dict(k=k, key=hash_id(r), known=measured, most=most[k], home=home, podium=bool(ps) or k in podium, fact=known, kind=r["kind"], cls=r["class"], name=name)
+    if shapely.intersects(CUT, g[k]):
+        g[k] = shapely.difference(g[k], CUT)
     B.append((g[k], base, h, st, color_of(r, st, k, paint), look))
     stat["building"] += 1
 for extra in facts.ADDED:
@@ -477,6 +482,14 @@ for k, (_, base, h, st, col, look) in enumerate(B):
                        round(((ang % np.pi) / np.pi) * 255), st, *[(int(u) * 2 + int(v)) // 3 for u, v in zip(col, rf)]))
 log("building solids", len(B))
 boards = json.load(open(CACHE / "signs.json"))
+AWAY = shapely.STRtree([q for q, r in zip(FIRST, rows) if facts.LOOK.get(r["id"][:8], {}).get("remove")])
+HERE = shapely.STRtree([q for q, r in zip(FIRST, rows) if not facts.LOOK.get(r["id"][:8], {}).get("remove")])
+
+
+def lost(p):
+    return bool(len(AWAY.query(p, predicate="dwithin", distance=2.5))) and not len(HERE.query(p, predicate="dwithin", distance=1.2))
+
+
 for known in facts.LOOK.values():
     if known.get("front"):  # the real order of the shops, where somebody looked
         (la, lo), (lb, mo) = known["front"]["from"], known["front"]["to"]
@@ -486,7 +499,8 @@ for known in facts.LOOK.values():
         boards = [q for q in boards if wall.distance(shapely.Point(q[:2])) >= 1.5]
         boards += [[*(a + along * at), turn, w, c, n] for at, w, c, n in known["front"]["boards"]]
 for x, y, a, w, c, n in boards:
-    if not pins.board(n, x, y):
+    # Where a model has taken the place of a mapped house its board would hang in the air.
+    if not pins.board(n, x, y) or lost(shapely.Point(x, y)):
         continue
     t = tuple(int(v) for v in tile_of(np.array(x), np.array(y)))
     m = rel(np.array([[x, y]]), t)[0]
@@ -857,6 +871,7 @@ ground_blocks = {tuple(b[:2]) for b in json.load(open(CACHE / "blocks.json"))}
 with cf.ThreadPoolExecutor(4) as ex:
     sizes = dict(ex.map(write, [(t, d) for t, d in tiles.items() if (t[0] >> 2, t[1] >> 2) in ground_blocks and (not WANT or t in WANT)]))
 if WANT:
+    towers.main([f"{i}_{j}" for i, j in WANT])
     log("renewed", sizes)
     sys.exit()
 (PUBLIC / "roads").mkdir(exist_ok=True)
@@ -881,3 +896,4 @@ json.dump(dict(origin=[LON0, LAT0], x0=X0, z0=-TOP, nx=NX, ny=NY, blocks=blocks,
                counts=dict(buildings=len(rows), roads=int(len(start) - 1), places=len(uniq), trees=int(mapped_trees), solar=int(len(sol)))),
           open(PUBLIC / "map.json", "w"), ensure_ascii=False, separators=(",", ":"))
 log("tiles", len(sizes), "MB", round(sum(sizes.values()) / 1e6, 1), "largest", sorted(sizes.items(), key=lambda s: -s[1])[:4])
+towers.main([])

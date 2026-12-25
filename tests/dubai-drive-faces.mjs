@@ -54,7 +54,9 @@ export function alone({ arrays, meta }, k, name = null) {
   const sizes = { b_rings: 1, b_z: 2, b_s: 1, b_c: 3, b_r: 3, b_l: 4, b_f: 2 };
   for (const [key, n] of Object.entries(sizes))
     only[key] = arrays[key].slice(k * n, k * n + n);
-  return { arrays: only, meta: { ...meta, big: name ? [name] : [] } };
+  // Towers with a description of their own stand in every tile they belong to.
+  const none = { towers: [], gone: [] };
+  return { arrays: only, meta: { ...meta, ...none, big: name ? [name] : [] } };
 }
 
 /** Triangles: corners, the way they face, their area, code of surface and colour. */

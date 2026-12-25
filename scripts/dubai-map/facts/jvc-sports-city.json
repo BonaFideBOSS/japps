@@ -541,10 +541,15 @@
       "id": "536b7456",
       "name": "Midtown by Deyaar",
       "style": "apartment",
-      "wall": "#e6e4df",
-      "trim": "#8f9296",
+      "wall": "#c9c6be",
+      "trim": "#e39a3b",
       "crown": "flat",
-      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Afnan 1, 18 storeys, U+A Architects; CTBUH list; photographs",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
     },
     {
       "id": "25f1c3b4",
@@ -577,10 +582,15 @@
       "id": "686e3917",
       "name": "Midtown by Deyaar",
       "style": "apartment",
-      "wall": "#e6e4df",
-      "trim": "#8f9296",
+      "wall": "#c9c6be",
+      "trim": "#e39a3b",
       "crown": "flat",
-      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Afnan 4, 18 storeys, U+A Architects; CTBUH list; photograph",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
     },
     {
       "id": "6dfed203",
@@ -595,10 +605,15 @@
       "id": "e73bc22c",
       "name": "Midtown by Deyaar",
       "style": "apartment",
-      "wall": "#e6e4df",
+      "wall": "#d6d0ba",
       "trim": "#8f9296",
       "crown": "flat",
-      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Mesk 1, 18 storeys, Midtown by Deyaar; photographs; words on the wall: MESK 01 - small white letters over the entrance",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
     },
     {
       "id": "e24e5d27",
@@ -613,10 +628,15 @@
       "id": "94bc6096",
       "name": "Midtown by Deyaar",
       "style": "apartment",
-      "wall": "#e6e4df",
-      "trim": "#8f9296",
+      "wall": "#d0cbbf",
+      "trim": "#e39a3b",
       "crown": "flat",
-      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Noor 3, Midtown by Deyaar; CTBUH list; photographs",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
     },
     {
       "id": "ecf39d3d",
@@ -631,19 +651,29 @@
       "id": "c7bf8d31",
       "name": "Midtown by Deyaar",
       "style": "apartment",
-      "wall": "#e6e4df",
+      "wall": "#d3cfbd",
       "trim": "#8f9296",
       "crown": "flat",
-      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Dania 3, 18 storeys, U+A Architects; CTBUH list; photographs",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
     },
     {
       "id": "9e4d1cb2",
       "name": "Midtown by Deyaar",
       "style": "apartment",
-      "wall": "#e6e4df",
+      "wall": "#d3cfbd",
       "trim": "#8f9296",
       "crown": "flat",
-      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Dania 2, 18 storeys, completed February 2020, U+A Architects; CTBUH list; photographs; words on the wall: MIDTOWN with the M mark and ميدتاون - free-standing black letters, about 14 m together, on the roof edge of on",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
     },
     {
       "id": "7406ff07",
@@ -1452,8 +1482,17 @@
     {
       "id": "71324b5c",
       "name": "FIVE Jumeirah Village",
-      "sign": "FIVE",
-      "source": "name on the building; floors as mapped where known"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-five.ts | Propsearch photographs and text: 60 storeys, 266 m, opened 2019, WS Atkins; every floor turned by 30 degrees; CTBUH list 61 floors; words on the wall: FIVE / فايف - white letters, the V large with serifs, on a black slate panel about 7 m wide in the white groun",
+      "floors": 61,
+      "height": 266,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "crown": "flat",
+      "podium": 5,
+      "wall": "#e4e6e3",
+      "trim": "#f2f0ea"
     },
     {
       "id": "c9d8371e",

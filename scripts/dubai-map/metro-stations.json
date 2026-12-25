@@ -785,14 +785,6 @@
     },
     {
       "line": "palm",
-      "code": 4,
-      "name": "The Pointe",
-      "kind": "mono",
-      "lat": 25.12694,
-      "lon": 55.12164
-    },
-    {
-      "line": "palm",
       "code": 5,
       "name": "Atlantis Aquaventure",
       "kind": "mono",

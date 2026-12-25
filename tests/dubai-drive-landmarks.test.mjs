@@ -286,6 +286,8 @@ test("every landmark comes from the workers in two steps as the page would build
 const THIN = new Set([
   ...["-12486,26170", "13480,4175", "14037,3265", "-510,-4897"],
   ...["-3022,872", "-8940,6980", "2100,-7258", "86850,41748", "-13621,9250"],
+  // Chimneys of the power station and cranes of the port of Jebel Ali.
+  ...["-15300,14620", "-20800,18200"],
   // Rings, see HOLLOW in bodies.mjs, and the open lace of the funnels.
   ...["748,-2433", "2618,-4244", "-15192,12963", "-15140,13240", "-22,-8"],
 ]);
@@ -331,6 +333,13 @@ test("something stands wherever the map leaves out a building", () => {
 });
 /** Outlines where nothing of that height stands, whatever the map says. */
 const GONE = [
+  // Towers of Jumeirah Village that were never built, or stand in the outline beside.
+  ...["46decf99", "1d41354b", "d0212086"],
+  // Expo Valley Views, still bare sand in December 2026.
+  ...["0d48dfe1", "454c7577", "4a1f4f2d", "5916a181"],
+  ...["5d9a9cb5", "7e6238ce", "809c112e", "c318c202"],
+  // A shed of the building site where Sobha One stands now.
+  ...["87d12402"],
   // Tents of a yearly fair beside Emirates Towers.
   ...["1559d128", "27f89ffc", "bd6a22d1"],
   // The raft of Burj Azizi and what stood there before.
@@ -803,7 +812,7 @@ test("a town stands without holes, within its memory, and leaves nothing behind"
   for (let k = 0; k < 80 && town.chores.length; k++)
     frame(made, MARINA, limit, k + 1);
   assert.ok(town.bodies.size > 600, `${town.bodies.size} bodies`);
-  assert.ok(card.bytes < 9e6, `${card.bytes} bytes of bodies`);
+  assert.ok(card.bytes < 12e6, `${card.bytes} bytes of bodies`);
 
   // Along Sheikh Zayed Road, from the Marina to Downtown and back.
   let most = 0;

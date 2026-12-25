@@ -18,16 +18,18 @@ import {
   type Vec,
   weave,
 } from "./coat";
-import { DECKS, type Deck } from "./jbr-data";
+import { DECKS, type Deck, MADE } from "./jbr-data";
 import {
   along,
   DECK,
   heading,
+  notched,
   outward,
   PLAN,
   parasol,
   pierced,
   plate,
+  project,
   SAND,
   slotted,
   warm,
@@ -56,6 +58,8 @@ interface Gap {
   at: number;
   wide: number;
   garage?: boolean;
+  /** Built house by house in a file of its own. */
+  made?: boolean;
 }
 
 /** Shop windows behind the arches, lit from inside. */
@@ -511,11 +515,23 @@ function walks(
   m: Model,
   deck: Deck,
   blocked: (x: number, z: number) => boolean,
+  gone: (x: number, z: number) => boolean,
 ) {
   const slab = DECK + 0.05;
   deck.walks.forEach((line, k) => {
     for (let i = 1; i < line.length; i++) {
-      const [a, b] = [line[i - 1], line[i]];
+      let [a, b] = [line[i - 1], line[i]];
+      // Ways end where stairs go down that are built elsewhere.
+      const on = (p: Point, q: Point): Point => {
+        const steps = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]));
+        for (let j = 0; j <= steps; j++) {
+          const [x, z] = [0, 1].map((c) => p[c] + ((q[c] - p[c]) * j) / steps);
+          if (!gone(x, z) && !gone(x + 1.5, z) && !gone(x - 1.5, z))
+            return [x, z];
+        }
+        return q;
+      };
+      [a, b] = [on(a, b), on(b, a)];
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (l < 1) continue;
       along(m, a, b, () => {
@@ -609,20 +625,6 @@ function within(ring: Point[], x: number, z: number) {
   return inside;
 }
 
-/** Distance along an edge of the nearest point, and how far off it lies. */
-function project([ax, az]: Point, [bx, bz]: Point, [x, z]: Point) {
-  const l = Math.hypot(bx - ax, bz - az);
-  const t = Math.min(
-    Math.max(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / l, 0),
-    l,
-  );
-  return {
-    t,
-    l,
-    off: Math.hypot(ax + ((bx - ax) * t) / l - x, az + ((bz - az) * t) / l - z),
-  };
-}
-
 export function deck(name: string) {
   const plan = DECKS[name];
   const group = GROUPS[name as keyof typeof GROUPS];
@@ -647,12 +649,22 @@ export function deck(name: string) {
     return best;
   };
   const round = ROUND_STAIRS[name];
+  const made = MADE[name];
+  const own = (list: Point[]) =>
+    list.map(([x, z]): Point => [x - group.origin[0], z - group.origin[1]]);
+  const fronts = (made?.walls ?? []).map(own);
+  /** Whether a spot at the edge lies in a front that is built elsewhere. */
+  const taken = (p: Point) =>
+    fronts.some(([a, b]) => {
+      const { t, l, off } = project(a, b, p);
+      return off < 1.5 && t > -0.1 && t < l + 0.1;
+    });
   // Long flights only, and only those that start at the edge of the deck.
   const flights = plan.stairs
     .map((s) => [s[0], s[s.length - 1]])
     .filter(([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1]) > 7)
     .map(([a, b]) => (rim(a).off < rim(b).off ? [a, b] : [b, a]))
-    .filter(([a]) => rim(a).off < 9)
+    .filter(([a]) => rim(a).off < 9 && !taken(rim(a).spot))
     .filter(
       ([a, b]) =>
         !round ||
@@ -706,7 +718,11 @@ export function deck(name: string) {
     );
     m.at(court.at[0], 0, court.at[1], court.turn, () => roundStairs(m));
   }
-  floor(m, ring, holes);
+  // A cut that is open at the edge of the deck belongs to its outline.
+  const cut = made?.notch && own(made.notch);
+  const lid = cut ? notched(ring, cut) : ring;
+  const gone = [...(cut ? [cut] : []), ...(made?.holes ?? []).map(own)];
+  floor(m, lid, [...holes, ...(made?.holes ?? []).map(own)]);
   for (const [a, b] of flights) stairs(m, a, b, wide);
   const kinds = ring.map((a, i): Kind => {
     const b = ring[(i + 1) % n];
@@ -727,9 +743,18 @@ export function deck(name: string) {
       const { t, off } = project(a, b, court.at);
       if (off < 0.1) gaps.push({ at: t, wide: COURT * 2 + 1 });
     }
+    for (const [p, q] of fronts) {
+      const [u, v] = [project(a, b, p), project(a, b, q)];
+      if (u.off < 0.8 && v.off < 0.8)
+        gaps.push({
+          at: (u.t + v.t) / 2,
+          wide: Math.abs(u.t - v.t),
+          made: true,
+        });
+    }
     for (const g of plan.garages) {
       const { t, l, off } = project(a, b, g);
-      if (off < 0.6)
+      if (off < 0.6 && !taken(g))
         gaps.push({
           at: Math.min(Math.max(t, 5), l - 5),
           wide: 8.5,
@@ -780,7 +805,7 @@ export function deck(name: string) {
       const [a, b] = [ring[before], ring[(i + 1) % n]];
       const la = Math.hypot(a[0] - p[0], a[1] - p[1]);
       const lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
-      if (Math.min(la, lb) < 12) return;
+      if (Math.min(la, lb) < 12 || taken(p)) return;
       const x = p[0] + ((a[0] - p[0]) / la) * 3.9 + ((b[0] - p[0]) / lb) * 3.9;
       const z = p[1] + ((a[1] - p[1]) / la) * 3.9 + ((b[1] - p[1]) / lb) * 3.9;
       cornerTower(m, [x, z], heading(p, b), fine);
@@ -812,7 +837,7 @@ export function deck(name: string) {
           6 + Math.max(...q.map((p) => Math.hypot(p[0] - cx, p[1] - cz))) * 0.7
       );
     });
-  walks(m, plan, blocked);
+  walks(m, plan, blocked, (x, z) => gone.some((g) => within(g, x, z)));
   // Low buildings: gyms, clinics and shops around the plaza.
   for (const p of plan.pavilions) {
     const q = outward(p);
@@ -879,6 +904,7 @@ export function deck(name: string) {
   const out = dress(m.build());
   // Names of the shops, on the wall over their arches.
   const signs = plan.shops.flatMap(([x, z, text]) => {
+    if (taken(rim([x, z]).spot)) return [];
     let best = { off: 99, at: null as [number, number, number, number] | null };
     ring.forEach((a, i) => {
       const b = ring[(i + 1) % n];

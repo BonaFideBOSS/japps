@@ -995,8 +995,8 @@ export const BATTUTA: Point = [-16005, 17280];
 /** The arch between the hotel and the offices: 60 m high and open to the sky. */
 export function ibnBattutaGate() {
   const m = new Model(800);
-  const cream = paint("#ddd6c6", 0.3);
-  const brown = facade("#3a302a", "#241d19", {
+  const cream = paint("#e4e0d6", 0.3);
+  const brown = facade("#3c3d3f", "#241d19", {
     pane: 0.9,
     storey: 0.9,
     band: 0.2,

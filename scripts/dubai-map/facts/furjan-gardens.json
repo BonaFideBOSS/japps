@@ -3944,11 +3944,8 @@
     {
       "id": "00489751",
       "name": "Ibn Battuta Mall",
-      "source": "single retail level about 1 km long; sand-coloured outside",
-      "height": 11,
-      "style": "mall",
-      "wall": "#d9c19a",
-      "sign": "IBN BATTUTA MALL"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-battuta.ts"
     },
     {
       "id": "c490b908",
@@ -4085,8 +4082,8 @@
       "name": "Oaks Ibn Battuta Gate Hotel Dubai",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8d0bf",
-      "trim": "#6d5a48",
+      "wall": "#e6e2d8",
+      "trim": "#4b4e52",
       "glass": "black",
       "crown": "frame",
       "source": "Ibn Battuta Gate: sand and terracotta Moroccan gateway; floors as mapped; photographs on propsearch.ae/dubai/oaks-ibn-battuta-gate-dubai; pale cream with battlements"
@@ -4096,8 +4093,8 @@
       "name": "Ibn Battuta Gate Offices",
       "style": "apartment",
       "look": "arabic",
-      "wall": "#d8d0bf",
-      "trim": "#6d5a48",
+      "wall": "#e6e2d8",
+      "trim": "#4b4e52",
       "glass": "black",
       "crown": "frame",
       "source": "Ibn Battuta Gate: sand and terracotta Moroccan gateway; floors as mapped; photographs on propsearch.ae/dubai/ibn-battuta-gate-offices; pale cream with dark window heads and battlements, giant horseshoe arch beside it"
@@ -4105,25 +4102,14 @@
     {
       "id": "eff97b97",
       "name": "Avani Ibn Battuta Dubai",
-      "sign": "AVANI",
-      "look": "curtain",
-      "wall": "#dccbb0",
-      "trim": "#8a4b32",
-      "glass": "blue",
-      "crown": "frame",
-      "style": "glass",
-      "source": "name on the building; floors as mapped where known; photographs on propsearch.ae/dubai/avani-ibn-battuta; sand coloured frame round a dark glass field with red-brown bars"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-battuta.ts"
     },
     {
       "id": "7fc4ffaa",
       "name": "Premier Inn Ibn Battuta",
-      "sign": "PREMIER INN",
-      "look": "punched",
-      "wall": "#e9ebec",
-      "trim": "#3b6ea5",
-      "glass": "black",
-      "crown": "flat",
-      "source": "name on the building; floors as mapped where known; photographs on propsearch.ae/dubai/premier-inn-ibn-battuta; white panels with deep blue corner strips"
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-battuta.ts"
     },
     {
       "id": "591900d4",

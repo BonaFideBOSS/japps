@@ -4,14 +4,19 @@ import * as THREE from "three";
 import { fading } from "../layers";
 import { Model, type Vec } from "./coat";
 import type { Point } from "./kit";
+import { ledge, lowFloor } from "./marina-walk-garden";
 import {
+  ban,
   banners,
   bench,
   bin,
+  cloth,
+  discLamp,
   type Frame,
   handrail,
   LEVEL,
   lampPost,
+  litterBox,
   loft,
   post,
   type Quay,
@@ -24,6 +29,7 @@ import {
   deck,
   dress,
   flags,
+  frosted,
   led,
   walkSkin,
   wall,
@@ -35,13 +41,12 @@ export const CELL = 52;
 const [SEEN, CLOSE] = [420, 120];
 const POSTS = 27;
 
-const DECK = deck();
-const PLANKS = deck(1);
+const DECKS = [deck(), deck(1), deck(2), deck(3)];
 const TERRACE = flags("#978e80", "#5d564c", 0.6, 0.4, 0.3);
 /** Rough blocks of cream stone. */
 const STONE = flags("#b9a688", "#6f6250", 0.42, 0.11, 0.3);
-const HEDGE = clipped("#50682c");
-const TOP = clipped("#5e7631");
+const HEDGE = clipped("#58782b");
+const TOP = clipped("#6f9a33");
 
 const GLOW = led("#5a35ff", 9);
 
@@ -59,7 +64,7 @@ function floor(m: Model, frames: Frame[], o: Point, style: number) {
     const far = f.room > LANE ? Math.max((d - LANE) / (f.room - LANE), 0) : 0;
     return (b - a) * k + (c - b) * Math.min(far * 2, 1);
   };
-  const finish = style ? PLANKS : DECK;
+  const finish = DECKS[style];
   loft(
     m,
     frames,
@@ -81,7 +86,7 @@ function floor(m: Model, frames: Frame[], o: Point, style: number) {
           (d): Point => [d, y(f, d) - (d === LANE ? 0 : 0.002)],
         );
       },
-      style ? PLANKS : TERRACE,
+      style === 1 ? DECKS[1] : TERRACE,
     );
   // Down to the ground behind.
   loft(
@@ -183,6 +188,26 @@ export interface Cell {
   /** Gaps in the railing, where a gangway leaves the walk. */
   gates?: number[];
   style?: Style;
+  /** What the furniture looks like here. */
+  kind?: Kind;
+}
+
+/** Furniture by stretch: metres along the bank, from and to. */
+export interface Kind {
+  /** Lamps with a disc instead of a cone. */
+  disc?: number[][];
+  /** Rust-red litter boxes instead of round grey bins. */
+  box?: number[][];
+  /** A railing painted white. */
+  white?: number[][];
+  /** Violet cloths with a flower on the lamps. */
+  cloth?: number[][];
+  /** Plates that forbid bicycles on every second lamp. */
+  ban?: number[][];
+  /** White strings of light on the palms instead of amber ones. */
+  frost?: number[][];
+  /** No railing: a wall to sit on above a ledge at the water. */
+  open?: number[][];
 }
 
 const inside = (s: number, list: number[][] = [], more = 0) =>
@@ -191,16 +216,21 @@ const inside = (s: number, list: number[][] = [], more = 0) =>
 /** Paving, wall and hedges of a stretch, always there. */
 function ground(
   m: Model,
-  { quay, from, to, style, bare, gates }: Cell,
+  { quay, from, to, style, bare, gates, kind }: Cell,
   o: Point,
 ) {
   // The stone changes only at the end of a piece.
   for (let s = from; s < to - 0.01; s += CELL / 4) {
     const end = Math.min(s + CELL / 4, to);
-    floor(m, quay.span(s, end), o, style?.(s) ?? 0);
+    if (quay.bank.low?.some(([a, b]) => s > a - 1 && end < b + 1))
+      lowFloor(m, quay.span(s, end), o);
+    else floor(m, quay.span(s, end), o, style?.(s) ?? 0);
   }
-  loft(m, quay.span(from, to), o, FACE, wall);
-  for (const [a, b] of parts(from, to, gates)) handrail(m, quay.span(a, b), o);
+  const [plain, open] = without(from, to, kind?.open);
+  for (const [a, b] of plain) loft(m, quay.span(a, b), o, FACE, wall);
+  for (const [a, b] of open) ledge(m, quay, [a, b], o);
+  for (const [a, b] of parts(from, to, gates, kind?.open))
+    handrail(m, quay.span(a, b), o);
   const wide = bare?.filter(([a, b]) => b - a > 30);
   for (const [a, b] of quay.bank.beds) {
     if (a < from || a >= to || inside((a + b) / 2, wide, 4)) continue;
@@ -208,32 +238,51 @@ function ground(
   }
 }
 
-/** Splits a stretch where the railing is open. */
-function parts(from: number, to: number, gates: number[] = []) {
-  const list: Point[] = [];
+/** A stretch without the pieces of a list, and those pieces. */
+function without(from: number, to: number, cut: number[][] = []) {
+  const [rest, taken]: [Point[], Point[]] = [[], []];
   let at = from;
-  for (const g of [...gates].sort((a, b) => a - b)) {
-    if (g < from - 1 || g > to + 1) continue;
-    if (g - 0.75 > at) list.push([at, g - 0.75]);
-    at = g + 0.75;
+  for (const [a, b] of cut) {
+    const [u, v] = [Math.max(a, from), Math.min(b, to)];
+    if (v - u < 0.1) continue;
+    if (u > at) rest.push([at, u]);
+    taken.push([u, v]);
+    at = v;
   }
-  if (to > at) list.push([at, to]);
-  return list;
+  if (to > at) rest.push([at, to]);
+  return [rest, taken];
 }
+
+/** Splits a stretch where the railing is open. */
+const parts = (
+  from: number,
+  to: number,
+  gates: number[] = [],
+  open: number[][] = [],
+) =>
+  without(
+    from,
+    to,
+    [...gates.map((g) => [g - 0.75, g + 0.75]), ...open].sort(
+      (a, b) => a[0] - b[0],
+    ),
+  )[0];
 
 const shapes: Record<string, THREE.BufferGeometry> = {};
 /** The posts of a cell: one shape, set up in many places. */
-function posts({ quay, from, to, gates }: Cell, o: Point, far: boolean) {
-  const key = far ? "far" : "near";
+function posts({ quay, from, to, gates, kind }: Cell, o: Point, far: boolean) {
+  const white = inside((from + to) / 2, kind?.white);
+  const key = `${far ? "far" : "near"}${white ? " white" : ""}`;
   if (!shapes[key]) {
     const m = new Model();
-    post(m, far);
+    post(m, far, white);
     shapes[key] = (m.build().children[0] as THREE.Mesh).geometry;
   }
   const at: THREE.Matrix4[] = [];
   for (let i = 0; i < POSTS; i++) {
     const s = from + ((i + 0.5) * CELL) / POSTS;
-    if (s > to || gates?.some((g) => Math.abs(g - s) < 0.8)) continue;
+    if (s > to || inside(s, kind?.open)) continue;
+    if (gates?.some((g) => Math.abs(g - s) < 0.8)) continue;
     const { x, z, left, rise } = quay.at(s);
     at.push(
       new THREE.Matrix4()
@@ -249,18 +298,21 @@ function posts({ quay, from, to, gates }: Cell, o: Point, far: boolean) {
 }
 
 function furnish(near: Model, cell: Cell, o: Point) {
-  const { quay, from, to, bare, gates } = cell;
+  const { quay, from, to, bare, gates, kind = {} } = cell;
+  const white = inside((from + to) / 2, kind.white);
   const mid = new Model(SEEN);
   mid.fine = true;
   near.fine = true;
-  for (const [a, b] of parts(from, to, gates)) {
+  for (const [a, b] of parts(from, to, gates, kind.open)) {
     const frames = quay.span(a, b);
-    railFar(mid, frames, o);
-    railNear(near, frames, o);
+    railFar(mid, frames, o, white);
+    railNear(near, frames, o, white);
   }
   for (const s of [from + 13, from + 39]) {
     const f = quay.at(s);
     if (s > to || f.room < 5.4 || inside(s, quay.bank.under, 1)) continue;
+    // Nothing stands on the steps of a low quay.
+    if (inside(s, quay.bank.low)) continue;
     const put = (along: number, d: number): Vec => {
       const g = quay.at(s + along);
       return [
@@ -269,19 +321,19 @@ function furnish(near: Model, cell: Cell, o: Point) {
         g.z + g.left[1] * d - o[1],
       ];
     };
-    lampPost(mid, put(0, 5.2));
-    if (s % 52 < 26) {
-      const [x, y, z] = put(0, 5.2);
-      banners(near, x, y, z, Math.atan2(-f.left[1], f.left[0]));
-    }
+    const pole = put(0, 5.2);
+    const across = Math.atan2(-f.left[1], f.left[0]);
+    (inside(s, kind.disc) ? discLamp : lampPost)(mid, pole);
+    const second = s % 52 < 26;
+    if (inside(s, kind.cloth)) cloth(near, pole, across + Math.PI);
+    else if (second) banners(near, ...pole, across);
+    if (!second && inside(s, kind.ban)) ban(near, pole, across + Math.PI / 2);
     if (inside(s, bare)) continue;
     // Looking at the water: local z runs from the land to the quay.
     const turn = Math.atan2(-f.left[0], -f.left[1]);
-    for (const e of [-1.25, 1.25]) {
-      const [x, y, z] = put(e, 5.25);
-      bench(near, x, y, z, turn);
-    }
-    bin(near, put(2.75, 5.2));
+    for (const e of [-1.25, 1.25]) bench(near, ...put(e, 5.25), turn);
+    if (inside(s, kind.box)) litterBox(near, put(2.95, 5.2), turn);
+    else bin(near, put(2.75, 5.2));
   }
   // Violet lights sunk into the paving below the bridges.
   for (const [a, b] of quay.bank.under)
@@ -306,7 +358,7 @@ function furnish(near: Model, cell: Cell, o: Point) {
 }
 
 /** String lights on the trunks of the palms that the map plants in the beds. */
-function strings(m: Model, { quay, from, to }: Cell, o: Point) {
+function strings(m: Model, { quay, from, to, kind }: Cell, o: Point) {
   for (const [s, x, z] of quay.palms)
     if (s >= from && s < to)
       round(
@@ -317,7 +369,7 @@ function strings(m: Model, { quay, from, to }: Cell, o: Point) {
           [0.31, 3],
           [0.35, 5.9],
         ],
-        wrapped,
+        inside(s, kind?.frost) ? frosted : wrapped,
         8,
       );
 }

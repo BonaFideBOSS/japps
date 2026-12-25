@@ -18,6 +18,7 @@ import {
   Mesh,
   type MeshData,
   ringArea,
+  squareOf,
   TILES,
 } from "./mesh";
 import { crown, roofscape, windTower } from "./roofs";
@@ -30,6 +31,8 @@ import {
   solids,
   type Volume,
 } from "./solids";
+import { raiseTower } from "./towers/raise";
+import { towersOf } from "./towers/tile";
 
 export interface Shells {
   mesh: Mesh;
@@ -45,6 +48,8 @@ export interface Shells {
   stones: number[];
   /** Houses with a garden to lay out, see homes/plot.ts. */
   homes: [Solid, House][];
+  /** Palms on the podiums of towers: x, y, z, turn, size. */
+  palms: number[];
 }
 
 const PLAIN = [0, 0, 0, 0];
@@ -576,6 +581,14 @@ export function buildings(
         );
     });
   }
+  // Towers that somebody described after their pictures, see towers/words.ts.
+  const palms: number[] = [];
+  for (const tower of towersOf(data)) {
+    const tops = chunks[squareOf(tower.x, tower.z)];
+    const { place: signs, names } = boards;
+    raiseTower(tower, ground, mesh, { tops, signs, names, palms });
+  }
+  mesh.look = mesh.fit = PLAIN;
   return {
     mesh,
     domes,
@@ -585,6 +598,7 @@ export function buildings(
     tops: chunks,
     stones,
     homes,
+    palms,
   };
 }
 

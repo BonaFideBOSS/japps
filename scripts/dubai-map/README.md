@@ -31,6 +31,7 @@ Afterwards `pnpm test` looks at every finished tile (`tests/dubai-drive-city.tes
 | `lanecheck.py`                          | Compares the lanes in the finished tiles with OpenStreetMap                 |
 | `metro.py`                              | Metro lines, piers, stations and footbridges (`metro.json`)                 |
 | `rise.py`                               | Heights, courses and lanes of roads as pictures show them                   |
+| `ramps.py`                              | Parts ramps from the roads that they lie in, last step of `rise.py`         |
 | `street.py`                             | Junctions, signals, crossings, stop lines and lane markings                 |
 | `street_tiles.py`                       | Kerbs, pavements, signs and furniture near the camera                       |
 | `roadsides.py`, `roadsides.json`        | How the sides of 53 main roads look, section by section                     |
@@ -50,6 +51,7 @@ Afterwards `pnpm test` looks at every finished tile (`tests/dubai-drive-city.tes
 | `test_communities.py`, `test_facts.py`  | Tests of `communities.py`, `homes.py` and `facts.py`                        |
 | `homes.py`                              | Used by `tiles.py`: kinds of houses, outbuildings, gardens                  |
 | `blocks.py`, `tiles.py`, `roadtiles.py` | The packed files in `public/dubai`                                          |
+| `towers.py`, `towers/`, `TOWERS.md`     | Towers described one by one: who wants to add one reads `TOWERS.md`         |
 | `register.py`                           | The list of every item of the map and what comes next, see ledger/README.md |
 | `relief.py`                             | Where dunes and rock are sculpted; run it after `blocks.py`                 |
 | `still.py`                              | Where the water lies still and where it has surf; run it after `relief.py`  |
@@ -75,7 +77,8 @@ z south. `tiles.py` and `street_tiles.py` read it, `roads.py` and `rise.py` what
 
 `street_tiles.py 39_14` and then `tiles.py 39_14` renew single tiles. After `roads.py`, `metro.py` or
 `rise.py` have run, all street tiles have to be built again, because footpaths name their road by its
-number; `tiles.py` stops with a list when some are older. In `facts/` a building, or one part of it by
+number; `tiles.py` stops with a list when some are older. It ends with `towers.py`, which can also run alone after a
+change of the described towers and only takes seconds. In `facts/` a building, or one part of it by
 its own id, is described by hand; `common.py` holds street names that are newer than the map.
 
 `roadsides.json` is read by `roads.py` (width of the shoulders), `street.py` (paint), `street_tiles.py` and `roadtiles.py`

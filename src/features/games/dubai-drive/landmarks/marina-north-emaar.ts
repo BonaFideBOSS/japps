@@ -1,6 +1,6 @@
 // The houses at the feet of Dubai Marina Towers and the arcade of shops along
 // the quay. The six towers are in marina-west-six.ts.
-import { grow, lamp, louvres, metal, paint, weave } from "./coat";
+import { fabric, grow, metal, paint, weave } from "./coat";
 import { Faces, panel } from "./jlt-kit";
 import type { Point } from "./kit";
 import { type Row, rows } from "./marina-north-homes";
@@ -13,10 +13,9 @@ import {
   ledge,
   looks,
   on,
-  type Side,
+  pergola,
   shop,
   sides,
-  swell,
   type Tower,
 } from "./marina-north-kit";
 
@@ -34,7 +33,7 @@ function house(
   n: number,
   slats: Faces,
 ) {
-  const stone = n % 2 ? paint("#d6c8a9", 0.2) : paint("#cfbf9d", 0.2);
+  const stone = n % 2 ? paint("#dccba8", 0.2) : paint("#d6c39d", 0.2);
   const top = y0 + 9.6 + (n % 3) * 0.7;
   m.solid(ring, y0, top, stone, paint("#bfb294"));
   ledge(m, ring, top, 0.7, 0.35, pale);
@@ -124,91 +123,157 @@ function house(
         [top + 2.7, top + 2.95],
         [-4, 0],
       );
-    slats.into(m, paint("#7d5b41"));
+    slats.into(m, paint("#5b3a45"));
     m.fine = false;
   });
 }
 
-/** Shops along the quay: tall bays between pillars, some with arched lattice. */
-function arcade(m: Parameters<Tower>[0], ring: Point[], high: number) {
-  const stone = paint("#d9ccb0", 0.24);
+/**
+ * Kinds of bays of the arcade, one letter each: A arched window with lattice,
+ * C the same with doors under a flat canopy, 3 three slim windows, 2 two square
+ * ones, D wide doors with a small striped awning, N a blind pointed niche, S
+ * arch and green awning of the supermarket.
+ */
+const FRONTS: string[][] = [
+  ["AA3", "A", "A2", "2323232323", "323", "2323", "A3CAAA", "D3DA", "SSSS"],
+  ["AA", "AADDAA", "AC", "A", "A", "AA", "A3A", "23", "2", "232323", "2"],
+  ["3AAA2AAC", "A3A", "23", "2323232", "23", "23"],
+  ["RN2A3", "A3AAC", "AA", "A2", "2", "232323", "23"],
+];
+
+const frame = paint("#8fa3a4", 0.2);
+const lattice = weave("#dfe0cf", "#22463f", 0.62, 0.5);
+const doors = shop("#2c4a45", "#3f6a63");
+
+/** Shops along the quay: every bay between the piers is a little different. */
+function arcade(
+  m: Parameters<Tower>[0],
+  ring: Point[],
+  high: number,
+  fronts: string[] = [],
+) {
+  const stone = paint("#ddcfb6", 0.24);
   m.solid(ring, 0, high, stone, paint("#c1b699"));
-  ledge(m, ring, high - 0.9, 1, 0.45, pale);
-  ledge(m, ring, high, 1, 0.2, stone);
-  const lattice = weave("#e6dcc4", "#33484a", 0.75, 0.5);
-  for (const s of sides(ring)) {
-    if (s.w < 6) continue;
+  ledge(m, ring, high - 1, 0.45, 0.4, stone);
+  ledge(m, ring, high, 0.9, 0.12, stone);
+  const pane = glass("#2b5a52", "#dfe0cf", 1, 0.07);
+  const walls = sides(ring).filter((s) => s.w >= 6);
+  for (const [k, s] of walls.entries())
     on(m, s, () => {
-      const n = Math.max(1, Math.round(s.w / 5.4));
-      const [f, d, rim] = [new Faces(), new Faces(), new Faces()];
-      for (let i = 0; i < n; i++) {
-        const x = -s.w / 2 + ((i + 0.5) * s.w) / n;
-        const w = s.w / n;
-        panel(
-          m,
-          x - w * 0.36,
-          x + w * 0.36,
-          0.1,
-          3.6,
-          0.05,
-          shop("#3d3c35", "#4f6a68"),
-        );
-        if (i % 3 !== 1) {
-          panel(m, x - w * 0.36, x + w * 0.36, 4.2, high - 2.9, 0.05, lattice);
-          arch(rim, d, x, high - 3.2, w * 0.72, w * 0.36 + 0.3, 0.04, 0.22, 6);
-        } else
-          panel(
-            m,
-            x - w * 0.34,
-            x + w * 0.34,
-            4.3,
-            high - 1.6,
-            0.05,
-            glass("#36686a", "#cdbd98", 1.5, 0.06),
+      const kinds = fronts[k] ?? "23".repeat(Math.round(s.w / 12) || 1);
+      const w = s.w / kinds.length;
+      const [f, dark, metals] = [new Faces(), new Faces(), new Faces()];
+      const awnings = new Faces();
+      const windows = (xs: number[], wide: number, y0: number, y1: number) => {
+        for (const x of xs) {
+          panel(m, x - wide / 2, x + wide / 2, y0, y1, 0.03, pane);
+          block(
+            f,
+            [x - wide / 2 - 0.12, x + wide / 2 + 0.12],
+            [y0 - 0.2, y0],
+            [0, 0.16],
           );
-        block(
-          f,
-          [x - w / 2 - 0.42, x - w / 2 + 0.42],
-          [0, high - 0.9],
-          [0, 0.55],
-        );
-      }
-      f.into(m, stone);
-      m.fine = true;
-      rim.into(m, stone);
-      d.into(m, paint("#3a4d4d"));
-      // Flat steel awnings and name boards over the doors.
-      for (let i = 0; i < n; i++) {
-        const x = -s.w / 2 + ((i + 0.5) * s.w) / n;
-        const w = (s.w / n) * 0.42;
-        if (i % 3 === 0) {
-          block(f, [x - w, x + w], [3.7, 3.85], [0, 1.7]);
-          f.into(m, louvres("#c9cdcd", 2, 0.25));
         }
-        panel(
-          m,
-          x - w * 0.8,
-          x + w * 0.8,
-          3.62,
-          4.16,
-          0.12,
-          i % 3 === 1 ? lamp("#8d2f2a", 0.4) : paint("#2e2b28", 0.3),
-        );
-      }
+      };
+      [...kinds].forEach((kind, i) => {
+        const x = -s.w / 2 + (i + 0.5) * w;
+        const half = Math.min(w * 0.38, 2.15);
+        if (kind === "N") {
+          for (const e of [-1, 1])
+            f.quad(
+              [x - 1.1 * e, 5.6, 0.12],
+              [x - 0.8 * e, 5.6, 0.12],
+              [x, 6.9, 0.12],
+              [x, 7.4, 0.12],
+            );
+          return;
+        }
+        panel(m, x - half, x + half, 0.06, 3.5, 0.04, doors);
+        block(metals, [x - half, x + half], [3.5, 4.1], [0, 0.14]);
+        if ("ARCS".includes(kind))
+          arch(f, dark, x, 4.1, half * 2, high - 5.3, 0.04, 0.24, 8);
+        else if (kind === "3") windows([x - 1.45, x, x + 1.45], 0.95, 4.7, 6.9);
+        else if (kind === "2") windows([x - 1.1, x + 1.1], 1.25, 5, 6.5);
+        else windows([x - 1.3, x + 1.3], 1.9, 4.8, 6.6);
+        if (kind === "C")
+          block(
+            metals,
+            [x - half - 0.5, x + half + 0.5],
+            [3.62, 3.76],
+            [0.1, 2.2],
+          );
+        if (kind === "D" || kind === "S") {
+          const [y0, y1, z] = kind === "D" ? [2.9, 3.6, 0.8] : [3.3, 5.1, 1.7];
+          awnings.quad(
+            [x - half - 0.1, y0, z],
+            [x + half + 0.1, y0, z],
+            [x + half + 0.1, y1, 0.16],
+            [x - half - 0.1, y1, 0.16],
+          );
+          awnings.band(
+            [
+              [x - half - 0.1, z],
+              [x + half + 0.1, z],
+            ],
+            y0 - 0.32,
+            y0,
+          );
+        }
+        // Slim pilasters part the bays below the cornice.
+        block(f, [x - w / 2 - 0.3, x - w / 2 + 0.3], [0, high - 1], [0, 0.22]);
+      });
+      f.into(m, stone);
+      dark.into(m, lattice);
+      metals.into(m, frame);
+      awnings.into(
+        m,
+        kinds.includes("S") ? fabric("#0f6b4a", 0.3) : fabric("#8fb3c4", 0.2),
+      );
+      m.fine = true;
+      f.band(
+        [
+          [-s.w / 2 + 0.2, 0.05],
+          [s.w / 2 - 0.2, 0.05],
+        ],
+        high + 0.9,
+        high + 1.7,
+      );
+      f.into(m, metal("#86ada0", 0.05));
       m.fine = false;
     });
-  }
+}
+
+/** Posts of stone and dark violet slats over a corner of the roof terrace. */
+function shelter(
+  m: Parameters<Tower>[0],
+  [x, z]: Point,
+  turn: number,
+  y: number,
+) {
+  m.at(x, y, z, turn, () => {
+    for (const [u, v] of [
+      [-3.4, -2.4],
+      [3.4, -2.4],
+      [3.4, 2.4],
+      [-3.4, 2.4],
+    ])
+      m.box([u, 0, v], [0.6, 2.6, 0.6], pale);
+    pergola(m, [-4, 4], [-3, 3], [2.5, 2.6], paint("#5b3a45", 0.08));
+  });
 }
 
 /** All the low houses, those along the quay standing on their shops. */
 export const homes: Tower = (m) => {
   const slats = new Faces();
   let n = 0;
-  rows.forEach((row: Row) => {
+  rows.forEach((row: Row, i) => {
     const y = row.base ? 8.6 : 0;
-    if (row.base) arcade(m, row.base, y);
+    if (row.base) arcade(m, row.base, y, FRONTS[i]);
     for (const ring of row.homes) house(m, ring, y, n++, slats);
   });
+  // The corners at the round square and at Al Yass Tower.
+  shelter(m, [863.6, -795.6], 0.6, 8.6);
+  shelter(m, [842.4, -629.6], 0.1, 8.6);
 };
 
 const HALL: Point[] = [
@@ -223,23 +288,8 @@ const HALL: Point[] = [
   [903.5, -781.2],
   [903.5, -786.4],
 ];
-const PIER: Point[] = [
-  [798.7, -850.8],
-  [797.8, -839.9],
-  [805.2, -831.9],
-  [804.9, -827.7],
-  [815.5, -826.8],
-  [815.8, -830.9],
-  [823.7, -837.8],
-  [824.6, -848.7],
-  [818, -856.5],
-  [818.3, -860.6],
-  [807.7, -861.5],
-  [807.3, -857.3],
-];
-
-/** The hall by the drive and the restaurant house on the water. */
-export const pavilions: Tower = (m, signs) => {
+/** The hall by the drive. */
+export const hall: Tower = (m) => {
   arcade(m, HALL, 9.4);
   const upper = grow(HALL, -3.2);
   m.solid(
@@ -250,51 +300,4 @@ export const pavilions: Tower = (m, signs) => {
     paint("#c1b699"),
   );
   ledge(m, upper, 13.4, 0.7, 1.2, pale);
-  // Since 2025 the house is clad in charcoal sheets with two tall panels of
-  // flowers and a golden gate towards the promenade.
-  const stone = paint("#34373c", 0.3);
-  const dark = glass("#2c4a52", "#3f4146", 1.7, 0.1);
-  m.solid(grow(PIER, -0.8), 0, 11.4, dark, stone);
-  for (const y of [3.7, 7.4, 11])
-    m.solid(grow(PIER, y > 10 ? 0.5 : 1.6), y, y + 0.55, stone, stone);
-  for (const s of sides(PIER)) {
-    if (s.w < 8) continue;
-    const slab: Side = s;
-    on(m, slab, () => {
-      // Blank stone walls on the straight sides, terraces on the slanting ones.
-      const straight = Math.round(s.heading / 45) % 2 === 0;
-      const f = new Faces();
-      if (straight) {
-        block(f, [-s.w * 0.36, s.w * 0.36], [0, 12.4], [-0.8, 0.4]);
-        f.into(m, stone);
-        panel(m, -s.w * 0.2, s.w * 0.2, 0.2, 3.2, 0.45, shop());
-        // Flowers in rows of strong colours, seen from across the basin.
-        const hues = ["#c2265e", "#e0662a", "#d9a52c", "#2f7a5a", "#7a2a8a"];
-        for (const e of [-1, 1])
-          for (let i = 0; i < 9; i++)
-            panel(
-              m,
-              e * s.w * 0.24 - s.w * 0.075,
-              e * s.w * 0.24 + s.w * 0.075,
-              1.2 + i * 1.16,
-              2.36 + i * 1.16,
-              0.47,
-              lamp(hues[(i * 2 + (e > 0 ? 1 : 0)) % 5], 0.35),
-            );
-      }
-      if (s.heading > 60 && s.heading < 120) {
-        const gold = paint("#a9691f", 0.7);
-        for (const e of [-1, 1])
-          m.box([e * 3, 0, 1.2], [1.5, 7.6, 1.4], gold, e * 0.12);
-        m.box([0, 6.6, 1.2], [6, 1.1, 1.3], gold);
-        panel(m, -2.2, 2.2, 0.2, 6.5, 1.25, paint("#1c1e21", 0.2));
-      }
-      m.fine = true;
-      for (const y of [4.25, 7.95])
-        f.band(swell(-s.w / 2, s.w / 2, 1.5, 0), y, y + 1);
-      f.into(m, metal("#9fb0ae", 0.05));
-      m.fine = false;
-    });
-  }
-  signs.push(["DISTRICT 8", 6.5, "#efece4", from(PIER, 185)[0], 0, 5.4, 0.6]);
 };

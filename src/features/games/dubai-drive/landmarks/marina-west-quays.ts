@@ -771,22 +771,6 @@ export function marinaQuays(place: Place) {
   place.sign(c, e, 4.9, 11.9, "EMAAR", 1.9, "#33302c", false);
   place.sign(c, e, 4.9, 8, "MARINA QUAYS", 1, "#6b5f50", false);
   screen(place, [-320, 124], [-342, 152], 5.6, 13.4, 5);
-  for (const ring of [P.quayHut, P.quayHut2]) {
-    place.solid(
-      ring,
-      0,
-      5.2,
-      facade(SAND, "#33464a", {
-        pane: 4,
-        storey: 5.2,
-        band: 0.35,
-        pier: 0.4,
-        depth: 0.4,
-      }),
-      lid,
-    );
-    place.rim(ring, 4.8, 5.6, 0.5, sand);
-  }
   // Under the screen: a porch on square posts; brown louvres in the base.
   const m = place.m;
   const [[px, pz]] = place.ring([[-334, 139]]);
