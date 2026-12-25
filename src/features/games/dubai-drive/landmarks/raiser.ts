@@ -421,6 +421,7 @@ export function sightOf(body: Body) {
 const sizeOf = ({ radius, middle: high }: Body) => Math.min(radius, high + 25);
 /** A model of which nothing is known. */
 const unknown: Body = {
+  nth: -1,
   radius: 40,
   middle: 10,
   near: 1100,

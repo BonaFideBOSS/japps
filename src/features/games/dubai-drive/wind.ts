@@ -224,7 +224,7 @@ uniform highp sampler2D uWaves;
 /** Thickness of the clouds over a place: below 0 in the clear, 1 to 3 inside. */
 float cloudAt(vec2 p) {
   float inland = smoothstep(-3500., 24000., dot(p, vec2(.7071)));
-  return (textureLod(uWaves, (p - uCloud.xy) * (1. / ${SHEET}.), 0.).b - .765 + .115 * inland) * 9. * uCloud.z;
+  return (textureLod(uWaves, (p - uCloud.xy) * (1. / ${SHEET}.), 0.).b - .765 + .115 * inland + .5 * uRain.y) * 9. * uCloud.z;
 }
 /** Share of the sun that small clouds let through to this pixel. */
 float gSunny = 1.;

@@ -4,7 +4,6 @@
 // tower growing out of it. State of December 2026: propsearch.ae and the shadows on
 // the satellite picture of 13 December; plans are mapped or read off that picture.
 import { every, facade, grow, ledges, Model, oval, paint, weave } from "./coat";
-import { hammerhead } from "./jlt-corner-crane";
 import type { Point } from "./kit";
 import { moved, plant, pool, type Site, span, waves } from "./palm-coast-kit";
 import { Street } from "./street-kit";
@@ -108,23 +107,6 @@ export function orla() {
         "#8f9494",
       ),
     );
-  const green = paint("#7fa38c");
-  hammerhead(m, {
-    at: [-2, 0, -44],
-    high: 82,
-    heading: 60,
-    jib: 48,
-    mast: green,
-    arm: HOARD,
-  });
-  hammerhead(m, {
-    at: [22, 0, 38],
-    high: 70,
-    heading: 200,
-    jib: 42,
-    mast: green,
-    arm: HOARD,
-  });
   hoarding(m, ORLA_PLOT, [1]);
   // Name on the hoarding along the road.
   const [a, b] = [ORLA_PLOT[3], ORLA_PLOT[0]];
@@ -176,23 +158,6 @@ export function slsResidences() {
     paint("#6f726f"),
   );
   m.solid(grow(p, 0.4), 22.9, 23.1, paint("#b7b4ab"), paint("#b7b4ab"));
-  const red = paint("#b7493c");
-  hammerhead(m, {
-    at: [-30, 0, -28],
-    high: 66,
-    heading: 110,
-    jib: 44,
-    mast: red,
-    arm: HOARD,
-  });
-  hammerhead(m, {
-    at: [44, 0, 22],
-    high: 60,
-    heading: 300,
-    jib: 40,
-    mast: red,
-    arm: HOARD,
-  });
   hoarding(m, SLS_PLOT, [2]);
   return m;
 }
@@ -251,23 +216,6 @@ export function comoResidences() {
     if (y < 120) m.solid(grow(slab, -1.6), y, y + 3.4, dark, raw);
   }
   m.solid(grow(slab, 0.6), 121, 131, weave("#c65b42", "#8d8a83", 2.4), raw);
-  const red = paint("#b7493c");
-  hammerhead(m, {
-    at: [2, 0, 22],
-    high: 158,
-    heading: 80,
-    jib: 52,
-    mast: HOARD,
-    arm: HOARD,
-  });
-  hammerhead(m, {
-    at: [74, 0, 40],
-    high: 74,
-    heading: 250,
-    jib: 46,
-    mast: red,
-    arm: HOARD,
-  });
   // Teal boards round the plot, with the name towards the road.
   const teal = paint("#1f5560", 0.25);
   COMO_PLOT.forEach((a, i) => {

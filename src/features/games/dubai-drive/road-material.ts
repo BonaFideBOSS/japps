@@ -194,11 +194,10 @@ if (drive || kind > 13.5 && kind < 14.5) {
   // Highways are a deeper amber than streets.
   gGlow = mix(vec3(1., .68, .32), bit(extra, 8.) > .5 ? vec3(1., .56, .2) : vec3(1., .6, .25), away) * c * uNight * busy * gFar;
   // Worn asphalt draws the light of lamps out into soft streaks, towards the eye.
-  if (uNight > .9 && uMotion > .5 && gFar < LAMPS) {
+  if (uNight > .9 && uMotion > .5 && lampNear(vRay + cameraPosition) > 0.) {
     vec3 at_ = vRay + cameraPosition, to_ = normalize(vRay);
-    vec2 on_ = normalize(to_.xz + 1e-5), l_ = (at_.xz - uLampBox.xy) * uLampBox.z + .5, far_ = on_ * uLampBox.z;
-    l_.y = 1. - l_.y; far_.y = -far_.y;
-    vec3 pool_ = textureLod(uLamps, l_ + far_ * 7., 0.).rgb + textureLod(uLamps, l_ + far_ * 17., 0.).rgb + textureLod(uLamps, l_ + far_ * 31., 0.).rgb * .7;
+    vec2 on_ = normalize(to_.xz + 1e-5);
+    vec3 pool_ = lampMap(uLampBox, 0., at_.xz + on_ * 7., 0.).rgb + lampMap(uLampBox, 0., at_.xz + on_ * 17., 0.).rgb + lampMap(uLampBox, 0., at_.xz + on_ * 31., 0.).rgb * .7;
     float flat2 = 1. + min(to_.y, 0.); flat2 *= flat2; flat2 *= flat2;
     gGlow += pool_ * flat2 * (1.05 - gRough) * .16 * (.7 + .6 * noise4(lp * .7).b);
   }

@@ -1,6 +1,7 @@
 // Shader building blocks shared by every material: noise, sky, haze, tone
 // mapping and the two-cascade sun shadow.
 import * as THREE from "three";
+import { weatherShader, weatherUniforms } from "./weather";
 import { cloudShader, cloudSheet, windUniforms } from "./wind";
 
 /** Uniforms shared by every material and updated once per frame. */
@@ -39,10 +40,13 @@ export const shared = {
   uLamps: { value: null as THREE.Texture | null },
   /** Middle x and z of that map, 1 / its width, and whether it is on. */
   uLampBox: { value: new THREE.Vector4(0, 0, 1, 0) },
+  /** The same for the coarse map that reaches further. */
+  uLampFar: { value: new THREE.Vector4(0, 0, 1, 0) },
   /** Haze: density at sea level and 1 / the height at which it thins out. */
   uAir: { value: new THREE.Vector2(1e-4, 1 / 1100) },
   /** Wind, gusts and clouds, see wind.ts. */
   ...windUniforms,
+  ...weatherUniforms,
 };
 
 /** Random texels; bilinear sampling turns them into cheap, mip-mapped noise. */
@@ -142,6 +146,8 @@ uniform float uTime, uNight, uDay;
 uniform vec3 uSun, uSunColor, uSky, uHorizon, uSeaward, uDusk;
 uniform highp sampler2D uNoise;
 uniform vec2 uAir;
+/** Wet ground, cover of rain clouds, light of a flash, strength of the rain. */
+uniform vec4 uRain;
 `;
 
 export const noise = /* glsl */ `
@@ -208,7 +214,7 @@ vec3 skyColor(vec3 d) {
   }
   // City light caught by the dust at night.
   if (uNight > .99) c += vec3(.02, .015, .012) * exp(-h * 12.) + vec3(.008, .008, .009) * exp(-h * 2.5);
-  return c;
+  return c + uRain.z * vec3(.5, .55, .7);
 }
 `;
 
@@ -260,6 +266,7 @@ vec3 airLeft(vec3 ray) {
   float dust = .8 + .25 * (ray.x + ray.z) / (d + 1.);
   return exp(-uAir.x * dust * d * d / (d + 8000.) * thin * vec3(.84, .95, 1.13));
 }
+${weatherShader}
 vec3 airLight(vec3 ray, float left) {
   vec3 v = normalize(ray);
   // At dusk what is scattered in over a short way is cream, not yet as orange as
@@ -276,6 +283,16 @@ const airApplied = /* glsl */ `
   gl_FragColor.a = clamp(dot(soft_, vec3(1.)) / max(dot(gl_FragColor.rgb, vec3(1.)), 1e-4), 0., 1.) * left_.g;
 #endif
   gl_FragColor.rgb = gl_FragColor.rgb * left_ + airLight(vRay, left_.g) * (1. - left_);
+  if (uFog.w > 0.) {
+    float through_ = fogLeft(vRay);
+#if defined(OPAQUE) && !defined(TONE_MAPPING)
+    gl_FragColor.a *= through_;
+#endif
+    vec3 lit_ = fogLight(vRay);
+    // By night the lamps around light the fog.
+    if (uNight > .9) lit_ += strayLight(cameraPosition + vRay * min(1., 45. / length(vRay))) * vec3(1., .86, .66) * .2;
+    gl_FragColor.rgb = mix(lit_, gl_FragColor.rgb, through_);
+  }
 }
 ${graded}`;
 
@@ -331,7 +348,7 @@ vec3 skySheen(vec3 n, vec3 toEye, float rough) {
   vec3 w = inverseTransformDirection(n, viewMatrix), v = inverseTransformDirection(toEye, viewMatrix);
   float flat_ = pow(1. - clamp(dot(w, v), 0., 1.), 5.);
   vec3 r = reflect(-v, w);
-  float f = .02 + flat_ * mix(.55, .16, rough);
+  float f = .02 + flat_ * mix(mix(.55, .95, uRain.x), .16, rough);
   vec3 s = mix(uHorizon, uSky, clamp(r.y * 1.6 + rough * .25, 0., 1.)) * (1. - uNight * .97) * uDay;
   // Low light lies on streets and paving that are looked at from a flat angle: the
   // mean of what skyColor shows up to 20 degrees above the horizon.
@@ -344,25 +361,57 @@ vec3 skySheen(vec3 n, vec3 toEye, float rough) {
 }
 `;
 
-/** Light of street lamps and shops at a point in the world with normal n. */
-export const lampShader = /* glsl */ `
-uniform sampler2D uLamps; uniform vec4 uLampBox;
-/** Share of the city's glow that gets here: at night little of it is left high above the streets. */
-float gDim = 1.;
-/** Light of lamps on what they shine at, measured on pictures from moving cars. */
-#define LAMPS (uDusk.r > 0. ? .8 : 1.3)
-/** 1 where the lamp map tells the light, 0 beyond its rim. */
-float lampReach(vec3 p) {
+/** The city upside down, as still water or a wet street shows it, see still-water.ts. */
+export const mirrorUniforms = /* glsl */ `
+#ifndef HAS_MIRROR
+#define HAS_MIRROR
+uniform sampler2D uMirror, uStreaks; uniform mat4 uMirrorView; uniform float uMirrorOn;
+#endif
+`;
+
+/** Where street lamps and shops light the ground. */
+export const lampMaps = /* glsl */ `
+// Two maps side by side in one picture: a sharp one of the streets around, and a
+// coarse one that reaches four times as far.
+uniform sampler2D uLamps; uniform vec4 uLampBox, uLampFar;
+/** 1 on the sharp map, 0 beyond its rim. */
+float lampNear(vec3 p) {
   if (uLampBox.w < .5) return 0.;
   vec2 l = abs(p.xz - uLampBox.xy) * uLampBox.z;
   return smoothstep(.5, .42, max(l.x, l.y));
 }
+/** 1 where a map tells the light, 0 where it has to be made up. */
+float lampReach(vec3 p) {
+  float near = lampNear(p);
+  if (uLampFar.w < .5 || near >= 1.) return near;
+  vec2 l = abs(p.xz - uLampFar.xy) * uLampFar.z;
+  return max(near, smoothstep(.5, .42, max(l.x, l.y)));
+}
+/** One of the maps at a place, as the mean over so many metres. */
+vec4 lampMap(vec4 box, float side, vec2 at, float wide) {
+  float size = float(textureSize(uLamps, 0).y), rim = .5 / size;
+  vec2 l = clamp((at - box.xy) * box.z + .5, rim, 1. - rim);
+  return textureLod(uLamps, vec2((l.x + side) * .5, 1. - l.y), max(log2(max(wide, .001) * box.z * size), 0.));
+}
+/** Light on the ground there; alpha holds the same times the height of the ground. */
+vec4 lampsAt(vec3 p, float wide) {
+  float near = lampNear(p);
+  vec4 c = near > 0. ? lampMap(uLampBox, 0., p.xz, wide) * near : vec4(0.);
+  if (near < 1. && uLampFar.w > .5) c += lampMap(uLampFar, 1., p.xz, wide) * (lampReach(p) - near);
+  return c;
+}
+`;
+
+/** What lamps and the glow of the city do to a surface. */
+export const lampShader = /* glsl */ `
+${lampMaps}
+${mirrorUniforms}
+/** Share of the city's glow that gets here: at night little of it is left high above the streets. */
+float gDim = 1.;
+/** Light of lamps on what they shine at, measured on pictures from moving cars. */
+#define LAMPS (uDusk.r > 0. ? .8 : 1.3)
 vec3 lampLight(vec3 p, vec3 n) {
-  float cover = lampReach(p);
-  if (cover <= 0.) return vec3(0.);
-  vec2 l = (p.xz - uLampBox.xy) * uLampBox.z + .5;
-  l.y = 1. - l.y;
-  vec4 c = textureLod(uLamps, l, 0.);
+  vec4 c = lampsAt(p, 0.);
   float sum = dot(c.rgb, vec3(1.));
   if (sum < .002) return vec3(0.);
   // Lamps shine down: light ends a little above their heads.
@@ -370,30 +419,69 @@ vec3 lampLight(vec3 p, vec3 n) {
   float below = smoothstep(13., 5., h) * smoothstep(-6., -2., h);
   float facing = max(n.y, 0.) + (1. - abs(n.y)) * .42;
 #ifdef LAMP_SIDES
-  vec2 e = vec2(4. * uLampBox.z, 0.);
-  vec2 slope = vec2(dot(textureLod(uLamps, l + e.xy, 0.).rgb - textureLod(uLamps, l - e.xy, 0.).rgb, vec3(1.)),
-                    dot(textureLod(uLamps, l - e.yx, 0.).rgb - textureLod(uLamps, l + e.yx, 0.).rgb, vec3(1.)));
-  vec2 to = slope / (length(slope) + sum * .12);
-  facing += (1. - abs(n.y)) * .5 * clamp(dot(n.xz, to), -.8, 1.);
+  if (abs(n.y) < .95 && lampNear(p) > .01) {
+    vec2 e = vec2(4., 0.);
+    vec2 slope = vec2(dot(lampMap(uLampBox, 0., p.xz + e, 0.).rgb - lampMap(uLampBox, 0., p.xz - e, 0.).rgb, vec3(1.)),
+                      dot(lampMap(uLampBox, 0., p.xz + e.yx, 0.).rgb - lampMap(uLampBox, 0., p.xz - e.yx, 0.).rgb, vec3(1.)));
+    vec2 to = slope / (length(slope) + sum * .12);
+    facing += (1. - abs(n.y)) * .5 * clamp(dot(n.xz, to), -.8, 1.);
+  }
 #endif
-  return c.rgb * facing * below * cover;
+  // Where many lamps stand together a camera takes in less of each.
+  c.rgb /= 1. + .42 * LATE * max(c.r, max(c.g, c.b));
+  return c.rgb * facing * below;
 }
 /**
  * What the lit ground and fronts around a place throw back at it, whichever way it
  * looks: hedges, trees, walls and the undersides of bridges keep their colours.
  */
 vec3 strayLight(vec3 p) {
-  float cover = lampReach(p);
-  if (cover <= 0.) return vec3(0.);
-  vec2 l = (p.xz - uLampBox.xy) * uLampBox.z + .5;
-  l.y = 1. - l.y;
-  // The mean over some twenty metres.
-  vec4 c = textureLod(uLamps, l, log2(20. * uLampBox.z * float(textureSize(uLamps, 0).x)));
+  vec4 c = lampsAt(p, 20.);
   float sum = dot(c.rgb, vec3(1.));
   if (sum < .002) return vec3(0.);
   float h = p.y - c.a / sum;
-  return c.rgb * cover * exp(-max(h - 4., 0.) * .055) * smoothstep(-9., -3., h);
+  c.rgb /= 1. + .42 * max(c.r, max(c.g, c.b));
+  return c.rgb * exp(-max(h - 4., 0.) * .055) * smoothstep(-9., -3., h);
 }
+/** Rain darkens what it falls on and stands in the hollows, where sky and lamps mirror. */
+void soak(vec3 p, vec3 n, inout vec3 base, inout float rough, inout vec3 glow) {
+  float level = smoothstep(.7, .95, n.y);
+  float lie = noise4(p.xz * .19).r * .62 + noise4(p.xz * .83 + 7.).g * .38;
+  float pool = smoothstep(.54, .61, lie) * level;
+  base *= 1. - uRain.x * mix(.14, mix(.38, .56, pool), level);
+  rough = mix(rough, mix(.3, .04, pool), uRain.x * level);
+  if (level < .5) return;
+  vec3 v = normalize(p - cameraPosition);
+  float flat_ = 1. + min(v.y, 0.); flat_ *= flat_; flat_ *= flat_;
+  if (uNight > .2 && lampNear(p) > 0.) {
+    // The wet street draws every lamp out towards the eye.
+    vec2 on = normalize(v.xz + 1e-5);
+    vec3 far = lampMap(uLampBox, 0., p.xz + on * 5., 0.).rgb + lampMap(uLampBox, 0., p.xz + on * 13., 0.).rgb
+      + lampMap(uLampBox, 0., p.xz + on * 27., 0.).rgb * .8 + lampMap(uLampBox, 0., p.xz + on * 48., 0.).rgb * .5;
+    glow += far * flat_ * uRain.x * uNight * mix(.16, .55, pool) * (.55 + .9 * noise4(p.xz * 1.9).b);
+  }
+  if (uMirrorOn > 1.5) {
+    // Pools mirror houses, signs and lamps; rough asphalt draws them out into streaks.
+    vec2 torn = (vec2(noise4(p.xz * 2.7).r, noise4(p.xz * 2.7 + 9.).g) - .5) * mix(.09, .018, pool);
+    vec4 q = uMirrorView * vec4(p + vec3(v.x, abs(v.y), v.z) * 60., 1.);
+    vec2 uv = q.xy / q.w + torn * vec2(.35, 1.), rim = smoothstep(vec2(0.), vec2(.05), uv) * smoothstep(vec2(1.), vec2(.95), uv);
+    uv = clamp(uv, .002, .998);
+    vec3 seen = mix(texture2D(uStreaks, uv).rgb * .8, texture2D(uMirror, uv, .4).rgb, pool);
+    float fr = .03 + .87 * pow(1. - clamp(-v.y, 0., 1.), 5.);
+    glow += seen * fr * uRain.x * level * mix(.6, 1., pool) * rim.x * rim.y;
+  }
+  // Rings where drops hit the pools, near the eye only.
+  float px = length(p - cameraPosition);
+  if (pool > .5 && px < 9. && uMotion > .5) {
+    vec2 cell = floor(p.xz / .32), at = fract(p.xz / .32) - .5;
+    float own = hash12(cell), t = fract(uTime * (1.1 + own) + own * 7.);
+    at += (vec2(hash12(cell + 3.7), hash12(cell + 9.1)) - .5) * .5;
+    float ring = exp(-pow((length(at) - t * .42) * 34., 2.)) * (1. - t);
+    glow += ring * pool * uRain.w * smoothstep(9., 4., px) * (uHorizon * .16 + .006);
+  }
+}
+/** From the air the eye gets used to the dark, and lit streets shine up to it. */
+#define ALOFT (1. + 1.2 * LATE * smoothstep(35., 170., cameraPosition.y))
 `;
 const lights = THREE.ShaderChunk.lights_fragment_begin
   .replace("i < NUM_DIR_LIGHTS;", "i < 1;")
@@ -561,7 +649,12 @@ float gRough = roughness, gMetal = metalness; vec3 gGlow = vec3(0.);
 // Share of the lamp light that has to be made up, beyond the lamp map.
 float gFar = LAMPS * uNight * (1. - lampReach(vRay + cameraPosition));
 gSunny = cloudShade(vRay + cameraPosition);
-${edits.color ?? ""}`,
+if (uFog.w > 0.) gSunny *= fogSun(vRay + cameraPosition);
+${edits.color ?? ""}
+if (uRain.x > 0.) {
+  vec3 face_ = normalize(cross(dFdx(vRay), dFdy(vRay)));
+  soak(vRay + cameraPosition, dot(face_, vRay) > 0. ? -face_ : face_, diffuseColor.rgb, gRough, gGlow);
+}`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
@@ -579,7 +672,7 @@ ${edits.color ?? ""}`,
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
 totalEmissiveRadiance += gGlow;
-if (uNight > .2) totalEmissiveRadiance += diffuseColor.rgb * (LAMPS * uNight * uNight) * (lampLight(vRay + cameraPosition, inverseTransformDirection(normal, viewMatrix)) + .8 * LATE * strayLight(vRay + cameraPosition));`,
+if (uNight > .2) totalEmissiveRadiance += diffuseColor.rgb * (LAMPS * uNight * uNight * ALOFT) * (lampLight(vRay + cameraPosition, inverseTransformDirection(normal, viewMatrix)) + .8 * LATE * strayLight(vRay + cameraPosition));`,
       )
       .replace("#include <lights_fragment_begin>", lights)
       .replace(

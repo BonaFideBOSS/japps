@@ -48,6 +48,10 @@ const LAID = {
   mosaic: 20,
   /** Lawn of low succulents: dense cushions of small thick leaves. */
   succulents: 21,
+  /** Granite setts split by hand, with open joints. */
+  setts: 22,
+  /** Yellow slabs with knobs before a crossing. */
+  studs: 23,
 } as const;
 export type Laid = keyof typeof LAID;
 
@@ -75,6 +79,8 @@ const HUES: Record<Laid, string> = {
   clay: "#7d4a41",
   mosaic: "#b3b1aa",
   succulents: "#474a2b",
+  setts: "#6b665f",
+  studs: "#c2a35a",
 };
 
 export interface Look {
@@ -148,14 +154,15 @@ if (kind < .5) {
   lean = (layer.ba - .5) * .3 * mid; gRough = .66;
 } else if (kind > 17.5 && kind < 18.5) {
   vec2 size = vec2(.6, 1.2), cell = floor(at / size), f = mod(at, size), e = min(f, size - f); float h1 = hash12(cell + 9.);
-  // Veins flow through all slabs in one direction and fold here and there.
-  vec2 w = at + (noise4(at * .5 + 3.).rg - .5) * 1.5 + (noise4(at * 1.9).rg - .5) * .35; float run = w.x * .75 + w.y * 1.25;
-  float wide = noise4(vec2(run * 8.5, (w.y - w.x) * .9)).r, slim = noise4(vec2(run * 31., (w.y - w.x) * 2.2) + 9.).g;
-  c = mix(own * .42, own * 1.9 + .012, smoothstep(.42, .78, wide * .62 + slim * .45) * (.55 + .45 * slim)) * (1. + (h1 - .5) * .16);
+  // Veins flow through all slabs in one direction, folded and torn on the way.
+  vec2 w = at + (noise4(at * .8 + 3.).rg - .5) * 1.3 + (noise4(at * 3.1).rg - .5) * .36 + (noise4(at * 13.).rg - .5) * .07; float run = w.x * .8 + w.y * 1.2, across = w.y - w.x;
+  float wide = noise4(vec2(run * 9., across * 1.1)).r, slim = noise4(vec2(run * 57., across * 3.4) + 9.).g, hair = mix(.5, noise4(vec2(run * 150., across * 7.) + 31.).b, 1. - smoothstep(.004, .02, px));
+  float vein = smoothstep(.44, .78, wide * .5 + slim * .32 + hair * .22);
+  c = mix(own * .15, own * 1.12 + .004, vein * (.42 + .6 * slim)) * (1. + (h1 - .5) * .16);
   c = mix(c, vec3(.2, .16, .12), .2 * smoothstep(.62, .8, n1.b)); c = mix(c, c * .4, seam(min(e.x, e.y), .004, px) * .8);
   vec3 way = normalize(vRay), up_ = normalize(vGroundN);
   float fr = .05 + .95 * pow(1. + clamp(dot(way, up_), -1., 0.), 5.), dull = worn * .5 * smoothstep(.45, .75, noise4(at * .45 + 23.).g);
-  gGlow += fr * cityMirror(reflect(way, up_), vRay + cameraPosition) * (.58 - dull * .6); gRough = .2 + dull * .5;
+  gGlow += fr * cityMirror(reflect(way, up_), vRay + cameraPosition) * (.24 - dull * .2); gRough = .2 + dull * .5;
 } else if (kind > 18.5 && kind < 19.5) {
   vec2 size = vec2(.1, .2), p = at; float row = floor(p.x / size.x); p.y += mod(row, 2.) * .1;
   vec2 cell = vec2(row, floor(p.y / size.y)), f = mod(p, size), e = min(f, size - f);
@@ -183,6 +190,25 @@ if (kind < .5) {
   // Earth shows where the cushions have not closed.
   c = mix(c, vec3(.075, .055, .035), smoothstep(.62, .8, noise4(at * 2.1 + 40.).g) * .55 * worn);
   lean = (twig.gb - .5) * .9 * close + (clump.gb - .5) * .35 * mid; gRough = .95;
+} else if (kind > 21.5 && kind < 22.5) {
+  // Granite setts split by hand, in rows that wander a little, grit in open joints.
+  vec2 w = at + (noise4(at * 1.1).rg - .5) * .05 + (noise4(at * 6.3).rg - .5) * .026; float row = floor(w.x / .112);
+  float y = w.y + hash12(vec2(row, 5.)) * .31, i = floor(y / .165); vec2 size = vec2(.112, .165), cell = vec2(row, i);
+  vec2 f = vec2(w.x - row * .112, y - i * .165), e = min(f, size - f); float d = min(e.x, e.y), h1 = hash12(cell + 9.), h2 = hash12(cell + 71.);
+  vec4 rough = noise4(at * 29. + h1 * 9.);
+  c *= (1. + (h1 - .5) * mix(.28, .46, worn) * mid) * (.8 + .34 * n1.g + .12 * (n2.r - .5)) * (1. + (rough.r - .5) * .4 * close + grain * .45);
+  c = mix(c, c * vec3(1.14, 1.02, .86), step(.62, h2) * .7 * mid);
+  // Tyres and grease have blackened it in broad patches.
+  c *= 1. - worn * (.42 * smoothstep(.52, .8, noise4(at * .42 + 17.).b) + .4 * smoothstep(.92, .955, noise4(at * 2.9 + 5.).a) * close);
+  c = mix(c, own * .3, seam(d, .017, px) * .9);
+  lean = ((step(size * .5, f) * 2. - 1.) * step(e, e.yx) * smoothstep(.034, .005, d) * .75 + (vec2(h1, h2) - .5) * .15 + (rough.gb - .5) * .3 * close) * mix(.2, 1., mid);
+  gRough = .8;
+} else if (kind > 22.5 && kind < 23.5) {
+  // Slabs of 40 cm with rows of round knobs that a foot can feel.
+  vec2 cell = floor(at / .4), f = mod(at, .4), e = min(f, .4 - f), q = mod(at, .0667) - .0333; float r = length(q), h1 = hash12(cell + 9.);
+  c *= (1. + (h1 - .5) * .18 * mid) * (.8 + .3 * n1.g + .16 * (n2.r - .5)) * (1. - .34 * worn * smoothstep(.5, .8, noise4(at * 1.7 + 17.).b)) * (1. + grain * .3);
+  c *= mix(.94, 1.1, smoothstep(.014, .01, r) * close); c = mix(c, c * .42, seam(min(e.x, e.y), .006, px));
+  lean = q / .0135 * smoothstep(.018, .0125, r) * smoothstep(.006, .012, r) * .8 * close; gRough = .8;
 } else if (kind < 4.5 || kind > 14.5) {
   // Blocks and bricks: which one, and where on it.
   vec2 size = vec2(.1, .2), cell, f, p = at;
@@ -239,7 +265,8 @@ if (kind < .5) {
   float dull = smoothstep(.35, .75, noise4(at * .45 + 23.).g * .7 + n2.b * .3) * worn;
   c = mix(c, vec3(.24, .235, .225), dull * .45);
   lean = (n2.rg - .5) * .012 + (vec2(h1, hash12(cell + 51.)) - .5) * .008;
-  gRough = mix(.13, .62, dull);
+  // Flamed slabs lie between the polished ones and mirror nothing.
+  gRough = mix(mix(.26, .74, step(.42, h1) * (1. - red)), .7, dull);
 } else if (kind < 8.5) {
   float row = floor(at.x / .4), y = at.y + hash12(vec2(row, 5.)) * 9., i = floor(y / 1.9), t = mod(y, 1.9);
   float cut = .55 + .8 * hash12(vec2(row, i + 40.)); bool second = t > cut; vec2 cell = vec2(row, i * 2. + (second ? 1. : 0.));

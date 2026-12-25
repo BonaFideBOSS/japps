@@ -5,7 +5,15 @@ import { grow } from "./coat";
 import type { Point } from "./kit";
 import { RING_A } from "./marsa-central";
 import { RING as DIAMOND } from "./marsa-diamond";
-import { AREAS, BANDS, ON_ISLES, RED_FIELDS, TRACK } from "./marsa-ground-data";
+import {
+  AREAS,
+  BANDS,
+  CAR_PARK,
+  ON_ISLES,
+  RED_FIELDS,
+  TRACK,
+  YARD,
+} from "./marsa-ground-data";
 import { lie, long, part } from "./marsa-line";
 import { beside, dense, type Laid, Pavement, smooth } from "./street-ground";
 
@@ -33,6 +41,20 @@ export const POSTS: Point[] = [
 const way = (a: Point, b: Point) => Math.atan2(b[1] - a[1], b[0] - a[0]);
 const MARSA = way([-336.2, 830.3], [-371.6, 871]);
 const SAYORAH = way([-450.1, 890.1], [-423, 912.7]);
+
+/** The piece of a line from the point nearest to `a` to the one nearest to `b`. */
+function stretch(line: Point[], a: Point, b: Point): Point[] {
+  const nearest = (p: Point) =>
+    line.reduce(
+      (best, q, i) => {
+        const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        return d < best[0] ? [d, i] : best;
+      },
+      [Infinity, 0],
+    )[1];
+  const [i, j] = [nearest(a), nearest(b)];
+  return i <= j ? line.slice(i, j + 1) : line.slice(j, i + 1).reverse();
+}
 
 /**
  * Edge of an area: kerb, a row of grey blocks, bricks that follow it. Islands
@@ -71,7 +93,13 @@ function edge(
 }
 
 /** Stripes of a zebra from a to b, `wide` metres long, across the lanes. */
-function zebra(g: Pavement, a: Point, b: Point, wide: number, up = ROAD) {
+export function zebra(
+  g: Pavement,
+  a: Point,
+  b: Point,
+  wide: number,
+  up = ROAD,
+) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const [ux, uz] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
   const n = Math.round(l / 1.15);
@@ -121,7 +149,7 @@ function forecourt(g: Pavement) {
       up,
       worn,
     });
-  field([-1, 48.5], [-4.6, 3], "tiles", STONE, ON, 0.35);
+  field([-1, 48.5], [-4.6, 3], "tiles", STONE, ON, 0.95);
   const squares = (x: number, z: number, [n, k]: Point, s: number) => {
     for (let i = 0; i < n * k; i++) {
       const [p, q] = [i % n, Math.floor(i / n)];
@@ -163,7 +191,7 @@ function shopStrip(g: Pavement) {
     along: SAYORAH,
     hue: STONE,
     up: ON,
-    worn: 0.25,
+    worn: 1,
   });
 }
 
@@ -189,6 +217,10 @@ export function junctionGround() {
   edge(g, diamond.kerbs, BROWN, { laid: "bricks" });
   edge(g, island.kerbs, RED, { follow: 0, island: true });
   edge(g, tip.kerbs, RED, { follow: 0, island: true });
+  for (const ring of [...CAR_PARK, ...YARD])
+    g.lay(ring, "asphalt", { up: -0.03, along: SAYORAH, worn: 0.9 });
+  corner(g);
+  outletSide(g);
   narrow(g);
   shopStrip(g);
   forecourt(g);
@@ -196,6 +228,77 @@ export function junctionGround() {
   paint(g);
   covers(g);
   return g.build();
+}
+
+/** Pale tiles round the free pillar at the corner of Marina Diamond 2. */
+function corner(g: Pavement) {
+  const [, b, c] = DIAMOND;
+  const l = Math.hypot(b[0] - c[0], b[1] - c[1]);
+  const [ux, uz] = [(b[0] - c[0]) / l, (b[1] - c[1]) / l];
+  // x along the side of the house from the corner, z away from it.
+  const at = (x: number, z: number): Point => [
+    c[0] + ux * x + uz * z,
+    c[1] + uz * x - ux * z,
+  ];
+  const along = Math.atan2(uz, ux);
+  const field = (
+    [x0, x1]: Point,
+    [z0, z1]: Point,
+    laid: Laid,
+    hue: string,
+    up: number,
+  ) =>
+    g.lay([at(x0, z0), at(x1, z0), at(x1, z1), at(x0, z1)], laid, {
+      along,
+      from: at(x0, z0),
+      hue,
+      up,
+      worn: 0.45,
+    });
+  field([-0.6, 9.6], [-0.4, 3.4], "tiles", STONE, 0.01);
+  field([0.4, 4.6], [0, 2.7], "mosaic", "#b9bab5", 0.024);
+  field([5.4, 9.2], [0, 2.7], "mosaic", "#b9bab5", 0.024);
+  for (let i = 0; i < 6; i++) {
+    const [p, q] = [i % 3, Math.floor(i / 3)];
+    const hue = ["#2c2c2f", "#75574f", "#7f8385"][(p + q * 2) % 3];
+    field(
+      [2 + p * 0.4, 2.4 + p * 0.4],
+      [0.9 + q * 0.4, 1.3 + q * 0.4],
+      "tiles",
+      hue,
+      0.038,
+    );
+  }
+}
+
+/** Before the outlet: the kerb of the nose where the bays begin, hatched paint. */
+function outletSide(g: Pavement) {
+  const kerb = dense(AREAS.central.kerbs[0], 0.8);
+  const nose = kerb.filter(([x, z]) => Math.hypot(x + 463, z - 894) < 5.5);
+  g.kerb(beside(nose, -0.012), {
+    up: ROAD,
+    high: 0.212,
+    laid: "painted",
+    worn: 0.7,
+  });
+  // Between the narrow island and the kerb of the tram the lanes part.
+  const [tip, end]: Point[] = [
+    [-467.9, 913],
+    [-483.4, 898.9],
+  ];
+  const side = beside(dense(AREAS.tramWest.kerbs[1], 1.5), -0.35);
+  const by = side.filter(([x]) => x < -469 && x > -483);
+  const paint = { up: ROAD, worn: 0.5 };
+  g.stroke([tip, end], 0.15, "yellow", "asphalt", paint);
+  for (const [x, z] of by) {
+    const t = Math.min(Math.max((tip[0] - x) / (tip[0] - end[0]), 0), 1);
+    const to: Point = [
+      tip[0] + (end[0] - tip[0]) * t + 0.9,
+      tip[1] + (end[1] - tip[1]) * t + 0.8,
+    ];
+    if (Math.hypot(to[0] - x, to[1] - z) > 0.6)
+      g.stroke([[x, z], to], 0.2, "white", "asphalt", paint);
+  }
 }
 
 /** The narrow island before Marina Diamond 2, under the mesh fence. */
@@ -298,8 +401,12 @@ function paint(g: Pavement) {
   }
   // The line under the red posts, and on round the big island.
   g.stroke(POSTS, 0.15, "yellow", "asphalt", { up: ROAD });
-  const north = dense(AREAS.island.kerbs[1], 1.2);
-  g.stroke(beside(part(north, 0.5, 42), -0.45), 0.13, "yellow", "asphalt", {
+  const north = stretch(
+    dense(AREAS.island.kerbs[0], 1.2),
+    [-423.6, 934.6],
+    [-405.3, 924.7],
+  );
+  g.stroke(beside(north, -0.45), 0.13, "yellow", "asphalt", {
     up: ROAD,
   });
   // Crossings: Al Raiha Street, and from the pavement to the big island.

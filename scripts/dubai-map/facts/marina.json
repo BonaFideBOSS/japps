@@ -3454,6 +3454,74 @@
       "name": "52|42 podium",
       "remove": true,
       "source": "landmarks/marina-west-pair.ts draws it"
+    },
+    {
+      "id": "19865f56",
+      "name": "Substation on Al Seba Street",
+      "floors": 1,
+      "height": 5.3,
+      "source": "photographs from the street, December 2026",
+      "remove": true
+    },
+    {
+      "id": "c8695dbf",
+      "name": "Bluewaters Bay, first tower",
+      "source": "a model made after photographs of December 2026 stands here",
+      "remove": true
+    },
+    {
+      "id": "ef085cbb",
+      "name": "Bluewaters Bay Tower 1",
+      "source": "a model made after photographs of December 2026 stands here",
+      "remove": true
+    },
+    {
+      "id": "f8ac7f9a",
+      "name": "Bluewaters Bay, second tower",
+      "source": "a model made after photographs of December 2026 stands here",
+      "remove": true
+    },
+    {
+      "id": "7028a7df",
+      "name": "Bluewaters Bay Tower 2",
+      "source": "a model made after photographs of December 2026 stands here",
+      "remove": true
+    },
+    {
+      "id": "f2406483",
+      "name": "White house of the power station",
+      "source": "a model made after photographs of December 2026 stands here",
+      "remove": true
+    },
+    {
+      "id": "7da006cc",
+      "name": "White house of the power station",
+      "source": "a model made after photographs of December 2026 stands here",
+      "remove": true
+    },
+    {
+      "id": "92b3c5ca",
+      "name": "White house of the power station",
+      "source": "a model made after photographs of December 2026 stands here",
+      "remove": true
+    },
+    {
+      "id": "9d3f1733",
+      "name": "White house of the power station",
+      "source": "a model made after photographs of December 2026 stands here",
+      "remove": true
+    },
+    {
+      "id": "970dee90",
+      "name": "White house of the power station",
+      "source": "a model made after photographs of December 2026 stands here",
+      "remove": true
+    },
+    {
+      "id": "f7f75804",
+      "name": "White house of the power station",
+      "source": "a model made after photographs of December 2026 stands here",
+      "remove": true
     }
   ]
 }

@@ -1,17 +1,16 @@
 // The First Collection Marina, the blue hotel behind Rove: mirror glass in a pale
 // frame that ends in an open crown of columns under a slab with square holes. x
 // runs along its west side to the south, z out of it; heights and places from
-// photographs of 25 December 2026, the crown's height from the plan's 139 m.
+// photographs of December 2026, the crown's height from the plan's 139 m.
 import { facade, metal, paint } from "./coat";
 import { count } from "./kg-kit";
 import type { Point } from "./kit";
 import { Street } from "./street-kit";
-import { letters } from "./street-signs";
 
-export const FIRST: Point = [-14734.1, 14179.8];
+export const FIRST: Point = [-14729.45, 14170.33];
 export const FIRST_TURN = -1.8204;
 
-const [LONG, DEEP, ROOF, TOP] = [48.6, 27.5, 124.6, 132];
+const [LONG, DEEP, ROOF, TOP] = [45, 22.1, 124.6, 132];
 const PALE = paint("#aaa7a1", 0.06);
 const BLUE = facade("#4a68a8", "#2f5cb4", {
   pane: 1.5,
@@ -43,11 +42,12 @@ export function firstCollection() {
   for (const x of [LONG * 0.3, LONG * 0.7])
     for (const z of [0, -DEEP]) m.box([x, 0, z], [0.9, ROOF, 0.7], PALE);
   m.box(
-    [LONG / 2, 0, -DEEP / 2],
-    [LONG + 3, 9.5, DEEP + 3],
+    [LONG / 2 + 1.5, 0, -DEEP / 2],
+    [LONG, 9.5, DEEP + 3],
     paint("#8d8f92", 0.06),
   );
-  m.box([LONG / 2, 9.5, -DEEP / 2], [LONG + 4, 0.6, DEEP + 4], PALE);
+  m.box([LONG / 2 + 2, 9.5, -DEEP / 2], [LONG, 0.6, DEEP + 4], PALE);
+  // Its front towards Al Seba Street is in seba-first.ts.
   // A dark recess below the top on both long sides.
   for (const [z, s] of [
     [0, 1],
@@ -107,15 +107,5 @@ export function firstCollection() {
     paint("#a5a39e", 0.04),
     paint("#8f8d88", 0.04),
   );
-  // North side: a dark board at the corner and the name beside it.
-  m.at(0, 0, -DEEP / 2, -Math.PI / 2, () => {
-    m.box([8.6, 108, 0.35], [6, 6, 0.4], paint("#141517", 0.05));
-    letters(m, "THE FIRST COLLECTION", [-3.6, 111.4, 0.12], 0, {
-      high: 1.1,
-      color: "#eceae4",
-      light: "front",
-      deep: 0.12,
-    });
-  });
   return m.build();
 }

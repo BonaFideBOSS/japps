@@ -2,7 +2,6 @@
 // Cluster M: Mercer House north with its blue climbing form, and the two office
 // blocks behind the plaza. Heights come from storeys counted in photographs.
 import { chrome, every, grow, lamp, Model, paint, rect } from "./coat";
-import { crane, hammerhead } from "./jlt-corner-crane";
 import { chance, Glazing, steps } from "./jlt-corner-kit";
 import { DEEP, Faces, finish } from "./jlt-kit";
 import { centred, slat } from "./jlt-towers-kit";
@@ -168,22 +167,6 @@ function mercer(m: Model) {
         f.into(m, paint("#2b5f8c"));
       });
   });
-  crane(m, {
-    at: [mid[0] + 8, top, mid[1] - 4],
-    high: 27,
-    heading: 232,
-    jib: 56,
-    raise: 74,
-    rope: 30,
-  });
-  crane(m, {
-    at: [mid[0] - 13, 13, mid[1] - 15],
-    high: top + 6 - 13,
-    heading: 262,
-    jib: 60,
-    raise: 48,
-    rope: 62,
-  });
 }
 
 /** Office block behind the tower: raw storeys round a sheet of new glass. */
@@ -211,22 +194,6 @@ function east(m: Model) {
   });
   m.solid(grow(ring, -7), top, top + 3, YELLOW, DARK);
   m.solid(grow(ring, -12), top + 3, top + 7, YELLOW, DARK);
-  const [mid] = centred(ring);
-  hammerhead(m, {
-    at: [mid[0] + 6, top, mid[1] - 6],
-    high: 22,
-    heading: 100,
-    jib: 34,
-  });
-  crane(m, {
-    at: [ring[0][0] - 10, 0, ring[0][1] - 4],
-    high: 88,
-    heading: 118,
-    jib: 48,
-    raise: 74,
-    arm: paint("#b9b39f"),
-    mast: paint("#b9a56a"),
-  });
 }
 
 /** The lower block between the two others. */
@@ -242,15 +209,6 @@ function middle(m: Model) {
   const top = ys[ys.length - 1];
   m.solid(grow(ring, -6), top, top + 2.4, YELLOW, DARK);
   m.solid(grow(ring, -11), top + 2.4, top + 6, YELLOW, DARK);
-  const [mid] = centred(ring);
-  crane(m, {
-    at: [mid[0] + 4, top, mid[1]],
-    high: 14,
-    heading: 62,
-    jib: 50,
-    raise: 48,
-    head: paint("#8d3a34"),
-  });
 }
 
 export function uptownRaw() {

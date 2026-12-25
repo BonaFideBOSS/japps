@@ -18,6 +18,7 @@ import {
   pierced,
   rod,
   type Street,
+  spot,
 } from "./nasaq-kit";
 import { shade } from "./street-kit";
 import { letters } from "./street-signs";
@@ -62,7 +63,8 @@ function grooves(
     const line = (span: Point, y: number) => {
       if (span[1] - span[0] > 0.05) strip(f, span, [y - 0.02, y + 0.02], z);
     };
-    for (const y of floors) {
+    // They fade out of sight above the twelfth floor.
+    for (const y of floors.slice(0, 12)) {
       for (const k of [0, 2, 3]) line([a, b], y + 0.35 + (F * k) / 4);
       let x = a;
       for (const [p, q] of windows) {
@@ -93,7 +95,7 @@ function stonePier(
   f.into(m, STONE);
   const cheeks = new Faces();
   for (const h of holes) {
-    lining(cheeks, h, 0, -0.16);
+    if (h[2] < 40) lining(cheeks, h, 0, -0.16);
     glazed(m, h, -0.16, [1, 2], WINDOW);
   }
   near(m, () => cheeks.into(m, PALE));
@@ -101,9 +103,9 @@ function stonePier(
 }
 
 /** Edge of the balconies before the middle of a long side, slightly bowed. */
-const bow = (out = 0): Point[] =>
-  count(0, 6).map((i) => {
-    const t = i / 3 - 1;
+const bow = (out = 0, n = 6): Point[] =>
+  count(0, n).map((i) => {
+    const t = (i * 2) / n - 1;
     return [16.5 + t * 8.1, 0.25 + out + 0.32 * (1 - t * t)];
   });
 
@@ -126,13 +128,22 @@ function blueBand(m: Street) {
   for (const h of doors) glazed(m, h, back + 0.01, [2, 1], ROOM);
   const [slabs, bars] = [new Faces(), new Faces()];
   for (const [i, y] of FLOORS.entries()) {
-    slabs.slab([[8.4, back], ...bow(-0.03), [24.6, back]], y - 0.24, y, i < 6);
-    for (const [p, q] of [
-      [y - 0.55, y + 0.24],
-      [y + 0.27, y + 1.1],
-    ])
-      for (const k of count(1, 6)) {
-        const [a, b] = [bow()[k - 1], bow()[k]];
+    const n = i < 7 ? 6 : 2;
+    slabs.slab(
+      [[8.4, back], ...bow(-0.03, n), [24.6, back]],
+      y - 0.24,
+      y,
+      i < 6,
+    );
+    const line = bow(0, n);
+    for (const [p, q] of i < 7
+      ? [
+          [y - 0.55, y + 0.24],
+          [y + 0.27, y + 1.1],
+        ]
+      : [[y - 0.55, y + 1.1]])
+      for (const k of count(1, n)) {
+        const [a, b] = [line[k - 1], line[k]];
         pane(
           m,
           [
@@ -145,8 +156,9 @@ function blueBand(m: Street) {
         );
       }
     for (const h of [y - 0.58, y + 0.23, y + 1.09])
-      bars.band(bow(0.02), h, h + 0.05);
+      bars.band(bow(0.02, n), h, h + 0.05);
     near(m, () => {
+      if (i > 5) return;
       const f = new Faces();
       for (const k of count(1, 23)) {
         const x = 8.4 + (k * 16.2) / 24;
@@ -156,7 +168,7 @@ function blueBand(m: Street) {
       }
       f.into(m, STEEL);
       for (const x of [10.6, 14.4, 18.6, 22.4])
-        m.box([x, y - 0.27, -0.4], [0.24, 0.03, 0.24], paint("#d9d6cc", 0.5));
+        spot(m, [x, y - 0.26, -0.4], 0.12, paint("#d9d6cc", 0.5));
     });
   }
   slabs.into(m, SOFFIT, SOFFIT);
@@ -325,27 +337,44 @@ export function longFront(m: Street, named: boolean) {
 
 /** Windows in five panes under slats, between two piers, floor by floor. */
 function slatted(m: Street, [a, b]: Point, from: number) {
-  const f = new Faces();
+  const [f, stones] = [new Faces(), new Faces()];
   for (const [i, y] of FLOORS.entries()) {
     if (y < from) continue;
     const tall = i === HIGH ? 5.59 - F : 0;
     const [sill, mid, head] = [y + 0.15, y + 1.8 + tall * 0.45, y + 2.6 + tall];
     glazed(m, [a, b, sill, mid], -0.22, [5, 2], WINDOW);
     strip(f, [a, b], [mid, head], -0.18);
-    chest(m, [a, b], [head, y + F + tall + 0.15], [-0.25, 0], STONE);
+    stones.quad(
+      [a, head, 0],
+      [b, head, 0],
+      [b, y + F + tall + 0.15, 0],
+      [a, y + F + tall + 0.15, 0],
+    );
+    stones.quad([a, head, -0.22], [b, head, -0.22], [b, head, 0], [a, head, 0]);
+    stones.quad(
+      [a, y + F + tall + 0.15, 0],
+      [b, y + F + tall + 0.15, 0],
+      [b, y + F + tall + 0.15, -0.22],
+      [a, y + F + tall + 0.15, -0.22],
+    );
+    // Single slats up to the fifth floor, a pattern of the finish above it.
+    if (i > 4) continue;
     near(m, () => {
-      const n = tall ? 9 : 4;
-      for (const k of count(0, n - 1))
-        m.box(
-          [(a + b) / 2, mid + 0.06 + ((head - mid) * k) / n, -0.07],
-          [b - a, 0.07, 0.13],
-          PALE,
-          0,
-          -0.35,
+      const g = new Faces();
+      for (const k of count(0, 3)) {
+        const h = mid + 0.05 + ((head - mid) * k) / 4;
+        g.quad(
+          [a, h, -0.02],
+          [b, h, -0.02],
+          [b, h + 0.09, -0.12],
+          [a, h + 0.09, -0.12],
         );
+      }
+      g.into(m, PALE);
     });
   }
   f.into(m, SLATS);
+  stones.into(m, STONE);
 }
 
 /** Stone balcony with a glass rail before a corner of the tower. */

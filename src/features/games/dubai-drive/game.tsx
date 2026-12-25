@@ -37,6 +37,7 @@ import {
   searchPlaces,
 } from "./search";
 import { SoundSlider, useCitySound } from "./sound/sound-control";
+import { type Weather, weathers } from "./weathers";
 import type { Status, TimeOfDay, World } from "./world";
 import "./game.css";
 
@@ -53,6 +54,7 @@ export function DubaiDrive() {
   const [ready, setReady] = useState(false);
   const [place, setPlace] = useState("burj-khalifa");
   const [time, setTime] = useState<TimeOfDay>("day");
+  const [weather, setWeather] = useState<Weather>("clear");
   const [labels, setLabels] = useState(true);
   /** Null until the saved setting has been read in the browser. */
   const [graphics, setGraphics] = useState<{
@@ -68,8 +70,14 @@ export function DubaiDrive() {
   const [captured, setCaptured] = useState(false);
   const { note, listenTo, ...sound } = useCitySound(index);
   const lastPose = useRef<Pose | null>(null);
-  const wanted = useRef<{ time: TimeOfDay; labels: boolean; pose?: Pose }>({
+  const wanted = useRef<{
+    time: TimeOfDay;
+    weather: Weather;
+    labels: boolean;
+    pose?: Pose;
+  }>({
     time: "day",
+    weather: "clear",
     labels: true,
   });
 
@@ -171,6 +179,8 @@ export function DubaiDrive() {
       // Choices made while the city was still being prepared.
       const { time, labels, pose: place } = wanted.current;
       if (time !== "day") created.setTime(time);
+      if (wanted.current.weather !== "clear")
+        created.setWeather(wanted.current.weather);
       created.setLabels(labels);
       if (place) created.controls.goTo(place, true);
       // The slider may have moved meanwhile, too.
@@ -279,6 +289,28 @@ export function DubaiDrive() {
                   <SelectItem value="day">Day</SelectItem>
                   <SelectItem value="sunset">Sunset</SelectItem>
                   <SelectItem value="night">Night</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="game-setting">
+              <label htmlFor="dubai-weather">Weather</label>
+              <Select
+                value={weather}
+                onValueChange={(value) => {
+                  setWeather(value as Weather);
+                  wanted.current.weather = value as Weather;
+                  world.current?.setWeather(value as Weather);
+                }}
+              >
+                <SelectTrigger id="dubai-weather">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent onCloseAutoFocus={backToMap}>
+                  {weathers.map(({ id, name }) => (
+                    <SelectItem key={id} value={id}>
+                      {name}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>

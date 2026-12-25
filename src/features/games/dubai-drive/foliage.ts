@@ -1166,10 +1166,9 @@ if (LATE > 0.) gGlow += diffuseColor.rgb * strayLight(vRay + cameraPosition) * l
 if (uNight > .2 && uMotion > .5 && leaf_ < .9) {
   // Small lamps in the beds shine up the stems wherever a street is lit.
   vec3 at_ = vRay + cameraPosition;
-  float near_ = lampReach(at_), lit_ = .4;
+  float near_ = lampNear(at_), lit_ = .4;
   if (near_ > 0.) {
-    vec2 l_ = (at_.xz - uLampBox.xy) * uLampBox.z + .5;
-    lit_ = mix(lit_, smoothstep(.03, .4, dot(textureLod(uLamps, vec2(l_.x, 1. - l_.y), 0.).rgb, vec3(1.))), near_);
+    lit_ = mix(lit_, smoothstep(.03, .4, dot(lampMap(uLampBox, 0., at_.xz, 0.).rgb, vec3(1.))), near_);
   }
   gGlow += diffuseColor.rgb * vec3(1., .7, .38) * uNight * lit_ * (1. - leaf_) * (1. - petal_) * 1.7 * exp(-max(vUp, 0.) * .28);
 }`;

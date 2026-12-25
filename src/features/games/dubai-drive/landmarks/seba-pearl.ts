@@ -215,6 +215,18 @@ function side(f: Front, flip: boolean, words: boolean) {
   shape(m, "disc", [c, 29.6, 0.02], 0, { size: 1.45, color: "#22252c" });
   if (!words) return;
   const ink = { color: LETTER, metal: true, deep: 0.08 } as const;
+  // White script of the restaurant over the lowest balcony.
+  const script = { color: "#e9ebe8", font: "script", light: "front" } as const;
+  letters(m, "The Market", [14, 8.85, 0.06], 0, {
+    ...script,
+    high: 0.62,
+    wide: 3.1,
+  });
+  letters(m, "Restaurant", [14.4, 8.15, 0.06], 0, {
+    ...script,
+    high: 0.4,
+    wide: 1.7,
+  });
   letters(m, "بيرل مارينا", [c, 28.25, 0.02], 0, {
     ...ink,
     high: 0.55,

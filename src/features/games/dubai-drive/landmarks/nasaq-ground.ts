@@ -87,20 +87,13 @@ const PEARL: [Point[], Point[]] = [
     pearl,
   ),
 ];
-/** Middle of Nasaq Street from its mouth round the block to the roundabout. */
+/** Middle of the south-western half of Nasaq Street, to the roundabout. */
 const NASAQ = smooth(
   [
-    [-576.8, 900.3],
-    [-605.8, 874.2],
-    [-629.5, 852.9],
-    [-635, 848.2],
-    [-640.5, 846.6],
-    [-646, 848.2],
-    [-650.4, 853.8],
-    [-661.4, 869],
-    [-667.8, 877.9],
-    [-669.3, 882.6],
-    [-668.2, 887.4],
+    [-659.4, 873.4],
+    [-664.6, 879.4],
+    [-667, 883.4],
+    [-667.2, 887.4],
     [-664.3, 891.9],
     [-661.5, 894.4],
     [-632.3, 922.1],
@@ -108,8 +101,105 @@ const NASAQ = smooth(
   ],
   2,
 );
-/** Its northern half up to the bend, and the rest. */
-const half = NASAQ.findIndex(([x]) => x < -649);
+/**
+ * Both kerbs of its other half, from the mouth round the bend, and the walls
+ * along them. Read off five photographs that agree within half a metre.
+ */
+const OUTER = smooth([
+  [-577.9, 892.6],
+  [-583, 888.9],
+  [-588.5, 884],
+  [-600, 873.4],
+  [-610, 863.9],
+  [-618.4, 855.8],
+  [-623.1, 851.4],
+  [-627.8, 847.2],
+  [-630.2, 845.4],
+  [-632.4, 844.3],
+  [-634.5, 844],
+  [-636.6, 844.3],
+  [-638.6, 845],
+  [-641.2, 846.7],
+  [-643.2, 848.6],
+  [-645.2, 850.9],
+  [-647.2, 853.7],
+  [-650, 857.5],
+  [-653.4, 861.9],
+  [-655.6, 863.8],
+  [-657.8, 863.6],
+  [-661, 861],
+]);
+const INNER = smooth([
+  [-584, 897.8],
+  [-587.4, 894.6],
+  [-591.7, 891],
+  [-596, 887.4],
+  [-605.4, 879],
+  [-617.6, 866],
+  [-623.9, 860.2],
+  [-627.4, 857.2],
+  [-630.6, 855.2],
+  [-633.3, 854.1],
+  [-635.2, 853.8],
+  [-636.8, 853.9],
+  [-638.4, 854.4],
+  [-640, 855.4],
+  [-642.9, 858.6],
+  [-645.4, 861.6],
+  [-650, 867.2],
+  [-656.8, 875.5],
+]);
+/** Garden wall of Westside Marina, from the cut corner to the bend and past it. */
+export const wallNorth: Point[] = smooth([
+  [-586.6, 899.6],
+  [-591.8, 895.2],
+  [-599, 889],
+  [-606.2, 882.4],
+  [-614, 874],
+  [-621.4, 866.2],
+  [-626.5, 861.5],
+  [-631.4, 857.4],
+]);
+export const wallWest: Point[] = smooth([
+  [-631.4, 857.4],
+  [-634.4, 856.3],
+  [-637.2, 856.2],
+  [-639.2, 857.1],
+  [-641, 859.4],
+  [-645, 864.2],
+  [-650, 870.2],
+  [-654.6, 875.9],
+  [-659.6, 881.5],
+  [-661.4, 884.8],
+  [-660.6, 888.2],
+]);
+/**
+ * Plain wall of the raised beds: from the drive of Zumurud Tower round the corner
+ * at the mouth of the street to the place where the motorbikes stand.
+ */
+export const bedLine: Point[] = [
+  [-570.2, 885],
+  [-572.4, 886.8],
+  [-575.8, 887],
+  [-579.9, 887.5],
+  [-588.4, 879.4],
+  [-600.4, 868.4],
+  [-612.3, 857.2],
+  [-620.9, 848.8],
+  [-626.6, 843.4],
+  [-630.8, 838.9],
+  [-634.2, 834.9],
+];
+/** Foot of the balustrade before Orra Marina, from its stone wall to the gate house. */
+export const glassLine: Point[] = [
+  [-635.9, 836.7],
+  [-637.4, 838.7],
+  [-638.8, 840.5],
+  [-640.2, 842.3],
+  [-641.8, 844.3],
+  [-644, 846.7],
+  [-646.8, 850],
+];
 const BED: [Point[], Point[]] = [
   [
     ...smooth([
@@ -120,23 +210,31 @@ const BED: [Point[], Point[]] = [
       pearl(-0.4, 22.6),
       [-574.4, 894.8],
     ]),
-    ...beside(NASAQ.slice(2, half + 1), 3.2),
+    ...OUTER,
   ],
   [
-    ...smooth([
-      pearl(-34.6, 31),
-      pearl(-20, 30.4),
-      [-560.5, 877],
-      [-566, 881],
-      [-573.3, 884.5],
-      [-581.7, 884.8],
-    ]),
-    ...beside(NASAQ.slice(7, half + 1), 6.6),
+    // Paved up to the shop in Zumurud Tower and the drive beside it.
+    pearl(-34.6, 39.35),
+    pearl(-24, 39.35),
+    pearl(-14.2, 39.35),
+    [-571.8, 879],
+    ...bedLine,
+    ...glassLine,
+    [-647.8, 851.6],
+    [-651.4, 857.3],
+    [-654.8, 862.4],
+    [-657.4, 861.8],
+    [-659.6, 859.6],
   ],
 ];
 const FAR: [Point[], Point[]] = [
   [
-    ...beside(NASAQ.slice(half), 3.2),
+    ...smooth([
+      [-672, 870.2],
+      [-667, 872.6],
+      [-664.6, 874.6],
+    ]),
+    ...beside(NASAQ.slice(2), 3.2),
     ...smooth([
       [-625.6, 929.6],
       [-623.4, 934.6],
@@ -144,7 +242,8 @@ const FAR: [Point[], Point[]] = [
     ]),
   ],
   [
-    ...beside(NASAQ.slice(half), 6.7),
+    [-672.6, 873.6],
+    ...beside(NASAQ.slice(3), 6.7),
     ...smooth([
       [-630.4, 933.4],
       [-627.4, 937],
@@ -267,6 +366,7 @@ const PARK: [Point[], Point[]] = [
 ];
 /** The pavement round Westside Marina: the kerb, and the walls of its yard. */
 const BLOCK: Point[] = [
+  ...INNER,
   ...beside(NASAQ, -3.2),
   ...smooth([
     [-624.6, 929.4],
@@ -280,10 +380,8 @@ const BLOCK: Point[] = [
     [-579.2, 902.8],
   ]),
 ];
-/** From the cut corner at the mouth along the street to the gates. */
-export const wallNorth = beside(NASAQ.slice(5, half + 2), -5.6);
-export const wallWest = beside(NASAQ.slice(half + 1, half + 14), -5.6);
-export const wallSouth = beside(NASAQ.slice(half + 13, -3), -5.4);
+/** Along the side of the gates, and from there back to the mouth. */
+export const wallSouth = beside(NASAQ.slice(9, -3), -5.4);
 export const wallEast: Point[] = [
   [-619.6, 921.6],
   [-611.4, 922.4],
@@ -292,8 +390,6 @@ export const wallEast: Point[] = [
   [-584.7, 906.3],
   [-584.9, 900.3],
 ];
-/** Plain wall along the bend, opposite. */
-export const bedLine = beside(NASAQ.slice(7, half + 1), 6.6);
 /** The line of the fence of the mosque. */
 export const fenceLine = MOSQUE[1].slice(12);
 const YARD: Point[] = [...wallNorth, ...wallWest, ...wallSouth, ...wallEast];
@@ -330,7 +426,7 @@ export function streets(to: (p: Point) => Point, middle: Point) {
   const g = new Pavement((x, z) => walk([x + middle[0], z + middle[1]]));
   const line = (list: Point[]) => list.map(to);
   /** Paving between two lines, whichever of them lies to the right. */
-  const fill = (a: Point[], b: Point[], laid: Laid, look: Look, n = 60) => {
+  const fill = (a: Point[], b: Point[], laid: Laid, look: Look, n = 34) => {
     const [p, q] = [even(a, n), even(b, n)];
     if (rightward(p, q)) g.between(line(p), line(q), laid, look);
     else g.between(line(q), line(p), laid, look);
@@ -341,7 +437,7 @@ export function streets(to: (p: Point) => Point, middle: Point) {
     look: Look,
     blocks = 0,
   ) => {
-    const n = Math.max(Math.round(kerb.length), 40);
+    const n = Math.max(Math.round(kerb.length * 0.75), 30);
     fill(kerb, wall, "clay", look, n);
     let p = even(kerb, n);
     if (!rightward(p, even(wall, n))) p = [...p].reverse();
@@ -389,6 +485,18 @@ export function streets(to: (p: Point) => Point, middle: Point) {
     ]),
     "asphalt",
     { up: ROAD, along: 0.8 },
+  );
+  // Where the lane to the harbour side leaves the street.
+  g.lay(
+    line([
+      [-656.6, 862.6],
+      [-666.6, 853.6],
+      [-673.2, 861],
+      [-667.4, 873],
+      [-660, 872],
+    ]),
+    "asphalt",
+    { up: ROAD - 0.004, along: 2.4 },
   );
 
   walkway(PEARL, BRICK);
@@ -612,9 +720,10 @@ export function streets(to: (p: Point) => Point, middle: Point) {
     );
   dashes(
     [
-      [-582.6, 895.1],
-      [-605.8, 874.2],
-      [-629.5, 852.9],
+      [-583.4, 893.1],
+      [-597.2, 880.9],
+      [-610.8, 867.9],
+      [-626.4, 853.6],
     ],
     6.4,
     1.9,
@@ -631,47 +740,49 @@ export function streets(to: (p: Point) => Point, middle: Point) {
     [-709.3, 1033.3],
     [-724, 1040],
   ]);
-  // The wedge at the northern bend: two yellow lines and white bars between them.
-  const [a, b] = [
-    even(
-      smooth(
-        [
-          [-628.5, 854],
-          [-634.6, 849.4],
-          [-640.4, 847.7],
-          [-646.2, 850],
-          [-654, 860.6],
-        ],
-        1,
-      ),
-      26,
-    ),
-    even(
-      smooth(
-        [
-          [-628.5, 853.6],
-          [-634, 847.4],
-          [-640.6, 844.9],
-          [-647.4, 847.2],
-          [-654.2, 860.2],
-        ],
-        1,
-      ),
-      26,
-    ),
-  ];
-  paint(a, 0.14, "yellow");
-  paint(b, 0.14, "yellow");
-  for (const i of count(4, 21))
-    if (i % 2) {
-      const l = long(a[i], b[i + 1]);
-      if (l > 1)
-        paint(
-          [off(a[i], b[i + 1], 0.25), off(a[i], b[i + 1], l - 0.25)],
-          0.36,
-          "white",
-        );
-    }
+  // The wedge at the northern bend: two yellow lines and white bars between them,
+  // which meet in one line down the middle of the western side.
+  const outer = smooth(
+    [
+      [-628.5, 851.7],
+      [-631, 849.6],
+      [-633.3, 848.4],
+      [-635.3, 848.2],
+      [-637.4, 848.9],
+      [-639.2, 850],
+      [-640.9, 851.8],
+      [-642.3, 853.9],
+      [-645.6, 858],
+      [-650.4, 864],
+      [-656.4, 871],
+    ],
+    1,
+  );
+  const inner = smooth(
+    [
+      [-628.5, 851.8],
+      [-631.3, 850.4],
+      [-633.6, 849.8],
+      [-635.6, 849.9],
+      [-637.6, 850.5],
+      [-639.8, 851.6],
+      [-641.4, 852.7],
+      [-642.3, 853.9],
+    ],
+    1,
+  );
+  paint(outer, 0.13, "yellow");
+  paint(inner, 0.13, "yellow");
+  const wedge = outer.slice(
+    0,
+    outer.findIndex(([x]) => x < -642.2),
+  );
+  const [a, b] = [even(inner, 16), even(wedge, 16)];
+  for (const i of count(1, 14)) {
+    const [p, q] = [a[i], b[i + 1]];
+    const l = long(p, q);
+    if (l > 0.5) paint([off(p, q, 0.14), off(p, q, l - 0.14)], 0.22, "white");
+  }
   // Zebra crossing at the way to the mosque, and covers of shafts.
   for (const i of count(0, 6))
     paint(

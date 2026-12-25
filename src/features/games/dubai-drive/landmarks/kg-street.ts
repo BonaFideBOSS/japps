@@ -7,7 +7,7 @@ import { ISLE, KERB, plan, rise } from "./kg-ground";
 import { count, soft } from "./kg-kit";
 import { amber, kgWorks, spot } from "./kg-works";
 import type { Point } from "./kit";
-import { plant, potted } from "./street-green";
+import { hedge, potted } from "./street-green";
 import { cone, near, pool, rod, type Street } from "./street-kit";
 import { letters, shape, trafficSign } from "./street-signs";
 
@@ -21,11 +21,12 @@ const STONE = paved("#2b2c2f", 1.1, 0.6);
 function islandSign(m: Street) {
   const [a, b] = [spot(-1259.12, 888.79, ISLE), spot(-1259.44, 887.11, ISLE)];
   const turn = Math.atan2(a[2] - b[2], b[0] - a[0]);
-  for (const [x, y, z] of [a, b])
+  // The post under the lower board alone ends with it.
+  for (const [i, [x, y, z]] of [a, b].entries())
     m.at(x, y, z, turn, () => {
       m.box([0, -0.1, 0], [0.42, 0.17, 0.42], GREY);
       m.box([0, 0.07, 0], [0.34, 0.03, 0.34], STEEL);
-      m.box([0, 0.1, 0], [0.115, 2.5, 0.055], STEEL);
+      m.box([0, 0.1, 0], [0.115, i ? 1.55 : 2.3, 0.055], STEEL);
       near(m, () => {
         for (const [u, w] of [
           [-1, -1],
@@ -252,8 +253,49 @@ function crossingSign(m: Street, x: number, z: number, turn: number) {
   trafficSign(m, "yield", at, turn, { high: 3.36, size: 0.78 });
   m.at(...at, turn, () => {
     m.box([0, 2.1, 0.05], [0.52, 0.52, 0.014], paint(WHITE, 0.2));
+    m.box([0, 2.1, 0.036], [0.5, 0.52, 0.012], paint("#4a4e51", 0.04));
     m.box([0, 2.125, 0.062], [0.47, 0.47, 0.012], paint("#a51d2d", 0.25));
     shape(m, "walker", [0, 2.36, 0.076], 0, { size: 0.36, color: WHITE });
+  });
+}
+
+/** White plate over the bays for taxis: a car from the front, only. */
+function carsOnly(m: Street, x: number, z: number) {
+  const ink = paint("#1d1f21", 0.03);
+  m.at(...spot(x, z), 2.84, () => {
+    turned(
+      m,
+      [0, 0, 0],
+      [
+        [0.032, 0],
+        [0.032, 3.1],
+        [0, 3.11],
+      ],
+      metal("#6d7275", 0.05),
+      8,
+    );
+    m.box([0, 2.18, 0.04], [0.46, 0.92, 0.014], paint("#8d9193", 0.05));
+    m.box([0, 2.19, 0.05], [0.44, 0.9, 0.012], paint("#f0f1ee", 0.2));
+    m.fine = true;
+    m.box([0, 2.74, 0.058], [0.3, 0.12, 0.008], ink);
+    m.box([0, 2.86, 0.058], [0.22, 0.09, 0.008], ink);
+    m.box([0, 2.875, 0.063], [0.18, 0.055, 0.006], paint("#f0f1ee", 0.2));
+    for (const e of [-1, 1]) {
+      m.box([e * 0.115, 2.69, 0.058], [0.05, 0.06, 0.008], ink);
+      m.box(
+        [e * 0.11, 2.78, 0.063],
+        [0.045, 0.03, 0.006],
+        paint("#f0f1ee", 0.2),
+      );
+    }
+    m.fine = false;
+    letters(m, "فقط", [0, 2.48, 0.058], 0, { high: 0.13, color: "#1d1f21" });
+    letters(m, "ONLY", [0, 2.29, 0.058], 0, {
+      high: 0.085,
+      wide: 0.3,
+      color: "#1d1f21",
+      weight: 700,
+    });
   });
 }
 
@@ -264,39 +306,9 @@ function signs(m: Street) {
     high: 2.63,
     size: 0.66,
   });
-  for (const [x, z] of [
-    [-1196.8, 909.9],
-    [-1203.4, 907.8],
-  ])
-    trafficSign(m, "parking", spot(x, z), 1.27, { high: 3, size: 0.5 });
-  // Pale posts and studded paving on both sides of the crossing.
-  m.fine = true;
-  for (const [p, q] of [
-    [
-      [-1255.9, 934.1],
-      [-1252.7, 937],
-    ],
-    [
-      [-1248.55, 932.35],
-      [-1251.35, 929.95],
-    ],
-  ] as Point[][]) {
-    const [a, b] = plan([p, q]);
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const [x, z] = [(b[1] - a[1]) / l, (a[0] - b[0]) / l];
-    m.sheet(
-      1,
-      1,
-      (u, v) => [
-        a[0] + (b[0] - a[0]) * u + x * 0.6 * v,
-        KERB + 0.016,
-        a[1] + (b[1] - a[1]) * u + z * 0.6 * v,
-      ],
-      paved("#cfb27a", 0.3, 0.3),
-      [l, 0.6],
-    );
-  }
-  m.fine = false;
+  carsOnly(m, -1196.8, 909.7);
+  carsOnly(m, -1203, 907.6);
+  // Pale posts on both sides of the crossing.
   for (const [x, z] of [
     [-1253.55, 936.41],
     [-1254.52, 935.47],
@@ -607,13 +619,18 @@ function planting(m: Street) {
     0.74,
     (a[1] + d[1]) / 2 + ((b[1] + c[1]) / 2 - (a[1] + d[1]) / 2) * t,
   ];
-  for (const k of count(0, 12))
-    plant(m, mid((k + 0.6) / 13.2), "bush", {
-      wide: 0.95,
-      high: 0.55 + (k % 3) * 0.12,
-      seed: k,
-      green: "dark",
-    });
+  // A hedge clipped low and level, slender young trees in it.
+  const [from, , low] = mid(0.012);
+  const [to, , far] = mid(0.988);
+  hedge(
+    m,
+    [
+      [from, low],
+      [to, far],
+    ],
+    0.74,
+    { wide: 0.86, high: 0.3, green: "dark" },
+  );
   for (const [x, z, wide] of [
     [-1190.2, 916.1, 0.95],
     [-1192, 915.8, 1],

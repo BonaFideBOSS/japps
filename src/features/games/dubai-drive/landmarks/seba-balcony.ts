@@ -3,7 +3,7 @@
 import { type Finish, facade, metal, type Vec } from "./coat";
 import type { Point } from "./kit";
 import type { Front } from "./seba-walls";
-import { pane } from "./street-kit";
+import { pane, type Street } from "./street-kit";
 import { faces, near, raw, rod } from "./street-shapes";
 
 /** A line of points along x with the depth `out` tells for each share of it. */
@@ -219,4 +219,104 @@ export function porthole(
     f.m.box([x, y - r, z], [0.04, 2 * r, 0.03], t);
     f.m.box([x, y + r * 0.25, z], [2 * r * 0.96, 0.04, 0.03], t);
   });
+}
+
+/** Points of a curve through three places. */
+export const arc = (a: Point, b: Point, c: Point, n: number) =>
+  Array.from({ length: n + 1 }, (_, i): Point => {
+    const t = i / n;
+    const [p, q, r] = [(1 - t) ** 2, 2 * t * (1 - t), t * t];
+    const mid = (k: 0 | 1) => 2 * b[k] - (a[k] + c[k]) / 2;
+    return [p * a[0] + q * mid(0) + r * c[0], p * a[1] + q * mid(1) + r * c[1]];
+  });
+
+export interface DeckLook {
+  front: Finish;
+  under: Finish;
+  floor?: Finish;
+  /** Height of the solid front and of the glass on it. */
+  high?: number;
+  glass?: number;
+  hex?: string;
+  body?: number;
+  tube?: Finish;
+}
+
+/**
+ * One floor of balconies in the plan: a solid front along `edge`, glass and a tube
+ * on it, floor and underside back to the points of `wall`, as many as of `edge`.
+ */
+export function deck(
+  m: Street,
+  edge: Point[],
+  wall: Point[],
+  y: number,
+  {
+    front,
+    under,
+    floor = under,
+    high = 0.3,
+    glass = 1,
+    hex = "#a9c4c0",
+    body = 0.35,
+    tube: rail = metal("#c4c7c7", 0.06),
+  }: DeckLook,
+) {
+  const n = edge.length - 1;
+  m.sheet(
+    n,
+    1,
+    (u, v) => {
+      const [x, z] = edge[Math.round(u * n)];
+      return [x, y + high * v, z];
+    },
+    front,
+  );
+  const flat = (h: number, up: boolean) => {
+    const list: Vec[] = [];
+    for (let i = 1; i <= n; i++) {
+      const [a, b, c, d] = [edge[i - 1], edge[i], wall[i], wall[i - 1]];
+      const quad: Vec[] = [
+        [a[0], h, a[1]],
+        [b[0], h, b[1]],
+        [c[0], h, c[1]],
+        [d[0], h, d[1]],
+      ];
+      list.push(...(up ? quad : quad.reverse()));
+    }
+    faces(m, list, up ? floor : under);
+  };
+  flat(y, false);
+  flat(y + Math.min(high, 0.12), true);
+  if (!glass) return;
+  const inside = (i: number, by: number): Point => [
+    edge[i][0] + (wall[i][0] - edge[i][0]) * by,
+    edge[i][1] + (wall[i][1] - edge[i][1]) * by,
+  ];
+  const top = y + high + glass;
+  for (let i = 1; i <= n; i++) {
+    const [a, b] = [inside(i - 1, 0.03), inside(i, 0.03)];
+    pane(
+      m,
+      [
+        [a[0], y + high, a[1]],
+        [b[0], y + high, b[1]],
+        [b[0], top, b[1]],
+        [a[0], top, a[1]],
+      ],
+      { hex, body },
+    );
+  }
+  near(m, () =>
+    rod(
+      m,
+      edge.map((_, i): Vec => {
+        const [x, z] = inside(i, 0.03);
+        return [x, top + 0.02, z];
+      }),
+      0.028,
+      rail,
+      4,
+    ),
+  );
 }

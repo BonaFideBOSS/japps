@@ -1,6 +1,6 @@
 // Around the roundabout of Al Seba Street: Stella Maris, Orra Marina, Zumurud,
 // Westside Marina, Jannah Place, Marina Pearl, Marina Living.
-import { grow, louvres, paint } from "./coat";
+import { louvres, paint } from "./coat";
 import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
 import {
@@ -19,172 +19,9 @@ import {
 import { PLANS } from "./marina-east-plans";
 import type { Place } from "./marina-west-kit";
 
-/** Stella Maris, 209 m: white slabs that break like waves over dark glass. */
-function maris(p: Place) {
-  const F = 3.65;
-  const white = paint("#e8e8e4", 0.16);
-  const h = new House(p, PLANS.maris, F, white);
-  const foot = 9;
-  const top = foot + F * 52;
-  h.body(
-    0,
-    foot,
-    curtain("#4a4e52", "#2c3a44", { pane: 2.2, band: 0.06 })(30, 4.5),
-  );
-  h.wrap(foot, top, windows("#e8e8e4", "#22303c", 2.9, 0.15, 0.05, 1.1));
-  h.belt(foot - 0.4, foot + 0.6, 2, white);
-  const ring = p.ring(PLANS.maris);
-  const n = ring.length;
-  // Points along the outline, each with the direction away from the tower.
-  const outer = grow(ring, 1);
-  const spots: { at: Point; to: Point }[] = [];
-  for (let i = 0; i < n; i++) {
-    const [a, b, c, d] = [
-      ring[i],
-      ring[(i + 1) % n],
-      outer[i],
-      outer[(i + 1) % n],
-    ];
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const steps = Math.max(1, Math.round(l / 11));
-    for (let k = 0; k < steps; k++) {
-      const t = k / steps;
-      const at: Point = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-      const o: Point = [c[0] + (d[0] - c[0]) * t, c[1] + (d[1] - c[1]) * t];
-      spots.push({ at, to: [o[0] - at[0], o[1] - at[1]] });
-    }
-  }
-  const m = p.m;
-  m.fine = true;
-  const f = new Faces();
-  for (let i = 1; i < 52; i++) {
-    const y = foot + F * i;
-    const path = spots.map(({ at, to }, k): Point => {
-      const out =
-        1.35 + 0.75 * Math.sin(k * 1.9 + i * 0.42) * Math.sin(i * 0.23 + k);
-      return [at[0] + to[0] * out, at[1] + to[1] * out];
-    });
-    for (let k = 0; k < path.length; k++) {
-      const [a, b] = [path[k], path[(k + 1) % path.length]];
-      const [c, d] = [spots[k].at, spots[(k + 1) % path.length].at];
-      f.quad(
-        [a[0], y - 0.3, a[1]],
-        [b[0], y - 0.3, b[1]],
-        [b[0], y + 0.35, b[1]],
-        [a[0], y + 0.35, a[1]],
-      );
-      f.quad(
-        [d[0], y - 0.3, d[1]],
-        [b[0], y - 0.3, b[1]],
-        [a[0], y - 0.3, a[1]],
-        [c[0], y - 0.3, c[1]],
-      );
-      f.quad(
-        [c[0], y + 0.3, c[1]],
-        [a[0], y + 0.3, a[1]],
-        [b[0], y + 0.3, b[1]],
-        [d[0], y + 0.3, d[1]],
-      );
-    }
-  }
-  f.into(m, white);
-  m.fine = false;
-  // White line up the groove on the landward side and a slanted glass crown.
-  h.on(0, (g, l) =>
-    g.box([l * 0.12, foot, 0.7], [0.7, top - foot + 4, 1.4], white),
-  );
-  h.on(4, (g) => g.box([0, foot, 0.7], [0.7, top - foot + 4, 1.4], white));
-  const crown = curtain("#1c222a", "#1f2c3c", { pane: 1.4, band: 0.06 })(20, F);
-  for (const [k, hi] of [
-    [0, 13],
-    [4, 10],
-  ])
-    h.on(k, (g, l) => {
-      for (const s of [-1, 1])
-        g.sheet(
-          1,
-          1,
-          (u, v) => {
-            const x =
-              s < 0 ? -l / 2 + u * (l * 0.6) : l * 0.14 + u * (l * 0.36);
-            const lift = s < 0 ? 0.45 + 0.55 * u : 1 - 0.5 * u;
-            return [x, top - 0.5 + v * hi * lift, -0.3 - v * 1.4];
-          },
-          crown,
-        );
-    });
-  h.body(top, top + 8, crown, paint("#3a3f45"), -1.2);
-}
-
-/** Orra Marina: waves of white balconies round both ends, row houses below. */
-function orra(p: Place) {
-  const white = "#dcdddb";
-  const skin = paint(white, 0.14);
-  const F = 3.35;
-  const ring = PLANS.orra;
-  const slab = { out: 1.4, swell: 0.7, edge: skin, rail: CLEAR };
-  const h = new House(p, ring, F, skin, {
-    p: { look: blank(white) },
-    g: {
-      look: curtain("#5c8f99", "#28606e", { band: 0.1, pane: 1.3 }),
-      out: 0.2,
-    },
-    b: { look: loggia(white, { band: 0.12, inside: "#3a4348" }), slab },
-    w: { look: windows(white, "#2f4a54", 2.6, 0.36, 0.3) },
-    r: { look: windows(white, "#33434a", 2.2, 0.14, 0.1, 0.8) },
-  });
-  const foot = 9.5;
-  const top = foot + F * 28;
-  h.body(0, foot, curtain("#8d9091", "#33434a", { pane: 2.4 })(40, 4.7));
-  const long = "b6 g1 w3 b7 g2 b7 w3 g1 b6";
-  h.walls(
-    ["r1", long, "r1", "r1", "r1", "r1", "r1", long, "r1", "r1", "r1", "r1"],
-    foot,
-    top,
-  );
-  // The balconies of both round ends swing in and out from floor to floor.
-  const local = p.ring(ring);
-  const ends = [
-    [8, 9, 10, 11, 0, 1],
-    [2, 3, 4, 5, 6, 7],
-  ].map((list) => list.map((i) => local[i]));
-  const far = grow(local, 1);
-  const outs = [
-    [8, 9, 10, 11, 0, 1],
-    [2, 3, 4, 5, 6, 7],
-  ].map((list) => list.map((i) => far[i]));
-  const m = p.m;
-  m.fine = true;
-  const [f, g] = [new Faces(), new Faces()];
-  ends.forEach((base, e) => {
-    for (let i = 0; i <= 28; i++) {
-      const y = foot + F * i;
-      const path: Point[] = [];
-      for (let k = 0; k + 1 < base.length; k++)
-        for (let j = 0; j < 3; j++) {
-          const t = j / 3;
-          const mix = (q: Point[], a: number) =>
-            q[k][a] + (q[k + 1][a] - q[k][a]) * t;
-          const [x, z, u, v] = [
-            mix(base, 0),
-            mix(base, 1),
-            mix(outs[e], 0),
-            mix(outs[e], 1),
-          ];
-          const o = 1.5 + 0.7 * Math.sin((k + t) * 2.6 + i * Math.PI);
-          path.push([x + (u - x) * o, z + (v - z) * o]);
-        }
-      f.slab(path, y - 0.45, y + 0.35);
-      g.band(path, y + 0.35, y + 1.1);
-    }
-  });
-  f.into(m, skin);
-  g.into(m, CLEAR);
-  m.fine = false;
-  // Louvred plant floors under a thin round disc.
-  h.body(top, top + 5.2, louvres("#c4c6c6", 1.2, 0.5));
-  h.belt(top + 5.2, top + 6.2, 1.8, skin);
-
+/** Row of low houses behind Orra Marina, rounded ribs between them. */
+function orraRow(p: Place) {
+  const skin = paint("#dcdddb", 0.14);
   const row: Point[] = [
     [-662.1, 769.5],
     [-698.3, 812.2],
@@ -367,8 +204,7 @@ function hut(p: Place) {
 
 export function round(p: Place) {
   hut(p);
-  maris(p);
-  orra(p);
+  orraRow(p);
   jannahPlace(p);
   living(p);
 }

@@ -16,6 +16,7 @@ import {
   near,
   pierced,
   type Street,
+  spot,
 } from "./nasaq-kit";
 import { shade } from "./street-kit";
 import { faces } from "./street-shapes";
@@ -32,7 +33,7 @@ const BACK = 1.8;
 
 const CREAM = paint("#dacbad", 0.13);
 const SOFFIT = paint("#b9a88a", 0.08);
-const STONE = paved("#cdae7a", 2.4, 0.42, 0.12);
+const STONE = paved("#cdae7a", 7, 0.65, 0.12);
 const WHITE = metal("#e3ded2", 0.08);
 const PORTAL = paint("#e2ddd2", 0.2);
 const GLASS = { frame: "#c9d6d8", glass: "#2f6076", bar: 0.05, depth: 0.05 };
@@ -72,11 +73,7 @@ function loggias(m: Street, holes: Hole[]) {
       { high: 0.9, step: 0.11 },
     );
     near(m, () => {
-      m.box(
-        [(a + b) / 2, q - 0.04, -0.9],
-        [0.18, 0.04, 0.18],
-        lamp("#ffe9c4", 0.7),
-      );
+      spot(m, [(a + b) / 2, q - 0.02, -0.9], 0.09, lamp("#ffe9c4", 0.7));
       if (i % 3 === 1)
         m.box([b - 0.6, p, -1.2], [0.45, 0.75, 0.45], paint("#cfc6b4"));
     });
@@ -279,7 +276,15 @@ function long(m: Street, entrance: boolean) {
         [18, 19.6, 1, 2.6],
         [23.4, 25, 1, 2.6],
       ];
-  pierced(base, [-HALF + 2, HALF - 2, -1, 5.12], doors, -BACK - 0.05);
+  pierced(base, [-HALF + 0.12, HALF - 0.12, -1, 5.12], doors, -BACK - 0.05);
+  // Under the corners that are cut off aslant the stone goes on to the wings.
+  for (const s of [-1, 1])
+    base.quad(
+      [s * HALF * 0.853 - (s > 0 ? 0 : 4.1), 5.12, -BACK - 0.05],
+      [s * HALF * 0.853 + (s > 0 ? 4.1 : 0), 5.12, -BACK - 0.05],
+      [s * HALF * 0.853 + (s > 0 ? 4.1 : 0), 7.7, -BACK - 0.05],
+      [s * HALF * 0.853 - (s > 0 ? 0 : 4.1), 7.7, -BACK - 0.05],
+    );
   base.into(m, STONE);
   for (const [a, b, p, q] of doors)
     if (q < 2.65) glazed(m, [a, b, p, q], -BACK - 0.2, [2, 1], ROOM);
@@ -322,16 +327,45 @@ function end(m: Street) {
   middle(m, 5.2, (k) =>
     k === 2 || k === 3 ? [[-3.6, 3.6]] : k > 3 ? [[-3.6, 0.6]] : [],
   );
+  // Its base stands out to the wings, with a loggia full of pots at the corner.
   const base = new Faces();
-  const doors: Hole[] = [
-    [-4.4, -3, 1, 2.6],
-    [1.8, 3.2, 1, 2.6],
-    [6.4, 7.8, 1, 2.6],
+  const w = SHORT - BACK;
+  const slits: Hole[] = [
+    [-7.6, -6.7, 0.9, 2.7],
+    [-1.4, -0.3, 0.9, 2.7],
+    [1.4, 2.3, 0.9, 2.7],
+    [5.4, 6.4, 0.9, 2.7],
   ];
-  pierced(base, [-SHORT + 2, SHORT - 2, -1, 5.12], doors, -BACK - 0.05);
+  const loggia: Hole = [-8.7, -5.3, 4.5, 7];
+  pierced(base, [-w, w, -1, 5.12], [...slits, loggia], -0.12);
+  for (const s of [-1, 1])
+    pierced(
+      base,
+      s < 0 ? [-w, -5.2, 5.12, 7.72] : [5.2, w, 5.12, 7.72],
+      [loggia],
+      -0.12,
+    );
+  base.quad(
+    [-5.2, 5.12, -0.12],
+    [5.2, 5.12, -0.12],
+    [5.2, 5.12, -BACK],
+    [-5.2, 5.12, -BACK],
+  );
   base.into(m, STONE);
-  for (const [a, b, p, q] of doors)
-    glazed(m, [a, b, p, q], -BACK - 0.2, [2, 1], ROOM);
+  const inside = new Faces();
+  lining(inside, loggia, -0.12, -1.7);
+  inside.into(m, SOFFIT);
+  glazed(m, loggia, -1.72, [3, 1], ROOM);
+  near(m, () => {
+    for (const i of count(0, 3))
+      m.box(
+        [-8.2 + i * 0.85, 4.5, -0.5],
+        [0.42, 0.4, 0.42],
+        paint(i % 2 ? "#a6623f" : "#3f5f93"),
+      );
+  });
+  for (const [a, b, p, q] of slits)
+    glazed(m, [a, b, p, q], -0.27, [2, 1], ROOM);
 }
 
 /** Broad flat roof: a slab all round, beams over the middle of both long sides. */

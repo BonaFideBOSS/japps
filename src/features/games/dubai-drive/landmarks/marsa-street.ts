@@ -213,7 +213,7 @@ function cameras(m: Street, [x, y, z]: [number, number, number], turn: number) {
 export const alongTheTram = tramSides;
 
 /** Triangle over triangle with an amber lamp: signals ahead, a hump in 120 m. */
-function warnings(
+export function warnings(
   m: Street,
   [x, y, z]: [number, number, number],
   turn: number,

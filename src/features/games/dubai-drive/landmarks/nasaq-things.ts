@@ -24,26 +24,21 @@ const INK = "#1b1c1e";
 /** Slim post with a glass cone that opens upwards under a flat metal lid. */
 export function coneLamp(m: Street, at: Vec, high = 5.9) {
   const [x, y, z] = at;
-  lathe(
-    m,
-    [x, y, z],
-    [0.17, 0, 0.17, 0.03, 0.095, 0.05, 0.075, high - 0.42, 0.05, high - 0.36],
-    GREY,
-    10,
-  );
+  lathe(m, [x, y, z], [0.09, 0, 0.05, high - 0.36], GREY, 6);
+  near(m, () => lathe(m, [x, y, z], [0.17, 0, 0.17, 0.03, 0.1, 0.05], GREY, 8));
   lathe(
     m,
     [x, y, z],
     [0.05, high - 0.36, 0.31, high - 0.04],
     lamp("#fff0d4", 0.9),
-    14,
+    8,
   );
   lathe(
     m,
     [x, y, z],
-    [0.31, high - 0.04, 0.35, high - 0.03, 0.34, high, 0, high + 0.05],
+    [0.33, high - 0.03, 0, high + 0.05],
     metal("#d3d5d3", 0.1),
-    14,
+    8,
   );
   shade(m, at, 0.3, 0.3, 0, { round: true });
   pool(m, at, 14, "#ffe7c0", 0.75);

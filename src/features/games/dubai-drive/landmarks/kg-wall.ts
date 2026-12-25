@@ -3,17 +3,17 @@
 // and the stairs up to the bridge. After photographs from the street, December
 // 2026.
 import * as THREE from "three";
-import { louvres, metal, paint, type Vec } from "./coat";
+import { metal, paint, type Vec } from "./coat";
 import { plan } from "./kg-ground";
 import { count, Skin } from "./kg-kit";
 import { edge, FROM, height, place, STAIRS } from "./kg-road";
+import { fluted } from "./kg-skin";
 import { CAST, skin, steps } from "./kg-way";
 import type { Point } from "./kit";
 import { near, net, rod, type Street } from "./street-kit";
 
-const STONE = "#cdbfa4";
-const RIBS = louvres(STONE, 0.42, 0.095);
-const JOINT = paint("#6f6555", 0.03);
+const RIBS = fluted("#d3c7ae");
+const JOINT = paint("#4d4538", 0.02);
 const ROUGH = paint("#9a8f7d", 0.05);
 const SMOOTH = paint("#d6c9b0", 0.1);
 const RAIL = paint("#c9bb9f", 0.1);
@@ -21,10 +21,12 @@ const STEEL = metal("#6f6a62", 0.05);
 
 /** Panels, and how far their broad middle reaches into the next column. */
 const [WIDE, HIGH, LUG, GAP] = [2.03, 1.62, 0.065, 0.012];
+const BED = 0.034;
 
 /**
  * Cross-shaped panels along a line, every other column half a panel higher:
- * their joints climb in steps. Dark concrete stands behind the joints.
+ * their joints climb in steps. Dark concrete stands behind the joints. `bends`
+ * are the places where the upper edge changes its slope.
  */
 function panels(
   m: Street,
@@ -33,22 +35,29 @@ function panels(
   foot: (s: number) => number,
   top: (s: number) => number,
   shift = 0,
+  bends: number[] = [],
 ) {
   const [ribs, behind] = [new Skin(), new Skin()];
+  /** The stretch from p to q in pieces that end where the edge bends. */
+  const pieces = (p: number, q: number) => {
+    const all = [p, ...bends.filter((s) => s > p + 0.01 && s < q - 0.01), q];
+    return all.slice(1).map((s, i): Point => [all[i], s]);
+  };
   const columns = Math.ceil((to - from) / WIDE);
   for (const c of count(0, columns - 1)) {
     const a = from + c * WIDE;
     const b = Math.min(a + WIDE, to);
-    behind.quad(
-      [
-        at(a, foot(a), 0.03),
-        at(b, foot(b), 0.03),
-        at(b, top(b), 0.03),
-        at(a, top(a), 0.03),
-      ],
-      [0, 0, 1, 0, 1, 1, 0, 1],
-    );
-    const high = Math.max(top(a), top(b));
+    for (const [p, q] of pieces(a, b))
+      behind.quad(
+        [
+          at(p, foot(p), 0.03),
+          at(q, foot(q), 0.03),
+          at(q, top(q), 0.03),
+          at(p, top(p), 0.03),
+        ],
+        [0, 0, 1, 0, 1, 1, 0, 1],
+      );
+    const high = Math.max(...pieces(a, b).flat().map(top));
     const start = shift - HIGH + ((c % 2) * HIGH) / 2;
     for (let y = start; y < high; y += HIGH)
       for (const [lo, hi, lug] of [
@@ -59,13 +68,15 @@ function panels(
         const [p, q] = [a - lug + GAP, b + lug - GAP];
         const cut = (s: number, v: number) =>
           Math.min(Math.max(v, foot(s)), top(s));
-        const [y0, y1] = [y + lo * HIGH + (lo ? 0 : GAP), y + hi * HIGH];
-        const [k, l, n, o] = [cut(p, y0), cut(q, y0), cut(q, y1), cut(p, y1)];
-        if (n - l < 0.02 && o - k < 0.02) continue;
-        ribs.quad(
-          [at(p, k), at(q, l), at(q, n), at(p, o)],
-          [k, p, l, q, n, q, o, p],
-        );
+        const [y0, y1] = [y + lo * HIGH + (lo ? 0 : BED), y + hi * HIGH];
+        for (const [s, t] of pieces(p, q)) {
+          const [k, l, n, o] = [cut(s, y0), cut(t, y0), cut(t, y1), cut(s, y1)];
+          if (n - l < 0.02 && o - k < 0.02) continue;
+          ribs.quad(
+            [at(s, k), at(t, l), at(t, n), at(s, o)],
+            [s, k, t, l, t, n, s, o],
+          );
+        }
       }
   }
   behind.into(m, JOINT);
@@ -242,6 +253,7 @@ function stairs(m: Street) {
     () => -0.4,
     (s) => Math.max(string(a + b - s) - 0.42, 0.01),
     0.4,
+    STRING.map(([s]) => a + b - s).reverse(),
   );
   const inner = new Skin();
   for (let i = 1; i < 7; i++) {

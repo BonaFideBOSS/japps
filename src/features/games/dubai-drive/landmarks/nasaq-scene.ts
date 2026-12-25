@@ -132,7 +132,7 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
   };
   // Lamps: a heavy post at the corner, slim ones with glass cones along the bays.
   armLamp(m, at(pearl(-2.2, 22.9)), facing(150));
-  armLamp(m, at([-612.4, 862.8]), facing(222));
+  armLamp(m, at([-622.6, 850.4]), facing(222));
   armLamp(m, at([-637.6, 928.4]), facing(42));
   for (const p of [
     pearl(16.6, 12.3),
@@ -168,7 +168,10 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
     ["شارع الصبا", "Al Seba St"],
     ["شارع نسق", "Nasaq St"],
   ]);
-  cornerPlates(m, at([-647.2, 843.2]), facing(120), [["شارع نسق", "Nasaq St"]]);
+  cornerPlates(m, at([-637.2, 842.6]), facing(34), [
+    ["شارع نسق", "Nasaq St"],
+    ["شارع نسق", "Nasaq St"],
+  ]);
   cornerPlates(m, at(pearl(39.6, 5.4)), facing(250), [
     ["شارع الصبا", "Al Seba St"],
     ["شارع المطلاعي", "Al Mattla'ee St"],
@@ -203,6 +206,8 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
   // Works on the plot beside the mosque: triangle on a lamp, plate, mast.
   worksSign(m, at([-652.4, 981.4]), facing(46), 2.25);
   noEntry(m, at([-660.4, 968.6]), facing(48));
+  noEntry(m, at([-610.2, 861.6]), facing(222));
+  noEntry(m, at([-602.8, 868.4]), facing(222));
   sunMast(m, at([-679.4, 1001.6]), facing(136));
   siteCloth(m, CLOTH, to, 1);
   siteCloth(m, CLOTH_END, to);

@@ -16,7 +16,7 @@ const cream = hung(CREAM, 6, 3.55, 1, 0.1);
 const steel = metal("#a9aeb0", 0.05);
 
 /** Openings one above the other between x0 and x1, `high` metres, deep in the wall. */
-function column(
+export function column(
   m: Street,
   [x0, x1]: Point,
   [y0, y1]: Point,

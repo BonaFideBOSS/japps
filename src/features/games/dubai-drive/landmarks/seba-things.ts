@@ -60,25 +60,25 @@ export function coneLamp(m: Street, at: Vec, high = 5.4) {
 
 /** Give way to walkers: flasher with its solar panel, triangle and red plate. */
 export function crossingPost(m: Street, at: Vec, turn: number) {
-  trafficSign(m, "yield", at, turn, { high: 3.02, size: 0.66 });
+  trafficSign(m, "yield", at, turn, { high: 3.78, size: 0.9 });
   m.at(...at, turn, () => {
-    m.box([0, 1.84, 0.036], [0.42, 0.44, 0.014], GREY);
-    shape(m, "tile", [0, 2.06, 0.05], 0, { size: 0.42, color: "#f1efe9" });
-    shape(m, "tile", [0, 2.06, 0.052], 0, {
-      size: 0.39,
+    m.box([0, 2.39, 0.036], [0.54, 0.54, 0.014], GREY);
+    shape(m, "tile", [0, 2.66, 0.05], 0, { size: 0.54, color: "#f1efe9" });
+    shape(m, "tile", [0, 2.66, 0.052], 0, {
+      size: 0.5,
       color: "#b3262b",
       layer: 1,
     });
-    shape(m, "walker", [0, 2.06, 0.054], 0, {
-      size: 0.3,
+    shape(m, "walker", [0, 2.66, 0.054], 0, {
+      size: 0.4,
       color: "#f4f3ee",
       layer: 2,
     });
-    block(m, [0, 3.06, 0], [0.3, 0.34, 0.16], BLACK, { r: 0.02 });
-    m.at(0, 3.23, 0.09, 0, () => {
+    block(m, [0, 3.82, 0], [0.46, 0.5, 0.24], BLACK, { r: 0.02 });
+    m.at(0, 4.08, 0.13, 0, () => {
       const disc = Array.from({ length: 14 }, (_, i): Point => {
         const a = (i / 14) * Math.PI * 2;
-        return [Math.cos(a) * 0.115, Math.sin(a) * 0.115];
+        return [Math.cos(a) * 0.18, Math.sin(a) * 0.18];
       });
       disc.forEach(([u, v], i) => {
         const [p, q] = disc[(i + 1) % 14];
@@ -96,15 +96,15 @@ export function crossingPost(m: Street, at: Vec, turn: number) {
       near(m, () =>
         rod(
           m,
-          [-0.13, 0, 0.02, -0.1, 0.1, 0.13, 0, 0.145, 0.16, 0.1, 0.1, 0.13],
+          [-0.2, 0, 0.02, -0.15, 0.15, 0.18, 0, 0.22, 0.22, 0.15, 0.15, 0.18],
           0.012,
           BLACK,
           3,
         ),
       );
     });
-    rod(m, [0, 3.38, 0, 0, 3.52, 0], 0.02, GREY, 4);
-    block(m, [0, 3.52, 0], [0.42, 0.025, 0.3], paint("#23262c", 0.1), {
+    rod(m, [0, 4.3, 0, 0, 4.5, 0], 0.02, GREY, 4);
+    block(m, [0, 4.5, 0], [0.56, 0.03, 0.42], paint("#23262c", 0.1), {
       tilt: 0.42,
     });
   });
@@ -395,15 +395,15 @@ export function lilyFence(
 /** Grey pier of that fence under a cap like a small tent. */
 export function fencePier(m: Street, at: Vec, turn = 0) {
   m.at(...at, turn, () => {
-    block(m, [0, 0, 0], [0.42, 1.34, 0.42], paint("#8f8584", 0.05));
-    m.box([0, 1.34, 0], [0.52, 0.05, 0.52], CREAM);
-    const top: Vec = [0, 1.56, 0];
+    block(m, [0, 0, 0], [0.42, 1.12, 0.42], paint("#8f8584", 0.05));
+    m.box([0, 1.12, 0], [0.52, 0.05, 0.52], CREAM);
+    const top: Vec = [0, 1.32, 0];
     const e = 0.25;
     const k: Vec[] = [
-      [-e, 1.39, e],
-      [e, 1.39, e],
-      [e, 1.39, -e],
-      [-e, 1.39, -e],
+      [-e, 1.17, e],
+      [e, 1.17, e],
+      [e, 1.17, -e],
+      [-e, 1.17, -e],
     ];
     faces(
       m,

@@ -162,6 +162,47 @@ export function flexPost(m: Street, [x, y, z]: Vec, lean = 0, way = 0) {
 
 const COLORS = ["red", "amber", "green"] as const;
 
+/** Housing with three lenses and their hoods; `way` is the approach it belongs to. */
+export function signalHead(
+  m: Street,
+  [px, py, pz]: Vec,
+  t: number,
+  way: number,
+) {
+  const box = paint("#141516");
+  m.at(px, py, pz, t, () => {
+    m.box([0, 0, 0.1], [0.3, 0.92, 0.16], box);
+    for (const i of [0, 1, 2]) {
+      const h = 0.76 - i * 0.29;
+      m.bar(
+        [
+          [0, h, 0.18],
+          [0, h, 0.19],
+        ],
+        0.1,
+        paint("#2a2c2b"),
+        12,
+      );
+      lens(m, [0, h, 0.196], 0.094, COLORS[i], way);
+      near(m, () =>
+        m.sheet(
+          6,
+          1,
+          (u, v): Vec => {
+            const a = (u - 0.5) * Math.PI * 1.15;
+            return [
+              Math.sin(a) * 0.125,
+              h + Math.cos(a) * 0.125 - v * 0.03,
+              0.18 + v * 0.2 * (0.55 + 0.45 * Math.cos(a)),
+            ];
+          },
+          box,
+        ),
+      );
+    }
+  });
+}
+
 /** Signal with three lights under black visors, on a grey post. */
 export function signal(
   m: Street,
@@ -189,37 +230,7 @@ export function signal(
 ) {
   const box = paint("#141516");
   const head = (px: number, py: number, pz: number, t: number) =>
-    m.at(px, py, pz, t, () => {
-      m.box([0, 0, 0.1], [0.3, 0.92, 0.16], box);
-      for (const i of [0, 1, 2]) {
-        const h = 0.76 - i * 0.29;
-        m.bar(
-          [
-            [0, h, 0.18],
-            [0, h, 0.19],
-          ],
-          0.1,
-          paint("#2a2c2b"),
-          12,
-        );
-        lens(m, [0, h, 0.196], 0.094, COLORS[i], way);
-        near(m, () =>
-          m.sheet(
-            6,
-            1,
-            (u, v): Vec => {
-              const a = (u - 0.5) * Math.PI * 1.15;
-              return [
-                Math.sin(a) * 0.125,
-                h + Math.cos(a) * 0.125 - v * 0.03,
-                0.18 + v * 0.2 * (0.55 + 0.45 * Math.cos(a)),
-              ];
-            },
-            box,
-          ),
-        );
-      }
-    });
+    signalHead(m, [px, py, pz], t, way);
   m.at(x, y, z, turn, () => {
     m.bar(
       [

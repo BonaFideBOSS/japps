@@ -186,7 +186,7 @@ function front(m: Street) {
         k * 2 + (x > 15 ? 1 : 0),
         [1.45, 1.4],
       );
-  g.into(m, opening(1.45, 1.4, "#33475a", 0.55));
+  g.into(m, opening(1.45, 1.4, "#22323d", 0.26));
 }
 
 /** Long sides: bands of glass between white ones, balconies at the ends. */
@@ -377,6 +377,26 @@ function marble() {
   field([15, 19.8], [2.4, 3], 0.33);
   field([13.7, 15], [-1.1, 3.35], (_, z) => 0.16 + ((3.35 - z) / 4.45) * 0.34);
   field([13.7, 19.8], [3, 3.5], 0.17);
+  // The same stone stands before every step.
+  const rise = ([x1, z1]: Point, [x0, z0]: Point, from: number, to: number) =>
+    g.kerb(
+      [
+        [x1, z1 + 0.006],
+        [x0, z0 + 0.006],
+      ],
+      {
+        high: to - from,
+        wide: 0.05,
+        laid: "marble",
+        up: from + 0.004,
+        worn: 0.6,
+      },
+    );
+  rise([13.7, 3.35], [5.6, 3.35], 0.14, TOP);
+  rise([19.8, 2.4], [15, 2.4], 0.33, TOP);
+  rise([19.8, 3], [15, 3], 0.17, 0.33);
+  rise([29.3, 3.6], [19.8, 3.6], 0.14, TOP);
+  rise([13.71, -1.1], [13.71, 3.35], 0.14, TOP);
   return g.build();
 }
 

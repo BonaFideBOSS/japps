@@ -14,7 +14,6 @@ import {
   turned,
   weave,
 } from "./coat";
-import { hammerhead } from "./jlt-corner-crane";
 import type { Point } from "./kit";
 import {
   boxOn,
@@ -261,19 +260,6 @@ export function alba() {
     m.box([x, 0, z], [w, high, d], raw, -0.08);
     m.box([x - w * 0.2, high, z], [7, 5.4, 6], raw, -0.08);
   }
-  const red = paint("#b7493c");
-  for (const [x, z, heading] of [
-    [-40, 2, 40],
-    [48, 6, 285],
-  ])
-    hammerhead(m, {
-      at: [x, 0, z],
-      high: 48,
-      heading,
-      jib: 44,
-      mast: red,
-      arm: board,
-    });
   return m;
 }
 

@@ -35,7 +35,9 @@ names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: th
 ## Next
 
 - Marina first, photograph by photograph: nothing generic may be left in a place of which photographs exist, houses behind the first row included; then the same for the five Marina packs.
-- Night, second round: `roomLight`, `strayLight`, `gDim` and `LATE` in `shaders.ts` and the drawn-out lamps in `still-water.ts` follow 262 night photographs (mean colour strength 15, a fifth of the picture strongly coloured, 2 to 4 % nearly black in busy streets). Still to do: lit rooms in hand models with their own window finishes, crowns and edges of single towers after pictures, palms wound with lamps, judges who have not built it. Then construction sites at work, seasons and weather, more sounds.
+- Night, third round: `roomLight`, `strayLight`, `gDim` and `LATE` in `shaders.ts`, the two lamp maps (`lamp-light.ts`), the lamps of all models (`landmarks/lights.ts`, `lamps.bin`) and the drawn-out lamps in `still-water.ts` follow 262 night photographs. Still to do: crowns and edges of single towers after pictures, palms wound with lamps, judges who have not built it.
+- Weather (`weather.ts`): compare fog, rain, dust and summer with photographs of Dubai; sounds of rain, thunder and dust storms; roofs and arcades should stay dry.
+- Living city (`living/`): real grounds for bare building plots, welding, nets, road works, screens; the next cranes when their towers are in the map.
 - New foot and cycle bridges, boards of the renamed metro stations, sites of the Blue Line, Dubai Islands, the closed Floating Bridge.
 - Parks and halls (Global Village, IMG Worlds, Dubai Parks, World Trade Centre), hotels, hospitals, campuses.
 - Road equipment: Salik gates (22 points), speed cameras (496 mapped), message signs, mesh fences.
@@ -61,3 +63,4 @@ names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: th
 - Cameras of the ledger are good to 2 to 15 m, some stations to 60 m.
 - Measured only with software graphics: frame rates on real computers and phones are unknown until the owner runs `#bench`.
 - Mapped raised footpaths can still stand on top of a bridge that a model brings (found in Cluster M): `bridged` in a site file takes them away. 1,469 such paths exist, those of Jumeirah Lakes Towers and the Marina are checked.
+- In the southern Marina single streets take 140,000 to 200,000 triangles near by, more than planned (120,000).

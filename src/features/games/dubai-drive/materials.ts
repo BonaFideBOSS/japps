@@ -16,6 +16,7 @@ import {
 } from "./shaders";
 import { inland, stillWater } from "./still-water";
 import { surf } from "./surf";
+import { weatherShader } from "./weather";
 import { cloudShader, DECK, sandShader, windShader } from "./wind";
 
 export {
@@ -473,7 +474,7 @@ void main() { vDir = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMa
 #endif
 }`,
     fragmentShader: `varying vec3 vDir;
-${uniformsHead}${noise}${sky}${cloudShader}${grade}
+${uniformsHead}${noise}${sky}${cloudShader}${weatherShader}${grade}
 float fbm(vec2 p) {
   return noise4(p).r * .5 + noise4(p * 2.1 + 7.).g * .25 + noise4(p * 4.3 + 3.).b * .14 + noise4(p * 8.9).r * .08 + noise4(p * 18.).g * .04;
 }
@@ -540,6 +541,7 @@ void main() {
       c += vec3(.03, .034, .045) * exp(-off * .22);
     }
   }
+  if (uFog.w > 0.) c = mix(fogLight(d * 3000.), c, fogBefore(d));
   gl_FragColor = vec4(c, 1.);
   ${graded}
   #include <colorspace_fragment>

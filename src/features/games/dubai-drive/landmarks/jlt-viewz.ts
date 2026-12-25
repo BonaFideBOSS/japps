@@ -13,7 +13,7 @@ import {
   paint,
   rect,
 } from "./coat";
-import { crane, lattice } from "./jlt-corner-crane";
+import { lattice } from "./jlt-corner-crane";
 import {
   balconies,
   chance,
@@ -297,7 +297,7 @@ const WIDE = 59.5;
 const THICK = 25.4;
 
 /** One tower on its base, seen from the street; `s` is its nearer corner. */
-function tower(m: Model, s: Point, turn: number, luffing: number) {
+function tower(m: Model, s: Point, turn: number) {
   m.at(s[0], 0, s[1], turn, () => {
     m.at(-WIDE, 0, 0, 0, () => street(m, WIDE));
     m.at(-WIDE / 2, 0, -THICK / 2, 0, () => {
@@ -330,14 +330,6 @@ function tower(m: Model, s: Point, turn: number, luffing: number) {
         ),
       );
     });
-    crane(m, {
-      at: [-WIDE - 1.6, FOOT, -3],
-      high: ROOF_AT + 7 - FOOT,
-      heading: 18 + (turn * 180) / Math.PI + luffing,
-      jib: 42,
-      raise: 72,
-      head: paint("#a9adaf"),
-    });
     // The base: waves on the parking floors, plain white at the corner.
     const [w, d] = [66, 40];
     m.at(3 - w / 2, 0, 6 - d / 2, 0, () => {
@@ -363,8 +355,8 @@ function tower(m: Model, s: Point, turn: number, luffing: number) {
 export function viewzTowers() {
   const m = new Model(330);
   const turn = -0.713;
-  tower(m, [-28.7, 65.1], turn, 0);
-  tower(m, [6.2, 25.4], turn, 60);
+  tower(m, [-28.7, 65.1], turn);
+  tower(m, [6.2, 25.4], turn);
   const [c, s] = [Math.cos(turn), Math.sin(turn)];
   const [x, z] = [-17, 6.5];
   return finish(

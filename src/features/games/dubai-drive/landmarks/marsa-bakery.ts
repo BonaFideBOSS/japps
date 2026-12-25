@@ -6,15 +6,16 @@ import type { Point } from "./kit";
 import { before } from "./marsa-kit";
 import { ROOMS, roomPane } from "./shop-room";
 import { near as close, pool, type Street } from "./street-kit";
-import { letters, picture } from "./street-signs";
+import { letters } from "./street-signs";
 
-const [SILL, BAR, TOP] = [0.78, 4.6, 7.2];
-const INK = { color: "#eef1ee", off: 0.03 } as const;
+/** Foot of polished granite, first level bar over the glass. */
+const [SILL, BAR] = [0.75, 2.95];
+const INK = { color: "#eef1ee", off: 0.012 } as const;
 
 /** An ear of wheat on a bent stalk, drawn in thin strokes. */
 function wheat(m: Street, x: number, y: number, high: number, lean: number) {
   const white = paint("#e9ece8", 0.25);
-  const z = 0.125;
+  const z = 0.115;
   const at = (t: number): Vec => [x + lean * t * t, y + high * t, z];
   const line = Array.from({ length: 7 }, (_, i) => at(i / 6));
   m.bar(line, 0.008, white, 3);
@@ -33,125 +34,206 @@ function wheat(m: Street, x: number, y: number, high: number, lean: number) {
 }
 
 /** Round mark: words on an arc over a sprig of wheat, the name below. */
-function mark(m: Street, x: number, y: number) {
+function mark(m: Street, x: number) {
   const words = "CAFÉ & ARTISANAL BAKERY";
+  const y = 2;
   close(m, () => {
     [...words].forEach((c, i) => {
       if (c === " ") return;
-      const a = Math.PI * (0.94 - (0.88 * i) / (words.length - 1));
-      letters(m, c, [x + Math.cos(a) * 0.62, y + Math.sin(a) * 0.62, 0.12], 0, {
-        ...INK,
-        high: 0.085,
-        weight: 600,
-      });
+      const a = Math.PI * (0.96 - (0.92 * i) / (words.length - 1));
+      letters(
+        m,
+        c,
+        [x + Math.cos(a) * 0.42, y - 0.08 + Math.sin(a) * 0.36, 0.11],
+        0,
+        {
+          ...INK,
+          high: 0.055,
+          weight: 600,
+        },
+      );
     });
     for (const s of [-0.5, 0, 0.5])
-      wheat(m, x + s * 0.08, y - 0.2, 0.62, s * 0.5);
-    letters(m, "EST.", [x - 0.42, y - 0.02, 0.12], 0, { ...INK, high: 0.06 });
-    letters(m, "21", [x + 0.42, y - 0.02, 0.12], 0, { ...INK, high: 0.06 });
+      wheat(m, x + s * 0.05, y - 0.08, 0.3, s * 0.3);
+    letters(m, "EST.", [x - 0.2, y, 0.11], 0, { ...INK, high: 0.032 });
+    letters(m, "21", [x + 0.2, y, 0.11], 0, { ...INK, high: 0.032 });
   });
-  letters(m, "RISEN", [x, y - 0.62, 0.12], 0, {
+  letters(m, "RISEN", [x, 1.83, 0.11], 0, {
     ...INK,
-    high: 0.34,
-    wide: 1.9,
+    high: 0.095,
+    wide: 0.95,
     font: "light",
     space: 0.5,
   });
-  letters(m, "VOTED BEST COFFEE IN THE UAE", [x, y - 1.14, 0.12], 0, {
+  letters(m, "VOTED BEST COFFEE IN THE UAE", [x, 1.62, 0.11], 0, {
     ...INK,
-    high: 0.15,
-    wide: 2.3,
+    high: 0.08,
+    wide: 1.38,
     font: "narrow",
     weight: 600,
   });
 }
 
-/** The glass from a to b, seen from the street; the words count from the left. */
+/** Foot of the glass: slabs of dark granite and a pale sill that slopes outwards. */
+function plinth(m: Street, l: number) {
+  m.box([l / 2, -0.05, 0.07], [l, SILL, 0.26], paved("#2b2c2f", 0.95, 0.9));
+  m.box(
+    [l / 2, SILL - 0.05, 0.1],
+    [l, 0.05, 0.3],
+    paved("#8b9092", 0.95, 0.4),
+    0,
+    0.12,
+  );
+}
+
+/** A flood lamp on the ground: a flat black box with a tilted glass. */
+function flood(m: Street, x: number) {
+  m.box([x, 0, 0.36], [0.42, 0.05, 0.2], paint("#1a1b1d"));
+  m.box([x, 0.05, 0.34], [0.36, 0.1, 0.14], paint("#2b2d30"), 0, -0.5);
+}
+
+/** The glass from a to b, seen from the street; the words count from its end. */
 export function bakery(m: Street, a: Point, b: Point) {
   before(m, a, b, (l) => {
     const steel = metal("#8d9294", 0.05);
-    const room = { ...ROOMS.cafe, tone: 0.3 };
-    // One dark room behind both rows of panes.
-    for (const [y0, y1] of [
-      [SILL, BAR],
-      [BAR + 0.12, TOP],
-    ])
-      roomPane(
-        m,
-        [
-          [0, y0],
-          [l, y0],
-          [l, y1],
-          [0, y1],
-        ],
-        { room, wide: l, high: TOP, z: 0.06, seed: 5, late: 1 },
-      );
-    m.box([l / 2, 0, 0.02], [l, SILL - 0.05, 0.3], paved("#2b2c2f", 1.25, 0.8));
-    m.box([l / 2, SILL - 0.06, 0.06], [l, 0.06, 0.4], paint("#77797b", 0.04));
-    m.box([l / 2, BAR, 0.06], [l, 0.12, 0.1], paint("#1b1c1e"));
-    m.box([l / 2, TOP, 0.02], [l, 0.3, 0.3], paint("#2a2b2e"));
-    const n = Math.round(l / 1.25);
+    roomPane(
+      m,
+      [
+        [0, SILL + 0.1],
+        [l, SILL + 0.1],
+        [l, BAR],
+        [0, BAR],
+      ],
+      {
+        room: { ...ROOMS.cafe, tone: 0.16 },
+        wide: l,
+        high: BAR + 0.4,
+        z: 0.07,
+        seed: 5,
+        late: 1,
+      },
+    );
+    plinth(m, l);
+    const n = Math.round(l / 0.95);
     for (let i = 0; i <= n; i++)
-      m.box([(i * l) / n, SILL, 0.05], [0.035, TOP - SILL, 0.06], steel);
-    letters(m, "ARTISANAL", [2.5, 2.95, 0.12], 0, {
+      m.box([(i * l) / n, SILL, 0.07], [0.02, BAR - SILL, 0.03], steel);
+    letters(m, "ARTISANAL", [l - 6.28, 1.97, 0.11], 0, {
       ...INK,
-      high: 0.42,
-      wide: 3.1,
+      high: 0.13,
+      wide: 0.78,
       font: "light",
     });
-    mark(m, l * 0.56, 3.1);
-    letters(m, "PATISSERIE", [l * 0.82, 2.5, 0.12], 0, {
+    mark(m, l - 4.2);
+    letters(m, "PATISSERIE", [l - 1.88, 1.9, 0.11], 0, {
       ...INK,
-      high: 0.24,
-      wide: 1.9,
+      high: 0.095,
+      wide: 1.12,
       font: "light",
     });
     close(m, () => {
-      for (const [x, s, k] of [
-        [l * 0.38, 0.12, 1.5],
-        [l * 0.39, -0.14, 1.28],
-        [l * 0.385, 0.3, 0.9],
-        [l * 0.7, 0.1, 1.3],
-        [l * 0.71, -0.16, 1.05],
+      for (const [x, k, s] of [
+        [l - 5.35, 0.74, 0.07],
+        [l - 5.39, 0.62, -0.09],
+        [l - 3.1, 0.72, 0.05],
+        [l - 3.14, 0.58, -0.07],
       ])
-        wheat(m, x, SILL + 0.02, k, s);
-      // Flood lamps: on arms under the bar, and black boxes on the ground.
-      for (const x of [0.7, l - 0.7]) {
-        m.box([x, BAR - 0.06, 0.3], [0.05, 0.05, 0.5], paint("#1b1c1e"));
-        m.box([x, BAR - 0.3, 0.55], [0.26, 0.24, 0.2], paint("#1d1e20"));
-      }
-      for (const x of [l * 0.45, l * 0.98])
-        m.box([x, 0, 0.42], [0.42, 0.13, 0.2], paint("#1a1b1d"));
+        wheat(m, x, SILL + 0.1, k, s);
+      flood(m, l - 0.4);
+      flood(m, 0.7);
+      // A lamp like a bell at the end of the bar.
+      m.box([l - 0.06, BAR - 0.02, 0.2], [0.05, 0.05, 0.28], paint("#1b1c1e"));
+      m.box([l - 0.06, BAR - 0.2, 0.3], [0.17, 0.2, 0.17], paint("#2a2b2d"));
+      m.box(
+        [l - 0.06, BAR - 0.24, 0.3],
+        [0.13, 0.06, 0.13],
+        paint("#b7ab93", 0.2),
+      );
     });
-    // White pillar at the end of the glass.
-    m.box([l + 0.35, 0, 0.1], [0.62, TOP + 0.3, 0.62], paint("#dfe0dd", 0.12));
-    pool(m, [l / 2, 0.03, 1.6], 8, "#ffe0b0");
+    leafBoard(m, l - 0.5);
+    pool(m, [l / 2, 0.03, 1.4], 7, "#ffe0b0");
+  });
+}
+
+/** A pale green board like a long leaf, faint handwriting on it, before the glass. */
+function leafBoard(m: Street, x: number) {
+  const ring = (z: number) =>
+    Array.from({ length: 18 }, (_, i): Vec => {
+      const t = (i / 18) * Math.PI * 2;
+      const y = Math.sin(t);
+      return [x + Math.cos(t) * 0.15 * (1 - 0.25 * y), 1.31 + y * 0.46, z];
+    });
+  const rim = ring(0.13);
+  m.sheet(
+    18,
+    1,
+    (u, v) => {
+      const p = rim[Math.round(u * 18) % 18];
+      return [x + (p[0] - x) * v, 1.31 + (p[1] - 1.31) * v, 0.13];
+    },
+    paint("#b8d2ae", 0.15),
+  );
+  letters(m, "Patisserie", [x, 1.34, 0.14], 0, {
+    color: "#a3b7a5",
+    high: 0.07,
+    wide: 0.5,
+    off: 0.004,
+    font: "script",
+    stack: false,
   });
 }
 
 /** The side towards the side road: print of leaves on the glass near the corner. */
 export function bakerySide(m: Street, a: Point, b: Point) {
   before(m, a, b, (l) => {
-    m.box([l / 2, 0, 0.02], [l, SILL - 0.05, 0.3], paved("#2b2c2f", 1.25, 0.8));
-    m.box([l / 2, SILL - 0.06, 0.06], [l, 0.06, 0.4], paint("#77797b", 0.04));
-    m.box([l / 2, SILL, 0.02], [l, TOP - SILL, 0.05], metal("#2b3236", 0.04));
+    plinth(m, l);
     const from = l - 11;
     m.box(
-      [from + 5.5, SILL, 0.05],
-      [11, BAR - SILL, 0.02],
-      paint("#8fae6a", 0.2),
+      [from / 2, SILL, 0.04],
+      [from, BAR - SILL, 0.05],
+      metal("#2b3236", 0.04),
     );
-    for (let i = 0; i < 4; i++)
-      picture(m, [from + 1.4 + i * 2.75, (SILL + BAR) / 2, 0.075], 0, {
-        w: 2.7,
-        h: BAR - SILL - 0.1,
-        seed: 1 + i * 6,
-        colors: ["#7fa35a", "#d9cf7a"],
+    // Printed panes, green below and yellower above, each a little different.
+    const n = 12;
+    const w = 11 / n;
+    for (let i = 0; i < n; i++) {
+      const x = from + w * (i + 0.5);
+      for (const [y, h, hue] of [
+        [SILL + 0.1, 0.85, i % 3 ? "#7fa867" : "#6f9c5c"],
+        [SILL + 0.95, 0.6, i % 2 ? "#a7bd74" : "#9db86c"],
+        [SILL + 1.55, BAR - SILL - 1.55, i % 2 ? "#cdd48f" : "#c2cf88"],
+      ] as const)
+        m.box([x, y, 0.06], [w - 0.02, h, 0.02], paint(hue, 0.16));
+      // Stalks and round fruit on the print.
+      close(m, () => {
+        for (let k = 0; k < 3; k++) {
+          const at = x - 0.3 + k * 0.28;
+          const high = 0.5 + ((i * 7 + k * 5) % 6) * 0.13;
+          m.bar(
+            [
+              [at, SILL + 0.12, 0.076],
+              [at + 0.05, SILL + 0.12 + high, 0.076],
+            ],
+            0.012,
+            paint(k % 2 ? "#4f7f4b" : "#d3c04a", 0.12),
+            4,
+            0.02,
+          );
+        }
       });
+    }
     const steel = metal("#8d9294", 0.05);
-    const n = Math.round(l / 1.38);
-    for (let i = 0; i <= n; i++)
-      m.box([(i * l) / n, SILL, 0.09], [0.035, TOP - SILL, 0.04], steel);
-    m.box([l / 2, BAR, 0.08], [l, 0.12, 0.08], paint("#1b1c1e"));
+    const c = Math.round(l / 0.95);
+    for (let i = 0; i <= c; i++)
+      m.box([(i * l) / c, SILL, 0.08], [0.02, BAR - SILL, 0.03], steel);
+    m.box([l / 2, BAR, 0.1], [l, 0.12, 0.12], paint("#4d5054"));
+    // Camera and its white box at the corner.
+    close(m, () => {
+      m.box(
+        [l - 0.2, BAR - 0.14, 0.24],
+        [0.16, 0.16, 0.12],
+        paint("#e6e6e2", 0.1),
+      );
+      m.box([l - 0.2, BAR + 0.02, 0.34], [0.1, 0.1, 0.3], paint("#1d1e20"));
+    });
   });
 }

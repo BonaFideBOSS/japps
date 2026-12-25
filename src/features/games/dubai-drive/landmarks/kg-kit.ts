@@ -93,9 +93,10 @@ export class Skin {
 
   /** Corners anticlockwise as seen from outside, each with its place on it. */
   quad(corners: Vec[], on: number[]) {
-    const [a, b, , d] = corners;
-    const u = new THREE.Vector3(...b).sub(new THREE.Vector3(...a));
-    const w = new THREE.Vector3(...d).sub(new THREE.Vector3(...a));
+    const [a, b, c, d] = corners.map((q) => new THREE.Vector3(...q));
+    const u = b.clone().sub(a);
+    // Under a slope a side may have no height; the other one tells the way then.
+    const w = d.distanceTo(a) < 1e-4 ? c.clone().sub(b) : d.clone().sub(a);
     const n = u.cross(w).normalize().toArray();
     const k = this.position.length / 3;
     for (const c of corners) {

@@ -2,7 +2,6 @@
 import {
   facade,
   grow,
-  lamp,
   louvres,
   metal,
   oval,
@@ -553,7 +552,7 @@ const SENSES: Point[] = [
 
 /**
  * Six Senses Residences as it stood at the end of 2026: about thirty raw floors
- * of what is to be 517 m, screens round the top ones, the core and two cranes.
+ * of what is to be 517 m, screens round the top ones and the core.
  */
 export const sixSenses: Tower = (m) => {
   const F = 4.1;
@@ -618,57 +617,4 @@ export const sixSenses: Tower = (m) => {
     paint("#c79a2b"),
     paint("#7b7f80"),
   );
-  const yellow = paint("#d9b13a", 0.1);
-  for (const [x, z, high, a] of [
-    [1053, -1254, top + 52, 0.7],
-    [1111, -1276, top + 38, 3.5],
-  ]) {
-    m.box([x, 0, z], [2.2, high, 2.2], weave("#d9b13a", "#6d6a52", 2.2));
-    const [dx, dz] = [Math.cos(a), Math.sin(a)];
-    // Luffing jib, its stays and the counterweight.
-    m.bar(
-      [
-        [x, high, z],
-        [x + dx * 34, high + 30, z + dz * 34],
-      ],
-      0.8,
-      yellow,
-      4,
-      0.35,
-    );
-    m.bar(
-      [
-        [x, high, z],
-        [x - dx * 9, high + 2, z - dz * 9],
-      ],
-      1,
-      yellow,
-      4,
-    );
-    m.bar(
-      [
-        [x - dx * 5, high + 11, z - dz * 5],
-        [x + dx * 33, high + 29, z + dz * 33],
-      ],
-      0.12,
-      metal("#3e4142"),
-      3,
-    );
-    m.bar(
-      [
-        [x, high, z],
-        [x - dx * 5, high + 11, z - dz * 5],
-      ],
-      0.35,
-      yellow,
-      4,
-    );
-    m.box([x - dx * 9, high - 2, z - dz * 9], [3, 3.4, 3], paint("#6f7274"));
-    m.box([x, high - 2.6, z], [2.8, 2.6, 2.8], paint("#e8e6de"));
-    m.box(
-      [x + dx * 34, high + 30, z + dz * 34],
-      [0.8, 0.8, 0.8],
-      lamp("#ff3b2a", 1),
-    );
-  }
 };

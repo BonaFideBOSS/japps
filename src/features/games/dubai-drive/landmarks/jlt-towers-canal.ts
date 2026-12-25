@@ -2,7 +2,6 @@
 // Amesco, Orra The Embankment, Viewz by Danube, Marriott Residences and Upper
 // House. Those still being built stand as photographed in September 2026.
 import { every, facade, grow, louvres, Model, paint, rect } from "./coat";
-import { crane } from "./jlt-corner-crane";
 import { boxy, DEEP, Faces, facing, finish, side } from "./jlt-kit";
 import {
   bareStoreys,
@@ -127,7 +126,7 @@ export function marriottResidences(...rings: Point[][]) {
   bareStoreys(m, rounded(tower, 4), every(20.5, 154, 3.6), 3.6, { apart: 7 });
   const [[x, z]] = centred(tower);
   m.box([x, 158, z], [12, 5, 10], CONCRETE, 0.7);
-  // Tables of the next floor in orange, and the crane beside the tower.
+  // Tables of the next floor in orange.
   m.solid(
     grow(rounded(tower, 4), 0.3),
     157.6,
@@ -135,15 +134,6 @@ export function marriottResidences(...rings: Point[][]) {
     paint("#a8703a"),
     paint("#a8703a"),
   );
-  crane(m, {
-    at: [x - 21, 0, z - 17],
-    high: 172,
-    heading: 330,
-    jib: 45,
-    raise: 66,
-    mast: paint("#8d3a34"),
-    head: paint("#8d3a34"),
-  });
   return finish(m, 0);
 }
 

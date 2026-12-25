@@ -2,18 +2,30 @@
 import { belvedere } from "./seba-belvedere";
 import { clinic, forecourt } from "./seba-clinic";
 import { decHouse } from "./seba-dec";
+import { firstFront } from "./seba-first";
+import { gardenTrees } from "./seba-green";
 import { sebaGround } from "./seba-ground";
 import { gym } from "./seba-gym";
 import { husn } from "./seba-husn";
+import { islandThings } from "./seba-island";
 import { jannah } from "./seba-jannah";
 import { at } from "./seba-lines";
+import { lounge } from "./seba-lounge";
 import { manchester } from "./seba-manchester";
 import { pearl } from "./seba-pearl";
 import { part } from "./seba-plan";
-import { porch, signatureFront } from "./seba-porch";
+import { porch } from "./seba-porch";
+import { garageRamp } from "./seba-ramp";
 import { glassRow } from "./seba-row";
 import { easternThings, middleThings, westernThings } from "./seba-scene";
 import { sheebani } from "./seba-sheebani";
+import { signature } from "./seba-signature";
+import { stairHouse } from "./seba-stairs";
+import { star } from "./seba-star";
+import { backTowers } from "./seba-towers";
+import { trident, zen } from "./seba-waterfront";
+import { substation, westernEnd } from "./seba-west";
+import { hotelYard } from "./seba-yard";
 
 const GROUND = at(200, 0);
 
@@ -47,8 +59,32 @@ export const seba = [
     gym(m, to);
     return [];
   }),
-  part("Front of Signature", [-871, 1040], (to, m) => {
-    signatureFront(m, to);
+  part("DEC Towers and Studio One", [-1040, 1055], (to, m) => {
+    backTowers(m, to);
+    return [];
+  }),
+  part("Trident Waterfront", [-816, 1138], (to, m) => {
+    trident(m, to);
+    return [];
+  }),
+  part("The Zen", [-864, 1141], (to, m) => {
+    zen(m, to);
+    return [];
+  }),
+  part("Marina Star", [-824, 1030], (to, m) => {
+    star(m, to);
+    return [];
+  }),
+  part("Stair house of Marina Star", [-852, 1045], (to, m) => {
+    stairHouse(m, to);
+    return [];
+  }),
+  part("Signature Hotel Apartments", [-866, 1026], (to, m) => {
+    signature(m, to);
+    return [];
+  }),
+  part("Lounge of Signature", [-898, 1024], (to, m) => {
+    lounge(m, to);
     return [];
   }),
   part("Shops under the DEC Towers", [-968, 1012], (to, m) => {
@@ -66,6 +102,33 @@ export const seba = [
   }),
   part("Glass row beside Studio One", [-1045, 958], (to, m) => {
     glassRow(m, to);
+    return [];
+  }),
+  part("Round the island of Al Seba Street", [-803, 1052], (to, m) => {
+    islandThings(m, to);
+    return [];
+  }),
+  part("Trees in the gardens of Al Seba Street", [-865, 1085], (to, m) =>
+    gardenTrees(m, to),
+  ),
+  part("Front of The First Collection", [-1110, 972], (to, m) => {
+    firstFront(m, to);
+    return [];
+  }),
+  part("Car park of The First Collection", [-1106, 952], (to, m) => {
+    hotelYard(m, to);
+    return [];
+  }),
+  part("Substation beside the car park", [-1062, 952], (to, m) => {
+    substation(m, to);
+    return [];
+  }),
+  part("Pale block beside Al Husn", [-1144, 895], (to, m) => {
+    westernEnd(m, to);
+    return [];
+  }),
+  part("Garage ramp beside Jannah", [-952, 990], (to, m) => {
+    garageRamp(m, to);
     return [];
   }),
   part("Al Seba Street by Marina Star", at(66, 0), (to, m) => {

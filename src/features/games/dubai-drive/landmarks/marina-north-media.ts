@@ -13,7 +13,7 @@ import {
 } from "./coat";
 import { Faces, panel, wall } from "./jlt-kit";
 import type { Point } from "./kit";
-import { crane, rising } from "./marina-north-harbour";
+import { rising } from "./marina-north-harbour";
 import {
   block,
   body,
@@ -398,7 +398,6 @@ export const cavalli: Tower = (m, signs) => {
       looks(4.7).ribbon("#dcdeda", "#33464f", 0.4, 4),
       paint("#6f8d57"),
     );
-  crane(m, [1160, -1486], 286, 2.6, 46);
 };
 
 /** Vanguard by Franck Muller: the first floors of its frame. */
@@ -445,8 +444,6 @@ export const vanguard: Tower = (m) => {
     raw,
     raw,
   );
-  crane(m, [1236, -1168], 104, 0.9);
-  crane(m, [1284, -1134], 92, 3.6);
 };
 
 const MERIDIEN: Point[] = [

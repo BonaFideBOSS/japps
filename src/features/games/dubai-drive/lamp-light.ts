@@ -4,12 +4,17 @@
 import * as THREE from "three";
 import { LIT } from "./layers";
 import type { Quality } from "./quality";
-import { lampShader, shared } from "./shaders";
+import { lampMaps, shared } from "./shaders";
 
-/** Metres covered by the map. */
-const WIDTH = 420;
-/** It is drawn anew after moving this far. */
-const STEP = 26;
+/**
+ * Metres covered by each map, and after how many it is drawn anew: a sharp one for
+ * the streets around, and a coarse one for all that is seen from further off or
+ * from the air.
+ */
+const MAPS = [
+  { width: 420, step: 26 },
+  { width: 1800, step: 120 },
+] as const;
 
 /** Light goes in the colour, the height of the ground times light in alpha. */
 const additive = {
@@ -68,19 +73,21 @@ export function onlyFar(material: THREE.MeshBasicMaterial) {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uLamps = shared.uLamps;
     shader.uniforms.uLampBox = shared.uLampBox;
+    shader.uniforms.uLampFar = shared.uLampFar;
     shader.vertexShader = shader.vertexShader
       .replace(
         "#include <common>",
-        "#include <common>\nvarying vec3 vSpot; uniform vec4 uLampBox;",
+        "#include <common>\nvarying vec3 vSpot; uniform vec4 uLampBox, uLampFar;",
       )
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
 #ifdef USE_INSTANCING
-// A pool that lies on the lamp map as a whole would not show at all, see lampReach,
+// A pool that lies on a lamp map as a whole would not show at all, see lampReach,
 // and those are the nearest and largest ones, blended pixel by pixel.
-vec2 far_ = abs((modelMatrix * instanceMatrix[3]).xz - uLampBox.xy) + instanceMatrix[0][0] * .5;
-if (uLampBox.w > .5 && max(far_.x, far_.y) * uLampBox.z < .42) transformed *= 0.;
+vec4 box_ = uLampFar.w > .5 ? uLampFar : uLampBox;
+vec2 far_ = abs((modelMatrix * instanceMatrix[3]).xz - box_.xy) + instanceMatrix[0][0] * .5;
+if (box_.w > .5 && max(far_.x, far_.y) * box_.z < .4) transformed *= 0.;
 #endif`,
       )
       .replace(
@@ -91,7 +98,7 @@ vSpot = cameraPosition + mvPosition.xyz * mat3(viewMatrix);`,
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
-        `#include <common>\nvarying vec3 vSpot;\n${lampShader}`,
+        `#include <common>\nvarying vec3 vSpot;\n${lampMaps}`,
       )
       .replace(
         "#include <opaque_fragment>",
@@ -101,58 +108,95 @@ vSpot = cameraPosition + mvPosition.xyz * mat3(viewMatrix);`,
   return material;
 }
 
+/** One of the maps. */
+interface Sheet {
+  width: number;
+  step: number;
+  /** Its half of the picture. */
+  side: number;
+  camera: THREE.OrthographicCamera;
+  /** Middle and share of a metre as the shaders read them; w is 1 once drawn. */
+  box: THREE.Vector4;
+  at: THREE.Vector2;
+  known: string;
+}
+
 export class LampLight {
   readonly lamp = lampMaterial();
   readonly shop = shopMaterial();
   private target: THREE.WebGLRenderTarget;
-  private camera = new THREE.OrthographicCamera(
-    -WIDTH / 2,
-    WIDTH / 2,
-    WIDTH / 2,
-    -WIDTH / 2,
-    0,
-    4000,
-  );
-  private at = new THREE.Vector2(Number.NaN, 0);
-  private known = "";
+  private sheets: Sheet[];
   private color = new THREE.Color();
 
   constructor(
     private renderer: THREE.WebGLRenderer,
     quality: Quality,
   ) {
-    this.target = new THREE.WebGLRenderTarget(quality.lamps, quality.lamps, {
+    const { lamps } = quality;
+    this.target = new THREE.WebGLRenderTarget(lamps * 2, lamps, {
       type: THREE.HalfFloatType,
       depthBuffer: false,
       // Read coarsely as well, for the light that is thrown back.
       generateMipmaps: true,
       minFilter: THREE.LinearMipmapLinearFilter,
     });
-    this.camera.layers.set(LIT);
-    this.camera.up.set(0, 0, -1);
+    this.target.scissorTest = true;
     shared.uLamps.value = this.target.texture;
+    this.sheets = MAPS.map(({ width, step }, side) => {
+      const half = width / 2;
+      const camera = new THREE.OrthographicCamera(
+        ...([-half, half, half, -half, 0, 4000] as const),
+      );
+      camera.layers.set(LIT);
+      camera.up.set(0, 0, -1);
+      const box = (side ? shared.uLampFar : shared.uLampBox).value;
+      const at = new THREE.Vector2(Number.NaN, 0);
+      return { width, step, side, camera, box, at, known: "" };
+    });
   }
 
   adapt(quality: Quality) {
-    this.target.setSize(quality.lamps, quality.lamps);
-    this.known = "";
+    this.target.setSize(quality.lamps * 2, quality.lamps);
+    for (const sheet of this.sheets) sheet.known = "";
   }
 
-  /** `state` names what is lit; the map is drawn again when it changes. */
-  update(scene: THREE.Scene, x: number, z: number, on: boolean, state: string) {
-    const box = shared.uLampBox.value;
-    if (!on) {
-      box.w = 0;
-      this.known = "";
+  /**
+   * `state` names what is lit; the maps are drawn again when it changes. At dusk only
+   * the near one is, as lamps hardly light anything yet.
+   */
+  update(
+    scene: THREE.Scene,
+    x: number,
+    z: number,
+    [near, far]: [boolean, boolean],
+    state: string,
+  ) {
+    this.sheets.forEach((sheet) => {
+      if (sheet.side ? far : near) return;
+      sheet.box.w = 0;
+      sheet.known = "";
+    });
+    // One of them in each frame.
+    for (const sheet of this.sheets) {
+      const { at, step, known, side } = sheet;
+      if (!(side ? far : near)) continue;
+      const moved = Math.max(Math.abs(x - at.x), Math.abs(z - at.y));
+      if (moved < step && state === known) continue;
+      sheet.known = state;
+      this.draw(scene, sheet, x, z);
       return;
     }
-    const moved = Math.max(Math.abs(x - this.at.x), Math.abs(z - this.at.y));
-    if (moved < STEP && state === this.known) return;
-    this.known = state;
-    const texel = WIDTH / this.target.width;
+  }
+
+  private draw(scene: THREE.Scene, sheet: Sheet, x: number, z: number) {
+    const { width, side, camera, box, at } = sheet;
+    const { renderer, target } = this;
+    const size = target.height;
+    const texel = width / size;
     const [cx, cz] = [x, z].map((v) => Math.round(v / texel) * texel);
-    this.at.set(cx, cz);
-    const { camera, renderer } = this;
+    at.set(cx, cz);
+    target.viewport.set(side * size, 0, size, size);
+    target.scissor.set(side * size, 0, size, size);
     camera.position.set(cx, 3000, cz);
     camera.lookAt(cx, 0, cz);
     camera.updateMatrixWorld();
@@ -165,17 +209,17 @@ export class LampLight {
     scene.background = null;
     renderer.shadowMap.autoUpdate = false;
     renderer.setClearColor(0, 0);
-    renderer.setRenderTarget(this.target);
+    renderer.setRenderTarget(target);
     renderer.render(scene, camera);
     renderer.setRenderTarget(null);
     renderer.setClearColor(this.color, before.alpha);
     renderer.shadowMap.autoUpdate = before.shadows;
     scene.background = before.background;
-    box.set(cx, cz, 1 / WIDTH, 1);
+    box.set(cx, cz, 1 / width, 1);
   }
 
   dispose() {
-    shared.uLampBox.value.w = 0;
+    for (const { box } of this.sheets) box.w = 0;
     this.target.dispose();
     this.lamp.dispose();
     this.shop.dispose();

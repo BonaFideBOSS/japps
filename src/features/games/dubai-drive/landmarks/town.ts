@@ -14,6 +14,7 @@ import { Watch } from "./close-up";
 import { coat } from "./coat";
 import { Dock, HELPING } from "./dock";
 import { Finishes } from "./finishes";
+import { type ModelLamps, readLamps } from "./lights";
 import { walkSkin } from "./marina-walk-skin";
 import { JOINED, type Parcel } from "./parcel";
 import { type Piece, Quarter } from "./quarter";
@@ -47,6 +48,8 @@ interface Wishes {
   touch: boolean;
   /** Compiles what an object needs in the background. */
   prepare: (object: THREE.Object3D) => Promise<void>;
+  /** Take the lamps of all models. */
+  lamps: ModelLamps;
   /** Height of the ground, or null where it is not known yet. */
   ground: (x: number, z: number, lift: number) => number | null;
   /** Something came or went. */
@@ -84,6 +87,9 @@ export class Town {
   private bodies = new Map<Mark, Piece>();
   private plain: Quarter | null = null;
   private file: Promise<BodyFile | null>;
+  private lampFile: Promise<ArrayBuffer | null>;
+  /** Lamps of the models in the order of the file. */
+  private lit: Float32Array[] = [];
   private known: Bodies | null = null;
   private owners = new Map<Body, Mark>();
   private bare: Mark[] = [];
@@ -114,9 +120,12 @@ export class Town {
     this.shelf = new Shelf(own, this.finishes, (m) =>
       this.painted.delete(m as THREE.MeshStandardMaterial),
     );
-    // On its way already while the first picture is made.
+    // On their way already while the first picture is made.
     this.file = fetch(`${site.base}/bodies.json`)
       .then((answer) => (answer.ok ? answer.json() : null))
+      .catch(() => null);
+    this.lampFile = fetch(`${site.base}/lamps.bin`)
+      .then((answer) => (answer.ok ? answer.arrayBuffer() : null))
       .catch(() => null);
     const cores = navigator.hardwareConcurrency ?? 4;
     this.raiser = new Raiser({
@@ -166,6 +175,10 @@ export class Town {
     if (!file || this.closed) return;
     this.known = new Bodies(file);
     this.introduce(this.bare.splice(0));
+    const lamps = await this.lampFile;
+    if (!lamps || this.closed) return;
+    this.lit = readLamps(lamps);
+    for (const [body, mark] of this.owners) this.light(mark, body);
   }
 
   /** Puts a body in the place of every new model. */
@@ -181,6 +194,7 @@ export class Town {
       if (!body) continue;
       this.raiser.tell(mark, body);
       this.owners.set(body, mark);
+      this.light(mark, body);
       if (body.rows.length) some.push(mark);
     }
     // What fills most of the picture stands first.
@@ -193,6 +207,18 @@ export class Town {
         for (const mark of few) this.embody(mark, known);
       });
     }
+  }
+
+  /** The lamps of a model shine whether it stands already or not. */
+  private light({ group, place: { placed } }: Mark, { nth, radius }: Body) {
+    const list = this.lit[nth];
+    if (list)
+      this.wishes.lamps.add({
+        at: group.position,
+        placed: Boolean(placed),
+        radius,
+        list,
+      });
   }
 
   private embody(mark: Mark, known: Bodies) {
@@ -506,6 +532,7 @@ export class Town {
       const level = this.wishes.ground(x, z, site.lift);
       if (level === null || Math.abs(level + site.lift - y) < 1e-3) continue;
       group.position.y = level + site.lift;
+      this.wishes.lamps.moved();
       group.updateMatrixWorld(true);
       const body = this.bodies.get(mark);
       if (body && this.plain) this.plain.move(body, ground(mark, this.plain));

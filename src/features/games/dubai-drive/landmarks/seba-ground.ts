@@ -36,9 +36,10 @@ const [EAST, WEST] = [0, 398];
 /** Kerb along the island by the porch, round its western end. */
 export const ISLAND: Point[] = [
   [0, -2.3],
-  [2, -1.4],
-  [5, 0.9],
-  [8.5, 2],
+  [2, -1.7],
+  [4.5, -0.4],
+  [7.5, 1.1],
+  [10.5, 1.85],
   [14, 2.05],
   [19, 2.1],
   [21.7, 1.4],
@@ -378,7 +379,13 @@ export function sebaGround(middle: Point): THREE.Object3D {
       [-964.4, 980.8],
     ].map((p) => to(p as Point)),
     "granite",
-    { up: WALK + 0.004, along: way(222), from: to(at(214, 9)), worn: 0.55 },
+    {
+      up: WALK + 0.004,
+      along: way(222),
+      from: to(at(214, 9)),
+      worn: 0.55,
+      hue: "#5f646b",
+    },
   );
   // Dark granite between the pavement and the first garden wall of Pearl Marina.
   g.lay(
@@ -399,6 +406,7 @@ export function sebaGround(middle: Point): THREE.Object3D {
     { up: WALK + 0.004, along: way(350), worn: 0.5 },
   );
 
+  gardens(g, to);
   marks(g, to, line);
   covers(g, to);
   const mesh = g.build();
@@ -537,3 +545,46 @@ function covers(g: Pavement, to: (p: Point) => Point) {
 }
 
 export { beside, MARINA };
+
+/** Gardens behind the walls and forecourts of the towers across the southern lane. */
+function gardens(g: Pavement, to: (p: Point) => Point) {
+  const up = WALK + 0.03;
+  const lay = (ring: Point[], kind: "turf" | "slant", hue?: string) =>
+    g.lay(ring.map(to), kind, { up, along: 0.02, worn: 0.6, hue });
+  lay(
+    [
+      ...trace(SOUTH_BACK, 26, 141, 6).map(([x, z]): Point => [x, z + 0.5]),
+      [-934.6, 1080],
+      [-937.4, 1103.6],
+      [-900.8, 1099.8],
+      [-877, 1095],
+      [-845.9, 1085.3],
+      [-820.6, 1077.6],
+    ],
+    "turf",
+    "#5c6338",
+  );
+  for (const ring of [
+    [
+      [-873.3, 1104.9],
+      [-848.8, 1098.6],
+      [-848.2, 1124],
+      [-874, 1124],
+    ],
+    [
+      [-840.2, 1098.6],
+      [-827.6, 1099.6],
+      [-812.4, 1091.4],
+      [-803.4, 1110.4],
+      [-797.6, 1124],
+      [-839.4, 1124],
+    ],
+    [
+      [-899.6, 1111.4],
+      [-883.6, 1108.8],
+      [-882.6, 1147],
+      [-902.6, 1147],
+    ],
+  ] as Point[][])
+    lay(ring, "slant", "#8f8a82");
+}

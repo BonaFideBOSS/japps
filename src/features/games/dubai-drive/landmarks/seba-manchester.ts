@@ -15,9 +15,9 @@ import { letters } from "./street-signs";
 type To = (p: Point) => Point;
 type Range = [first: number, last: number];
 
-const TAN = "#a08d78";
-const STONE = hung("#a08d78", 2.4, 1.86, 0.03);
-const TRIM = paint("#a9967f", 0.04);
+const TAN = "#b3a08a";
+const STONE = hung("#b3a08a", 2.4, 1.86, 0.03);
+const TRIM = paint("#bca993", 0.04);
 const DARK = "#2b1d12";
 const BLUE = "#39708a";
 /** Floor k of the flats, from the first above the slanted piers to the 29th. */

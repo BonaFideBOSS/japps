@@ -165,82 +165,13 @@ function byblos(p: Place) {
   });
 }
 
-/** Dream Tower 1: bands of tan balconies, two horns, a green glass lens. */
+/** Low houses at Dream Tower; the tower itself is in marsa-dream-tower.ts. */
 function dream(p: Place) {
   const tan = "#cbb08d";
   const skin = paint(tan, 0.14);
-  const F = 3.3;
   const base = new House(p, PLANS.dreamBase, 5, skin);
   // The shops in it and its garden walls are in marsa-dream.ts.
   base.body(-1, 5.8, blank(tan)(40, 5), paint("#c6b595"));
-  const h = new House(p, PLANS.dream, F, skin, {
-    w: { look: windows(tan, "#3a5c52", 3, 0.4, 0.5) },
-    p: { look: blank(tan) },
-  });
-  const foot = 5;
-  const top = foot + F * 27;
-  const rooms = loggia(tan, {
-    band: 0.3,
-    inside: "#5f4f3d",
-    pane: 5.5,
-    pier: 0.06,
-    depth: 1.6,
-  });
-  const slab: Slab = {
-    out: 0.9,
-    edge: skin,
-    rail: "solid",
-    high: 0.75,
-    thick: 0.35,
-  };
-  h.wrap(foot, foot + F, windows(tan, "#3a4a46", 3, 0.4, 0.4), null);
-  const y0 = foot + F;
-  curved(p, evenly(h.path(0, 6), 12), y0, top, F, rooms, slab);
-  curved(p, evenly(h.path(7, 14), 12), y0, top, F, rooms, slab);
-  h.wall(6, "w3 p2 w3", y0, top);
-  curved(
-    p,
-    evenly(h.path(14, 0), 6),
-    y0,
-    top,
-    F,
-    windows(tan, "#3a5c52", 3, 0.4, 0.5),
-  );
-  h.body(top, top + 3.2, skin);
-  // Green glass cut on a curve under the roof of the eastern side.
-  const arcs = evenly(h.path(7, 14), 20);
-  const local = p.ring(arcs);
-  const lens = curtain("#7f9f90", "#1f6a5c", { band: 0.14, pane: 1.5 })(40, F);
-  h.m.sheet(
-    16,
-    1,
-    (u, v) => {
-      const [x, z] = local[2 + Math.round(u * 16)];
-      // Six floors deep at its left end, rising in an arc to the right.
-      const low = top - 1.4 - F * 6 * Math.sqrt(1 - u * u);
-      return [x + 1.05, low + (top - 1 - low) * v, z - 1.05];
-    },
-    lens,
-  );
-  // Piers that end half-way up, and the horns over the narrow end.
-  h.on(9, (m) => m.box([0, foot, 0.8], [3, F * 16, 1], skin));
-  h.on(16, (m) => {
-    m.sheet(
-      8,
-      1,
-      (u, v) => [-4 + u * 9, top + 2 + v * (12 * (1 - u) ** 2 + 0.4), 0.8],
-      skin,
-    );
-    m.sheet(
-      8,
-      1,
-      (u, v) => [5 - u * 9, top + 2 + v * (12 * u ** 2 + 0.4), -0.2],
-      skin,
-    );
-    m.box([-4, foot, 0.2], [1.2, top - foot + 13, 1.4], skin);
-    m.box([4.6, foot, 0.4], [1.2, top - foot + 9.5, 1.6], skin);
-    m.box([0, top, -22], [10, 4.5, 14], skin);
-  });
   // Dream Tower 2, seven storeys along the side street.
   const low = new House(p, PLANS.dreamLow, 3.35, skin, {
     b: {

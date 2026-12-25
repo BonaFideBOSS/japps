@@ -27,6 +27,7 @@ import { BLOCK, heightAt, type MapIndex, STEP, TILE, toLatLon } from "./grid";
 import { type Label, LabelLayer } from "./labels";
 import { LampLight, onlyFar } from "./lamp-light";
 import { mirrorLevel } from "./landmarks/khalifa-pool-levels";
+import { ModelLamps } from "./landmarks/lights";
 import { Town } from "./landmarks/town";
 import {
   casts,
@@ -37,6 +38,7 @@ import {
   shadowLayers,
   thrift,
 } from "./layers";
+import { Living } from "./living/index";
 import {
   buildingMaterial,
   fitRange,
@@ -89,6 +91,8 @@ import { letteringMaterial, streetMaterial } from "./street-material";
 import { terraceAt } from "./terraces";
 import { NearTowers, type TowerParts } from "./towers/near-by";
 import { lampOf } from "./verges";
+import { Rain, under, weatherUniforms } from "./weather";
+import type { Weather } from "./weathers";
 import { around, blow, rest, windUniforms } from "./wind";
 import type {
   BlockResult,
@@ -308,6 +312,7 @@ export class World {
     ready: false,
   };
   private lampLight: LampLight;
+  private modelLamps: ModelLamps;
   /** The picture blocks this graphics card reads. */
   private packing: Packing = null;
   private city: CityReflection | null = null;
@@ -509,6 +514,11 @@ export class World {
       this.renderer.getContext() as WebGL2RenderingContext,
     );
     this.lampLight = new LampLight(this.renderer, quality);
+    // Lanterns that can be seen themselves need only a small glow around them.
+    const glow = this.materials.lamp.clone();
+    glow.size = this.pipeline ? 1.15 : 5;
+    this.modelLamps = new ModelLamps(this.pool, this.lampLight.lamp, glow);
+    this.scene.add(this.modelLamps.group);
     const { extensions } = this.renderer;
     this.packing = extensions.has("WEBGL_compressed_texture_s3tc")
       ? "bc"
@@ -526,7 +536,7 @@ export class World {
     this.settleMotion();
     this.nearGround = new NearGround();
     this.scene.add(this.nearGround.group, this.flags.mesh);
-    this.scene.add(this.beacons.points);
+    this.scene.add(this.beacons.points, this.rain.mesh, this.living.group);
     fitRange.value = this.quality.fit;
     this.signs = new SignLayer(this.renderer);
     this.scene.add(this.signs.mesh);
@@ -840,6 +850,7 @@ export class World {
       ground: (x, z, lift) =>
         lift ? this.bareTerrain(x, z) : this.mapped(x, z),
       onChange: () => this.stale(),
+      lamps: this.modelLamps,
       onLost: () =>
         this.fail("Part of the map did not load. Check your connection."),
     });
@@ -1058,10 +1069,13 @@ export class World {
     }
   }
   private beacons = new Beacons();
+  /** Cranes and hoists at work. */
+  private living = new Living();
   /** Flagpoles and warning lights stand on the ground that is known by now. */
   private settleFlags() {
     this.flags.settle((x, z) => this.terrain(x, z));
     this.beacons.settle((x, z) => this.bareTerrain(x, z));
+    this.living.settle((x, z) => this.bareTerrain(x, z));
   }
 
   /** Put the simple buildings of a square on the real terrain. */
@@ -2377,8 +2391,20 @@ export class World {
     this.labelLayer.visible = visible;
   }
 
+  setWeather(weather: Weather) {
+    this.weather = weather;
+    this.setTime(this.time);
+  }
+  private weather: Weather = "clear";
+  private time: TimeOfDay = "day";
+
   setTime(time: TimeOfDay) {
-    const s = suns[time];
+    this.time = time;
+    const s = under(suns[time], suns.day, this.weather);
+    this.rain.set(
+      this.weather === "rain",
+      s.night === 1 ? 0.35 : s.night ? 0.6 : 1,
+    );
     const e = (s.elevation * Math.PI) / 180;
     const a = (s.azimuth * Math.PI) / 180;
     this.sunDirection.set(
@@ -2417,7 +2443,7 @@ export class World {
     shared.uDay.value = time === "day" ? 1 : time === "sunset" ? 0.5 : 0.03;
     shared.uAir.value.x = s.haze;
     this.fill.groundColor.set(s.bounce);
-    this.fill.intensity = s.ambient;
+    this.fill.intensity = this.calm = s.ambient;
     this.haze.set(s.horizon);
     this.scene.background = this.haze;
     this.renderer.toneMappingExposure = s.exposure;
@@ -2577,6 +2603,8 @@ export class World {
     camera.updateProjectionMatrix();
     shared.uTime.value = this.timer;
     blow(this.timer, this.night === 1 ? 1 : 0, y);
+    this.storm(dt);
+    this.living.look(this.camera.position);
     this.town.openings.look(camera.position);
     this.placeSun(pose, y);
     this.dressGround(pose);
@@ -2621,17 +2649,46 @@ export class World {
     }
   };
 
+  /** Rain, lightning and the wind of a dust storm. */
+  private storm(dt: number) {
+    if (this.weather === "dust") {
+      windUniforms.uDust.value = 1;
+      windUniforms.uWind.value.z *= 1.8;
+    }
+    if (this.weather !== "rain") return;
+    const { fov } = this.camera;
+    const high = this.renderer.domElement.height || 1;
+    const pixel = (2 * Math.tan((fov * Math.PI) / 360)) / high;
+    const flash = this.rain.update(this.timer, dt, pixel, this.pace < 1);
+    weatherUniforms.uRain.value.z = flash * (this.night ? 0.5 : 0.35);
+    this.fill.intensity = this.calm * (1 + flash * 1.5);
+  }
+  private rain = new Rain();
+  /** Light of the sky without a flash. */
+  private calm = 1;
+
   /** Extra pictures that light and glass read: lamps from above, the city. */
   private mirrorCity(pose: Pose) {
     const { scene, night, town } = this;
     // A shadow map can only be read once the main picture has filled it.
     if (this.lights().some((l) => l.shadow.map && !l.userData.drawn)) return;
+    const late = night === 1;
+    if (
+      this.modelLamps.update(late, this.camera.position, (x, z) =>
+        this.terrain(x, z),
+      )
+    ) {
+      this.gathered++;
+      this.stale();
+    }
+    // On small devices one map has to do.
+    const wide = late && this.quality.lamps > 200 && pose.altitude < 1600;
     this.lampLight.update(
       scene,
       pose.x,
       pose.z,
-      night > 0.2 && pose.altitude < 700,
-      `${this.changes},${this.plots},${night}`,
+      [night > 0.2 && pose.altitude < 700, wide],
+      `${this.changes},${this.plots},${night},${this.gathered}`,
     );
     // Loading comes first; a missing reflection is hardly noticed.
     if (this.city && this.governor.effort.mirror && !this.arrived.length)
@@ -2644,12 +2701,25 @@ export class World {
   }
   /** Squares of shop fronts put up so far. */
   private plots = 0;
+  /** How often the lamps of models were gathered. */
+  private gathered = 0;
 
   private water = new StillWater();
   private reflected = "";
   private turn = 0;
   /** Lakes and canals mirror the towers, redrawn every other moving frame. */
   private reflect(pose: Pose, key: string) {
+    if (this.weather === "rain" && pose.altitude < 45) {
+      // Every street is a mirror now, at the height of the ground under the eye.
+      const street = this.terrain(pose.x, pose.z);
+      const state = `rain,${key},${this.changes},${this.night},${this.town.changes}`;
+      if (street === null || state === this.reflected || ++this.turn % 2)
+        return;
+      if (!this.water.ready(this.renderer, this.scene)) return;
+      this.reflected = state;
+      this.water.draw(this.renderer, this.scene, this.camera, street, true);
+      return;
+    }
     const { d, x, z, own } = nearestInland(pose.x, pose.z);
     const level = mirrorLevel(this.camera) ?? own ?? this.terrain(x, z);
     if (
@@ -2888,6 +2958,7 @@ export class World {
     this.water.dispose();
     for (const mesh of this.leafy.values()) mesh.dispose();
     this.lampLight.dispose();
+    this.modelLamps.dispose();
     this.city?.dispose();
     this.pipeline?.dispose();
     this.foliage.dispose();
@@ -2895,6 +2966,8 @@ export class World {
     this.nearGround.dispose();
     this.flags.dispose();
     this.beacons.dispose();
+    this.living.dispose();
+    this.rain.dispose();
     this.signs.dispose();
     shared.uNoise.value?.dispose();
     shared.uWaves.value?.dispose();

@@ -27,6 +27,8 @@ export interface BodyShape {
 }
 /** What is known of a model without building it. */
 export interface Body {
+  /** Its number in the file. */
+  nth: number;
   /** Radius of a ball around it, and the height of its middle. */
   radius: number;
   middle: number;
@@ -79,6 +81,7 @@ export class Bodies {
       const [name, x, z, radius, middle, near, early, late, ...rows] = model;
       const key = keyOf(name, x, z);
       const body: Body = {
+        nth: this.bodies.length,
         ...{ radius: radius / 10, middle: middle / 10 },
         ...{ near, early, late, rows },
       };

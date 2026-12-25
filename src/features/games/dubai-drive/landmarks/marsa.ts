@@ -8,8 +8,13 @@ import { centralShops } from "./marsa-central-shops";
 import { diamond } from "./marsa-diamond";
 import { diamondShops } from "./marsa-diamond-shops";
 import { dreamGarden, dreamShops } from "./marsa-dream";
+import { dreamTower } from "./marsa-dream-tower";
 import { junctionGround } from "./marsa-ground";
+import { horizonFoot } from "./marsa-horizon";
+import { horizonDeck, horizonTower } from "./marsa-horizon-tower";
 import { marsaPart } from "./marsa-kit";
+import { millenniumTower } from "./marsa-millennium";
+import { millenniumFoot } from "./marsa-millennium-foot";
 import {
   betweenBlocks,
   louvreWall,
@@ -18,8 +23,11 @@ import {
   smokeShop,
   teaKiosk,
 } from "./marsa-outlet";
+import { carPark, trackSigns } from "./marsa-park";
 import { alongTheTram, junctionThings, sideRoadSigns } from "./marsa-street";
+import { walkGround, walkThings } from "./marsa-walk";
 import { wavesTower } from "./marsa-waves";
+import { yachtBay } from "./marsa-yacht";
 import type { Street } from "./street-kit";
 
 /** Things with a front of their own: place in the plan, and where they look. */
@@ -35,6 +43,8 @@ const MARSA = 0.84;
 
 /** Middle of the ground of the junction. */
 const GROUND: Point = [-430, 915];
+/** Middle of the pavement from Horizon Tower to the bakery. */
+const WALK: Point = [-270, 756];
 
 export const marsa = [
   marsaPart(
@@ -60,6 +70,35 @@ export const marsa = [
     alongTheTram,
     [170, 420],
   ),
+  marsaPart(
+    "Car park beside Marina Diamond 2",
+    [-453, 962],
+    carPark,
+    [80, 260],
+  ),
+  marsaPart("Signs beside the tram", [-478, 892], trackSigns, [70, 220]),
+  marsaPart("Dream Tower", [-381, 836], dreamTower, [140, 600]),
+  marsaPart("Horizon Tower", [-250.6, 680], horizonTower, [150, 700]),
+  marsaPart("Podium of Horizon Tower", [-285, 672], horizonDeck, [90, 420]),
+  marsaPart("Entrance of Horizon Tower", [-238, 696], horizonFoot, [90, 320]),
+  marsaPart("Yacht Bay Tower", [-280.5, 718.5], yachtBay, [140, 600]),
+  marsaPart(
+    "Pavement of Al Marsa Street at Horizon Tower",
+    WALK,
+    () => {},
+    [90, 400],
+    () => {
+      const mesh = walkGround();
+      mesh.position.set(-WALK[0], 0, -WALK[1]);
+      return [mesh];
+    },
+  ),
+  marsaPart(
+    "Things on the pavement at Horizon Tower",
+    WALK,
+    walkThings,
+    [70, 240],
+  ),
   marsaPart("Marina Sail", [-435, 690], marinaSail, [150, 600]),
   marsaPart(
     "Blue glass of Marina Byblos",
@@ -75,6 +114,8 @@ export const marsa = [
     sideRoadSigns,
     [70, 220],
   ),
+  marsaPart("Millennium Place", [-329.6, 775.8], millenniumTower, [150, 700]),
+  marsaPart("Foot of Millennium Place", [-300, 766], millenniumFoot, [90, 400]),
   marsaPart("Bakery at Millennium Place", [-316, 797], (m, near) => {
     bakery(m, near([-316.9, 799]), near([-304.8, 785.3]));
     bakerySide(m, near([-354.4, 766.4]), near([-316.9, 799]));

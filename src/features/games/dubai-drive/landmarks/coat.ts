@@ -153,7 +153,8 @@ export const facade = (
 });
 
 const varyings = /* glsl */ `
-varying vec4 vCoat; varying vec4 vTint; varying vec4 vGrid; varying vec2 vAt; varying vec3 vWorldP; varying vec3 vNormalW; varying float vUp;`;
+varying vec4 vCoat; varying vec4 vTint; varying vec4 vGrid; varying vec2 vAt; varying vec3 vWorldP; varying vec3 vNormalW; varying vec3 vLocal;
+#define vUp vLocal.y`;
 
 /** A wheel in the plane of x and y, turned by the graphics card alone. */
 interface Wheel {
@@ -215,7 +216,7 @@ if (kind == 16.) {
 }
 ${wheel ? "blown = ridden(blown); if (uCabins < .5) objectNormal.xy = wheel() * objectNormal.xy;" : ""}`,
       vertexMain: `transformed = blown;
-vCoat = aCoat; vTint = aTint; vGrid = aGrid; vAt = aAt; vUp = position.y;
+vCoat = aCoat; vTint = aTint; vGrid = aGrid; vAt = aAt; vLocal = mat3(modelMatrix) * position;
 vNormalW = mat3(modelMatrix) * objectNormal;
 vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;`,
       fragmentHead: `${varyings}${mirror}${flagPictures}${sprayShader}`,
@@ -276,13 +277,19 @@ if (kind == 0.) {
   // Shops and lobbies, 4.55 m high, are lit before the flats and offices above.
   bool open_ = abs(size.y - 4.55) < .06;
   // Panes of one room, some four metres wide, are lit together.
-  vec2 room_ = uDusk.r > 0. ? cell : vec2(floor(cell.x / max(floor(4.4 / size.x + .3), 1.)), cell.y);
-  float on = step(open_ ? .08 : uDusk.r > 0. ? .84 : .9, hash12(room_ * vec2(1.3, 1.7) + 21.));
+  vec2 room_ = cell;
+  if (LATE > 0.) {
+    // Every window that a model sets into its wall counts its panes from its own
+    // corner: that place, too, decides which room lies behind it.
+    vec3 own_ = floor((vLocal - T * vAt.x - vec3(0., vAt.y, 0.)) * vec3(1.1, .9, 1.1) + .5);
+    room_ = floor(cell / max(floor(vec2(4.4, 3.1) / size + vec2(.3, .2)), 1.)) + own_.xz + own_.y * vec2(57., 113.);
+  }
+  float on = step(open_ ? .08 : uDusk.r > 0. ? .84 : mix(.86, .9, step(2.9, size.y)), hash12(room_ * vec2(1.3, 1.7) + 21.));
   if (!open_) on = awake(on, fract(h1 * 17.3 + h2 * 5.1));
   vec3 lamp = mix(vec3(1., .66, .34), vec3(.9, .93, 1.), step(.6, h2));
   if (open_ || uDusk.r > 0.) gGlow += pane * (open_ ? lamp : early(lamp)) * mix(.06 * EARLY, on, near * .6 + .4) * uNight * (.3 + 1.3 * h1);
   else if (uNight > 0.) {
-    float office = step(size.x, 2.6), crisp = 1. - smoothstep(1.1, 3., px);
+    float office = step(size.x, 2.6) * step(2.9, size.y), crisp = 1. - smoothstep(1.1, 3., px);
     // Rows of lamps under the ceilings of offices; curtains, half drawn, at home.
     vec2 in2 = (q - lo) / w;
     float tubes = mix(.25, 1.5, smoothstep(.4, .72, in2.y)) * (.7 + .6 * stripe(q.x / 1.25, .45, fw.x / 1.25));

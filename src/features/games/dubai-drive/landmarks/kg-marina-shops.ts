@@ -4,6 +4,7 @@
 // see kg-marina-first.ts; words as on photographs of December 2026, telephone
 // numbers left out.
 import { lamp, louvres, metal, paint, turned, type Vec } from "./coat";
+import { HALL } from "./kg-carryfood";
 import { count } from "./kg-kit";
 import { ROOMS, roomPane } from "./shop-front";
 import { potted } from "./street-green";
@@ -58,7 +59,11 @@ const room = (
         [w / 2, y1 - y0],
         [-w / 2, y1 - y0],
       ],
-      { room: ROOMS[trade], wide: w, high: y1 - y0 },
+      {
+        room: trade === "lobby" ? HALL : ROOMS[trade],
+        wide: w,
+        high: y1 - y0,
+      },
     ),
   );
 };

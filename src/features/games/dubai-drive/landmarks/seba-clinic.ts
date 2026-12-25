@@ -12,17 +12,19 @@ import { letters, rows, shape } from "./street-signs";
 
 type To = (p: Point) => Point;
 
-const SAND = paint("#bfb291", 0.04);
-const SHADE = paint("#b4a784", 0.04);
+const SAND = paint("#b9af97", 0.04);
+const SHADE = paint("#aea48b", 0.04);
 const BLACK = tile("#1c1c1e", 0);
 
 export function clinic(m: Street, to: To) {
+  // Left end of the piers, their right end at the ramp, and the corner behind.
   const [a, b, c]: Point[] = [
-    [-966.4, 958.6],
-    [-964.2, 980.6],
-    [-950.4, 973.4],
+    [-969.6, 974.6],
+    [-964.2, 981.5],
+    [-950.4, 970.4],
   ];
-  const y = paving(-966, 970);
+  const y = paving(-968, 976);
+  const HIGH = 5.15;
   onWall(
     m,
     to(a),
@@ -31,22 +33,26 @@ export function clinic(m: Street, to: To) {
       const w = f.wide;
       // Piers from left to right: where each begins, how high, how far it stands out.
       const steps: [number, number, number][] = [
-        [0, 4.6, 0],
-        [w * 0.18, 5.1, 0.32],
-        [w * 0.36, 5.5, 0.05],
-        [w * 0.5, 5.9, 0.42],
-        [w * 0.66, 6.3, 0.12],
-        [w * 0.8, 6.7, 0.5],
-        [w * 0.93, 7.1, 0.2],
+        [0, HIGH, 0],
+        [0.95, HIGH + 0.45, 0.26],
+        [2.1, HIGH, 0.02],
+        [2.7, HIGH + 0.1, 0.88],
+        [3.95, HIGH - 0.1, 0.8],
+        [4.62, HIGH + 0.35, 0.96],
+        [6.2, HIGH + 0.05, 0.6],
+      ];
+      const windows: (Rect | null)[] = [
+        null,
+        [1.05, 1.92, 1.8, 2.72],
+        null,
+        [2.9, 1.82, 3.62, 2.52],
+        null,
+        [4.86, 1.9, 5.75, 2.66],
+        null,
       ];
       steps.forEach(([x0, high, out], i) => {
         const x1 = steps[i + 1]?.[0] ?? w;
-        const opening: Rect | null =
-          i === 2
-            ? [x0 + 0.35, 1.75, x0 + 1.15, 2.65]
-            : i === 4
-              ? [x0 + 0.4, 1.95, x0 + 1.7, 2.9]
-              : null;
+        const opening = windows[i];
         const skin = i % 2 ? SAND : SHADE;
         m.at(0, 0, out, 0, () => {
           f.wall([x0, -0.4, x1, high], skin, opening ? [opening] : []);
@@ -59,95 +65,84 @@ export function clinic(m: Street, to: To) {
             });
           // Its two flanks and its top.
           for (const x of [x0, x1])
-            m.box([x, -0.4, -0.31], [0.02, high + 0.4, 0.6], skin);
-          m.box([(x0 + x1) / 2, high - 0.02, -0.3], [x1 - x0, 0.02, 0.6], skin);
+            m.box([x, -0.4, -0.5], [0.02, high + 0.4, 1], skin);
+          m.box([(x0 + x1) / 2, high - 0.02, -0.5], [x1 - x0, 0.02, 1], skin);
           m.box([(x0 + x1) / 2, 0, 0.02], [x1 - x0, 0.13, 0.05], BLACK);
         });
       });
       // Hose box, plate of the inlet, house number, patches of new plaster.
-      const [hx, , hz] = steps[3];
-      m.box(
-        [hx + 0.75, 0.95, hz + 0.06],
-        [0.86, 0.66, 0.12],
-        paint("#8d1f26", 0.08),
-      );
+      m.box([3.25, 0.88, 0.94], [0.86, 0.54, 0.12], paint("#8d1f26", 0.08));
       near(m, () => {
         block(
           m,
-          [hx + 0.8, 1.03, hz + 0.13],
-          [0.62, 0.44, 0.02],
+          [3.34, 0.95, 1.01],
+          [0.58, 0.36, 0.02],
           tile("#141619", 0.05),
           {
             r: 0.01,
           },
         );
-        m.box(
-          [hx + 0.95, 1.72, hz + 0.02],
-          [0.5, 0.2, 0.02],
-          paint("#6f7067", 0.05),
-        );
-        letters(m, "BREECHING INLET", [hx + 0.95, 1.77, hz + 0.035], 0, {
+        block(m, [2.92, 1.24, 1.01], [0.16, 0.12, 0.01], paint("#d8d5cc", 0.1));
+        m.box([4.2, 1.42, 0.82], [0.5, 0.2, 0.02], paint("#6f7067", 0.05));
+        letters(m, "BREECHING INLET", [4.2, 1.47, 0.835], 0, {
           high: 0.045,
           color: "#1b1c1a",
         });
-        letters(m, "فوهة حريق", [hx + 0.95, 1.86, hz + 0.035], 0, {
+        letters(m, "فوهة حريق", [4.2, 1.56, 0.835], 0, {
           high: 0.05,
           color: "#1b1c1a",
         });
-        for (const [x, v, wide, high] of [
-          [hx + 1.3, 0.25, 0.1, 0.7],
-          [steps[4][0] + 0.2, 1.45, 0.3, 0.12],
-          [steps[2][0] + 1.6, 0.2, 0.16, 0.12],
-          [steps[5][0] + 0.4, 0.9, 0.24, 0.1],
-        ]) {
-          const out = steps.filter(([s]) => s <= x).pop()?.[2] ?? 0;
-          m.box(
-            [x, v, out + 0.01],
-            [wide, high, 0.012],
-            paint("#cfcbbd", 0.04),
-          );
-        }
+        // New plaster in pale streaks, as it was left.
+        for (const [x, v, wide, high, out] of [
+          [4.02, 0.15, 0.1, 0.75, 0.82],
+          [4.98, 1.5, 0.3, 0.32, 0.98],
+          [4.7, 1.15, 0.34, 0.1, 0.98],
+          [2.02, 0.12, 0.16, 0.12, 0.28],
+          [6.9, 0.3, 0.09, 1.7, 0.62],
+          [7.9, 0.4, 0.07, 1.4, 0.62],
+        ])
+          m.box([x, v, out], [wide, high, 0.012], paint("#cfcbbd", 0.04));
         rod(
           m,
-          [w * 0.5, 0.2, 0.55, w * 0.7, 0.1, 0.4, w, 0.12, 0.5],
-          0.022,
+          [2.72, 0.24, 0.94, 4.6, 0.14, 1.02, 6.2, 0.13, 1.02, w, 0.12, 0.66],
+          0.02,
           paint("#3f7a56"),
           4,
         );
+        m.box([w - 0.1, 3.9, 0.66], [0.12, 0.16, 0.12], paint("#8d8a7f"));
       });
-      m.box([w * 0.12, 2, 0.02], [0.3, 0.26, 0.03], paint("#20409a", 0.2));
+      m.box([0.42, 1.78, 0.02], [0.3, 0.2, 0.03], paint("#20409a", 0.2));
       near(m, () =>
-        letters(m, "24", [w * 0.12, 2.13, 0.045], 0, { high: 0.14, layer: 1 }),
+        letters(m, "24", [0.42, 1.88, 0.045], 0, { high: 0.12, layer: 1 }),
       );
-      // Tubes along the edge of the terrace on the roof.
+      // Tubes along the edge of the terrace on the roof, between the high piers.
       const tube = paint("#bfb497", 0.05);
-      for (let i = 1; i < steps.length; i++) {
-        const [x0, high] = steps[i - 1];
+      for (const [x0, x1] of [
+        [-5.6, 0.95],
+        [2.1, 2.7],
+        [3.95, 4.62],
+        [6.2, w],
+      ])
         for (const v of [0.3, 0.55, 0.8])
-          rod(
-            m,
-            [x0, high + v, -0.4, steps[i][0], high + v, -0.4],
-            0.035,
-            tube,
-            5,
-          );
-        post(m, [x0 + 0.1, high - 0.05, -0.4], 0.07, 0.9, tube);
-      }
+          rod(m, [x0, HIGH + v, -0.3, x1, HIGH + v, -0.3], 0.035, tube, 5);
+      for (const x of [-5.6, -2.8, 0, 2.2, 4, 6.3, w - 0.1])
+        post(m, [x, HIGH - 0.05, -0.3], 0.07, 0.9, tube);
     },
     y,
   );
-  onWall(m, to(b), to(c), (f) => f.wall([0, -1, f.wide, 7.1], SAND), y);
+  onWall(m, to(b), to(c), (f) => f.wall([0, -1, f.wide, HIGH + 0.05], SAND), y);
   // The body behind the steps, flat roof one storey up.
   m.solid(
     [
-      [a[0] + 0.6, a[1]],
-      [b[0] + 0.6, b[1] - 0.6],
+      [-968.4, 973.2],
+      [-963.4, 980.4],
       [c[0], c[1] - 0.6],
-      [c[0] - 2, a[1] - 4],
-      [a[0] + 1, a[1] - 5],
+      [-957, 960.4],
+      [-964, 958.6],
+      [-971.2, 968.4],
     ].map((p) => to(p as Point)),
     y - 0.4,
-    y + 4.5,
+    y + 4.6,
     SHADE,
     paint("#a59b82"),
   );
@@ -156,7 +151,9 @@ export function clinic(m: Street, to: To) {
 
 /** Pergola over the steps at the left end, with a bed behind iron bars. */
 function pergola(m: Street, [x0, z0]: Point, y: number, turn: number) {
-  m.at(x0, y, z0, turn, () => {
+  // Its posts stand on the line of the piers, the bed and the steps behind them.
+  const back = 1.7;
+  m.at(x0 - Math.sin(turn) * back, y, z0 - Math.cos(turn) * back, turn, () => {
     const beam = paint("#4a3a32", 0.03);
     for (let i = 0; i < 9; i++)
       block(m, [-5.2 + i * 0.62, 4 + i * 0.03, 1.1], [0.14, 0.26, 3.2], beam);

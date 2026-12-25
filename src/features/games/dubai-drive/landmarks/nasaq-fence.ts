@@ -62,7 +62,7 @@ function curl(
   z = 0,
 ) {
   const t = 0.013;
-  const n = 7;
+  const n = 5;
   const p = (k: number, out: number): Vec => {
     const a = (k / n) * Math.PI * 1.7;
     const q = r * (1 - 0.42 * (k / n)) + out;
@@ -75,37 +75,59 @@ function curl(
   }
 }
 
-/** One field of iron from x = 0 to `w`, seen from the street. */
+/**
+ * One field of iron from x = 0 to `w`, seen from the street: rails, and flat bars
+ * between them. Spears, leaves and scrolls are in `ornaments`.
+ */
 function iron(m: Street, w: number, y: number) {
   const n = Math.max(Math.round(w / 0.205), 2);
-  const step = w / n;
   const rails = new Faces();
-  for (const h of [0.02, 0.27, 0.86, 1.06])
-    rails
+  const both = (f: Faces, [a, b]: Point, y0: number, y1: number, z: number) =>
+    f
       .band(
         [
-          [0, 0.012],
-          [w, 0.012],
+          [a, z],
+          [b, z],
         ],
-        y + h,
-        y + h + 0.032,
+        y0,
+        y1,
       )
       .band(
         [
-          [w, -0.012],
-          [0, -0.012],
+          [b, -z],
+          [a, -z],
         ],
-        y + h,
-        y + h + 0.032,
+        y0,
+        y1,
       );
+  for (const h of [0.02, 0.27, 0.86, 1.06])
+    both(rails, [0, w], y + h, y + h + 0.032, 0.012);
   rails.into(m, IRON);
+  near(m, () => {
+    const bars = new Faces();
+    for (const i of count(0, n)) {
+      const x = Math.min(Math.max((i * w) / n, 0.012), w - 0.012);
+      both(
+        bars,
+        [x - 0.012, x + 0.012],
+        y,
+        y + RISE + (i % 2 ? -0.03 : 0.16),
+        0.009,
+      );
+    }
+    bars.into(m, IRON);
+  });
+}
+
+/** What one sees of a field from a few steps: spears with leaves, scrolls. */
+export function ornaments(m: Street, w: number, y = LOW) {
+  const n = Math.max(Math.round(w / 0.205), 2);
   near(m, () => {
     const flat: Vec[] = [];
     for (const i of count(0, n)) {
-      const x = Math.min(Math.max(i * step, 0.012), w - 0.012);
+      const x = Math.min(Math.max((i * w) / n, 0.012), w - 0.012);
       const spear = i % 2 === 0;
       const top = spear ? RISE + 0.05 : RISE - 0.05;
-      m.box([x, y, 0], [0.022, top, 0.022], IRON);
       if (spear) {
         // Point with a collar, and a leaf that opens under the upper rail.
         lathe(
@@ -121,12 +143,13 @@ function iron(m: Street, w: number, y: number) {
             y + 0.72 + v,
             0.016,
           ];
-          const leaf = [
-            [q(0.01, 0), q(0.045, 0.05), q(0.03, 0.09), q(0.008, 0.05)],
-            [q(0.045, 0.05), q(0.1, 0.13), q(0.085, 0.15), q(0.03, 0.09)],
+          const [a, b, c, d] = [
+            q(0.01, 0),
+            q(0.1, 0.12),
+            q(0.085, 0.15),
+            q(0.008, 0.05),
           ];
-          for (const [a, b, c, d] of leaf)
-            flat.push(...(s > 0 ? [a, b, c, d] : [b, a, d, c]));
+          flat.push(...(s > 0 ? [a, b, c, d] : [b, a, d, c]));
         }
       } else {
         lathe(
@@ -134,7 +157,7 @@ function iron(m: Street, w: number, y: number) {
           [x, y + top, 0],
           [0.014, 0, 0.03, 0.03, 0.028, 0.055, 0, 0.075],
           IRON,
-          5,
+          4,
         );
         for (const s of [1, -1] as const) {
           curl(flat, x + s * 0.014, y + 1.1, 0.05, s, 1);
@@ -154,21 +177,21 @@ function lantern(m: Street, [x, y, z]: Vec, k = 1) {
     [x, y, z],
     [0.09 * k, 0, 0.03 * k, 0.04 * k, 0.025 * k, 0.12 * k],
     IRON,
-    8,
+    6,
   );
   lathe(
     m,
     [x, y, z],
     [0.05 * k, 0.12 * k, 0.12 * k, 0.24 * k, 0.12 * k, 0.32 * k],
     WARM,
-    8,
+    6,
   );
   lathe(
     m,
     [x, y, z],
     [0.14 * k, 0.32 * k, 0.05 * k, 0.4 * k, 0.012 * k, 0.43 * k, 0, 0.52 * k],
     IRON,
-    8,
+    6,
   );
 }
 
@@ -178,27 +201,31 @@ function pier(m: Street, p: Point, y: number, turn: number, gate: boolean) {
   const high = gate ? PIER + 0.18 : PIER;
   m.at(p[0], y, p[1], turn, () => {
     m.box([0, -0.5, 0], [w, high + 0.5, w], STONE);
-    m.box([0, -0.5, 0], [w + 0.1, 0.5 + 0.34, w + 0.1], STONE);
-    moulding(m, w, w, high, [0, 0], 0);
+    m.box([0, high, 0], [w + 0.08, 0.28, w + 0.08], TRIM);
+    m.box([0, high + 0.4, 0], [0.17, 0.2, 0.17], WARM);
+    near(m, () => {
+      m.box([0, -0.5, 0], [w + 0.1, 0.5 + 0.34, w + 0.1], STONE);
+      moulding(m, w, w, high, [0, 0], 0);
+    });
     shade(m, [0, 0, 0], w + 0.1, w + 0.1, 0, { dark: 0.45 });
     const top = high + 0.29;
-    if (!gate) {
-      lathe(
-        m,
-        [0, top, 0],
-        [0.3, 0, 0.26, 0.05, 0.12, 0.12, 0.08, 0.14],
-        TRIM,
-        12,
-      );
-      lantern(m, [0, top + 0.12, 0], 1.05);
-    } else {
+    if (!gate)
+      near(m, () => {
+        lathe(
+          m,
+          [0, top, 0],
+          [0.3, 0, 0.26, 0.05, 0.12, 0.12, 0.08, 0.14],
+          TRIM,
+          8,
+        );
+        lantern(m, [0, top + 0.12, 0], 1.05);
+      });
+    else {
       lantern(m, [0, top, 0], 1.15);
       const band: Point[] = [
-        [0.3, 0],
-        [0.33, 0.12],
+        [0.31, 0],
         [0.36, 0.3],
-        [0.33, 0.48],
-        [0.2, 0.7],
+        [0.3, 0.54],
         [0.09, 0.86],
         [0.02, 1],
       ];
@@ -211,10 +238,10 @@ function pier(m: Street, p: Point, y: number, turn: number, gate: boolean) {
           ),
           0.014,
           IRON,
-          4,
+          3,
         );
       }
-      for (const h of [0.02, 0.16])
+      for (const h of [0.02])
         rod(
           m,
           count(0, 12).map((i): Vec => {
@@ -263,6 +290,23 @@ export interface Run {
   gates?: [boolean, boolean];
 }
 
+/** The fields between the piers of a run: middle, turn and width of the iron. */
+export function fieldsOf({ path, step = 3.05 }: Run) {
+  const list: { mid: Point; turn: number; w: number }[] = [];
+  for (let i = 1; i < path.length; i++) {
+    const [a, b] = [path[i - 1], path[i]];
+    const l = long(a, b);
+    const n = Math.max(Math.round(l / step), 1);
+    for (const k of count(0, n - 1))
+      list.push({
+        mid: off(a, b, (l * (k + 0.5)) / n),
+        turn: along(a, b),
+        w: l / n - 0.7,
+      });
+  }
+  return list;
+}
+
 /** Low wall, piers and iron along a path, seen from its right side. */
 export function fenceRun(
   m: Street,
@@ -286,12 +330,10 @@ export function fenceRun(
       const [cx, cz] = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
       m.at(cx, foot, cz, turn, () => {
         m.box([0, -0.5, 0], [w, LOW + 0.3, 0.42], STONE);
-        for (const [g, y0, y1] of [
-          [0.06, LOW - 0.2, LOW - 0.13],
-          [0.16, LOW - 0.13, LOW - 0.03],
-          [0.04, LOW - 0.03, LOW],
-        ])
-          m.box([0, y0, 0], [w, y1 - y0, 0.42 + g], TRIM);
+        m.box([0, LOW - 0.13, 0], [w, 0.13, 0.52], TRIM);
+        near(m, () => {
+          m.box([0, LOW - 0.2, 0], [w, 0.07, 0.48], TRIM);
+        });
         shade(m, [0, 0, 0.1], w, 0.5, 0, { dark: 0.4, rim: 0.2 });
         m.at(-w / 2, 0, 0.02, 0, () => iron(m, w, LOW));
       });

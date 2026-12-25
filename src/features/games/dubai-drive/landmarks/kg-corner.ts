@@ -4,14 +4,18 @@ import { kgBack } from "./kg-back";
 import { kgDeck } from "./kg-deck";
 import { FIRST, FIRST_TURN, firstCollection } from "./kg-first";
 import { kgFlyover } from "./kg-flyover";
-import { CORNER, kgGround, northWalk } from "./kg-ground";
+import { CORNER, kgGround } from "./kg-ground";
+import { HOUSES, stationHouses } from "./kg-houses";
 import { part, TOWER, TOWER_TURN } from "./kg-kit";
 import { kgLobby } from "./kg-lobby";
 import { HOUSE, HOUSE_TURN, marinaFirst } from "./kg-marina-first";
 import { PANORAMIC, PANORAMIC_TURN, panoramic } from "./kg-panoramic";
+import { northWalk, plazaPaving } from "./kg-paving";
+import { kgPit, pitGround, pitTrees } from "./kg-pit";
 import { kgRoad } from "./kg-road";
 import { kgRove, ROVE, ROVE_TURN } from "./kg-rove";
 import { kgShop } from "./kg-shop";
+import { kgSkin } from "./kg-skin";
 import { kgStation, PORT, portCranes, STATION } from "./kg-station";
 import { kgStreet } from "./kg-street";
 import { kgTanks, TANKS } from "./kg-tanks";
@@ -38,7 +42,15 @@ function plaza() {
   const ground = kgGround(m);
   kgStreet(m);
   kgWalkway(m);
-  return new THREE.Group().add(ground, northWalk(), m.build());
+  kgPit(m);
+  return new THREE.Group().add(
+    ground,
+    northWalk(),
+    plazaPaving(),
+    pitGround(),
+    pitTrees(),
+    m.build(),
+  );
 }
 
 /** The raised road with wall, stairs and footway, and the flyover behind it. */
@@ -46,7 +58,7 @@ function bridges() {
   const m = new Street(130, 500);
   kgWall(m);
   const surfaces = [...kgRoad(m), ...kgFlyover(m)];
-  return new THREE.Group().add(paveAll(surfaces), m.build());
+  return new THREE.Group().add(paveAll(surfaces), m.build(kgSkin()));
 }
 
 export const kgCorner = [
@@ -59,5 +71,6 @@ export const kgCorner = [
   part("Panoramic", PANORAMIC, panoramic, PANORAMIC_TURN),
   part("Tanks behind KG Tower", TANKS, kgTanks),
   part("Jebel Ali power station", STATION, kgStation),
+  part("White houses of the power station", HOUSES, stationHouses),
   part("Cranes of the port of Jebel Ali", PORT, portCranes),
 ];

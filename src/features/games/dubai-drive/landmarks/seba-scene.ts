@@ -1,7 +1,7 @@
 // What stands beside Al Seba Street, place by place: lamps, signs, bins, garden wall,
 // plinth, fence of the hotel, flags and clipped trees. Places along the street as in
 // seba-lines.ts, after photographs from the street, December 2026.
-import { lamp, paint, tile } from "./coat";
+import { lamp, metal, paint, tile } from "./coat";
 import type { Point } from "./kit";
 import { CORNER } from "./seba-ground";
 import {
@@ -36,6 +36,7 @@ import { block, lathe, near, post, rod } from "./street-shapes";
 import { letters, shape } from "./street-signs";
 
 type To = (p: Point) => Point;
+const STEEL_HOOD = metal("#a5a29d", 0.05);
 /** Turn of a thing beside the street that looks along it to the east or west. */
 const eastward = (s: number) => -way(s) + Math.PI / 2 + Math.PI;
 const westward = (s: number) => -way(s) + Math.PI / 2;
@@ -223,10 +224,38 @@ export function easternThings(m: Street, to: To) {
     // Left to right as seen from the street: from west to east.
     lilyFence(m, list.reverse(), h);
   };
-  row(69.6, 82.8);
+  row(69.6, 82.3);
+  row(82.7, 89.2);
   row(94.4, 107.2);
-  for (const s of [69.4, 75.6, 82.9, 94.2, 107.4])
+  for (const s of [69.4, 75.6, 82.5, 89.4, 94.2, 107.4])
     fencePier(m, put(to, s, 7.7), -way(s));
+  // Box of the dry riser and the steel hood of its inlets behind the bars.
+  {
+    const p = put(to, 84.7, 8.5);
+    m.at(p[0], p[1], p[2], southward(85), () => {
+      const grey = paint("#8f8a86", 0.04);
+      m.box([0, -0.1, 0], [1.3, 1.22, 0.6], grey);
+      near(m, () => {
+        m.box([0, 0.62, 0.28], [0.62, 0.34, 0.02], paint("#a49f99", 0.05));
+        letters(m, "Breeching Inlet", [0, 0.82, 0.292], 0, {
+          high: 0.05,
+          color: "#3a3a3a",
+        });
+        letters(m, "Dry Riser", [0, 0.72, 0.292], 0, {
+          high: 0.05,
+          color: "#3a3a3a",
+        });
+      });
+      m.box([1.75, -0.1, -0.1], [1.6, 0.5, 0.7], grey);
+      lathe(
+        m,
+        [1.75, 0.42, -0.1],
+        [0.8, 0, 0.78, 0.12, 0.55, 0.3, 0, 0.38],
+        STEEL_HOOD,
+        14,
+      );
+    });
+  }
   {
     const p = put(to, 94, 7.7);
     m.at(p[0], p[1], p[2], eastward(94), () => {
@@ -238,6 +267,14 @@ export function easternThings(m: Street, to: To) {
       });
       letters(m, "دخول", [0, 1.05, 0.22], 0, { high: 0.09, layer: 2 });
       letters(m, "ENTRY", [0, 0.92, 0.22], 0, { high: 0.075, layer: 2 });
+    });
+  }
+  // House number on the last pier before the drive.
+  {
+    const p = put(to, 89.4, 7.7);
+    m.at(p[0], p[1], p[2], southward(89), () => {
+      m.box([0, 0.72, 0.22], [0.34, 0.24, 0.02], paint("#1f4a94", 0.12));
+      letters(m, "16", [0, 0.84, 0.232], 0, { high: 0.13, font: "bold" });
     });
   }
   for (const [s, hex] of [
@@ -284,14 +321,14 @@ export function middleThings(m: Street, to: To) {
   drumBin(m, put(to, 171, -8.6), -way(171));
   // Crossing: flashers on both sides, stubs at the kerb.
   crossingPost(m, put(to, 220.6, -4.6), eastward(220));
-  crossingPost(m, put(to, 223.4, 4.6), eastward(223));
-  for (const s of [222.6, 224.1, 230, 231.5])
+  crossingPost(m, put(to, 226, 4.15), eastward(226));
+  for (const s of [222.6, 224.1, 230.4, 231.9])
     for (const n of [-4.15, 4.1]) stub(m, put(to, s, n));
   {
     // One way, white arrow on red.
-    const p = put(to, 239.3, 6.6);
-    m.at(...p, eastward(239), () => {
-      rod(m, [0, 0, 0, 0, 2.3, 0], 0.03, paint("#8a8d8e"), 6);
+    const [x, z] = to([-989.2, 966.2]);
+    m.at(x, paving(-989, 966) + 0.64, z, eastward(236), () => {
+      rod(m, [0, -0.64, 0, 0, 2.3, 0], 0.03, paint("#8a8d8e"), 6);
       block(m, [0, 1.62, 0.04], [0.56, 0.72, 0.02], paint("#e9e6e0", 0.06), {
         r: 0.01,
       });
@@ -306,6 +343,35 @@ export function middleThings(m: Street, to: To) {
         layer: 1,
       });
       shade(m, [0, 0, 0], 0.1, 0.1, 0, { round: true });
+    });
+  }
+  // Board of a restaurant at the first garden wall, words upright on white.
+  {
+    const p = put(to, 277.5, 7.9);
+    m.at(...p, eastward(279), () => {
+      for (const x of [-0.55, 0.55])
+        m.box([x, 0, 0], [0.07, 1.8, 0.07], paint("#2a2b2c"));
+      m.box([0, 1.72, 0], [1.36, 2.72, 0.14], paint("#1c1d1e", 0.03));
+      m.box([0, 1.82, 0.072], [1.18, 2.52, 0.02], paint("#d9d7d0", 0.14));
+      near(m, () => {
+        // Lines of a script that nobody reads as words, like a comb of strokes.
+        for (let i = 0; i < 14; i++)
+          m.box(
+            [-0.42 + (i % 7) * 0.14, 3.02 + (i > 6 ? 0.42 : 0), 0.085],
+            [0.05, 0.24 + ((i * 5) % 4) * 0.045, 0.01],
+            paint("#77794a", 0.04),
+          );
+        letters(m, "SUKARIA", [0, 2.72, 0.084], 0, {
+          high: 0.13,
+          font: "roman",
+          color: "#4a4a46",
+        });
+        letters(m, ">>>>", [0, 2.22, 0.084], 0, {
+          high: 0.17,
+          font: "bold",
+          color: "#33342f",
+        });
+      });
     });
   }
   // Ticket machine of the city, green with a sloping face.
@@ -335,8 +401,15 @@ export function westernThings(m: Street, to: To) {
     deep: 0.2,
     cap: 0,
   });
-  for (const s of [328.6, 341.8, 352.4, 361.2]) {
-    const p = put(to, s, -11.6);
+  for (const [x, z, wide] of [
+    [-1072.6, 947.4, 1.6],
+    [-1091.6, 951.5, 2.1],
+    [-1103.9, 950.2, 2.1],
+    [-1109.2, 942.4, 2.1],
+    [-1112.3, 940.9, 2.1],
+  ]) {
+    const [u, w] = to([x, z]);
+    const p: [number, number, number] = [u, paving(x, z) - 0.1, w];
     lathe(
       m,
       p,
@@ -345,17 +418,17 @@ export function westernThings(m: Street, to: To) {
       12,
     );
     plant(m, [p[0], p[1] + 0.84, p[2]], "lollipop", {
-      wide: 1.7,
-      high: 2.6,
+      wide,
+      high: 2.8,
       green: "lime",
     });
   }
   for (const [s, colors, mark] of [
-    [350, ["#22439b"], "✶"],
-    [354.4, ["#1c6a3a"], undefined],
-    [358.8, ["#b3202c", "#1e7a45"], undefined],
-    [366, ["#3a2a28"], undefined],
-    [370, ["#e8e6e0"], undefined],
+    [349.4, ["#22439b"], "✶"],
+    [351.8, ["#22352d"], undefined],
+    [354.4, ["#b3202c", "#5a1f24"], undefined],
+    [362.4, ["#2d2a2b"], undefined],
+    [365, ["#e8e6e0"], undefined],
   ] as [number, string[], string | undefined][])
     drapedFlag(m, put(to, s, -11), 0.5, { colors, high: 7.4, mark });
   // Bins at the corner of Pearl Marina, notice of the city over the green one.

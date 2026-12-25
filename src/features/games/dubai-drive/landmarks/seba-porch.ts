@@ -1,17 +1,15 @@
-// Fronts on the street between the mosque and the garden of The Belvedere: the porch
-// of Marina Star under a canopy clad in small pale stones, and the lilac front of
-// Signature with its name in blue. After photographs from the street, December 2026.
-import { lamp, paint } from "./coat";
+// Porch of Marina Star under a canopy clad in small pale stones, its terrace and shops.
+// After photographs from the street, December 2026.
+import { lamp, paint, type Vec } from "./coat";
 import type { Point } from "./kit";
 import { STAR_BACK, trace } from "./seba-lines";
 import { paving } from "./seba-plan";
-import { louvreDoors } from "./seba-things";
-import { hung, onWall } from "./seba-walls";
+import { type Front, hung, onWall } from "./seba-walls";
 import { shopFront } from "./shop-front";
-import { potted } from "./street-green";
+import { palm, potted } from "./street-green";
 import { chair, near, parasol, type Street, table } from "./street-kit";
-import { block, faces, rod } from "./street-shapes";
-import { letters, notice, rows, shape } from "./street-signs";
+import { dice, faces, rod } from "./street-shapes";
+import { letters, shape } from "./street-signs";
 
 type To = (p: Point) => Point;
 
@@ -36,6 +34,15 @@ export function porch(m: Street, to: To) {
     stone,
     paint("#9a958b"),
   );
+  // Small stones of every size with raised joints, as on the real edge.
+  for (let i = 1; i < line.length; i++)
+    onWall(
+      m,
+      ring[ring.length - i],
+      ring[ring.length - i - 1],
+      (f) => mosaic(f, 0.74, i),
+      y + 4.6,
+    );
   // Seen from below: a skin of the same stones, darker, with lamps in it.
   const flat = (h: number) =>
     ring.map(([x, z]): [number, number, number] => [x, h, z]);
@@ -148,8 +155,10 @@ export function porch(m: Street, to: To) {
             color: "#a9aaa4",
             grows: { petals: ["magenta"] },
           }
-        : { plant: "areca", wide: 0.62, high: 0.62, color: "#b9bab4" },
+        : { plant: "bush", wide: 0.7, high: 0.6, color: "#d8d6cf" },
     );
+    // Young fan palms stand in every other tub.
+    if (i % 3 === 0) palm(m, [u, y + 0.5, w], "washingtonia", { high: 0.35 });
   }
   const [px, pz] = to([-841, 1049]);
   parasol(m, [px, y, pz], 0, { wide: 2.6, color: "#d9d2c2" });
@@ -163,106 +172,50 @@ export function porch(m: Street, to: To) {
   rod(m, edge, 0.06, paint("#b1aea6"), 4);
 }
 
-/** The lilac front of Signature, its band of words, doors and boards. */
-export function signatureFront(m: Street, to: To) {
-  const [a, b]: Point[] = [
-    [-881.6, 1040.1],
-    [-860.1, 1044.7],
-  ];
-  const y = paving(-871, 1046) - 0.1;
-  const lilac = paint("#8f8588", 0.04);
-  const ring = [a, b, [-862.4, 1033.6], [-883.4, 1030]].map((p) =>
-    to(p as Point),
-  );
-  m.solid(ring, y - 0.4, y + 7.5, lilac, paint("#8d8a88"));
-  onWall(
-    m,
-    to(a),
-    to(b),
-    (f) => {
-      const w = f.wide;
-      // White band under the roof edge, letters of blue acrylic with a pale rim.
-      m.box([w / 2, 5.72, 0.14], [w + 0.1, 1.86, 0.28], paint("#d9d6d3", 0.12));
-      const blue = {
-        color: "#2f4f8f",
-        side: "#9fb0d0",
-        light: "back",
-        glow: "#dfe8ff",
-      } as const;
-      letters(m, "Signature", [w * 0.55, 6.3, 0.3], 0, {
-        high: 0.86,
-        font: "serif",
-        deep: 0.08,
-        ...blue,
-      });
-      letters(m, "HOTEL APARTMENTS & SPA", [w * 0.81, 6.02, 0.3], 0, {
-        high: 0.34,
-        font: "bold",
-        deep: 0.06,
-        ...blue,
-      });
-      letters(m, "سيجنتشر للشقق الفندقية والسبا", [w * 0.66, 7.15, 0.3], 0, {
-        high: 0.42,
-        deep: 0.06,
-        ...blue,
-      });
-      m.box([w / 2, 0, 0.02], [w, 0.34, 0.06], paint("#1d1d20", 0.03));
-      louvreDoors(m, [w - 3.4, 0.35, 0.02], 0, [2.7, 2.9], 3);
-      louvreDoors(m, [w * 0.42, 0.35, 0.02], 0, [2, 2.9], 2);
-      near(m, () => {
-        notice(m, "danger", [w - 4.3, 2.75, 0.12], 0);
-        notice(m, "assembly", [w * 0.24, 2.2, 0.03], 0);
-        rod(
-          m,
-          [w * 0.6, 3.6, 0.1, w * 0.72, 3.6, 0.1],
-          0.03,
-          lamp("#eef0e8", 0.7),
-        );
-        block(m, [w * 0.585, 3.5, 0.02], [0.16, 0.22, 0.12], paint("#c9b23a"));
-      });
-      // The board of the paid car park on two trestles behind the fence.
-      m.at(w * 0.42, 0, 4.2, 0.5, () => {
-        for (const x of [-0.55, 0.55])
-          m.box([x, 0, 0], [0.07, 1.3, 0.5], paint("#b9b7b0"));
-        block(m, [0, 1.25, 0], [1.75, 2.6, 0.3], paint("#dad9d4", 0.06));
-        for (const s of [0, Math.PI])
-          m.at(0, 0, 0, s, () => {
-            block(
-              m,
-              [0, 1.31, 0.15],
-              [1.62, 2.48, 0.012],
-              paint("#26243a", 0.2),
-            );
-            shape(m, "tile", [0, 3.36, 0.17], 0, {
-              size: 0.62,
-              color: "#ece9f0",
-            });
-            letters(m, "P", [0, 3.36, 0.175], 0, {
-              high: 0.42,
-              font: "bold",
-              color: "#26243a",
-              layer: 1,
-            });
-            rows(
-              m,
-              [0, 2.2, 0.165],
-              0,
-              [1.56, 1.6],
-              [
-                { words: "تأجير مواقف السيارات", high: 0.16 },
-                { words: "PAID PARKING", high: 0.2, font: "bold" },
-                { words: "ONE HOUR 10 dhs", high: 0.12, color: "#e6cf3c" },
-                {
-                  words: "MONTHLY PARKING AVAILABLE",
-                  high: 0.11,
-                  color: "#e6cf3c",
-                },
-                { shapes: ["arrow"], high: 0.24 },
-              ],
-            );
-          });
-      });
-    },
-    y,
-  );
+/** Strip of rectangles that share no line, pale joints between grey stones. */
+function mosaic(f: Front, high: number, seed: number) {
+  const { m } = f;
+  near(m, () => {
+    const joint: Vec[] = [];
+    const bar = (x0: number, y0: number, x1: number, y1: number) =>
+      joint.push(
+        [x0, y0, 0.012],
+        [x1, y0, 0.012],
+        [x1, y1, 0.012],
+        [x0, y1, 0.012],
+      );
+    const t = 0.022;
+    let k = 0;
+    const split = (
+      x0: number,
+      y0: number,
+      x1: number,
+      y1: number,
+      n: number,
+    ) => {
+      const [w, h] = [x1 - x0, y1 - y0];
+      const q = 0.32 + dice(seed, k++) * 0.36;
+      if (n === 0 || (w < 0.26 && h < 0.26)) return;
+      if (w > h * (0.7 + dice(seed + 9, k))) {
+        const x = x0 + w * q;
+        bar(x, y0, x + t, y1);
+        split(x0, y0, x, y1, n - 1);
+        split(x + t, y0, x1, y1, n - 1);
+      } else {
+        const v = y0 + h * q;
+        bar(x0, v, x1, v + t);
+        split(x0, y0, x1, v, n - 1);
+        split(x0, v + t, x1, y1, n - 1);
+      }
+    };
+    const cells = Math.max(1, Math.round(f.wide / 1.5));
+    for (let i = 0; i < cells; i++) {
+      const w = f.wide / cells;
+      bar(i * w, 0, i * w + t, high);
+      split(i * w + t, 0, (i + 1) * w, high, 4);
+    }
+    bar(0, 0, f.wide, t);
+    bar(0, high - t, f.wide, high);
+    faces(m, joint, paint("#d6d0c4", 0.06));
+  });
 }

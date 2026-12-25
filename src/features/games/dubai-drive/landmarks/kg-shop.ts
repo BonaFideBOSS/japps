@@ -370,7 +370,7 @@ function hang(m: Street, line: Point[], [y0, y1]: Point) {
 
 /** Depth of the shop's wall behind the columns, and its left end. */
 const DEEP = 3.72;
-const END = 16.2;
+const END = 13.05;
 
 /** Shop wall behind the columns: red sheet, grey one with the tick, doors. */
 function shopWall(m: Street) {
@@ -391,19 +391,22 @@ function shopWall(m: Street) {
     return [x, y, z];
   };
   const stone = paint("#4b4a48", 0.16);
-  field([END, 14.6], [FLOOR, 4.2], BLACK);
-  field([14.6, 11.5], [FLOOR, 4.2], stone);
+  field([END, 11.5], [FLOOR, 4.2], stone);
   field([11.5, 7.95], [FLOOR, 4.2], SLATE);
   field([7.95, -0.3], [FLOOR, 4.2], paint("#57534c", 0.2));
   // The red sheet is as wide as high, half of it behind a column.
-  m.box(
-    put(12.97, 0.74, 0.02),
-    [2.76, 2.76, 0.03],
-    paint(WHITE, 0.25),
-    FRONT_TURN,
-  );
-  m.box(put(12.97, 0.8, 0.03), [2.64, 2.64, 0.04], paint(RED, 0.3), FRONT_TURN);
-  viva(m, put(12.97, 2.12, 0.03), FRONT_TURN, 2, 0.04);
+  // It hangs on a wall a metre further back.
+  const [left, right] = [front(16.3, DEEP + 1), front(END - 0.3, DEEP + 1)];
+  const recess = new Skin();
+  recess.hole(left, right, [0, 3.55], [FLOOR, 4.2], 0, [9, 9], 0);
+  recess.into(m, BLACK);
+  const deep = (y: number, out: number): Vec => {
+    const [x, z] = front(14.45, DEEP + 1 - out);
+    return [x, y, z];
+  };
+  m.box(deep(0.74, 0.02), [2.76, 2.76, 0.03], paint(WHITE, 0.25), FRONT_TURN);
+  m.box(deep(0.8, 0.03), [2.64, 2.64, 0.04], paint(RED, 0.3), FRONT_TURN);
+  viva(m, deep(2.12, 0.05), FRONT_TURN, 2, 0.04);
   // Words and tick on the grey sheet.
   const look = { weight: 800, light: "front" as const };
   letters(m, "ALWAYS THE", put(9.95, 3.36), FRONT_TURN, {
@@ -589,12 +592,12 @@ function entrance(m: Street) {
   // Ceiling of the walk, and lamps in it.
   const roof = new Faces();
   roof.slab(
-    [front(25, 0.75), front(-0.2, 0.75), front(-0.2, 9), front(25, 9)],
+    [front(13.9, 0.75), front(-0.2, 0.75), front(-0.2, 9), front(13.9, 9)],
     4.2,
     4.21,
   );
   roof.into(m, paint("#55534f", 0.25));
-  for (const s of [3, 8, 13, 18, 22]) {
+  for (const s of [3, 8, 13]) {
     const [u, w] = front(s, 2);
     pool(m, [u, FLOOR, w], 9, "#fff0d6", 0.7);
   }

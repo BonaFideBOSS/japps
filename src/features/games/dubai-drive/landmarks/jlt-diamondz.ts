@@ -3,7 +3,7 @@
 // open floors round it and four cranes at rest. Places and heights were measured
 // in photographs; the far side of the site is a guess.
 import { every, grow, lamp, Model, metal, paint, rect, type Vec } from "./coat";
-import { crane, lattice, strip } from "./jlt-corner-crane";
+import { lattice, strip } from "./jlt-corner-crane";
 import { chance } from "./jlt-corner-kit";
 import { boxy, DEEP, Faces, finish, name } from "./jlt-kit";
 import { pane, slat } from "./jlt-towers-kit";
@@ -417,42 +417,6 @@ export function diamondz() {
     });
   }
   const at = (x: number, z: number, y = 20): Vec => [x - CX, y, z - CZ];
-  const yellow = paint("#c8921f", 0.05);
-  crane(m, {
-    at: at(-359.4, 1220),
-    high: 21.5,
-    heading: 118,
-    jib: 58,
-    raise: 74,
-    mast: yellow,
-    rope: 42,
-  });
-  crane(m, {
-    at: at(-363, 1274),
-    high: 23.6,
-    heading: 62,
-    jib: 52,
-    raise: 64,
-    mast: yellow,
-    arm: yellow,
-  });
-  crane(m, {
-    at: at(-352, 1287),
-    high: 24.6,
-    heading: 162,
-    jib: 52,
-    raise: 62,
-    mast: yellow,
-    rope: 18,
-  });
-  crane(m, {
-    at: at(-370, 1252.4, 30),
-    high: 9,
-    heading: 75,
-    jib: 40,
-    raise: 45,
-    head: paint("#aaa79f"),
-  });
   boom(
     m,
     [

@@ -773,6 +773,7 @@ function found(wishes = {}) {
     ground: () => 4,
     onChange: () => changes++,
     onLost: () => assert.fail("nothing is lost"),
+    lamps: { add() {}, moved() {} },
     ...wishes,
   });
   town.start();

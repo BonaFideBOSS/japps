@@ -6,14 +6,12 @@ import { harbours } from "./marina-east-harbour";
 import { bend, middle } from "./marina-east-mid";
 import { round } from "./marina-east-round";
 import { seba } from "./marina-east-seba";
-import { tip } from "./marina-east-tip";
 import { diamonds2, views2 } from "./marina-east-view";
 import { yacht } from "./marina-east-yacht";
 import { type Spot, spot } from "./marina-west-kit";
 
 export const marinaEast: Spot[] = [
-  spot("Towers by the southern bridge of the Marina", [-1160, 930], tip, 600),
-  spot("Towers on Al Seba Street", [-900, 1040], seba, 600),
+  spot("Substation by Al Seba Street", [-900, 1040], seba, 600),
   spot("Towers by the ramps to Sheikh Zayed Road", [-660, 1050], gate, 600),
   spot("Towers at the roundabout of Al Seba Street", [-600, 890], round, 600),
   spot(

@@ -1,5 +1,6 @@
 // Measures the plain bodies that stand in for hand-made models until they are
-// built, see landmarks/bodies.ts, and writes public/dubai/bodies.json. Run it
+// built, see landmarks/bodies.ts, and writes public/dubai/bodies.json; the lamps of
+// all models go into public/dubai/lamps.bin, see landmarks/lights.ts. Run it
 // after a model was added, moved or given another shape:
 //   node --experimental-strip-types scripts/dubai-map/bodies.mjs
 import { readdirSync, writeFileSync } from "node:fs";
@@ -12,6 +13,7 @@ const { unpack } = await import(`${game}/format.ts`);
 const { roads } = await import(`${game}/roads.ts`);
 const { Solid } = await import(`${game}/solid.ts`);
 const { TILE } = await import(`${game}/grid.ts`);
+const { lightsOf, packLamps } = await import(`${game}/landmarks/lights.ts`);
 
 /** Points where a road lies on a hand-made bridge, and which one it is. */
 const crossings = [];
@@ -538,12 +540,14 @@ const bytesOf = (meshes) => {
 };
 
 const models = [];
+const lamps = [];
 const dm = (v) => Math.round(v * 10);
 yard.places().forEach(({ name, at: [x, , z], placed }, id) => {
   const group = yard.build(id);
   // Heights count from the ground of the model, or from the sea if surveyed.
   group.position.set(0, placed ? group.position.y : 0, 0);
   group.updateMatrixWorld(true);
+  lamps.push(lightsOf(group));
   const [early, late] = [[], []];
   let near = 0;
   const box = new THREE.Box3();
@@ -626,6 +630,7 @@ const points = carried.map(({ x, z, model }) => [
   model,
 ]);
 writeFileSync(out, JSON.stringify({ finishes, roads: points, models }));
+writeFileSync(new URL("lamps.bin", out), packLamps(lamps));
 const count = models.reduce((s, m) => s + (m.length - 8), 0);
 for (const { x, z, model } of crossings)
   if (model < 0)

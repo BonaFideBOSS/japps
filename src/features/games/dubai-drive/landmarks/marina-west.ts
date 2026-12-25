@@ -1,6 +1,7 @@
 // The west bank of Dubai Marina, between the canal and the street of the tram,
 // from Dorra Bay in the south to Al Habtoor Business Tower in the north, and
 // the six Dubai Marina Towers by the north basin.
+import { bluewatersBay } from "./bluewaters-bay";
 import { marinaBay } from "./marina-west-bay";
 import { marinaCorner } from "./marina-west-fattan";
 import { type Spot, spot } from "./marina-west-kit";
@@ -30,7 +31,7 @@ export const marinaWest: Spot[] = [
   ),
   spot("Al Mass, Fairooz and Murjan Tower", [945, -860], sixTowersNorth),
   spot("Al Mesk, Anbar and Al Yass Tower", [935, -675], sixTowersSouth),
-  ...[...marinaCorner, marinaPair].map(
+  ...[...marinaCorner, marinaPair, bluewatersBay].map(
     ({ name, build, at }): Spot => [name, build, at],
   ),
 ];

@@ -123,7 +123,7 @@ export function both(
 /** Edge of the asphalt to the north and to the south, bays left out. */
 // biome-ignore format: a table
 export const NORTH: Line = [
-  [0, 2.3], [2, 3.2], [5, 5.6], [8.5, 6.5],
+  [0, 2.3], [2, 2.9], [4.5, 4.2], [7.5, 5.7], [10.5, 6.4],
   [15, 6.6],
   [20, 6.3],
   [26, 5.6],
@@ -153,7 +153,7 @@ export const NORTH: Line = [
 ];
 // biome-ignore format: a table
 export const SOUTH: Line = [
-  [0, -2.3], [2, -1.4], [5, 0.9], [8.5, 2],
+  [0, -2.3], [2, -1.7], [4.5, -0.4], [7.5, 1.1], [10.5, 1.9],
   [14, 2.2],
   [19, 2.3],
   [22.4, 1.5],
@@ -181,7 +181,7 @@ export const SOUTH: Line = [
 /** Kerbs of the pavements, behind the bays where there are some. */
 // biome-ignore format: a table
 export const NORTH_KERB: Line = [
-  [0, 4.7], [2, 5.6], [5, 8], [8.5, 8.9], [18, 9.2], [22, 8.9], [30, 7.5], [40, 6.1], [50, 5], [58, 4.2], [67, 4.1],
+  [0, 4.7], [2, 5.3], [4.5, 6.6], [7.5, 8.1], [10.5, 8.8], [18, 9.2], [22, 8.9], [30, 7.5], [40, 6.1], [50, 5], [58, 4.2], [67, 4.1],
 ];
 // biome-ignore format: a table
 export const WEST_KERB: Line = [

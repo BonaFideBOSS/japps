@@ -18,6 +18,7 @@ import {
   pierced,
   rod,
   type Street,
+  spot,
 } from "./nasaq-kit";
 import { shopFront } from "./shop-front";
 import { plant, potted } from "./street-green";
@@ -245,11 +246,7 @@ function loggias(m: Street, [a, b]: Point, openings: Point[], z = 0) {
       { high: 0.74 * K, gap: 0.03, tone: GREEN, rail: RAIL },
     );
     near(m, () =>
-      m.box(
-        [mid, y + OPEN - 0.04, z - 0.9],
-        [0.24, 0.04, 0.24],
-        lamp("#fff2d8", 0.6),
-      ),
+      spot(m, [mid, y + OPEN - 0.02, z - 0.9], 0.12, lamp("#fff2d8", 0.6)),
     );
     if (i % 5 === 2)
       near(m, () =>

@@ -7,7 +7,6 @@ import {
   lamp,
   louvres,
   type Model,
-  metal,
   paint,
   panels,
   type Vec,
@@ -625,30 +624,6 @@ export const beachgate: Tower = (m) => {
 const raw = paint("#a7a196", 0.12);
 const net = weave("#8f979a", "#5d6366", 1.2);
 
-/** Tower crane with a level jib of `reach` metres that points along `a`. */
-export function crane(
-  m: Model,
-  [x, z]: Point,
-  high: number,
-  a: number,
-  reach = 42,
-) {
-  const yellow = paint("#d9b13a", 0.1);
-  const [dx, dz] = [Math.cos(a), Math.sin(a)];
-  const to = (d: number, y: number): Vec => [x + dx * d, y, z + dz * d];
-  m.box([x, 0, z], [2, high, 2], weave("#d9b13a", "#6d6a52", 2.2));
-  m.bar([to(-13, high), to(reach, high)], 0.75, yellow, 4, 0.35);
-  m.bar([to(0, high), to(0, high + 9)], 0.5, yellow, 4);
-  m.bar(
-    [to(-12, high + 0.6), to(0, high + 9), to(reach * 0.7, high + 0.6)],
-    0.12,
-    metal("#3e4142"),
-    3,
-  );
-  m.box(to(-11.5, high - 3), [2.6, 3.2, 2.6], paint("#6f7274"));
-  m.box(to(0, high + 9), [0.7, 0.7, 0.7], lamp("#ff3b2a", 1));
-}
-
 /**
  * A tower still being built: bare floors, glass and white slabs on the lower
  * share `clad`, screens round the top, the core ahead of the rest.
@@ -738,7 +713,6 @@ export const seapoint: Tower = (m) => {
     bronze,
     ivory,
   );
-  crane(m, [-28, -2162], 214, 0.6);
 };
 export const bayview: Tower = (m) => {
   podium(
@@ -789,8 +763,6 @@ export const bayview: Tower = (m) => {
     bronze,
     ivory,
   );
-  crane(m, [-160, -2024], 206, 2.4);
-  crane(m, [-212, -1998], 188, 5.1);
 };
 
 const seaGlass = looks(3.9).deep("#e4e4e0", "#34454f", 0.2, 5, 0.02);
@@ -874,9 +846,6 @@ export const seahaven: Tower = (m) => {
     seaGlass,
     shell,
   );
-  crane(m, [424, -1262], 262, 0.4);
-  crane(m, [470, -1290], 230, 3.8);
-  crane(m, [512, -1342], 228, 2.2);
 };
 
 const wave = paint("#cfd6d3", 0.22);
@@ -929,7 +898,6 @@ export const damacBay: Tower = (m, signs) => {
     }
     m.fine = false;
     m.solid(at(0.5), 188, 200, raw, raw);
-    crane(m, [x + 22, z - 14], 214, x * 0.7);
   }
   signs.push(["DAMAC BAY", 26, "#f2f3f1", from(base, 41)[0], 0, 15, 0.6]);
   const two: Point[] = [
@@ -981,8 +949,6 @@ export const damacBay: Tower = (m, signs) => {
     jade,
     raw,
   );
-  crane(m, [588, -1470], 146, 1.2);
-  crane(m, [656, -1470], 140, 3.9);
 };
 
 /** The two long blocks of flats by the harbour and The Anchor, shells so far. */
@@ -1015,8 +981,6 @@ export const harbourSide: Tower = (m) => {
         m.box([x * s.w, 26.6, -14], [8, 4, 10], raw);
     });
   }
-  crane(m, [236, -1776], 48, 0.7, 50);
-  crane(m, [48, -1940], 48, 3.9, 50);
   const anchor: Point[] = [
     [-243.5, -1804],
     [-233.4, -1820.1],
@@ -1040,8 +1004,6 @@ export const harbourSide: Tower = (m) => {
     m.solid(sized(anchor, k * 0.94), y, y + 5, frame, raw);
     ledge(m, sized(anchor, k), y + 4.5, 0.6, 1.2, raw);
   }
-  crane(m, [-316, -1802], 42, 1.1, 40);
-  crane(m, [-262, -1808], 46, 4.4, 40);
 };
 
 /** Cruise terminal: a roof folded like paper, its silver peaks along one side. */

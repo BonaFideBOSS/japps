@@ -1,5 +1,5 @@
-// Vida Dubai Marina & Yacht Club, Emerald Residence, Millennium Place, Yacht
-// Bay, Horizon Tower, Azure, Marina Residence and The Cascades.
+// Vida Dubai Marina & Yacht Club, Emerald Residence, Azure, Marina Residence
+// and The Cascades.
 import {
   dome,
   finned,
@@ -10,17 +10,15 @@ import {
   turned,
   weave,
 } from "./coat";
-import { Faces, panel } from "./jlt-kit";
+import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
 import {
   BLUE,
   blank,
   CLEAR,
   curtain,
-  curved,
   DARK,
   door,
-  evenly,
   frame,
   House,
   loggia,
@@ -243,243 +241,6 @@ function emerald(p: Place) {
     false,
   );
   h.sign(0, 0, 3.4, "EMERALD RESIDENCE", 0.7, "#5c4c3c", false, 0.3);
-}
-
-/** Millennium Place: black glass, a white frame of open galleries. */
-function millennium(p: Place) {
-  const black = "#3a3f45";
-  const skin = paint("#4a4e52", 0.1);
-  const white = paint("#dcdedd", 0.18);
-  const F = 3.4;
-  const h = new House(p, PLANS.millennium, F, skin, {
-    g: { look: curtain(black, "#27364a", { band: 0.28, pane: 1.4 }) },
-    d: { look: curtain("#23272d", "#22304a", { band: 0.06, pane: 1.4 }) },
-    w: {
-      look: loggia("#dcdedd", {
-        band: 0.5,
-        inside: "#23282c",
-        pane: 5,
-        pier: 0.05,
-      }),
-      out: 1.4,
-    },
-    n: { look: windows("#a4a8ab", "#2a3238", 4, 0.45, 0.08), out: 0.5 },
-    b: {
-      look: loggia("#3a3f45", { band: 0.1, inside: "#2a2e33" }),
-      slab: { out: 1.4, edge: paint("#a7a99f"), rail: CLEAR },
-    },
-    p: { look: blank("#dcdedd"), out: 1.4 },
-  });
-  const foot = 6.4;
-  const top = foot + F * 22;
-  h.body(0, foot, curtain("#3a3632", "#33383c", { pane: 2.4 })(40, 3.2));
-  h.walls(["g1", "g4 b10 g2 n26", "d8 g7", "g4 p2 w22 p2 b8 g8"], foot, top);
-  h.body(top, top + 1, skin);
-  h.on(3, (m, l) => {
-    // White frame with the name; the roof corner stands open.
-    const [x0, x1] = [-l / 2 + l * 0.087, -l / 2 + l * 0.65];
-    m.box([(x0 + x1) / 2, top - 0.4, -1], [x1 - x0, 5.6, 4.8], white);
-    m.box([-l / 2 - 0.2, top + 4, -9], [1, 1.2, 18], white);
-    m.box([-l / 2 + 2, top + 4, -17.6], [5, 1.2, 1], white);
-    m.box([-l / 2 - 0.2, foot, -17.6], [1, top - foot + 5, 1.2], white);
-  });
-
-  // Three-storey block with a roof bar towards the tram.
-  const low: Point[] = [
-    [-304.8, 785.3],
-    [-288.4, 766.4],
-    [-314.6, 743.6],
-    [-331, 762.5],
-  ];
-  const stone = paint("#c9cccc", 0.2);
-  const b = new House(p, low, 4.4, skin);
-  b.body(-1, 4.6, stone, stone, 0.6);
-  b.body(
-    4.6,
-    13.4,
-    curtain("#2a2e33", "#2f3a42", { pane: 1.7, band: 0.05 })(26, 4.4),
-    paint("#8f8a80"),
-  );
-  b.belt(4.3, 5.9, 0.7, CLEAR).belt(13.4, 14.6, 0.3, CLEAR);
-  b.on(0, (m, l) => {
-    m.box([-l / 2 + 7, 0.4, 0.8], [12, 3, 0.2], louvres("#a5673c", 6, 0.35));
-    panel(
-      m,
-      2,
-      l / 2 - 1,
-      0,
-      3.9,
-      0.75,
-      curtain("#33383a", "#4a5458", { pane: 1.6 })(9, 3.9),
-    );
-    m.fine = true;
-    slats(m, [-l / 2 + 2, l / 2 - 2], 17.6, [-9, 0], 0.7, paint("#e3e1dc"));
-    for (const x of [-l / 2 + 3, 0, l / 2 - 3])
-      m.box([x, 13.4, -1], [0.2, 4.2, 0.2], paint("#e3e1dc"));
-    m.fine = false;
-  });
-  b.sign(0, 0, 12.4, "MILLENNIUM PLACE", 0.7, "#7fd0e0", true, 0.4);
-}
-
-/** Yacht Bay: sand walls, stacked glass strips, a wide blue pane, a turret. */
-function yachtBay(p: Place) {
-  const sand = "#e0cfa9";
-  const skin = paint(sand, 0.14);
-  const F = 3.3;
-  const slab = { out: 1.4, swell: 0.6, edge: skin, rail: TEAL };
-  const h = new House(p, PLANS.yachtBay, F, skin, {
-    p: { look: blank(sand) },
-    w: { look: windows(sand, "#2a5c80", 2.8, 0.42, 0.45) },
-    b: { look: loggia("#cbb68d", { band: 0.1, inside: "#6a5c48" }), slab },
-    g: {
-      look: curtain("#5f93a8", "#1f6a92", { band: 0.05, pane: 1.1 }),
-      out: 0.5,
-    },
-    f: {
-      look: curtain("#3f688a", "#1f4470", { band: 0.06, pane: 1.7 }),
-      bow: 1.2,
-    },
-  });
-  const foot = 4.8;
-  const low = foot + F * 3;
-  const top = foot + F * 16;
-  h.body(0, foot, windows(sand, "#c9b891", 4, 0.3, 0.5)(50, foot));
-  const end = "p1 b4 p1 g2 p1 g2 p1 b4 p1";
-  h.walls([end, "b4 w4 w22 w4 b4", end, "b4 w4 w22 w4 b4"], foot, low, null);
-  h.walls([end, "b4 w3 f24 w3 b4", end, "b4 w3 f24 w3 b4"], low, top);
-  h.body(top, top + 1.6, skin);
-  for (const k of [1, 3])
-    h.on(k, (m) => {
-      for (let i = -4; i <= 4; i++)
-        m.box([i * 2.6, top - 0.6, 1], [0.5, 2.8, 0.8], skin);
-      m.box([0, low, 1.3], [1, top - low, 0.6], skin);
-    });
-  // Turrets with stepped shoulders over both narrow ends.
-  for (const k of [0, 2])
-    h.on(k, (m) => {
-      m.box([0, top, -3], [9.4, 4, 7], skin);
-      m.box([0, top + 4, -3], [7.4, 4.4, 5.4], skin);
-      m.box([0, top + 8.4, -3], [8.4, 0.7, 6.2], skin);
-      for (const x of [-1.5, 1.5])
-        m.box(
-          [x, top, 0.4],
-          [1.7, 7.6, 0.5],
-          curtain("#5f93a8", "#1f6a92", { band: 0.05 })(1.7, F),
-        );
-    });
-  h.sign(2, -5, 3.4, "YACHT BAY", 0.8, "#6a5a3c", false, 0.3);
-}
-
-/** Horizon Tower, 190 m: a cylinder of white rings with a disc on top. */
-function horizon(p: Place) {
-  const white = "#dfe3e4";
-  const skin = paint(white, 0.16);
-  const F = 4;
-  const deck = 6;
-  const wall = paint("#c9c6be", 0.14);
-  const base = new House(p, PLANS.horizonBase, 6, wall);
-  base.body(-1, deck, wall, paint("#cdbfa3"));
-  base.belt(deck - 0.6, deck + 1, 0.15, wall);
-  base.on(5, (m, l) => {
-    m.box([0, -1, 0.6], [l + 4, 10, 3], paint("#c6cacb", 0.14));
-    m.box([0, 0, 2.2], [l - 1.4, 4, 0.2], DARK);
-  });
-  base.sign(5, 0, 6.6, "HORIZON TOWER", 0.8, "#5b6064", false, 2.3);
-  const lagoon: Point[] = [
-    [-284.8, 673.2],
-    [-280.1, 679.1],
-    [-276.5, 683.5],
-    [-270.8, 679.6],
-    [-271.1, 670.4],
-    [-276, 670],
-    [-280.7, 660.8],
-    [-289.5, 664.8],
-    [-298.4, 658.9],
-    [-298.4, 667.4],
-    [-289.5, 675],
-  ];
-  pool(p, lagoon, deck - 0.7);
-  pool(
-    p,
-    oval(3.1, 3.1, 14).map(([x, z]): Point => [x - 269.4, z + 661.6]),
-    deck - 0.7,
-  );
-  pool(
-    p,
-    [
-      [-274.3, 695.6],
-      [-256.3, 712],
-      [-249.9, 705],
-      [-267.9, 688.6],
-    ],
-    deck - 0.7,
-  );
-  const h = new House(p, PLANS.horizon, F, skin);
-  const top = deck + F * 44.5;
-  const loop = evenly(h.path(0, 0), 44);
-  const glass = curtain(white, "#1f4d66", {
-    band: 0.36,
-    pane: 1.5,
-    pier: 0.03,
-  });
-  const open = loggia(white, {
-    band: 0.14,
-    inside: "#2f383d",
-    pane: 5,
-    pier: 0.05,
-  });
-  const rail: Slab = { out: 0.6, edge: skin, rail: BLUE, thick: 0.4 };
-  const ring: Slab = {
-    out: 0.45,
-    edge: skin,
-    rail: "solid",
-    high: 0.12,
-    thick: 0.16,
-  };
-  for (const [i, j, look, slab] of [
-    [0, 4, blank(white), undefined],
-    [4, 9, open, rail],
-    [9, 17, glass, ring],
-    [17, 23, open, rail],
-    [23, 36, glass, ring],
-    [36, 44, open, rail],
-  ] as const)
-    curved(p, loop.slice(i, j + 1), deck - 0.5, top, F, look, slab);
-  h.m.plate({ y: top - 0.6, p: p.ring(h.ring) }, paint("#b9b3a6"));
-  // Upright steel lines and a disc on short posts above the roof.
-  for (const k of [9, 19])
-    h.on(k, (m) => m.box([0, 0, 1], [0.6, top + 3, 1.2], STEEL));
-  const [cx, cz] = p.ring([[-250.6, 680]])[0];
-  const m = p.m;
-  m.solid(
-    oval(12, 12, 24).map(([x, z]): Point => [x + cx, z + cz]),
-    top - 1,
-    top + 3.6,
-    louvres("#c9cdce", 2, 0.4),
-    skin,
-  );
-  m.tower(
-    [
-      {
-        y: top + 3.4,
-        p: oval(14, 14, 32).map(([x, z]): Point => [x + cx, z + cz]),
-      },
-      {
-        y: top + 3.6,
-        p: oval(17.4, 17.4, 32).map(([x, z]): Point => [x + cx, z + cz]),
-      },
-      {
-        y: top + 5.6,
-        p: oval(17.4, 17.4, 32).map(([x, z]): Point => [x + cx, z + cz]),
-      },
-      {
-        y: top + 5.7,
-        p: oval(15.6, 15.6, 32).map(([x, z]): Point => [x + cx, z + cz]),
-      },
-    ],
-    skin,
-    paint("#c9ccca"),
-  );
 }
 
 /** Azure: white frames, blue louvres, brick-red walls under a steel pergola. */
@@ -722,9 +483,6 @@ function cascades(p: Place) {
 export function yacht(p: Place) {
   vida(p);
   emerald(p);
-  millennium(p);
-  yachtBay(p);
-  horizon(p);
   azure(p);
   residence(p);
   cascades(p);

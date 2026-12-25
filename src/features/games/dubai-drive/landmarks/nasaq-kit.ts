@@ -7,7 +7,7 @@ import { type Finish, facade, metal, paint, type Vec } from "./coat";
 import { Faces } from "./jlt-kit";
 import { adopt, type Point } from "./kit";
 import { block, near, pane, rod, Street } from "./street-kit";
-import { faces, raw } from "./street-shapes";
+import { faces, lathe, raw } from "./street-shapes";
 
 /** Origin of the plan: metres east and south of it, as in marina-east-plans.ts. */
 const PLAN: Point = [-13600, 13200];
@@ -198,7 +198,8 @@ const STEEL = metal("#b4b8ba", 0.05);
 
 /**
  * Railing of glass along a path, listed left to right as seen from outside:
- * panes between y and y + high under a rail, posts where they are wanted.
+ * panes between y and y + high under a rail, posts where they are wanted. The rail
+ * is a strip with its upper side, not a box: there are hundreds of them.
  */
 export function glassRail(
   m: Street,
@@ -213,6 +214,7 @@ export function glassRail(
     thick = 0.045,
   } = {},
 ) {
+  const f = new Faces();
   for (let i = 1; i < path.length; i++) {
     const [a, b] = [path[i - 1], path[i]];
     pane(
@@ -226,26 +228,54 @@ export function glassRail(
       tone,
     );
     if (!rail) continue;
-    const turn = along(a, b);
     const l = long(a, b);
-    m.box(
-      [(a[0] + b[0]) / 2, y + high, (a[1] + b[1]) / 2],
-      [l + thick, thick, thick],
-      rail,
-      turn,
+    const [h, o] = [y + high, thick / 2];
+    const [p, q, r, s] = [
+      off(a, b, 0, o),
+      off(a, b, l, o),
+      off(a, b, l, -o),
+      off(a, b, 0, -o),
+    ];
+    f.quad(
+      [p[0], h, p[1]],
+      [q[0], h, q[1]],
+      [q[0], h + thick, q[1]],
+      [p[0], h + thick, p[1]],
     );
-    if (!posts) continue;
-    const n = Math.max(Math.round(l / posts), 1);
-    near(m, () => {
-      for (const k of count(0, n)) {
-        const [x, z] = off(a, b, (l * k) / n, -0.03);
-        m.box([x, y, z], [0.035, high, 0.035], rail, turn);
-      }
-    });
+    f.quad(
+      [p[0], h + thick, p[1]],
+      [q[0], h + thick, q[1]],
+      [r[0], h + thick, r[1]],
+      [s[0], h + thick, s[1]],
+    );
   }
+  if (!rail) return;
+  f.into(m, rail);
+  // Posts tell something only where one stands below them.
+  if (!posts || y > 12) return;
+  near(m, () => {
+    const g = new Faces();
+    for (let i = 1; i < path.length; i++) {
+      const [a, b] = [path[i - 1], path[i]];
+      const l = long(a, b);
+      const n = Math.max(Math.round(l / posts), 1);
+      for (const k of count(0, n)) {
+        const x = Math.min(Math.max((l * k) / n, 0.02), l - 0.02);
+        g.band(
+          [off(a, b, x - 0.018, 0.01), off(a, b, x + 0.018, 0.01)],
+          y,
+          y + high,
+        );
+      }
+    }
+    g.into(m, rail);
+  });
 }
 
-/** Railing of upright bars; seen from close by only, its rails from further. */
+/**
+ * Railing of upright bars; from close by one sees them, from further its rails.
+ * High up a pale veil stands for the bars.
+ */
 export function barRail(
   m: Street,
   path: Point[],
@@ -254,8 +284,27 @@ export function barRail(
   { high = 1, step = 0.12, low = 0.08, bar = 0.022 } = {},
 ) {
   const f = new Faces();
-  for (const h of [low, high - 0.04]) f.band(path, y + h, y + h + 0.045);
+  for (const h of y > 12 ? [high - 0.04] : [low, high - 0.04])
+    f.band(path, y + h, y + h + 0.045);
   f.into(m, look);
+  if (y > 12) {
+    const [r, g, b] = look.color;
+    const hex = `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+    for (let i = 1; i < path.length; i++) {
+      const [a, b] = [path[i - 1], path[i]];
+      pane(
+        m,
+        [
+          [a[0], y + low, a[1]],
+          [b[0], y + low, b[1]],
+          [b[0], y + high, b[1]],
+          [a[0], y + high, a[1]],
+        ],
+        { hex, body: 0.34 },
+      );
+    }
+    return;
+  }
   near(m, () => {
     const g = new Faces();
     for (let i = 1; i < path.length; i++) {
@@ -274,6 +323,18 @@ export function barRail(
   });
 }
 
+/** Lamp let into a ceiling: one bright square that faces down. */
+export function spot(m: Street, [x, y, z]: Vec, r: number, look: Finish) {
+  new Faces()
+    .quad(
+      [x - r, y, z - r],
+      [x + r, y, z - r],
+      [x + r, y, z + r],
+      [x - r, y, z + r],
+    )
+    .into(m, look);
+}
+
 /** A box from corner to corner, for slabs, piers and frames. */
 export function chest(
   m: Street,
@@ -287,6 +348,22 @@ export function chest(
     [x1 - x0, y1 - y0, z1 - z0],
     look,
   );
+}
+
+/** Plain chair looking to +z: a seat, a back and four legs of crossed strips. */
+export function seat(m: Street, [x, y, z]: Vec, turn: number, hex: string) {
+  const look = paint(hex, 0.08);
+  m.at(x, y, z, turn, () => {
+    m.box([0, 0.42, 0], [0.44, 0.04, 0.44], look);
+    m.box([0, 0.56, -0.2], [0.42, 0.3, 0.03], look);
+    for (const [u, v] of [
+      [-0.19, -0.19],
+      [0.19, -0.19],
+      [0.19, 0.19],
+      [-0.19, 0.19],
+    ])
+      m.blade([u, 0, v], 0.035, v < 0 ? 0.84 : 0.42, 0.78, look);
+  });
 }
 
 /** Lamp ball on a short neck, as they stand on garden walls. */
@@ -307,9 +384,13 @@ export function globe(
     foot,
     6,
   );
-  const g = new THREE.SphereGeometry(r, 10, 7);
-  g.deleteAttribute("uv");
-  m.add(g.translate(x, y + r * 1.5, z), glow);
+  lathe(
+    m,
+    [x, y + r * 0.5, z],
+    [0, 0, r * 0.8, r * 0.4, r, r, r * 0.8, r * 1.6, 0, r * 2],
+    glow,
+    7,
+  );
 }
 
 /** A garden wall along a line, its coping, and piers at places along it. */

@@ -630,9 +630,9 @@ function seaResidence(place: Place) {
   });
 }
 
-const NIGHT = sheer("#23282c", "#1c3042", 0.95, 0.04);
-const inset = windows("#383d40", "#1e2f3c", 2.6, 0.1, 0.08, 1);
-/** Sparkle Towers: black glass, white balconies, a roof cut on the slant. */
+const NIGHT = sheer("#4d6472", "#2f638c", 0.95, 0.035);
+const inset = windows("#d2d8d9", "#22333f", 2.6, 0.36, 0.05, 1);
+/** Sparkle Towers: blue glass, a stack of white balconies, a roof cut on the slant. */
 function sparkle(
   place: Place,
   ring: Point[],
@@ -650,8 +650,15 @@ function sparkle(
   const col = (out = 1.5): Slab => ({
     out,
     edge: pale,
-    rail: metal("#59666c"),
+    thick: 0.55,
+    rail: paint("#c9d2d6", 0.1),
   });
+  // One broad stack stands in the middle of the front, two narrow ones at the sides.
+  const front = (n: number): Bay[] => [
+    { w: n * 0.31, look: NIGHT },
+    { w: n * 0.27, look: inset, slab: col() },
+    { w: n * 0.42, look: NIGHT },
+  ];
   const face = (n: number): Bay[] => [
     { w: n * 0.12, look: NIGHT },
     { w: n * 0.13, look: inset, slab: col() },
@@ -661,7 +668,7 @@ function sparkle(
   ];
   t.draw((m) => {
     t.walls(
-      { front: face(w), right: face(d), back: face(w), left: face(d) },
+      { front: front(w), right: face(d), back: front(w), left: face(d) },
       base - 0.4,
       top,
       F,
@@ -678,7 +685,7 @@ function sparkle(
       2.4 +
       peak *
         Math.max(1 - Math.hypot((x + w / 2) / w, (z - d / 2) / d) / 1.25, 0);
-    const skin = facade("#30363a", "#2a4358", {
+    const skin = facade("#4a5f6b", "#2f638c", {
       pane: 0.95,
       storey: 1.6,
       band: 0.08,

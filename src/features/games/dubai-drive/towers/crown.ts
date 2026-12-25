@@ -97,48 +97,6 @@ function rod(
   }
 }
 
-function crane(b: Builder, body: Body, c: Crown, tall: number) {
-  const { at = [0, 0], high = 20, arm = 45, turn = 0 } = c;
-  const color = c.color ?? "#d9b02c";
-  const lattice = coatOf(
-    { is: "wall", color },
-    { storey: 2, tall, below: 0, seed: 0, wide: 2 },
-  );
-  lattice.look = [14, 0, 0, 0];
-  lattice.fit = [200, 200, 255, 0];
-  const solid = plain(color, { tall });
-  const foot = c.up === undefined ? body.y1 : c.up;
-  const top = body.y1 + high;
-  const way: P2 = [Math.sin(degrees(turn)), Math.cos(degrees(turn))];
-  const reach = (d: number): P2 => [at[0] + way[0] * d, at[1] + way[1] * d];
-  rod(b, [at, foot], [at, top], 2, lattice);
-  rod(b, [reach(2), top + 0.8], [reach(arm), top + 0.8], 1.6, lattice);
-  rod(b, [reach(-2), top + 0.8], [reach(-15), top + 0.8], 1.6, lattice);
-  rod(b, [at, top], [at, top + 8], 1.4, lattice);
-  const cable = plain("#4a4a48", { tall });
-  rod(b, [reach(0), top + 8], [reach(arm * 0.62), top + 1.6], 0.12, cable);
-  rod(b, [reach(0), top + 8], [reach(-14), top + 1.6], 0.12, cable);
-  // Counterweight and the driver's cabin.
-  rod(
-    b,
-    [reach(-13), top - 1.2],
-    [reach(-13), top + 0.4],
-    2.6,
-    plain("#8d8a84"),
-  );
-  const beside: P2 = [at[0] + way[1] * 1.7, at[1] - way[0] * 1.7];
-  rod(b, [beside, top - 2.2], [beside, top], 1.5, solid);
-  rod(b, [reach(arm * 0.7), top - 14], [reach(arm * 0.7), top], 0.1, cable);
-  // Red lamps warn aircraft.
-  const red = plain("#e0301e", { tall, glow: 15 });
-  for (const [d, y] of [
-    [0, top + 8],
-    [arm, top + 1.6],
-    [-15, top + 1.6],
-  ])
-    rod(b, [reach(d), y], [reach(d), y + 0.6], 0.6, red);
-}
-
 function dome(b: Builder, at: P2, y: number, r: number, h: number, coat: Coat) {
   const [rows, sides] = [7, 20];
   const point = (i: number, k: number): [P2, number] => {
@@ -298,7 +256,7 @@ export function crown(
         blade(b, p, q, [y, y + (c.high ?? 4)], c.wide ?? 0.3, paint);
       return;
     case "crane":
-      crane(b, body, c, tall);
+      // Cranes work: living/sites-data.ts holds them, with the hoists.
       return;
     case "hip":
       hip(b, body, c, y);

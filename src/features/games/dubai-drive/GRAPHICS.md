@@ -32,8 +32,14 @@ most. A frame at 60 per second lasts 16.7 ms, so a few stay free for driving.
 
 ## One frame
 
-1. `lamp-light.ts` (night): nearby lamps and shops are drawn once from above into
-   a small map. Every material reads it, so walls and trees near a lamp light up.
+1. `lamp-light.ts` (night): lamps and lit shop fronts are drawn once from above into two
+   maps of light on the ground, side by side in one picture: a sharp one 420 m wide and a
+   coarse one of 1.8 km for all that is seen from further off or from the air. All
+   materials read them (`lampLight`, `strayLight`); only beyond them light is made up.
+   The lamps of hand-made models are part of it: `scripts/dubai-map/bodies.mjs` finds every
+   surface with the finish `lamp` (33,000 of them) and writes `public/dubai/lamps.bin`,
+   `landmarks/lights.ts` lets them shine, glow and draw lines on still water, long before
+   the model itself is built.
 2. `reflections.ts`: one of six sides of a small view of the city, for glass and
    water. Phase 2 can hand the same view to the paint of the car.
 3. Shadow maps, at most one per frame: street, district and the metres around the
@@ -100,6 +106,13 @@ and night.
   each with its own colour (`roomLight`): homes from orange to yellow, offices mostly white
   with a touch of green or blue, lit from the ceiling, in groups as wide as a room. Far
   off, where a pixel holds many rooms, groups keep their own mean, so nothing sparkles.
+- **Weather** (`weather.ts`, chosen in the panel, `World.setWeather`): each kind changes the
+  light of the hour (`under`) and three uniforms. Morning fog lies on the ground up to about
+  100 m with a rolling top, so that towers stand out of it (`fogLeft`, `fogLight`,
+  `fogSun`); rain covers the sky, darkens the ground and stands in its hollows (`soak`),
+  where the small mirror picture of the lakes now lies in the street; a dust storm and the
+  haze of summer are thicker air in other colours, with the summer sun overhead. Under a
+  clear sky nothing of this costs anything.
 - **Lakes and canals** at night are black and draw every lamp out into a long line: the
   small mirror picture is smeared up and down once (`still-water.ts`), and nearby each
   ripple shows a sharp piece of it. Lamps on promenades light their ground and the water.

@@ -5,6 +5,8 @@
 import { lamp, metal, paint, paved, turned, type Vec, weave } from "./coat";
 import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
+import { curtain } from "./lake-kit";
+import { arc, polar } from "./marsa-horizon-plan";
 import { before, hung } from "./marsa-kit";
 import { shopFront } from "./shop-front";
 import { ROOMS } from "./shop-room";
@@ -12,55 +14,57 @@ import { hedge, plant, potted, tree } from "./street-green";
 import { near as close, pool, rod, type Street, shade } from "./street-kit";
 import { letters, notice, shape } from "./street-signs";
 
-/** Axis of the tower in the plan. */
-export const AXIS: Point = [-250.6, 680];
 const rad = Math.PI / 180;
-/** A place by compass bearing and metres from the axis. */
-export const polar = (bearing: number, r: number): Point => [
-  AXIS[0] + Math.sin(bearing * rad) * r,
-  AXIS[1] - Math.cos(bearing * rad) * r,
-];
-/** Points on a circle round the axis, left to right as seen from outside. */
-const arc = (from: number, to: number, r: number, n = 14): Point[] =>
-  Array.from({ length: n + 1 }, (_, i) =>
-    polar(from + ((to - from) * i) / n, r),
-  );
-
 const GRANITE = paved("#a3a6a4", 1.2, 0.9);
-const DARK = paved("#77787b", 1, 0.62);
+const DARK = paved("#8b8e90", 1, 0.62);
 /** Forecourt and lobby above the pavement. */
 const [COURT, FLOOR] = [0.12, 0.95];
 
-/** The wall with the name runs from the portal of the garage under the ring. */
+/** The wall with the name, from the portal of the garage up to the ring. */
 const WALL: Point[] = [
-  [-247.9, 710.2],
-  [-246.7, 704.6],
-  [-246.4, 699],
-  [-247, 693.4],
+  [-242.3, 708.2],
+  [-243, 706],
+  [-243.6, 703.8],
+  [-244.1, 701.6],
+  [-244.5, 699.6],
+  [-244.9, 697.6],
+  [-245.2, 695.6],
 ];
+/** Far end of the portal, towards the lane of the garage. */
+const PORTAL: Point = [-247.6, 713.3];
 
 function nameWall(m: Street, near: (p: Point) => Point) {
   const path = WALL.map(near);
-  const f = new Faces();
-  const high = 5.6;
-  f.band(path, 0, 2.5).into(m, DARK);
-  f.band(path, 3.35, high).into(m, DARK);
-  f.band(path, 2.5, 3.35).into(m, hung("#dcdcd8", 2.3, 3.4, 0.9));
-  f.slab(
-    path.map(([x, z]): Point => [x - 0.5, z]).concat([...path].reverse()),
-    high,
-    high,
-    true,
-  ).into(m, paint("#a7a7a4"));
-  // White portal over the way into the garage, seen from the street.
-  const [a] = path;
-  const b = near([-253.4, 716.6]);
-  before(m, b, a, (l) => {
+  // It climbs from the portal to the ring of the tower.
+  const high = (i: number) => 6.1 + (1.6 * i) / (path.length - 1);
+  curtain(m, path, -0.3, 2.5, DARK);
+  curtain(m, path, 2.5, 3.35, hung("#dcdcd8", 2.3, 3.4, 0.9));
+  curtain(m, path, 3.35, high, DARK);
+  const back = path.map(([x, z]): Point => [x - 0.42, z + 0.28]);
+  curtain(m, [...back].reverse(), -0.3, (i) => high(path.length - 1 - i), DARK);
+  const lid = new Faces();
+  for (let i = 0; i + 1 < path.length; i++) {
+    const [a, b, c, d] = [path[i], path[i + 1], back[i + 1], back[i]];
+    const [y0, y1] = [high(i), high(i + 1)];
+    lid.quad(
+      [a[0], y0, a[1]],
+      [b[0], y1, b[1]],
+      [c[0], y1, c[1]],
+      [d[0], y0, d[1]],
+    );
+  }
+  lid.into(m, paint("#a7a7a4"));
+  // White portal over the way into the garage, towards the street.
+  before(m, near(PORTAL), path[0], (l) => {
     const white = paved("#dedfdc", 0.9, 0.45);
-    m.box([0.35, 0, -0.6], [0.7, high, 1.3], white);
-    m.box([l - 0.6, 0, -0.6], [1.2, high, 1.3], white);
-    m.box([l / 2, 3.9, -0.6], [l, high - 3.9, 1.3], white);
-    m.box([l / 2, 0, -3], [l - 1.4, 3.9, 0.1], paint("#2b2c2e"));
+    const top = 6.1;
+    m.box([1, -0.3, -0.65], [2, top + 0.3, 1.3], white);
+    m.box([l - 0.4, -0.3, -0.65], [0.8, top + 0.3, 1.3], white);
+    m.box([l / 2, 3.9, -0.65], [l, top - 3.9, 1.3], white);
+    m.box([(l + 1.2) / 2, 0, -5.2], [l - 2.6, 4, 0.1], paint("#2b2c2e"));
+    m.box([(l + 1.2) / 2, 3.88, -3.2], [l - 2.8, 0.06, 4], paint("#4a4c4e"));
+    for (const s of [1.95, l - 0.75])
+      m.box([s, 0, -3.2], [0.1, 3.9, 4], paint("#8d8f8f"));
     close(m, () => {
       notice(
         m,
@@ -73,15 +77,15 @@ function nameWall(m: Street, near: (p: Point) => Point) {
             { words: "RESIDENTS ONLY", high: 0.06, color: "#26272a" },
           ],
         },
-        [l * 0.45, 2.1, -2.9],
+        [l * 0.55, 2.1, -5.1],
         0,
       );
-      m.box([l * 0.7, 0, 1.2], [0.32, 1.05, 0.32], paint("#e2652a", 0.2));
-      m.box([l * 0.7 - 1.5, 0.92, 1.2], [3, 0.09, 0.05], paint("#eceae4", 0.3));
+      m.box([1.3, 0, 1.2], [0.32, 1.05, 0.32], paint("#e2652a", 0.2));
+      m.box([2.8, 0.92, 1.2], [3, 0.09, 0.05], paint("#eceae4", 0.3));
     });
   });
   // The name in two lines, mirror steel on the granite.
-  before(m, path[0], path[3], () => {
+  before(m, path[0], path[path.length - 1], () => {
     const steel = {
       metal: true,
       color: "#e6dfc6",
@@ -89,15 +93,15 @@ function nameWall(m: Street, near: (p: Point) => Point) {
       deep: 0.07,
       font: "heavy",
     } as const;
-    letters(m, "HORIZON", [5.1, 4.72, 1.1], 0, {
+    letters(m, "HORIZON", [4.4, 4.75, 0.3], 0, {
       ...steel,
-      high: 0.75,
-      wide: 4.3,
+      high: 0.95,
+      wide: 5.1,
     });
-    letters(m, "TOWER", [8.6, 3.98, 0.95], 0, {
+    letters(m, "TOWER", [8.6, 3.8, 0.2], 0, {
       ...steel,
-      high: 0.62,
-      wide: 2.9,
+      high: 0.78,
+      wide: 3.5,
     });
   });
 }
@@ -106,16 +110,16 @@ function nameWall(m: Street, near: (p: Point) => Point) {
 function bed(m: Street, near: (p: Point) => Point) {
   const outer = (
     [
-      [-246.2, 710],
-      [-241.6, 706.2],
-      [-238.2, 700.4],
-      [-240.4, 697.6],
-      [-240.2, 694],
+      [-242, 707.6],
+      [-239.8, 703.4],
+      [-237.6, 698.8],
+      [-239.9, 696.4],
+      [-240.4, 693.6],
     ] as Point[]
   ).map(near);
   const f = new Faces();
   f.band(outer, 0, 1).into(m, GRANITE);
-  const inner = [...WALL].slice(0, 4).map(near);
+  const inner = WALL.map(near);
   m.plate(
     { y: 0.92, p: [...outer, ...[...inner].reverse()] },
     paint("#5a4b38"),
@@ -127,7 +131,7 @@ function bed(m: Street, near: (p: Point) => Point) {
   ).into(m, GRANITE);
   hedge(
     m,
-    outer.slice(0, 4).map(([x, z]): Point => [x - 0.65, z - 0.2]),
+    outer.slice(0, 4).map(([x, z]): Point => [x - 0.62, z - 0.1]),
     0.92,
     { wide: 1.1, high: 0.62, green: "olive" },
   );
@@ -135,17 +139,18 @@ function bed(m: Street, near: (p: Point) => Point) {
     const [a, b] = near([x, z]);
     return [a, 0.92, b];
   };
-  for (const [x, z, s] of [
-    [-244.4, 704.8, 1],
-    [-243.4, 701.6, 1.25],
-    [-244, 698, 1.1],
-    [-243.4, 695.6, 0.8],
+  // A broad tree with large dark leaves stands between two small ones.
+  for (const [x, z, high, wide] of [
+    [-242.2, 704.6, 2.2, 2],
+    [-241.6, 700.6, 3.4, 4.2],
+    [-242.8, 696.8, 2.4, 2.2],
   ])
-    tree(m, at([x, z]), "frangipani", { high: 2.6 * s, wide: 2.5 * s });
+    tree(m, at([x, z]), "olive", { high, wide, green: "ficus" });
   for (const [x, z] of [
-    [-243.2, 694.4],
-    [-244.4, 693.6],
-    [-242.2, 696.6],
+    [-243.4, 698.8],
+    [-243.8, 695.4],
+    [-241.4, 695.4],
+    [-242.8, 694.2],
   ] as Point[])
     plant(m, at([x, z]), "ball", { wide: 1, high: 0.9, green: "ficus" });
 }
@@ -157,19 +162,20 @@ function lobby(m: Street, near: (p: Point) => Point) {
   const f = new Faces();
   const ring = (r: number, y0: number, y1: number) =>
     f.band(arc(from + 24, to - 26, r).map(near), y0, y1);
-  ring(17.6, 5.9, 7.7).into(m, hung("#d9dcdc", 1.25, 1.8, 0.95));
+  ring(17.6, 5.35, 7.15).into(m, hung("#d9dcdc", 1.25, 1.8, 0.95));
   for (const [y, out] of [
-    [5.55, 0.25],
-    [5.8, 0.42],
-    [7.62, 0.42],
-    [7.95, 0.25],
+    [5, 0.25],
+    [5.25, 0.42],
+    [7.07, 0.42],
+    [7.4, 0.25],
   ])
     ring(17.6 + out, y, y + 0.17).into(m, metal("#c3c6c6", 0.12));
   const under = [
     ...arc(from + 24, to - 26, 17.9),
     ...arc(to - 26, from + 24, 9.5),
   ].map(near);
-  m.plate({ y: 5.5, p: under }, hung("#7c7f82", 1.2, 9, 0.9));
+  m.plate({ y: 5.05, p: under }, hung("#7c7f82", 1.2, 9, 0.9));
+  m.plate({ y: 7.5, p: under }, paint("#a9adad"));
   // Forecourt and floor of the lobby: polished granite.
   m.plate(
     { y: FLOOR, p: [...arc(from, to, 16.2), ...arc(to, from, 9.5)].map(near) },
@@ -186,6 +192,19 @@ function lobby(m: Street, near: (p: Point) => Point) {
         GRANITE,
       );
   }
+  // Plate of polished granite before the stairs, a hand above the bricks.
+  const plate: Point[] = [
+    [-237.6, 698.8],
+    [-234.6, 696],
+    [-228.8, 688],
+    [-227.4, 680.6],
+    ...arc(to, from - 4, 17.7),
+    [-240.4, 693.6],
+    [-239.9, 696.4],
+  ];
+  m.plate({ y: COURT, p: plate.map(near) }, paved("#535d5c", 1.2, 0.9));
+  f.band(plate.slice(0, 4).map(near), -0.25, COURT).into(m, GRANITE);
+  curtain(m, arc(to, from - 360, 15.7, 30).map(near), -0.3, 7.8, DARK);
   // Two storeys of glass; the lower half opens in the middle.
   const glass = arc(from, to, 12.4, 6).map(near);
   for (let i = 0; i < 6; i++)
@@ -193,11 +212,11 @@ function lobby(m: Street, near: (p: Point) => Point) {
       m.at(l / 2, FLOOR, 0, 0, () =>
         shopFront(m, [0, 0, 0], 0, l, {
           trade: "lobby",
-          high: 4.3,
+          high: 4,
           bay: l / 2,
           doors: i === 2 || i === 4 ? [0, 1] : [],
           frame: "#b9b1a4",
-          transom: 2.3,
+          transom: 2.2,
           room: { ...ROOMS.lobby, bright: 1.1 },
         }),
       ),
@@ -210,7 +229,7 @@ function lobby(m: Street, near: (p: Point) => Point) {
       1,
       (u, v) => [
         p[0] + (q[0] - p[0]) * u,
-        FLOOR + v * 4.55,
+        FLOOR + v * 4.1,
         p[1] + (q[1] - p[1]) * u,
       ],
       metal("#aeb2b5", 0.08),
@@ -218,7 +237,7 @@ function lobby(m: Street, near: (p: Point) => Point) {
     const [x, z] = near(polar(b - 1, 15.2));
     m.box(
       [x, FLOOR, z],
-      [0.95, 4.55, 0.95],
+      [0.95, 4.1, 0.95],
       weave("#e7e6e2", "#c9c8c6", 0.32, 0.1),
       -(b - 90) * rad,
     );
@@ -292,7 +311,7 @@ function lobby(m: Street, near: (p: Point) => Point) {
     const [lx, lz] = near(polar(b, 16.4));
     turned(
       m,
-      [lx, 5.47, lz],
+      [lx, 5.02, lz],
       [
         [0.1, 0],
         [0, 0.001],

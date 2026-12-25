@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { isReversed, orient } from "./depth";
 import { MIRRORED } from "./layers";
-import { shared } from "./shaders";
+import { mirrorUniforms, shared } from "./shaders";
 
 /**
  * Water that mirrors the towers around it. Middle lines as x, z, x, z, then half
@@ -60,7 +60,7 @@ vec2 inland(vec2 p) {
 `;
 
 export const stillWater = /* glsl */ `
-uniform sampler2D uMirror, uStreaks; uniform mat4 uMirrorView; uniform float uMirrorOn;
+${mirrorUniforms}
 /**
  * The towers in the water; the waves of normal n pull the picture about. It was
  * taken for one height of water: elsewhere what stands 120 m away is right.
@@ -79,9 +79,12 @@ vec4 towers(vec3 P, vec3 V, vec3 n) {
     vec3 flash_ = texture2D(uMirror, clamp(torn, .002, .998), .4).rgb;
     flash_ *= .25 + .75 * smoothstep(.02, .25, max(flash_.r, max(flash_.g, flash_.b)));
     vec3 line_ = texture2D(uStreaks, clamp(q.xy / q.w + lean * vec2(.5, .2), .002, .998)).rgb;
+    // Ripples that lean towards the shore show the lights, those behind them the sky.
+    line_ *= clamp(1. + lean.y * 14., .2, 2.1);
     seen = mix(flash_, line_, mix(.45, .9, smoothstep(12., 140., length(P - cameraPosition))));
   }
-  return vec4(seen, uMirrorOn * rim.x * rim.y);
+  // In the rain the mirror lies in the street instead, see soak in shaders.ts.
+  return vec4(seen, (uMirrorOn > 1.5 ? 0. : uMirrorOn) * rim.x * rim.y);
 }
 // At night every lamp on the far bank draws a long trembling line on the water.
 vec3 streaks(vec3 V, float up, vec3 n, vec2 p) {
@@ -275,6 +278,8 @@ void main() {
     scene: THREE.Scene,
     eye: THREE.PerspectiveCamera,
     level: number,
+    /** The mirror is a wet street. */
+    street = false,
   ) {
     const { camera, view, look, size } = this;
     renderer.getDrawingBufferSize(size);
@@ -299,9 +304,13 @@ void main() {
     const { shadowMap } = renderer;
     const shadows = shadowMap.autoUpdate;
     shadowMap.autoUpdate = false;
+    // Every material can read this picture, but none while it is being drawn.
+    shared.uMirror.value = shared.uStreaks.value = null;
     renderer.setRenderTarget(this.target);
     renderer.render(scene, camera);
-    if (shared.uNight.value === 1) {
+    shared.uMirror.value = this.target.texture;
+    shared.uStreaks.value = this.streaks[1].texture;
+    if (street || shared.uNight.value === 1) {
       orient(this.flat, isReversed(renderer));
       const wide = Math.max(width >> 1, 2);
       const [first, second] = this.streaks;
@@ -323,7 +332,7 @@ void main() {
       .set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1)
       .multiply(camera.projectionMatrix)
       .multiply(camera.matrixWorldInverse);
-    shared.uMirrorOn.value = 1;
+    shared.uMirrorOn.value = street ? 2 : 1;
   }
 
   dispose() {

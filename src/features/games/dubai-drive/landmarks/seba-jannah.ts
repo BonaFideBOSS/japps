@@ -268,21 +268,35 @@ function lounge(f: Front) {
     0.1,
   );
   // Its crown is cut from sheet metal: a flat cloud of small leaves.
-  for (let k = 0; k < 46; k++) {
+  for (let k = 0; k < 120; k++) {
     const [a, r] = [dice(7, k) * Math.PI * 2, Math.sqrt(dice(11, k))];
-    const size = 0.55 + dice(13, k) * 0.5;
+    const size = 0.34 + dice(13, k) * 0.3;
     shape(
       m,
-      "disc",
+      "leaf",
       [
-        4.3 + Math.cos(a) * r * 3.3,
-        25.2 + Math.sin(a) * r * 1.25,
-        0.04 + (k % 4) * 0.012,
+        4.4 + Math.cos(a) * r * 3.1,
+        25.2 + Math.sin(a) * r * 1.35 - (Math.cos(a) * r) ** 2 * 0.5,
+        0.04 + (k % 5) * 0.01,
       ],
       0,
-      { size, tall: size * 0.6, color: "#b98f2e", layer: k % 4 },
+      { size, color: "#b98f2e", layer: k % 5, roll: dice(17, k) * 6.2 },
     );
   }
+  for (const [x, y] of [
+    [1.9, 25.1],
+    [3, 25.9],
+    [5.4, 26],
+    [6.6, 24.9],
+  ])
+    rod(
+      m,
+      [4.4, 24.2, 0.08, (4.2 + x) / 2, (24.4 + y) / 2, 0.08, x, y, 0.08],
+      0.07,
+      gold,
+      4,
+      0.03,
+    );
   const ink = { color: "#3d3f42", side: "#55585b", deep: 0.1 } as const;
   letters(m, "JANNAH", [4.6, 15.6, 0], 0, {
     ...ink,

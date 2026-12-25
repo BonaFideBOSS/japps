@@ -49,6 +49,17 @@ const room = (
   );
 };
 
+/** Halls with dark stone and wood, as one sees them from the bright street. */
+export const HALL = {
+  ...ROOMS.lobby,
+  wall: "#4f4940",
+  floor: "#837f77",
+  ceiling: "#8f8a80",
+  bright: 0.34,
+};
+/** Shelves full of colours in a room without daylight. */
+const SHELVES = { ...ROOMS.supermarket, wall: "#6b645a", bright: 0.45 };
+
 /** Doors of white slats for the electricity, a bin before them. */
 function louvred(m: Street) {
   const slats = louvres("#e0e2e0", 1.4, 0.065);
@@ -214,9 +225,9 @@ function shop(m: Street) {
   });
   m.box([4.78, 0.42, 0.069], [0.22, 0.5, 0.008], paint("#2f3238", 0.1));
   // The way in between two posts, shelves behind it.
-  room(m, [5.12, 6.45], [LOW, 2.85], -0.16, ROOMS.supermarket);
+  room(m, [5.12, 6.45], [LOW, 2.85], -0.16, SHELVES);
   m.box([5.08, LOW, 0], [0.16, 2.8, 0.3], GREY);
-  room(m, [6.5, 7.8], [1.36, 2.92], 0.005, ROOMS.supermarket);
+  room(m, [6.5, 7.8], [1.36, 2.92], 0.005, SHELVES);
   pane(
     m,
     [
@@ -337,7 +348,7 @@ function entrance(m: Street) {
       glass,
       [x1 - x0, 5.2 - y0],
     );
-  room(m, [9.6, 14], [LOW, 2.88], -0.28, ROOMS.lobby);
+  room(m, [9.6, 14], [LOW, 2.88], -0.28, HALL);
   const clear = (x0: number, x1: number, at: number, body: number) =>
     pane(
       m,
