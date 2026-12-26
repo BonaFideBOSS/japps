@@ -6,17 +6,17 @@ driving yet; the page must stay fast; report verified, provisional, unseen and m
 
 ## Counts
 
-| Area | Scenes | Verified | Built, not reviewed | Open | No evidence yet | Open details |
-| ---- | ------ | -------- | ------------------- | ---- | --------------- | ------------ |
-| jlt-metro | 150 | 2 | 17 | 131 | 0 | 422 |
-| marina | 255 | 0 | 138 | 117 | 0 | 281 |
-| jbr-bluewaters | 192 | 0 | 39 | 153 | 0 | 587 |
-| burj-lake | 142 | 0 | 33 | 109 | 0 | 403 |
-| boulevard | 125 | 0 | 0 | 125 | 0 | 587 |
-| mall-evening | 126 | 0 | 9 | 117 | 0 | 535 |
-| old-dubai | 128 | 0 | 4 | 124 | 0 | 582 |
-| skyline | 167 | 0 | 14 | 153 | 0 | 527 |
-| districts | 233 | 0 | 59 | 174 | 0 | 391 |
+| Area           | Scenes | Verified | Built, not reviewed | Open | No evidence yet | Open details |
+| -------------- | ------ | -------- | ------------------- | ---- | --------------- | ------------ |
+| jlt-metro      | 150    | 2        | 17                  | 131  | 0               | 422          |
+| marina         | 255    | 0        | 138                 | 117  | 0               | 281          |
+| jbr-bluewaters | 192    | 0        | 39                  | 153  | 0               | 587          |
+| burj-lake      | 142    | 0        | 33                  | 109  | 0               | 403          |
+| boulevard      | 125    | 0        | 0                   | 125  | 0               | 587          |
+| mall-evening   | 126    | 0        | 9                   | 117  | 0               | 535          |
+| old-dubai      | 128    | 0        | 4                   | 124  | 0               | 582          |
+| skyline        | 167    | 0        | 14                  | 153  | 0               | 527          |
+| districts      | 233    | 0        | 59                  | 174  | 0               | 391          |
 
 Real places missing or misplaced in the game: 253 in `ledger/gaps.csv`. The inventories of the owner (revision 8ae0d2c) count 111,223
 names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: these are records of the game, not proof of anything real.
