@@ -1,0 +1,365 @@
+{
+  "area": "Heights checked against published figures and against shadows seen from the satellite",
+  "buildings": [
+    {
+      "id": "1396b0d0",
+      "name": "Vida Creek Beach hotel",
+      "height": 46.0,
+      "source": "height published: https://awards-api.skyscrapercenter.com/company/455, read 2026-12"
+    },
+    {
+      "id": "d627e810",
+      "name": "Uniestate Sports Tower",
+      "height": 64,
+      "source": "height published: read 2026-12 | Propsearch: 15 storeys, completed April 2017, Barajeel; CTBUH 63.9 m; photograph",
+      "floors": 17,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "glass": "green",
+      "crown": "stepped",
+      "wall": "#dfe3e8",
+      "trim": "#a7b3bb"
+    },
+    {
+      "id": "2ba3f1dd",
+      "name": "Airport building 18250",
+      "height": 10.1,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "05d72a74",
+      "name": "Airport building 1069",
+      "height": 24.4,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "8a988fdc",
+      "name": "Airport building 6657",
+      "height": 18.0,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "37f4e32d",
+      "name": "Airport building 18261",
+      "height": 17.1,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "a7ad1e77",
+      "name": "Airport building 18269/18288",
+      "height": 17.7,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "3ef19d8f",
+      "name": "Airport building 40677 (with aerial)",
+      "height": 18.3,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12"
+    },
+    {
+      "id": "908b89c0",
+      "name": "DWC fire station with tower",
+      "height": 21.9,
+      "source": "height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDW.pdf, read 2026-12"
+    },
+    {
+      "id": "4247bd99",
+      "name": "Car park of Tiara United Towers",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "height": 35,
+      "source": "same outline beside its tower as the mapped car parks 659997ff and 262ca912, 35 m; guessed 139 m before"
+    },
+    {
+      "id": "bdf31d9c",
+      "name": "Car park of Tiara United Towers",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "height": 35,
+      "source": "as 4247bd99; guessed 100 m before"
+    },
+    {
+      "id": "b9343c21",
+      "name": "Car park beside Single Business Tower",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "height": 30,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: none that would reach the roof behind it; guessed 70 m before"
+    },
+    {
+      "id": "4630d71e",
+      "name": "Car park of Al Hikma Tower",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "height": 30,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: 32 m long, so 26 to 30 m high; guessed 67 m before"
+    },
+    {
+      "id": "573cfdaf",
+      "name": "Car park behind Sheikh Zayed Road",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "height": 31,
+      "source": "its roof lies in the shade like its mapped neighbours 54bb3719 and 1434b726, 31 m; guessed 56 m before"
+    },
+    {
+      "id": "ebd45dfa",
+      "name": "Car park behind Sheikh Zayed Road",
+      "style": "commercial",
+      "look": "parking",
+      "crown": "flat",
+      "height": 31,
+      "source": "its roof lies in the shade like its mapped neighbours 11ff979e and 30ef6192; guessed 50 m before"
+    },
+    {
+      "id": "56ba7ba5",
+      "name": "Substation",
+      "style": "civic",
+      "look": "panels",
+      "height": 14,
+      "source": "outline of the usual 132 kV substation, its roof in the shade of Business Bay; guessed 80 m before"
+    },
+    {
+      "id": "ca55ce64",
+      "name": "Substation",
+      "style": "civic",
+      "look": "panels",
+      "height": 14,
+      "source": "outline of the usual 132 kV substation; shadow on the Sentinel-2 picture of 13 December 2026: 16 m long; guessed 34 m before"
+    },
+    {
+      "id": "304b4bdb",
+      "name": "Substation",
+      "style": "civic",
+      "look": "panels",
+      "height": 12,
+      "source": "outline of the usual 132 kV substation; shadow on the Sentinel-2 picture of 13 December 2026: hardly any"
+    },
+    {
+      "id": "9ec3d23f",
+      "name": "Substation",
+      "style": "civic",
+      "look": "panels",
+      "height": 13,
+      "source": "outline of the usual 132 kV substation; shadow on the Sentinel-2 picture of 13 December 2026: 16 m long"
+    },
+    {
+      "id": "9b5c148f",
+      "name": "Substation",
+      "style": "civic",
+      "look": "panels",
+      "height": 12,
+      "source": "outline of the usual 132 kV substation; shadow on the Sentinel-2 picture of 13 December 2026: 12 m long"
+    },
+    {
+      "id": "9d426761",
+      "name": "Substation",
+      "style": "civic",
+      "look": "panels",
+      "height": 14,
+      "source": "outline of the usual 132 kV substation; shadow on the Sentinel-2 picture of 13 December 2026: 20 m long"
+    },
+    {
+      "id": "2aafeffd",
+      "name": "Plant beside the substation of Dubai Harbour",
+      "style": "industrial",
+      "height": 18,
+      "source": "no tower stands here; its roof lies in the shade of the Marina; guessed 60 m before"
+    },
+    {
+      "id": "cce46240",
+      "name": "Pavilion of Bay Avenue Park",
+      "style": "commercial",
+      "height": 8,
+      "source": "no tower stands in the park; its roof lies in the shade of the Executive Towers; guessed 46 m before"
+    },
+    {
+      "id": "8f421665",
+      "name": "Annexe of The Sterling",
+      "height": 13,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: the ground behind it lies in the sun; guessed 61 m before"
+    },
+    {
+      "id": "3a23a884",
+      "height": 33,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: 40 m long"
+    },
+    {
+      "id": "1f2a76cb",
+      "height": 10,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: none"
+    },
+    {
+      "id": "89ad8e4d",
+      "height": 13,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: 16 m long"
+    },
+    {
+      "id": "829d86ca",
+      "height": 13,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: 16 m long"
+    },
+    {
+      "id": "c0908afc",
+      "height": 25,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: 32 m long; guessed 47 m before"
+    },
+    {
+      "id": "1666123a",
+      "height": 20,
+      "source": "its roof lies in the shade of the towers before it; guessed 51 m before"
+    },
+    {
+      "id": "602d64bf",
+      "height": 20,
+      "source": "its roof lies in the shade of the towers before it; guessed 50 m before"
+    },
+    {
+      "id": "b3115aa0",
+      "name": "The Wharf",
+      "height": 8,
+      "source": "ring of shops round the plaza, as high as the mapped blocks 97edf9fb and 4581ee3e behind it"
+    },
+    {
+      "id": "26b2aaac",
+      "name": "Caesars Forum",
+      "height": 14,
+      "source": "hall with a ballroom; shadow on the Sentinel-2 picture of 13 December 2026: 16 m long"
+    },
+    {
+      "id": "551548bf",
+      "name": "Pool house of Bluewaters Residences",
+      "style": "commercial",
+      "height": 5,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: none"
+    },
+    {
+      "id": "85ac16ef",
+      "name": "Pool house of Bluewaters Residences",
+      "style": "commercial",
+      "height": 5,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: none"
+    },
+    {
+      "id": "70745246",
+      "name": "Dubai Creek Tower, foundation",
+      "style": "deck",
+      "wall": "#b9b2a4",
+      "height": 4,
+      "source": "only the foundation exists"
+    },
+    {
+      "id": "9ca33f14",
+      "name": "Dubai Creek Tower, anchors of the cables",
+      "style": "deck",
+      "wall": "#b9b2a4",
+      "height": 3,
+      "source": "anchor blocks of the Dubai Creek Tower, covered or removed during 2026; only the round foundation is left",
+      "remove": true
+    },
+    {
+      "id": "dbdc1b3f",
+      "name": "Dubai Creek Tower, anchors of the cables",
+      "style": "deck",
+      "wall": "#b9b2a4",
+      "height": 3,
+      "source": "anchor blocks of the Dubai Creek Tower, covered or removed during 2026; only the round foundation is left",
+      "remove": true
+    },
+    {
+      "id": "ac1a30da",
+      "name": "Dubai Creek Harbour Sales Center",
+      "style": "commercial",
+      "height": 10,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: 12 m long"
+    },
+    {
+      "id": "10a61780",
+      "height": 13,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: 16 m long"
+    },
+    {
+      "id": "96155c74",
+      "style": "commercial",
+      "height": 8,
+      "source": "shadow on the Sentinel-2 picture of 13 December 2026: none"
+    },
+    {
+      "id": "d0f883a9",
+      "name": "Dubai Hills Business Park",
+      "floors": 7,
+      "look": "grid",
+      "wall": "#cdb996",
+      "glass": "black",
+      "trim": "#c9c4b8",
+      "height": 29,
+      "source": "two of the four blocks have seven storeys, two eight, say search results for listings on bayut.com, 2026-12 (page not opened); look from the card of Dubai Hills"
+    },
+    {
+      "id": "a6ae596d",
+      "name": "Dubai Hills Business Park",
+      "floors": 7,
+      "look": "grid",
+      "wall": "#6c6f73",
+      "glass": "black",
+      "trim": "#c9c4b8",
+      "height": 29,
+      "source": "two of the four blocks have seven storeys, two eight, say search results for listings on bayut.com, 2026-12 (page not opened); look from the card of Dubai Hills"
+    },
+    {
+      "id": "93009e72",
+      "name": "Dubai Hills Business Park",
+      "floors": 7,
+      "look": "grid",
+      "wall": "#cdb996",
+      "glass": "black",
+      "trim": "#c9c4b8",
+      "height": 29,
+      "source": "two of the four blocks have seven storeys, two eight, say search results for listings on bayut.com, 2026-12 (page not opened); look from the card of Dubai Hills"
+    },
+    {
+      "id": "8edbb14e",
+      "name": "Dubai Hills Business Park",
+      "floors": 7,
+      "look": "grid",
+      "wall": "#6c6f73",
+      "glass": "black",
+      "trim": "#c9c4b8",
+      "height": 29,
+      "source": "two of the four blocks have seven storeys, two eight, say search results for listings on bayut.com, 2026-12 (page not opened); look from the card of Dubai Hills"
+    },
+    {
+      "id": "5872126d",
+      "name": "Barge in the Creek",
+      "height": 2,
+      "source": "water on the Sentinel-2 picture of 13 December 2026",
+      "remove": true
+    },
+    {
+      "id": "71f0d2dc",
+      "name": "Barge in the Creek",
+      "height": 2,
+      "source": "water on the Sentinel-2 picture of 13 December 2026",
+      "remove": true
+    },
+    {
+      "id": "f9cc0de7",
+      "name": "Barge in the Creek",
+      "height": 2,
+      "source": "water on the Sentinel-2 picture of 13 December 2026",
+      "remove": true
+    },
+    {
+      "id": "ca67581a",
+      "name": "Barge in the Creek",
+      "height": 2,
+      "source": "water on the Sentinel-2 picture of 13 December 2026",
+      "remove": true
+    }
+  ]
+}

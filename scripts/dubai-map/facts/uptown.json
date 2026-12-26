@@ -1,0 +1,110 @@
+{
+  "area": "Uptown Dubai",
+  "buildings": [
+    {
+      "id": "660cbdd5",
+      "name": "Stage of The Plaza, Uptown Dubai",
+      "remove": true,
+      "source": "modelled in landmarks/uptown-plaza.ts"
+    },
+    {
+      "id": "b947763c",
+      "name": "Pavilion of The Plaza, Uptown Dubai",
+      "remove": true,
+      "source": "modelled in landmarks/uptown-plaza.ts"
+    },
+    {
+      "id": "cee23435",
+      "remove": true,
+      "source": "stands where the plaza opened in February 2026 (photograph on uptowndubai.ae)"
+    },
+    {
+      "id": "5b67ccb7",
+      "remove": true,
+      "source": "part of the podium front, modelled in landmarks/uptown-front.ts"
+    },
+    {
+      "id": "f04023e2",
+      "remove": true,
+      "source": "site cabin of the years before; gardens behind the stage today (uptowndubai.ae)"
+    },
+    {
+      "id": "c860c7db",
+      "remove": true,
+      "source": "site cabin of the years before; gardens beside the podium today (uptowndubai.ae)"
+    },
+    {
+      "id": "a714af78",
+      "remove": true,
+      "source": "site cabin of the years before; edge of the plaza today (uptowndubai.ae)"
+    },
+    {
+      "id": "a19bd3f6",
+      "name": "One Uptown Place",
+      "floors": 10,
+      "height": 34.0,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#a9a59b",
+      "trim": "#8f9296",
+      "glass": "black",
+      "crown": "flat",
+      "source": "shell of 59 m on 24 December 2026, modelled after photographs (landmarks/uptown-raw.ts)",
+      "remove": true
+    },
+    {
+      "id": "f601723d",
+      "name": "Two Uptown Place",
+      "floors": 10,
+      "height": 34.0,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#a9a59b",
+      "trim": "#8f9296",
+      "glass": "black",
+      "crown": "flat",
+      "source": "shell of 59 m on 24 December 2026, modelled after photographs (landmarks/uptown-raw.ts)",
+      "remove": true
+    },
+    {
+      "id": "6b197c6e",
+      "name": "Uptown Place podium",
+      "floors": 4,
+      "height": 14,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#a9a59b",
+      "trim": "#8f9296",
+      "glass": "black",
+      "crown": "flat",
+      "source": "under construction until 2028 (DMCC, April 2026; OpenStreetMap, September 2026): bare concrete frame, height as mapped"
+    },
+    {
+      "id": "98967bed",
+      "name": "Mercer House South Tower",
+      "floors": 10,
+      "height": 34.0,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#a9a59b",
+      "trim": "#8f9296",
+      "glass": "black",
+      "crown": "flat",
+      "source": "under construction until 2028 (DMCC, April 2026; OpenStreetMap, September 2026): bare concrete frame, height as mapped"
+    },
+    {
+      "id": "895927fe",
+      "name": "Mercer House podium",
+      "floors": 4,
+      "height": 14,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#a9a59b",
+      "trim": "#8f9296",
+      "glass": "black",
+      "crown": "flat",
+      "source": "under construction until 2028 (DMCC, April 2026; OpenStreetMap, September 2026): bare concrete frame, height as mapped",
+      "remove": true
+    }
+  ]
+}

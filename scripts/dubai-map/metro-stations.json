@@ -1,0 +1,795 @@
+{
+  "gates": {
+    "archPod": [20, 9.5],
+    "halfShell": [32, 14],
+    "slatBox": [26, 12],
+    "patternBox": [22, 13]
+  },
+  "stations": [
+    {
+      "line": "red",
+      "code": 11,
+      "name": "Centrepoint",
+      "kind": "wide",
+      "lat": 25.230311,
+      "lon": 55.391123,
+      "over": 16,
+      "look": {
+        "type": "triple",
+        "right": ["patternBox"],
+        "shift": -2
+      }
+    },
+    {
+      "line": "red",
+      "code": 12,
+      "name": "Emirates",
+      "kind": "leaf",
+      "lat": 25.241061,
+      "lon": 55.36568,
+      "look": {
+        "type": "raised",
+        "left": ["halfShell", "halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 13,
+      "name": "Airport Terminal 3",
+      "kind": "hall",
+      "lat": 25.245027,
+      "lon": 55.359497,
+      "parts": {
+        "drop": [
+          "97d581a6",
+          "1d7a4f57",
+          "5064c440",
+          "eb5673fd",
+          "9617edc3",
+          "d77d2991"
+        ]
+      },
+      "into": ["b68c482c"],
+      "tubes": "own"
+    },
+    {
+      "line": "red",
+      "code": 14,
+      "name": "Airport Terminal 1",
+      "kind": "leaf",
+      "lat": 25.248477,
+      "lon": 55.352356,
+      "tubes": "own"
+    },
+    {
+      "line": "red",
+      "code": 15,
+      "name": "Al Garhoud",
+      "kind": "leaf",
+      "lat": 25.249482,
+      "lon": 55.33998,
+      "look": {
+        "type": "raised",
+        "left": ["archPod"],
+        "right": ["patternBox"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 16,
+      "name": "Deira City Centre",
+      "kind": "under",
+      "lat": 25.254681,
+      "lon": 55.330261,
+      "parts": {
+        "hood": ["ce1376a8"],
+        "canopyL": ["fa75dd34"],
+        "vent": ["587f10dd"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 17,
+      "name": "Al Rigga",
+      "kind": "under",
+      "lat": 25.263347,
+      "lon": 55.323886,
+      "parts": {
+        "hood": ["c223eac9", "7e2cdf83"],
+        "vent": [
+          "0f612572",
+          "72de28e1",
+          "91874591",
+          "967dd9e1",
+          "09a8d706",
+          "929d4189",
+          "7d6dc665"
+        ]
+      }
+    },
+    {
+      "line": "red",
+      "code": 18,
+      "name": "Union",
+      "kind": "under",
+      "lat": 25.266182,
+      "lon": 55.313751,
+      "parts": {
+        "grand": ["5f375349", "c5cb8798"],
+        "block": ["bf0e0fa2", "c20dbe1b"],
+        "kiosk": ["bc9e5881"],
+        "vent": [
+          "021b04df",
+          "9a3de8ed",
+          "f41023cc",
+          "a4b75bec",
+          "a6b30b71",
+          "535e1dff",
+          "ff62079a"
+        ]
+      }
+    },
+    {
+      "line": "red",
+      "code": 19,
+      "name": "BurJuman",
+      "kind": "under",
+      "lat": 25.254398,
+      "lon": 55.30412,
+      "parts": {
+        "wedge": [["e9ef2445", 180], "8e50bafd", "04f890cd", "845827ec"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 20,
+      "name": "ADCB",
+      "kind": "leaf",
+      "lat": 25.24451,
+      "lon": 55.298183,
+      "look": {
+        "type": "raised",
+        "left": ["patternBox"],
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 21,
+      "name": "Max",
+      "kind": "leaf",
+      "lat": 25.233594,
+      "lon": 55.292184,
+      "look": {
+        "type": "street"
+      }
+    },
+    {
+      "line": "red",
+      "code": 22,
+      "name": "World Trade Centre",
+      "kind": "leaf",
+      "lat": 25.224835,
+      "lon": 55.285119,
+      "look": {
+        "type": "street",
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 23,
+      "name": "Emirates Towers",
+      "kind": "leaf",
+      "lat": 25.217231,
+      "lon": 55.279881,
+      "look": {
+        "type": "raised",
+        "left": ["archPod"],
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 24,
+      "name": "Financial Centre",
+      "kind": "leaf",
+      "lat": 25.210822,
+      "lon": 55.275532,
+      "look": {
+        "type": "raised",
+        "left": ["patternBox"],
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 25,
+      "name": "Burj Khalifa / Dubai Mall",
+      "kind": "leaf",
+      "lat": 25.201437,
+      "lon": 55.269545,
+      "look": {
+        "type": "raised",
+        "left": [["archPod", 20, 14]],
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 26,
+      "name": "Business Bay",
+      "kind": "leaf",
+      "lat": 25.191312,
+      "lon": 55.260398,
+      "look": {
+        "type": "street",
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 29,
+      "name": "Garmin",
+      "kind": "leaf",
+      "lat": 25.15563,
+      "lon": 55.228516,
+      "look": {
+        "type": "street",
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 31,
+      "name": "Equiti",
+      "kind": "leaf",
+      "lat": 25.126684,
+      "lon": 55.20792,
+      "look": {
+        "type": "street",
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 32,
+      "name": "Mall of the Emirates",
+      "kind": "leaf",
+      "lat": 25.121203,
+      "lon": 55.200447,
+      "look": {
+        "type": "raised",
+        "right": ["archPod"]
+      },
+      "parts": {
+        "place": [
+          ["lift", -51.95, -68.61, 218.5, 6.5, 8],
+          ["stair", 27.05, -125.11, 180, 13, 4.4]
+        ]
+      }
+    },
+    {
+      "line": "red",
+      "code": 33,
+      "name": "InsuranceMarket",
+      "kind": "leaf",
+      "lat": 25.114774,
+      "lon": 55.190886,
+      "look": {
+        "type": "street",
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 34,
+      "name": "Dubai Internet City",
+      "kind": "leaf",
+      "lat": 25.102165,
+      "lon": 55.173901,
+      "look": {
+        "type": "raised",
+        "left": ["halfShell", "halfShell"],
+        "right": ["slatBox"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 35,
+      "name": "Al Fardan Exchange",
+      "kind": "wide",
+      "lat": 25.088916,
+      "lon": 55.158173,
+      "look": {
+        "type": "triple",
+        "left": ["archPod"],
+        "right": ["halfShell"],
+        "shift": -7
+      }
+    },
+    {
+      "line": "red",
+      "code": 36,
+      "name": "Sobha Realty",
+      "kind": "leaf",
+      "lat": 25.079943,
+      "lon": 55.147542,
+      "look": {
+        "type": "raised",
+        "left": ["archPod"],
+        "right": ["archPod"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 37,
+      "name": "DMCC",
+      "kind": "leaf",
+      "lat": 25.070877,
+      "lon": 55.138711,
+      "look": {
+        "type": "raised",
+        "left": ["halfShell", "halfShell"],
+        "right": ["archPod"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 38,
+      "name": "National Paints",
+      "kind": "leaf",
+      "lat": 25.057877,
+      "lon": 55.127362,
+      "outline": "f1b3338f",
+      "look": {
+        "type": "street",
+        "right": ["halfShell"]
+      },
+      "cut": [
+        [-14858.4, -15473.2],
+        [-14865.2, -15481.8],
+        [-14830.2, -15509.5],
+        [-14823.4, -15500.8]
+      ]
+    },
+    {
+      "line": "red",
+      "code": 39,
+      "name": "Ibn Battuta",
+      "kind": "leaf",
+      "lat": 25.046679,
+      "lon": 55.117494,
+      "look": {
+        "type": "street",
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 40,
+      "name": "Energy",
+      "kind": "leaf",
+      "lat": 25.026312,
+      "lon": 55.101295,
+      "look": {
+        "type": "street",
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 41,
+      "name": "Danube",
+      "kind": "leaf",
+      "lat": 25.00129,
+      "lon": 55.095709,
+      "look": {
+        "type": "street",
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "red",
+      "code": 42,
+      "name": "Life Pharmacy",
+      "kind": "leaf",
+      "lat": 24.977599,
+      "lon": 55.091074,
+      "look": {
+        "type": "street",
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "expo",
+      "code": 38,
+      "name": "National Paints",
+      "kind": "inter",
+      "lat": 25.057877,
+      "lon": 55.127362,
+      "outline": "eecf615d",
+      "parts": {
+        "drop": ["a537c81b"]
+      }
+    },
+    {
+      "line": "expo",
+      "code": 70,
+      "name": "The Gardens",
+      "kind": "long",
+      "lat": 25.043502,
+      "lon": 55.135046,
+      "over": 15.7
+    },
+    {
+      "line": "expo",
+      "code": 71,
+      "name": "Discovery Gardens",
+      "kind": "long",
+      "lat": 25.035257,
+      "lon": 55.145413,
+      "over": 15.7
+    },
+    {
+      "line": "expo",
+      "code": 72,
+      "name": "Al Furjan",
+      "kind": "long",
+      "lat": 25.030474,
+      "lon": 55.152231,
+      "over": 15.7
+    },
+    {
+      "line": "expo",
+      "code": 73,
+      "name": "Jumeirah Golf Estates",
+      "kind": "under",
+      "lat": 25.017792,
+      "lon": 55.163335,
+      "parts": {
+        "gold": ["2c79d356", "90cf5fbe"],
+        "drop": ["d4ce3522"]
+      },
+      "paths": ["57b729ec", "89cc47c4", "39502200", "33fd342a"]
+    },
+    {
+      "line": "expo",
+      "code": 74,
+      "name": "Dubai Investment Park",
+      "kind": "under",
+      "lat": 25.005247,
+      "lon": 55.155665,
+      "parts": {
+        "drop": ["7cec150b"],
+        "place": [
+          ["gold", 47.1, 64.1, 255.1, 36, 10],
+          ["gold", -26.4, -17.8, 75.1, 36, 10]
+        ]
+      }
+    },
+    {
+      "line": "expo",
+      "code": 76,
+      "name": "Expo City Dubai",
+      "kind": "expo",
+      "lat": 24.963493,
+      "lon": 55.146085,
+      "parts": {
+        "drop": ["64d736c7"]
+      },
+      "paths": ["f476aa97", "40698780", "55a455ab", "afb9d738"]
+    },
+    {
+      "line": "green",
+      "code": 11,
+      "name": "e&",
+      "kind": "leaf",
+      "lat": 25.254734,
+      "lon": 55.401278,
+      "look": {
+        "type": "triple",
+        "right": ["archPod"],
+        "shift": 6.5
+      }
+    },
+    {
+      "line": "green",
+      "code": 12,
+      "name": "Al Qusais",
+      "kind": "leaf",
+      "lat": 25.262743,
+      "lon": 55.387273,
+      "over": 18.2,
+      "look": {
+        "type": "raised",
+        "left": ["patternBox"],
+        "right": ["archPod"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 13,
+      "name": "Dubai Airport Free Zone",
+      "kind": "leaf",
+      "lat": 25.269828,
+      "lon": 55.37515,
+      "look": {
+        "type": "raised",
+        "left": ["archPod"],
+        "right": ["archPod"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 14,
+      "name": "Al Nahda",
+      "kind": "leaf",
+      "lat": 25.273208,
+      "lon": 55.369476,
+      "look": {
+        "type": "raised",
+        "left": ["archPod"],
+        "right": ["archPod"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 15,
+      "name": "Stadium",
+      "kind": "leaf",
+      "lat": 25.27791,
+      "lon": 55.361466,
+      "look": {
+        "type": "raised",
+        "left": ["halfShell"],
+        "right": ["archPod"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 16,
+      "name": "Al Qiyadah",
+      "kind": "leaf",
+      "lat": 25.277585,
+      "lon": 55.352631,
+      "look": {
+        "type": "raised",
+        "left": ["patternBox"],
+        "right": ["halfShell"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 17,
+      "name": "Abu Hail",
+      "kind": "leaf",
+      "lat": 25.275416,
+      "lon": 55.34645,
+      "look": {
+        "type": "raised",
+        "right": ["slatBox", "halfShell"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 18,
+      "name": "Abu Baker Al Siddique",
+      "kind": "leaf",
+      "lat": 25.270893,
+      "lon": 55.332755,
+      "look": {
+        "type": "raised",
+        "left": ["slatBox"],
+        "right": ["slatBox"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 19,
+      "name": "Salah Al Din",
+      "kind": "under",
+      "lat": 25.270315,
+      "lon": 55.320828,
+      "parts": {
+        "vent": ["eb16c466"],
+        "place": [
+          ["canopy", 14, -17, 0, 34, 8],
+          ["canopy", -16, 20.75, 180, 34, 7]
+        ]
+      }
+    },
+    {
+      "line": "green",
+      "code": 20,
+      "name": "Union",
+      "kind": "under",
+      "lat": 25.266182,
+      "lon": 55.313751
+    },
+    {
+      "line": "green",
+      "code": 21,
+      "name": "Baniyas Square",
+      "kind": "under",
+      "lat": 25.269174,
+      "lon": 55.307609,
+      "parts": {
+        "hood": ["8283f149", "c124e53f"],
+        "kiosk": ["e0d67090"],
+        "vent": ["d3769d02", "5197e9b3"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 22,
+      "name": "Gold Souq",
+      "kind": "under",
+      "lat": 25.276141,
+      "lon": 55.301675,
+      "parts": {
+        "place": [["souk", 19.3, -15.6, 297, 3, 20]]
+      }
+    },
+    {
+      "line": "green",
+      "code": 23,
+      "name": "Al Ras",
+      "kind": "under",
+      "lat": 25.268774,
+      "lon": 55.293623,
+      "parts": {
+        "ras": ["69087697"],
+        "drop": ["99a76905"],
+        "place": [["heritage", -57.8, -35.8, 214, 52.5, 9]],
+        "vent": ["f6bb57dd", "2ba7071a", "31a4ca53"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 24,
+      "name": "Al Ghubaiba",
+      "kind": "under",
+      "lat": 25.265035,
+      "lon": 55.28894,
+      "parts": {
+        "drop": [
+          "5b43d020",
+          "ae0121a1",
+          "6985c4b7",
+          "3ee7f960",
+          "737aed48",
+          "47831b22",
+          "be94c7e7",
+          "756e13a6",
+          "c45426df",
+          "4568bb81"
+        ],
+        "place": [
+          ["heritage", -38.3, -50.9, 253, 20.5, 7.1],
+          ["heritage", -0.9, -62.9, 253, 20.5, 7.1],
+          ["heritage", -4.1, 48.1, 72, 20.5, 7.1],
+          ["heritage", 32.3, 36.7, 70, 20.5, 7.1],
+          ["signed", -28.3, -51.6, 252, 8.8, 5.8],
+          ["heritage", -9, -58.4, 252, 8.8, 5.8],
+          ["signed", 11.3, 67.2, 72, 8.5, 6.2],
+          ["heritage", 33, 60.3, 72, 8.2, 5.8]
+        ],
+        "vent": [
+          "5f2a0451",
+          "8b5a62e7",
+          "ec5dfeca",
+          "44ba981c",
+          "ad00ffd7",
+          "69719179"
+        ]
+      }
+    },
+    {
+      "line": "green",
+      "code": 25,
+      "name": "Sharaf DG",
+      "kind": "under",
+      "lat": 25.258214,
+      "lon": 55.297478,
+      "parts": {
+        "hood": ["848cd644", "a8f2e955", "9eb2d0e4", "5bb5f20b"],
+        "kiosk": ["4b5323fd"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 26,
+      "name": "BurJuman",
+      "kind": "under",
+      "lat": 25.25499,
+      "lon": 55.303941
+    },
+    {
+      "line": "green",
+      "code": 27,
+      "name": "Oud Metha",
+      "kind": "leaf",
+      "lat": 25.24393,
+      "lon": 55.315894,
+      "look": {
+        "type": "raised",
+        "left": ["slatBox"],
+        "right": ["slatBox"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 28,
+      "name": "Dubai Healthcare City",
+      "kind": "leaf",
+      "lat": 25.230953,
+      "lon": 55.322619,
+      "look": {
+        "type": "raised",
+        "left": ["slatBox"],
+        "right": ["slatBox"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 29,
+      "name": "Al Jadaf",
+      "kind": "leaf",
+      "lat": 25.22491,
+      "lon": 55.333748,
+      "bridges": [[25.224987, 55.334152], [25.224559, 55.333569]],
+      "look": {
+        "type": "raised",
+        "left": ["halfShell"],
+        "right": ["archPod"]
+      }
+    },
+    {
+      "line": "green",
+      "code": 30,
+      "name": "Creek",
+      "kind": "leaf",
+      "lat": 25.218881,
+      "lon": 55.339038,
+      "look": {
+        "type": "raised",
+        "left": ["halfShell"],
+        "right": ["slatBox"]
+      }
+    },
+    {
+      "line": "palm",
+      "code": 1,
+      "name": "Palm Gateway",
+      "kind": "mono",
+      "lat": 25.10153,
+      "lon": 55.15452
+    },
+    {
+      "line": "palm",
+      "code": 2,
+      "name": "Al Ittihad Park",
+      "kind": "mono",
+      "lat": 25.10979,
+      "lon": 55.14432
+    },
+    {
+      "line": "palm",
+      "code": 3,
+      "name": "Palm Jumeirah Mall",
+      "kind": "mono",
+      "lat": 25.11494,
+      "lon": 55.13754,
+      "over": 19.8
+    },
+    {
+      "line": "palm",
+      "code": 5,
+      "name": "Atlantis Aquaventure",
+      "kind": "mono",
+      "lat": 25.13297,
+      "lon": 55.11869
+    }
+  ]
+}

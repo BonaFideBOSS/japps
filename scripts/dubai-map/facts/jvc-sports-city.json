@@ -1,0 +1,1539 @@
+{
+  "area": "JVC, JVT, Arjan, Sports City, Motor City and Production City",
+  "buildings": [
+    {
+      "id": "3ef5093c",
+      "name": "Terraced Apartments 2D",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "3950c498",
+      "name": "Terraced Apartments 2C",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "06f6b088",
+      "name": "Terraced Apartments 2B",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "ccc07fd0",
+      "name": "Terraced Apartments 2A",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "a9b7db74",
+      "name": "Terraced Apartments 1D",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "351c6925",
+      "name": "Terraced Apartments 1A",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "3d48aeb1",
+      "name": "Terraced Apartments 1B",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "72e40c22",
+      "name": "Terraced Apartments 1C",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "2aa36d97",
+      "name": "Terraced Apartments 4C",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "8355a152",
+      "name": "Terraced Apartments 4D",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "a9d242c6",
+      "name": "Terraced Apartments 3A",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "98199462",
+      "name": "Terraced Apartments 3B",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "f7142c82",
+      "name": "Terraced Apartments 4B",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "4472b2ec",
+      "name": "Terraced Apartments 4A",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "c49368fc",
+      "name": "Terraced Apartments 3C",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "bbd40bc5",
+      "name": "Terraced Apartments 3D",
+      "floors": 6,
+      "style": "apartment",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32",
+      "crown": "stepped",
+      "source": "Metropolitan: sixteen six-storey buildings; stepped terraces and terracotta colour from memory"
+    },
+    {
+      "id": "e22a6c84",
+      "name": "Foxhill 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "628aea49",
+      "name": "Barton House 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "bbd89126",
+      "name": "Foxhill 3",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "d3694354",
+      "name": "Foxhill 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "53ad8377",
+      "name": "Foxhill 4",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "9662ceb9",
+      "name": "Windsor Crescent",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "0abe80b0",
+      "name": "Barton House 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "047bb5eb",
+      "name": "Widcombe House 4",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "486dc8d6",
+      "name": "Widcombe House 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "e539bbf9",
+      "name": "Claverton House 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "c7a4c5f0",
+      "name": "Claverton House 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "a720f05a",
+      "name": "Widcombe House 3",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "36c24fbe",
+      "name": "Foxhill 6",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "b30ba464",
+      "name": "Foxhill 5",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "ae9676de",
+      "name": "Sherlock House 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "eca4c0d2",
+      "name": "Bennett House 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "66968719",
+      "name": "Foxhill 7",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "877151cb",
+      "name": "Widcombe House 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "f3f3f0fe",
+      "name": "Bennett House 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "3ddf36b1",
+      "name": "Dickens Circus 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "f6630320",
+      "name": "Dickens Circus 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "df7528ed",
+      "name": "Marlowe House 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "d050bc6d",
+      "name": "Sherlock Circus 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "3b16d52e",
+      "name": "Sherlock House 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "aad2f127",
+      "name": "Foxhill 8",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "7b62e28c",
+      "name": "Marlowe House 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "d1c07c7a",
+      "name": "Dickens Circus 3",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "7db4b6bf",
+      "name": "Sherlock Circus 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "dbef7040",
+      "name": "Weston Court 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "68e03b83",
+      "name": "Norton Court 3",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "24116134",
+      "name": "New Bridge Hills 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "e2f91b69",
+      "name": "Sherlock Circus 3",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "81054210",
+      "name": "Norton Court 4",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "54f0d5e3",
+      "name": "Foxhill 9",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "c763f68a",
+      "name": "New Bridge Hills 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "4d94d974",
+      "name": "Regent House 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "cebbb569",
+      "name": "Norton Court 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "42e0a9db",
+      "name": "Regent House 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "e7f102b4",
+      "name": "Abbey Crescent 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "48fb7fc5",
+      "name": "Abbey Crescent 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "ccb86a45",
+      "name": "Weston Court 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "1341f178",
+      "name": "Shakespeare Circus 3",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "e8c325cd",
+      "name": "New Bridge Hills 3",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "cd5d36a3",
+      "name": "Norton Court 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "6664b5fa",
+      "name": "Shakespeare Circus 1",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "424d33b7",
+      "name": "Easton Court",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "b6b9abe8",
+      "name": "Shakespeare Circus 2",
+      "style": "apartment",
+      "wall": "#dcc8a6",
+      "trim": "#8a4b32",
+      "source": "one style across the community, colour from memory; floors as mapped"
+    },
+    {
+      "id": "536b7456",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#c9c6be",
+      "trim": "#e39a3b",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Afnan 1, 18 storeys, U+A Architects; CTBUH list; photographs",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
+    },
+    {
+      "id": "25f1c3b4",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#e6e4df",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+    },
+    {
+      "id": "c74d368e",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#e6e4df",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+    },
+    {
+      "id": "e2cbe088",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#e6e4df",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+    },
+    {
+      "id": "686e3917",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#c9c6be",
+      "trim": "#e39a3b",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Afnan 4, 18 storeys, U+A Architects; CTBUH list; photograph",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
+    },
+    {
+      "id": "6dfed203",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#e6e4df",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+    },
+    {
+      "id": "e73bc22c",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#d6d0ba",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Mesk 1, 18 storeys, Midtown by Deyaar; photographs; words on the wall: MESK 01 - small white letters over the entrance",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
+    },
+    {
+      "id": "e24e5d27",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#e6e4df",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+    },
+    {
+      "id": "94bc6096",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#d0cbbf",
+      "trim": "#e39a3b",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Noor 3, Midtown by Deyaar; CTBUH list; photographs",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
+    },
+    {
+      "id": "ecf39d3d",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#e6e4df",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+    },
+    {
+      "id": "c7bf8d31",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#d3cfbd",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Dania 3, 18 storeys, U+A Architects; CTBUH list; photographs",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
+    },
+    {
+      "id": "9e4d1cb2",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#d3cfbd",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory | Propsearch: Dania 2, 18 storeys, completed February 2020, U+A Architects; CTBUH list; photographs; words on the wall: MIDTOWN with the M mark and ميدتاون - free-standing black letters, about 14 m together, on the roof edge of on",
+      "floors": 18,
+      "height": 65,
+      "look": "panels",
+      "glass": "clear",
+      "podium": 2
+    },
+    {
+      "id": "7406ff07",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#e6e4df",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+    },
+    {
+      "id": "53618601",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#e6e4df",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+    },
+    {
+      "id": "2eb36bf5",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#e6e4df",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+    },
+    {
+      "id": "e71ab738",
+      "name": "Midtown by Deyaar",
+      "style": "apartment",
+      "wall": "#e6e4df",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "Midtown by Deyaar, one design; floors as mapped, colour from memory"
+    },
+    {
+      "id": "7e2403ff",
+      "name": "Victory Heights townhouses, Calida Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "66e61c18",
+      "name": "Victory Heights townhouses, Morella Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "b518ba58",
+      "name": "Victory Heights townhouses, Morella Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "71e0ef46",
+      "name": "Victory Heights townhouses, Morella Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "9526e794",
+      "name": "Victory Heights townhouses, Morella Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "18e365b2",
+      "name": "Victory Heights townhouses, Olivia Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "b37317c4",
+      "name": "Victory Heights townhouses, Olivia Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "fb8d9964",
+      "name": "Victory Heights townhouses, Olivia Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "7d36ef15",
+      "name": "Victory Heights townhouses, Olivia Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "b9b0125c",
+      "name": "Victory Heights townhouses, Olivia Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "294d7869",
+      "name": "Victory Heights townhouses, Olivia Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "bda43d65",
+      "name": "Victory Heights townhouses, Olivia Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "6dae7e5a",
+      "name": "Victory Heights townhouses, Esmeralda Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "8b2f73b8",
+      "name": "Victory Heights townhouses, Estella Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "375bacdb",
+      "name": "Victory Heights townhouses, Carmen Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "81472a1f",
+      "name": "Victory Heights townhouses, Carmen Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "36eefa89",
+      "name": "Victory Heights townhouses, Carmen Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "986066f4",
+      "name": "Victory Heights townhouses, Olivia Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "abd04007",
+      "name": "Victory Heights townhouses, Carmen Village",
+      "floors": 2,
+      "style": "villa",
+      "source": "Victory Heights villages hold only two-storey villas and townhouses"
+    },
+    {
+      "id": "529e6b07",
+      "name": "JVT townhouse row",
+      "floors": 2,
+      "style": "villa",
+      "source": "long narrow rows of the Jumeirah Village Triangle townhouse districts 6 and 7, two storeys"
+    },
+    {
+      "id": "42b9f991",
+      "name": "JVT townhouse row",
+      "floors": 2,
+      "style": "villa",
+      "source": "long narrow rows of the Jumeirah Village Triangle townhouse districts 6 and 7, two storeys"
+    },
+    {
+      "id": "2a7bd372",
+      "name": "JVT townhouse row",
+      "floors": 2,
+      "style": "villa",
+      "source": "long narrow rows of the Jumeirah Village Triangle townhouse districts 6 and 7, two storeys"
+    },
+    {
+      "id": "88032e64",
+      "name": "JVT townhouse row",
+      "floors": 2,
+      "style": "villa",
+      "source": "long narrow rows of the Jumeirah Village Triangle townhouse districts 6 and 7, two storeys"
+    },
+    {
+      "id": "dd0939d8",
+      "name": "JVT townhouse row",
+      "floors": 2,
+      "style": "villa",
+      "source": "long narrow rows of the Jumeirah Village Triangle townhouse districts 6 and 7, two storeys"
+    },
+    {
+      "id": "4010fa86",
+      "name": "JVT townhouse row",
+      "floors": 2,
+      "style": "villa",
+      "source": "long narrow rows of the Jumeirah Village Triangle townhouse districts 6 and 7, two storeys"
+    },
+    {
+      "id": "befb878a",
+      "name": "JVT townhouse row",
+      "floors": 2,
+      "style": "villa",
+      "source": "long narrow rows of the Jumeirah Village Triangle townhouse districts 6 and 7, two storeys"
+    },
+    {
+      "id": "7255551c",
+      "name": "Victory Heights Primary School",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: Dubai schools are low, two to four storeys"
+    },
+    {
+      "id": "bdf07ef6",
+      "name": "Victory Heights Primary School",
+      "floors": 3,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: Dubai schools are low, two to four storeys"
+    },
+    {
+      "id": "aba6782c",
+      "name": "Dwight School Dubai",
+      "floors": 4,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: Dubai schools are low, two to four storeys"
+    },
+    {
+      "id": "a47af06f",
+      "name": "Dwight School Dubai",
+      "floors": 4,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: Dubai schools are low, two to four storeys"
+    },
+    {
+      "id": "ff89920e",
+      "name": "GEMS Metropole School Motor City",
+      "floors": 4,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: Dubai schools are low, two to four storeys"
+    },
+    {
+      "id": "07b68eb6",
+      "name": "JSS International School",
+      "floors": 4,
+      "style": "civic",
+      "look": "school",
+      "source": "estimate: Dubai schools are low, two to four storeys"
+    },
+    {
+      "id": "6c773a88",
+      "name": "Makateb Boutique Offices",
+      "source": "boutique office villa; its highest units are numbered in the 200s",
+      "floors": 3,
+      "style": "commercial"
+    },
+    {
+      "id": "a3a39ce2",
+      "name": "Green Community Motor City retail centre",
+      "source": "estimate: neighbourhood retail among villas and six-storey flats",
+      "floors": 2,
+      "style": "commercial",
+      "wall": "#d3a27c",
+      "trim": "#8a4b32"
+    },
+    {
+      "id": "ddda612e",
+      "name": "The Pangolin, The Els Club",
+      "source": "restaurant building of the golf club, low",
+      "floors": 2,
+      "style": "commercial"
+    },
+    {
+      "id": "1df29fd7",
+      "name": "Dubai International Cricket Stadium",
+      "source": "height is an estimate; white circular roof carrying the Ring of Fire floodlights",
+      "height": 36,
+      "wall": "#eceae5"
+    },
+    {
+      "id": "5a0aa0b9",
+      "name": "City Centre Me'aisem",
+      "source": "large single-storey mall and hypermarket, mapped as one floor",
+      "height": 11,
+      "style": "mall",
+      "sign": "CITY CENTRE"
+    },
+    {
+      "id": "cd05eccd",
+      "name": "Alcove by Grovy / Taraf 1 Residence",
+      "source": "estimate: finished low-rise flats mapped with one floor; such JVC plots are G+4",
+      "floors": 5,
+      "style": "apartment"
+    },
+    {
+      "id": "840c1b68",
+      "name": "Diamond Views II",
+      "source": "estimate: finished low-rise flats mapped with one floor; such JVC plots are G+4",
+      "floors": 5,
+      "style": "apartment"
+    },
+    {
+      "id": "bdfd0f96",
+      "name": "Diamond Views IV",
+      "source": "estimate: finished low-rise flats mapped with one floor; such JVC plots are G+4",
+      "floors": 5,
+      "style": "apartment"
+    },
+    {
+      "id": "1aea5462",
+      "name": "Al Hassani",
+      "source": "estimate: finished low-rise flats mapped with one floor; such JVC plots are G+4",
+      "floors": 5,
+      "style": "apartment"
+    },
+    {
+      "id": "1cdabd85",
+      "name": "Al Amir Residence B",
+      "source": "estimate: finished low-rise flats mapped with one floor; such JVC plots are G+4",
+      "floors": 5,
+      "style": "apartment"
+    },
+    {
+      "id": "01265a18",
+      "name": "Elite Sports Residence 4 podium",
+      "source": "estimate: parking podium around the mapped tower",
+      "floors": 4,
+      "style": "apartment"
+    },
+    {
+      "id": "cc62e44c",
+      "name": "Elite Sports Residence 6 podium",
+      "source": "estimate: parking podium around the mapped tower",
+      "floors": 4,
+      "style": "apartment"
+    },
+    {
+      "id": "e72943a9",
+      "name": "Elite Sports Residence 9 podium",
+      "source": "estimate: parking podium around the mapped tower",
+      "floors": 4,
+      "style": "apartment"
+    },
+    {
+      "id": "d5c0500a",
+      "name": "Binghatti House",
+      "source": "Bayut: 27-storey residential building; Binghatti's off-white front of staggered box balconies, from memory",
+      "floors": 27,
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat"
+    },
+    {
+      "id": "86cf44fd",
+      "name": "Binghatti Lavender",
+      "source": "Bayut: 20 storeys; Binghatti's off-white front of staggered box balconies, from memory",
+      "floors": 20,
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat"
+    },
+    {
+      "id": "c5c9716c",
+      "name": "Binghatti Tulip",
+      "source": "Realty Hunting: 30 floors, single source; Binghatti's off-white front of staggered box balconies, from memory",
+      "floors": 30,
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat"
+    },
+    {
+      "id": "acd82c7c",
+      "name": "Binghatti Gardenia",
+      "source": "29 storeys by two listing sites, a third says 40; Binghatti's off-white front of staggered box balconies, from memory",
+      "floors": 29,
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat"
+    },
+    {
+      "id": "599df74f",
+      "name": "Binghatti Jasmine",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "b3cecb62",
+      "name": "Binghatti Gate",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "f9cc7e11",
+      "name": "Binghatti Orchid",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "ac4f9562",
+      "name": "Binghatti Apex",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "a9f01bee",
+      "name": "Binghatti Heights",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "dda444ce",
+      "name": "Binghatti Corner",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "e5343438",
+      "name": "Binghatti Emerald",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "75d0ef63",
+      "name": "Binghatti Royale",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "61facff8",
+      "name": "Binghatti Crest",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "38dec55b",
+      "name": "Binghatti Amberhall",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "3d8cf414",
+      "name": "Binghatti Amber",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "61d37b2e",
+      "name": "Binghatti Phoenix",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "8ef138ce",
+      "name": "Binghatti Venus",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "3eb06d39",
+      "name": "Binghatti Circle",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "22dfbfed",
+      "name": "Binghatti Ruby",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "1ef9d625",
+      "name": "Binghatti Azure",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "1e2ac4f6",
+      "name": "Binghatti Grove",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "247340bd",
+      "name": "Binghatti Luna",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "f35ab6cc",
+      "name": "Binghatti Nova",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "46f3c090",
+      "name": "Binghatti Hills",
+      "look": "balcony_corners",
+      "wall": "#e8e6e1",
+      "crown": "flat",
+      "source": "Binghatti's off-white front of staggered box balconies, from memory"
+    },
+    {
+      "id": "407b58d2",
+      "name": "Mulberry 1",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#6d5a48",
+      "source": "DAMAC Emirates Gardens, one beige design; floors as mapped"
+    },
+    {
+      "id": "e8fd9831",
+      "name": "Emirates Gardens 2 Mulberry 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#6d5a48",
+      "source": "DAMAC Emirates Gardens, one beige design; floors as mapped"
+    },
+    {
+      "id": "dcfdf3e0",
+      "name": "Emirates Gardens 2 Mulberry 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#6d5a48",
+      "source": "DAMAC Emirates Gardens, one beige design; floors as mapped"
+    },
+    {
+      "id": "20e603fb",
+      "name": "Mulberry 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#6d5a48",
+      "source": "DAMAC Emirates Gardens, one beige design; floors as mapped"
+    },
+    {
+      "id": "ca26740d",
+      "name": "Tuscan Residences Siena",
+      "style": "apartment",
+      "wall": "#dcb98a",
+      "trim": "#8a4b32",
+      "source": "DAMAC Tuscan Residences: ochre and terracotta, from memory"
+    },
+    {
+      "id": "2f410590",
+      "name": "Arezzo 1",
+      "style": "apartment",
+      "wall": "#dcb98a",
+      "trim": "#8a4b32",
+      "source": "DAMAC Tuscan Residences: ochre and terracotta, from memory"
+    },
+    {
+      "id": "53817164",
+      "name": "Tuscan Residence Siena 1",
+      "style": "apartment",
+      "wall": "#dcb98a",
+      "trim": "#8a4b32",
+      "source": "DAMAC Tuscan Residences: ochre and terracotta, from memory"
+    },
+    {
+      "id": "638bfb06",
+      "name": "Gardenia 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#6d5a48",
+      "source": "DAMAC Emirates Gardens, one beige design; floors as mapped"
+    },
+    {
+      "id": "49cc890a",
+      "name": "Gardenia 1",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#6d5a48",
+      "source": "DAMAC Emirates Gardens, one beige design; floors as mapped"
+    },
+    {
+      "id": "624d5ebe",
+      "name": "Rose 2",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#6d5a48",
+      "source": "DAMAC Emirates Gardens, one beige design; floors as mapped"
+    },
+    {
+      "id": "bff18c15",
+      "name": "Rose 1",
+      "style": "apartment",
+      "wall": "#dcc6a0",
+      "trim": "#6d5a48",
+      "source": "DAMAC Emirates Gardens, one beige design; floors as mapped"
+    },
+    {
+      "id": "c32e8ebf",
+      "name": "Mediterranean Tower",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e2cda6",
+      "trim": "#8a4b32",
+      "source": "Canal Residence West: five blocks in historic Mediterranean styles; floors as mapped"
+    },
+    {
+      "id": "e3724697",
+      "name": "Classic European Tower",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e2cda6",
+      "trim": "#8a4b32",
+      "source": "Canal Residence West: five blocks in historic Mediterranean styles; floors as mapped"
+    },
+    {
+      "id": "bd4ee52f",
+      "name": "Spanish Andalusian Tower",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e2cda6",
+      "trim": "#8a4b32",
+      "source": "Canal Residence West: five blocks in historic Mediterranean styles; floors as mapped"
+    },
+    {
+      "id": "b2022673",
+      "name": "Venetian Tower",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e2cda6",
+      "trim": "#8a4b32",
+      "source": "Canal Residence West: five blocks in historic Mediterranean styles; floors as mapped"
+    },
+    {
+      "id": "d526335d",
+      "name": "Arabian Tower",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e2cda6",
+      "trim": "#8a4b32",
+      "source": "Canal Residence West: five blocks in historic Mediterranean styles; floors as mapped"
+    },
+    {
+      "id": "35dd2608",
+      "name": "Lincoln Park, Northside Bldg",
+      "floors": 6,
+      "style": "apartment",
+      "look": "brick",
+      "wall": "#9a5f4a",
+      "trim": "#c9c4b8",
+      "crown": "flat",
+      "source": "DAMAC Lincoln Park, New York style brick; six floors as mapped on four of the five"
+    },
+    {
+      "id": "0c984d07",
+      "name": "Lincoln Park, Sheffield Bldg",
+      "floors": 6,
+      "style": "apartment",
+      "look": "brick",
+      "wall": "#9a5f4a",
+      "trim": "#c9c4b8",
+      "crown": "flat",
+      "source": "DAMAC Lincoln Park, New York style brick; six floors as mapped on four of the five"
+    },
+    {
+      "id": "a8d7f952",
+      "name": "Lincoln Park, Manhattan Bldg",
+      "floors": 6,
+      "style": "apartment",
+      "look": "brick",
+      "wall": "#9a5f4a",
+      "trim": "#c9c4b8",
+      "crown": "flat",
+      "source": "DAMAC Lincoln Park, New York style brick; six floors as mapped on four of the five"
+    },
+    {
+      "id": "738523dc",
+      "name": "Lincoln Park, Westside Bldg",
+      "floors": 6,
+      "style": "apartment",
+      "look": "brick",
+      "wall": "#9a5f4a",
+      "trim": "#c9c4b8",
+      "crown": "flat",
+      "source": "DAMAC Lincoln Park, New York style brick; six floors as mapped on four of the five"
+    },
+    {
+      "id": "5a57061f",
+      "name": "Lincoln Park, Lincoln park B",
+      "floors": 6,
+      "style": "apartment",
+      "look": "brick",
+      "wall": "#9a5f4a",
+      "trim": "#c9c4b8",
+      "crown": "flat",
+      "source": "DAMAC Lincoln Park, New York style brick; six floors as mapped on four of the five"
+    },
+    {
+      "id": "ab9c4788",
+      "name": "Spica Residential",
+      "source": "Metropolitan: five-storey residential development",
+      "floors": 5
+    },
+    {
+      "id": "69f0400a",
+      "name": "Autumn 2, Seasons Community",
+      "source": "estimate: Bayut calls the four Autumn blocks low-rise",
+      "floors": 5
+    },
+    {
+      "id": "bf55e33a",
+      "name": "Vincitore Palacio",
+      "style": "apartment",
+      "look": "arcade",
+      "wall": "#e6dcc6",
+      "source": "Vincitore's classical cream stone palace style; floors as mapped"
+    },
+    {
+      "id": "fb5386f3",
+      "name": "Elitz by Danube",
+      "style": "apartment",
+      "wall": "#ecebe7",
+      "glass": "blue",
+      "look": "balcony_bands",
+      "source": "Danube white bands and blue glass, from memory; floors as mapped"
+    },
+    {
+      "id": "290414d5",
+      "name": "Miraclz",
+      "style": "apartment",
+      "wall": "#d5dde4",
+      "glass": "blue",
+      "look": "balcony_bands",
+      "trim": "#3b6ea5",
+      "crown": "flat",
+      "podium": 3,
+      "source": "floors as mapped; photographs on propsearch.ae/dubai/miraclz-by-danube; black louvred base, blue glass between white bands"
+    },
+    {
+      "id": "51a78549",
+      "name": "ISD Dome",
+      "crown": "dome",
+      "wall": "#f0efeb",
+      "source": "white sports dome"
+    },
+    {
+      "id": "9d2276d1",
+      "name": "Dubai Science Park headquarters tower",
+      "style": "glass",
+      "source": "twin office towers; floors as mapped"
+    },
+    {
+      "id": "925ca72b",
+      "name": "Dubai Science Park headquarters tower",
+      "style": "glass",
+      "source": "twin office towers; floors as mapped"
+    },
+    {
+      "id": "71324b5c",
+      "name": "FIVE Jumeirah Village",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-west-five.ts | Propsearch photographs and text: 60 storeys, 266 m, opened 2019, WS Atkins; every floor turned by 30 degrees; CTBUH list 61 floors; words on the wall: FIVE / فايف - white letters, the V large with serifs, on a black slate panel about 7 m wide in the white groun",
+      "floors": 61,
+      "height": 266,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "crown": "flat",
+      "podium": 5,
+      "wall": "#e4e6e3",
+      "trim": "#f2f0ea"
+    },
+    {
+      "id": "c9d8371e",
+      "name": "Circle Mall",
+      "sign": "CIRCLE MALL",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "6fcd83fc",
+      "name": "City Centre Al Barsha",
+      "sign": "MY CITY CENTRE",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "76c11fef",
+      "name": "Holiday Inn Dubai Jumeirah Village Circle by IHG",
+      "sign": "HOLIDAY INN",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "a20dff7b",
+      "name": "Holiday Inn & Suites Dubai Science Park by IHG",
+      "sign": "HOLIDAY INN",
+      "look": "punched",
+      "wall": "#c9bba2",
+      "trim": "#8a4b32",
+      "glass": "black",
+      "crown": "flat",
+      "source": "name on the building; floors as mapped where known; photographs on propsearch.ae/dubai/holiday-inn-dubai-science-park"
+    },
+    {
+      "id": "c621ce80",
+      "name": "Four Points by Sheraton Production City",
+      "sign": "FOUR POINTS",
+      "source": "name on the building; floors as mapped where known"
+    },
+    {
+      "id": "bae5d70d",
+      "name": "Studio One Hotel",
+      "sign": "STUDIO ONE",
+      "source": "name on the building; floors as mapped where known"
+    }
+  ]
+}

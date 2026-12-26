@@ -1,0 +1,647 @@
+{
+  "area": "Deira, Port Saeed, Al Garhoud, airport, Al Mamzar, Deira Islands",
+  "buildings": [
+    {
+      "id": "07271488",
+      "name": "Deira Tower",
+      "wall": "#c9c4b8",
+      "source": "colours and facade from general knowledge; seen in DubaiStreetsWalker jxVTOTPYNBk-3, WY_W5KNnlMs-1 (sign on the entrance canopy), rnS8u5M364E-1: grey-beige concrete, concave front of small arched openings between blank side walls; wide podium of 2 arcaded storeys and about 4 storeys of concrete screen with narrow vertical slots",
+      "look": "grid",
+      "podium": 6
+    },
+    {
+      "id": "8db82058",
+      "name": "Dubai Creek Tower",
+      "floors": 29,
+      "height": 117,
+      "source": "Wikipedia: Dubai Creek Tower (Deira), 27 floors, 117 m | propsearch.ae/dubai/dubai-creek-tower-deira and CTBUH: 117 m, 29 storeys, 1995; photographs",
+      "style": "glass",
+      "look": "balcony_stacks",
+      "glass": "blue",
+      "crown": "dome",
+      "podium": 3,
+      "wall": "#d8d4c8",
+      "trim": "#f2f0ea"
+    },
+    {
+      "id": "0e384e53",
+      "name": "Dubai Chamber",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "06f209f7",
+      "name": "Radisson Blu Hotel Dubai Deira Creek",
+      "wall": "#d3c3a5",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "698b1adb",
+      "name": "Deira Twin Towers",
+      "wall": "#d9cdb8",
+      "glass": "blue",
+      "source": "colours and facade from general knowledge; 22 floors and 102 m each on Bayut, the mapped tower parts say 24 and 110"
+    },
+    {
+      "id": "d5e4e10f",
+      "name": "Hilton Dubai Creek",
+      "floors": 17,
+      "height": 70,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "black",
+      "trim": "#8f9296",
+      "source": "SKYDB: 17 floors, 70 m, 2001, architect Carlos Ott; colours and facade from general knowledge"
+    },
+    {
+      "id": "938ca467",
+      "name": "Hyatt Regency Dubai",
+      "wall": "#d8c9ae",
+      "source": "colours and facade from general knowledge; height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12",
+      "height": 107.9
+    },
+    {
+      "id": "ad1c41ff",
+      "name": "Dubai Hospital",
+      "wall": "#efeae0",
+      "source": "colours and facade from general knowledge; height published: https://www.gcaa.gov.ae/en/ais/AIPHtmlFiles/AIP/Current/AIRACs/2026-P14/pdf/AD-2.OMDB.pdf, read 2026-12",
+      "height": 64.3
+    },
+    {
+      "id": "ddfd56ba",
+      "name": "City Centre Deira",
+      "remove": true,
+      "source": "part of a hand-made model, landmarks/big-east-deira.ts"
+    },
+    {
+      "id": "0466e03a",
+      "name": "Crowne Plaza Dubai Deira",
+      "floors": 6,
+      "height": 24,
+      "source": "IHG amenities page: 6 floors; height estimated from the storeys"
+    },
+    {
+      "id": "a6f5853b",
+      "name": "Ramada Plaza by Wyndham Dubai Deira",
+      "floors": 6,
+      "height": 22,
+      "source": "Expedia and Orbitz: 6 floors; height estimated from the storeys"
+    },
+    {
+      "id": "60ecac7e",
+      "name": "Grand Excelsior Hotel Deira",
+      "floors": 5,
+      "height": 19,
+      "source": "hotel listings: 5 floors; height estimated from the storeys; seen in DubaiStreetsWalker 7a3lzGQPKPY-1 (name in Arabic): white with long blue window ribbons and a white roof frame",
+      "look": "ribbon",
+      "wall": "#f0f0ed",
+      "glass": "blue"
+    },
+    {
+      "id": "ebc9007f",
+      "name": "ibis Al Rigga",
+      "floors": 5,
+      "height": 19,
+      "source": "Accor and two trade directories: 4 floors, taken as 4 above the ground floor; HotelPlanner says 9; height estimated from the storeys"
+    },
+    {
+      "id": "7f691cc5",
+      "name": "Hues Boutique Hotel",
+      "floors": 5,
+      "height": 19,
+      "source": "Hotels.com: 5 floors; one directory says 6; height estimated from the storeys"
+    },
+    {
+      "id": "e92d9dc9",
+      "name": "Star Metro Deira Hotel Apartments",
+      "floors": 11,
+      "height": 38,
+      "source": "Hotels.com and Expedia: 11 floors; height estimated from the storeys"
+    },
+    {
+      "id": "e96d408d",
+      "name": "Fortune Grand Hotel",
+      "floors": 5,
+      "height": 20,
+      "source": "several listings: 5 floors; one says 7; height estimated from the storeys"
+    },
+    {
+      "id": "3b63e8ec",
+      "name": "Fortune Pearl Hotel",
+      "floors": 5,
+      "height": 19,
+      "source": "Travel Weekly: 5 floors; one listing says 4; height estimated from the storeys"
+    },
+    {
+      "id": "fb519e9e",
+      "name": "Royalton Hotel",
+      "floors": 4,
+      "height": 16,
+      "source": "two listings: 4 floors; height estimated from the storeys"
+    },
+    {
+      "id": "ca889fda",
+      "name": "Saffron Boutique Hotel",
+      "floors": 4,
+      "height": 16,
+      "source": "Hotels.com: 4 floors; height estimated from the storeys"
+    },
+    {
+      "id": "07a4cf74",
+      "name": "Landmark Grand Hotel",
+      "floors": 8,
+      "height": 30,
+      "source": "Hotels.com: 8 floors; one directory says 7; height estimated from the storeys"
+    },
+    {
+      "id": "f1914020",
+      "name": "Studio M Arabian Plaza",
+      "floors": 4,
+      "height": 17,
+      "source": "Hotels.com and Expedia: 4 floors; height estimated from the storeys"
+    },
+    {
+      "id": "876ac800",
+      "name": "Studio M Arabian Plaza",
+      "floors": 4,
+      "height": 17,
+      "source": "Hotels.com and Expedia: 4 floors; height estimated from the storeys"
+    },
+    {
+      "id": "2f23b6fa",
+      "name": "Millennium Airport Hotel",
+      "floors": 8,
+      "height": 31,
+      "source": "Hotels.com: 8 floors; height estimated from the storeys"
+    },
+    {
+      "id": "ede337b0",
+      "name": "The Square",
+      "floors": 6,
+      "height": 22,
+      "source": "three brokers: residential blocks of ground floor plus 5; height estimated from the storeys"
+    },
+    {
+      "id": "fc6f3a8b",
+      "name": "Centara Mirage Beach Resort",
+      "floors": 9,
+      "height": 34,
+      "source": "Green Apple Travel: 9 floors; place points of the resort surround this outline; height estimated from the storeys"
+    },
+    {
+      "id": "e0edca72",
+      "name": "Dubai Airport Concourse B",
+      "height": 30,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "wall": "#c9ced2",
+      "source": "height above the apron: end-wall glass up to 29 m (Permasteelisa); the published 49.5 m include the levels below ground; colours and facade from general knowledge"
+    },
+    {
+      "id": "27da931c",
+      "name": "Dubai Airport Concourse A",
+      "height": 30,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "wall": "#c9ced2",
+      "source": "estimated from its twin Concourse B; the published 40 m include the levels below ground; colours and facade from general knowledge"
+    },
+    {
+      "id": "5636c773",
+      "name": "Dubai Airport Concourse D",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "colours and facade from general knowledge; height published: https://media.dubaiairports.ae/download/cb6d4011-5496-4930-aaf6-352d392cd049/concoursedfactfile.pdf, read 2026-12",
+      "height": 27,
+      "remove": true
+    },
+    {
+      "id": "578a85dc",
+      "name": "Dubai Tower",
+      "look": "punched",
+      "wall": "#cbb9a6",
+      "podium": 7,
+      "source": "seen in DubaiStreetsWalker NWLONA9VOQ0-1, lOjsY8hzlAM-1, 4fvMppG_sVY-1: beside Choithrams, east of Deira Tower; beige tower over a grey egg-crate concrete screen of about 6 storeys, #8d9094"
+    },
+    {
+      "id": "f1bf3a30",
+      "name": "Tower with McDonald's west of Deira Tower",
+      "look": "punched",
+      "wall": "#cbb5a6",
+      "trim": "#2f7f6f",
+      "glass": "teal",
+      "source": "skyscrapercenter.com: 100 m, 22 floors",
+      "height": 100,
+      "floors": 22
+    },
+    {
+      "id": "8bf22b5f",
+      "name": "Curved building on the east side of Baniyas Square",
+      "floors": 10,
+      "look": "punched",
+      "wall": "#c9a684",
+      "glass": "green",
+      "source": "seen in DubaiStreetsWalker UcouqOMyCnw-1, jxVTOTPYNBk-3, 71923aAVx58-2: 10 storeys in the middle, 8 in the curved wings (counted, plus or minus 1); small square windows, tall arched dark glass bays, 2-storey arched base; no name read, matched by the curved outline beside the metro entrance"
+    },
+    {
+      "id": "94f59569",
+      "name": "Emirates NBD",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#6b5a4a",
+      "glass": "gold",
+      "source": "seen in DubaiStreetsWalker 4lz-TTzG4lw-1, rYpGaNOGAsE-1: gold mirror glass in vertical bays over a brown colonnade of 2 storeys, purple band with the sign EMIRATES ISLAMIC; the adjoining outline 881fdeda may be part of it, unsure"
+    },
+    {
+      "id": "e4afaf84",
+      "name": "Naif Market",
+      "floors": 2,
+      "look": "arcade",
+      "wall": "#d8c09a",
+      "trim": "#f2f0ea",
+      "source": "seen in DubaiStreetsWalker wfL65h2GiCY-2, kUaZ7uxXc-c-2: sand render, shops behind an arcade of scalloped arches, blank recessed panels above, white pierced parapet; colour judged from dusk light. Its own sign was not read; matched by its place opposite the sign AL MANAL CENTRE"
+    },
+    {
+      "id": "f2a6a254",
+      "name": "Gift Land Centre",
+      "floors": 9,
+      "look": "balcony_bands",
+      "wall": "#ebeae6",
+      "trim": "#4b4e52",
+      "source": "seen in DubaiStreetsWalker fC42ObNMnxQ-2, 7ztjrT_zcEw-1, Hqh-Sf4gZmg-1, jxVTOTPYNBk-2: 2 shop storeys and about 7 of balconies (counted, plus or minus 1), white frame with dark rails; board of Al Fahim Clinic on the same corner"
+    },
+    {
+      "id": "16829bdb",
+      "name": "Giordano building",
+      "look": "balcony_stacks",
+      "wall": "#c9c7c2",
+      "source": "seen in DubaiStreetsWalker 7ztjrT_zcEw-1, jxVTOTPYNBk-2, Hqh-Sf4gZmg-1: light grey, stepped projecting balconies, cream shop band along the corner"
+    },
+    {
+      "id": "905892a9",
+      "name": "Jovial Centre",
+      "wall": "#d5d3cf",
+      "glass": "green",
+      "source": "seen in DubaiStreetsWalker S-dIXpOFLLw-2, rYpGaNOGAsE-2: dark green glass corner under a light grey curved band, light grey stepped balconies beside it"
+    },
+    {
+      "id": "bb1ef97f",
+      "name": "Boot House corner",
+      "floors": 7,
+      "look": "balcony_bands",
+      "wall": "#dddcd8",
+      "source": "seen in DubaiStreetsWalker GUNZRRzjJ_8-2, lOjsY8hzlAM-3, BYyBtq93A3E-2: shop, dark mezzanine and 5 storeys of wavy balconies with glass rails, light grey panels"
+    },
+    {
+      "id": "84fe38f2",
+      "name": "Vienna Hotel",
+      "floors": 6,
+      "look": "punched",
+      "wall": "#e9e8e6",
+      "source": "seen in DubaiStreetsWalker lOjsY8hzlAM-3, 4fvMppG_sVY-3: white, small square windows, blue vertical sign"
+    },
+    {
+      "id": "c6db66a7",
+      "name": "Block north of Al Sabkha bus station",
+      "floors": 6,
+      "look": "arabic",
+      "wall": "#d2ba97",
+      "source": "seen in DubaiStreetsWalker GUNZRRzjJ_8-2, T85kFgVOmKA-2, XwY9f-4v098-2: sand coloured, grouped arched openings, small oriels at the corner; matched by its place at the bus station"
+    },
+    {
+      "id": "0f413cb6",
+      "name": "Building over Kashkha, Naif Road",
+      "floors": 7,
+      "look": "punched",
+      "wall": "#ecebe8",
+      "source": "seen in DubaiStreetsWalker q28cSip6HqY-3, SXkvoqAwMTk-2: white classical front, tall arched windows on the first floor, small hoods over the windows above"
+    },
+    {
+      "id": "5396a7e5",
+      "name": "Pak Rose Restaurant building",
+      "floors": 3,
+      "look": "punched",
+      "wall": "#dcd3c4",
+      "source": "seen in DubaiStreetsWalker 5VBNfbqDclM-3: cream, white fins at the corner, orange and white board along the whole ground floor"
+    },
+    {
+      "id": "da1316e4",
+      "name": "Block next to Pak Rose, Hor Al Anz Street",
+      "floors": 3,
+      "look": "arabic",
+      "wall": "#e8e0d2",
+      "source": "seen in DubaiStreetsWalker 5VBNfbqDclM-3: cream, rows of arched balcony openings; matched as the next building along the street"
+    },
+    {
+      "id": "6fd240b5",
+      "name": "Talal Supermarket building",
+      "floors": 4,
+      "look": "balcony_bands",
+      "wall": "#9a9d90",
+      "source": "seen in DubaiStreetsWalker 6-QY0um4tpM-2: rounded corner, bands of grey-green metal panels with recessed balconies; sign TALAL MARKET. The mapped outline has no rounded corner, so the match is likely, not certain"
+    },
+    {
+      "id": "c030b9d7",
+      "name": "Building of Bustan Mandi, Deira Enrichment Project",
+      "floors": 5,
+      "look": "punched",
+      "wall": "#d0bda3",
+      "trim": "#4b4e52",
+      "podium": 2,
+      "source": "seen in DubaiStreetsWalker AzAbselQaBM-3, BFWJAA0yZPc-2, ji9ATkiNYG0-1: 2 tall shop storeys in stone piers and 3 storeys above, narrow paired windows, dark metal balconies, roof pergola. Matched to the nearest outline, 6 m from the mapped restaurant, so likely, not certain. 15 m in the map is low for 5 storeys with tall shops"
+    },
+    {
+      "id": "590dacf1",
+      "name": "Hyatt Place Dubai Baniyas Square",
+      "look": "panels",
+      "wall": "#b8624f",
+      "trim": "#a7b3bb",
+      "glass": "teal",
+      "source": "seen in DubaiStreetsWalker z2qeI8LcGN8-1 (roof sign), JAu0HDbpRds-3, 1tPnuesH4jU-1: terracotta panel box, teal glass corner strip, glazed two-storey base"
+    },
+    {
+      "id": "aa00acca",
+      "name": "Deira Palace Hotel",
+      "floors": 6,
+      "look": "arabic",
+      "wall": "#6f5751",
+      "trim": "#f2f0ea",
+      "source": "seen in DubaiStreetsWalker CkndRGHb28Y-3: mauve-brown zigzag front, pointed arches over white balconies, blue vertical signs"
+    },
+    {
+      "id": "c6123ed3",
+      "name": "Tara Hotel",
+      "look": "balcony_bands",
+      "wall": "#e2b9b5",
+      "trim": "#f2f0ea",
+      "source": "seen in DubaiStreetsWalker qgKnrcEbKiw-2: pink curved corner, white balustrades on every floor, crimson vertical sign"
+    },
+    {
+      "id": "0a63467f",
+      "name": "Bank Saderat Iran",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#d3d1c2",
+      "trim": "#1f2224",
+      "glass": "teal",
+      "source": "seen in DubaiStreetsWalker 79RZGKYjQZk-2 (roof sign), AXau7flNcaw-1: pale reflective glass boxes stepping up one corner, dark teal curtain wall with pale curved panels"
+    },
+    {
+      "id": "9a2929d6",
+      "name": "Al Masraf tower",
+      "look": "grid",
+      "wall": "#ebe9e2",
+      "glass": "black",
+      "source": "seen in DubaiStreetsWalker x7EHjxMnt2s-1 (roof sign), 4IUu3EqhG9c-1, 374O2gyaW5E-2: white grid of narrow dark windows in pairs"
+    },
+    {
+      "id": "ffd92372",
+      "name": "Al Futtaim",
+      "look": "fins",
+      "wall": "#c6cacb",
+      "glass": "teal",
+      "source": "seen in DubaiStreetsWalker YG6zQ0IwJW8-1 (sign), swnbQuA7kF8-1: grey-white vertical piers, teal glass between"
+    },
+    {
+      "id": "200aaae3",
+      "name": "Al Ghurair Centre",
+      "style": "mall",
+      "wall": "#d9a67e",
+      "trim": "#dcd0b4",
+      "source": "seen in DubaiStreetsWalker mUmPaU4pmmM-3 (gold letters), YG6zQ0IwJW8-1: apricot-tan mall podium under beige balcony blocks"
+    },
+    {
+      "id": "cbb48244",
+      "name": "Lotus Grand Hotel",
+      "look": "punched",
+      "wall": "#e4e3dc",
+      "glass": "bronze",
+      "source": "seen in DubaiStreetsWalker fGN1yut8aMI-3 (name on the wall): flat off-white tile front, small square bronze windows, dark glass base"
+    },
+    {
+      "id": "daf69c8b",
+      "name": "Delta Center building",
+      "trim": "#8a4b32",
+      "source": "seen in DubaiStreetsWalker LfOhPJsu718-2, mUmPaU4pmmM-1: red-brown plank cladding on the lower floors, wide white fascia; tower wall unsure"
+    },
+    {
+      "id": "03af304f",
+      "name": "Al Maya building",
+      "look": "balcony_bands",
+      "wall": "#dcd8d0",
+      "source": "seen in DubaiStreetsWalker YG6zQ0IwJW8-3, y_e1sgZcqh8-2: rounded corner, off-white balcony bands, blue awnings"
+    },
+    {
+      "id": "8885a014",
+      "name": "Al Bassam Centre",
+      "floors": 5,
+      "look": "balcony_bands",
+      "wall": "#b8968a",
+      "source": "seen in DubaiStreetsWalker Rg23Wpy37wA-3: dusty pink-brown, long solid balcony bands with cut corners"
+    },
+    {
+      "id": "d2582227",
+      "name": "Waterview Executive Apartments",
+      "look": "balcony_stacks",
+      "wall": "#ddd3c3",
+      "glass": "teal",
+      "crown": "stepped",
+      "source": "seen in DubaiStreetsWalker AH4XyaA5o9c-2 (name on the crown): warm cream, deep balcony stacks, teal window strip, stepped top"
+    },
+    {
+      "id": "618cd7de",
+      "name": "Block beside Waterview (Mexa Casiani shop)",
+      "look": "balcony_stacks",
+      "wall": "#d3ccbf",
+      "trim": "#4b4e52",
+      "source": "seen in DubaiStreetsWalker AH4XyaA5o9c-2: next to Waterview, small round balconies with black rails, arched top window; matched by position and 13 storeys"
+    },
+    {
+      "id": "cba42079",
+      "remove": true
+    },
+    {
+      "id": "b561f665",
+      "remove": true
+    },
+    {
+      "id": "c43069da",
+      "remove": true
+    },
+    {
+      "id": "22318f75",
+      "remove": true
+    },
+    {
+      "id": "4b5b4009",
+      "remove": true
+    },
+    {
+      "id": "f623d8d0",
+      "remove": true
+    },
+    {
+      "id": "ddd95a13",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "63832f85",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "f93f82ed",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "4cdd79fe",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "99482114",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "ab248586",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "b1e3dbf0",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "517a5db1",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "343cb714",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "ad52e77d",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "f9309954",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "7a4ef4c5",
+      "height": 7.4,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c9aa80",
+      "trim": "#6d5a48",
+      "source": "street frames of December 2026 (S05); height by eye"
+    },
+    {
+      "id": "74d27c95",
+      "height": 25,
+      "floors": 7,
+      "look": "arabic",
+      "wall": "#cfb691",
+      "source": "street frame of December 2026 (S05): round corner, shops, arched first floor, five floors above"
+    },
+    {
+      "id": "82a2d1b9",
+      "height": 15,
+      "floors": 4,
+      "look": "balcony_corners",
+      "wall": "#c79468",
+      "source": "street frame of December 2026 (S05): four brown storeys over shops"
+    },
+    {
+      "id": "782bc9fc",
+      "height": 8,
+      "floors": 1,
+      "style": "mosque",
+      "look": "mosque",
+      "wall": "#c49a72",
+      "source": "street frame of December 2026 (S05): brown mosque with a low dome and a square minaret"
+    },
+    {
+      "id": "0c2b8422",
+      "height": 27,
+      "floors": 8,
+      "wall": "#e2e7e8",
+      "trim": "#a7b3bb",
+      "source": "street frame of December 2026 (S05): eight white and pale blue storeys"
+    },
+    {
+      "id": "01091f11",
+      "remove": true,
+      "source": "street frames of December 2026 (S05): an empty plot of rubble behind red and white posts"
+    }
+  ]
+}

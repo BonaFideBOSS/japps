@@ -1,0 +1,620 @@
+{
+  "area": "marina-west",
+  "buildings": [
+    {
+      "id": "347833e8",
+      "name": "Dorra Bay",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "e8d1c2ba",
+      "name": "Durrat al Marsa",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "d7895326",
+      "name": "durratBase, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "048501a1",
+      "name": "durratHut, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "413d1a18",
+      "name": "The Jewels",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "eac54091",
+      "name": "The Jewels",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "fb1b16eb",
+      "name": "The Jewels",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "1bc93265",
+      "name": "The Sea Residence",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "93622e43",
+      "name": "rowSouth, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "414835a8",
+      "name": "rowNorth, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "35df7a45",
+      "name": "houseA, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "1219c260",
+      "name": "houseB, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "eb6b659e",
+      "name": "houseC, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "5c80ef10",
+      "name": "houseD, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "8ce4d2db",
+      "name": "shopsSouth, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "6c286f38",
+      "name": "shopsNorth, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "14c2b7a2",
+      "name": "kioskS, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "b9d2e068",
+      "name": "kioskN, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "e84bc298",
+      "name": "Marina Promenade Guard House",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "41aa36fc",
+      "name": "Al Sahab 1",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "8eb967e6",
+      "name": "Al Sahab 2",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "3c68a3da",
+      "name": "sahabBase, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "638eff9a",
+      "name": "sahabRow, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "80d799ed",
+      "name": "sahabPool, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "15333c6f",
+      "name": "quayRow, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "5cd87efb",
+      "name": "quayRow2, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "8d21bc3b",
+      "name": "quayHut, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "6f0c5606",
+      "name": "quayHut2, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "e66e8810",
+      "name": "bayBase, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "9bdd52ba",
+      "name": "bayHut1, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "50125062",
+      "name": "bayHut2, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "72ae832d",
+      "name": "bayHut3, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "9e49e7d6",
+      "name": "Continental Tower",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "c2d2c086",
+      "name": "Luna Bay",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "a93ed309",
+      "name": "Marina Residences",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "8b1aa8fa",
+      "name": "LIV Residence",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "eb353a6e",
+      "name": "parkRow1, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "8dae9c46",
+      "name": "parkRow2, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "fc777c09",
+      "name": "Pelagos",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "e3922325",
+      "name": "Marina Shores",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "7ae14839",
+      "name": "substation, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "616ffb12",
+      "name": "Trident Grand Residence",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "1348bffd",
+      "name": "The Royal Oceanic",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "b3abd812",
+      "name": "Sky View Tower",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "6ae9fe8f",
+      "name": "Botanica Tower",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "609ce96a",
+      "name": "Al Habtoor Business Tower",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "cd1fa880",
+      "name": "northA, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "9c7bf421",
+      "name": "northB, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "25c6faa8",
+      "name": "villaE0, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "2cbfaea5",
+      "name": "villaE1, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "8b467696",
+      "name": "villaE2, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "5694c8ab",
+      "name": "villaE3, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "e97305a3",
+      "name": "villaE4, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "a618eecb",
+      "name": "villaE5, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "dabe5cdd",
+      "name": "villaE6, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "f4272a27",
+      "name": "villaE7, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "2cb5d1e3",
+      "name": "villaE8, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "e94039fd",
+      "name": "villaE9, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "f157cb45",
+      "name": "villaE10, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "e9090632",
+      "name": "villaE11, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "53386546",
+      "name": "villaE12, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "27d4e41e",
+      "name": "villaE13, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "213c78c4",
+      "name": "villaE14, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "e81550b4",
+      "name": "villaE15, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "860c8227",
+      "name": "villaE16, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "9e8d869a",
+      "name": "villaE17, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "996d75b6",
+      "name": "villaE18, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "0281e295",
+      "name": "villaE19, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "ba263723",
+      "name": "villaE20, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "6c383751",
+      "name": "villaE21, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "756c632b",
+      "name": "villaE22, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "405f785f",
+      "name": "villaE23, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "254989ba",
+      "name": "villaE24, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "123e1c75",
+      "name": "villaE25, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "ae7d882e",
+      "name": "villaE26, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "12793bba",
+      "name": "villaE27, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "e1c3bb01",
+      "name": "villaE28, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "4249e3e1",
+      "name": "villaE29, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "747497a4",
+      "name": "villaE30, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "8df3cdf3",
+      "name": "villaE31, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "0dcfaba1",
+      "name": "villaW0, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "4b89ba45",
+      "name": "villaW1, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "984e92a9",
+      "name": "villaW2, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "6d509319",
+      "name": "villaW3, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "b8af1ecc",
+      "name": "villaW4, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "f4e8c24d",
+      "name": "villaW5, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "92ff7f83",
+      "name": "villaW6, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "aea0580a",
+      "name": "villaW7, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "fe398cb1",
+      "name": "villaW8, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "ba29b7d2",
+      "name": "villaW9, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "816b14c7",
+      "name": "villaW10, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "2a099ce6",
+      "name": "villaW11, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "59362984",
+      "name": "lodgeN, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "6146da68",
+      "name": "lodgeS, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "9df9723b",
+      "name": "dmtCourt, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "c7feddd7",
+      "name": "dmtSouth, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "3a8f20b7",
+      "name": "dmtSouth2, Dubai Marina west bank",
+      "remove": true,
+      "source": "landmarks/marina-west*.ts draws it"
+    },
+    {
+      "id": "c1d762bc",
+      "name": "Pavilion on the promenade",
+      "height": 4.6,
+      "floors": 1,
+      "style": "commercial",
+      "look": "curtain",
+      "wall": "#d8d4c8",
+      "crown": "flat",
+      "source": "mapped outline; no picture, looks are a guess"
+    },
+    {
+      "id": "27ed6acf",
+      "height": 3.4,
+      "style": "commercial",
+      "look": "plain",
+      "wall": "#cfc2ac",
+      "source": "small hut on Park Island; a guess"
+    },
+    {
+      "id": "d29499ef",
+      "height": 3.4,
+      "style": "commercial",
+      "look": "plain",
+      "wall": "#cfc2ac",
+      "source": "small hut on Park Island; a guess"
+    },
+    {
+      "id": "6f528a8c",
+      "name": "Habtoor Grand Resort",
+      "remove": true,
+      "source": "landmarks/marina-west-street.ts draws it"
+    }
+  ]
+}

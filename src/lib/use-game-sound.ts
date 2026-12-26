@@ -109,18 +109,23 @@ function playSound(sound: Sound) {
   }
 }
 
+function setEnabled(next: boolean) {
+  if (next === getEnabled()) return;
+  fallbackEnabled = next;
+  try {
+    localStorage.setItem(storageKey, next ? "on" : "off");
+  } catch {
+    // The preference still works for this session.
+  }
+  window.dispatchEvent(new Event(preferenceEvent));
+}
+
 export function useGameSound() {
   const enabled = useSyncExternalStore(subscribe, getEnabled, () => true);
   function toggle() {
     const next = !getEnabled();
-    fallbackEnabled = next;
-    try {
-      localStorage.setItem(storageKey, next ? "on" : "off");
-    } catch {
-      // The preference still works for this session.
-    }
-    window.dispatchEvent(new Event(preferenceEvent));
+    setEnabled(next);
     if (next) playSound("move");
   }
-  return { enabled, toggle, play: playSound };
+  return { enabled, setEnabled, toggle, play: playSound };
 }

@@ -1,0 +1,14 @@
+{
+  "area": "Palm Jumeirah",
+  "buildings": [
+    {
+      "id": "fe76e4de",
+      "name": "Atlantis shopping arcade",
+      "style": "mall",
+      "look": "arcade",
+      "wall": "#dcc3a2",
+      "source": "modelled in landmarks/palm-atlantis.ts, the outline goes",
+      "remove": true
+    }
+  ]
+}

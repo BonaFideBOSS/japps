@@ -1,0 +1,4396 @@
+[
+  {
+    "name": "DIAC Park",
+    "at": [25.13095, 55.42357],
+    "do": "add",
+    "kind": "leisure",
+    "why": "the park between the campuses had no name"
+  },
+  {
+    "name": "Atlantis Dive Centre, Palm Jumeirah Dubai",
+    "at": [25.136835, 55.124357],
+    "do": "move",
+    "to": [25.13045, 55.11713],
+    "why": "dive centre of the hotel by its web address; exact place not known, may be closed"
+  },
+  {
+    "name": "Atlantis The Royal Residences",
+    "at": [25.098767, 55.124344],
+    "do": "move",
+    "to": [25.13826, 55.1278],
+    "why": "official page of the flats beside the hotel"
+  },
+  {
+    "name": "Atyab Al Marshoud - Mall of the Emirates | أطياب المرشود - مول الإمارا",
+    "at": [25.115035, 55.194771],
+    "do": "move",
+    "to": [25.11794, 55.20051],
+    "why": "shop in the mall, no other pin there"
+  },
+  {
+    "name": "Bally - Mall of the Emirates",
+    "at": [25.175102, 55.243876],
+    "do": "move",
+    "to": [25.11794, 55.20051],
+    "why": "shop in the mall (level 1), no other pin there; entry of 2023, may be closed"
+  },
+  {
+    "name": "Bottega Veneta Dubai Mall of Emirates",
+    "at": [25.204977, 55.271056],
+    "do": "move",
+    "to": [25.11794, 55.20051],
+    "why": "shop in the mall (Fashion Dome, first floor)"
+  },
+  {
+    "name": "Chloé Mall of the Emirates",
+    "at": [25.112449, 55.188794],
+    "do": "move",
+    "to": [25.11794, 55.20051],
+    "why": "shop in the mall (first floor), no other pin there"
+  },
+  {
+    "name": "Dubai International Airport",
+    "at": [25.260048, 55.368745],
+    "do": "move",
+    "to": [25.252, 55.3673],
+    "why": "one label for the whole airport, today 900 m north of its middle"
+  },
+  {
+    "name": "DUBAI SC MALL OF THE EMIRATES",
+    "at": [25.110831, 55.184354],
+    "do": "move",
+    "to": [25.11794, 55.20051],
+    "as": "Calzedonia",
+    "why": "Calzedonia shop in the mall by its web address"
+  },
+  {
+    "name": "ESAW Student Accommodation",
+    "at": [25.136485, 55.253763],
+    "do": "move",
+    "to": [25.14235, 55.2548],
+    "as": "ESAW Manor",
+    "why": "wrong place"
+  },
+  {
+    "name": "Hublot Dubai Mall of The Emirates Boutique",
+    "at": [25.114807, 55.191817],
+    "do": "move",
+    "to": [25.11794, 55.20051],
+    "why": "shop in the mall, no other pin there"
+  },
+  {
+    "name": "TWG Tea at Mall of Emirates",
+    "at": [25.169595, 55.241695],
+    "do": "move",
+    "to": [25.11794, 55.20051],
+    "why": "tea house in the mall, no other pin there"
+  },
+  {
+    "name": "University Of Birmingham Dubai",
+    "at": [25.123641, 55.411595],
+    "do": "move",
+    "to": [25.1319, 55.42269],
+    "why": "wrong place"
+  },
+  {
+    "name": "Zegna Boutique (Mall of The Emirates)",
+    "at": [25.113914, 55.193404],
+    "do": "move",
+    "to": [25.11794, 55.20051],
+    "why": "shop in the mall (Fashion Dome, level 2), no other pin there"
+  },
+  {
+    "name": "Dubai Design District",
+    "at": [25.187471, 55.297635],
+    "do": "rename",
+    "as": "d3 management, Building 3",
+    "why": "doubles the district name"
+  },
+  {
+    "name": "University of Wollongong in Dubai - Block 15",
+    "at": [25.103704, 55.164907],
+    "do": "rename",
+    "as": "Middlesex University - Block 15",
+    "why": "still called University of Wollongong, the block is Middlesex now"
+  },
+  {
+    "name": "1762",
+    "at": [25.124762, 55.120564],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "1847 Grooming",
+    "at": [25.209634, 55.259426],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "1847 Men's Spa",
+    "at": [25.209869, 55.259029],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "88 Seoul",
+    "at": [25.127184, 55.12311],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "A Cappella",
+    "at": [25.12769, 55.123793],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Acuario Hotel Atlantis the Palm Dubai",
+    "at": [25.132288, 55.118651],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "ADCB, Mall of the Emirates Branch",
+    "at": [25.115773, 55.19253],
+    "do": "remove",
+    "why": "0.8 km off; double of the bank's pin in the mall"
+  },
+  {
+    "name": "Al Safadi Restaurant The Pointe",
+    "at": [25.125604, 55.123667],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Al Wasl, Jumeirah 1, Dubai",
+    "at": [25.21125, 55.258345],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Apple Mall of the Emirates",
+    "at": [25.109131, 55.195529],
+    "do": "remove",
+    "why": "1.1 km off; double of Apple in the mall"
+  },
+  {
+    "name": "Applebees at the Pointe",
+    "at": [25.128602, 55.12409],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Aquadventure - Atlantis Hotel - The Palm - Dubai",
+    "at": [25.135009, 55.12196],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Aquapark Atlantis",
+    "at": [25.133057, 55.119493],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Aquaventure Atlantis",
+    "at": [25.130915, 55.117592],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Aquaventure Atlantis",
+    "at": [25.132388, 55.11877],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Aquaventure World",
+    "at": [25.117328, 55.134872],
+    "do": "remove",
+    "why": "visitor's page, 2.3 km from the real place"
+  },
+  {
+    "name": "Aquaventure, Atlantis, The Palm :)",
+    "at": [25.098767, 55.124344],
+    "do": "remove",
+    "why": "visitor's page, 3.6 km from the real place"
+  },
+  {
+    "name": "Aquaventure, Atlantis, The Palm :)",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Aquaventure, Atlantis, The Palm :)",
+    "at": [25.136763, 55.124655],
+    "do": "remove",
+    "why": "visitor's page, 1.0 km from the real place"
+  },
+  {
+    "name": "Aquaventure, Atlantis, The Palm :)",
+    "at": [25.139506, 55.132436],
+    "do": "remove",
+    "why": "visitor's page, 1.8 km from the real place"
+  },
+  {
+    "name": "Arab restaurant @ Burj Al Arab",
+    "at": [25.133597, 55.183097],
+    "do": "remove",
+    "why": "visitor's page"
+  },
+  {
+    "name": "Arabica UAE",
+    "at": [25.127164, 55.121731],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Armani Entrance- Burj Khalifa",
+    "at": [25.214175, 55.277794],
+    "do": "remove",
+    "why": "1.9 km off; double of Armani Hotel Dubai in the tower"
+  },
+  {
+    "name": "Armani Hotel at Burj Khalifa",
+    "at": [25.087422, 55.14582],
+    "do": "remove",
+    "why": "17.8 km off; double of Armani Hotel Dubai in the tower"
+  },
+  {
+    "name": "Armani Hotel, Burj Khalifa",
+    "at": [25.251654, 55.301717],
+    "do": "remove",
+    "why": "6.6 km off; double of Armani Hotel Dubai in the tower"
+  },
+  {
+    "name": "Armani Hotel, Burj Khalifa Dubai",
+    "at": [25.097464, 55.175015],
+    "do": "remove",
+    "why": "14.9 km off; double of Armani Hotel Dubai in the tower"
+  },
+  {
+    "name": "Armani Oasi- Burj Khalifa",
+    "at": [25.272885, 55.333938],
+    "do": "remove",
+    "why": "10.3 km off; double of Armani Hotel Dubai in the tower"
+  },
+  {
+    "name": "At The Top Burj Khalifa",
+    "at": [25.278319, 55.305426],
+    "do": "remove",
+    "why": "visitor's page, 9.5 km from the real place"
+  },
+  {
+    "name": "Atlantis",
+    "at": [25.124246, 55.445915],
+    "do": "remove",
+    "why": "visitor's page, 33.1 km from the real place"
+  },
+  {
+    "name": "Atlantis , the Palm",
+    "at": [25.248219, 55.343524],
+    "do": "remove",
+    "why": "visitor's page, 26.3 km from the real place"
+  },
+  {
+    "name": "Atlantis - Aquaventure",
+    "at": [25.263663, 55.325277],
+    "do": "remove",
+    "why": "visitor's page, 25.6 km from the real place"
+  },
+  {
+    "name": "Atlantis - Aquaventure Waterpark Dubai",
+    "at": [25.13331, 55.119711],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Atlantis - DUBAI",
+    "at": [25.22007, 55.281178],
+    "do": "remove",
+    "why": "visitor's page, 19.3 km from the real place"
+  },
+  {
+    "name": "Atlantis Aqua Waterpark",
+    "at": [25.109886, 55.140898],
+    "do": "remove",
+    "why": "visitor's page, 3.3 km from the real place"
+  },
+  {
+    "name": "Atlantis Aqua Waterpark",
+    "at": [25.113839, 55.139654],
+    "do": "remove",
+    "why": "visitor's page, 2.9 km from the real place"
+  },
+  {
+    "name": "Atlantis Aquarium",
+    "at": [25.131448, 55.118146],
+    "do": "remove",
+    "why": "address is a fish shop in India"
+  },
+  {
+    "name": "Atlantis Aquarium, Dubai",
+    "at": [25.074038, 55.130767],
+    "do": "remove",
+    "why": "6.4 km off; double of The Lost Chambers Aquarium in the hotel"
+  },
+  {
+    "name": "Atlantis Aquaventure",
+    "at": [25.251845, 55.294481],
+    "do": "remove",
+    "why": "visitor's page, 22.4 km from the real place"
+  },
+  {
+    "name": "Atlantis Aquaventure Monorail Station",
+    "at": [25.098982, 55.122946],
+    "do": "remove",
+    "why": "stale position in the sea"
+  },
+  {
+    "name": "Atlantis Aquaventure Monorail Station",
+    "at": [25.139506, 55.132436],
+    "do": "remove",
+    "why": "stale position on Atlantis The Royal's islet"
+  },
+  {
+    "name": "Atlantis Aquaventure Waterpark, The Palm",
+    "at": [25.127129, 55.122406],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Atlantis Ballroom B",
+    "at": [25.098982, 55.122946],
+    "do": "remove",
+    "why": "same page has a pin nearer to the real place"
+  },
+  {
+    "name": "Atlantis Ballroom B",
+    "at": [25.106689, 55.111862],
+    "do": "remove",
+    "why": "same page has a pin nearer to the real place"
+  },
+  {
+    "name": "Atlantis Christmas Wonderland",
+    "at": [25.20485, 55.270778],
+    "do": "remove",
+    "why": "seasonal event, 17.5 km off"
+  },
+  {
+    "name": "Atlantis Dubai",
+    "at": [25.213616, 55.277069],
+    "do": "remove",
+    "why": "visitor's page, 18.6 km from the real place"
+  },
+  {
+    "name": "Atlantis Dubai Water Park",
+    "at": [25.032946, 54.978284],
+    "do": "remove",
+    "why": "advert, address Yas Waterworld Abu Dhabi, lies in the sea"
+  },
+  {
+    "name": "Atlantis Festive Village",
+    "at": [25.078601, 55.135104],
+    "do": "remove",
+    "why": "seasonal event"
+  },
+  {
+    "name": "Atlantis Festive Village",
+    "at": [25.098767, 55.124344],
+    "do": "remove",
+    "why": "seasonal event"
+  },
+  {
+    "name": "Atlantis Hotel",
+    "at": [25.066809, 55.210185],
+    "do": "remove",
+    "why": "stands on the staff housing"
+  },
+  {
+    "name": "Atlantis Hotel",
+    "at": [25.109223, 55.109767],
+    "do": "remove",
+    "why": "visitor's page, 2.5 km from the real place"
+  },
+  {
+    "name": "Atlantis Hotel",
+    "at": [25.115725, 55.203913],
+    "do": "remove",
+    "why": "visitor's page, 8.9 km from the real place"
+  },
+  {
+    "name": "Atlantis Hotel",
+    "at": [25.130454, 55.117086],
+    "do": "remove",
+    "why": "the hotel again (11421)"
+  },
+  {
+    "name": "Atlantis Hotel",
+    "at": [25.24049, 55.275541],
+    "do": "remove",
+    "why": "visitor's page, 20.1 km from the real place"
+  },
+  {
+    "name": "Atlantis Hotel - Nakhlat Jumeira",
+    "at": [25.098767, 55.124344],
+    "do": "remove",
+    "why": "same page has a pin nearer to the real place"
+  },
+  {
+    "name": "Atlantis Hotel - Nakhlat Jumeira",
+    "at": [25.125918, 55.121763],
+    "do": "remove",
+    "why": "same page has a pin nearer to the real place"
+  },
+  {
+    "name": "Atlantis Hotel Dubai",
+    "at": [25.042002, 55.115218],
+    "do": "remove",
+    "why": "visitor's page, 9.8 km from the real place"
+  },
+  {
+    "name": "Atlantis Hotel Dubai",
+    "at": [25.195922, 55.27822],
+    "do": "remove",
+    "why": "visitor's page, 17.8 km from the real place"
+  },
+  {
+    "name": "Atlantis Hotel Dubai",
+    "at": [25.224862, 55.43894],
+    "do": "remove",
+    "why": "visitor's page, 34.1 km from the real place"
+  },
+  {
+    "name": "Atlantis Hotel In The Palm Jumeirah",
+    "at": [25.16824, 55.405951],
+    "do": "remove",
+    "why": "visitor's page, 29.4 km from the real place"
+  },
+  {
+    "name": "Atlantis Hotel on Jumeirah Palms in Dubai",
+    "at": [25.187644, 55.278398],
+    "do": "remove",
+    "why": "visitor's page, 17.4 km from the real place"
+  },
+  {
+    "name": "Atlantis Hotel Palm Jumeira",
+    "at": [25.043093, 55.141486],
+    "do": "remove",
+    "why": "visitor's page, 10.0 km from the real place"
+  },
+  {
+    "name": "Atlantis Hotel, Palm Island, Dubai",
+    "at": [25.112158, 55.137802],
+    "do": "remove",
+    "why": "visitor's page, 2.9 km from the real place"
+  },
+  {
+    "name": "Atlantis in Dubai",
+    "at": [25.087433, 55.13892],
+    "do": "remove",
+    "why": "visitor's page, 5.2 km from the real place"
+  },
+  {
+    "name": "Atlantis Mall",
+    "at": [25.131855, 55.118294],
+    "do": "remove",
+    "why": "Atlantis Mall again; 3805 is right"
+  },
+  {
+    "name": "Atlantis Palm Aqua Adventure",
+    "at": [25.132813, 55.119493],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Atlantis Palm Beach",
+    "at": [25.233886, 55.311727],
+    "do": "remove",
+    "why": "visitor's page, 22.7 km from the real place"
+  },
+  {
+    "name": "Atlantis Palm Dubai",
+    "at": [25.071361, 55.135251],
+    "do": "remove",
+    "why": "visitor's page, 6.8 km from the real place"
+  },
+  {
+    "name": "Atlantis Palm Hotel",
+    "at": [25.278682, 55.330853],
+    "do": "remove",
+    "why": "visitor's page, 27.1 km from the real place"
+  },
+  {
+    "name": "Atlantis Palm Hotel Dubai",
+    "at": [25.248824, 55.360587],
+    "do": "remove",
+    "why": "visitor's page, 27.8 km from the real place"
+  },
+  {
+    "name": "Atlantis Resort And Water Park",
+    "at": [25.130816, 55.1178],
+    "do": "remove",
+    "why": "the hotel again"
+  },
+  {
+    "name": "Atlantis Resort, Dubai",
+    "at": [25.134204, 55.120324],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Atlantis Resort, Dubai",
+    "at": [25.136843, 55.123078],
+    "do": "remove",
+    "why": "visitor's page, 0.9 km from the real place"
+  },
+  {
+    "name": "Atlantis The Palm",
+    "at": [25.088416, 55.147811],
+    "do": "remove",
+    "why": "visitor's page, 5.6 km from the real place"
+  },
+  {
+    "name": "Atlantis The Palm",
+    "at": [25.090757, 55.385804],
+    "do": "remove",
+    "why": "visitor's page, 27.4 km from the real place"
+  },
+  {
+    "name": "Atlantis The Palm",
+    "at": [25.113363, 55.142025],
+    "do": "remove",
+    "why": "visitor's page, 3.1 km from the real place"
+  },
+  {
+    "name": "Atlantis the palm",
+    "at": [25.121253, 55.153399],
+    "do": "remove",
+    "why": "visitor's page, 3.8 km from the real place"
+  },
+  {
+    "name": "Atlantis The Palm",
+    "at": [25.133986, 55.184823],
+    "do": "remove",
+    "why": "visitor's page, 6.8 km from the real place"
+  },
+  {
+    "name": "Atlantis The Palm / أتلانتس النخلة",
+    "at": [25.130626, 55.117542],
+    "do": "remove",
+    "why": "the hotel again"
+  },
+  {
+    "name": "Atlantis The Palm Dubai",
+    "at": [25.066881, 55.209788],
+    "do": "remove",
+    "why": "stands on the staff housing in Jumeirah Village"
+  },
+  {
+    "name": "Atlantis the Palm Dubai",
+    "at": [25.073677, 55.130441],
+    "do": "remove",
+    "why": "visitor's page, 6.4 km from the real place"
+  },
+  {
+    "name": "Atlantis the Palm Dubai",
+    "at": [25.076569, 55.134016],
+    "do": "remove",
+    "why": "visitor's page, 6.2 km from the real place"
+  },
+  {
+    "name": "Atlantis The Palm Dubai",
+    "at": [25.094175, 55.183781],
+    "do": "remove",
+    "why": "visitor's page, 7.8 km from the real place"
+  },
+  {
+    "name": "Atlantis the Palm in Dubai",
+    "at": [25.248187, 55.353767],
+    "do": "remove",
+    "why": "visitor's page, 27.2 km from the real place"
+  },
+  {
+    "name": "Atlantis the Palm Jumeirah Shuiqi Spa and Fitness",
+    "at": [25.139506, 55.132436],
+    "do": "remove",
+    "why": "1.8 km off; double of 33221"
+  },
+  {
+    "name": "Atlantis The Palm, Jumeira Beach",
+    "at": [25.140956, 55.203035],
+    "do": "remove",
+    "why": "visitor's page, 8.7 km from the real place"
+  },
+  {
+    "name": "Atlantis The Palm,jumeirah Beach Dubai VAE",
+    "at": [25.098785, 55.123928],
+    "do": "remove",
+    "why": "visitor's page, 3.6 km from the real place"
+  },
+  {
+    "name": "Atlantis The Palm,jumeirah Beach Dubai VAE",
+    "at": [25.139506, 55.132436],
+    "do": "remove",
+    "why": "visitor's page, 1.8 km from the real place"
+  },
+  {
+    "name": "Atlantis the Palm-Water Park Dubai",
+    "at": [25.091368, 55.147887],
+    "do": "remove",
+    "why": "visitor's page, 5.3 km from the real place"
+  },
+  {
+    "name": "Atlantis The Royal",
+    "at": [25.127516, 55.113084],
+    "do": "remove",
+    "why": "The Royal at a wrong place; keep 3818"
+  },
+  {
+    "name": "Atlantis The Royal",
+    "at": [25.138825, 55.127885],
+    "do": "remove",
+    "why": "The Royal again; keep 3818"
+  },
+  {
+    "name": "Atlantis The Royal Residences",
+    "at": [25.139506, 55.132436],
+    "do": "remove",
+    "why": "1.8 km off; double of 25723"
+  },
+  {
+    "name": "Atlantis Towers View",
+    "at": [25.098767, 55.124344],
+    "do": "remove",
+    "why": "visitor's page, 3.6 km from the real place"
+  },
+  {
+    "name": "Atlantis Towers View",
+    "at": [25.130816, 55.11781],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Atlantis Towers View",
+    "at": [25.139506, 55.132436],
+    "do": "remove",
+    "why": "visitor's page, 1.8 km from the real place"
+  },
+  {
+    "name": "Atlantis, Palm, Jumeirah, Dubai",
+    "at": [25.139154, 55.142027],
+    "do": "remove",
+    "why": "visitor's page, 2.7 km from the real place"
+  },
+  {
+    "name": "Atlantis, The Palm, Dubai",
+    "at": [25.249235, 55.301557],
+    "do": "remove",
+    "why": "visitor's page, 22.8 km from the real place"
+  },
+  {
+    "name": "Atlantis,The Palm,Dubai.",
+    "at": [25.26265, 55.296805],
+    "do": "remove",
+    "why": "visitor's page, 23.3 km from the real place"
+  },
+  {
+    "name": "Awaken Wellness",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Aya City Walk",
+    "at": [25.196428, 55.276989],
+    "do": "remove",
+    "why": "Aya, stale position in Downtown; 30868 is right"
+  },
+  {
+    "name": "Ayla Beach by BLU",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Aéroport International De Dubaï - Émirats Arabes Unis - Terminal 3",
+    "at": [25.26928, 55.342106],
+    "do": "remove",
+    "why": "visitor's page, 2.6 km off"
+  },
+  {
+    "name": "Bao Wow Dubai",
+    "at": [25.210257, 55.25893],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Barcelos Dubai",
+    "at": [25.126236, 55.12326],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Bassam Husain Osteopath D.O. Dubai",
+    "at": [25.21125, 55.258345],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "BeBabel Dubai",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Benefit Cosmetics Brow Bar",
+    "at": [25.209806, 55.260508],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Beverly Hills Clinic - عيادة بيفرلي هيلز",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Bikanervala",
+    "at": [25.126362, 55.12322],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Bizaaromobiles",
+    "at": [25.209796, 55.259506],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Boarding Time @ Dubai Internasional Airport",
+    "at": [25.136675, 55.253872],
+    "do": "remove",
+    "why": "post of a traveller, stands in Al Khail Gate"
+  },
+  {
+    "name": "Bodrum Restaurant",
+    "at": [25.126424, 55.12205],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "BREITLING BOUTIQUE DUBAI MALL OF EMIRATES",
+    "at": [25.051905, 55.31184],
+    "do": "remove",
+    "why": "13.4 km off; double of Breitling Boutique in the mall"
+  },
+  {
+    "name": "Brunch & Cake The Pointe",
+    "at": [25.126678, 55.122753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Burg Al Arab",
+    "at": [25.138421, 55.18834],
+    "do": "remove",
+    "why": "visitor's page, 0.4 km from the real place"
+  },
+  {
+    "name": "Burger Joint New York",
+    "at": [25.210167, 55.259813],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Burj Al Arab",
+    "at": [25.041785, 55.11499],
+    "do": "remove",
+    "why": "visitor's page, 13.1 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab",
+    "at": [25.045899, 55.12977],
+    "do": "remove",
+    "why": "visitor's page, 12.0 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab",
+    "at": [25.04723, 55.143691],
+    "do": "remove",
+    "why": "visitor's page, 11.2 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab",
+    "at": [25.047529, 55.247445],
+    "do": "remove",
+    "why": "visitor's page, 12.1 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab",
+    "at": [25.118748, 55.201075],
+    "do": "remove",
+    "why": "visitor's page, 3.0 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab",
+    "at": [25.169065, 55.402232],
+    "do": "remove",
+    "why": "visitor's page, 22.1 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab",
+    "at": [25.191093, 55.277644],
+    "do": "remove",
+    "why": "visitor's page, 10.8 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab",
+    "at": [25.250913, 55.333718],
+    "do": "remove",
+    "why": "visitor's page, 19.3 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab",
+    "at": [25.261787, 55.319677],
+    "do": "remove",
+    "why": "visitor's page, 19.0 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab & Burj Khalifa",
+    "at": [25.183194, 55.272049],
+    "do": "remove",
+    "why": "visitor's page, 9.9 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab , Dubai",
+    "at": [25.183409, 55.254717],
+    "do": "remove",
+    "why": "visitor's page, 8.4 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab - Al Muntaha",
+    "at": [25.090176, 55.127101],
+    "do": "remove",
+    "why": "restaurant in the closed hotel, page without an address"
+  },
+  {
+    "name": "Burj Al Arab - Al Muntaha",
+    "at": [25.094119, 55.156172],
+    "do": "remove",
+    "why": "restaurant in the closed hotel, page without an address"
+  },
+  {
+    "name": "Burj Al Arab / Wild Wadi",
+    "at": [25.13815, 55.188816],
+    "do": "remove",
+    "why": "Wild Wadi has its own pin"
+  },
+  {
+    "name": "Burj Al Arab Building Jumeirah Beach Road",
+    "at": [25.252198, 55.279998],
+    "do": "remove",
+    "why": "visitor's page, 15.6 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Building Jumeirah Beach Road",
+    "at": [25.254219, 55.289498],
+    "do": "remove",
+    "why": "visitor's page, 16.3 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Dubai",
+    "at": [25.082034, 55.137409],
+    "do": "remove",
+    "why": "visitor's page, 8.1 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Dubai",
+    "at": [25.131902, 55.187502],
+    "do": "remove",
+    "why": "visitor's page, 1.1 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Garden",
+    "at": [25.140829, 55.185502],
+    "do": "remove",
+    "why": "the hotel again"
+  },
+  {
+    "name": "Burj Al Arab Hotel",
+    "at": [25.076264, 55.135691],
+    "do": "remove",
+    "why": "visitor's page, 8.8 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Hotel",
+    "at": [25.138313, 55.190304],
+    "do": "remove",
+    "why": "visitor's page, 0.6 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Jumeirah",
+    "at": [25.11493, 55.138156],
+    "do": "remove",
+    "why": "visitor's page, 5.6 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Jumeirah",
+    "at": [25.14119, 55.185244],
+    "do": "remove",
+    "why": "the hotel again (4600)"
+  },
+  {
+    "name": "Burj Al Arab Jumeirah Beach",
+    "at": [25.159878, 55.204959],
+    "do": "remove",
+    "why": "visitor's page, 2.9 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Jumeirah Beach",
+    "at": [25.201, 55.237996],
+    "do": "remove",
+    "why": "visitor's page, 8.5 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Jumeirah Dubai",
+    "at": [25.139596, 55.132496],
+    "do": "remove",
+    "why": "visitor's page, 5.3 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Jumeriah Dubai UAE",
+    "at": [25.172111, 55.40789],
+    "do": "remove",
+    "why": "22.7 km off"
+  },
+  {
+    "name": "Burj Al Arab Jumierah",
+    "at": [25.198775, 55.279619],
+    "do": "remove",
+    "why": "visitor's page, 11.4 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Open Beach",
+    "at": [25.147415, 55.193858],
+    "do": "remove",
+    "why": "the public beach of Umm Suqeim, not the hotel's"
+  },
+  {
+    "name": "Burj Al Arab Restaurant",
+    "at": [25.130214, 55.186501],
+    "do": "remove",
+    "why": "visitor's page, 1.2 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab Skyview Lounge",
+    "at": [25.246256, 55.331066],
+    "do": "remove",
+    "why": "lounge in the closed hotel, page without an address"
+  },
+  {
+    "name": "Burj al Arab, Dubai",
+    "at": [25.067684, 55.142014],
+    "do": "remove",
+    "why": "visitor's page, 9.2 km from the real place"
+  },
+  {
+    "name": "Burj al Arab, Dubai",
+    "at": [25.090176, 55.127101],
+    "do": "remove",
+    "why": "visitor's page, 8.2 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab, Dubai",
+    "at": [25.250635, 55.29179],
+    "do": "remove",
+    "why": "16 km off, address only 'dubai'"
+  },
+  {
+    "name": "Burj Al Arab, Dubai",
+    "at": [25.274064, 55.318818],
+    "do": "remove",
+    "why": "visitor's page, 19.9 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab, Dubai.",
+    "at": [25.12767, 55.23297],
+    "do": "remove",
+    "why": "visitor's page, 5.0 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab, Jumeirah Beach, Dubai",
+    "at": [25.116343, 55.194463],
+    "do": "remove",
+    "why": "visitor's page, 2.9 km from the real place"
+  },
+  {
+    "name": "Burj Al Arab, Jumeriah Beach, Dubai",
+    "at": [25.146539, 55.193392],
+    "do": "remove",
+    "why": "the public beach of Umm Suqeim"
+  },
+  {
+    "name": "Burj Al Arab-Jumeirah Hotel Beach",
+    "at": [25.141292, 55.190252],
+    "do": "remove",
+    "why": "visitor's page, 0.5 km from the real place"
+  },
+  {
+    "name": "Burj Al-Arab",
+    "at": [25.07855, 55.148366],
+    "do": "remove",
+    "why": "visitor's page, 7.9 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [24.975013, 55.169874],
+    "do": "remove",
+    "why": "visitor's page, 26.8 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [24.979248, 55.20196],
+    "do": "remove",
+    "why": "visitor's page, 25.2 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [24.987648, 55.194378],
+    "do": "remove",
+    "why": "visitor's page, 24.6 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [24.987927, 55.022736],
+    "do": "remove",
+    "why": "visitor's page, 34.3 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.003535, 55.163986],
+    "do": "remove",
+    "why": "visitor's page, 24.2 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.033557, 55.20284],
+    "do": "remove",
+    "why": "visitor's page, 19.5 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.041728, 55.138584],
+    "do": "remove",
+    "why": "visitor's page, 22.0 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.045768, 55.24698],
+    "do": "remove",
+    "why": "visitor's page, 17.0 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.07118, 55.134627],
+    "do": "remove",
+    "why": "visitor's page, 19.8 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.075267, 55.131936],
+    "do": "remove",
+    "why": "visitor's page, 19.7 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.078276, 55.134628],
+    "do": "remove",
+    "why": "visitor's page, 19.3 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.083612, 55.146101],
+    "do": "remove",
+    "why": "visitor's page, 18.0 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.088759, 55.147523],
+    "do": "remove",
+    "why": "visitor's page, 17.5 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.092238, 55.176149],
+    "do": "remove",
+    "why": "visitor's page, 15.3 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.113353, 55.190261],
+    "do": "remove",
+    "why": "visitor's page, 12.6 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.11759, 55.392769],
+    "do": "remove",
+    "why": "visitor's page, 14.9 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.12117, 55.398048],
+    "do": "remove",
+    "why": "visitor's page, 15.1 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.130328, 55.117037],
+    "do": "remove",
+    "why": "visitor's page, 17.5 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.152069, 55.226614],
+    "do": "remove",
+    "why": "visitor's page, 6.9 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.191824, 55.272336],
+    "do": "remove",
+    "as": "Downtown Dubai or drop it",
+    "why": "district label with the name of the tower, 620 m south of it"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.223437, 55.28226],
+    "do": "remove",
+    "why": "visitor's page, 3.0 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.223481, 55.349643],
+    "do": "remove",
+    "why": "visitor's page, 8.1 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.225784, 55.28875],
+    "do": "remove",
+    "why": "visitor's page, 3.5 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.229386, 55.286656],
+    "do": "remove",
+    "why": "visitor's page, 3.8 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.242719, 55.271621],
+    "do": "remove",
+    "why": "visitor's page, 5.0 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.270684, 55.329896],
+    "do": "remove",
+    "why": "visitor's page, 9.9 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.278214, 55.348088],
+    "do": "remove",
+    "why": "visitor's page, 11.7 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.280018, 55.350889],
+    "do": "remove",
+    "why": "visitor's page, 12.0 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa",
+    "at": [25.281756, 55.315117],
+    "do": "remove",
+    "why": "visitor's page, 10.2 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa - Dubai Mall",
+    "at": [25.082417, 55.141414],
+    "do": "remove",
+    "why": "visitor's page, 18.5 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa - Dubai Mall",
+    "at": [25.245488, 55.300733],
+    "do": "remove",
+    "why": "visitor's page, 6.0 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa And Dubai Mall",
+    "at": [25.251826, 55.29458],
+    "do": "remove",
+    "why": "visitor's page, 6.4 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa Dubai",
+    "at": [25.111674, 55.141739],
+    "do": "remove",
+    "why": "visitor's page, 16.4 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa Dubai",
+    "at": [25.121299, 55.15334],
+    "do": "remove",
+    "why": "visitor's page, 14.8 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa Dubai",
+    "at": [25.201095, 55.267782],
+    "do": "remove",
+    "why": "visitor's page, 0.8 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa Dubai",
+    "at": [25.264729, 55.320869],
+    "do": "remove",
+    "why": "visitor's page, 8.8 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa Dubai Armani Hotel",
+    "at": [25.267083, 55.29222],
+    "do": "remove",
+    "why": "8.0 km off; double of Armani Hotel Dubai in the tower"
+  },
+  {
+    "name": "Burj Khalifa Dubai Mall",
+    "at": [25.042021, 55.115545],
+    "do": "remove",
+    "why": "visitor's page, 23.5 km from the real place"
+  },
+  {
+    "name": "Burj khalifa Dubai UAE",
+    "at": [25.075201, 55.138002],
+    "do": "remove",
+    "why": "visitor's page, 19.3 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa Dubai UAE",
+    "at": [25.204435, 55.275472],
+    "do": "remove",
+    "why": "visitor's page, 0.8 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa Fountain From Your Balcony Near Dubai Mall Metro",
+    "at": [25.077288, 55.140497],
+    "do": "remove",
+    "why": "visitor's page, 18.9 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa Infinity Pool",
+    "at": [25.250788, 55.331971],
+    "do": "remove",
+    "why": "same page as 74596, 8 km off"
+  },
+  {
+    "name": "Burj Khalifa Residence and Armani Hotel Loading Bay",
+    "at": [25.198504, 55.274459],
+    "do": "remove",
+    "why": "loading bay, trust 0.05"
+  },
+  {
+    "name": "Burj Khalifa Residential Lounge Floor 123",
+    "at": [25.19678, 55.278368],
+    "do": "remove",
+    "why": "same page has a pin nearer to the real place"
+  },
+  {
+    "name": "Burj Khalifa the Dubai Mall",
+    "at": [25.269438, 55.297323],
+    "do": "remove",
+    "why": "visitor's page, 8.3 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa Tower",
+    "at": [25.191977, 55.266969],
+    "do": "remove",
+    "why": "visitor's page, 0.9 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa, Dubai",
+    "at": [25.13811, 55.252979],
+    "do": "remove",
+    "why": "visitor's page, 6.9 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa, Dubai",
+    "at": [25.247125, 55.363971],
+    "do": "remove",
+    "why": "visitor's page, 10.6 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa, Dubai Emirados Árabes برج خليفة دبي",
+    "at": [25.114288, 55.20081],
+    "do": "remove",
+    "why": "visitor's page, 11.8 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa, Dubai, UAE",
+    "at": [25.2386, 55.303381],
+    "do": "remove",
+    "why": "visitor's page, 5.4 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa, Dubái.",
+    "at": [25.133987, 55.18628],
+    "do": "remove",
+    "why": "visitor's page, 11.3 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa, The Dubai Mall",
+    "at": [25.13318, 55.214454],
+    "do": "remove",
+    "why": "visitor's page, 9.3 km from the real place"
+  },
+  {
+    "name": "Burj khalifa,,dubai mall",
+    "at": [25.23816, 55.281556],
+    "do": "remove",
+    "why": "visitor's page, 4.6 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa,Dubai UAE",
+    "at": [25.266086, 55.35644],
+    "do": "remove",
+    "why": "visitor's page, 11.3 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa-Dubai",
+    "at": [25.131313, 55.11779],
+    "do": "remove",
+    "why": "visitor's page, 17.4 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa/ Dubai Mall",
+    "at": [25.194116, 55.289431],
+    "do": "remove",
+    "why": "visitor's page, 1.6 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa/dubai Mall",
+    "at": [25.278579, 55.313637],
+    "do": "remove",
+    "why": "visitor's page, 9.9 km from the real place"
+  },
+  {
+    "name": "Burj Khalifa/Dubai Mall Metro Station",
+    "at": [25.201366, 55.269478],
+    "do": "remove",
+    "why": "0.7 km off; double of 10698"
+  },
+  {
+    "name": "Burj Khalifah UAE Dubai",
+    "at": [25.258735, 55.322426],
+    "do": "remove",
+    "why": "visitor's page, 8.4 km from the real place"
+  },
+  {
+    "name": "Burj Khalifah,Dubai,UAE",
+    "at": [25.198025, 55.283687],
+    "do": "remove",
+    "why": "visitor's page, 1.0 km from the real place"
+  },
+  {
+    "name": "Burj Park",
+    "at": [25.126722, 55.121742],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Caboodle Pamper & Play",
+    "at": [25.209869, 55.259228],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Caboodle Pamper & Play",
+    "at": [25.209941, 55.259099],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Cairo 30 Restaurant",
+    "at": [25.126958, 55.123021],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Canary Beach",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Carrefour . Mall Of The emirates",
+    "at": [25.141143, 55.251015],
+    "do": "remove",
+    "why": "5.7 km off; double of Carrefour Hypermarket in the mall"
+  },
+  {
+    "name": "Central Park at City Walk",
+    "at": [25.11853, 55.198547],
+    "do": "remove",
+    "why": "Central Park at City Walk in Al Barsha"
+  },
+  {
+    "name": "Central Park at City Walk",
+    "at": [25.142409, 55.22522],
+    "do": "remove",
+    "why": "Central Park at City Walk, 7.9 km off"
+  },
+  {
+    "name": "Chalet Berezka",
+    "at": [25.128186, 55.123872],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Champion Cleaners",
+    "at": [25.21125, 55.258345],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Cheeky Monkeys - Play Learn Celebrate",
+    "at": [25.125667, 55.122745],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Chuan",
+    "at": [25.124834, 55.120713],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "City Walk Building 13A",
+    "at": [25.196834, 55.2617],
+    "do": "remove",
+    "why": "Building 13A, 1 km south of the real one"
+  },
+  {
+    "name": "City Walk Playground",
+    "at": [25.20948, 55.259168],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "CityWalk Residences Jumeirah",
+    "at": [25.196428, 55.276989],
+    "do": "remove",
+    "why": "stale position in Downtown; same page as 27966"
+  },
+  {
+    "name": "CityWalk Residences Jumeirah",
+    "at": [25.210248, 55.25898],
+    "do": "remove",
+    "why": "stands on the cleared ground of the first phase; the flats are the numbered blocks"
+  },
+  {
+    "name": "Classic Rock Coffee",
+    "at": [25.127399, 55.121543],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "CMP Bar & Grill",
+    "at": [25.128331, 55.123922],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Cold Stone Creamery Atlantis The Palm",
+    "at": [25.252775, 55.364441],
+    "do": "remove",
+    "why": "28 km off; 16823 is right"
+  },
+  {
+    "name": "Costa Azzurra",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Crunch Verse",
+    "at": [25.209589, 55.2603],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "D3",
+    "at": [25.188554, 55.297516],
+    "do": "remove",
+    "why": "'D3' again"
+  },
+  {
+    "name": "Dolphin Bay, Atlantis Dubai- the Palm",
+    "at": [25.098767, 55.124344],
+    "do": "remove",
+    "why": "3.6 km off; double of 33218"
+  },
+  {
+    "name": "Dolphin Bay, Atlantis Dubai- the Palm",
+    "at": [25.139506, 55.132436],
+    "do": "remove",
+    "why": "1.8 km off; double of 33218"
+  },
+  {
+    "name": "Double B Coffee&Tea City Walk Dubai",
+    "at": [25.210302, 55.259168],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Downtown Burj Khalifa, Dubai, United Arab Emirates",
+    "at": [25.1991, 55.279877],
+    "do": "remove",
+    "why": "visitor's page, 0.6 km from the real place"
+  },
+  {
+    "name": "DownTown, Burj Khalifa",
+    "at": [25.191752, 55.275789],
+    "do": "remove",
+    "why": "visitor's page, 0.6 km from the real place"
+  },
+  {
+    "name": "Dragonfly Dubai",
+    "at": [25.210347, 55.259436],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Dubai",
+    "at": [25.127112, 55.123308],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Dubai , Burj Khalifa",
+    "at": [25.264439, 55.325595],
+    "do": "remove",
+    "why": "visitor's page, 9.1 km from the real place"
+  },
+  {
+    "name": "Dubai Airport",
+    "at": [25.245258, 55.359711],
+    "do": "remove",
+    "why": "exchange office in the arrival hall"
+  },
+  {
+    "name": "Dubai Airport",
+    "at": [25.255032, 55.365158],
+    "do": "remove",
+    "why": "exchange office"
+  },
+  {
+    "name": "Dubai Airport",
+    "at": [25.257728, 55.354528],
+    "do": "remove",
+    "why": "exchange office, wrong terminal"
+  },
+  {
+    "name": "Dubai Airport Emirates Terminal 3",
+    "at": [25.262356, 55.341695],
+    "do": "remove",
+    "why": "Terminal 3, 2.6 km off"
+  },
+  {
+    "name": "Dubai Airport Hotel",
+    "at": [25.249266, 55.360706],
+    "do": "remove",
+    "why": "airport hotel again; 31673 is right"
+  },
+  {
+    "name": "Dubai Airport Terminal 1mosque Al Barahah",
+    "at": [25.247522, 55.363743],
+    "do": "remove",
+    "why": "older position of 39988"
+  },
+  {
+    "name": "Dubai Airport Terminal 3",
+    "at": [25.248489, 55.361262],
+    "do": "remove",
+    "why": "cafe entry, stands on Concourse B"
+  },
+  {
+    "name": "Dubai Airport, Abu Dhabi, UAE",
+    "at": [25.251181, 55.357869],
+    "do": "remove",
+    "why": "visitor's page"
+  },
+  {
+    "name": "Dubai Burj Khalifa",
+    "at": [25.1089, 55.203639],
+    "do": "remove",
+    "why": "visitor's page, 12.1 km from the real place"
+  },
+  {
+    "name": "Dubai City Walk",
+    "at": [25.267064, 55.294473],
+    "do": "remove",
+    "why": "7.5 km off"
+  },
+  {
+    "name": "Dubai Design District",
+    "at": [25.189935, 55.30202],
+    "do": "remove",
+    "why": "middle of the boundary, empty land"
+  },
+  {
+    "name": "Dubai Fountain at the Burj Khalifa.",
+    "at": [25.077637, 55.137434],
+    "do": "remove",
+    "why": "visitor's page, 19.1 km from the real place"
+  },
+  {
+    "name": "Dubai Fountain at the Burj Khalifa.",
+    "at": [25.079575, 55.143865],
+    "do": "remove",
+    "why": "visitor's page, 18.5 km from the real place"
+  },
+  {
+    "name": "Dubai International Airport",
+    "at": [25.142759, 55.250757],
+    "do": "remove",
+    "why": "visitor's page of another place, stands in Al Khail Gate"
+  },
+  {
+    "name": "Dubai International Airport",
+    "at": [25.251988, 55.36728],
+    "do": "remove",
+    "why": "airport name again, 900 m from 26"
+  },
+  {
+    "name": "Dubai International Airport",
+    "at": [25.257661, 55.374739],
+    "do": "remove",
+    "why": "airport name again, older position"
+  },
+  {
+    "name": "Dubai International Airport",
+    "at": [25.262212, 55.37368],
+    "do": "remove",
+    "why": "airport name again"
+  },
+  {
+    "name": "Dubai International Airport (DXB)",
+    "at": [25.248771, 55.358215],
+    "do": "remove",
+    "why": "airport name again"
+  },
+  {
+    "name": "Dubai International Airport Terminal 1 to Queen Aliaa International Ai",
+    "at": [25.258112, 55.344542],
+    "do": "remove",
+    "why": "post of a traveller"
+  },
+  {
+    "name": "Dubai International Airport Terminal 3",
+    "at": [25.241535, 55.36611],
+    "do": "remove",
+    "why": "stands on the Emirates headquarters; double of 43692 at Terminal 3"
+  },
+  {
+    "name": "Dubai International Airport Terminal 3 Concourse B",
+    "at": [25.266059, 55.356459],
+    "do": "remove",
+    "why": "Terminal 3 text, stands on Terminal 2"
+  },
+  {
+    "name": "Dubai International Airport to Kuala Lumpur International Airport",
+    "at": [25.246718, 55.364794],
+    "do": "remove",
+    "why": "post of a traveller"
+  },
+  {
+    "name": "Dubai International Airport, Terminal 2, Departure",
+    "at": [25.249122, 55.360289],
+    "do": "remove",
+    "why": "says Terminal 2, stands on Concourse B; 39569 is right"
+  },
+  {
+    "name": "Dubai Investment Park ( Green Community)",
+    "at": [25.139762, 55.256371],
+    "do": "remove",
+    "why": "visitor's page of another place, stands in Al Khail Gate"
+  },
+  {
+    "name": "Dubai Luxury Tours",
+    "at": [25.126739, 55.121226],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Dubai Mail Burj Khalifa",
+    "at": [25.269418, 55.306843],
+    "do": "remove",
+    "why": "visitor's page, 8.7 km from the real place"
+  },
+  {
+    "name": "Dubai Mall And Burj Khalifa",
+    "at": [25.254046, 55.33233],
+    "do": "remove",
+    "why": "visitor's page, 8.6 km from the real place"
+  },
+  {
+    "name": "Dubai Mall Burj Khalifa",
+    "at": [25.071376, 55.141059],
+    "do": "remove",
+    "why": "visitor's page, 19.3 km from the real place"
+  },
+  {
+    "name": "Dubai Mall Burj Khalifa",
+    "at": [25.22814, 55.272733],
+    "do": "remove",
+    "why": "visitor's page, 3.4 km from the real place"
+  },
+  {
+    "name": "Dubai Mall Burj Khalifa",
+    "at": [25.263834, 55.325326],
+    "do": "remove",
+    "why": "visitor's page, 9.0 km from the real place"
+  },
+  {
+    "name": "Dubai mall fountain-burj khalifa",
+    "at": [25.197565, 55.276335],
+    "do": "remove",
+    "why": "name again, main pin is 8763"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.001078, 55.174736],
+    "do": "remove",
+    "why": "visitor's page, 9.4 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.009896, 55.111197],
+    "do": "remove",
+    "why": "visitor's page, 8.2 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.025569, 55.103944],
+    "do": "remove",
+    "why": "visitor's page, 6.9 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.064063, 55.20639],
+    "do": "remove",
+    "why": "visitor's page, 7.0 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.066646, 55.209897],
+    "do": "remove",
+    "why": "visitor's page, 7.3 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.067955, 55.141865],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai marina",
+    "at": [25.07036, 55.135698],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai marina",
+    "at": [25.072275, 55.137747],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.073668, 55.13058],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.075934, 55.140796],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.078338, 55.143351],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.078538, 55.134925],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.080547, 55.140345],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.086292, 55.144017],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.089943, 55.148603],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.090378, 55.385714],
+    "do": "remove",
+    "why": "visitor's page, 24.9 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.091453, 55.38515],
+    "do": "remove",
+    "why": "visitor's page, 24.8 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.094224, 55.175384],
+    "do": "remove",
+    "why": "visitor's page, 4.0 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.097283, 55.174608],
+    "do": "remove",
+    "why": "visitor's page, 4.1 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.098904, 55.156812],
+    "do": "remove",
+    "why": "visitor's page, 2.8 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.108645, 55.183037],
+    "do": "remove",
+    "why": "visitor's page, 5.5 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.111149, 55.140262],
+    "do": "remove",
+    "why": "visitor's page, 3.6 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.111983, 55.14392],
+    "do": "remove",
+    "why": "visitor's page, 3.7 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.11827, 55.201452],
+    "do": "remove",
+    "why": "visitor's page, 7.7 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.119613, 55.366148],
+    "do": "remove",
+    "why": "visitor's page, 23.3 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.120847, 55.395985],
+    "do": "remove",
+    "why": "visitor's page, 26.3 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.122587, 55.374489],
+    "do": "remove",
+    "why": "visitor's page, 24.2 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.125327, 55.402851],
+    "do": "remove",
+    "why": "visitor's page, 27.1 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.125845, 55.228578],
+    "do": "remove",
+    "why": "visitor's page, 10.4 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.126202, 55.403883],
+    "do": "remove",
+    "why": "visitor's page, 27.2 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.13737, 55.253882],
+    "do": "remove",
+    "why": "visitor's page, 13.3 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.142235, 55.250896],
+    "do": "remove",
+    "why": "visitor's page, 13.3 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.167622, 55.400634],
+    "do": "remove",
+    "why": "visitor's page, 28.1 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.190389, 55.274469],
+    "do": "remove",
+    "why": "visitor's page, 18.4 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.193503, 55.26303],
+    "do": "remove",
+    "why": "visitor's page, 17.8 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.211756, 55.276662],
+    "do": "remove",
+    "why": "visitor's page, 20.2 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.212473, 55.416964],
+    "do": "remove",
+    "why": "visitor's page, 31.7 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.2197, 55.284462],
+    "do": "remove",
+    "why": "visitor's page, 21.4 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.222306, 55.352361],
+    "do": "remove",
+    "why": "visitor's page, 26.7 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.223338, 55.282498],
+    "do": "remove",
+    "why": "visitor's page, 21.6 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.223729, 55.359527],
+    "do": "remove",
+    "why": "visitor's page, 27.4 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.231734, 55.347048],
+    "do": "remove",
+    "why": "visitor's page, 26.9 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.23334, 55.276663],
+    "do": "remove",
+    "why": "visitor's page, 22.0 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.241805, 55.304087],
+    "do": "remove",
+    "why": "visitor's page, 24.5 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.248435, 55.343435],
+    "do": "remove",
+    "why": "visitor's page, 27.9 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.250073, 55.304099],
+    "do": "remove",
+    "why": "visitor's page, 25.2 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.252577, 55.283324],
+    "do": "remove",
+    "why": "visitor's page, 24.1 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.255312, 55.28516],
+    "do": "remove",
+    "why": "visitor's page, 24.5 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.256656, 55.297519],
+    "do": "remove",
+    "why": "visitor's page, 25.3 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.259086, 55.324153],
+    "do": "remove",
+    "why": "visitor's page, 27.3 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.260575, 55.326655],
+    "do": "remove",
+    "why": "visitor's page, 27.6 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.265216, 55.322398],
+    "do": "remove",
+    "why": "visitor's page, 27.7 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.266236, 55.428602],
+    "do": "remove",
+    "why": "visitor's page, 35.8 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.266289, 55.325575],
+    "do": "remove",
+    "why": "visitor's page, 28.0 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.268779, 55.379632],
+    "do": "remove",
+    "why": "visitor's page, 32.1 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.27025, 55.298147],
+    "do": "remove",
+    "why": "visitor's page, 26.6 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.272624, 55.299964],
+    "do": "remove",
+    "why": "visitor's page, 26.9 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.276048, 55.363317],
+    "do": "remove",
+    "why": "visitor's page, 31.4 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.276062, 55.369184],
+    "do": "remove",
+    "why": "visitor's page, 31.9 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.278022, 55.352129],
+    "do": "remove",
+    "why": "visitor's page, 30.8 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.279752, 55.315802],
+    "do": "remove",
+    "why": "visitor's page, 28.5 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.280451, 55.351713],
+    "do": "remove",
+    "why": "visitor's page, 30.9 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.281703, 55.338638],
+    "do": "remove",
+    "why": "visitor's page, 30.1 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.283803, 55.399642],
+    "do": "remove",
+    "why": "visitor's page, 34.7 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.28541, 55.399773],
+    "do": "remove",
+    "why": "visitor's page, 34.8 km from the real place"
+  },
+  {
+    "name": "Dubai Marina",
+    "at": [25.292558, 55.378501],
+    "do": "remove",
+    "why": "visitor's page, 33.8 km from the real place"
+  },
+  {
+    "name": "Dubai Marina Beach",
+    "at": [25.074651, 55.129349],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai Marina Beach",
+    "at": [25.206556, 55.273507],
+    "do": "remove",
+    "why": "visitor's page, 19.6 km from the real place"
+  },
+  {
+    "name": "Dubai Marina, Dubai, UAE",
+    "at": [25.030739, 55.156818],
+    "do": "remove",
+    "why": "visitor's page, 5.6 km from the real place"
+  },
+  {
+    "name": "Dubai Marina, UAE",
+    "at": [25.068983, 55.130813],
+    "do": "remove",
+    "why": "name again, main pin is 476"
+  },
+  {
+    "name": "Dubai Metro Station : Mall Of The Emirates",
+    "at": [25.121167, 55.20031],
+    "do": "remove",
+    "why": "0.4 km off; double of the metro station's own pin"
+  },
+  {
+    "name": "Dubai Properties",
+    "at": [25.210148, 55.25893],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Dubai Silicon Oasis",
+    "at": [25.114187, 55.380898],
+    "do": "remove",
+    "why": "name again, main pin is 228"
+  },
+  {
+    "name": "Dubai Silicon Oasis",
+    "at": [25.118275, 55.394624],
+    "do": "remove",
+    "why": "name again, main pin is 228"
+  },
+  {
+    "name": "Dubai Silicon Oasis",
+    "at": [25.124812, 55.380728],
+    "do": "remove",
+    "why": "name again, main pin is 228"
+  },
+  {
+    "name": "Dubai Silicon Oasis",
+    "at": [25.127337, 55.396854],
+    "do": "remove",
+    "why": "name again, main pin is 228"
+  },
+  {
+    "name": "Dubai Silicon Oasis",
+    "at": [25.134006, 55.387371],
+    "do": "remove",
+    "why": "name again, main pin is 228"
+  },
+  {
+    "name": "Dubai Silicon Oasis",
+    "at": [25.182507, 55.286612],
+    "do": "remove",
+    "why": "visitor's page, 11.7 km from the real place"
+  },
+  {
+    "name": "Dubai Silicon Oasis",
+    "at": [25.20485, 55.270778],
+    "do": "remove",
+    "why": "visitor's page, 14.5 km from the real place"
+  },
+  {
+    "name": "Dubai Silicon Oasis",
+    "at": [25.261322, 55.333475],
+    "do": "remove",
+    "why": "visitor's page, 16.2 km from the real place"
+  },
+  {
+    "name": "Dubai Silicon Oasis",
+    "at": [25.270941, 55.317337],
+    "do": "remove",
+    "why": "visitor's page, 17.8 km from the real place"
+  },
+  {
+    "name": "Dubai Silicon Oasis Apartments",
+    "at": [25.170454, 55.244839],
+    "do": "remove",
+    "why": "visitor's page, 14.8 km from the real place"
+  },
+  {
+    "name": "Dubai Silicon Oasis Apartments",
+    "at": [25.19966, 55.273963],
+    "do": "remove",
+    "why": "visitor's page, 13.9 km from the real place"
+  },
+  {
+    "name": "Dubai Terminal 1 to Chennai International Airport",
+    "at": [25.248331, 55.353887],
+    "do": "remove",
+    "why": "post of a traveller"
+  },
+  {
+    "name": "EarthFruits Yogurt UAE",
+    "at": [25.209905, 55.259625],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Edo Cafe",
+    "at": [25.209643, 55.260121],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Emirates Mall Dubai",
+    "at": [25.070098, 55.1355],
+    "do": "remove",
+    "why": "visitor's page, 8.4 km from the real place"
+  },
+  {
+    "name": "Emirates NBD",
+    "at": [25.211349, 55.257074],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "ESAW",
+    "at": [25.134193, 55.256163],
+    "do": "remove",
+    "why": "older page of the firm, position is a geocoded street number"
+  },
+  {
+    "name": "ESAW Student Accommodation",
+    "at": [25.140646, 55.248903],
+    "do": "remove",
+    "why": "same page as 71330, stands on another block in Phase 2; ESAW Prive gets its own pin only once Building 9 is located"
+  },
+  {
+    "name": "ESAW Student Accommodation",
+    "at": [25.216215, 55.281029],
+    "do": "remove",
+    "why": "same page, stale position in Satwa"
+  },
+  {
+    "name": "Etisalat UAE",
+    "at": [25.211069, 55.257977],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Eva Beach House Dubai",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "F30 - Mall of the Emirates (Stop ID MEMS3)",
+    "at": [25.056639, 55.287432],
+    "do": "remove",
+    "why": "bus stop named after its line's end, 11 km away; rename"
+  },
+  {
+    "name": "Fitzroy European Bistro",
+    "at": [25.124645, 55.121179],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Fnajeen",
+    "at": [25.127166, 55.123288],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Frevo",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Fujairah",
+    "at": [25.141585, 55.25154],
+    "do": "remove",
+    "why": "visitor's page of another place, stands in Al Khail Gate"
+  },
+  {
+    "name": "GAC CITY WALK BENZ",
+    "at": [25.233529, 55.263274],
+    "do": "remove",
+    "why": "'GAC CITY WALK BENZ', a car showroom building 3 km north, not City Walk"
+  },
+  {
+    "name": "Go Pro Movers and Packers",
+    "at": [25.126851, 55.124826],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Godiva Cafe",
+    "at": [25.209526, 55.259278],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Groundcontrolme",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Gucci - Dubai Mall of the Emirates",
+    "at": [25.175102, 55.243876],
+    "do": "remove",
+    "why": "7.7 km off; double of Gucci in the mall"
+  },
+  {
+    "name": "Guylian Cafe UAE",
+    "at": [25.126568, 55.121296],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "HANU Dubai",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "HDS Business Tower",
+    "at": [25.064576, 55.138628],
+    "do": "remove",
+    "why": "same tower again as 'HDS Business Tower'"
+  },
+  {
+    "name": "HDS Tower",
+    "at": [25.072298, 55.142346],
+    "do": "remove",
+    "why": "HDS Tower a second time"
+  },
+  {
+    "name": "HDS Towers",
+    "at": [25.25661, 55.298105],
+    "do": "remove",
+    "why": "'HDS Towers' lies in Bur Dubai, address says Jumeirah Lakes Towers"
+  },
+  {
+    "name": "Honey Bee Nursery",
+    "at": [25.210284, 55.259148],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Hotel Atlantis",
+    "at": [25.131005, 55.117552],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Hublot Dubai Mall of The Emirates Boutique",
+    "at": [25.172646, 55.241744],
+    "do": "remove",
+    "why": "7.3 km off; double of 28045"
+  },
+  {
+    "name": "IBN Hamido seafood restaurant مطعم ابن حميدو",
+    "at": [25.127147, 55.12308],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Ibraheem Al Quarashi",
+    "at": [25.210546, 55.259387],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Ice-Watch Kiosk Moe",
+    "at": [25.109623, 55.187141],
+    "do": "remove",
+    "why": "kiosk without an address, 1.6 km off"
+  },
+  {
+    "name": "Il Caffe di Roma",
+    "at": [25.210094, 55.259972],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Ilume Bridal Studio",
+    "at": [25.209796, 55.259506],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Indulge Club, Atlantis Hotel, Palm Island, Dubai",
+    "at": [25.098767, 55.124344],
+    "do": "remove",
+    "why": "same page has a pin nearer to the real place"
+  },
+  {
+    "name": "Indulge Club, Atlantis Hotel, Palm Island, Dubai",
+    "at": [25.139506, 55.132436],
+    "do": "remove",
+    "why": "same page has a pin nearer to the real place"
+  },
+  {
+    "name": "Jade Dubai",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "JBR Dubai Marina",
+    "at": [25.142868, 55.254654],
+    "do": "remove",
+    "why": "visitor's page of another place, stands in Al Khail Gate"
+  },
+  {
+    "name": "JlT HDS Business Center Tower RoyalPeacock",
+    "at": [25.235403, 55.309693],
+    "do": "remove",
+    "why": "'JlT HDS Business Center Tower RoyalPeacock' lies in Karama, 20 km off"
+  },
+  {
+    "name": "Jovoy UAE",
+    "at": [25.20921, 55.26029],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Jumeirah beach a very hidden beach in jumeirah 2",
+    "at": [25.142109, 55.251927],
+    "do": "remove",
+    "why": "visitor's page of another place, stands in Al Khail Gate"
+  },
+  {
+    "name": "Jumeirah Group - Dubai Outsource City",
+    "at": [25.139076, 55.251392],
+    "do": "remove",
+    "why": "visitor's page of another place, stands in Al Khail Gate"
+  },
+  {
+    "name": "Kansas Digital Moe",
+    "at": [25.115743, 55.203923],
+    "do": "remove",
+    "why": "same page has a pin nearer to the real place"
+  },
+  {
+    "name": "Karakna",
+    "at": [25.210735, 55.25889],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Karl Lagerfeld",
+    "at": [25.210121, 55.258761],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Kochi International Airport",
+    "at": [25.141567, 55.250737],
+    "do": "remove",
+    "why": "visitor's page of another place, stands in Al Khail Gate"
+  },
+  {
+    "name": "Kyo Contemporary Japanese",
+    "at": [25.124689, 55.120465],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "La Brioche",
+    "at": [25.127363, 55.121969],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "La Postreria",
+    "at": [25.209932, 55.259764],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "La Serre City Walk C2",
+    "at": [25.183901, 55.233447],
+    "do": "remove",
+    "why": "La Serre, stale position 3.8 km off; 26182 is right"
+  },
+  {
+    "name": "Lakrids By BÜLow",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Lavazza",
+    "at": [25.210212, 55.260091],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Le Bhv Marais Dubai",
+    "at": [25.209824, 55.260458],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Le Fumoir by Joe Bassili",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "LePirate",
+    "at": [25.124943, 55.121476],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Levitate Gifts",
+    "at": [25.129851, 55.421588],
+    "do": "remove",
+    "why": "online shop on the campus plot"
+  },
+  {
+    "name": "LEÑA DUBAI",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Liv Hospital City Walk Dubai",
+    "at": [25.146683, 55.193333],
+    "do": "remove",
+    "why": "Liv Hospital, 9.5 km off"
+  },
+  {
+    "name": "Liv Hospital City Walk Dubai",
+    "at": [25.204712, 55.246468],
+    "do": "remove",
+    "why": "Liv Hospital, stale; 48984 is right"
+  },
+  {
+    "name": "Loft Fifth Avenue",
+    "at": [25.209796, 55.260419],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Louis Vuitton Dubai Mall Of Emirates",
+    "at": [25.125395, 55.207963],
+    "do": "remove",
+    "why": "1.1 km off; double of Louis Vuitton in the mall"
+  },
+  {
+    "name": "Loyal by Al Habtoor",
+    "at": [25.21125, 55.258345],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Madinat Jumeirah Dubai U.A.E",
+    "at": [25.140935, 55.249656],
+    "do": "remove",
+    "why": "visitor's page of another place, stands in Al Khail Gate"
+  },
+  {
+    "name": "Magadan Dubai",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "MAGRABi",
+    "at": [25.210139, 55.259168],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Makarun DXB",
+    "at": [25.125286, 55.121654],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Mall Of Emirates",
+    "at": [25.067748, 55.132727],
+    "do": "remove",
+    "why": "visitor's page, 8.8 km from the real place"
+  },
+  {
+    "name": "Mall Of Emirates Ajmal",
+    "at": [24.987792, 55.023361],
+    "do": "remove",
+    "why": "visitor's page without an address, 23 km off"
+  },
+  {
+    "name": "Mall Of Emirates Metro Station",
+    "at": [25.135464, 55.215127],
+    "do": "remove",
+    "why": "visitor's page, 2.4 km from the real place"
+  },
+  {
+    "name": "Mall of Emirates Metro Station",
+    "at": [25.289339, 55.358004],
+    "do": "remove",
+    "why": "visitor's page, 24.7 km from the real place"
+  },
+  {
+    "name": "Mall of Emirates Metro Station",
+    "at": [25.289991, 55.354053],
+    "do": "remove",
+    "why": "24.5 km off; double of the metro station's own pin"
+  },
+  {
+    "name": "Mall Of Emirates(MOE)",
+    "at": [25.138525, 55.25162],
+    "do": "remove",
+    "why": "visitor's page, 5.6 km from the real place"
+  },
+  {
+    "name": "Mall of Emirates, Dubai, United Arab Emirates",
+    "at": [25.118342, 55.200847],
+    "do": "remove",
+    "why": "name again, main pin is 20142"
+  },
+  {
+    "name": "Mall of Emirates, UAE",
+    "at": [25.251428, 55.332657],
+    "do": "remove",
+    "why": "visitor's page, 19.9 km from the real place"
+  },
+  {
+    "name": "Mall Of Emirates,Dubai",
+    "at": [25.255257, 55.329412],
+    "do": "remove",
+    "why": "visitor's page, 20.0 km from the real place"
+  },
+  {
+    "name": "Mall of Emirates- Dubai",
+    "at": [25.254128, 55.298759],
+    "do": "remove",
+    "why": "visitor's page, 18.0 km from the real place"
+  },
+  {
+    "name": "Mall of the Emirates - Dubai, UAE",
+    "at": [25.278861, 55.304324],
+    "do": "remove",
+    "why": "visitor's page, 20.7 km from the real place"
+  },
+  {
+    "name": "Mall of the Emirates - Metro Station ☺",
+    "at": [25.191128, 55.260292],
+    "do": "remove",
+    "why": "visitor's page, 10.1 km from the real place"
+  },
+  {
+    "name": "Mall Of The Emirates Dubai",
+    "at": [25.040079, 55.237191],
+    "do": "remove",
+    "why": "visitor's page, 9.4 km from the real place"
+  },
+  {
+    "name": "Mall of the Emirates Dubai U.A.E.",
+    "at": [25.140565, 55.24798],
+    "do": "remove",
+    "why": "visitor's page, 5.4 km from the real place"
+  },
+  {
+    "name": "Mall Of The Emirates Shopping Mall Dubai",
+    "at": [25.097266, 55.175531],
+    "do": "remove",
+    "why": "visitor's page, 3.4 km from the real place"
+  },
+  {
+    "name": "Mall Of The Emirates, Dubai",
+    "at": [25.084189, 55.145337],
+    "do": "remove",
+    "why": "visitor's page, 6.7 km from the real place"
+  },
+  {
+    "name": "Mall of the Emirates/ Burj al Arab",
+    "at": [25.272435, 55.380589],
+    "do": "remove",
+    "why": "visitor's page, 24.5 km from the real place"
+  },
+  {
+    "name": "Marina Beach",
+    "at": [25.140168, 55.250797],
+    "do": "remove",
+    "why": "visitor's page of another place, stands in Al Khail Gate"
+  },
+  {
+    "name": "Matcha 16",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Meshico - The Soul of Mexico",
+    "at": [25.128864, 55.123951],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "MOE / Mashreq metro station Al Barsha 1 parttion available",
+    "at": [25.113858, 55.18914],
+    "do": "remove",
+    "why": "room advert"
+  },
+  {
+    "name": "MOE / Mashreq metro station Al Barsha 1 parttion available",
+    "at": [25.142409, 55.22522],
+    "do": "remove",
+    "why": "room advert"
+  },
+  {
+    "name": "Mono Rail, Atlantis The Palm, Palm Jumeirah",
+    "at": [25.101629, 55.154678],
+    "do": "remove",
+    "why": "visitor's page, 5.0 km from the real place"
+  },
+  {
+    "name": "Mop and Maids",
+    "at": [25.211042, 55.257967],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Movers in Dubai",
+    "at": [25.125243, 55.123201],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Myriad 迪拜留学生公寓",
+    "at": [25.128354, 55.419414],
+    "do": "remove",
+    "why": "double, Chinese agent's entry"
+  },
+  {
+    "name": "N Bar",
+    "at": [25.209435, 55.259496],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "NAR Restaurant",
+    "at": [25.209769, 55.259754],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Neven Wayout",
+    "at": [25.211132, 55.258513],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "OK Galleries Interior Showroom",
+    "at": [25.210031, 55.259803],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Opulence Dubai",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Ossiano- Atlantis, The Palm Jumeira",
+    "at": [25.269134, 55.375652],
+    "do": "remove",
+    "why": "30.2 km off; double of Ossiano in the hotel"
+  },
+  {
+    "name": "Ouddubai",
+    "at": [25.126705, 55.12312],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "P.F Chang's",
+    "at": [25.210916, 55.258603],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Pablosky Mall Of The Emirates",
+    "at": [25.058653, 55.223816],
+    "do": "remove",
+    "why": "7.0 km off; double of the same page in the mall"
+  },
+  {
+    "name": "Palace Hotel, Burj Khalifa",
+    "at": [25.163066, 55.231113],
+    "do": "remove",
+    "why": "5.8 km off; double of 29131"
+  },
+  {
+    "name": "Palace Hotel, Burj Khalifa",
+    "at": [25.173423, 55.242111],
+    "do": "remove",
+    "why": "4.2 km off; double of 29131"
+  },
+  {
+    "name": "Palm Atlantis Monorail Station",
+    "at": [25.132821, 55.118809],
+    "do": "remove",
+    "why": "monorail station again"
+  },
+  {
+    "name": "Palm Island Atlantis Otel Dubai",
+    "at": [25.275934, 55.31583],
+    "do": "remove",
+    "why": "visitor's page, 25.7 km from the real place"
+  },
+  {
+    "name": "Palm Island Dubai",
+    "at": [25.272891, 55.317269],
+    "do": "remove",
+    "why": "visitor's page, 25.2 km from the real place"
+  },
+  {
+    "name": "Palm jumeirah",
+    "at": [25.115399, 55.137124],
+    "do": "remove",
+    "why": "name again, main pin is 210"
+  },
+  {
+    "name": "Palm Jumeirah",
+    "at": [25.115826, 55.140882],
+    "do": "remove",
+    "why": "name again, main pin is 210"
+  },
+  {
+    "name": "Palm Jumeirah",
+    "at": [25.131041, 55.116868],
+    "do": "remove",
+    "why": "name again, main pin is 210"
+  },
+  {
+    "name": "Palm Jumeirah",
+    "at": [25.161033, 55.419453],
+    "do": "remove",
+    "why": "visitor's page, 29.1 km from the real place"
+  },
+  {
+    "name": "Palm Jumeirah - Atlantis Dubai",
+    "at": [25.099955, 55.173724],
+    "do": "remove",
+    "why": "visitor's page, 6.6 km from the real place"
+  },
+  {
+    "name": "Palm Jumeirah Beach",
+    "at": [25.108784, 55.149902],
+    "do": "remove",
+    "why": "name again, main pin is 210"
+  },
+  {
+    "name": "Palm Jumeirah Beach",
+    "at": [25.250598, 55.298639],
+    "do": "remove",
+    "why": "visitor's page, 22.1 km from the real place"
+  },
+  {
+    "name": "Palm Jumeirah Beach",
+    "at": [25.251105, 55.292168],
+    "do": "remove",
+    "why": "visitor's page, 21.7 km from the real place"
+  },
+  {
+    "name": "Palm Jumeirah Beach Clubs",
+    "at": [25.125286, 55.121654],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Palm Jumeirah Point Mall",
+    "at": [25.126732, 55.122624],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Palm Jumeirah, Dubai",
+    "at": [25.124152, 55.124819],
+    "do": "remove",
+    "why": "name again, main pin is 210"
+  },
+  {
+    "name": "Palm jumerah",
+    "at": [25.234387, 55.283828],
+    "do": "remove",
+    "why": "visitor's page, 19.8 km from the real place"
+  },
+  {
+    "name": "Palm Jumeriah",
+    "at": [25.076785, 55.132965],
+    "do": "remove",
+    "why": "visitor's page, 4.6 km from the real place"
+  },
+  {
+    "name": "Palm Spa & Massage - Dubai",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Palm,Jumeirah",
+    "at": [25.032116, 55.151703],
+    "do": "remove",
+    "why": "visitor's page, 9.7 km from the real place"
+  },
+  {
+    "name": "Papagalos Restaurant",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Pappa Roti",
+    "at": [25.210094, 55.259208],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Peaceful Studio with Burj Khalifa View",
+    "at": [25.195823, 55.277019],
+    "do": "remove",
+    "why": "advert of a holiday flat"
+  },
+  {
+    "name": "Per Te",
+    "at": [25.124961, 55.121199],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Phantom House",
+    "at": [25.125341, 55.121674],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Physique 57 Dubai",
+    "at": [25.211123, 55.257729],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "pirnar_dubai",
+    "at": [25.130833, 55.423047],
+    "do": "remove",
+    "why": "shop page without a shop in the park"
+  },
+  {
+    "name": "Players House",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "POUPA Salon & Nail Spa",
+    "at": [25.209833, 55.25894],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Prada Dubai Mall of the Emirates",
+    "at": [25.155635, 55.227357],
+    "do": "remove",
+    "why": "5.0 km off; double of Prada in the mall"
+  },
+  {
+    "name": "Prodanceshop Dubai Ballet and gymnastics goods store",
+    "at": [25.21125, 55.258345],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Professor Property",
+    "at": [25.209796, 55.259506],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Projects & Quality - Atlantis the Palm",
+    "at": [25.144583, 55.253881],
+    "do": "remove",
+    "why": "visitor's page of a hotel department, 14 km off"
+  },
+  {
+    "name": "Pulp Juice Mall of Emirates",
+    "at": [25.162797, 55.239634],
+    "do": "remove",
+    "why": "visitor's page without an address"
+  },
+  {
+    "name": "Qasralhira",
+    "at": [25.210753, 55.258851],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "RAQ Cleaning N Technical Services",
+    "at": [25.209796, 55.259506],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Ras Beach Vibes",
+    "at": [25.125918, 55.121763],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Room/Bed space/partition MOE/Al Barsha1",
+    "at": [25.114834, 55.191361],
+    "do": "remove",
+    "why": "room advert"
+  },
+  {
+    "name": "Roxy citywalk",
+    "at": [25.195597, 55.271751],
+    "do": "remove",
+    "why": "Roxy a second time, 1.4 km off; 13213 is right"
+  },
+  {
+    "name": "Royal Beach At The Atlantis Hotel Dubai",
+    "at": [25.098767, 55.124344],
+    "do": "remove",
+    "why": "visitor's page, 3.6 km from the real place"
+  },
+  {
+    "name": "Royal Beach At The Atlantis Hotel Dubai",
+    "at": [25.139506, 55.132436],
+    "do": "remove",
+    "why": "visitor's page, 1.8 km from the real place"
+  },
+  {
+    "name": "Royal Suite, Atlantis the Palm.",
+    "at": [25.130192, 55.116819],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "Royal Tower, Atlantis The Palm, Dubai",
+    "at": [25.130923, 55.116193],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "SalesPoint",
+    "at": [25.209796, 55.259506],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "SamakjeDubai",
+    "at": [25.128385, 55.123654],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Shaikh Zayed Mosque - Abu Dhabi",
+    "at": [25.13988, 55.25648],
+    "do": "remove",
+    "why": "visitor's page of another place, stands in Al Khail Gate"
+  },
+  {
+    "name": "Shark Ride Aquaventure",
+    "at": [25.134024, 55.120622],
+    "do": "remove",
+    "why": "same page has a pin nearer to the real place"
+  },
+  {
+    "name": "Shrimp Shade",
+    "at": [25.126326, 55.12325],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Silicon Oasis",
+    "at": [25.127227, 55.398113],
+    "do": "remove",
+    "why": "name again, main pin is 228"
+  },
+  {
+    "name": "Sisters Beauty Lounge - City Walk",
+    "at": [25.206213, 55.278925],
+    "do": "remove",
+    "why": "Sisters Beauty Lounge: 1.7 km off, and its address (Al Wasl and Al Safa junction) is the cleared first phase"
+  },
+  {
+    "name": "Skechers Mall of the Emirates",
+    "at": [25.112858, 55.193186],
+    "do": "remove",
+    "why": "0.9 km off; double of Skechers in the mall"
+  },
+  {
+    "name": "Ski Dubai, Mall Of Emirates, Dubai, Uae.",
+    "at": [25.248503, 55.35341],
+    "do": "remove",
+    "why": "21.1 km off; double of Ski Dubai in the mall"
+  },
+  {
+    "name": "Skii Dubai, Mall Of The Emirates",
+    "at": [25.193954, 55.262325],
+    "do": "remove",
+    "why": "10.5 km off; double of Ski Dubai in the mall"
+  },
+  {
+    "name": "Smokimotodubai",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Spinneys",
+    "at": [25.211331, 55.257809],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Spinneys City Walk",
+    "at": [25.161001, 55.212853],
+    "do": "remove",
+    "why": "Spinneys City Walk 7 km off"
+  },
+  {
+    "name": "Splash - Mall of Emirates",
+    "at": [25.217001, 55.279848],
+    "do": "remove",
+    "why": "13.6 km off; double of Splash in the mall"
+  },
+  {
+    "name": "Starbucks (ستاربكس)",
+    "at": [25.210816, 55.258444],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "Starbucks Mall Of The Emirates Dubai",
+    "at": [25.229115, 55.27304],
+    "do": "remove",
+    "why": "14.3 km off; double of Starbucks in the mall"
+  },
+  {
+    "name": "Starbucks Middle East",
+    "at": [25.12673, 55.121187],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "State 88",
+    "at": [25.210744, 55.258771],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "T&T Sports UAE",
+    "at": [25.125927, 55.121753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "T.G.I.Friday's - MOE",
+    "at": [25.319935, 55.352672],
+    "do": "remove",
+    "why": "27.1 km off; double of T.G.I. Friday's in the mall"
+  },
+  {
+    "name": "The Arcade by Hub Zero",
+    "at": [25.210085, 55.259684],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "The Armani Hotel In Burj Khalifa",
+    "at": [25.042379, 55.122045],
+    "do": "remove",
+    "why": "23.0 km off; double of Armani Hotel Dubai in the tower"
+  },
+  {
+    "name": "The Atlantis Swimming Pool",
+    "at": [25.098767, 55.124344],
+    "do": "remove",
+    "why": "same page has a pin nearer to the real place"
+  },
+  {
+    "name": "The Atlantis Swimming Pool",
+    "at": [25.139506, 55.132436],
+    "do": "remove",
+    "why": "same page has a pin nearer to the real place"
+  },
+  {
+    "name": "The Atlantis, Palm Jumeirah, Dubai",
+    "at": [25.118356, 55.133363],
+    "do": "remove",
+    "why": "visitor's page, 2.1 km from the real place"
+  },
+  {
+    "name": "The Burj Al Arab",
+    "at": [25.133707, 55.186271],
+    "do": "remove",
+    "why": "visitor's page, 0.8 km from the real place"
+  },
+  {
+    "name": "The Burj Al Arab - Dubai",
+    "at": [25.249298, 55.301448],
+    "do": "remove",
+    "why": "visitor's page, 16.7 km from the real place"
+  },
+  {
+    "name": "The Burj Al Arab 7 Star Hotel Duubai",
+    "at": [25.272489, 55.380479],
+    "do": "remove",
+    "why": "visitor's page, 24.5 km from the real place"
+  },
+  {
+    "name": "The Burj Al Arab, Dubai, UAE",
+    "at": [25.108646, 55.183275],
+    "do": "remove",
+    "why": "visitor's page, 3.6 km from the real place"
+  },
+  {
+    "name": "The Burj Khalifa, World's Tallest Tower, Dubai, UAE",
+    "at": [25.133966, 55.251939],
+    "do": "remove",
+    "why": "visitor's page, 7.4 km from the real place"
+  },
+  {
+    "name": "The Butcher Shop & Grill",
+    "at": [25.210365, 55.259009],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "The Dubai Fountain, Burj Khalifa",
+    "at": [25.091932, 55.385111],
+    "do": "remove",
+    "why": "visitor's page, 16.2 km from the real place"
+  },
+  {
+    "name": "The Dubai Fountain, Burj Khalifa",
+    "at": [25.110678, 55.377048],
+    "do": "remove",
+    "why": "visitor's page, 14.1 km from the real place"
+  },
+  {
+    "name": "The Dubai Mall, next to the Burj Khalifa",
+    "at": [25.251629, 55.282629],
+    "do": "remove",
+    "why": "visitor's page, 6.1 km from the real place"
+  },
+  {
+    "name": "The Dubai Mall, next to the Burj Khalifa",
+    "at": [25.25533, 55.285309],
+    "do": "remove",
+    "why": "visitor's page, 6.5 km from the real place"
+  },
+  {
+    "name": "The dubai Mall- Butterfly Garden -Burj Khalifa",
+    "at": [25.249664, 55.359436],
+    "do": "remove",
+    "why": "visitor's page, 10.4 km from the real place"
+  },
+  {
+    "name": "The Hummingbird Bakery",
+    "at": [25.210266, 55.259734],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "The lakes near Mall of Emirates",
+    "at": [25.079025, 55.167715],
+    "do": "remove",
+    "why": "means The Lakes, 5.4 km away"
+  },
+  {
+    "name": "The lakes near Mall of Emirates",
+    "at": [25.11977, 55.20509],
+    "do": "remove",
+    "why": "visitor's page, means The Lakes 5.4 km away"
+  },
+  {
+    "name": "The Mall of the Emirates",
+    "at": [25.077943, 55.135808],
+    "do": "remove",
+    "why": "visitor's page, 7.9 km from the real place"
+  },
+  {
+    "name": "The Myriad Dubai",
+    "at": [25.09711, 55.389547],
+    "do": "remove",
+    "why": "older position of the same page, 4.6 km off"
+  },
+  {
+    "name": "The Palm Fountain",
+    "at": [25.125583, 55.120672],
+    "do": "remove",
+    "why": "fountain switched off for good on 15 May 2023"
+  },
+  {
+    "name": "The Palm Fountain",
+    "at": [25.126381, 55.123735],
+    "do": "remove",
+    "why": "fountain switched off for good on 15 May 2023"
+  },
+  {
+    "name": "The Palm Fountain",
+    "at": [25.127815, 55.122831],
+    "do": "remove",
+    "why": "fountain switched off for good on 15 May 2023"
+  },
+  {
+    "name": "The Palm Island, Atlantis Hotel",
+    "at": [25.129749, 55.116383],
+    "do": "remove",
+    "why": "name again, main pin is 11421"
+  },
+  {
+    "name": "The Palm Jumeirah",
+    "at": [25.080898, 55.1398],
+    "do": "remove",
+    "why": "visitor's page, 4.2 km from the real place"
+  },
+  {
+    "name": "The Palm Jumeirah",
+    "at": [25.122959, 55.142421],
+    "do": "remove",
+    "why": "name again, main pin is 210"
+  },
+  {
+    "name": "The Palm Jumeirah Island",
+    "at": [25.131564, 55.116401],
+    "do": "remove",
+    "why": "name again, main pin is 210"
+  },
+  {
+    "name": "The Palm Jumeirah, Dubai",
+    "at": [25.117328, 55.134872],
+    "do": "remove",
+    "why": "name again, main pin is 210"
+  },
+  {
+    "name": "The Palm Jumeirah, Dubai",
+    "at": [25.252186, 55.30125],
+    "do": "remove",
+    "why": "visitor's page, 22.4 km from the real place"
+  },
+  {
+    "name": "The Palm Jumeriah",
+    "at": [25.125298, 55.154089],
+    "do": "remove",
+    "why": "name again, main pin is 210"
+  },
+  {
+    "name": "The Palm Jumeriah Beach",
+    "at": [25.120911, 55.153667],
+    "do": "remove",
+    "why": "name again, main pin is 210"
+  },
+  {
+    "name": "The Pointe",
+    "at": [25.126866, 55.121752],
+    "do": "remove",
+    "why": "monorail stop missing in the operator's list of stations (Dec 2026)"
+  },
+  {
+    "name": "The Pointe Metro Station",
+    "at": [25.126938, 55.121643],
+    "do": "remove",
+    "why": "monorail stop missing in the operator's list of stations (Dec 2026); keep the building until a picture is found"
+  },
+  {
+    "name": "The Pointe, Palm Jumeirah Community",
+    "at": [25.127102, 55.122505],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "The Qasab Turkish Cuisine at The Pointe",
+    "at": [25.127129, 55.122753],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "The Top Of Burj Khalifa, Dubai.",
+    "at": [25.114805, 55.204796],
+    "do": "remove",
+    "why": "visitor's page, 11.5 km from the real place"
+  },
+  {
+    "name": "The View Burj Khalifa",
+    "at": [25.180522, 55.283328],
+    "do": "remove",
+    "why": "visitor's page, 2.1 km from the real place"
+  },
+  {
+    "name": "Timberland® - Mall Of The Emirates",
+    "at": [25.069946, 55.137076],
+    "do": "remove",
+    "why": "8.3 km off; double of Timberland in the mall"
+  },
+  {
+    "name": "Topor Barbershop",
+    "at": [25.125278, 55.122041],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Toro Loco Steakhouse",
+    "at": [25.126424, 55.12205],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Ultima Moda DXB",
+    "at": [25.125812, 55.123558],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "University of Wollongong in Dubai (UOWD)",
+    "at": [25.10356, 55.165036],
+    "do": "remove",
+    "why": "University of Wollongong at its former block; 4526 and 17692 stand at its own building"
+  },
+  {
+    "name": "Veganity",
+    "at": [25.210672, 55.259129],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "VIP Lounge Burj Khalifa",
+    "at": [25.186541, 55.252187],
+    "do": "remove",
+    "why": "same page as 42541, 2.5 km off"
+  },
+  {
+    "name": "Visit Palm Jumeirah",
+    "at": [25.126695, 55.122317],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "Vox Cinema At Mall Of Emirates,Dubai, UAE",
+    "at": [25.26116, 55.299426],
+    "do": "remove",
+    "why": "18.7 km off; double of Vox Cinemas in the mall"
+  },
+  {
+    "name": "Vox Cinemas, Mall Of Emirates",
+    "at": [25.089988, 55.148543],
+    "do": "remove",
+    "why": "6.1 km off; double of Vox Cinemas in the mall"
+  },
+  {
+    "name": "Westin Dubai Mina Seyahi Beach & Resort",
+    "at": [25.141504, 55.253742],
+    "do": "remove",
+    "why": "visitor's page of another place, stands in Al Khail Gate"
+  },
+  {
+    "name": "World's Most Luxurious Hotel \"Burj Al Arab\"",
+    "at": [25.081538, 55.171489],
+    "do": "remove",
+    "why": "visitor's page, 6.8 km from the real place"
+  },
+  {
+    "name": "Y by Yabani",
+    "at": [25.209652, 55.260131],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "YSL, Mall Of The Emirates",
+    "at": [25.213462, 55.276821],
+    "do": "remove",
+    "why": "13.1 km off; double of Saint Laurent in the mall"
+  },
+  {
+    "name": "ZOR Restaurant",
+    "at": [25.125629, 55.121773],
+    "do": "remove",
+    "why": "stands on the cleared ground of The Pointe (closed since 2023, villas being built); may trade elsewhere"
+  },
+  {
+    "name": "برج العرب",
+    "at": [25.142809, 55.191163],
+    "do": "remove",
+    "why": "address is Borg El Arab in Egypt"
+  },
+  {
+    "name": "برج العرب",
+    "at": [25.19204, 55.267624],
+    "do": "remove",
+    "why": "address is Borg El Arab in Egypt"
+  },
+  {
+    "name": "برج خليفة",
+    "at": [25.16406, 55.234773],
+    "do": "remove",
+    "why": "visitor's page, 5.4 km from the real place"
+  },
+  {
+    "name": "برج خليفة",
+    "at": [25.196428, 55.276989],
+    "do": "remove",
+    "why": "visitor's page, 0.3 km from the real place"
+  },
+  {
+    "name": "برج خليفة",
+    "at": [25.273012, 55.302387],
+    "do": "remove",
+    "why": "visitor's page, 8.9 km from the real place"
+  },
+  {
+    "name": "دبي:/جميرا",
+    "at": [25.209959, 55.259833],
+    "do": "remove",
+    "why": "stands on the cleared first phase of City Walk (outlines gone since Feb 2025, bare on the satellite picture of 13 Dec 2026); may trade elsewhere"
+  },
+  {
+    "name": "فندق إيبيس مول الإمارات دبي",
+    "at": [25.105007, 55.198377],
+    "do": "remove",
+    "why": "ibis hotel, 1.4 km off; 6642 is right"
+  },
+  {
+    "name": "مسافر منن مطار دبي الي مطار الاسكندريه برج العرب",
+    "at": [25.266203, 55.35639],
+    "do": "remove",
+    "why": "post of a traveller to Borg El Arab airport in Egypt"
+  },
+  {
+    "name": "مول الإمارات",
+    "at": [25.20485, 55.270778],
+    "do": "remove",
+    "why": "12 km off"
+  },
+  {
+    "name": "Tiger Tower",
+    "at": [25.043301, 55.193623],
+    "do": "rename",
+    "as": "Manara Tower",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "The Centrum 1",
+    "at": [25.039399, 55.193597],
+    "do": "rename",
+    "as": "The Centrium 1",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "The Centrum 4",
+    "at": [25.040523, 55.193226],
+    "do": "rename",
+    "as": "The Centrium 4",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Jeewar Tower",
+    "at": [25.059199, 55.209513],
+    "do": "rename",
+    "as": "Jeewar by Badr",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Elite Sport Residence 5",
+    "at": [25.040811, 55.221917],
+    "do": "rename",
+    "as": "Elite 5 Sports Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Lootah Bldg",
+    "at": [25.044909, 55.22749],
+    "do": "rename",
+    "as": "Lootah Avenue",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Elite Sports Residence 9",
+    "at": [25.034368, 55.222762],
+    "do": "rename",
+    "as": "Elite 9 Sports Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Coral International Hotel",
+    "at": [25.042211, 55.222119],
+    "do": "rename",
+    "as": "Treppan Hotel & Suites by Fakhruddin",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Elite 8 sports city",
+    "at": [25.03965, 55.204652],
+    "do": "rename",
+    "as": "Elite 8 Sports Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "The Centrum 2",
+    "at": [25.039792, 55.19347],
+    "do": "rename",
+    "as": "The Centrium 2",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "The Centrum 3",
+    "at": [25.040199, 55.193335],
+    "do": "rename",
+    "as": "The Centrium 3",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Emerald Tower",
+    "at": [25.052707, 55.201453],
+    "do": "rename",
+    "as": "Emerald Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Al Yousef Towers",
+    "at": [25.050566, 55.21777],
+    "do": "rename",
+    "as": "Al Yousuf Tower 1",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Al Yousef Towers",
+    "at": [25.050512, 55.217379],
+    "do": "rename",
+    "as": "Al Yousuf Tower 2",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Elite Sports Residence 10",
+    "at": [25.036204, 55.206303],
+    "do": "rename",
+    "as": "Elite 10 Sports Residence, blocks A and B",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Zenith J1",
+    "at": [25.061854, 55.20206],
+    "do": "rename",
+    "as": "Konnichiwa by Zenith",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Karama Medica Centre",
+    "at": [25.066265, 55.210607],
+    "do": "rename",
+    "as": "Atlantis Staff Accommodation",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "St. Regis Residences Downtown",
+    "at": [25.1929, 55.283531],
+    "do": "rename",
+    "as": "The St. Regis Residences, Financial Center Road",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Dubai Mall Zaabeel Parking Garage",
+    "at": [25.200723, 55.281407],
+    "do": "rename",
+    "as": "Downtown Views I",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "W Downtown The Residences",
+    "at": [25.188811, 55.280325],
+    "do": "rename",
+    "as": "W Residences Dubai Downtown",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Mashreqbank HQ",
+    "at": [25.196495, 55.284614],
+    "do": "rename",
+    "as": "Mashreq Bank headquarters",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Abyaar Tower",
+    "at": [25.110352, 55.177547],
+    "do": "rename",
+    "as": "Varazze Tower",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Space Club Dubai",
+    "at": [25.199814, 55.268716],
+    "do": "rename",
+    "as": "Sofitel Dubai Downtown",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Art 14 XIV",
+    "at": [25.188503, 55.283321],
+    "do": "rename",
+    "as": "ART XIV",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Mayfair Residency",
+    "at": [25.181755, 55.278012],
+    "do": "rename",
+    "as": "Mayfair Tower",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Cavo Dubai",
+    "at": [25.188221, 55.281554],
+    "do": "rename",
+    "as": "Ramee Dream Hotel",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Dukes The Palm Dubai Hotel",
+    "at": [25.11208, 55.137728],
+    "do": "rename",
+    "as": "Dukes The Palm, a Royal Hideaway Hotel",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Al Hatoon Tower",
+    "at": [25.100588, 55.178132],
+    "do": "rename",
+    "as": "Hotoon Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Crown Time Residence",
+    "at": [25.097763, 55.171293],
+    "do": "rename",
+    "as": "La Porta Living",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "New Golden Mile 3",
+    "at": [25.112601, 55.139728],
+    "do": "rename",
+    "as": "Cheval Maison The Palm Dubai",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Rotana Towers",
+    "at": [25.212985, 55.275261],
+    "do": "rename",
+    "as": "Towers Rotana",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Nasma Tower",
+    "at": [25.294458, 55.36181],
+    "do": "rename",
+    "as": "Nasmah Tower",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "API Towers",
+    "at": [25.291063, 55.362192],
+    "do": "rename",
+    "as": "API Residency",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Zafrana",
+    "at": [25.29501, 55.361882],
+    "do": "rename",
+    "as": "Zaafranah",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Jumera Tower",
+    "at": [25.213554, 55.277867],
+    "do": "rename",
+    "as": "Jumeira Tower",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Burjman Office Tower",
+    "at": [25.251226, 55.300891],
+    "do": "rename",
+    "as": "Centrepoint Bur Dubai with Al Falasi Residence",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Daoud Abdulrahman Building",
+    "at": [25.10837, 55.197745],
+    "do": "rename",
+    "as": "Dawoud Abdulrahman Building",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Marriott Executive Apartments Dubai Creek Tower 1",
+    "at": [25.258108, 55.324109],
+    "do": "rename",
+    "as": "Marriott Executive Apartments Dubai Creek, Tower A",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Saheel 2",
+    "at": [25.285883, 55.360266],
+    "do": "rename",
+    "as": "Saheel Tower 2",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Element Al Jaddaf",
+    "at": [25.219958, 55.332719],
+    "do": "rename",
+    "as": "Element by Westin Al Jaddaf",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Matter Plaza",
+    "at": [25.288391, 55.363537],
+    "do": "rename",
+    "as": "Mattar Plaza",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "A Fahad 9",
+    "at": [25.224012, 55.277758],
+    "do": "rename",
+    "as": "Al Fahad 9",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Doctor Sulaiman Al Habib",
+    "at": [25.232655, 55.320936],
+    "do": "rename",
+    "as": "Dr. Sulaiman Al Habib Hospital",
+    "why": "name on the building, looked at one by one in December 2026"
+  },
+  {
+    "name": "Papa Johns - Nakheel Mall",
+    "at": [25.115129, 55.13881],
+    "do": "rename",
+    "as": "Papa Johns - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Etisalat and Nakheel Mall",
+    "at": [25.114669, 55.138979],
+    "do": "rename",
+    "as": "Etisalat and Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Nakheel Mall Monorail Station",
+    "at": [25.114794, 55.137809],
+    "do": "rename",
+    "as": "Palm Jumeirah Mall Monorail Station",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Thrifty Car Rental - Nakheel Mall Palm",
+    "at": [25.114172, 55.138682],
+    "do": "rename",
+    "as": "Thrifty Car Rental - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "BinSina Pharmacy Nakheel Mall Palm Jumeirah",
+    "at": [25.114362, 55.138752],
+    "do": "rename",
+    "as": "BinSina Pharmacy Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Rivoli EyeZone Optical & Sunglasses store - Nakheel Mall",
+    "at": [25.11438, 55.138742],
+    "do": "rename",
+    "as": "Rivoli EyeZone Optical & Sunglasses store - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Rotai Massage Chair - Nakheel Mall - Palm Jumeirah",
+    "at": [25.114444, 55.139416],
+    "do": "rename",
+    "as": "Rotai Massage Chair - Palm Jumeirah Mall - Palm Jumeirah",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Chattels & More - Nakheel Mall",
+    "at": [25.114083, 55.139416],
+    "do": "rename",
+    "as": "Chattels & More - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Jashanmal Department Store - Nakheel Mall",
+    "at": [25.114353, 55.139406],
+    "do": "rename",
+    "as": "Jashanmal Department Store - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Saya Caffe Nakheel Mall",
+    "at": [25.113712, 55.139387],
+    "do": "rename",
+    "as": "Saya Caffe Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "BODY NAKHEEL MALL",
+    "at": [25.114416, 55.138781],
+    "do": "rename",
+    "as": "BODY Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Al Jaber Gallery Gifts & Souvenirs Shop - Nakheel Mall, Palm Jumeirah",
+    "at": [25.114389, 55.13892],
+    "do": "rename",
+    "as": "Al Jaber Gallery Gifts & Souvenirs Shop - Palm Jumeirah Mall, Palm Jumeirah",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "ADL - Nakheel Mall",
+    "at": [25.114154, 55.138524],
+    "do": "rename",
+    "as": "ADL - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Aramex Nakheel Mall",
+    "at": [25.113071, 55.138515],
+    "do": "rename",
+    "as": "Aramex Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "The Cellar Door - Nakheel Mall The Palm Jumeriah",
+    "at": [25.113351, 55.138832],
+    "do": "rename",
+    "as": "The Cellar Door - Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Theatre By Rhodes Nakheel Mall",
+    "at": [25.114234, 55.137641],
+    "do": "rename",
+    "as": "Theatre By Rhodes Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Amer Center - Nakheel mall palm jumeirah",
+    "at": [25.124608, 55.138869],
+    "do": "remove",
+    "why": "kilometres away from the mall"
+  },
+  {
+    "name": "Nakheel Mall",
+    "at": [25.124752, 55.13875],
+    "do": "remove",
+    "why": "kilometres away from the mall"
+  },
+  {
+    "name": "Gloria Jean's Coffees Nakheel Mall",
+    "at": [25.114498, 55.139029],
+    "do": "rename",
+    "as": "Gloria Jean's Coffees Palm Jumeirah Mall",
+    "why": "the mall has its new name since September 2025"
+  },
+  {
+    "name": "Applebees at the Pointe",
+    "at": [25.098767, 55.124344],
+    "do": "remove",
+    "why": "The Pointe was closed in 2023 and torn down"
+  },
+  {
+    "name": "Anantara World Islands Dubai Resort",
+    "at": [25.194256, 55.176564],
+    "do": "remove",
+    "why": "closed for good in April 2026"
+  },
+  {
+    "name": "Golden Sands Hotel Creek",
+    "at": [25.259883, 55.318118],
+    "do": "remove",
+    "why": "the hotel is the Mövenpick Dubai Creek since January 2026"
+  },
+  {
+    "name": "Golden Sands Hotel Creek",
+    "at": [25.269872, 55.295337],
+    "do": "remove",
+    "why": "the hotel is the Mövenpick Dubai Creek since January 2026"
+  },
+  {
+    "name": "Hilton Dubai Creek",
+    "at": [25.259937, 55.318187],
+    "do": "remove",
+    "why": "the hotel is the Mövenpick Dubai Creek since January 2026"
+  },
+  {
+    "name": "Deira Enrichment Project",
+    "at": [25.277336, 55.301157],
+    "do": "rename",
+    "as": "Dubai Gold District",
+    "why": "name of the quarter since January 2026"
+  },
+  {
+    "name": "Al Jadaf",
+    "at": [25.216354, 55.340956],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Creek Metro Station",
+    "at": [25.218991, 55.338953],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "RGT Marine LLC",
+    "at": [25.216797, 55.340132],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Vincitore Realty",
+    "at": [25.210678, 55.335098],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Otrix Glass & Aluminum LLC",
+    "at": [25.215401, 55.332878],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Thamvos Advertisers",
+    "at": [25.215238, 55.333771],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Al Jadaf Marine Transport Station",
+    "at": [25.216273, 55.341005],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Sea Zone UAE",
+    "at": [25.210706, 55.33484],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Empire Marine",
+    "at": [25.211427, 55.335902],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Dominator Pest Control",
+    "at": [25.209207, 55.335316],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Aluwood Mena",
+    "at": [25.213965, 55.332381],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Emarat",
+    "at": [25.212745, 55.336181],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Al Munira Electrical Material and Ship Spare Parts Co",
+    "at": [25.214633, 55.33255],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Excellcia International - Best Carpenters in Dubai",
+    "at": [25.215454, 55.334128],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "XTL Marine LLC - Complete Yachting Solution",
+    "at": [25.216988, 55.334873],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Lalizas",
+    "at": [25.211383, 55.33363],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Navi Safe Engineering Services LLC",
+    "at": [25.213305, 55.335109],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Papaya National High School",
+    "at": [25.214127, 55.333492],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Thamvos Interiors",
+    "at": [25.215238, 55.333761],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Silverstone Rent A Car LLC",
+    "at": [25.213703, 55.332629],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "ASM - Al Suwaidi Marine LLC",
+    "at": [25.209433, 55.33474],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Blastline & Group of Companies",
+    "at": [25.213703, 55.333224],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Blazer Marine",
+    "at": [25.216526, 55.340221],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Mano Interiors LLC",
+    "at": [25.213568, 55.332887],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Tafasil Interior Decor",
+    "at": [25.211031, 55.333739],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Conwy Marine",
+    "at": [25.215452, 55.338415],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Kimmatic Aluminium Machinery LLC",
+    "at": [25.215608, 55.333414],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Dovetail Interiors Design LLC",
+    "at": [25.215346, 55.333423],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Portofino Marine Services",
+    "at": [25.212727, 55.335476],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "IIBM - Business Setup Consultants",
+    "at": [25.210398, 55.335584],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Buildron interiors LLC",
+    "at": [25.210959, 55.334394],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Nice Two Kitchens and Refrigeration",
+    "at": [25.216896, 55.340122],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Gumwood Interiors LLC",
+    "at": [25.211727, 55.332687],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Love & Solar Co., Limited-UAE",
+    "at": [25.214884, 55.338137],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Aquatours",
+    "at": [25.216491, 55.337989],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "شركة ريكمال كوميونيكيشن",
+    "at": [25.213387, 55.335179],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Gulf Circl Maritime LLC",
+    "at": [25.211555, 55.333719],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Gama Ship Repairs",
+    "at": [25.217872, 55.338615],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "HMS Advanced Technical Services",
+    "at": [25.216402, 55.334813],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Ocean Pearl",
+    "at": [25.210634, 55.334086],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Al Jadaf",
+    "at": [25.216635, 55.337731],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Custom Timber Industries LLC",
+    "at": [25.217016, 55.334992],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Nautical Lines Marine",
+    "at": [25.209189, 55.335306],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Seatronix",
+    "at": [25.21724, 55.338803],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Skybridge Events & Conferences",
+    "at": [25.21168, 55.335823],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "RDI Ceylon Boats Building",
+    "at": [25.213993, 55.332153],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Moon Island Marine Maintenance",
+    "at": [25.21122, 55.334553],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Bab Marakesh Spa",
+    "at": [25.216273, 55.340896],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Al Naseeb Ship and Boat Maintenance",
+    "at": [25.217439, 55.33787],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Deco Wood Renovation",
+    "at": [25.216265, 55.338415],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  },
+  {
+    "name": "Slow Living",
+    "at": [25.211716, 55.336091],
+    "do": "remove",
+    "why": "docking yard of Al Jaddaf, cleared"
+  }
+]

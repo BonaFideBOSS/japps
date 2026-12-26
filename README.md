@@ -33,6 +33,10 @@ Each game is statically pre-rendered and its interactive code is loaded by its o
 
 Deploy on Vercel's free plan using the Next.js preset. Follow the deployment constraints in [AGENTS.md](AGENTS.md).
 
+## Dubai map data
+
+Dubai Drive streams prebuilt static files from `public/dubai`. See [scripts/dubai-map](scripts/dubai-map/README.md) for the sources, licences, accuracy and rebuild steps. [GRAPHICS.md](src/features/games/dubai-drive/GRAPHICS.md) explains the graphics levels and how to measure them.
+
 ## Design inspiration
 
 The original Japps visual system combines the bright game art and dark arcade atmosphere explored in [Retro Dark Themed Classic Gaming Website](https://dribbble.com/shots/25982508-Retro-Dark-Themed-Classic-Gaming-Website), [Pixel Picnic](https://dribbble.com/designsucks/shots), and [Vanta](https://dribbble.com/shots/27728322-Gaming-Brand-Dashboard-Design-Vanta).

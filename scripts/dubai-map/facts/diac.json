@@ -1,0 +1,150 @@
+{
+  "area": "Dubai International Academic City round the park",
+  "buildings": [
+    {
+      "id": "bc286f83",
+      "name": "Lorry on the roundabout, taken for a building",
+      "remove": true,
+      "source": "satellite picture 2026"
+    },
+    {
+      "id": "894e5ec6",
+      "name": "Gate of BITS Pilani, mapped as a wall across both lanes; modelled in landmarks/academic-sites.ts",
+      "remove": true,
+      "source": "photo DIAC-046"
+    },
+    {
+      "id": "80d6f511",
+      "name": "Student homes south of the park",
+      "floors": 7,
+      "height": 26,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#e8e5de",
+      "trim": "#8f9296",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo DIAC-017 (white blocks end on to the park: two storeys of blue glass, five storeys above with blue corner windows and a grey panel between)"
+    },
+    {
+      "id": "c2f8b511",
+      "name": "Student homes south of the park",
+      "floors": 7,
+      "height": 26,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#e8e5de",
+      "trim": "#8f9296",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo DIAC-017 (white blocks end on to the park: two storeys of blue glass, five storeys above with blue corner windows and a grey panel between)"
+    },
+    {
+      "id": "a28bc4bd",
+      "name": "Student homes south of the park",
+      "floors": 7,
+      "height": 26,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#e8e5de",
+      "trim": "#8f9296",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo DIAC-017 (white blocks end on to the park: two storeys of blue glass, five storeys above with blue corner windows and a grey panel between)"
+    },
+    {
+      "id": "d1576e73",
+      "name": "Student homes south of the park",
+      "floors": 7,
+      "height": 26,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#e8e5de",
+      "trim": "#8f9296",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo DIAC-017 (white blocks end on to the park: two storeys of blue glass, five storeys above with blue corner windows and a grey panel between)"
+    },
+    {
+      "id": "c8b41279",
+      "name": "Student homes south of the park",
+      "floors": 7,
+      "height": 26,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#e8e5de",
+      "trim": "#8f9296",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo DIAC-017 (white blocks end on to the park: two storeys of blue glass, five storeys above with blue corner windows and a grey panel between)"
+    },
+    {
+      "id": "69d81b86",
+      "name": "Student homes south of the park",
+      "floors": 7,
+      "height": 26,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#e8e5de",
+      "trim": "#8f9296",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo DIAC-017 (white blocks end on to the park: two storeys of blue glass, five storeys above with blue corner windows and a grey panel between)"
+    },
+    {
+      "id": "004a0f2e",
+      "name": "BITS Pilani hostel block",
+      "floors": 6,
+      "height": 21,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e4d2ba",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "row of like blocks, video still youtube IteyZDmZoIw; satellite picture 2026"
+    },
+    {
+      "id": "5539005f",
+      "name": "BITS Pilani hostel block",
+      "floors": 6,
+      "height": 21,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e4d2ba",
+      "trim": "#b98a55",
+      "crown": "flat",
+      "source": "row of like blocks, video still youtube IteyZDmZoIw; satellite picture 2026"
+    },
+    {
+      "id": "fff8c2f8",
+      "name": "Manipal Multi Purpose Hall",
+      "height": 11,
+      "style": "civic",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "crown": "flat",
+      "source": "satellite picture 2026 (one white roof over two halls); height estimated from its shadow"
+    },
+    {
+      "id": "3a897c99",
+      "name": "Manipal University Boys Hostel",
+      "floors": 5,
+      "height": 18,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e6e0d2",
+      "crown": "flat",
+      "source": "satellite picture 2026; storeys estimated"
+    },
+    {
+      "id": "b8d33721",
+      "name": "Campus 132 kV substation",
+      "height": 9,
+      "style": "industrial",
+      "look": "panels",
+      "wall": "#d8cdb9",
+      "crown": "flat",
+      "source": "satellite picture 2026 (label Campus 132KV SS)"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "area": "tower-parts",
+  "buildings": [
+    {
+      "id": "99eced5e",
+      "name": "Downtown Views II, Tower 2",
+      "height": 231.9,
+      "source": "skyscrapercenter.com, height to the roof"
+    },
+    {
+      "id": "e3bdbe75",
+      "name": "Downtown Views II, Tower 1",
+      "height": 248.6,
+      "source": "skyscrapercenter.com, height to the roof"
+    },
+    {
+      "id": "b2d94d15",
+      "name": "Downtown Views II, Tower 3",
+      "height": 204.7,
+      "source": "skyscrapercenter.com, height to the roof"
+    },
+    {
+      "id": "d815f859",
+      "name": "Address Fountain Views 1",
+      "height": 274.5,
+      "source": "skyscrapercenter.com, height to the roof"
+    },
+    {
+      "id": "7e30cf68",
+      "name": "Address Fountain Views 2",
+      "height": 274.5,
+      "source": "skyscrapercenter.com, height to the roof"
+    },
+    {
+      "id": "88facf6a",
+      "name": "Al Shaiba Tower 2",
+      "height": 135,
+      "source": "skyscrapercenter.com"
+    },
+    {
+      "id": "3de92c25",
+      "name": "Al Shaiba Tower 1",
+      "height": 155,
+      "source": "skyscrapercenter.com"
+    },
+    {
+      "id": "a33f94e3",
+      "name": "Imperial Residence A",
+      "height": 134,
+      "source": "skyscrapercenter.com"
+    },
+    {
+      "id": "cf566211",
+      "name": "Imperial Residence B",
+      "height": 134,
+      "source": "skyscrapercenter.com"
+    }
+  ]
+}

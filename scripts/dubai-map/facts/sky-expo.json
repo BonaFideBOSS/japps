@@ -1,0 +1,53 @@
+{
+  "area": "sky-expo",
+  "buildings": [
+    {
+      "id": "eab3c44e",
+      "floors": 11,
+      "height": 47,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d9ccb4",
+      "trim": "#c9c4b8",
+      "glass": "black",
+      "crown": "frame",
+      "source": "videos S02_00-04-30 to 00-04-44, S06_00-08-58 to 00-09-13 and S06_00-22-35: sand coloured blocks with a grid of deep square windows under a slatted roof"
+    },
+    {
+      "id": "c71ab165",
+      "floors": 11,
+      "height": 47,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d9ccb4",
+      "trim": "#c9c4b8",
+      "glass": "black",
+      "crown": "frame",
+      "source": "videos S02_00-04-30 to 00-04-44, S06_00-08-58 to 00-09-13 and S06_00-22-35: sand coloured blocks with a grid of deep square windows under a slatted roof"
+    },
+    {
+      "id": "f8340bf8",
+      "floors": 11,
+      "height": 47,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d9ccb4",
+      "trim": "#c9c4b8",
+      "glass": "black",
+      "crown": "frame",
+      "source": "videos S02_00-04-30 to 00-04-44, S06_00-08-58 to 00-09-13 and S06_00-22-35: sand coloured blocks with a grid of deep square windows under a slatted roof"
+    },
+    {
+      "id": "ec21b6c5",
+      "floors": 11,
+      "height": 47,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#dfd2ba",
+      "trim": "#c9c4b8",
+      "glass": "black",
+      "crown": "frame",
+      "source": "videos S02_00-04-30 to 00-04-44, S06_00-08-58 to 00-09-13 and S06_00-22-35: sand coloured blocks with a grid of deep square windows under a slatted roof"
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "area": "Dubai Design District",
+  "buildings": [
+    {
+      "id": "571333dc",
+      "name": "Dubai Design District Building 1, tall part",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "37c60636",
+      "name": "Dubai Design District Building 1, low part",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "610774c5",
+      "name": "Dubai Design District Building 2",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "4634f93b",
+      "name": "Dubai Design District Building 3",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "952f9af1",
+      "name": "Dubai Design District Building 4",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "399b601c",
+      "name": "Dubai Design District Building 5",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "f63a2595",
+      "name": "Dubai Design District Building 6",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "b3413af7",
+      "name": "Dubai Design District Building 7",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "1d8f4542",
+      "name": "Dubai Design District Buildings 8 and 9",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "7045118b",
+      "name": "Dubai Design District Buildings 10 and 11",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "9a9701d4",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "dd7c90dd",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "963fe626",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "0ed6d5aa",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "5f1bcd83",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "8f4ecce3",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "9310ec6a",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "34918129",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "abdaffd8",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "732c3cad",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "eb6b56b7",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "9455bbb2",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "cccbbe03",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "f4d9f313",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "261371a2",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "ee6a5338",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "fa9c8740",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "e0eb0c70",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "65a12341",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "c320d401",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "89fde4ec",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "84c579b0",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "788274bd",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "ee968b85",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "d7b67b5a",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "881c0f59",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "767f8edc",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "b6c190e1",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "1f3dafa3",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "8ab25f71",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "63f22fe0",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "5bbb3ea7",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "5f3ad442",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "b063615a",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "5e070cf4",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "4e87037e",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "d2dec75d",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "1c9ca37c",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "65402512",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "922bc7f5",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "8a7b4eb6",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "e46aad27",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "b04f241f",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "5b41fb80",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "08db5b90",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "95fb449b",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "4f9452f0",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "4c020709",
+      "name": "Shade over parked cars",
+      "remove": true,
+      "source": "own model landmarks/design-district.ts"
+    },
+    {
+      "id": "4ce94774",
+      "name": "Design Quarter at d3, podium",
+      "floors": 5,
+      "height": 18,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#b3ada2",
+      "glass": "black",
+      "crown": "flat",
+      "source": "satellite picture of 13 December 2026: length of the shadow; under construction in OpenStreetMap (August 2026)",
+      "trim": "#8f9296"
+    },
+    {
+      "id": "1ad3b23d",
+      "name": "Dubai Design District phase 2",
+      "floors": 11,
+      "height": 40,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#aea89d",
+      "glass": "black",
+      "crown": "flat",
+      "source": "satellite picture of 13 December 2026: length of the shadow; under construction in OpenStreetMap (August 2026)",
+      "trim": "#8f9296"
+    },
+    {
+      "id": "64385d1a",
+      "name": "Dubai Design District phase 2",
+      "floors": 8,
+      "height": 29,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#b1aba0",
+      "glass": "black",
+      "crown": "flat",
+      "source": "satellite picture of 13 December 2026: length of the shadow; under construction in OpenStreetMap (August 2026)",
+      "trim": "#8f9296"
+    },
+    {
+      "id": "8b930314",
+      "name": "Dubai Design District phase 2",
+      "floors": 5,
+      "height": 18,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#b5afa4",
+      "glass": "black",
+      "crown": "flat",
+      "source": "satellite picture of 13 December 2026: length of the shadow; under construction in OpenStreetMap (August 2026)",
+      "trim": "#8f9296"
+    },
+    {
+      "id": "14590546",
+      "name": "Dubai Design District phase 2",
+      "floors": 4,
+      "height": 14,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#b5afa4",
+      "glass": "black",
+      "crown": "flat",
+      "source": "satellite picture of 13 December 2026: length of the shadow; under construction in OpenStreetMap (August 2026)",
+      "trim": "#8f9296"
+    },
+    {
+      "id": "add-south",
+      "name": "Design Quarter at d3, south tower",
+      "add": true,
+      "lat": 25.185151,
+      "lon": 55.296027,
+      "width": 31,
+      "depth": 34,
+      "angle": 87,
+      "floors": 43,
+      "height": 158,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#b4afa5",
+      "glass": "black",
+      "crown": "flat",
+      "source": "satellite picture of 13 December 2026: length of the shadow; under construction in OpenStreetMap (August 2026)",
+      "trim": "#8f9296"
+    },
+    {
+      "id": "add-north",
+      "name": "Design Quarter at d3, north tower",
+      "add": true,
+      "lat": 25.186568,
+      "lon": 55.296176,
+      "width": 31,
+      "depth": 31,
+      "angle": 87,
+      "floors": 28,
+      "height": 105,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#b4afa5",
+      "glass": "black",
+      "crown": "flat",
+      "source": "satellite picture of 13 December 2026: length of the shadow; under construction in OpenStreetMap (August 2026)",
+      "trim": "#8f9296"
+    }
+  ]
+}

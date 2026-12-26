@@ -1,0 +1,56 @@
+{
+  "area": "Old outlines on plots where building sites stand now, see living/plots.ts",
+  "buildings": [
+    {
+      "id": "e7930475",
+      "remove": true,
+      "source": "building site of Address Grand Downtown, bare in the pictures of 2026 (propsearch.ae); living/plots.ts stands there"
+    },
+    {
+      "id": "e9b4f44f",
+      "remove": true,
+      "source": "building site of The Flower, bare in the pictures of 2026 (propsearch.ae); living/plots.ts stands there"
+    },
+    {
+      "id": "fe3d18c9",
+      "remove": true,
+      "source": "building site of The Flower, bare in the pictures of 2026 (propsearch.ae); living/plots.ts stands there"
+    },
+    {
+      "id": "e94071f0",
+      "remove": true,
+      "source": "building site of Orla Infinity, bare in the pictures of 2026 (propsearch.ae); living/plots.ts stands there"
+    },
+    {
+      "id": "7c78c40b",
+      "remove": true,
+      "source": "building site of Orla Infinity, bare in the pictures of 2026 (propsearch.ae); living/plots.ts stands there"
+    },
+    {
+      "id": "2a1bcec1",
+      "remove": true,
+      "source": "building site of Baccarat Hotel and Residences (propsearch.ae, picture of October 2026); living/plots.ts stands there"
+    },
+    {
+      "id": "eff3afcc",
+      "remove": true,
+      "source": "building site of Baccarat Hotel and Residences (propsearch.ae, picture of October 2026); living/plots.ts stands there"
+    },
+    {
+      "id": "af6fb151",
+      "remove": true,
+      "source": "building site of Baccarat Hotel and Residences (propsearch.ae, picture of October 2026); living/plots.ts stands there"
+    },
+    {
+      "id": "95ff03f7",
+      "remove": true,
+      "source": "building site of Baccarat Hotel and Residences (propsearch.ae, picture of October 2026); living/plots.ts stands there"
+    },
+    {
+      "id": "0fbb0c00",
+      "name": "Block on the site of Burj Azizi",
+      "source": "The tower rises on this ground (propsearch.ae, pictures of 2026); living/plots.ts stands there",
+      "remove": true
+    }
+  ]
+}

@@ -1,0 +1,1430 @@
+{
+  "area": "Shops whose boards were seen in street frames",
+  "buildings": [],
+  "shops": [
+    {
+      "name": "LuLu Exchange",
+      "lat": 25.25982,
+      "lon": 55.29483,
+      "board": "#2aa3c4",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker HXhjRc6NMuA-3, yKbZXQncPmU-3"
+    },
+    {
+      "name": "BAREEZE",
+      "lat": 25.26005,
+      "lon": 55.29478,
+      "board": "#1f2224",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker XgX4rSR_QNM-1, txePp8X6mmM-1"
+    },
+    {
+      "name": "DAY TO DAY",
+      "lat": 25.25834,
+      "lon": 55.29675,
+      "board": "#f2f0ea",
+      "letters": "#e0392b",
+      "source": "seen in DubaiStreetsWalker NBkCoZjLxl4-1, 6Vu9SxnfiMg-1 (some letters blue)"
+    },
+    {
+      "name": "CITY DINER",
+      "lat": 25.25846,
+      "lon": 55.29651,
+      "board": "#1f2224",
+      "letters": "#e0392b",
+      "source": "seen in DubaiStreetsWalker yBuqg1dHKmU-1 (dark red flat-roof open kiosk on the pavement)"
+    },
+    {
+      "name": "AL MADINA HYPERMARKET",
+      "lat": 25.25872,
+      "lon": 55.29858,
+      "board": "#6d6f70",
+      "letters": "#d8323a",
+      "source": "seen in DubaiStreetsWalker 4zvVV1id0QE-1, NFXOSMVIsmg-1 (second line green)"
+    },
+    {
+      "name": "West Zone SUPERMARKET",
+      "lat": 25.25916,
+      "lon": 55.29534,
+      "board": "#f2f0ea",
+      "letters": "#d8323a",
+      "source": "seen in DubaiStreetsWalker CYLiauBwHlk-1, j5FWeDr2sdQ-1 (green second word, photo wall below)"
+    },
+    {
+      "name": "GIORDANO",
+      "lat": 25.26248,
+      "lon": 55.29545,
+      "board": "#fbf6e6",
+      "letters": "#1f2224",
+      "source": "seen in DubaiStreetsWalker PjegI81O3Xg-3, txePp8X6mmM-2 (lit box about 5 m high on both sides of the corner)"
+    },
+    {
+      "name": "MABROOK",
+      "lat": 25.2621,
+      "lon": 55.29535,
+      "board": "#c8662e",
+      "letters": "#ff7a2a",
+      "source": "seen in DubaiStreetsWalker RScLv4DuxmI-3 (SINCE 1956, orange front, supermarket below)"
+    },
+    {
+      "name": "FABRIC WORLD",
+      "lat": 25.26195,
+      "lon": 55.29532,
+      "board": "#4b3a30",
+      "letters": "#f2d9a0",
+      "source": "seen in DubaiStreetsWalker NBkCoZjLxl4-2, qZckgTe0dr8-2"
+    },
+    {
+      "name": "Choco Land",
+      "lat": 25.26172,
+      "lon": 55.29527,
+      "board": "#f2f0ea",
+      "letters": "#d8323a",
+      "source": "seen in DubaiStreetsWalker NBkCoZjLxl4-2"
+    },
+    {
+      "name": "House of S...",
+      "lat": 25.26158,
+      "lon": 55.29524,
+      "board": "#efe3cb",
+      "letters": "#c79a4a",
+      "source": "seen in DubaiStreetsWalker tUNd-xbrD1U-3, zBviOyZpals-2 (cream classical front, arched windows, name cut off)"
+    },
+    {
+      "name": "BARZAH",
+      "lat": 25.26143,
+      "lon": 55.29522,
+      "board": "#1f2224",
+      "letters": "#e8c878",
+      "source": "seen in DubaiStreetsWalker zBviOyZpals-2"
+    },
+    {
+      "name": "SABET",
+      "lat": 25.2615,
+      "lon": 55.29542,
+      "board": "#d9d4cc",
+      "letters": "#6b5a48",
+      "source": "seen in DubaiStreetsWalker tUNd-xbrD1U-1, tUNd-xbrD1U-3"
+    },
+    {
+      "name": "QALAMKAR",
+      "lat": 25.26123,
+      "lon": 55.29534,
+      "board": "#f4eef0",
+      "letters": "#c8202e",
+      "source": "seen in DubaiStreetsWalker RScLv4DuxmI-2, CScXQOtXaeM-2"
+    },
+    {
+      "name": "Kala NiKunj",
+      "lat": 25.2611,
+      "lon": 55.29518,
+      "board": "#d9dada",
+      "letters": "#e23a78",
+      "source": "seen in DubaiStreetsWalker 5zV69Js1UTM-3"
+    },
+    {
+      "name": "REGAL",
+      "lat": 25.26214,
+      "lon": 55.29556,
+      "board": "#c428b0",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker txePp8X6mmM-2, RScLv4DuxmI-3 (tall blade sign)"
+    },
+    {
+      "name": "KALYAN JEWELLERS",
+      "lat": 25.26255,
+      "lon": 55.29545,
+      "board": "#d9c9ac",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker DXtCwXGyV1A-2"
+    },
+    {
+      "name": "RIVOLI",
+      "lat": 25.26262,
+      "lon": 55.2952,
+      "board": "#3a3a3c",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker DXtCwXGyV1A-3, 6Vu9SxnfiMg-3, qZckgTe0dr8-3 (RADO below, white on black)"
+    },
+    {
+      "name": "MALABAR GOLD & DIAMONDS",
+      "lat": 25.26266,
+      "lon": 55.2948,
+      "board": "#a3195b",
+      "letters": "#f0d9b0",
+      "source": "seen in DubaiStreetsWalker nqh_gEgwm-k-1, CYLiauBwHlk-3, qMcbxYufd5o-3 (LED screens both ends, gold bulbs)"
+    },
+    {
+      "name": "TANISHQ",
+      "lat": 25.26272,
+      "lon": 55.29458,
+      "board": "#1f2224",
+      "letters": "#e0b860",
+      "source": "seen in DubaiStreetsWalker nqh_gEgwm-k-1, CYLiauBwHlk-3, WCKi84ps2Kg-2"
+    },
+    {
+      "name": "ECONOMIC EXCHANGE",
+      "lat": 25.26268,
+      "lon": 55.29421,
+      "board": "#2b3f9a",
+      "letters": "#ffe14a",
+      "source": "seen in DubaiStreetsWalker XgX4rSR_QNM-3, WCKi84ps2Kg-2"
+    },
+    {
+      "name": "TOP SQUARE",
+      "lat": 25.26268,
+      "lon": 55.2941,
+      "board": "#8e2430",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker XgX4rSR_QNM-3"
+    },
+    {
+      "name": "Kalyan Silks",
+      "lat": 25.26005,
+      "lon": 55.29518,
+      "board": "#5a2a86",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker nMpVSkDfm_c-3, gMj5YGT9zkM-3"
+    },
+    {
+      "name": "LIMELIGHT",
+      "lat": 25.26026,
+      "lon": 55.29523,
+      "board": "#1f2224",
+      "letters": "#8fe04a",
+      "source": "seen in DubaiStreetsWalker nMpVSkDfm_c-3, gMj5YGT9zkM-3"
+    },
+    {
+      "name": "Manyavar",
+      "lat": 25.26018,
+      "lon": 55.29555,
+      "board": "#b5401f",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker gMj5YGT9zkM-3 (north side of 41 Street, MOHEY beside it)"
+    },
+    {
+      "name": "RALS CLINIC / PHARMACY",
+      "lat": 25.26038,
+      "lon": 55.29797,
+      "board": "#f2f5ef",
+      "letters": "#5fbf3a",
+      "source": "seen in DubaiStreetsWalker qMcbxYufd5o-1, 1SXgRyqxfQ4-1, 5zV69Js1UTM-1"
+    },
+    {
+      "name": "GOLDEN STONE ELECTRONICS",
+      "lat": 25.262,
+      "lon": 55.28998,
+      "board": "#1f2224",
+      "letters": "#d8b15a",
+      "source": "seen in DubaiStreetsWalker P1BCobv7yRI-1"
+    },
+    {
+      "name": "AMBER CITY",
+      "lat": 25.26269,
+      "lon": 55.29241,
+      "board": "#1f2224",
+      "letters": "#d8323a",
+      "source": "seen in DubaiStreetsWalker zBviOyZpals-3 (CITY in green, screen below)"
+    },
+    {
+      "name": "BORDO",
+      "lat": 25.26265,
+      "lon": 55.2926,
+      "board": "#3a3436",
+      "letters": "#ff5a2a",
+      "source": "seen in DubaiStreetsWalker zBviOyZpals-3, LqS3kFtKJc0-3"
+    },
+    {
+      "name": "EASY",
+      "lat": 25.26251,
+      "lon": 55.29477,
+      "board": "#8c1230",
+      "letters": "#ffe21a",
+      "source": "seen in DubaiStreetsWalker Jxo4zocFp1Q-3, FnB7VUrVgN4-2"
+    },
+    {
+      "name": "KFC",
+      "lat": 25.26251,
+      "lon": 55.29477,
+      "board": "#f4f2f2",
+      "letters": "#c4122f",
+      "source": "seen in DubaiStreetsWalker Jxo4zocFp1Q-3"
+    },
+    {
+      "name": "Kalyan Jewellers",
+      "lat": 25.26248,
+      "lon": 55.29545,
+      "board": "#4a1722",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker kO1gXrAi-bo-2, VCkWhy8FhZc-1; position of the map place, wall not checked"
+    },
+    {
+      "name": "Damas",
+      "lat": 25.26248,
+      "lon": 55.2954,
+      "board": "#8a7a45",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker kO1gXrAi-bo-2; next to Kalyan in the frame, position approximate"
+    },
+    {
+      "name": "Malabar Gold and Diamonds",
+      "lat": 25.26226,
+      "lon": 55.29641,
+      "board": "#3a2c1c",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 41vhr7S40BM-1, LqBJsuoiqqI-2; position of the map place, wall not checked"
+    },
+    {
+      "name": "Tanishq",
+      "lat": 25.26212,
+      "lon": 55.29633,
+      "board": "#5a1f33",
+      "letters": "#d9b56a",
+      "source": "seen in DubaiStreetsWalker wlnnRrYnY1E-3, 1HlDIOOx58s-2; position of the map place, wall not checked"
+    },
+    {
+      "name": "Habib Bank AG Zurich",
+      "lat": 25.2625,
+      "lon": 55.2966,
+      "board": "#0d6b52",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 1HlDIOOx58s-3, 41vhr7S40BM-1; approximate, taken from Malabar opposite"
+    },
+    {
+      "name": "Joyalukkas",
+      "lat": 25.26272,
+      "lon": 55.29662,
+      "board": "#3b1116",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker ngmdKjNxzCE-1"
+    },
+    {
+      "name": "House of Santoba",
+      "lat": 25.261,
+      "lon": 55.2955,
+      "board": "#d8cdb8",
+      "letters": "#c79a4a",
+      "source": "seen in DubaiStreetsWalker McqjRxUpSBQ-3; position of the map place, wall not checked"
+    },
+    {
+      "name": "Bawarchi Restaurant",
+      "lat": 25.26202,
+      "lon": 55.29137,
+      "board": "#b3121c",
+      "letters": "#ffe14a",
+      "source": "seen in DubaiStreetsWalker iWQ7Vr4nOfo-3, peEX76mFsN0-2, yPmTFwKWqXQ-2"
+    },
+    {
+      "name": "Hi! Japan",
+      "lat": 25.26188,
+      "lon": 55.29993,
+      "board": "#1f6fb5",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker DsqU71NnOZk-1"
+    },
+    {
+      "name": "Al Madina Hypermarket",
+      "lat": 25.26188,
+      "lon": 55.2997,
+      "board": "#8d8574",
+      "letters": "#d8262f",
+      "source": "seen in DubaiStreetsWalker DsqU71NnOZk-1; second line of the sign is green #1f8f4a; board is a metal screen; position approximate"
+    },
+    {
+      "name": "The Hub Express",
+      "lat": 25.25862,
+      "lon": 55.29739,
+      "board": "#c0201f",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker B2q6nmnjN4c-1, sLrrPYSyITg-2"
+    },
+    {
+      "name": "Aster Pharmacy",
+      "lat": 25.25894,
+      "lon": 55.29672,
+      "board": "#f7f7f7",
+      "letters": "#2a2a6a",
+      "source": "seen in DubaiStreetsWalker sLrrPYSyITg-1; right half of the board is green #17a06a; position of the map place, wall not checked"
+    },
+    {
+      "name": "Al Madina Hypermarket",
+      "lat": 25.25807,
+      "lon": 55.29826,
+      "board": "#2a2a2a",
+      "letters": "#e02a2a",
+      "source": "seen in DubaiStreetsWalker B2q6nmnjN4c-1, p-eIhyjCXWk-1"
+    },
+    {
+      "name": "Picnic Home Restaurant",
+      "lat": 25.25876,
+      "lon": 55.29766,
+      "board": "#161616",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker NDAw8ROiUuE-1; position of the map place, wall not checked"
+    },
+    {
+      "name": "Goshi",
+      "lat": 25.2646,
+      "lon": 55.2934,
+      "board": "#f2f2f2",
+      "letters": "#222222",
+      "source": "seen in DubaiStreetsWalker bZOp6EyExmM-2, QDtjLKbUSoU-2; approximate"
+    },
+    {
+      "name": "Eurozone",
+      "lat": 25.26253,
+      "lon": 55.29285,
+      "board": "#f4f4f4",
+      "letters": "#d5232b",
+      "source": "seen in DubaiStreetsWalker 2kSf-MGJIno-2, yxioPFGqNoI-1"
+    },
+    {
+      "name": "Ash Tree Clinic",
+      "lat": 25.26261,
+      "lon": 55.29268,
+      "board": "#151515",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker rXI4MjUi6YA-3, yxioPFGqNoI-1"
+    },
+    {
+      "name": "Lifco Supermarket",
+      "lat": 25.21731,
+      "lon": 55.27834,
+      "board": "#f1efea",
+      "letters": "#c8283c",
+      "source": "seen in DubaiStreetsWalker Y0cvUc20db4-1 (white box sign round the corner, 2.2 m high, red and green words)"
+    },
+    {
+      "name": "Burger King",
+      "lat": 25.21799,
+      "lon": 55.27885,
+      "board": "#c4202c",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker oG30jWY5Oug-1"
+    },
+    {
+      "name": "Aster Pharmacy",
+      "lat": 25.21831,
+      "lon": 55.27903,
+      "board": "#1f9a6a",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker oG30jWY5Oug-1"
+    },
+    {
+      "name": "Five Guys",
+      "lat": 25.20506,
+      "lon": 55.2641,
+      "board": "#cf2230",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker rhK5QTM5PWE-1 (red parasols in front)"
+    },
+    {
+      "name": "Urth Caffe",
+      "lat": 25.20823,
+      "lon": 55.26364,
+      "board": "#2a2622",
+      "letters": "#f6efe0",
+      "source": "seen in DubaiStreetsWalker JxeqQcolJuU-1 (blue parasols)"
+    },
+    {
+      "name": "Allo Beirut",
+      "lat": 25.20798,
+      "lon": 55.26384,
+      "board": "#1f2224",
+      "letters": "#e2503a",
+      "source": "seen in DubaiStreetsWalker 0Us9wx3m2Uk-1 (wall picture of a heart in red, green and cream; red parasols)"
+    },
+    {
+      "name": "McDonald's",
+      "lat": 25.20651,
+      "lon": 55.26321,
+      "board": "#2b2b2b",
+      "letters": "#ffc72c",
+      "source": "seen in DubaiStreetsWalker 4P7lBKHAO3c-2"
+    },
+    {
+      "name": "Hollywood Studio",
+      "lat": 25.20663,
+      "lon": 55.2631,
+      "board": "#7d7f80",
+      "letters": "#f0b25a",
+      "source": "seen in DubaiStreetsWalker 4P7lBKHAO3c-2 (warm lit letters straight on the grey wall)"
+    },
+    {
+      "name": "VAO",
+      "lat": 25.20734,
+      "lon": 55.26224,
+      "board": "#c9cdb8",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 4P7lBKHAO3c-1 (glass box with a green and yellow pattern behind the panes)"
+    },
+    {
+      "name": "Karamna Al Khaleej",
+      "lat": 25.19386,
+      "lon": 55.27953,
+      "board": "#17171a",
+      "letters": "#e9b46a",
+      "source": "seen in DubaiStreetsWalker ftH8eLUxdTs-2 (black panel 3 m high, gold lit letters)"
+    },
+    {
+      "name": "CZN Burak",
+      "lat": 25.19341,
+      "lon": 55.28061,
+      "board": "#141416",
+      "letters": "#e0242c",
+      "source": "seen in DubaiStreetsWalker Wwm6tVwckHs-1 (under a curved LED screen about 40 x 14 m)"
+    },
+    {
+      "name": "Silkor",
+      "lat": 25.19273,
+      "lon": 55.27901,
+      "board": "#2a2320",
+      "letters": "#f2efe8",
+      "source": "seen in DubaiStreetsWalker uzz_3n9UxTQ-1 (dark band under the first-floor arches)"
+    },
+    {
+      "name": "Nike",
+      "lat": 25.19801,
+      "lon": 55.27815,
+      "board": "#d9d3c6",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 7BtHYFlkbVc-2 (white swoosh on a glass front at the lake; match by place, not exact)"
+    },
+    {
+      "name": "Brands For Less",
+      "lat": 25.07724,
+      "lon": 55.13322,
+      "board": "#3a3d42",
+      "letters": "#e0a030",
+      "source": "seen in DubaiStreetsWalker rDblnVjIcK0-1, K4OiqbsqDVo-3"
+    },
+    {
+      "name": "The Bridge",
+      "lat": 25.07738,
+      "lon": 55.13352,
+      "board": "#ebe5d8",
+      "letters": "#7a1f1a",
+      "source": "seen in DubaiStreetsWalker K4OiqbsqDVo-3, PZbdkdhf7-Q-2"
+    },
+    {
+      "name": "Adventure HQ",
+      "lat": 25.07758,
+      "lon": 55.13345,
+      "board": "#17181a",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker p6KpV3LIPTk-3, Mt33KFd7pMA-2"
+    },
+    {
+      "name": "Buffalo Wild Wings",
+      "lat": 25.07776,
+      "lon": 55.13323,
+      "board": "#b9b8b2",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker KuEoHnGquxk-2, DIdcInesBS0-3"
+    },
+    {
+      "name": "Five Guys",
+      "lat": 25.07758,
+      "lon": 55.13396,
+      "board": "#b5121e",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker zBK6fszkLug-1, pW5kmCL0SuE-2, xCSmruvw9R8-3"
+    },
+    {
+      "name": "Dickey's Barbecue Pit",
+      "lat": 25.07755,
+      "lon": 55.13421,
+      "board": "#2a2622",
+      "letters": "#f2b01e",
+      "source": "seen in DubaiStreetsWalker zBK6fszkLug-1, J-McMlDYJ40-2"
+    },
+    {
+      "name": "Al Abdalla",
+      "lat": 25.0775,
+      "lon": 55.13384,
+      "board": "#c8772e",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker zBK6fszkLug-1, Mt33KFd7pMA-1"
+    },
+    {
+      "name": "Discover Dubai",
+      "lat": 25.07743,
+      "lon": 55.13376,
+      "board": "#1fa7a5",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker qSFnOPxVPYE-1"
+    },
+    {
+      "name": "Allo Beirut",
+      "lat": 25.07736,
+      "lon": 55.13366,
+      "board": "#a3172a",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker qSFnOPxVPYE-1, K4OiqbsqDVo-3"
+    },
+    {
+      "name": "Patio Gourmet",
+      "lat": 25.077,
+      "lon": 55.13335,
+      "board": "#8fa9b0",
+      "letters": "#f2b01e",
+      "source": "seen in DubaiStreetsWalker 6VbiOZjhWgs-3"
+    },
+    {
+      "name": "PAUL",
+      "lat": 25.07804,
+      "lon": 55.13434,
+      "board": "#17181a",
+      "letters": "#e9dfc8",
+      "source": "seen in DubaiStreetsWalker Y770GskJ2Ys-2"
+    },
+    {
+      "name": "Adventure Zone",
+      "lat": 25.07782,
+      "lon": 55.13428,
+      "board": "#e3d6bd",
+      "letters": "#e2562f",
+      "source": "seen in DubaiStreetsWalker qNe5ClWh_ps-3, Y770GskJ2Ys-2"
+    },
+    {
+      "name": "Trader Vic's",
+      "lat": 25.07855,
+      "lon": 55.13432,
+      "board": "#5a2320",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker K4OiqbsqDVo-2, Uo_LxmAr45Q-2"
+    },
+    {
+      "name": "Blue Beach Tower",
+      "lat": 25.07972,
+      "lon": 55.13652,
+      "board": "#2a74b5",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker BQD8jhsmP7c-1"
+    },
+    {
+      "name": "Pacific Shopping Centre",
+      "lat": 25.07935,
+      "lon": 55.13615,
+      "board": "#dcdfe0",
+      "letters": "#1f6fa8",
+      "source": "seen in DubaiStreetsWalker 1cMOkWbqrMI-2"
+    },
+    {
+      "name": "RIXOS",
+      "lat": 25.08008,
+      "lon": 55.13589,
+      "board": "#3b4a48",
+      "letters": "#e2c05a",
+      "source": "seen in DubaiStreetsWalker AJhahKownck-2"
+    },
+    {
+      "name": "Luigia",
+      "lat": 25.08004,
+      "lon": 55.13592,
+      "board": "#6e1414",
+      "letters": "#d9a090",
+      "source": "seen in DubaiStreetsWalker AJhahKownck-2"
+    },
+    {
+      "name": "Black Tap",
+      "lat": 25.08024,
+      "lon": 55.13606,
+      "board": "#141414",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker BQD8jhsmP7c-1"
+    },
+    {
+      "name": "Soul",
+      "lat": 25.08094,
+      "lon": 55.1372,
+      "board": "#2a211d",
+      "letters": "#e8dfd0",
+      "source": "seen in DubaiStreetsWalker jwi6BrztT3k-3, fB69dWu-L0Q-1"
+    },
+    {
+      "name": "Barbecue Delights",
+      "lat": 25.07534,
+      "lon": 55.13161,
+      "board": "#1c1a1a",
+      "letters": "#e2382a",
+      "source": "seen in DubaiStreetsWalker pW5kmCL0SuE-1"
+    },
+    {
+      "name": "Fire Attack",
+      "lat": 25.07517,
+      "lon": 55.13156,
+      "board": "#1b1b1c",
+      "letters": "#e23420",
+      "source": "seen in DubaiStreetsWalker 9RkYshkMusk-2, eWytekrzCew-1"
+    },
+    {
+      "name": "Midyeci Ahmet",
+      "lat": 25.07505,
+      "lon": 55.13146,
+      "board": "#8d9391",
+      "letters": "#e4472a",
+      "source": "seen in DubaiStreetsWalker 9RkYshkMusk-2, eWytekrzCew-1"
+    },
+    {
+      "name": "Peet's Coffee",
+      "lat": 25.07494,
+      "lon": 55.13137,
+      "board": "#e3d2ab",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker eWytekrzCew-1, rDblnVjIcK0-2"
+    },
+    {
+      "name": "BENO",
+      "lat": 25.07688,
+      "lon": 55.13287,
+      "board": "#d4d3cf",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 9E5QVlB_LgM-3, nxttDLNmILc-1"
+    },
+    {
+      "name": "McDonald's",
+      "lat": 25.07746,
+      "lon": 55.1244,
+      "board": "#4a2f22",
+      "letters": "#f7b500",
+      "source": "seen in DubaiStreetsWalker XXQqSZJe5Jo-2"
+    },
+    {
+      "name": "Superdry",
+      "lat": 25.0771,
+      "lon": 55.12432,
+      "board": "#3b2a22",
+      "letters": "#f0a020",
+      "source": "seen in DubaiStreetsWalker XXQqSZJe5Jo-2"
+    },
+    {
+      "name": "Chi Foot Spa",
+      "lat": 25.0712,
+      "lon": 55.1417,
+      "board": "#1b1b1d",
+      "letters": "#f4f4f2",
+      "source": "seen in DubaiStreetsWalker zV5pGkOd1sw-3, ou-4DL7tm00-3 (upper podium floor, lake side, 3 boards of about 5 m)"
+    },
+    {
+      "name": "Carrefour Market",
+      "lat": 25.06937,
+      "lon": 55.13959,
+      "board": "#f4f4f2",
+      "letters": "#1f4fa0",
+      "source": "seen in DubaiStreetsWalker KE6x57BywbM-2 (upper podium floor, two boards, English and Arabic)"
+    },
+    {
+      "name": "Golositalia",
+      "lat": 25.06924,
+      "lon": 55.13978,
+      "board": "#141414",
+      "letters": "#f0ece0",
+      "source": "seen in DubaiStreetsWalker KE6x57BywbM-2 (ground floor, under the walkway)"
+    },
+    {
+      "name": "KFC",
+      "lat": 25.06903,
+      "lon": 55.14257,
+      "board": "#26282b",
+      "letters": "#f4f4f2",
+      "source": "seen in DubaiStreetsWalker yc2A0y0Kp7M-2 (foot of Platinum Tower)"
+    },
+    {
+      "name": "Jaffer Bhai's",
+      "lat": 25.068,
+      "lon": 55.1401,
+      "board": "#4a5363",
+      "letters": "#f2d21c",
+      "source": "seen in DubaiStreetsWalker ou-4DL7tm00-2, zV5pGkOd1sw-2 (position from the towers behind, +-80 m)"
+    },
+    {
+      "name": "Aster Pharmacy",
+      "lat": 25.09808,
+      "lon": 55.17385,
+      "board": "#17b890",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 2eHVlT8nbkg-3 (24 h blade sign)"
+    },
+    {
+      "name": "Spinneys",
+      "lat": 25.0979,
+      "lon": 55.1741,
+      "board": "#3c4043",
+      "letters": "#35d45a",
+      "source": "seen in DubaiStreetsWalker 2eHVlT8nbkg-3, NPKnjDxwBvQ-2"
+    },
+    {
+      "name": "Carrefour Market",
+      "lat": 25.09691,
+      "lon": 55.17568,
+      "board": "#1f2c36",
+      "letters": "#e02a2a",
+      "source": "seen in DubaiStreetsWalker dNv2vkQ7hAs-3, NPKnjDxwBvQ-3 (roof sign on a 5-storey dark glass front)"
+    },
+    {
+      "name": "Hiit Zone Gym",
+      "lat": 25.09612,
+      "lon": 55.17861,
+      "board": "#16181a",
+      "letters": "#e6e62e",
+      "source": "seen in DubaiStreetsWalker wY91J5bbklY-3 (first floor)"
+    },
+    {
+      "name": "bench",
+      "lat": 25.09612,
+      "lon": 55.17856,
+      "board": "#2f6b3c",
+      "letters": "#f2a531",
+      "source": "seen in DubaiStreetsWalker wY91J5bbklY-3 (ground floor)"
+    },
+    {
+      "name": "Kaizo Beauty Salon",
+      "lat": 25.11411,
+      "lon": 55.19315,
+      "board": "#c9a95c",
+      "letters": "#f6f1e2",
+      "source": "seen in DubaiStreetsWalker lgnXVtT8Vag-2 (gold wedge board, about 1.8 m high)"
+    },
+    {
+      "name": "Chai Bay",
+      "lat": 25.11413,
+      "lon": 55.19325,
+      "board": "#17181a",
+      "letters": "#f29a1f",
+      "source": "seen in DubaiStreetsWalker lgnXVtT8Vag-2 (next to Kaizo)"
+    },
+    {
+      "name": "New Marina Restaurant",
+      "lat": 25.11418,
+      "lon": 55.20541,
+      "board": "#1d6b3a",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker HAKl_D8Y0BM-3"
+    },
+    {
+      "name": "Chalet Grill Plus",
+      "lat": 25.11479,
+      "lon": 55.19486,
+      "board": "#191919",
+      "letters": "#f4d27a",
+      "source": "seen in DubaiStreetsWalker e2y11RQoJUA-3"
+    },
+    {
+      "name": "Wide Range Restaurant",
+      "lat": 25.24321,
+      "lon": 55.29935,
+      "board": "#5a5d60",
+      "letters": "#ffc21a",
+      "source": "seen in DubaiStreetsWalker Fyjx7PPxCGk-1, _JKRP1x6UG8-1, bibf36NfKOA-1 (walls below #c4147f, RESTAURANT in red #d8322a, yellow light line on top)"
+    },
+    {
+      "name": "City Mart",
+      "lat": 25.24322,
+      "lon": 55.29897,
+      "board": "#eef0f2",
+      "letters": "#e0252b",
+      "source": "seen in DubaiStreetsWalker DCOwTK04l9M-1"
+    },
+    {
+      "name": "Lulu Shopping",
+      "lat": 25.24433,
+      "lon": 55.30426,
+      "board": "#c9cbca",
+      "letters": "#19a65a",
+      "source": "seen in DubaiStreetsWalker RIdg2Jy9Pu0-3 (free green letters on the wall, red square logo)"
+    },
+    {
+      "name": "Lulu Hypermarket",
+      "lat": 25.23864,
+      "lon": 55.29952,
+      "board": "#f1f1ee",
+      "letters": "#1f8f4a",
+      "source": "seen in DubaiStreetsWalker hhFUe1hoCsI-1"
+    },
+    {
+      "name": "Al Ansari Exchange",
+      "lat": 25.23864,
+      "lon": 55.29952,
+      "board": "#2f3747",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker hhFUe1hoCsI-1"
+    },
+    {
+      "name": "Lazio'z Pizza",
+      "lat": 25.247,
+      "lon": 55.30217,
+      "board": "#0d6b3f",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker yRKfkfJRhIU-3, alwFh3zQEEA-3 (yellow round logos; outline 1d4489ae or ba2ad160, unsure)"
+    },
+    {
+      "name": "Khalid Gaya Travels",
+      "lat": 25.24982,
+      "lon": 55.30429,
+      "board": "#3f86d8",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 7ewfD-paTyI-3"
+    },
+    {
+      "name": "Chittilappilly Jewellers",
+      "lat": 25.2425,
+      "lon": 55.30423,
+      "board": "#e6e3da",
+      "letters": "#d8262c",
+      "source": "seen in DubaiStreetsWalker fkvUguOWXZg-3 (green neon outline)"
+    },
+    {
+      "name": "Regal",
+      "lat": 25.24616,
+      "lon": 55.30142,
+      "board": "#d9cfd2",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker J7byxjMpE_g-2 (white lit letters; board colour unsure in the dusk frame)"
+    },
+    {
+      "name": "Alphonsa Jewellery",
+      "lat": 25.24573,
+      "lon": 55.30273,
+      "board": "#f3c9a8",
+      "letters": "#d8232a",
+      "source": "seen in DubaiStreetsWalker DCOwTK04l9M-3, _JKRP1x6UG8-2 (second board below: #3a2412 with gold letters)"
+    },
+    {
+      "name": "Ronaldo's",
+      "lat": 25.24835,
+      "lon": 55.30473,
+      "board": "#1a7fd6",
+      "letters": "#e2452b",
+      "source": "seen in DubaiStreetsWalker dNU1l75m--Y-3"
+    },
+    {
+      "name": "Carrefour",
+      "lat": 25.2525,
+      "lon": 55.30196,
+      "board": "#b39d6d",
+      "letters": "#1d6fd0",
+      "source": "seen in DubaiStreetsWalker 7nYU1VdVoCU-1 (blue letters with white glow on the stone wall)"
+    },
+    {
+      "name": "Classic City",
+      "lat": 25.22915,
+      "lon": 55.27435,
+      "board": "#9a9da2",
+      "letters": "#d42a2a",
+      "source": "seen in DubaiStreetsWalker CqEwqojkAGQ-2 (CLASSIC red, CITY blue #2b47b5)"
+    },
+    {
+      "name": "Al Noor Polyclinic",
+      "lat": 25.22927,
+      "lon": 55.27387,
+      "board": "#e58a3c",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker CqEwqojkAGQ-2"
+    },
+    {
+      "name": "Federal Exchange",
+      "lat": 25.23554,
+      "lon": 55.27755,
+      "board": "#4d4f54",
+      "letters": "#e4e6e8",
+      "source": "seen in DubaiStreetsWalker ZLBDLEpl9Dc-2"
+    },
+    {
+      "name": "Beirut Restaurant & Grill",
+      "lat": 25.23774,
+      "lon": 55.27525,
+      "board": "#4a3420",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker pBMIWm_-g8o-2"
+    },
+    {
+      "name": "Yateem Optician",
+      "lat": 25.23747,
+      "lon": 55.27482,
+      "board": "#3c1f1c",
+      "letters": "#36b4ea",
+      "source": "seen in DubaiStreetsWalker cUQQWIJ0_Ms-3"
+    },
+    {
+      "name": "Zaroob",
+      "lat": 25.07828,
+      "lon": 55.14339,
+      "board": "#eef3ea",
+      "letters": "#2fae4a",
+      "source": "seen in DubaiStreetsWalker KaR90bSEp8U-2; round hanging sign, 0.8 m"
+    },
+    {
+      "name": "Hascut Gents Salon",
+      "lat": 25.07854,
+      "lon": 55.14321,
+      "board": "#2f4a3f",
+      "letters": "#f2f5f0",
+      "source": "seen in DubaiStreetsWalker KaR90bSEp8U-2, 6CCJ6x5Ipo4-2; hanging box sign"
+    },
+    {
+      "name": "Karakeeb",
+      "lat": 25.07028,
+      "lon": 55.13466,
+      "board": "#f4f4f2",
+      "letters": "#e8531f",
+      "source": "seen in DubaiStreetsWalker lrAgTyCAFBo-2, Y-Ij6CtTHSc-2; orange channel letters"
+    },
+    {
+      "name": "LIFE Pharmacy",
+      "lat": 25.07021,
+      "lon": 55.13606,
+      "board": "#2f3f98",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 8Xs3aZnCFYs-1; blue band inside a crimson frame #c01f3c, 1.5 m high"
+    },
+    {
+      "name": "Al Maya Supermarket",
+      "lat": 25.07029,
+      "lon": 55.13588,
+      "board": "#c3172d",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 8Xs3aZnCFYs-1, lrAgTyCAFBo-1"
+    },
+    {
+      "name": "JamJars",
+      "lat": 25.07107,
+      "lon": 55.13649,
+      "board": "#c9cccb",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 8qUItyisL-o-1; round white letter mark on grey panel"
+    },
+    {
+      "name": "Dreamworks Spa",
+      "lat": 25.07279,
+      "lon": 55.13816,
+      "board": "#6f6b64",
+      "letters": "#e8243f",
+      "source": "seen in DubaiStreetsWalker TSQMTYn-Ysc-1; 1 m red letters, SPA in white"
+    },
+    {
+      "name": "Freedom Pizza",
+      "lat": 25.08003,
+      "lon": 55.14157,
+      "board": "#2b2826",
+      "letters": "#f2f0ea",
+      "source": "seen in DubaiStreetsWalker aaxBjqPsqNU-3"
+    },
+    {
+      "name": "House of Handsome",
+      "lat": 25.08137,
+      "lon": 55.14615,
+      "board": "#1f1f21",
+      "letters": "#efe9da",
+      "source": "seen in DubaiStreetsWalker 6CCJ6x5Ipo4-1; black half-round awning"
+    },
+    {
+      "name": "LIFE Pharmacy",
+      "lat": 25.08137,
+      "lon": 55.14615,
+      "board": "#2436a8",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 6CCJ6x5Ipo4-1; next to House of Handsome; the map has this branch 140 m north"
+    },
+    {
+      "name": "Pepper and Salt",
+      "lat": 25.08646,
+      "lon": 55.14716,
+      "board": "#efe8da",
+      "letters": "#3a2a22",
+      "source": "seen in DubaiStreetsWalker XBAOazWs2zg-2; brown letters straight on the cream band"
+    },
+    {
+      "name": "Iran Zamin",
+      "lat": 25.08535,
+      "lon": 55.14512,
+      "board": "#1f1b1c",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 9w-qdHu8Urk-3; Arabic script, blue light line round the window"
+    },
+    {
+      "name": "Mondoux",
+      "lat": 25.07247,
+      "lon": 55.13619,
+      "board": "#46323a",
+      "letters": "#f2efe9",
+      "source": "seen in DubaiStreetsWalker sT3JJXmiLcQ-3; hoarding, 'opening soon'"
+    },
+    {
+      "name": "Pier 7",
+      "lat": 25.07623,
+      "lon": 55.13883,
+      "board": "#141416",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker wVcm5ydqN-o-3, Q1FQHN32_Vw-3; black glass entrance pavilion"
+    },
+    {
+      "name": "District 8",
+      "lat": 25.0848,
+      "lon": 55.14855,
+      "board": "#121013",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker ckpVO90wrZE-1, XdEMCz-9s_I-2; black 2-storey box on the water with red floral screens lit from behind"
+    },
+    {
+      "name": "McGettigan's JBR",
+      "lat": 25.07849,
+      "lon": 55.13446,
+      "board": "#7a3b22",
+      "letters": "#c9c04a",
+      "source": "seen in DubaiStreetsWalker sT3JJXmiLcQ-1; letters on timber slats"
+    },
+    {
+      "name": "Gift Land Centre",
+      "lat": 25.26842,
+      "lon": 55.30323,
+      "board": "#d9b400",
+      "letters": "#d8201e",
+      "source": "seen in DubaiStreetsWalker fC42ObNMnxQ-2, 7ztjrT_zcEw-1 (two bands, Arabic in green)"
+    },
+    {
+      "name": "Giordano",
+      "lat": 25.2688,
+      "lon": 55.30347,
+      "board": "#efe6d2",
+      "letters": "#1d1d1d",
+      "source": "seen in DubaiStreetsWalker 7ztjrT_zcEw-1"
+    },
+    {
+      "name": "Jovial",
+      "lat": 25.26906,
+      "lon": 55.30357,
+      "board": "#17191b",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker S-dIXpOFLLw-2 (red wing logo)"
+    },
+    {
+      "name": "Boot House",
+      "lat": 25.26994,
+      "lon": 55.30305,
+      "board": "#1f3f9e",
+      "letters": "#ffd21f",
+      "source": "seen in DubaiStreetsWalker GUNZRRzjJ_8-2 (yellow line on top)"
+    },
+    {
+      "name": "Vienna Hotel",
+      "lat": 25.27002,
+      "lon": 55.30331,
+      "board": "#1d3fc4",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker lOjsY8hzlAM-3 (vertical)"
+    },
+    {
+      "name": "Kashkha",
+      "lat": 25.27131,
+      "lon": 55.30154,
+      "board": "#dcc9a3",
+      "letters": "#4a2a2a",
+      "source": "seen in DubaiStreetsWalker SXkvoqAwMTk-2, q28cSip6HqY-3; another branch fJhS6QK2Eo8-2 has lit letters on white"
+    },
+    {
+      "name": "Al Karnak Hotel",
+      "lat": 25.27119,
+      "lon": 55.30205,
+      "board": "#1c1a17",
+      "letters": "#ffd23a",
+      "source": "seen in DubaiStreetsWalker pDJplSiwjE0-2 (vertical)"
+    },
+    {
+      "name": "Pak Rose Restaurant",
+      "lat": 25.27908,
+      "lon": 55.33107,
+      "board": "#e9e2d0",
+      "letters": "#e0662a",
+      "source": "seen in DubaiStreetsWalker 5VBNfbqDclM-3"
+    },
+    {
+      "name": "Talal Market",
+      "lat": 25.27699,
+      "lon": 55.33739,
+      "board": "#1f2022",
+      "letters": "#2fae4e",
+      "source": "seen in DubaiStreetsWalker 6-QY0um4tpM-2 (TALAL green, MARKET white)"
+    },
+    {
+      "name": "Bustan Mandi Restaurant",
+      "lat": 25.27333,
+      "lon": 55.29734,
+      "board": "#3a3229",
+      "letters": "#e0b23c",
+      "source": "seen in DubaiStreetsWalker AzAbselQaBM-3, BFWJAA0yZPc-2"
+    },
+    {
+      "name": "Dream Land Center",
+      "lat": 25.26928,
+      "lon": 55.3055,
+      "board": "#d9222a",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker P3yZDRA5ZO8-3, 0JfvzmAYwBw-1 (two glazed storeys, 24 HOURS)"
+    },
+    {
+      "name": "Metro Deluxe Electronics",
+      "lat": 25.27114,
+      "lon": 55.3024,
+      "board": "#8c9094",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker kgL_bwRscl0-3"
+    },
+    {
+      "name": "Antalia Hotel",
+      "lat": 25.27187,
+      "lon": 55.30325,
+      "board": "#1f7a45",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker 0JfvzmAYwBw-3, WY_W5KNnlMs-3 (green fabric awning in the lane)"
+    },
+    {
+      "name": "DJ DJ",
+      "lat": 25.27187,
+      "lon": 55.30325,
+      "board": "#7a1230",
+      "letters": "#ffc81f",
+      "source": "seen in DubaiStreetsWalker T85kFgVOmKA-1, WY_W5KNnlMs-3, 0JfvzmAYwBw-3 (letters 1 m high with purple sides; shop opposite the Antalia awning)"
+    },
+    {
+      "name": "My Perfumes",
+      "lat": 25.27097,
+      "lon": 55.30049,
+      "board": "#aab6b4",
+      "letters": "#f1e3b5",
+      "source": "seen in DubaiStreetsWalker kgL_bwRscl0-2"
+    },
+    {
+      "name": "Yusuf Bhai",
+      "lat": 25.26925,
+      "lon": 55.29481,
+      "board": "#2a211b",
+      "letters": "#f2c063",
+      "source": "seen in DubaiStreetsWalker 7ztjrT_zcEw-3, u0i49JsmqaA-2 (orange metal tree over two storeys of glass)"
+    },
+    {
+      "name": "Bahraman Saffron",
+      "lat": 25.26836,
+      "lon": 55.2976,
+      "board": "#6b3a2e",
+      "letters": "#e2b84a",
+      "source": "seen in DubaiStreetsWalker SQ9yTvdUDuk-1 (brown brick front, red oval signs)"
+    },
+    {
+      "name": "Gulf Optic",
+      "lat": 25.26902,
+      "lon": 55.3044,
+      "board": "#3a3d4a",
+      "letters": "#2f5bff",
+      "source": "seen in DubaiStreetsWalker _X7R8g9egUM-1, AHHS98AtBmU-2 (GULF white, OPTIC blue)"
+    },
+    {
+      "name": "Jacky's",
+      "lat": 25.26885,
+      "lon": 55.30418,
+      "board": "#c8321f",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker _X7R8g9egUM-1, AHHS98AtBmU-2"
+    },
+    {
+      "name": "Baros",
+      "lat": 25.27175,
+      "lon": 55.3023,
+      "board": "#141414",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker reYQ1-aJZmA-1"
+    },
+    {
+      "name": "GBS Al Emarat Jewelers",
+      "lat": 25.26963,
+      "lon": 55.29783,
+      "board": "#b3a24e",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker QmSP0OUYoIc-2"
+    },
+    {
+      "name": "Dhakan Jewellers",
+      "lat": 25.27109,
+      "lon": 55.29716,
+      "board": "#2b2320",
+      "letters": "#c9a56a",
+      "source": "seen in DubaiStreetsWalker GUNZRRzjJ_8-3"
+    },
+    {
+      "name": "Entoun Jewellery",
+      "lat": 25.26939,
+      "lon": 55.29751,
+      "board": "#5a1f33",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker TUU3kAO-t1w-2, n8W2lpvjE_E-1"
+    },
+    {
+      "name": "Honey Gold",
+      "lat": 25.27041,
+      "lon": 55.29853,
+      "board": "#ffffff",
+      "letters": "#1f7fc4",
+      "source": "seen in DubaiStreetsWalker KVNZ61EXDLo-1, l1YD2_zTTo8-2; position along the souk not known"
+    },
+    {
+      "name": "Safari Gems",
+      "lat": 25.27041,
+      "lon": 55.29853,
+      "board": "#5c2230",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker l1YD2_zTTo8-2; position along the souk not known"
+    },
+    {
+      "name": "Roots Jewellery",
+      "lat": 25.27041,
+      "lon": 55.29853,
+      "board": "#1e1714",
+      "letters": "#c9a14a",
+      "source": "seen in DubaiStreetsWalker GUNZRRzjJ_8-3; position along the souk not known"
+    },
+    {
+      "name": "Viva Jewellery",
+      "lat": 25.27041,
+      "lon": 55.29853,
+      "board": "#e9e4da",
+      "letters": "#6b1f2c",
+      "source": "seen in DubaiStreetsWalker GUNZRRzjJ_8-3; position along the souk not known"
+    },
+    {
+      "name": "Al Anwaar Jewellery",
+      "lat": 25.27041,
+      "lon": 55.29853,
+      "board": "#6e6f72",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker ji9ATkiNYG0-2; position along the souk not known"
+    },
+    {
+      "name": "Tesoro Jewels",
+      "lat": 25.27041,
+      "lon": 55.29853,
+      "board": "#8b8d90",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker QmSP0OUYoIc-2; position along the souk not known"
+    },
+    {
+      "name": "Delta Center",
+      "lat": 25.26373,
+      "lon": 55.32386,
+      "board": "#f2f0ea",
+      "letters": "#c8322c",
+      "source": "seen in DubaiStreetsWalker LfOhPJsu718-2"
+    },
+    {
+      "name": "Diva Salon",
+      "lat": 25.26372,
+      "lon": 55.32346,
+      "board": "#c9ccd0",
+      "letters": "#b3203a",
+      "source": "seen in DubaiStreetsWalker LfOhPJsu718-2, eObP_ibUV10-1"
+    },
+    {
+      "name": "Pierre Cardin Outlet",
+      "lat": 25.26252,
+      "lon": 55.32494,
+      "board": "#b3122b",
+      "letters": "#ffffff",
+      "source": "seen in DubaiStreetsWalker y_e1sgZcqh8-3, HowpYkqRHUo-3"
+    },
+    {
+      "name": "Al Maya",
+      "lat": 25.26368,
+      "lon": 55.32577,
+      "board": "#e8e6e1",
+      "letters": "#d6202f",
+      "source": "seen in DubaiStreetsWalker YG6zQ0IwJW8-3"
+    },
+    {
+      "name": "Fujian Snacks",
+      "lat": 25.26492,
+      "lon": 55.32064,
+      "board": "#23262b",
+      "letters": "#e8d9a0",
+      "source": "seen in DubaiStreetsWalker OdE7l9a4azQ-2"
+    },
+    {
+      "name": "Yateem Optician",
+      "lat": 25.26535,
+      "lon": 55.32026,
+      "board": "#d5d8dc",
+      "letters": "#1f2fc0",
+      "source": "seen in DubaiStreetsWalker uzltPHbVoDU-3"
+    },
+    {
+      "name": "Landmark Grand Party Hall",
+      "lat": 25.26548,
+      "lon": 55.31719,
+      "board": "#5e2434",
+      "letters": "#f0b429",
+      "source": "seen in DubaiStreetsWalker HFRmC3SnvmA-1"
+    },
+    {
+      "name": "Al Rams Bazaar",
+      "lat": 25.26751,
+      "lon": 55.30875,
+      "board": "#eceae6",
+      "letters": "#2a2fd0",
+      "source": "seen in DubaiStreetsWalker 2MNTXGgdzZI-1"
+    },
+    {
+      "name": "Kulool",
+      "lat": 25.27043,
+      "lon": 55.30769,
+      "board": "#c8743a",
+      "letters": "#a8202a",
+      "source": "seen in DubaiStreetsWalker qgKnrcEbKiw-2"
+    },
+    {
+      "name": "Limbe Hotel",
+      "lat": 25.27092,
+      "lon": 55.30769,
+      "board": "#9c4468",
+      "letters": "#e3b8c0",
+      "source": "seen in DubaiStreetsWalker JAu0HDbpRds-1"
+    },
+    {
+      "name": "Corado Fashion",
+      "lat": 25.26918,
+      "lon": 55.30463,
+      "board": "#2c2e33",
+      "letters": "#f2b21c",
+      "source": "seen in DubaiStreetsWalker kojL1VbjZhY-1"
+    },
+    {
+      "name": "Golden Gate Abaya",
+      "lat": 25.27119,
+      "lon": 55.3055,
+      "board": "#1b1b1d",
+      "letters": "#f2b21c",
+      "source": "seen in DubaiStreetsWalker mh-ONGR8GYI-2"
+    },
+    {
+      "name": "Butt Karahi",
+      "lat": 25.27296,
+      "lon": 55.31679,
+      "board": "#c9ccd0",
+      "letters": "#d0202c",
+      "source": "seen in DubaiStreetsWalker S4TctRhUvzs-2, bm3m9MXTa8A-3"
+    },
+    {
+      "name": "Day by Day",
+      "lat": 25.27329,
+      "lon": 55.3157,
+      "board": "#f4f2ee",
+      "letters": "#d3262c",
+      "source": "seen in DubaiStreetsWalker 7a3lzGQPKPY-3"
+    },
+    {
+      "name": "Al Bassam Centre",
+      "lat": 25.26149,
+      "lon": 55.32843,
+      "board": "#f0ece4",
+      "letters": "#c8202e",
+      "source": "seen in DubaiStreetsWalker Rg23Wpy37wA-3"
+    }
+  ]
+}

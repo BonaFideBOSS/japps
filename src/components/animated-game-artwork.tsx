@@ -233,6 +233,38 @@ function PingPongArtwork() {
   );
 }
 
+// Skyline drawn from left to right: x, width and height.
+const dubaiTowers = [
+  [4, 9, 26],
+  [14, 7, 38],
+  [22, 10, 30],
+  [33, 7, 46],
+  [58, 8, 42],
+  [67, 10, 28],
+  [78, 7, 40],
+  [86, 10, 24],
+];
+
+function DubaiArtwork() {
+  return (
+    <div className="cover-scene" aria-hidden="true">
+      <span className="art-dubai-sun" />
+      <svg viewBox="0 0 100 100" className="art-dubai-city">
+        <title>Dubai skyline</title>
+        {dubaiTowers.map(([x, width, height]) => (
+          <rect key={x} x={x} y={82 - height} width={width} height={height} />
+        ))}
+        <path
+          className="art-dubai-burj"
+          d="M50 6 50.7 22 52 22 52 36 53.6 36 53.6 50 55.4 50 55.4 64 57.5 64 57.5 82H42.5V58H44.6V44H46.4V30H48V18H49.3Z"
+        />
+      </svg>
+      <span className="art-dubai-road" />
+      <span className="art-dubai-car" />
+    </div>
+  );
+}
+
 export function AnimatedGameArtwork({ artwork }: { artwork: Game["artwork"] }) {
   switch (artwork) {
     case "chess":
@@ -245,6 +277,8 @@ export function AnimatedGameArtwork({ artwork }: { artwork: Game["artwork"] }) {
       return <SnakeArtwork />;
     case "ping-pong":
       return <PingPongArtwork />;
+    case "dubai":
+      return <DubaiArtwork />;
     default:
       return null;
   }

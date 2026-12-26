@@ -11,7 +11,8 @@
       "!**/next-env.d.ts",
       "!**/*.tsbuildinfo",
       "!**/pnpm-lock.yaml",
-      "!**/*.svg"
+      "!**/*.svg",
+      "!public/dubai"
     ]
   },
   "formatter": {
@@ -25,5 +26,11 @@
   },
   "css": {
     "parser": { "tailwindDirectives": true }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["scripts/dubai-map/towers/*.json"],
+      "json": { "formatter": { "lineWidth": 160 } }
+    }
+  ]
 }

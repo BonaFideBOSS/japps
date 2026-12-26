@@ -1,0 +1,483 @@
+{
+  "area": "Business Bay, towers and canal front",
+  "buildings": [
+    {
+      "id": "8f25c185",
+      "name": "Dubai Tower",
+      "height": 160,
+      "floors": 45,
+      "source": "roof height published by CTBUH (tip 210 m), read 2026-12; its place lies in this outline | propsearch.ae (45 storeys, 186 m), CTBUH Dubai Tower; words on the wall: City Premiere HOTEL APARTMENTS and سيتي بريميير للشقق الفندقية (white letters at mid height round the corner,",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "crown": "spire",
+      "podium": 2,
+      "wall": "#8d9299",
+      "trim": "#8f9296"
+    },
+    {
+      "id": "62637798",
+      "name": "Act One",
+      "height": 184.5,
+      "floors": 52,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e4ddcf",
+      "glass": "blue",
+      "source": "Emaar tower; roof height published by CTBUH (top 193.3 m); pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "47f1758a",
+      "name": "Act Two",
+      "height": 163.5,
+      "floors": 47,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e4ddcf",
+      "glass": "blue",
+      "source": "Emaar tower; roof height published by CTBUH (top 172.3 m); pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "fc2ce25a",
+      "name": "Mayfair Residency",
+      "height": 73,
+      "floors": 22,
+      "source": "height published by CTBUH; its place lies in this outline | propsearch.ae/dubai/mayfair-tower (22 storeys, place exactly here)",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "glass": "teal",
+      "crown": "stepped",
+      "podium": 4,
+      "wall": "#d8d0c2",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "5ceede38",
+      "name": "The Signature",
+      "height": 190,
+      "floors": 45,
+      "source": "height published by CTBUH | propsearch.ae (completed May 2013, Koschany + Zimmer), CTBUH list; words on the wall: DAMAC MAISON, HOTEL APARTMENTS (silver letters on the podium); large silver D on the roof, west side",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "crown": "flat",
+      "podium": 5,
+      "wall": "#a9b0b4",
+      "trim": "#3b6ea5"
+    },
+    {
+      "id": "bd9e4ab6",
+      "remove": true
+    },
+    {
+      "id": "c92298b4",
+      "remove": true
+    },
+    {
+      "id": "9128f578",
+      "remove": true
+    },
+    {
+      "id": "20c5b512",
+      "remove": true
+    },
+    {
+      "id": "7a136647",
+      "remove": true
+    },
+    {
+      "id": "a04dcab4",
+      "remove": true
+    },
+    {
+      "id": "82c66efe",
+      "remove": true
+    },
+    {
+      "id": "919d572d",
+      "remove": true
+    },
+    {
+      "id": "44fbb291",
+      "remove": true
+    },
+    {
+      "id": "a3813952",
+      "remove": true
+    },
+    {
+      "id": "07bb9bb9",
+      "remove": true
+    },
+    {
+      "id": "3d9542be",
+      "remove": true
+    },
+    {
+      "id": "012634c5",
+      "remove": true
+    },
+    {
+      "id": "d8c1c5fc",
+      "remove": true
+    },
+    {
+      "id": "5eaf3585",
+      "remove": true
+    },
+    {
+      "id": "21c9a495",
+      "remove": true
+    },
+    {
+      "id": "cc3ba15c",
+      "remove": true
+    },
+    {
+      "id": "98cd4f8d",
+      "remove": true
+    },
+    {
+      "id": "5c8bce25",
+      "remove": true
+    },
+    {
+      "id": "e5e384de",
+      "remove": true
+    },
+    {
+      "id": "3f40d09e",
+      "remove": true
+    },
+    {
+      "id": "e120734a",
+      "remove": true
+    },
+    {
+      "id": "efb1e424",
+      "remove": true
+    },
+    {
+      "id": "55e59e3a",
+      "remove": true
+    },
+    {
+      "id": "62501460",
+      "remove": true
+    },
+    {
+      "id": "cc8da902",
+      "name": "The Oval Tower",
+      "floors": 23,
+      "height": 97.5,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd7c9",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "frame",
+      "source": "photographs on propsearch.ae/dubai/oval-tower: white frame around a blue glass front, cream sides, completed 2024"
+    },
+    {
+      "id": "4c5fe76e",
+      "name": "Haus of Tenet",
+      "floors": 4,
+      "height": 17,
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#b3a898",
+      "glass": "black",
+      "crown": "flat",
+      "source": "concrete frame of four storeys in February 2026 (photograph on propsearch.ae/dubai/haus-of-tenet); 21 storeys planned for 2028"
+    },
+    {
+      "id": "616f3634",
+      "name": "Burj Pacific",
+      "floors": 21,
+      "height": 92,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#cfd2d3",
+      "trim": "#8f9296",
+      "glass": "blue",
+      "crown": "flat",
+      "podium": 4,
+      "source": "photographs of 2024 on propsearch.ae/dubai/burj-pacific: white decks between grey walls, dark louvred base"
+    },
+    {
+      "id": "ab942bed",
+      "name": "Canal Bay",
+      "floors": 22,
+      "height": 90,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e6e4de",
+      "trim": "#8a4b32",
+      "glass": "black",
+      "crown": "frame",
+      "podium": 4,
+      "source": "photographs of 2023 on propsearch.ae/dubai/canal-bay-by-ned: white walls with narrow shifted windows"
+    },
+    {
+      "id": "c958572b",
+      "name": "VYB",
+      "floors": 21,
+      "height": 84,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d3cfc6",
+      "trim": "#8a4b32",
+      "glass": "blue",
+      "crown": "frame",
+      "podium": 4,
+      "source": "photographs of February 2026 on propsearch.ae/dubai/vyb"
+    },
+    {
+      "id": "c4354d84",
+      "name": "Urban Life Residences",
+      "floors": 19,
+      "height": 65,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#bdb6aa",
+      "trim": "#c9c4b8",
+      "glass": "black",
+      "crown": "stepped",
+      "podium": 4,
+      "source": "concrete with glazing in February 2026, due in 2026 (propsearch.ae/dubai/urban-life-residences)"
+    },
+    {
+      "id": "e13ddab9",
+      "name": "V-Suites",
+      "floors": 23,
+      "height": 92,
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#aba397",
+      "glass": "black",
+      "crown": "flat",
+      "source": "concrete frame, ten storeys in February 2026 (propsearch.ae/dubai/v-suites), 23 planned; height as mapped"
+    },
+    {
+      "id": "564a8841",
+      "name": "Onda by Kasco",
+      "floors": 23,
+      "height": 92,
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#aba397",
+      "glass": "black",
+      "crown": "flat",
+      "podium": 4,
+      "source": "concrete frame in February 2026 (propsearch.ae/dubai/onda-by-kasco), due 2027"
+    },
+    {
+      "id": "a08afe5d",
+      "name": "Marriott Residences Business Bay",
+      "floors": 17,
+      "height": 62,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#bfb5a4",
+      "trim": "#4b4e52",
+      "glass": "black",
+      "crown": "stepped",
+      "podium": 4,
+      "source": "photographs of February 2026 on propsearch.ae/dubai/marriott-residences-business-bay"
+    },
+    {
+      "id": "e2e58457",
+      "name": "Symphony Business Bay",
+      "floors": 6,
+      "height": 24,
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#aba397",
+      "glass": "black",
+      "crown": "flat",
+      "source": "foundations in February 2026 (propsearch.ae/dubai/symphony-business-bay); six storeys mapped since"
+    },
+    {
+      "id": "2e3a74e2",
+      "name": "The Crestmark",
+      "floors": 22,
+      "height": 88,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#46494d",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "frame",
+      "podium": 4,
+      "source": "frame complete in January 2026, due in 2026; colours from the design on propsearch.ae/dubai/the-crestmark"
+    },
+    {
+      "id": "c6a01205",
+      "name": "Trillionaire Residences",
+      "floors": 23,
+      "height": 84,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d9dada",
+      "trim": "#b98a55",
+      "glass": "blue",
+      "crown": "stepped",
+      "podium": 4,
+      "source": "completed 2024; photographs on propsearch.ae/dubai/trillionaire-residences-by-binghatti"
+    },
+    {
+      "id": "55f8c9f2",
+      "name": "Altitude",
+      "floors": 9,
+      "height": 34,
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#aba397",
+      "glass": "black",
+      "crown": "flat",
+      "podium": 4,
+      "source": "base and first storeys in February 2026 (propsearch.ae/dubai/altitude-de-grisogono), 40 planned for 2027"
+    },
+    {
+      "id": "1887f168",
+      "name": "Binghatti Skyhall",
+      "floors": 20,
+      "height": 80,
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#aba397",
+      "glass": "black",
+      "crown": "flat",
+      "podium": 4,
+      "source": "concrete frame, base in February 2026 (propsearch.ae/dubai/binghatti-skyhall), 34 planned; height as mapped"
+    },
+    {
+      "id": "9cb82843",
+      "name": "Century Tower",
+      "floors": 27,
+      "height": 90,
+      "style": "apartment",
+      "look": "strips",
+      "wall": "#5b5f66",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "frame",
+      "podium": 4,
+      "source": "photograph of January 2026 on propsearch.ae/dubai/century-tower"
+    },
+    {
+      "id": "2474abc8",
+      "name": "Zada Tower",
+      "floors": 30,
+      "height": 106,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#d3cec1",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "frame",
+      "podium": 4,
+      "source": "photographs of 2022 on propsearch.ae/dubai/zada-tower"
+    },
+    {
+      "id": "e856a189",
+      "name": "The Residences at Business Central",
+      "floors": 23,
+      "height": 85,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#cdbfa4",
+      "trim": "#dcd0b4",
+      "glass": "blue",
+      "crown": "flat",
+      "podium": 4,
+      "source": "photographs on propsearch.ae/dubai/the-residences-at-business-central; height published by CTBUH"
+    },
+    {
+      "id": "9a3e1907",
+      "name": "Dolphin Tower",
+      "floors": 21,
+      "height": 81,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e3e3df",
+      "trim": "#f2f0ea",
+      "glass": "blue",
+      "crown": "crescent",
+      "podium": 4,
+      "source": "photograph on famproperties.com/buildings/dolphin-tower: white curved decks"
+    },
+    {
+      "id": "86e22e7f",
+      "name": "Al Habtoor City hotels",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d3b684",
+      "trim": "#dcd0b4",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "photographs on propsearch.ae/dubai/al-habtoor-city: golden stone with arches"
+    },
+    {
+      "id": "7ff051e5",
+      "name": "Solara Tower",
+      "look": "parking",
+      "wall": "#aba397",
+      "glass": "black",
+      "crown": "flat",
+      "style": "commercial",
+      "source": "under construction (dubaihandover.com, December 2026); height as mapped"
+    },
+    {
+      "id": "8fd85e05",
+      "name": "Binghatti Skyblade",
+      "look": "parking",
+      "wall": "#aba397",
+      "glass": "black",
+      "crown": "flat",
+      "style": "commercial",
+      "source": "under construction, due 2027 (CTBUH); height as mapped"
+    },
+    {
+      "id": "1e36efd0",
+      "name": "Rove Home Downtown",
+      "floors": 24,
+      "height": 72,
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#aba397",
+      "glass": "black",
+      "crown": "flat",
+      "source": "under construction, due 2026 (CTBUH); height as mapped"
+    },
+    {
+      "id": "2b2ca0de",
+      "remove": true
+    },
+    {
+      "id": "f43be42d",
+      "name": "Taj Dubai, annexe",
+      "height": 14,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#7fa9a6",
+      "glass": "teal",
+      "crown": "flat",
+      "source": "low glass wing beside the tower on the photographs of propsearch.ae/dubai/taj-dubai"
+    },
+    {
+      "id": "6b893e5d",
+      "name": "Taj Dubai, annexe",
+      "height": 14,
+      "style": "commercial",
+      "look": "plain",
+      "wall": "#cfcbc1",
+      "crown": "flat",
+      "source": "low wing beside the tower on the photographs of propsearch.ae/dubai/taj-dubai"
+    },
+    {
+      "id": "65a7b4c3",
+      "remove": true
+    }
+  ]
+}

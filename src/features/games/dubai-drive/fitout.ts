@@ -1,0 +1,834 @@
+// What stands out from a facade when you stand in front of it: balconies,
+// canopies, sills, air conditioners, porches and garden walls. Built for one
+// square of the map at a time, only near the camera. The shader paints the
+// same things flat on the wall further away, on the grid of layout.ts.
+import { Boards, type Busy, boardColor, type Front, frontOf } from "./boards";
+import type { Packed } from "./format";
+import { closeUp } from "./homes/close";
+import { doorAt, OFFICE, OFFICE_BAY, officeOf } from "./homes/halls";
+import type { Hall } from "./homes/style";
+import { aroundOf, houseOf } from "./homes/tile";
+import { Base, Look, rand, zoneOf } from "./layout";
+import {
+  BAND,
+  box,
+  type Ground,
+  hash,
+  METAL,
+  Mesh,
+  type MeshData,
+  PLANT,
+  PLASTER,
+  SOFFIT,
+  TIMBER,
+} from "./mesh";
+import { mast } from "./roofs";
+import {
+  along,
+  type Run,
+  type Solid,
+  solids,
+  stepAt,
+  type Volume,
+} from "./solids";
+
+/** Side of a square, in metres. */
+export const PLOT = 250;
+
+export interface Fitout {
+  solid: MeshData | null;
+  glass: MeshData | null;
+  /** Light of the shops on the pavement, seen after dark. */
+  spill: MeshData | null;
+}
+
+type P2 = number[];
+
+/** The hash of the shader, near enough to agree on almost every window. */
+function hash12(x: number, y: number) {
+  const f = (v: number) => v - Math.floor(v);
+  let [a, b, c] = [f(x * 0.1031), f(y * 0.1031), f(x * 0.1031)];
+  const d = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33);
+  a += d;
+  b += d;
+  c += d;
+  return f((a + b) * c);
+}
+
+/** A box that also has an underside. */
+function raised(...a: Parameters<typeof box>) {
+  const [mesh, x, y, z, w, d, , tone, seed, ca = 1, sa = 0] = a;
+  box(...a);
+  const q = mesh.count;
+  for (const [u, v] of [
+    [-w, -d],
+    [w, -d],
+    [w, d],
+    [-w, d],
+  ])
+    mesh.vertex(
+      x + u * ca - v * sa,
+      y,
+      z + v * ca + u * sa,
+      [u + w, v + d, 1, seed],
+      tone,
+    );
+  mesh.quad(q, q + 1, q + 2, q + 3);
+}
+
+class Fitter {
+  mesh = new Mesh();
+  glass = new Mesh();
+  spill = new Mesh();
+  busy: Busy;
+  constructor(busy: Busy) {
+    this.busy = busy;
+  }
+
+  /** A flat face; corners run counter-clockwise seen from its front. */
+  face(
+    mesh: Mesh,
+    p: number[][],
+    uv: [number, number, number, number],
+    tone: number[],
+    both = false,
+  ) {
+    const [u0, v0, u1, v1] = uv;
+    const q = mesh.vertex(p[0][0], p[0][1], p[0][2], [u0, v0, 1, 0], tone);
+    mesh.vertex(p[1][0], p[1][1], p[1][2], [u1, v0, 1, 0], tone);
+    mesh.vertex(p[2][0], p[2][1], p[2][2], [u1, v1, 1, 0], tone);
+    mesh.vertex(p[3][0], p[3][1], p[3][2], [u0, v1, 1, 0], tone);
+    mesh.quad(q, q + 1, q + 2, q + 3);
+    if (!both) return;
+    const r = mesh.vertex(p[1][0], p[1][1], p[1][2], [u1, v0, 1, 0], tone);
+    mesh.vertex(p[0][0], p[0][1], p[0][2], [u0, v0, 1, 0], tone);
+    mesh.vertex(p[3][0], p[3][1], p[3][2], [u0, v1, 1, 0], tone);
+    mesh.vertex(p[2][0], p[2][1], p[2][2], [u1, v1, 1, 0], tone);
+    mesh.quad(r, r + 1, r + 2, r + 3);
+  }
+
+  /** Upright strip from a to b, facing left of the direction of travel. */
+  wall(
+    mesh: Mesh,
+    a: P2,
+    b: P2,
+    y0: number,
+    y1: number,
+    tone: number[],
+    both = false,
+    v = y1 - y0,
+  ) {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    this.face(
+      mesh,
+      [
+        [a[0], y0, a[1]],
+        [b[0], y0, b[1]],
+        [b[0], y1, b[1]],
+        [a[0], y1, a[1]],
+      ],
+      [0, 0, l, v],
+      tone,
+      both,
+    );
+  }
+
+  flat(a: P2, b: P2, c: P2, d: P2, y: number, tone: number[], down: boolean) {
+    const p = [a, b, c, d].map(([x, z]) => [x, y, z]);
+    this.face(
+      this.mesh,
+      down ? p : p.reverse(),
+      [0, 0, Math.hypot(b[0] - a[0], b[1] - a[1]), 1.4],
+      tone,
+    );
+  }
+
+  /** A slab along a wall: `inner` lies on the wall, `outer` in front of it. */
+  slab(
+    inner: P2[],
+    outer: P2[],
+    y0: number,
+    y1: number,
+    tone: number[],
+    ends = true,
+  ) {
+    const n = inner.length;
+    for (let i = 1; i < n; i++) {
+      this.wall(this.mesh, outer[i - 1], outer[i], y0, y1, tone);
+      this.flat(
+        inner[i - 1],
+        inner[i],
+        outer[i],
+        outer[i - 1],
+        y1,
+        tone,
+        false,
+      );
+      this.flat(inner[i - 1], inner[i], outer[i], outer[i - 1], y0, tone, true);
+    }
+    if (!ends) return;
+    this.wall(this.mesh, inner[0], outer[0], y0, y1, tone);
+    this.wall(this.mesh, outer[n - 1], inner[n - 1], y0, y1, tone);
+  }
+
+  /** One balcony with its rail. */
+  balcony(
+    inner: P2[],
+    outer: P2[],
+    y: number,
+    rail: number,
+    tone: number[],
+    ends: boolean,
+    plain: boolean,
+  ) {
+    const n = inner.length;
+    const { mesh, glass } = this;
+    const edge: [P2, P2][] = [];
+    if (ends) edge.push([inner[0], outer[0]]);
+    for (let i = 1; i < n; i++) edge.push([outer[i - 1], outer[i]]);
+    if (ends) edge.push([outer[n - 1], inner[n - 1]]);
+    const solid = rail === 0;
+    const [low, high] = [y - 0.22, solid ? y + 1.05 : y + 0.03];
+    for (const [a, b] of edge) this.wall(mesh, a, b, low, high, tone);
+    for (let i = 1; i < n; i++) {
+      this.flat(
+        inner[i - 1],
+        inner[i],
+        outer[i],
+        outer[i - 1],
+        low,
+        tone,
+        true,
+      );
+      if (!plain)
+        this.flat(
+          inner[i - 1],
+          inner[i],
+          outer[i],
+          outer[i - 1],
+          y + 0.02,
+          [186, 178, 164, PLASTER],
+          false,
+        );
+    }
+    if (solid) {
+      if (plain) return;
+      // The inside of the parapet and its top.
+      const thin = (p: P2, q: P2, t: number): P2 => {
+        const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+        return [p[0] + ((q[0] - p[0]) * t) / l, p[1] + ((q[1] - p[1]) * t) / l];
+      };
+      const back = outer.map((p, i) => thin(p, inner[i], 0.14));
+      for (let i = 1; i < n; i++) {
+        this.wall(mesh, back[i], back[i - 1], y, high, tone);
+        this.flat(
+          back[i - 1],
+          back[i],
+          outer[i],
+          outer[i - 1],
+          high,
+          tone,
+          false,
+        );
+      }
+      if (ends) {
+        const [f, g] = [back[0], back[n - 1]];
+        this.wall(mesh, f, thin(inner[0], inner[1], 0.02), y, high, tone);
+        this.wall(
+          mesh,
+          thin(inner[n - 1], inner[n - 2], 0.02),
+          g,
+          y,
+          high,
+          tone,
+        );
+      }
+      return;
+    }
+    const metal = [70, 72, 74, METAL];
+    for (const [a, b] of edge) {
+      if (rail === 1)
+        this.wall(glass, a, b, high, y + 1.02, [255, 255, 255, 0]);
+      else this.wall(glass, a, b, high, y + 1.02, [0, 0, 0, 0]);
+      if (!plain) this.wall(mesh, a, b, y + 1.02, y + 1.08, metal, true);
+    }
+  }
+
+  clear(run: Run, u: number, d: number, mask = 1) {
+    const [x, z] = along(run, u, d);
+    return !(this.busy(x, z) & mask);
+  }
+
+  /** A box standing against a wall: centre u, bottom y, half width w, depth d. */
+  block(
+    run: Run,
+    u: number,
+    y: number,
+    w: number,
+    d: number,
+    h: number,
+    tone: number[],
+    off = 0,
+  ) {
+    const [x, z, s] = along(run, u, off + d / 2);
+    raised(this.mesh, x, y, z, w, d / 2, h, tone, 0, run.nz[s], -run.nx[s]);
+  }
+
+  /** Points along a wall between two distances, `d` in front of it. */
+  strip(run: Run, a: number, b: number, d: number): P2[] {
+    const out: P2[] = [along(run, a, d).slice(0, 2)];
+    let u = 0;
+    for (let i = 0; i < run.nx.length - 1; i++) {
+      u += Math.hypot(
+        run.p[i * 2 + 2] - run.p[i * 2],
+        run.p[i * 2 + 3] - run.p[i * 2 + 1],
+      );
+      if (u <= a + 0.05 || u >= b - 0.05) continue;
+      const [nx, nz] = [run.nx[i] + run.nx[i + 1], run.nz[i] + run.nz[i + 1]];
+      const k = (2 * d) / (nx * nx + nz * nz || 1);
+      out.push([run.p[i * 2 + 2] + nx * k, run.p[i * 2 + 3] + nz * k]);
+    }
+    out.push(along(run, b, d).slice(0, 2));
+    return out;
+  }
+}
+
+const light = (c: number[]) => c[0] + c[1] + c[2] > 420;
+
+function balconies(
+  f: Fitter,
+  s: Solid,
+  v: Volume,
+  ring: Run[],
+  zones: (c: number, run: Run) => boolean,
+) {
+  const { low } = s;
+  const first = v.from < 0.5 ? (v.lift ? v.lift : v.storey) : v.from;
+  const deep = v.look === Look.bands ? 1.6 : 1.45;
+  const rim =
+    s.rail === 0
+      ? light(s.trim)
+        ? s.trim
+        : s.wall.slice(0, 3).map((c) => c * 0.65 + 78)
+      : s.wall.slice(0, 3);
+  const tone = [...rim.map(Math.round), PLASTER];
+  ring.forEach((run, r) => {
+    if (!run.n || run.length < 2.4) return;
+    const before = ring[(r + ring.length - 1) % ring.length];
+    const parts: { a: P2[]; b: P2[]; ends: boolean }[] = [];
+    if (v.look === Look.bands) {
+      // Slabs run right around the corners.
+      const [a, b] = [
+        f.strip(run, 0, run.length, 0),
+        f.strip(run, 0, run.length, deep),
+      ];
+      const corner = (other: Run, k: number, i: number, at: number) => {
+        const [mx, mz] = [run.nx[i], run.nz[i]];
+        const [ox, oz] = [other.nx[k], other.nz[k]];
+        const dot = mx * ox + mz * oz;
+        const t = deep / Math.max(1 + dot, 0.6);
+        b[at] = [a[at][0] + (mx + ox) * t, a[at][1] + (mz + oz) * t];
+      };
+      const after = ring[(r + 1) % ring.length];
+      corner(before, before.nx.length - 1, 0, 0);
+      corner(after, 0, run.nx.length - 1, a.length - 1);
+      const free = [0.2, 0.5, 0.8].every((t) =>
+        f.clear(run, run.length * t, 4.5),
+      );
+      if (free) parts.push({ a, b, ends: false });
+    } else
+      for (let c = 0; c < run.n; c++) {
+        if (!zones(c, run)) continue;
+        // In an inner corner the wall before has a balcony at the same place.
+        const [x, z] = [before.p[0] - run.p[0], before.p[1] - run.p[1]];
+        const inner = x * run.nx[0] + z * run.nz[0] > 1;
+        if (!c && inner && before.n && zones(before.n - 1, before)) continue;
+        const u = run.pier + c * run.bay;
+        if (!f.clear(run, u + run.bay / 2, 4.5)) continue;
+        const d = stepAt(run, u + run.bay / 2);
+        parts.push({
+          a: f.strip(run, u + 0.1, u + run.bay - 0.1, d),
+          b: f.strip(run, u + 0.1, u + run.bay - 0.1, d + deep),
+          ends: true,
+        });
+      }
+    for (const part of parts)
+      for (let y = first; y < v.to - 1.6; y += v.storey) {
+        f.balcony(part.a, part.b, low + y, s.rail, tone, part.ends, y > 48);
+        if (s.block?.cooling !== "on balconies" || !part.ends || y > 40)
+          continue;
+        // The outdoor unit stands at one end of the balcony.
+        const [[ax, az], [bx, bz]] = [part.a[0], part.b[0]];
+        const [ex] = part.a.slice(-1);
+        const l = Math.hypot(ex[0] - ax, ex[1] - az) || 1;
+        const [c, d] = [(ex[0] - ax) / l, (ex[1] - az) / l];
+        const [mx, mz] = [(ax + bx) / 2 + c * 0.55, (az + bz) / 2 + d * 0.55];
+        box(
+          f.mesh,
+          mx,
+          low + y + 0.05,
+          mz,
+          0.42,
+          0.17,
+          0.58,
+          [214, 212, 204, PLANT],
+          0,
+          c,
+          d,
+        );
+      }
+  });
+}
+
+const rgb = (hex: string) => {
+  const c = Number.parseInt(hex.slice(1), 16);
+  return [c >> 16, (c >> 8) & 255, c & 255];
+};
+
+/** Cold white light from the shops, fading out over the pavement. */
+function spill(f: Fitter, run: Run, ground: Ground) {
+  const steps = [
+    [0, 0.55],
+    [1.6, 0.42],
+    [3.2, 0.14],
+    [4.8, 0],
+  ];
+  const { spill: mesh } = f;
+  const n = Math.max(Math.ceil(run.length / 8), 1);
+  let last = -1;
+  for (let i = 0; i <= n; i++) {
+    const u = (run.length * i) / n;
+    // The light also thins out beyond the first and last shop.
+    const end = i && i < n ? 1 : 0.55;
+    const first = mesh.count;
+    for (const [d, glow] of steps) {
+      const [x, z] = along(run, u, d);
+      const c = glow * end;
+      mesh.vertex(x, ground(x, z) + 0.24, z, [c * 0.8, c * 0.9, c], []);
+    }
+    if (last >= 0)
+      for (let k = 0; k < steps.length - 1; k++)
+        mesh.quad(last + k, first + k, first + k + 1, last + k + 1);
+    last = first;
+  }
+}
+
+/** One canopy from corner to corner with lamps below and a band of signs. */
+function parade(
+  f: Fitter,
+  s: Solid,
+  run: Run,
+  front: Front,
+  boards: Boards,
+  ground: Ground,
+) {
+  spill(f, run, ground);
+  const { mesh } = f;
+  const L = run.length;
+  const [y0, y1] = [s.low + front.low, s.low + front.high];
+  const d = front.deep;
+  const tall = y1 - y0;
+  const white = [236, 236, 230, SOFFIT];
+  // The ceiling in short pieces, so that its lamps keep to a grid.
+  const [inner, outer] = [f.strip(run, 0, L, 0), f.strip(run, 0, L, d)];
+  let u = 0;
+  for (let i = 1; i < inner.length; i++) {
+    const [a, b, c, e] = [inner[i - 1], inner[i], outer[i], outer[i - 1]];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    f.face(
+      mesh,
+      [a, b, c, e].map(([x, z]) => [x, y0, z]),
+      [u, 0, u + l, d],
+      white,
+    );
+    f.flat(a, b, c, e, y1, [150, 146, 138, PLASTER], false);
+    u += l;
+  }
+  const units = boards.units(run, s.seed);
+  for (const unit of units) {
+    const tone = [...rgb(boardColor(unit.name, unit.trade)), BAND];
+    const p = f.strip(run, unit.a, unit.b, d);
+    let at = 0;
+    const wide = unit.b - unit.a;
+    for (let i = 1; i < p.length; i++) {
+      const [a, b] = [p[i - 1], p[i]];
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const q = mesh.vertex(a[0], y0, a[1], [at, 0, wide, 0], tone);
+      mesh.vertex(b[0], y0, b[1], [at + l, 0, wide, 0], tone);
+      mesh.vertex(b[0], y1, b[1], [at + l, tall, wide, 0], tone);
+      mesh.vertex(a[0], y1, a[1], [at, tall, wide, 0], tone);
+      mesh.quad(q, q + 1, q + 2, q + 3);
+      at += l;
+    }
+  }
+  const cap = (unit: (typeof units)[0]) => [
+    ...rgb(boardColor(unit.name, unit.trade)),
+    BAND,
+  ];
+  const n = inner.length - 1;
+  f.wall(mesh, inner[0], outer[0], y0, y1, cap(units[0]));
+  f.wall(mesh, outer[n], inner[n], y0, y1, cap(units[units.length - 1]));
+}
+
+function pavement(
+  f: Fitter,
+  s: Solid,
+  v: Volume,
+  run: Run,
+  boards: Boards,
+  ground: Ground,
+) {
+  const { low, seed } = s;
+  const L = run.length;
+  const G = v.lift;
+  if (!G || L < 2.4) return;
+  const y = low + G;
+  const stone = [
+    ...s.wall
+      .slice(0, 3)
+      .map((c, i) => Math.round(c * 0.72 + s.trim[i] * 0.28)),
+    PLASTER,
+  ];
+  const front = run.base === Base.shops ? frontOf(s, run, G, f.busy) : null;
+  // String course that closes the base, unless a canopy reaches up to it.
+  if (v.to > G + 1 && !run.profile && (front?.high ?? 0) < G - 0.3)
+    f.slab(
+      f.strip(run, 0, L, 0),
+      f.strip(run, 0, L, 0.14),
+      y - 0.24,
+      y,
+      stone,
+      true,
+    );
+  if (!f.clear(run, L / 2, 4.5)) return;
+  const count = Math.max(Math.floor(L / 5.6 + 0.5), 1);
+  const M = L / count;
+  if (run.base === Base.shops) {
+    const top = Math.min(G - 0.95, 3.05);
+    for (let i = 0; i <= count; i++) {
+      const u = Math.min(Math.max(i * M, 0.13), L - 0.13);
+      f.block(
+        run,
+        u,
+        low - 0.4,
+        i % count ? 0.2 : 0.12,
+        0.16,
+        top + 0.4,
+        stone,
+      );
+    }
+    if (front) {
+      parade(f, s, run, front, boards, ground);
+      return;
+    }
+    const way = hash(seed, 31);
+    if (way < 0.45 && f.clear(run, L / 2, 2.4, 2)) {
+      // A concrete canopy over the pavement.
+      f.slab(
+        f.strip(run, 0, L, 0),
+        // Further out than a first floor that hangs over the pavement.
+        f.strip(run, 0, L, Math.max(1.5, (s.block?.overhang ?? 0) + 0.3)),
+        y - 0.02,
+        y + 0.16,
+        stone,
+        true,
+      );
+    } else if (way < 0.7)
+      // Fabric awnings over some of the shops.
+      for (let i = 0; i < count; i++) {
+        if (hash(seed + i, 7) < 0.5) continue;
+        const tone = [
+          [142, 40, 34],
+          [36, 84, 60],
+          [38, 66, 104],
+          [196, 178, 140],
+          [120, 58, 34],
+        ][Math.floor(hash(seed, i + 3) * 5)];
+        const [a, b] = [i * M + 0.3, (i + 1) * M - 0.3];
+        const [p, q, m, n] = [
+          along(run, a, 0.1),
+          along(run, b, 0.1),
+          along(run, b, 1.3),
+          along(run, a, 1.3),
+        ];
+        const [h0, h1] = [low + top - 0.1, low + top - 0.62];
+        const color = [...tone, PLASTER];
+        const w = b - a;
+        f.face(
+          f.mesh,
+          [
+            [n[0], h1, n[1]],
+            [m[0], h1, m[1]],
+            [q[0], h0, q[1]],
+            [p[0], h0, p[1]],
+          ],
+          [0, 0, w, 1.3],
+          color,
+          true,
+        );
+        f.wall(f.mesh, [n[0], n[1]], [m[0], m[1]], h1 - 0.2, h1, color, true);
+      }
+  } else if (run.base === Base.lobby && L > 7) {
+    // Entrance canopy on two posts.
+    const u = (Math.floor(count / 2) + 0.5) * M;
+    const w = Math.min(M / 2 - 0.2, 2.6);
+    const d = f.clear(run, u, 3.4, 2) ? 2.8 : 1.4;
+    const tone = [...s.trim, METAL];
+    f.block(run, u, low + 3.05, w, d, 0.28, tone);
+    if (d > 2)
+      for (const side of [-1, 1]) {
+        const [x, z] = along(run, u + side * (w - 0.25), d - 0.3);
+        mast(
+          f.mesh,
+          x,
+          low - 0.3,
+          z,
+          0.11,
+          0.11,
+          3.4,
+          [150, 152, 154, METAL],
+          seed,
+          8,
+        );
+      }
+    f.block(run, u, low - 0.3, w, d + 0.2, 0.36, [190, 184, 172, PLASTER]);
+  } else if (
+    run.base === Base.plinth &&
+    L > 6 &&
+    hash(seed, run.length) < 0.4
+  ) {
+    // Meter cabinets and pipes on the quiet side.
+    f.block(run, L * 0.3, low, 0.6, 0.35, 1.5, [168, 170, 166, METAL]);
+    f.block(run, L * 0.72, low, 0.08, 0.16, v.to - 0.5, [172, 168, 160, METAL]);
+  }
+}
+
+/** Sills, air conditioners and other small things window by window. */
+function windows(f: Fitter, s: Solid, v: Volume, run: Run) {
+  const { look } = v;
+  const { low, seed, style } = s;
+  if (!run.n || !f.clear(run, run.length / 2, 4.5)) return;
+  const B = run.bay;
+  const punched = look === Look.punched || look === Look.brick;
+  const cooling = s.block?.cooling ?? "none";
+  const cooled = s.block
+    ? (cooling === "split on walls" || cooling === "window units") && !run.end
+    : style === 1 &&
+      s.kind === 0 &&
+      v.to < 27 &&
+      rand(seed, 1) < 0.5 &&
+      look !== Look.curtain &&
+      look !== Look.arabic &&
+      s.glass === 1;
+  if (!punched && !cooled && look !== Look.corners) return;
+  const w = Math.min(B * 0.58, 1.5 + rand(seed, 0) * 0.6);
+  const stone = [
+    ...(light(s.trim)
+      ? s.trim
+      : s.wall.slice(0, 3).map((c) => Math.min(c + 14, 250))),
+    PLASTER,
+  ];
+  const first = v.from < 0.5 ? v.lift : v.from;
+  const cap = Math.min(v.to - 1.5, 24);
+  let k = 0;
+  for (let y = first; y < cap; y += v.storey, k++)
+    for (let c = 0; c < run.n; c++) {
+      if (look === Look.corners && s.volumes.length && zonesOf(v)(c, run))
+        continue;
+      const he = hash12(c + run.odd * 5, seed);
+      if (punched && he < 0.1) continue;
+      const cx = c + run.odd * 37 + Math.floor(run.length * 3);
+      if (style === 0 && hash12(cx + 7.7, k + 7.7) < 0.22) continue;
+      const u = run.pier + (c + 0.5) * B;
+      const d = stepAt(run, u);
+      if (punched)
+        f.block(run, u, low + y + 0.86, w / 2 + 0.12, 0.13, 0.09, stone, d);
+      if (
+        cooled &&
+        zoneAt(look, c, run) === 0 &&
+        y > 2 &&
+        hash(seed + c, k * 7 + run.length) < (s.block?.units ?? 0.4)
+      )
+        if (cooling === "window units")
+          // A box in the lower part of the window.
+          f.block(
+            run,
+            u,
+            low + y + 1,
+            0.36,
+            0.42,
+            0.46,
+            [196, 190, 176, PLANT],
+            d - 0.08,
+          );
+        else
+          f.block(
+            run,
+            u + (he - 0.5) * 0.6,
+            low + y + 0.22,
+            0.42,
+            0.36,
+            0.58,
+            [214, 212, 204, PLANT],
+            d + 0.05,
+          );
+    }
+}
+
+const zonesOf = (v: Volume) => {
+  const { look } = v;
+  return (c: number, run: Run) => zoneAt(look, c, run) === 1;
+};
+const zoneAt = (look: number, c: number, run: Run) =>
+  zoneOf(look, c, run.n, run.odd);
+
+function extras(f: Fitter, s: Solid, v: Volume, run: Run) {
+  const { low, seed, hall } = s;
+  if (hall) {
+    hoods(f, s, hall, v, run);
+    return;
+  }
+  if (v.look === Look.warehouse && run.n && f.clear(run, run.length / 2, 4.5)) {
+    // Rain hoods over the roller doors, and wall lights.
+    const h = Math.min(4.6, v.to * 0.7);
+    for (let c = 0; c < run.n; c++) {
+      if (hash12(c + run.odd * 5, seed) < 0.52) continue;
+      const u = run.pier + (c + 0.5) * run.bay;
+      f.block(run, u, low + h + 0.25, 2.5, 1.1, 0.12, [...s.trim, METAL]);
+    }
+  }
+  if (v.look === Look.arabic && v.to < 30 && run.length > 3) {
+    // Rows of pole ends under the parapet, as in the old mud-brick houses.
+    for (let u = 0.6; u < run.length - 0.3; u += 0.85)
+      f.block(run, u, low + v.to - 0.75, 0.06, 0.42, 0.12, [
+        96,
+        66,
+        42,
+        TIMBER,
+      ]);
+  }
+}
+
+/** Rain hoods over the doors of a hall, and the way into its offices. */
+function hoods(f: Fitter, s: Solid, hall: Hall, v: Volume, run: Run) {
+  if (!f.clear(run, run.length / 2, 4.5)) return;
+  const office = officeOf(s);
+  const front = office?.run === run ? office : null;
+  if (hall.canopy) {
+    const half = Math.min(hall.door.width / 2 + 0.4, run.bay / 2 - 0.1);
+    const y = s.low + Math.min(hall.door.height, v.to - 0.4) + 0.2;
+    const tone = [...hall.door.color, METAL];
+    // Loading bays side by side share one roof.
+    const joined = hall.canopy > 2;
+    let from = -1;
+    for (let c = 0; c <= run.n; c++) {
+      const u = (c + 0.5) * run.bay;
+      const door =
+        doorAt(hall, s, run, c, hash12(c, s.seed)) &&
+        !(front && u + half > front.from && u - half < front.to);
+      if (door && from < 0) from = u - half;
+      if (from < 0 || (door && joined)) continue;
+      const to = (joined ? u - run.bay : u) + half;
+      f.block(run, (from + to) / 2, y, (to - from) / 2, hall.canopy, 0.1, tone);
+      from = -1;
+    }
+  }
+  if (!front) return;
+  // A glazed door under a small roof takes the place of a window in the middle.
+  const n = Math.floor((front.to - front.from) / OFFICE_BAY + 0.01);
+  const middle = (front.from + front.to) / 2;
+  const u = middle + (Math.floor(n / 2) + 0.5 - n / 2) * OFFICE_BAY;
+  const steel = [150, 152, 154, METAL];
+  f.block(run, u, s.low - 0.2, 1.25, 0.05, 2.85, steel, OFFICE);
+  for (const k of [-0.6, 0.6])
+    f.block(run, u + k, s.low, 0.56, 0.08, 2.5, [30, 36, 42, METAL], OFFICE);
+  f.block(run, u, s.low + 2.8, 1.7, 1.3, 0.18, steel, OFFICE);
+}
+
+/** Satellite dishes and aerials on the edges of older blocks. */
+function dishes(f: Fitter, s: Solid) {
+  if (s.style !== 1 || s.height > 32 || s.glass !== 1) return;
+  const v = s.volumes[s.volumes.length - 1];
+  const p = v.loops[0];
+  const n = p.length / 2;
+  const y = s.low + v.to;
+  for (let i = 0; i < Math.min(n, 9); i++) {
+    if (hash(s.seed + i, 51) > 0.4) continue;
+    const j = (i + 1) % n;
+    const t = 0.2 + 0.6 * hash(s.seed + i, 52);
+    const l = Math.hypot(p[j * 2] - p[i * 2], p[j * 2 + 1] - p[i * 2 + 1]);
+    if (l < 3) continue;
+    const [nx, nz] = [
+      -(p[j * 2 + 1] - p[i * 2 + 1]) / l,
+      (p[j * 2] - p[i * 2]) / l,
+    ];
+    const x = p[i * 2] + (p[j * 2] - p[i * 2]) * t - nx * 1.4;
+    const z = p[i * 2 + 1] + (p[j * 2 + 1] - p[i * 2 + 1]) * t - nz * 1.4;
+    mast(f.mesh, x, y, z, 0.04, 0.04, 1.9, [150, 152, 152, METAL], s.seed, 4);
+    // Dubai's dishes look south and up.
+    const sides = 10;
+    const [cy, r] = [y + 1.95, 0.55];
+    const tone = [226, 226, 222, METAL];
+    for (const turn of [1, -1]) {
+      const m = f.mesh.vertex(x, cy - 0.06, z + 0.02, [0, 0, 1, 0], tone);
+      for (let k = 0; k <= sides; k++) {
+        const a = (turn * k * Math.PI * 2) / sides;
+        f.mesh.vertex(
+          x + Math.cos(a) * r,
+          cy + Math.sin(a) * r * 0.8 + 0.1,
+          z + 0.2 - Math.sin(a) * r * 0.6,
+          [0, 1, 1, 0],
+          tone,
+        );
+        if (k) f.mesh.index.push(m, m + k, m + k + 1);
+      }
+    }
+  }
+}
+
+/** Build one square whose lower corner is at x0, z0 of the tile. */
+export function fitout(
+  data: Packed,
+  ground: Ground,
+  busy: Busy,
+  x0: number,
+  z0: number,
+): Fitout {
+  const f = new Fitter(busy);
+  const wanted = (x: number, z: number) =>
+    x >= x0 && x < x0 + PLOT && z >= z0 && z < z0 + PLOT;
+  const boards = new Boards(data, null, busy);
+  const sold = (run: Run) => boards.on(run).length > 0;
+  const near = {
+    around: (s: Solid) => aroundOf(data, s, (x, z) => (busy(x, z) & 2) > 0),
+    solid: f.mesh,
+    glass: f.glass,
+    busy,
+    ground,
+  };
+  for (const s of solids(data, ground, wanted, sold)) {
+    const house = houseOf(data, s);
+    if (house) {
+      closeUp(near, s, house);
+      continue;
+    }
+    if (s.style > 3 && s.style !== 5 && s.style !== 10) continue;
+    if (s.height - s.base < 2.6 || s.area < 45) continue;
+    for (const v of s.volumes) {
+      const zones = zonesOf(v);
+      if (v.look >= Look.bands && v.look <= Look.corners && v.to - v.from > 6)
+        balconies(f, s, v, v.runs[0], zones);
+      for (const run of v.runs[0]) {
+        pavement(f, s, v, run, boards, ground);
+        windows(f, s, v, run);
+        extras(f, s, v, run);
+      }
+    }
+    dishes(f, s);
+  }
+  return {
+    solid: f.mesh.build("aWall", 4, "aColor"),
+    glass: f.glass.build("aWall", 4, "aColor"),
+    spill: f.spill.build("color", 3),
+  };
+}

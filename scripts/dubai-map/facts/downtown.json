@@ -1,0 +1,2178 @@
+{
+  "area": "Downtown Dubai, Old Town, City Walk, Al Wasl and Satwa",
+  "buildings": [
+    {
+      "id": "455718ff",
+      "name": "Il Primo",
+      "floors": 79,
+      "height": 356,
+      "style": "glass",
+      "look": "curtain",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "98362669",
+      "name": "Grande Signature Residences",
+      "style": "glass",
+      "look": "fins",
+      "glass": "silver",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "wall": "#c4c8c6",
+      "height": 270,
+      "floors": 72,
+      "remove": true
+    },
+    {
+      "id": "1aaf7908",
+      "name": "St. Regis Residences Tower 1",
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#a5a39c",
+      "glass": "blue",
+      "source": "bare concrete frame of about 18 storeys in pictures of 2026, due 2027 with 247 m",
+      "height": 66,
+      "floors": 18
+    },
+    {
+      "id": "06e10998",
+      "name": "St. Regis Residences Tower 2",
+      "style": "commercial",
+      "look": "parking",
+      "wall": "#a5a39c",
+      "glass": "blue",
+      "source": "under construction, due 2027; height of the frame guessed from its twin",
+      "height": 44,
+      "floors": 12
+    },
+    {
+      "id": "67d66fd6",
+      "name": "Opera Grand",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e2d8c6",
+      "glass": "blue",
+      "source": "height as mapped; pale stone and blue glass from general knowledge",
+      "height": 245,
+      "floors": 65
+    },
+    {
+      "id": "e062549a",
+      "name": "Address Residences Dubai Opera Tower 1",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#eeece6",
+      "glass": "blue",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "60a81329",
+      "name": "Address Residences Dubai Opera Tower 2",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#eeece6",
+      "glass": "blue",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "b7505940",
+      "name": "Address Residences Dubai Opera (podium)",
+      "height": 22,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#eeece6",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "297edc97",
+      "name": "Forte",
+      "style": "glass",
+      "look": "balcony_bands",
+      "glass": "blue",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "4ce34fc3",
+      "name": "Burj Crown",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6e0d4",
+      "glass": "blue",
+      "source": "name from the businesses inside; Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "115389f9",
+      "name": "Burj Vista Tower 1",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "3f68a62e",
+      "name": "Burj Vista Tower 2",
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "3be9bbdd",
+      "name": "The Lofts East Tower",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dccdb2",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "580c1921",
+      "name": "The Lofts West Tower",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dccdb2",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "f25ebe1c",
+      "name": "The Lofts Central Tower",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dccdb2",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "8d478a77",
+      "name": "The Lofts (podium)",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dccdb2",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "e690fe79",
+      "name": "Standpoint Tower A",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfd2ba",
+      "glass": "blue",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "a6be9d89",
+      "name": "Standpoint Tower B",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dfd2ba",
+      "glass": "blue",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "752a4a70",
+      "name": "Standpoint (podium)",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dfd2ba",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "a3d12314",
+      "name": "BLVD Heights Tower 1",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6dfd1",
+      "glass": "blue",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "3c648d88",
+      "name": "BLVD Heights Tower 2",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6dfd1",
+      "glass": "blue",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "026cb9e5",
+      "name": "BLVD Heights (podium)",
+      "height": 20,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e6dfd1",
+      "source": "podium under both towers; height from the podiums of the neighbouring plots"
+    },
+    {
+      "id": "85d7c099",
+      "name": "BLVD Crescent Tower 1",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6dfd1",
+      "glass": "blue",
+      "source": "skyscrapercenter.com name; stands on the BLVD Crescent podium; Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "26000edb",
+      "name": "BLVD Crescent Tower 2",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6dfd1",
+      "glass": "blue",
+      "source": "stands on the BLVD Crescent podium; Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "c32f6744",
+      "name": "BLVD Crescent (podium)",
+      "height": 20,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e6dfd1",
+      "source": "podium under both towers; height from the podiums of the neighbouring plots"
+    },
+    {
+      "id": "287463e5",
+      "name": "29 Boulevard Tower 1",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dccfb8",
+      "glass": "blue",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "1e1d5e1c",
+      "name": "29 Boulevard Tower 2",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#dccfb8",
+      "glass": "blue",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "cc838519",
+      "name": "29 Boulevard (podium)",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dccfb8",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "365a793e",
+      "name": "Boulevard Central Tower 2",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c8a9",
+      "glass": "blue",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "ca9f6ca8",
+      "name": "Boulevard Central Tower 1",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c8a9",
+      "glass": "blue",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "b8b9471b",
+      "name": "Boulevard Central (podium)",
+      "style": "apartment",
+      "look": "arcade",
+      "wall": "#d9c8a9",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "28186b91",
+      "name": "Claren Tower 1",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e2d9c6",
+      "glass": "blue",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "8d9fb5da",
+      "name": "Claren Tower 2",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e2d9c6",
+      "glass": "blue",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "60b7eb33",
+      "name": "Claren (podium)",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e2d9c6",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "e6c495a7",
+      "name": "8 Boulevard Walk",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd0b8",
+      "glass": "blue",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "359c24f0",
+      "name": "8 Boulevard Walk (podium)",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#ddd0b8",
+      "source": "businesses inside; Emaar tower; pale stone and blue glass from general knowledge"
+    },
+    {
+      "id": "bdfcb508",
+      "name": "Vida Residence Downtown",
+      "floors": 61,
+      "height": 238,
+      "style": "glass",
+      "source": "skyscrapercenter.com (238.3 m, 61 floors)"
+    },
+    {
+      "id": "7d36bd45",
+      "name": "Ramada Downtown Dubai",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#cdb28d",
+      "glass": "teal",
+      "sign": "RAMADA",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "floors": 38
+    },
+    {
+      "id": "c2739353",
+      "name": "The Residences Tower 1",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#cdb28d",
+      "trim": "#dcd0b4",
+      "glass": "teal",
+      "crown": "stepped",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "38ebe0e8",
+      "name": "The Residences Tower 3",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#cdb28d",
+      "trim": "#dcd0b4",
+      "glass": "teal",
+      "crown": "stepped",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "612cbc5c",
+      "name": "The Residences Tower 4",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#cdb28d",
+      "trim": "#dcd0b4",
+      "glass": "teal",
+      "crown": "stepped",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "height": 85,
+      "floors": 29,
+      "remove": true
+    },
+    {
+      "id": "63140bca",
+      "name": "The Residences Tower 5",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#cdb28d",
+      "trim": "#dcd0b4",
+      "glass": "teal",
+      "crown": "stepped",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "cb83d3a9",
+      "name": "The Residences Tower 6",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#cdb28d",
+      "trim": "#dcd0b4",
+      "glass": "teal",
+      "crown": "stepped",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "height": 76,
+      "floors": 26,
+      "remove": true
+    },
+    {
+      "id": "6c0ef2fa",
+      "name": "The Residences Tower 7",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#cdb28d",
+      "trim": "#dcd0b4",
+      "glass": "teal",
+      "crown": "stepped",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "818e97ee",
+      "name": "The Residences Tower 8",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#cdb28d",
+      "trim": "#dcd0b4",
+      "glass": "teal",
+      "crown": "stepped",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "b5b7c6ae",
+      "name": "The Residences Tower 9",
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#cdb28d",
+      "trim": "#dcd0b4",
+      "glass": "teal",
+      "crown": "stepped",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "250d4833",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "height": 20,
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "d6ae619e",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "height": 20,
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "465b72ff",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "height": 20,
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "95ecc3c5",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "height": 20,
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "89cbdca4",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "c5411441",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "51a15ba0",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "9a4a78a4",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "height": 20,
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "13b1bab6",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "height": 20,
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "d29a253f",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "a57e82c9",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "714514d5",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "1daba716",
+      "name": "The Residences (low block between the towers)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8dbc2",
+      "trim": "#dcd0b4",
+      "source": "low sand coloured blocks at the foot of The Residences, appearance from general knowledge of the building; sand stone beside sea-green glass in the owner's pictures of 2026",
+      "glass": "teal"
+    },
+    {
+      "id": "ff4ef9ae",
+      "name": "Address Dubai Mall",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#bf9468",
+      "glass": "bronze",
+      "source": "bronze bands round a rounded tower, owner packs 034, 035 (S05) and 017 (S04)"
+    },
+    {
+      "id": "f2dd9887",
+      "name": "Address Fountain Views",
+      "style": "glass",
+      "look": "balcony_stacks",
+      "glass": "teal",
+      "source": "three towers on one podium; pale sea-green glass between white rounded balconies, name EMAAR at the top (owner packs 033, 035, S05)",
+      "wall": "#e3e9ea",
+      "trim": "#f2f0ea"
+    },
+    {
+      "id": "cfc33b0b",
+      "name": "Vida Dubai Mall",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "source": "skyscrapercenter.com (two towers)"
+    },
+    {
+      "id": "c5eb6255",
+      "name": "Burj Royale",
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#b9ac90",
+      "glass": "black",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge; seen in DubaiStreetsWalker uzz_3n9UxTQ-1, eswa96zDfTk-2 (by its place right of the EDITION; beige frame in blocks of about 5 storeys, dark glazing, dark crown with white EMAAR letters at the roof edge, not over the door)",
+      "trim": "#4b4e52",
+      "crown": "flat",
+      "height": 199.5,
+      "floors": 57
+    },
+    {
+      "id": "6d37ebec",
+      "name": "Boulevard Point",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#8f989d",
+      "glass": "black",
+      "source": "Emaar tower; pale stone and blue glass from general knowledge; seen in DubaiStreetsWalker uzz_3n9UxTQ-1, eswa96zDfTk-2, KtxvVOOLA3E-2, Wwm6tVwckHs-1 (known by the round screen podium with the CZN Burak sign at its foot; full-height pale piers between dark balcony stacks; piers and a few steps drawn in warm LED lines at night)",
+      "trim": "#c9c4b8",
+      "crown": "flat"
+    },
+    {
+      "id": "9723bbbe",
+      "name": "Downtown Views II",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6e2d9",
+      "glass": "blue",
+      "source": "skyscrapercenter.com (258 m); three towers on one podium"
+    },
+    {
+      "id": "41a74ee7",
+      "name": "Downtown Views I",
+      "floors": 4,
+      "height": 14,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e6e2d9",
+      "glass": "blue",
+      "podium": 4,
+      "source": "the outline is the podium; the tower of 248 m is a part of another outline (ad6956e1): skyscrapercenter.com"
+    },
+    {
+      "id": "6e6e8167",
+      "name": "Kempinski The Boulevard Dubai",
+      "floors": 73,
+      "height": 370,
+      "style": "glass",
+      "look": "balcony_bands",
+      "wall": "#d9d0c0",
+      "glass": "blue",
+      "crown": "spire",
+      "sign": "KEMPINSKI",
+      "source": "formerly Address Boulevard; appearance from general knowledge of the building"
+    },
+    {
+      "id": "00031488",
+      "name": "The 118",
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#cdb48c",
+      "source": "appearance from general knowledge of the building; seen in DubaiStreetsWalker uzz_3n9UxTQ-1, eswa96zDfTk-2, KtxvVOOLA3E-2 (by its place between Boulevard Point and the EDITION; plain ochre stone base about 6 storeys high)",
+      "trim": "#dcd0b4",
+      "glass": "blue",
+      "crown": "stepped",
+      "height": 208,
+      "floors": 46
+    },
+    {
+      "id": "3cf1790f",
+      "name": "Burj Views",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9c9ad",
+      "glass": "blue",
+      "trim": "#dcd0b4",
+      "crown": "stepped",
+      "source": "bayut.com (three towers on a shared podium); Emaar tower; photographs on bayut.com/buildings/burj-views, famproperties.com/downtown-dubai/burj-views"
+    },
+    {
+      "id": "1beb9c85",
+      "name": "HSBC Tower",
+      "floors": 20,
+      "height": 88,
+      "style": "glass",
+      "look": "curtain",
+      "podium": 4,
+      "sign": "HSBC",
+      "source": "skyscrapercenter.com (about 88 m); bayut.com (four podium levels and 16 office floors)"
+    },
+    {
+      "id": "2784cc30",
+      "name": "Boulevard Plaza (podium)",
+      "height": 14,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#5b6a75",
+      "glass": "blue",
+      "source": "low shared podium of the two towers, bayut.com"
+    },
+    {
+      "id": "95b5bea7",
+      "name": "Boulevard Plaza Tower 1",
+      "floors": 37,
+      "height": 168,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#5b6a75",
+      "glass": "blue",
+      "crown": "slope",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "150bebc9",
+      "name": "Boulevard Plaza Tower 2",
+      "floors": 30,
+      "height": 141,
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#5b6a75",
+      "glass": "blue",
+      "crown": "slope",
+      "source": "modelled in landmarks/downtown-towers.ts after the owner's pictures of 2026",
+      "remove": true
+    },
+    {
+      "id": "2d7cbc9b",
+      "name": "Standard Chartered Building",
+      "style": "glass",
+      "look": "curtain",
+      "source": "office building beside Emaar Square, osborneandcompany.com"
+    },
+    {
+      "id": "0976042b",
+      "name": "Emaar Square Building 1",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d3c5ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "pale stone office blocks, appearance from general knowledge of the building"
+    },
+    {
+      "id": "9dcbfc19",
+      "name": "Emaar Square Building 2",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d3c5ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "pale stone office blocks, appearance from general knowledge of the building"
+    },
+    {
+      "id": "8b46daa4",
+      "name": "Emaar Square Building 3",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d3c5ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "pale stone office blocks, appearance from general knowledge of the building"
+    },
+    {
+      "id": "d4012c67",
+      "name": "Emaar Square Building 4",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d3c5ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "pale stone office blocks, appearance from general knowledge of the building"
+    },
+    {
+      "id": "057dc3a0",
+      "name": "Emaar Square Building 5",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d3c5ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "pale stone office blocks, appearance from general knowledge of the building"
+    },
+    {
+      "id": "520e6ddd",
+      "name": "Emaar Square Building 6",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#d3c5ab",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "pale stone office blocks, appearance from general knowledge of the building"
+    },
+    {
+      "id": "cb581c8a",
+      "name": "Address Sky View",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#a9b7c0",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "two oval glass towers joined by a sky bridge, appearance from general knowledge of the building"
+    },
+    {
+      "id": "cf7270cf",
+      "name": "Address Sky View Tower 1",
+      "style": "glass",
+      "look": "curtain",
+      "wall": "#a9b7c0",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "caa02536",
+      "name": "Address Sky View Tower 2 (tower drawn by cb581c8a)",
+      "remove": true,
+      "source": "second outline of the same tower, which another outline already draws at the same height; two equal walls would flicker"
+    },
+    {
+      "id": "3e49023b",
+      "name": "Rove Downtown",
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#e2dfd8",
+      "sign": "ROVE",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "ddb58453",
+      "name": "Swissotel Al Murooj",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a2",
+      "source": "low sand coloured hotel, appearance from general knowledge of the building; seen in DubaiStreetsWalker lDUympL8S74-1 (sign readable on the roof line; small green-tinted windows, round corner turrets with little domes)",
+      "glass": "green"
+    },
+    {
+      "id": "b392a48e",
+      "name": "Al Murooj complex",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a2",
+      "source": "sand coloured blocks around the Al Murooj hotel, appearance from general knowledge of the building"
+    },
+    {
+      "id": "5b629a71",
+      "name": "Al Murooj complex",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a2",
+      "source": "sand coloured blocks around the Al Murooj hotel, appearance from general knowledge of the building"
+    },
+    {
+      "id": "80d17564",
+      "name": "Al Murooj complex",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a2",
+      "source": "sand coloured blocks around the Al Murooj hotel, appearance from general knowledge of the building"
+    },
+    {
+      "id": "b2ff44b6",
+      "name": "Al Murooj complex",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#dcc7a2",
+      "source": "sand coloured blocks around the Al Murooj hotel, appearance from general knowledge of the building"
+    },
+    {
+      "id": "6c0c764c",
+      "name": "Souk Al Bahar",
+      "style": "commercial",
+      "look": "arabic",
+      "wall": "#d9bf92",
+      "trim": "#6d5a48",
+      "source": "sandstone Arabian market building, appearance from general knowledge of the building; seen in DubaiStreetsWalker EODNmk62Nbg-3, YpuoJ4oYa0M-2 (sign readable, white lit letters 'Dubai Mall Souk Al Bahar'; large white EMAAR on the roof; every edge and arch strung with warm bulbs at night)",
+      "remove": true
+    },
+    {
+      "id": "f51e33d0",
+      "name": "Palace Downtown",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d2b185",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "source": "sandstone Arabian hotel, appearance from general knowledge of the building",
+      "remove": true
+    },
+    {
+      "id": "6d9cb054",
+      "name": "Yansoon 1",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "947798b5",
+      "name": "Yansoon 2",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "9347c789",
+      "name": "Yansoon 3",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "4d0788d1",
+      "name": "Yansoon 4",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "18b64e61",
+      "name": "Yansoon 5",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "2612d966",
+      "name": "Yansoon 6",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "532503d6",
+      "name": "Yansoon 7",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "4e2d987e",
+      "name": "Yansoon 8",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "f312f246",
+      "name": "Yansoon 9",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "6b79d263",
+      "name": "Miska 1",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "5a113f74",
+      "name": "Miska 2",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "172dbe78",
+      "name": "Miska 3",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "ff9dfc5f",
+      "name": "Miska 4",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "af195cf3",
+      "name": "Miska 5",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "3439c6ff",
+      "name": "Reehan 1",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "fd075670",
+      "name": "Reehan 6",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "2f8d5b92",
+      "name": "Reehan 7",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "02696887",
+      "name": "Zanzebeel 2",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "f2e3a62f",
+      "name": "Zanzebeel 3",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "height": 31,
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "8694bbf3",
+      "name": "Zanzebeel 4",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "a7a4d1e4",
+      "name": "Kamoon 1",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "078838b9",
+      "name": "Kamoon 4",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "0f788844",
+      "name": "Kamoon 2 and 3",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "e4f8e2c2",
+      "name": "Zaafaran 1",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "5e207a47",
+      "name": "Zaafaran 2",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "5baa0603",
+      "name": "Zaafaran 4",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "f3eae0f4",
+      "name": "The Heritage Hotel (Manzil Downtown)",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#cbb597",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides); seen in DubaiStreetsWalker VY6S3lsZ4lQ-2 (Manzil lettering on the wall; small domes on two corners, one stack of wooden balconies on the corner, two-storey black glass box with lattice screens at the street)",
+      "floors": 10,
+      "podium": 2
+    },
+    {
+      "id": "dd3af78b",
+      "name": "Qamardeen area",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "b9f0f07c",
+      "name": "Attareen Residences",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "0b1c2762",
+      "name": "Attareen Residences",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "6ea14b62",
+      "name": "Vida Downtown",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "4fdfdf55",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "f6b3fabe",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "bb929045",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "ccc807a2",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "7c9cf425",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "676313c4",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "7c294a89",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "c8f5f29e",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "ed913962",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "7d864fde",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "bce90afd",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "1dcf0449",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "2b9fdc64",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "b8fb8dad",
+      "remove": true,
+      "source": "building site of Baccarat Hotel and Residences (propsearch.ae, picture of October 2026); living/plots.ts stands there"
+    },
+    {
+      "id": "29dc994c",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "9274863b",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "5610c522",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "d8e03b14",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "6de66227",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "42935f0c",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "b7150f9c",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "a658441f",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "d0d37954",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "d4a1494f",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "35d5e334",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "4f55d3f4",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "f1ba8f52",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "9f73ed22",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "3bf6fe5b",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "da5cba67",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)",
+      "remove": true
+    },
+    {
+      "id": "155109f6",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+    },
+    {
+      "id": "e7a05797",
+      "name": "Old Town block",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6b98f",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)",
+      "remove": true
+    },
+    {
+      "id": "3c413de1",
+      "name": "South Ridge Tower 1",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd2bd",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "bayut.com and propertyfinder.ae (sculpted Islamic tops, blue tinted glass)"
+    },
+    {
+      "id": "b34dbcc5",
+      "name": "South Ridge Tower 2",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd2bd",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "bayut.com and propertyfinder.ae (sculpted Islamic tops, blue tinted glass)"
+    },
+    {
+      "id": "0e40067d",
+      "name": "South Ridge Tower 3",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd2bd",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "bayut.com and propertyfinder.ae (sculpted Islamic tops, blue tinted glass)"
+    },
+    {
+      "id": "f5322520",
+      "name": "South Ridge Tower 4",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd2bd",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "bayut.com and propertyfinder.ae (sculpted Islamic tops, blue tinted glass)"
+    },
+    {
+      "id": "994e22dd",
+      "name": "South Ridge Tower 5",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd2bd",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "bayut.com and propertyfinder.ae (sculpted Islamic tops, blue tinted glass)"
+    },
+    {
+      "id": "ba3282ff",
+      "name": "South Ridge Tower 6",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#ddd2bd",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "bayut.com and propertyfinder.ae (sculpted Islamic tops, blue tinted glass)"
+    },
+    {
+      "id": "1dbed065",
+      "name": "South Ridge (podium)",
+      "floors": 4,
+      "height": 16,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#ddd2bd",
+      "source": "four storey podium under the towers, propertyfinder.ae"
+    },
+    {
+      "id": "c78de70f",
+      "name": "South Ridge (podium)",
+      "floors": 4,
+      "height": 16,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#ddd2bd",
+      "source": "four storey podium under the towers, propertyfinder.ae"
+    },
+    {
+      "id": "43b252e2",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "631c6833",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "1b9c0dc3",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "d9040063",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "ae4aec5d",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "03d6301e",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "1c7b2c1c",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "2a76362d",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "11afdd3d",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "7a7ed4d2",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "1a8e80cd",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "fins",
+      "wall": "#dcd6c8",
+      "trim": "#1f2224",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae); seen in DubaiStreetsWalker rhK5QTM5PWE-1, rhK5QTM5PWE-3 (Five Guys sign readable, place f63a0b36 13 m away; two storeys of black glass, above it pale stone bands with thin upright fins; no terracotta seen)",
+      "glass": "clear",
+      "podium": 2
+    },
+    {
+      "id": "31f3c031",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "90ce994e",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "2c2f1bc3",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "6deca0cd",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "db45c73e",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "a32a12bb",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "d648d9d6",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "9f03d16c",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "c051577c",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "d5988787",
+      "name": "City Walk block",
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d2cabd",
+      "trim": "#8a4b32",
+      "crown": "flat",
+      "source": "five and six storey blocks with glass, terracotta, metal and concrete fins (alabbargroup.com, luxhabitat.ae)"
+    },
+    {
+      "id": "21bf12b4",
+      "name": "Coca-Cola Arena",
+      "style": "metal",
+      "look": "panels",
+      "wall": "#b89a72",
+      "crown": "flat",
+      "source": "rounded metal and glass arena, appearance from general knowledge of the building; seen in DubaiStreetsWalker 4P7lBKHAO3c-3, rhK5QTM5PWE-1, rhK5QTM5PWE-3 (slanted diamond panels: sand, ochre, brown and grey-green over black glass, thin steel diagonals; height 40-50 m estimated from the picture and the 150 m footprint)",
+      "height": 45,
+      "trim": "#6d5a48",
+      "glass": "black"
+    },
+    {
+      "id": "f7bd799c",
+      "name": "The Green Planet",
+      "style": "civic",
+      "look": "panels",
+      "wall": "#e9e8e3",
+      "source": "appearance from general knowledge of the building"
+    },
+    {
+      "id": "94d79473",
+      "name": "Mazaya Centre",
+      "height": 20,
+      "style": "commercial",
+      "look": "grid",
+      "source": "low shopping and hotel building, the hotel fills 3 floors (booking.com)"
+    },
+    {
+      "id": "7305c27e",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "c3051cd0",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "84de8b3c",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "4fbf1138",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "18ba405d",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "7a2e3e36",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "9524566a",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "4aa93e18",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "8510fe1d",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "801f4dc3",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#d2cabb",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district; seen in DubaiStreetsWalker CqEwqojkAGQ-2 (sign read, map place 5 m away; ground plus 3; pointed-arch window hoods, AC units below the windows)",
+      "floors": 4
+    },
+    {
+      "id": "801898fd",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "33e535fc",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "ed4d558e",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "3c151ea0",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "8edd1e25",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "5498fc02",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "0c6c7aec",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "b719c87c",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "c14a4889",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "30f90394",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "74b46de2",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "7ab55e27",
+      "name": "Satwa shop-house",
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#dccfb6",
+      "source": "Satwa: low cream plaster blocks with shops at street level, general knowledge of the district"
+    },
+    {
+      "id": "80107933",
+      "name": "Address Downtown",
+      "remove": true,
+      "source": "hand-made: landmarks/address-downtown.ts and lake-address.ts"
+    },
+    {
+      "id": "2ed1a2c0",
+      "name": "Public",
+      "remove": true,
+      "source": "hand-made: landmarks/lake-walk.ts"
+    },
+    {
+      "id": "f36a1bd4",
+      "name": "Burj Vista (podium)",
+      "floors": 5,
+      "height": 21,
+      "style": "glass",
+      "look": "grid",
+      "wall": "#a9a396",
+      "glass": "green",
+      "crown": "flat",
+      "source": "podium of both towers, pictures of December 2026"
+    },
+    {
+      "id": "2c8c9919",
+      "remove": true,
+      "source": "modelled in landmarks/downtown-mall.ts after pictures of 2026"
+    },
+    {
+      "id": "b6712afb",
+      "remove": true,
+      "source": "part of the same restaurant, landmarks/downtown-mall.ts"
+    },
+    {
+      "id": "63849c6b",
+      "remove": true,
+      "source": "modelled in landmarks/downtown-mall.ts after pictures of 2026"
+    },
+    {
+      "id": "1b84c705",
+      "name": "Lake Ride tickets",
+      "remove": true,
+      "source": "modelled in landmarks/lake-bank.ts after pictures of December 2026"
+    },
+    {
+      "id": "94a17fd8",
+      "name": "Boardwalk tickets",
+      "remove": true,
+      "source": "modelled in landmarks/lake-bank.ts after pictures of December 2026"
+    },
+    {
+      "id": "41f9e4a2",
+      "remove": true,
+      "source": "steel pavilion, modelled in landmarks/khalifa-side-pavilion.ts"
+    },
+    {
+      "id": "df711e1a",
+      "remove": true,
+      "source": "club house, modelled in landmarks/khalifa-side-house.ts"
+    },
+    {
+      "id": "84e29abe",
+      "remove": true,
+      "source": "offices beside the Burj Khalifa, modelled in landmarks/burj-offices.ts"
+    },
+    {
+      "id": "c2773c31",
+      "remove": true,
+      "source": "house with the folded roof at the tennis courts, modelled in landmarks/khalifa-side-courts.ts"
+    },
+    {
+      "id": "289645fe",
+      "name": "Burj Khalifa",
+      "remove": true,
+      "source": "modelled in landmarks/burj-khalifa.ts, khalifa-base.ts and khalifa-drum.ts after street views of 2013 and walks through Downtown"
+    }
+  ]
+}

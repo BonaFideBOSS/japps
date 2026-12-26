@@ -1,0 +1,291 @@
+{
+  "area": "Dubai Marina, northern basin and Dubai Harbour",
+  "buildings": [
+    {
+      "id": "3a897338",
+      "remove": true
+    },
+    {
+      "id": "43d3d786",
+      "remove": true
+    },
+    {
+      "id": "ea046e2c",
+      "remove": true
+    },
+    {
+      "id": "5174c286",
+      "remove": true
+    },
+    {
+      "id": "b7507569",
+      "remove": true
+    },
+    {
+      "id": "81f6eb01",
+      "remove": true
+    },
+    {
+      "id": "92aa1b7f",
+      "remove": true
+    },
+    {
+      "id": "fa065f2e",
+      "remove": true
+    },
+    {
+      "id": "a489fd8d",
+      "remove": true
+    },
+    {
+      "id": "6a94c0e5",
+      "remove": true
+    },
+    {
+      "id": "7459bf18",
+      "remove": true
+    },
+    {
+      "id": "897157c9",
+      "remove": true
+    },
+    {
+      "id": "6818d1f3",
+      "remove": true
+    },
+    {
+      "id": "00d08de3",
+      "remove": true
+    },
+    {
+      "id": "c125a262",
+      "remove": true
+    },
+    {
+      "id": "5a62c2a3",
+      "remove": true
+    },
+    {
+      "id": "3b5305ce",
+      "remove": true
+    },
+    {
+      "id": "d1501d36",
+      "remove": true
+    },
+    {
+      "id": "b55ab4ac",
+      "remove": true
+    },
+    {
+      "id": "bc9bbc7d",
+      "remove": true
+    },
+    {
+      "id": "069ba060",
+      "remove": true
+    },
+    {
+      "id": "0ab74cad",
+      "remove": true
+    },
+    {
+      "id": "0c9682b4",
+      "remove": true
+    },
+    {
+      "id": "1778502e",
+      "remove": true
+    },
+    {
+      "id": "17a35a2d",
+      "remove": true
+    },
+    {
+      "id": "1a407d50",
+      "remove": true
+    },
+    {
+      "id": "1d182fb7",
+      "remove": true
+    },
+    {
+      "id": "211eb539",
+      "remove": true
+    },
+    {
+      "id": "24d2e09f",
+      "remove": true
+    },
+    {
+      "id": "262649f3",
+      "remove": true
+    },
+    {
+      "id": "2ae30aba",
+      "remove": true
+    },
+    {
+      "id": "32653fb6",
+      "remove": true
+    },
+    {
+      "id": "37f65a79",
+      "remove": true
+    },
+    {
+      "id": "3847fd7f",
+      "remove": true
+    },
+    {
+      "id": "3dbeedac",
+      "remove": true
+    },
+    {
+      "id": "40248adc",
+      "remove": true
+    },
+    {
+      "id": "4680b568",
+      "remove": true
+    },
+    {
+      "id": "47bbd5c1",
+      "remove": true
+    },
+    {
+      "id": "5097ebd6",
+      "remove": true
+    },
+    {
+      "id": "765a4c16",
+      "remove": true
+    },
+    {
+      "id": "7f6555a2",
+      "remove": true
+    },
+    {
+      "id": "81b53d3b",
+      "remove": true
+    },
+    {
+      "id": "87080f89",
+      "remove": true
+    },
+    {
+      "id": "8e35cde6",
+      "remove": true
+    },
+    {
+      "id": "97e13778",
+      "remove": true
+    },
+    {
+      "id": "9bb58982",
+      "remove": true
+    },
+    {
+      "id": "a2752175",
+      "remove": true
+    },
+    {
+      "id": "a3170b76",
+      "remove": true
+    },
+    {
+      "id": "a517ad9d",
+      "remove": true
+    },
+    {
+      "id": "a520e7ea",
+      "remove": true
+    },
+    {
+      "id": "a5e1fd79",
+      "remove": true
+    },
+    {
+      "id": "a6ba2267",
+      "remove": true
+    },
+    {
+      "id": "aac618d2",
+      "remove": true
+    },
+    {
+      "id": "ad73160b",
+      "remove": true
+    },
+    {
+      "id": "bb115ec1",
+      "remove": true
+    },
+    {
+      "id": "bca57b7a",
+      "remove": true
+    },
+    {
+      "id": "c8d9bcf1",
+      "remove": true
+    },
+    {
+      "id": "ca85ce9a",
+      "remove": true
+    },
+    {
+      "id": "cda5b03f",
+      "remove": true
+    },
+    {
+      "id": "d106d33e",
+      "remove": true
+    },
+    {
+      "id": "d5401643",
+      "remove": true
+    },
+    {
+      "id": "e16ea39e",
+      "remove": true
+    },
+    {
+      "id": "e886d08a",
+      "remove": true
+    },
+    {
+      "id": "e9b40c53",
+      "remove": true
+    },
+    {
+      "id": "eab495a4",
+      "remove": true
+    },
+    {
+      "id": "f1b552ee",
+      "remove": true
+    },
+    {
+      "id": "f52315ee",
+      "remove": true
+    },
+    {
+      "id": "f861b017",
+      "remove": true
+    },
+    {
+      "id": "9d9251c8",
+      "name": "Low block beside Aeternitas",
+      "floors": 3,
+      "height": 12,
+      "source": "a street photograph of MAG 218 (propsearch.ae) shows only low buildings here; height estimated"
+    },
+    {
+      "id": "dcb2cdb2",
+      "name": "Low block beside Aeternitas",
+      "floors": 3,
+      "height": 12,
+      "source": "as its neighbour; height estimated"
+    }
+  ]
+}

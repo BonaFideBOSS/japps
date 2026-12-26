@@ -1,0 +1,1150 @@
+{
+  "area": "Bur Dubai, Mankhool, Oud Metha, Healthcare City",
+  "buildings": [
+    {
+      "id": "8f7f29a2",
+      "name": "Citymax Hotel Bur Dubai",
+      "floors": 8,
+      "height": 30,
+      "source": "HotelPlanner: 8 floors; Hotels.com says 7; height estimated from the storeys"
+    },
+    {
+      "id": "0e03b5b1",
+      "name": "Four Points by Sheraton Downtown Dubai",
+      "floors": 8,
+      "height": 31,
+      "source": "two listings: 8 floors; a travel guide says 7; height estimated from the storeys"
+    },
+    {
+      "id": "b2e7e0da",
+      "name": "Grand Excelsior Hotel Bur Dubai",
+      "floors": 8,
+      "height": 30,
+      "source": "Hotels.com: 8 floors; other listings say 6 or 11; height estimated from the storeys"
+    },
+    {
+      "id": "2174d7f3",
+      "name": "Arabian Courtyard Hotel & Spa",
+      "floors": 9,
+      "height": 34,
+      "source": "most listings: 9 floors; HRS and Hotels.com say 10; height estimated from the storeys"
+    },
+    {
+      "id": "90976cc7",
+      "name": "Canopy by Hilton Dubai Al Seef",
+      "floors": 8,
+      "height": 31,
+      "source": "hilton.com: 8 floors; height estimated from the storeys"
+    },
+    {
+      "id": "7f098732",
+      "name": "Al Seef Heritage Hotel",
+      "look": "arabic",
+      "wall": "#d8bf98",
+      "source": "traditional sand-coloured plaster houses; colours and facade from general knowledge"
+    },
+    {
+      "id": "c7631ca7",
+      "name": "Al Seef heritage quarter",
+      "look": "arabic",
+      "wall": "#d8bf98",
+      "source": "traditional sand-coloured plaster houses; colours and facade from general knowledge"
+    },
+    {
+      "id": "4e8809f8",
+      "name": "Sofitel Dubai The Obelisk",
+      "wall": "#d9c6a2",
+      "crown": "pyramid",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "d1d8462c",
+      "name": "Wafi Mall",
+      "wall": "#d8c3a0",
+      "source": "Egyptian-style sandstone; colours and facade from general knowledge"
+    },
+    {
+      "id": "f46abb7b",
+      "name": "Hyatt Regency Dubai Creek Heights",
+      "wall": "#d9cbb2",
+      "glass": "blue",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "0c0ac28b",
+      "name": "Grand Hyatt Dubai",
+      "wall": "#e3d3bc",
+      "source": "colours and facade from general knowledge"
+    },
+    {
+      "id": "a84523d8",
+      "name": "Mediclinic City Hospital",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "d7f561d4",
+      "name": "Dubai Healthcare City Building 25",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "c5db42a6",
+      "name": "Dubai Healthcare City Building 26",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "306245f3",
+      "name": "Dubai Healthcare City Building 27 (Ibn Sina)",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "479e56e2",
+      "name": "Dubai Healthcare City Building 34",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "5a9b391e",
+      "name": "Dubai Healthcare City Building 41",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "3f3ee8c3",
+      "name": "Dubai Healthcare City Building 42",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "b4fa5218",
+      "name": "Dubai Healthcare City Building 33",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "a495c5ef",
+      "name": "Dubai Healthcare City Building 39",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "a734ec32",
+      "name": "Dubai Healthcare City Building 40",
+      "wall": "#dcc9a8",
+      "glass": "blue",
+      "source": "Dubai Healthcare City phase 1: colours and facade from general knowledge"
+    },
+    {
+      "id": "94cf17c0",
+      "name": "Stargate, Zabeel Park",
+      "height": 9,
+      "style": "civic",
+      "source": "low children's centre; height estimated"
+    },
+    {
+      "id": "8bf480cd",
+      "name": "Dolphin Hotel Apartments",
+      "look": "balcony_stacks",
+      "wall": "#cf9b70",
+      "trim": "#b98a55",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker HXhjRc6NMuA-3, yKbZXQncPmU-3, txePp8X6mmM-1, CYLiauBwHlk-1"
+    },
+    {
+      "id": "39e2216c",
+      "name": "White block beside Dolphin Hotel (Bareeze on the ground floor)",
+      "floors": 5,
+      "look": "punched",
+      "wall": "#ece9e2",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker HXhjRc6NMuA-3, XgX4rSR_QNM-1, nMpVSkDfm_c-3"
+    },
+    {
+      "id": "cf7a242a",
+      "name": "York International Hotel",
+      "floors": 9,
+      "look": "strips",
+      "wall": "#d3c9b6",
+      "glass": "teal",
+      "source": "seen in DubaiStreetsWalker NBkCoZjLxl4-1, NFXOSMVIsmg-1, 6Vu9SxnfiMg-1, oOAGz6ZH9vU-1"
+    },
+    {
+      "id": "a4f54a80",
+      "name": "Al Sharafi Centre",
+      "floors": 5,
+      "look": "ribbon",
+      "wall": "#e0d4bd",
+      "trim": "#1f2224",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker NFXOSMVIsmg-1, 6Vu9SxnfiMg-1, oOAGz6ZH9vU-1, Flh2apFA4aI-3 (its west corner is a separate light grey block with a curved teal glass bay)"
+    },
+    {
+      "id": "3d8a5aa0",
+      "name": "Al Raffa Tower, podium with Day To Day",
+      "floors": 3,
+      "height": 13,
+      "look": "arabic",
+      "wall": "#cdbfa6",
+      "trim": "#8f9296",
+      "source": "seen in DubaiStreetsWalker NBkCoZjLxl4-1, iqlQyoihT7E-1, 6Vu9SxnfiMg-1, Flh2apFA4aI-3"
+    },
+    {
+      "add": true,
+      "name": "Al Raffa Tower, tower part",
+      "lat": 25.25815,
+      "lon": 55.2965,
+      "width": 28,
+      "depth": 26,
+      "angle": 60,
+      "base": 13,
+      "height": 88,
+      "wall": "#cfc4b2",
+      "look": "balcony_stacks",
+      "glass": "black",
+      "crown": "stepped",
+      "source": "seen in DubaiStreetsWalker 6xxZFIS8Oao-2, Flh2apFA4aI-2, Flh2apFA4aI-3 (about 22 balcony rows counted above the podium; position on the podium, size and angle unsure)"
+    },
+    {
+      "id": "683d4f59",
+      "name": "Musalla Towers with Al Madina Hypermarket",
+      "look": "balcony_stacks",
+      "wall": "#d6c3a5",
+      "glass": "blue",
+      "crown": "stepped",
+      "source": "seen in DubaiStreetsWalker 4zvVV1id0QE-1, NFXOSMVIsmg-1, oOAGz6ZH9vU-1, 0-poFGGHY5M-3 (north-east flank steps down floor by floor; hypermarket is a grey low block at its foot)"
+    },
+    {
+      "id": "de5c5244",
+      "name": "Giordano corner, Al Hisn Street and Al Fahidi Street",
+      "floors": 6,
+      "height": 23,
+      "look": "balcony_stacks",
+      "wall": "#c9c6c1",
+      "trim": "#4b4e52",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker PjegI81O3Xg-3, txePp8X6mmM-2, DXtCwXGyV1A-2"
+    },
+    {
+      "id": "9c0a80f3",
+      "name": "Mabrook / Fabric World block, Al Hisn Street",
+      "floors": 6,
+      "height": 22,
+      "look": "balcony_bands",
+      "wall": "#d8d0c4",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker NBkCoZjLxl4-2, RScLv4DuxmI-3"
+    },
+    {
+      "id": "7d6bfcc1",
+      "name": "Bab Al Bait curved corner, Al Hisn Street and 25c Street",
+      "floors": 3,
+      "height": 12,
+      "look": "fins",
+      "wall": "#d9cbb8",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker NBkCoZjLxl4-2, yBuqg1dHKmU-3, cs3GWDvcqe8-3, zBviOyZpals-2"
+    },
+    {
+      "id": "21face09",
+      "name": "Low building with a wind tower, north end of Al Hisn Street",
+      "floors": 3,
+      "height": 13,
+      "look": "arabic",
+      "wall": "#d2b78e",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker txePp8X6mmM-2, DXtCwXGyV1A-2, RScLv4DuxmI-3, NBkCoZjLxl4-2, XgX4rSR_QNM-2 (square wind tower about 4 m wide and 20 m high stands at its south-west corner; placed by sight line up Al Hisn Street)"
+    },
+    {
+      "id": "82e0930b",
+      "name": "Rivoli block (Rado) with Kalyan Jewellers on its corner",
+      "floors": 6,
+      "height": 23,
+      "look": "grid",
+      "wall": "#bdb5aa",
+      "trim": "#f2f0ea",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker DXtCwXGyV1A-3, 6Vu9SxnfiMg-3, qZckgTe0dr8-3, DXtCwXGyV1A-2 (upper floors behind tall white ovals; which part is Kalyan is unsure)"
+    },
+    {
+      "id": "d2c5df89",
+      "name": "Malabar Gold block",
+      "floors": 8,
+      "height": 29,
+      "look": "punched",
+      "wall": "#8f7a6b",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker qMcbxYufd5o-3, nqh_gEgwm-k-1, 6Vu9SxnfiMg-3, CYLiauBwHlk-3"
+    },
+    {
+      "id": "c14cdfd3",
+      "name": "Tanishq block",
+      "floors": 8,
+      "height": 29,
+      "look": "punched",
+      "wall": "#8f7a6b",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker nqh_gEgwm-k-1, 6Vu9SxnfiMg-3 (reads as one brown front with Malabar)"
+    },
+    {
+      "id": "f5b78d99",
+      "name": "Economic Exchange block, Al Fahidi Street",
+      "floors": 6,
+      "height": 22,
+      "look": "balcony_bands",
+      "wall": "#d3bd8e",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker XgX4rSR_QNM-3, WCKi84ps2Kg-2, qMcbxYufd5o-3 (blank white east end wall)"
+    },
+    {
+      "id": "cb3c8de2",
+      "name": "Concorde Inn Hotel",
+      "floors": 7,
+      "look": "punched",
+      "wall": "#8c8178",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker ZeLNWl0XMvM-2, gUEXwmzOoXs-2"
+    },
+    {
+      "id": "8b7a67b7",
+      "name": "Long sand-coloured arcade block with car park, opposite RALS Clinic",
+      "floors": 5,
+      "look": "arabic",
+      "wall": "#d6a66a",
+      "trim": "#f2f0ea",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker qMcbxYufd5o-1, 1SXgRyqxfQ4-1, PjegI81O3Xg-1, 5zV69Js1UTM-1"
+    },
+    {
+      "id": "17416e55",
+      "name": "Golden Stone Electronics corner, Al Raffa Street and 21a Street",
+      "look": "balcony_bands",
+      "wall": "#c2bbb0",
+      "glass": "green",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker P1BCobv7yRI-1"
+    },
+    {
+      "id": "d274b092",
+      "name": "Oasis Mountain Trading corner, Al Raffa Street and 21a Street",
+      "floors": 6,
+      "look": "ribbon",
+      "wall": "#b48e69",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker P1BCobv7yRI-1"
+    },
+    {
+      "id": "0680ec5c",
+      "name": "Concorde Creek View Hotel",
+      "look": "arabic",
+      "wall": "#b0835f",
+      "trim": "#d8b15a",
+      "glass": "black",
+      "crown": "stepped",
+      "source": "seen in DubaiStreetsWalker CD2TmmsGAPc-2, 9hpmpFZ70E0-3 (gold light lines around the tall pointed windows)"
+    },
+    {
+      "id": "893f886b",
+      "name": "Ministry of Finance",
+      "look": "strips",
+      "wall": "#d9cbaa",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker CD2TmmsGAPc-2"
+    },
+    {
+      "id": "64c683c3",
+      "name": "Creek front office beside Concorde Creek View",
+      "floors": 7,
+      "height": 25,
+      "look": "punched",
+      "wall": "#dcd3c4",
+      "trim": "#8a4b32",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker SAcOOJ6lPl0-1, 9hpmpFZ70E0-3"
+    },
+    {
+      "id": "3f28a12f",
+      "name": "Creek front hotel block",
+      "look": "arabic",
+      "wall": "#cdb796",
+      "glass": "black",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker SAcOOJ6lPl0-1, 9hpmpFZ70E0-3"
+    },
+    {
+      "id": "8bfcc537",
+      "name": "Bank of Baroda tower at the abra station",
+      "look": "balcony_bands",
+      "wall": "#b8a68f",
+      "trim": "#4b4e52",
+      "glass": "black",
+      "crown": "flat",
+      "source": "street frames of December 2026 (S05): rows of balconies over a base of dark glass; 15 floors in the map"
+    },
+    {
+      "id": "463ded3d",
+      "name": "Al Shindagha Watch Tower",
+      "height": 12.5,
+      "look": "arabic",
+      "wall": "#b8996f",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker wqpILatE_O0-1, 9hpmpFZ70E0-1 (square, tapering, toothed top)"
+    },
+    {
+      "id": "92b07fcf",
+      "name": "Round watch tower at the Bur Dubai abra station",
+      "height": 11,
+      "look": "arabic",
+      "wall": "#c2a27c",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker CD2TmmsGAPc-3, PS605Ru8XMk-1, Lhpl56w7me4-2 (round, tapering, toothed top; place matched by its 5.5 m round outline and the tower block behind)"
+    },
+    {
+      "id": "322c7684",
+      "name": "Wescott Hotel",
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dfd0ba",
+      "trim": "#4b4e52",
+      "glass": "black",
+      "source": "seen in DubaiStreetsWalker yPmTFwKWqXQ-1, RX-d8XWhF0Q-1, x03pDl2gPVQ-1; small square windows, one blank dark glass panel about 8 storeys high"
+    },
+    {
+      "id": "d4e27a48",
+      "name": "Silver Sands 3",
+      "floors": 8,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#e6e1d8",
+      "trim": "#4b4e52",
+      "source": "seen in DubaiStreetsWalker r4rEQj5fTm4-2; name on the roof edge; balcony floors and small-window floors alternate"
+    },
+    {
+      "id": "78e437bb",
+      "name": "Four Points by Sheraton Bur Dubai",
+      "style": "commercial",
+      "wall": "#d3d3ce",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "source": "seen in DubaiStreetsWalker YlpjuZOiGEg-1; ground floor only: light frames, dark green glass, brown stone plinth, curved blue canopy"
+    },
+    {
+      "id": "4c21d0ec",
+      "name": "Al Fahidi Fort (Dubai Museum)",
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c4aa83",
+      "source": "seen in DubaiStreetsWalker AD6BJtDd_WQ-1, EuH0ILs9ut4-3; plain coral stone wall about 5 m, round corner tower about 3 times as high with a flared foot, square tower at the other corner"
+    },
+    {
+      "id": "7560dc23",
+      "name": "Emarat fuel station canopy, Al Ghubaiba",
+      "style": "canopy",
+      "wall": "#3fa648",
+      "trim": "#3b6ea5",
+      "source": "seen in DubaiStreetsWalker adqbkmXpkwI-1, x03pDl2gPVQ-1; green edge with a blue end, white underside, green columns on dark bases"
+    },
+    {
+      "id": "3e64b508",
+      "name": "Lulu Shopping, Al Karama Street",
+      "floors": 5,
+      "style": "commercial",
+      "look": "balcony_stacks",
+      "wall": "#ddd9cf",
+      "trim": "#a7b3bb",
+      "glass": "teal",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker RIdg2Jy9Pu0-3 (sign read; ground plus 4 counted; pale stone panels, grey tile centre bay, teal windows)"
+    },
+    {
+      "id": "3a6f9004",
+      "name": "Wide Range Restaurant building, Karama",
+      "floors": 5,
+      "style": "commercial",
+      "look": "balcony_corners",
+      "wall": "#d6cab5",
+      "trim": "#6d5a48",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker hhFUe1hoCsI-2, RMhkWVqdD-U-1, nd28gGxmwPE-1 (sign read, map place 7 m from the wall; ground plus 4 counted; brown-grey glass corner bay, round balconies, blank cream side wall)"
+    },
+    {
+      "id": "4e798333",
+      "name": "City Mart building, Karama",
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d3b78c",
+      "trim": "#d8b15a",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker DCOwTK04l9M-1 (sign read, map place inside the outline; tan plaster, arched loggias, frosted glass balcony fronts)"
+    },
+    {
+      "id": "96306cee",
+      "name": "Ascana (Chittilappilly Jewellers)",
+      "floors": 4,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#e8e5dd",
+      "trim": "#8f9296",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker fkvUguOWXZg-3 (signs read, map place 3 m away, Dubai Frame behind it as expected; ground plus 3; paired arched loggias, tall arched grey lattice panels)"
+    },
+    {
+      "id": "acfa8129",
+      "name": "Khalid Gaya Travels building, Karama",
+      "floors": 4,
+      "style": "apartment",
+      "look": "balcony_corners",
+      "wall": "#d9d0c2",
+      "trim": "#c9c4b8",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker 7ewfD-paTyI-3 (sign read, map place inside the outline; ground plus 3; solid balcony fronts at the corner, boxed window AC units on the long side)"
+    },
+    {
+      "id": "e3152989",
+      "name": "Regal Fabrics building with domed corners, Kuwait Street",
+      "floors": 5,
+      "style": "apartment",
+      "look": "balcony_bands",
+      "wall": "#d9cdc3",
+      "trim": "#f2f0ea",
+      "glass": "green",
+      "crown": "dome",
+      "source": "seen in DubaiStreetsWalker J7byxjMpE_g-2 (REGAL sign read), H8M2o1_afA4-3, HnlUOtsRR7Y-3, RMhkWVqdD-U-3 (that the domed front is this same building is inferred from the two rounded corners of the outline on the street side; ground plus 4, pediment with green glass centre, blue-grey domes on both round corners)"
+    },
+    {
+      "id": "64dcdf67",
+      "name": "Lulu Hypermarket Karama",
+      "floors": 5,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e7e6e2",
+      "trim": "#c9c4b8",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker hhFUe1hoCsI-1 (sign read, map place inside the outline; ground plus 4; white panels, recessed balcony stacks between punched windows)"
+    },
+    {
+      "id": "06b487ac",
+      "name": "Karama Shopping Complex block",
+      "floors": 4,
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#dccfb4",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker Gbsy47Xp3Ck-1, fkvUguOWXZg-2, 9e0qqmPkg14-3 (shop arcade plus 3; deep square loggias between broad piers, blank end walls with full-height murals; the frames show identical blocks of the complex, map place inside this one)"
+    },
+    {
+      "id": "1575e906",
+      "name": "Classic City, Al Satwa Road",
+      "floors": 3,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#b9b8b3",
+      "trim": "#8f9296",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker CqEwqojkAGQ-2 (sign read, map place 3 m away, Al Noor Polyclinic beside it; ground plus 2: glass shop windows, wavy grey bay storey on top)"
+    },
+    {
+      "id": "39321917",
+      "name": "Al Satwa Bus Station",
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#a39b8c",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker hXiwDb5X188-2 (STATION lettering and RTA logo; windowless slab of stone strips over a drive-through portal and shops)"
+    },
+    {
+      "id": "d0339e19",
+      "name": "Al Satwa Mosque",
+      "style": "mosque",
+      "wall": "#dcc9a3",
+      "trim": "#dcd0b4",
+      "crown": "dome",
+      "source": "seen in DubaiStreetsWalker 56Crp7f6dEc-3 (sand stone block, one dome, two ringed minarets, palms; no sign read, matched as the only large mosque on Al Satwa Road)"
+    },
+    {
+      "id": "9beeb76b",
+      "name": "The Regent Palace Hotel",
+      "style": "commercial",
+      "look": "ribbon",
+      "wall": "#d5d6d2",
+      "trim": "#a7b3bb",
+      "glass": "green",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker PK_HZh6PGGM-3 (vertical sign and billboard read; pale panels, green ribbon windows)"
+    },
+    {
+      "id": "708f3469",
+      "name": "BurJuman Mall",
+      "style": "mall",
+      "look": "panels",
+      "wall": "#c6b795",
+      "trim": "#dcd0b4",
+      "glass": "green",
+      "crown": "flat",
+      "source": "seen in DubaiStreetsWalker PK_HZh6PGGM-2, PK_HZh6PGGM-3, 4SJ6uSoICBk-2, 7nYU1VdVoCU-1 (sand stone panels, pale green glass gables and a round green glass entrance canopy)"
+    },
+    {
+      "id": "5a65972c",
+      "remove": true
+    },
+    {
+      "id": "dcb244ee",
+      "remove": true
+    },
+    {
+      "id": "0484dc27",
+      "remove": true
+    },
+    {
+      "id": "482e7d50",
+      "remove": true
+    },
+    {
+      "id": "6d40a33a",
+      "remove": true
+    },
+    {
+      "id": "98c410fa",
+      "remove": true
+    },
+    {
+      "id": "2c03ca30",
+      "remove": true
+    },
+    {
+      "id": "97441b2f",
+      "remove": true
+    },
+    {
+      "id": "e7b8ae29",
+      "remove": true
+    },
+    {
+      "id": "64ec8ce7",
+      "remove": true
+    },
+    {
+      "id": "6e0fa792",
+      "remove": true
+    },
+    {
+      "id": "ef51295a",
+      "remove": true
+    },
+    {
+      "id": "f23a57d4",
+      "remove": true
+    },
+    {
+      "id": "2cb76e7a",
+      "remove": true
+    },
+    {
+      "id": "dc128e1a",
+      "remove": true
+    },
+    {
+      "id": "d14b17b5",
+      "remove": true
+    },
+    {
+      "id": "cab899c7",
+      "remove": true
+    },
+    {
+      "id": "859b8c15",
+      "remove": true
+    },
+    {
+      "id": "ff1a27e1",
+      "remove": true
+    },
+    {
+      "id": "280f769a",
+      "remove": true
+    },
+    {
+      "id": "281322a5",
+      "remove": true
+    },
+    {
+      "id": "07fbe7ae",
+      "remove": true
+    },
+    {
+      "id": "6d18171f",
+      "remove": true
+    },
+    {
+      "id": "67225e90",
+      "remove": true
+    },
+    {
+      "id": "3682a5d7",
+      "remove": true
+    },
+    {
+      "id": "beb57224",
+      "remove": true
+    },
+    {
+      "id": "96b39ca1",
+      "remove": true
+    },
+    {
+      "id": "711c91a3",
+      "remove": true
+    },
+    {
+      "id": "c6e16782",
+      "remove": true
+    },
+    {
+      "id": "c46e254b",
+      "remove": true
+    },
+    {
+      "id": "ad5cc1dd",
+      "remove": true
+    },
+    {
+      "id": "ca6b4060",
+      "remove": true
+    },
+    {
+      "id": "d1218291",
+      "remove": true
+    },
+    {
+      "id": "53774146",
+      "remove": true
+    },
+    {
+      "id": "e05bbff2",
+      "remove": true
+    },
+    {
+      "id": "33c961de",
+      "remove": true
+    },
+    {
+      "id": "a185a15e",
+      "remove": true
+    },
+    {
+      "id": "4a387c03",
+      "remove": true
+    },
+    {
+      "id": "164f2bf3",
+      "remove": true
+    },
+    {
+      "id": "bd33ab04",
+      "remove": true
+    },
+    {
+      "id": "329fe71f",
+      "remove": true
+    },
+    {
+      "id": "74c0f126",
+      "remove": true
+    },
+    {
+      "id": "8455f59b",
+      "remove": true
+    },
+    {
+      "id": "3bd06aee",
+      "remove": true
+    },
+    {
+      "id": "5f477f39",
+      "remove": true
+    },
+    {
+      "id": "59db728e",
+      "remove": true
+    },
+    {
+      "id": "47678b6f",
+      "remove": true
+    },
+    {
+      "id": "2f9316c5",
+      "remove": true
+    },
+    {
+      "id": "60b61427",
+      "remove": true
+    },
+    {
+      "id": "426251be",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 5.2,
+      "floors": 1,
+      "style": "civic",
+      "look": "plain",
+      "wall": "#c7a57c"
+    },
+    {
+      "id": "6b9fd4a4",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 8,
+      "floors": 2,
+      "style": "civic",
+      "look": "arcade",
+      "wall": "#e9dfc4"
+    },
+    {
+      "id": "f0777b54",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 14,
+      "floors": 3,
+      "style": "civic",
+      "look": "arcade",
+      "wall": "#e9dfc4"
+    },
+    {
+      "id": "15ab0f64",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 7,
+      "floors": 2,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#c7a57c"
+    },
+    {
+      "id": "2413fe55",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 5.5,
+      "floors": 1,
+      "style": "civic",
+      "look": "plain",
+      "wall": "#c7a57c"
+    },
+    {
+      "id": "ce6b9bc0",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 5,
+      "floors": 1,
+      "style": "civic",
+      "look": "plain",
+      "wall": "#ded0ab",
+      "trim": "#8a4b32"
+    },
+    {
+      "id": "a9d18a3f",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 5,
+      "floors": 1,
+      "style": "civic",
+      "look": "plain",
+      "wall": "#ded0ab",
+      "trim": "#8a4b32"
+    },
+    {
+      "id": "20965c1c",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 5,
+      "floors": 1,
+      "style": "civic",
+      "look": "plain",
+      "wall": "#c29f7b"
+    },
+    {
+      "id": "09ebe734",
+      "remove": true
+    },
+    {
+      "id": "d240f08b",
+      "remove": true
+    },
+    {
+      "id": "7e49a238",
+      "remove": true
+    },
+    {
+      "id": "a0824de1",
+      "remove": true
+    },
+    {
+      "id": "d21a072c",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 12.5,
+      "floors": 3,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#cdb083"
+    },
+    {
+      "id": "17b978b6",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 12.5,
+      "floors": 3,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#cdb083"
+    },
+    {
+      "id": "ebb98323",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 25,
+      "floors": 7,
+      "look": "balcony_stacks",
+      "wall": "#d8c39d"
+    },
+    {
+      "id": "40bc3a52",
+      "source": "street frames of December 2026 (S05); height by eye",
+      "height": 25,
+      "floors": 7,
+      "look": "balcony_stacks",
+      "wall": "#d3bd95"
+    },
+    {
+      "id": "010347fd",
+      "remove": true
+    },
+    {
+      "id": "8ed3e9ad",
+      "remove": true
+    },
+    {
+      "id": "9ab8c938",
+      "remove": true
+    },
+    {
+      "id": "45a9fa9c",
+      "height": 7.6,
+      "floors": 2,
+      "wall": "#c9a578",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "fdfd57b2",
+      "height": 8.4,
+      "floors": 2,
+      "wall": "#cfc3ab",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "74dd4788",
+      "height": 10.4,
+      "floors": 3,
+      "wall": "#cdc4b0",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "eae82077",
+      "height": 8,
+      "floors": 2,
+      "wall": "#c9b08a",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "d2f761bb",
+      "height": 7.4,
+      "floors": 2,
+      "wall": "#d3c8b2",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "b41f1479",
+      "height": 7.6,
+      "floors": 2,
+      "wall": "#cba877",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "4a192634",
+      "height": 7,
+      "floors": 2,
+      "wall": "#c4a274",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "ffd5b01a",
+      "height": 8.8,
+      "floors": 2,
+      "wall": "#cbb795",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "8505ac3e",
+      "height": 4.4,
+      "floors": 1,
+      "wall": "#c9b08a",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "a100a982",
+      "height": 4,
+      "floors": 1,
+      "wall": "#c4a274",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "ab7ef88b",
+      "height": 5,
+      "floors": 1,
+      "wall": "#cbb795",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "bb202d31",
+      "height": 8,
+      "floors": 2,
+      "wall": "#c7a06c",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "2da5b89e",
+      "height": 8.6,
+      "floors": 2,
+      "wall": "#cfc3ab",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "7b98478c",
+      "height": 7.6,
+      "floors": 2,
+      "wall": "#c9a578",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "3c420999",
+      "height": 8.2,
+      "floors": 2,
+      "wall": "#cfc3ab",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "5caecbd1",
+      "height": 8,
+      "floors": 2,
+      "wall": "#c7a06c",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "089407a4",
+      "height": 8.4,
+      "floors": 2,
+      "wall": "#cbb795",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "dd75de1b",
+      "height": 7.6,
+      "floors": 2,
+      "wall": "#cfc3ab",
+      "trim": "#6d5a48",
+      "style": "civic",
+      "look": "arabic",
+      "source": "street frames of December 2026 (S05): sand and grey plaster houses of two to three storeys; heights by eye"
+    },
+    {
+      "id": "1281242e",
+      "height": 21,
+      "floors": 5,
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#cbab80",
+      "trim": "#4b4e52",
+      "source": "street frames of December 2026 (S05): five sand-coloured storeys, windows in pairs, three strips of dark glass"
+    },
+    {
+      "id": "155fd075",
+      "height": 23,
+      "floors": 6,
+      "look": "balcony_corners",
+      "wall": "#cdd3b4",
+      "trim": "#d8b15a",
+      "source": "street frames of December 2026 (S05) from the water: six storeys, pale green with yellow edges"
+    }
+  ]
+}

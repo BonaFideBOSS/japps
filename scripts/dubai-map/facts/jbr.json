@@ -1,0 +1,876 @@
+{
+  "area": "jbr",
+  "buildings": [
+    {
+      "id": "0d5ae760",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "122792b3",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "18dd2e7b",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "23cf68cf",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "260b4f5e",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "3378bc59",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "4b3083bc",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "4c193926",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "4d076b53",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "5009ba40",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "502290fa",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "64d852b8",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "75dec59b",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "76bfb364",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "7735b86e",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "80c6f116",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "a5ef42a1",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "b66ffb2e",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "bd7b9c06",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "c4bb2d8e",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "d2235b85",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "d7e05630",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "e13740a0",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "f6db6152",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts, jbr-decks.ts or jbr-hotels.ts"
+    },
+    {
+      "id": "fceceeef",
+      "name": "Al Fattan Business Centre",
+      "floors": 14,
+      "height": 58,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "green",
+      "source": "landmarks/marina-west-fattan.ts draws it",
+      "remove": true
+    },
+    {
+      "id": "258927ec",
+      "name": "Le Royal Meridien, tower",
+      "floors": 20,
+      "height": 80,
+      "style": "apartment",
+      "look": "ribbon",
+      "wall": "#c3a983",
+      "glass": "bronze",
+      "trim": "#d8c9ac",
+      "crown": "stepped",
+      "source": "MARINA-023; height measured there"
+    },
+    {
+      "id": "dbaf84af",
+      "name": "Le Royal Meridien Beach Resort",
+      "floors": 11,
+      "height": 45,
+      "style": "apartment",
+      "look": "ribbon",
+      "wall": "#c9b18c",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "still of youtube kWrSuv36Jtg"
+    },
+    {
+      "id": "d3c8554a",
+      "name": "Le Royal Meridien Beach Resort",
+      "floors": 11,
+      "height": 45,
+      "style": "apartment",
+      "look": "ribbon",
+      "wall": "#c9b18c",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "still of youtube kWrSuv36Jtg"
+    },
+    {
+      "id": "3b1863d6",
+      "name": "Le Royal Meridien Beach Resort",
+      "floors": 10,
+      "height": 41,
+      "style": "apartment",
+      "look": "ribbon",
+      "wall": "#c9b18c",
+      "glass": "bronze",
+      "crown": "flat",
+      "source": "still of youtube kWrSuv36Jtg"
+    },
+    {
+      "id": "364f3e7e",
+      "name": "Le Royal Meridien, round tower",
+      "floors": 12,
+      "height": 49,
+      "style": "apartment",
+      "look": "ribbon",
+      "wall": "#c9a27a",
+      "glass": "bronze",
+      "crown": "disc",
+      "source": "still of youtube kWrSuv36Jtg"
+    },
+    {
+      "id": "8806f223",
+      "name": "The Ritz-Carlton Dubai, newer wing",
+      "floors": 5,
+      "height": 20,
+      "style": "apartment",
+      "look": "arabic",
+      "wall": "#d6aa80",
+      "trim": "#f2f0ea",
+      "crown": "flat",
+      "source": "MARINA-055, beside FIVE Luxe"
+    },
+    {
+      "id": "cc1c10d5",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-residence.ts"
+    },
+    {
+      "id": "526f13d0",
+      "name": "Address Beach Resort podium",
+      "height": 11,
+      "floors": 2,
+      "style": "glass",
+      "look": "curtain",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "stills of clip 10531374"
+    },
+    {
+      "id": "dd92def2",
+      "name": "the cinema",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-walk.ts"
+    },
+    {
+      "id": "703b3366",
+      "name": "slatted pavilion",
+      "source": "outline of the map behind the gate of Smoky Beach, not seen; height estimated",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#574539",
+      "trim": "#8f867b",
+      "glass": "clear",
+      "crown": "flat"
+    },
+    {
+      "id": "2b68b4b3",
+      "name": "slatted pavilion",
+      "source": "outline of the map behind the gate of Smoky Beach; jbr-21 shows a dark slatted house there, height estimated",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#574539",
+      "trim": "#8f867b",
+      "glass": "clear",
+      "crown": "flat"
+    },
+    {
+      "id": "0a04a68a",
+      "name": "The Flying Cup",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-walk.ts"
+    },
+    {
+      "id": "4abc8566",
+      "name": "The Flying Cup",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-walk.ts"
+    },
+    {
+      "id": "c994af77",
+      "name": "The Flying Cup",
+      "remove": true,
+      "source": "drawn by landmarks/jbr-walk.ts"
+    },
+    {
+      "id": "1c867f38",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "564766e8",
+      "floors": 1,
+      "height": 3,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "f37eadca",
+      "floors": 1,
+      "height": 3,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "e75f091b",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "38c4e4e0",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "51d92035",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "1ea58f92",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "trim": "#c9c4b8",
+      "remove": true
+    },
+    {
+      "id": "432f8de6",
+      "source": "drawn by landmarks/jbr-walk.ts; OpenStreetMap names a water playground here",
+      "name": "SplashPad",
+      "remove": true
+    },
+    {
+      "id": "d5defd4c",
+      "name": "Retro Beach",
+      "remove": true,
+      "source": "drawn by landmarks/beach-barrels.ts"
+    },
+    {
+      "id": "82efe5c0",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "e4c9f52f",
+      "name": "blue slatted house",
+      "remove": true,
+      "source": "drawn by landmarks/beach-barrels.ts"
+    },
+    {
+      "id": "9efd3263",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "c8f4a40a",
+      "name": "house for beach guests",
+      "remove": true,
+      "source": "drawn by landmarks/beach-barrels.ts"
+    },
+    {
+      "id": "0c3b6bb7",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "trim": "#c9c4b8",
+      "remove": true
+    },
+    {
+      "id": "51edfd54",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "drawn by landmarks/beach-pavilions.ts",
+      "trim": "#c9c4b8",
+      "remove": true
+    },
+    {
+      "id": "8538e5e7",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "586f48a4",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "793c9c59",
+      "name": "small slatted house",
+      "remove": true,
+      "source": "drawn by landmarks/beach-barrels.ts"
+    },
+    {
+      "id": "60dd582b",
+      "name": "Pavilion at The Beach, rear house",
+      "remove": true,
+      "source": "drawn by landmarks/beach-pavilion.ts"
+    },
+    {
+      "id": "e569519d",
+      "name": "Pavilion at The Beach",
+      "remove": true,
+      "source": "drawn by landmarks/beach-pavilion.ts"
+    },
+    {
+      "id": "dc235443",
+      "name": "house for beach guests",
+      "remove": true,
+      "source": "drawn by landmarks/beach-barrels.ts"
+    },
+    {
+      "id": "ed2fd97d",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "8936544f",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "484dc463",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "576bdaca",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "6b518930",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "drawn by landmarks/jbr-shore.ts",
+      "trim": "#c9c4b8",
+      "remove": true
+    },
+    {
+      "id": "15f6e56e",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "drawn by landmarks/jbr-shore.ts",
+      "trim": "#c9c4b8",
+      "remove": true
+    },
+    {
+      "id": "3c4a30cb",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "0a7cdabb",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "b4d492e4",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "898ae72f",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "434051fb",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "e938cba7",
+      "floors": 1,
+      "height": 3,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "bd38f3b9",
+      "floors": 1,
+      "height": 3,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "ef2db06d",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "aff0beff",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "3a2f03e4",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "7d1db49e",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "1176817f",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "c21dfc34",
+      "floors": 1,
+      "height": 4.2,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "b4d7a663",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "f2567ab6",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "panels",
+      "glass": "clear",
+      "crown": "flat",
+      "wall": "#cfc7b8",
+      "source": "low building at the beach (clip 35396366, MARINA-016, -055, -127: nothing there is higher than two storeys); looks not seen one by one",
+      "trim": "#c9c4b8"
+    },
+    {
+      "id": "ec3f5a81",
+      "name": "Beach club",
+      "floors": 2,
+      "height": 8,
+      "style": "commercial",
+      "look": "arabic",
+      "wall": "#ece9e1",
+      "trim": "#f2f0ea",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "MARINA-025, an older picture"
+    },
+    {
+      "id": "159388a2",
+      "name": "Beach club",
+      "floors": 2,
+      "height": 8,
+      "style": "commercial",
+      "look": "arabic",
+      "wall": "#ece9e1",
+      "trim": "#f2f0ea",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "MARINA-025, an older picture"
+    },
+    {
+      "id": "af6b0c48",
+      "name": "Tennis courts of Le Royal Meridien",
+      "floors": 1,
+      "height": 5,
+      "style": "deck",
+      "crown": "flat",
+      "source": "named so in OpenStreetMap; height estimated"
+    },
+    {
+      "id": "d13ec0cd",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "821b03ad",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "be74f0a9",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "0e436b8f",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "d9eb1b49",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "d49e4da8",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "fc148038",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "82107277",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "14fd8734",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "2297008d",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "a572f838",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "6276284a",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "194310bd",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "6795c209",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "39186300",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "389cbc3a",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "d395d603",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "f43ebda0",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "4bb28fda",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "bf49ec12",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    },
+    {
+      "id": "10d727d5",
+      "remove": true,
+      "source": "landmarks/blue-wharf.ts"
+    }
+  ]
+}

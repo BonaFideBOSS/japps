@@ -1,0 +1,418 @@
+{
+  "area": "marina-east",
+  "buildings": [
+    {
+      "id": "c9a5e69d",
+      "name": "barLow",
+      "remove": true
+    },
+    {
+      "id": "bd065f2b",
+      "name": "barHut",
+      "remove": true
+    },
+    {
+      "id": "8219ebe2",
+      "name": "Panoramic Tower",
+      "remove": true
+    },
+    {
+      "id": "774a1881",
+      "name": "Al Husn Marina",
+      "remove": true
+    },
+    {
+      "id": "b7c23c70",
+      "name": "Pearl Marina Hotel Apartments",
+      "remove": true
+    },
+    {
+      "id": "19e7dc54",
+      "name": "KG Tower",
+      "remove": true
+    },
+    {
+      "id": "e07d78e4",
+      "name": "Rove Dubai Marina",
+      "remove": true
+    },
+    {
+      "id": "5922f015",
+      "name": "The First Collection Marina, Dubai, a Tribute Portfolio Hotel",
+      "remove": true
+    },
+    {
+      "id": "094a644c",
+      "name": "Studio One",
+      "remove": true
+    },
+    {
+      "id": "cf818dd3",
+      "name": "DEC Towers",
+      "remove": true
+    },
+    {
+      "id": "39beed2b",
+      "name": "Al Sheebani Building",
+      "remove": true
+    },
+    {
+      "id": "f44f6dea",
+      "name": "Swedish Dental Clinic",
+      "remove": true
+    },
+    {
+      "id": "a1c6ae62",
+      "name": "Jannah Marina Bay Suites",
+      "remove": true
+    },
+    {
+      "id": "462c4368",
+      "name": "Signature Hotel Apartments & Spa",
+      "remove": true
+    },
+    {
+      "id": "4e674036",
+      "name": "Marina Star",
+      "remove": true
+    },
+    {
+      "id": "356650ce",
+      "name": "Belvedere",
+      "remove": true
+    },
+    {
+      "id": "4ad5d7ff",
+      "name": "Trident Waterfront",
+      "remove": true
+    },
+    {
+      "id": "8efc4d0f",
+      "name": "substation",
+      "remove": true
+    },
+    {
+      "id": "37f4d559",
+      "name": "Al Rahim Quran School and Library",
+      "remove": true
+    },
+    {
+      "id": "664c71c1",
+      "name": "Opal Tower",
+      "remove": true
+    },
+    {
+      "id": "ed698a55",
+      "name": "Escan Tower",
+      "remove": true
+    },
+    {
+      "id": "11d060e5",
+      "name": "Marina Suites",
+      "remove": true
+    },
+    {
+      "id": "1212dbfa",
+      "name": "Marina Park",
+      "remove": true
+    },
+    {
+      "id": "70a808ce",
+      "name": "Stella Di Mare Dubai Marina",
+      "remove": true
+    },
+    {
+      "id": "0ec00730",
+      "name": "Jannah Place Hotel",
+      "remove": true
+    },
+    {
+      "id": "93437f78",
+      "name": "Westside Marina",
+      "remove": true
+    },
+    {
+      "id": "049ecdb4",
+      "name": "Orra Marina",
+      "remove": true
+    },
+    {
+      "id": "45635ad8",
+      "name": "orraHut",
+      "remove": true
+    },
+    {
+      "id": "f7446923",
+      "name": "zumurudBase",
+      "remove": true
+    },
+    {
+      "id": "3c4a8df4",
+      "name": "Marina Pearl",
+      "remove": true
+    },
+    {
+      "id": "f93b2780",
+      "name": "Marina Living",
+      "remove": true
+    },
+    {
+      "id": "9e7bb8d9",
+      "name": "The Waves 2",
+      "remove": true
+    },
+    {
+      "id": "577d68c1",
+      "name": "ARY Marina View",
+      "remove": true
+    },
+    {
+      "id": "22d0b862",
+      "name": "Marina Byblos Hotel",
+      "remove": true
+    },
+    {
+      "id": "7d5048a2",
+      "name": "Marina Sail",
+      "remove": true
+    },
+    {
+      "id": "cc1023b6",
+      "name": "Al Zarooni Building A",
+      "remove": true
+    },
+    {
+      "id": "78188492",
+      "name": "zarooniLow",
+      "remove": true
+    },
+    {
+      "id": "e9cc66a1",
+      "name": "zarooniHut",
+      "remove": true
+    },
+    {
+      "id": "1f18f7b5",
+      "name": "Dreams Tower B",
+      "remove": true
+    },
+    {
+      "id": "6a6f3efb",
+      "name": "Emerald Residence",
+      "remove": true
+    },
+    {
+      "id": "fcf5c5ba",
+      "name": "Yacht Bay Tower",
+      "remove": true
+    },
+    {
+      "id": "aece4895",
+      "name": "Horizon Tower",
+      "remove": true
+    },
+    {
+      "id": "efddf0c9",
+      "name": "Al Majara 1",
+      "remove": true
+    },
+    {
+      "id": "44d58f33",
+      "name": "Al Majara 2",
+      "remove": true
+    },
+    {
+      "id": "919fa595",
+      "name": "Al Majara 3",
+      "remove": true
+    },
+    {
+      "id": "2f6f229d",
+      "name": "Al Majara 4",
+      "remove": true
+    },
+    {
+      "id": "f41eb79b",
+      "name": "Al Majar 5",
+      "remove": true
+    },
+    {
+      "id": "0b860f8d",
+      "name": "majaraHut",
+      "remove": true
+    },
+    {
+      "id": "bc2368b6",
+      "name": "Marina Mansions",
+      "remove": true
+    },
+    {
+      "id": "34c0022f",
+      "name": "La Riviera Tower",
+      "remove": true
+    },
+    {
+      "id": "338172bf",
+      "name": "rivieraHut",
+      "remove": true
+    },
+    {
+      "id": "fb982062",
+      "name": "mansionsHut",
+      "remove": true
+    },
+    {
+      "id": "bd48963f",
+      "name": "Crowne Plaza Dubai Marina",
+      "remove": true
+    },
+    {
+      "id": "b6e37331",
+      "name": "West Avenue Tower",
+      "remove": true
+    },
+    {
+      "id": "f2323caa",
+      "name": "mallAnnex",
+      "remove": true
+    },
+    {
+      "id": "5205fd65",
+      "name": "plant",
+      "remove": true
+    },
+    {
+      "id": "ec3bf57e",
+      "name": "moonBase",
+      "remove": true
+    },
+    {
+      "id": "3e6eda59",
+      "name": "The Atlantic Tower",
+      "remove": true
+    },
+    {
+      "id": "0cbceb14",
+      "name": "atlanticLow",
+      "remove": true
+    },
+    {
+      "id": "0963944c",
+      "name": "Orra Harbour Residences & Hotel Apartments",
+      "remove": true
+    },
+    {
+      "id": "10df5886",
+      "name": "Dolce Vita",
+      "remove": true
+    },
+    {
+      "id": "af654518",
+      "name": "City Premiere Marina Hotel Apartments",
+      "remove": true
+    },
+    {
+      "id": "498232c1",
+      "name": "La Verda Suites and Villas Dubai Marina",
+      "remove": true
+    },
+    {
+      "id": "7abe53c5",
+      "name": "verdaHut1",
+      "remove": true
+    },
+    {
+      "id": "d69a8d2e",
+      "name": "verdaHut2",
+      "remove": true
+    },
+    {
+      "id": "caf63ae0",
+      "name": "radissonBase",
+      "remove": true
+    },
+    {
+      "id": "34c784a4",
+      "name": "sukoon",
+      "remove": true
+    },
+    {
+      "id": "0b6dd4c5",
+      "name": "sukoonBase",
+      "remove": true
+    },
+    {
+      "id": "0b3acd98",
+      "name": "Marina Medcare Medical Centre",
+      "remove": true
+    },
+    {
+      "id": "f286fbe3",
+      "name": "viewHotel",
+      "remove": true
+    },
+    {
+      "id": "c44e2fb3",
+      "name": "viewHotelLow",
+      "remove": true
+    },
+    {
+      "id": "32c7f609",
+      "name": "diamond1Low",
+      "remove": true
+    },
+    {
+      "id": "1b4e2bbe",
+      "name": "kiosk beside La Verda",
+      "remove": true
+    },
+    {
+      "id": "7e12a27c",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "f089e835",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "b8e446ff",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "f93ae48e",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "665cc8c7",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "53cee518",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "624af063",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "c9158d7a",
+      "name": "Tank",
+      "remove": true
+    },
+    {
+      "id": "ae60c055",
+      "height": 24.7,
+      "wall": "#b4b7b8",
+      "trim": "#a3a7a9",
+      "look": "warehouse",
+      "source": "photographs of 25 December 2026"
+    }
+  ]
+}

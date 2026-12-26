@@ -1,0 +1,89 @@
+{
+  "area": "Around Silicon Central, Dubai Silicon Oasis",
+  "buildings": [
+    {
+      "id": "7b20c343",
+      "name": "Food court of Silicon Central",
+      "remove": true,
+      "source": "a hall inside the mall"
+    },
+    {
+      "id": "bf1bd9f4",
+      "name": "WeAsian",
+      "remove": true,
+      "source": "a hall inside the mall"
+    },
+    {
+      "id": "99fac956",
+      "name": "Seven Towers 3",
+      "floors": 26,
+      "height": 94,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dcc8b2",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "frame",
+      "source": "SILICON-036 and -062: 23 storeys counted above a parking podium of three, blank screen on top; one of the Seven Towers"
+    },
+    {
+      "id": "50e1832b",
+      "name": "Seven Towers 4",
+      "floors": 26,
+      "height": 94,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#dcc8b2",
+      "trim": "#6d5a48",
+      "glass": "clear",
+      "crown": "frame",
+      "source": "SILICON-036 and -062: 23 storeys counted above a parking podium of three, blank screen on top; one of the Seven Towers"
+    },
+    {
+      "id": "e9e31fbe",
+      "name": "Seven Towers 2",
+      "floors": 26,
+      "height": 94,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#d9d6c8",
+      "trim": "#8f9296",
+      "glass": "black",
+      "crown": "flat",
+      "source": "SILICON-036: pale tower with dark glass and stacked balconies between towers 3 and 4"
+    },
+    {
+      "id": "1e0de5f2",
+      "name": "Service room by the car park",
+      "floors": 1,
+      "height": 3.6,
+      "style": "industrial",
+      "look": "plain",
+      "wall": "#cfc8ba",
+      "crown": "flat",
+      "source": "mapped outline of about 45 square metres; one storey is a guess from its size"
+    },
+    {
+      "id": "518b44a3",
+      "name": "Service room in the car park",
+      "floors": 1,
+      "height": 3.6,
+      "style": "industrial",
+      "look": "plain",
+      "wall": "#cfc8ba",
+      "crown": "flat",
+      "source": "mapped outline of about 45 square metres; one storey is a guess from its size"
+    },
+    {
+      "id": "648256b5",
+      "name": "Service room in the yard",
+      "floors": 1,
+      "height": 3.6,
+      "style": "industrial",
+      "look": "plain",
+      "wall": "#cfc8ba",
+      "crown": "flat",
+      "source": "mapped outline of about 45 square metres; one storey is a guess from its size"
+    }
+  ]
+}

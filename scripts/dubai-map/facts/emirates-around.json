@@ -1,0 +1,148 @@
+{
+  "area": "emirates-around",
+  "buildings": [
+    {
+      "id": "f8e1379d",
+      "name": "Flora Al Barsha",
+      "remove": true,
+      "source": "model in emirates-around-hotels.ts, photo MOE-025"
+    },
+    {
+      "id": "b6ab975c",
+      "name": "Deyaar head office",
+      "remove": true,
+      "source": "model, photos MOE-025, MOE-061"
+    },
+    {
+      "id": "0797a0ee",
+      "name": "Offices beside Deyaar",
+      "remove": true,
+      "source": "model, photo MOE-025"
+    },
+    {
+      "id": "b68f8549",
+      "name": "Al Murad Towers",
+      "remove": true,
+      "source": "model, photos MOE-014, MOE-039, propsearch"
+    },
+    {
+      "id": "08bfc874",
+      "floors": 7,
+      "style": "commercial",
+      "look": "curtain",
+      "wall": "#4d5560",
+      "trim": "#8f9296",
+      "glass": "black",
+      "crown": "flat",
+      "source": "photo MOE-025, behind the offices"
+    },
+    {
+      "id": "cf80e51e",
+      "floors": 7,
+      "look": "ribbon",
+      "wall": "#b8ab98",
+      "glass": "black",
+      "crown": "flat",
+      "source": "photo MOE-025, guess"
+    },
+    {
+      "id": "16d7e7fa",
+      "name": "Zeezee Tower",
+      "floors": 20,
+      "height": 75,
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#efefec",
+      "trim": "#f2f0ea",
+      "glass": "black",
+      "crown": "frame",
+      "source": "photo MOE-011, white frames on dark glass"
+    },
+    {
+      "id": "22e3bc39",
+      "name": "Dunes Hotel Apartments",
+      "floors": 15,
+      "look": "balcony_bands",
+      "wall": "#dfe3e6",
+      "trim": "#a7b3bb",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo MOE-011 at the right edge"
+    },
+    {
+      "id": "19c2c228",
+      "floors": 12,
+      "style": "apartment",
+      "look": "grid",
+      "wall": "#b39a58",
+      "trim": "#d8b15a",
+      "glass": "green",
+      "crown": "flat",
+      "source": "photo MOE-011, building with the sign Elite; place is a guess"
+    },
+    {
+      "id": "c4d66f0f",
+      "name": "The B1 Mall",
+      "floors": 3,
+      "height": 15,
+      "style": "mall",
+      "look": "curtain",
+      "wall": "#5b6064",
+      "trim": "#4b4e52",
+      "glass": "blue",
+      "crown": "flat",
+      "sign": "THE B1",
+      "source": "propsearch photos of the entrance court"
+    },
+    {
+      "id": "f014bb12",
+      "name": "The B1 Mall",
+      "floors": 2,
+      "height": 10,
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#c9cbca",
+      "trim": "#8f9296",
+      "glass": "teal",
+      "crown": "flat",
+      "source": "propsearch photos: grey metal and concrete frames"
+    },
+    {
+      "id": "da14bdcd",
+      "floors": 7,
+      "look": "grid",
+      "wall": "#d9dad6",
+      "trim": "#1f2224",
+      "glass": "black",
+      "crown": "flat",
+      "source": "photo MOE-013, second building",
+      "name": "Rose II",
+      "style": "apartment"
+    },
+    {
+      "id": "86fe8cf4",
+      "name": "Al Salam Mosque",
+      "remove": true,
+      "source": "model, photo MOE-023; identity from the corner site and size"
+    },
+    {
+      "id": "dcac0271",
+      "name": "Stand of the police academy",
+      "remove": true,
+      "source": "model, photo MOE-064"
+    },
+    {
+      "id": "934a9556",
+      "name": "Sheikha Noora Building",
+      "floors": 8,
+      "style": "apartment",
+      "look": "balcony_stacks",
+      "wall": "#e4e4e0",
+      "trim": "#3b6ea5",
+      "glass": "blue",
+      "crown": "frame",
+      "sign": "SHEIKHA NOORA BUILDING",
+      "source": "photo MOE-013, right of the Centro hotel"
+    }
+  ]
+}

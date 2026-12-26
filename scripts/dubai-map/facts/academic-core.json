@@ -1,0 +1,725 @@
+{
+  "area": "Dubai International Academic City, older half, with Dubai Outsource City and the campuses to the south",
+  "buildings": [
+    {
+      "id": "4f9cfa04",
+      "name": "Part of the blocks of Academic City",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
+    },
+    {
+      "id": "66db3647",
+      "name": "Part of the blocks of Academic City",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
+    },
+    {
+      "id": "e244b17d",
+      "name": "Part of the blocks of Academic City",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
+    },
+    {
+      "id": "6583cf57",
+      "name": "Part of the blocks of Academic City",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
+    },
+    {
+      "id": "16b61477",
+      "name": "Part of the blocks of Academic City",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
+    },
+    {
+      "id": "2fa6ade2",
+      "name": "Part of the blocks of Academic City",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
+    },
+    {
+      "id": "9058c5ad",
+      "name": "Part of the blocks of Academic City",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
+    },
+    {
+      "id": "d8ba62c6",
+      "name": "Part of the blocks of Academic City",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
+    },
+    {
+      "id": "11071991",
+      "name": "Part of the blocks of Academic City",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core*.ts"
+    },
+    {
+      "id": "11a5c3b4",
+      "name": "Part of Amity University",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core-amity.ts"
+    },
+    {
+      "id": "2d109b54",
+      "name": "Part of Amity University",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core-amity.ts"
+    },
+    {
+      "id": "f1753114",
+      "name": "Part of Amity University",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core-amity.ts"
+    },
+    {
+      "id": "dbe75f84",
+      "name": "Part of Amity University",
+      "remove": true,
+      "source": "modelled in landmarks/academic-core-amity.ts"
+    },
+    {
+      "id": "231826b0",
+      "name": "Shaded parking, mapped as a building",
+      "remove": true,
+      "source": "aerial picture 2024 or later: two long tan roofs, modelled in landmarks/academic-core-plaza.ts"
+    },
+    {
+      "id": "178a6b9b",
+      "name": "Not there any more",
+      "remove": true,
+      "source": "aerial picture 2024 or later"
+    },
+    {
+      "id": "dece4b53",
+      "name": "Not there any more",
+      "remove": true,
+      "source": "aerial picture 2024 or later"
+    },
+    {
+      "id": "b01c0695",
+      "name": "Not there any more",
+      "remove": true,
+      "source": "aerial picture 2024 or later"
+    },
+    {
+      "id": "43d51659",
+      "name": "Not there any more",
+      "remove": true,
+      "source": "aerial picture 2024 or later"
+    },
+    {
+      "id": "6eb450d3",
+      "name": "Al Shaiba Complex",
+      "floors": 7,
+      "height": 28,
+      "style": "commercial",
+      "look": "strips",
+      "wall": "#c98d68",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "flat",
+      "source": "photo ACADEMIC-G002, -G008 (2012), still so on an aerial picture of 2024 or later"
+    },
+    {
+      "id": "7f6aaa1b",
+      "name": "Al Shaiba Complex",
+      "floors": 7,
+      "height": 28,
+      "style": "commercial",
+      "look": "strips",
+      "wall": "#c98d68",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "flat",
+      "source": "photo ACADEMIC-G002, -G008 (2012), still so on an aerial picture of 2024 or later"
+    },
+    {
+      "id": "096eb1d6",
+      "name": "Al Shaiba Complex",
+      "floors": 7,
+      "height": 28,
+      "style": "commercial",
+      "look": "strips",
+      "wall": "#c98d68",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "flat",
+      "source": "photo ACADEMIC-G002, -G008 (2012), still so on an aerial picture of 2024 or later"
+    },
+    {
+      "id": "384f2718",
+      "name": "Al Shaiba Complex",
+      "floors": 7,
+      "height": 28,
+      "style": "commercial",
+      "look": "strips",
+      "wall": "#c98d68",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "flat",
+      "source": "photo ACADEMIC-G002, -G008 (2012), still so on an aerial picture of 2024 or later"
+    },
+    {
+      "id": "a2af2999",
+      "name": "Al Shaiba Complex",
+      "floors": 7,
+      "height": 28,
+      "style": "commercial",
+      "look": "strips",
+      "wall": "#c98d68",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "flat",
+      "source": "photo ACADEMIC-G002, -G008 (2012), still so on an aerial picture of 2024 or later"
+    },
+    {
+      "id": "30d5311b",
+      "name": "Al Shaiba Complex",
+      "floors": 7,
+      "height": 28,
+      "style": "commercial",
+      "look": "strips",
+      "wall": "#c98d68",
+      "trim": "#8a4b32",
+      "glass": "green",
+      "crown": "flat",
+      "source": "photo ACADEMIC-G002, -G008 (2012), still so on an aerial picture of 2024 or later"
+    },
+    {
+      "id": "eca661e3",
+      "name": "Dubai Outsource City, quarter-round building",
+      "floors": 6,
+      "height": 25,
+      "style": "commercial",
+      "look": "ribbon",
+      "wall": "#ecebe6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo ACADEMIC-G005, -G007 (2012), still so on an aerial picture of 2024 or later"
+    },
+    {
+      "id": "81313528",
+      "name": "Dubai Outsource City, blue glass with white frames",
+      "floors": 6,
+      "height": 26,
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#e6e4dd",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "photo ACADEMIC-G006 (2012), still so on an aerial picture of 2024 or later"
+    },
+    {
+      "id": "8b2da7c9",
+      "name": "Injaz Building",
+      "floors": 6,
+      "height": 25,
+      "style": "commercial",
+      "look": "punched",
+      "wall": "#e3ddcf",
+      "glass": "black",
+      "crown": "flat",
+      "source": "photo ACADEMIC-G003, -G004 (2012), still so on an aerial picture of 2024 or later"
+    },
+    {
+      "id": "6b0d1e87",
+      "name": "Dubai Outsource City Building 8",
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (white roofs and walls with rows of fins on the east side); names from Overture places"
+    },
+    {
+      "id": "457ff558",
+      "name": "Dubai Outsource City Building 7",
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (white roofs and walls with rows of fins on the east side); names from Overture places"
+    },
+    {
+      "id": "ce890e6f",
+      "name": "Dubai Outsource City Building 4",
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (white roofs and walls with rows of fins on the east side); names from Overture places"
+    },
+    {
+      "id": "186be47b",
+      "name": "Dubai Outsource City Building 8",
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (white roofs and walls with rows of fins on the east side); names from Overture places"
+    },
+    {
+      "id": "86a2c23e",
+      "name": "Dubai Outsource City Building 3",
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (white roofs and walls with rows of fins on the east side); names from Overture places"
+    },
+    {
+      "id": "d36617d5",
+      "name": "Dubai Outsource City Building 2",
+      "style": "commercial",
+      "look": "panels",
+      "wall": "#e6e2d8",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (white roofs and walls with rows of fins on the east side); names from Overture places"
+    },
+    {
+      "id": "b27faee4",
+      "name": "Twin buildings in Dubai Outsource City",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#efeeea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (white frames round the roofs)"
+    },
+    {
+      "id": "0ee1ff7d",
+      "name": "Twin buildings in Dubai Outsource City",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#efeeea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (white frames round the roofs)"
+    },
+    {
+      "id": "3c670101",
+      "name": "Twin buildings in Dubai Outsource City",
+      "style": "commercial",
+      "look": "grid",
+      "wall": "#efeeea",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (white frames round the roofs)"
+    },
+    {
+      "id": "7ecaf86c",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "7ddea003",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "dd73b143",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "7f0298bf",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "c579006c",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "970eefaa",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "b5ad515d",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "8da80f19",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "0733dc05",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "61e3055f",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "a1955aad",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "ec4b585a",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "a97a8c0f",
+      "name": "Institute of Management Technology Dubai",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "arabic",
+      "wall": "#e6d8bf",
+      "trim": "#b98a55",
+      "glass": "clear",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later (pale roofs with parts in terracotta tiles round an oval lawn); height guessed"
+    },
+    {
+      "id": "d16ca560",
+      "name": "Shops beside the Institute of Management Technology",
+      "floors": 2,
+      "height": 9,
+      "style": "commercial",
+      "look": "arcade",
+      "wall": "#e9e2d2",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later; Overture places"
+    },
+    {
+      "id": "3ad92c23",
+      "name": "Edge of the court of the University of Dubai, taken for a building",
+      "remove": true,
+      "source": "aerial picture 2024 or later"
+    },
+    {
+      "id": "6ceb818b",
+      "name": "Emirates Aviation University",
+      "floors": 3,
+      "height": 13,
+      "style": "civic",
+      "look": "panels",
+      "wall": "#ddd8cc",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "OpenStreetMap (three floors); aerial picture 2024 or later; colours guessed",
+      "sign": "EMIRATES AVIATION UNIVERSITY"
+    },
+    {
+      "id": "1ef87bdc",
+      "name": "Emirates Aviation University",
+      "floors": 3,
+      "height": 13,
+      "style": "civic",
+      "look": "panels",
+      "wall": "#ddd8cc",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "OpenStreetMap (three floors); aerial picture 2024 or later; colours guessed"
+    },
+    {
+      "id": "540ced46",
+      "name": "Emirates Aviation University",
+      "floors": 3,
+      "height": 13,
+      "style": "civic",
+      "look": "panels",
+      "wall": "#ddd8cc",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "OpenStreetMap (three floors); aerial picture 2024 or later; colours guessed"
+    },
+    {
+      "id": "0f651425",
+      "name": "Emirates Aviation University",
+      "floors": 3,
+      "height": 13,
+      "style": "civic",
+      "look": "panels",
+      "wall": "#ddd8cc",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "OpenStreetMap (three floors); aerial picture 2024 or later; colours guessed"
+    },
+    {
+      "id": "9751cf2d",
+      "name": "Student homes of Emirates Aviation University",
+      "floors": 6,
+      "height": 22,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e6e1d6",
+      "crown": "flat",
+      "source": "picture recreation-image-2 of eau.ac.ae (pale block with six rows of windows)"
+    },
+    {
+      "id": "cd0295d1",
+      "name": "Student homes of Emirates Aviation University",
+      "floors": 6,
+      "height": 22,
+      "style": "apartment",
+      "look": "punched",
+      "wall": "#e6e1d6",
+      "crown": "flat",
+      "source": "picture recreation-image-2 of eau.ac.ae (pale block with six rows of windows)"
+    },
+    {
+      "id": "e5247608",
+      "name": "Workshops of Emirates Aviation University",
+      "height": 9,
+      "style": "civic",
+      "look": "warehouse",
+      "wall": "#e2ded4",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later"
+    },
+    {
+      "id": "2b1cee78",
+      "name": "Workshops of Emirates Aviation University",
+      "height": 9,
+      "style": "civic",
+      "look": "warehouse",
+      "wall": "#e2ded4",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later"
+    },
+    {
+      "id": "3e75b25a",
+      "name": "Stand of the sports ground of Emirates Aviation University",
+      "height": 5,
+      "style": "civic",
+      "look": "plain",
+      "wall": "#e6e2d8",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later"
+    },
+    {
+      "id": "588ccce1",
+      "name": "Al Ghurair University",
+      "floors": 3,
+      "height": 13,
+      "style": "civic",
+      "look": "punched",
+      "wall": "#e7dfcf",
+      "glass": "blue",
+      "crown": "flat",
+      "sign": "AL GHURAIR UNIVERSITY",
+      "source": "aerial picture 2024 or later (pale flat roofs round three courts); height guessed"
+    },
+    {
+      "id": "881a0e47",
+      "name": "Dubai English Speaking College",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "school",
+      "wall": "#dcd3c2",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later; height guessed"
+    },
+    {
+      "id": "70384dea",
+      "name": "Dubai English Speaking College",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "school",
+      "wall": "#dcd3c2",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later; height guessed"
+    },
+    {
+      "id": "616d33e0",
+      "name": "Dubai English Speaking College",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "school",
+      "wall": "#dcd3c2",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later; height guessed"
+    },
+    {
+      "id": "3efccb7c",
+      "name": "Delhi Private School Academy",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "school",
+      "wall": "#d9d3c6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later; height guessed"
+    },
+    {
+      "id": "48945191",
+      "name": "Delhi Private School Academy",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "school",
+      "wall": "#d9d3c6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later; height guessed"
+    },
+    {
+      "id": "4f8f6721",
+      "name": "Delhi Private School Academy",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "school",
+      "wall": "#d9d3c6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later; height guessed"
+    },
+    {
+      "id": "7afe4919",
+      "name": "Delhi Private School Academy",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "school",
+      "wall": "#d9d3c6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later; height guessed"
+    },
+    {
+      "id": "0297cc26",
+      "name": "Delhi Private School Academy",
+      "floors": 3,
+      "height": 12,
+      "style": "civic",
+      "look": "school",
+      "wall": "#d9d3c6",
+      "glass": "blue",
+      "crown": "flat",
+      "source": "aerial picture 2024 or later; height guessed"
+    },
+    {
+      "id": "253277de",
+      "name": "Not there any more: sports pitch",
+      "remove": true,
+      "source": "aerial picture 2024 or later"
+    },
+    {
+      "id": "9457b1cd",
+      "name": "Row of tents over parked cars, mapped as a building",
+      "remove": true,
+      "source": "aerial picture 2024 or later; modelled in landmarks/academic-core-parking.ts"
+    }
+  ]
+}

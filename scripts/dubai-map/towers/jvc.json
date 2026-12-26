@@ -1,0 +1,728 @@
+{
+  "area": "Jumeirah Village, Dubai Sports City, Dubai Production City",
+  "towers": [
+    {
+      "id": "8f48f9a3",
+      "name": "Novotel and Adagio Jumeirah Village Triangle",
+      "front": 171,
+      "floors": [[1, 5.5], [4, 4], [51, 3.82]],
+      "height": 216,
+      "skins": {
+        "wave": { "is": "slats", "way": "waves", "color": "#ecebe6", "back": "#1d1f20", "size": 1.05, "share": 0.5 },
+        "hall": { "is": "glass", "color": "#5d7f7c", "glass": "#3c7a74", "each": 3, "band": 0.25 },
+        "white": { "is": "wall", "color": "#efeee9" },
+        "foot": { "is": "lobby", "color": "#e6e4de", "glass": "#33403f", "each": 6 },
+        "shaft": { "is": "glass", "color": "#8fa0ad", "glass": "#6f93bb", "each": 1.5, "band": 0.22, "mirror": 2 },
+        "tray": { "is": "balcony", "color": "#8fa0ad", "glass": "#7f9cb8", "rail": "solid", "band": 0.75, "edge": "#e9e6dd", "deep": 1.7, "each": 2.4 },
+        "pier": { "is": "wall", "color": "#efece4", "out": 0.5 },
+        "trio": { "is": "balcony", "color": "#dcd6c8", "glass": "#5f7687", "rail": "solid", "band": 0.75, "edge": "#ebe8df", "deep": 2, "each": 2.6 },
+        "screen": { "is": "slats", "way": "upright", "color": "#b59f7f", "back": "#8a7659", "size": 0.5, "share": 0.6, "out": -1 },
+        "open": { "is": "wall", "color": "#8d8f8e", "out": -3 },
+        "post": { "is": "wall", "color": "#ebe8df" }
+      },
+      "parts": [
+        {
+          "plan": { "points": [[-26.4, 3.9], [-24.3, 12.9], [-19.9, 17.1], [89.5, 3.7], [84.8, -30.2], [-5.2, -31.2], [-8.3, -24.1], [-24.6, -26.7]] },
+          "to": 5,
+          "sides": { "1": "wave:32 hall:26 wave", "all": "wave" },
+          "levels": [{ "from": 0, "to": 1, "sides": { "front": "foot", "all": "white" } }],
+          "roof": "#b8b2a6",
+          "rim": 1.2,
+          "rimColor": "#e6e4de",
+          "garden": { "palms": 14 },
+          "words": [{ "text": "NOVOTEL", "side": "1", "u": 3, "at": 0.8, "high": 1.5, "color": "#22335c" }]
+        },
+        {
+          "plan": [31, 24],
+          "from": 5,
+          "to": 49.5,
+          "rim": 1.4,
+          "rimColor": "#a9b8c4",
+          "sides": { "long": "pier:1.4 tray shaft:10.4 tray pier:2.4", "ends": "pier:1.8 3x(trio post:0.8) pier:1" },
+          "levels": [
+            { "from": 42, "to": 44, "sides": { "long": "pier:1.4 shaft pier:2.4", "ends": "pier:1.8 3x(screen post:0.8) pier:1" } },
+            { "from": 34, "to": 37, "sides": { "ends": "pier:1.8 3x(open post:0.8) pier:1" } },
+            { "from": 27, "to": 29, "sides": { "long": "pier:1.4 shaft pier:2.4", "ends": "pier:1.8 3x(screen post:0.8) pier:1" } },
+            { "from": 5, "to": 7, "sides": { "long": "pier:1.4 shaft pier:2.4" } }
+          ],
+          "at": [0, 0.0]
+        },
+        {
+          "plan": [10.4, 22],
+          "at": [-0.5, 1.0],
+          "from": 49.5,
+          "to": 56,
+          "sides": "shaft",
+          "rim": 0,
+          "crown": [{ "is": "wedge", "corners": [15, 1, 0, 6], "skin": "shaft", "color": "#efece4" }]
+        },
+        {
+          "plan": [9.6, 17],
+          "at": [9.5, -1.2],
+          "from": 49.5,
+          "to": 55.4,
+          "sides": { "right": "white:3.5 shaft white:3.5", "all": "white" },
+          "rim": 0,
+          "crown": [{ "is": "wedge", "corners": [2.5, 1, 0, 2], "color": "#efece4" }]
+        },
+        {
+          "plan": [8.6, 22],
+          "at": [-10, 1.0],
+          "from": 49.5,
+          "to": 51.4,
+          "sides": { "front": "pier:1.6 tray", "back": "tray pier:1.6", "all": "shaft" },
+          "rim": 1.4,
+          "rimColor": "#a9b8c4"
+        }
+      ],
+      "photos": [
+        { "file": "terhab-hotel-towers-eNG8e.jpg", "from": 143, "away": 418, "aim": 132, "aside": 28, "fov": 40 },
+        { "file": "terhab-hotel-towers-jxsAt.jpg", "from": 181, "away": 418, "aim": 132, "aside": 28, "fov": 40 }
+      ],
+      "source": "propsearch.ae page terhab-hotel-towers, 2 own photographs after opening (2022) and earlier ones; looked up in December 2026",
+      "guess": "The podium: its front line, its back and its right end follow the kerbs of the map, pictures only show the west end and the front."
+    },
+    {
+      "id": "334ce115",
+      "name": "Mövenpick Hotel Jumeirah Village Triangle",
+      "front": 163,
+      "floors": [[1, 5.5], [4, 4], [19, 3.6]],
+      "height": 90,
+      "skins": {
+        "glass": { "is": "glass", "color": "#a9b3b8", "glass": "#8fa3b4", "each": 1.5, "band": 0.2, "mirror": 2 },
+        "white": { "is": "wall", "color": "#ece7da", "joints": [1.2, 0.9] },
+        "head": { "is": "windows", "color": "#ece7da", "glass": "#8fa3b4", "each": 9, "size": [1.6, 3.5], "sill": 0.05 }
+      },
+      "parts": [
+        {
+          "plan": {
+            "points": [[-25, 7.5], [-21.5, 10], [-17, 11.6], [-11, 12.2], [-5, 11.7], [1, 10.3], [7, 8.9], [13, 8], [25, 7.5], [25, -9.5], [-25, -9.5]]
+          },
+          "from": 5,
+          "to": 13,
+          "sides": { "left": "white", "all": "glass" },
+          "rim": 0
+        },
+        {
+          "plan": {
+            "points": [[-25, 7.5], [-21.5, 10], [-17, 11.6], [-11, 12.2], [-5, 11.7], [1, 10.3], [7, 8.9], [13, 8], [19.5, 7.7], [19.5, -9.5], [-25, -9.5]]
+          },
+          "from": 13,
+          "to": 15.4,
+          "sides": { "left": "white", "all": "glass" },
+          "rim": 0,
+          "crown": [{ "is": "posts", "plan": [5.2, 16], "at": [22.4, -1], "high": 0.01, "wide": 0.6, "each": 8, "color": "#ece7da" }]
+        },
+        {
+          "plan": {
+            "points": [[-25, 7.5], [-21.5, 10], [-17, 11.6], [-11, 12.2], [-5, 11.7], [1, 10.3], [7, 8.9], [13, 8], [25, 7.5], [25, -9.5], [-25, -9.5]]
+          },
+          "from": 15.4,
+          "to": 19,
+          "sides": { "left": "white", "all": "glass" },
+          "rim": 0.6,
+          "rimColor": "#b9c4c9"
+        },
+        {
+          "plan": [50, 17],
+          "at": [0, -1],
+          "from": 19,
+          "to": 24,
+          "sides": { "left": "white", "all": "glass" },
+          "rim": 1.3,
+          "rimColor": "#b9c4c9",
+          "crown": [{ "is": "box", "plan": [9, 11], "at": [-10.5, 7], "high": 9, "color": "#ece7da" }],
+          "plates": [
+            {
+              "side": "front",
+              "points": [[19, 6.4], [24, 5.6], [30, 5.1], [36, 5.1], [42, 5.7], [49, 7.4], [49, 7.9], [42, 6.5], [36, 6], [30, 6], [24, 6.6], [19, 7.6]],
+              "thick": 14,
+              "out": -1.5,
+              "color": "#ece7da"
+            }
+          ],
+          "boxes": [{ "side": "front", "u": [10, 19], "from": 19, "to": 24, "out": 4.6, "skin": "head" }]
+        }
+      ],
+      "photos": [{ "file": "terhab-hotel-towers-jxsAt.jpg", "from": 181, "away": 418, "aim": 52, "fov": 17, "crop": [0.42, 0.55, 0.86, 0.98] }],
+      "source": "propsearch.ae page terhab-hotel-towers, 2 own photographs (2022); looked up in December 2026"
+    },
+    {
+      "id": ["f814a79d", "1bdc458f", "88581f5e", "2415341a", "ea1d91ff"],
+      "name": "The Centrium 1 to 4",
+      "at": [25.039982, 55.193421],
+      "front": 75,
+      "floors": [[1, 4.6], [1, 4.6], [27, 3.2]],
+      "height": 97,
+      "skins": {
+        "plinth": { "is": "wall", "color": "#e9dcc3", "joints": [2.4, 1.2] },
+        "slit": { "is": "windows", "color": "#e9dcc3", "glass": "#3a3630", "each": 15, "size": [9, 1], "sill": 2.6, "deep": 0.8 },
+        "cream": { "is": "wall", "color": "#efe2ce" },
+        "ochre": { "is": "wall", "color": "#dbb081", "out": 0.5 },
+        "win": { "is": "windows", "color": "#efe2ce", "glass": "#51626a", "each": 3.2, "size": [1.5, 1.5], "sill": 0.9 },
+        "small": { "is": "windows", "color": "#a67f5f", "glass": "#51626a", "each": 3.6, "size": [1, 1.3], "sill": 1 },
+        "small2": { "is": "windows", "color": "#dbb081", "glass": "#51626a", "each": 8, "size": [0.9, 1.2], "sill": 1 },
+        "tray": { "is": "balcony", "color": "#efe2ce", "glass": "#51626a", "rail": "solid", "band": 1, "edge": "#e2bd8e", "deep": 1.3, "each": 1.8 },
+        "teal": { "is": "glass", "color": "#e7dfca", "glass": "#6fae9e", "each": 1.3, "band": 0.5 },
+        "dark": { "is": "windows", "color": "#cfa678", "glass": "#3b3a36", "each": 4, "size": [2.8, 2.2], "sill": 0.4, "deep": 1.4 }
+      },
+      "parts": [
+        {
+          "plan": [158, 48],
+          "at": [-2, 0],
+          "to": 2,
+          "sides": { "front": "plinth:6 slit plinth:6", "all": "slit" },
+          "levels": [{ "from": 0, "to": 1, "sides": "plinth" }],
+          "roof": "#cdbfa6",
+          "rim": 1,
+          "rimColor": "#e9dcc3"
+        },
+        {
+          "plan": [27.3, 38],
+          "at": [-66.9, 1.5],
+          "from": 2,
+          "to": 29,
+          "sides": {
+            "front": "ochre:1.2 tray:2.6 win:3.4 ochre:0.9 win:3.2 tray:3 win:3 ochre:0.9 win:3 tray:2.6 ochre:1.2",
+            "right": "small:8 cream:6 win:4 tray:4 dark:3 tray:4 win ochre:1",
+            "left": "win:14 dark:3 win small2:8.5",
+            "back": "win:4 tray:3 win tray:3 win:4"
+          },
+          "levels": [
+            { "from": 23, "to": 28, "sides": { "front": "ochre:1.2 tray:2.6 teal:3.4 ochre:0.9 win:3.2 tray:3 win:3 ochre:0.9 win:3 tray:2.6 ochre:1.2" } }
+          ],
+          "roof": "#b3aa99",
+          "rim": 1.4,
+          "rimColor": "#dbb081",
+          "plates": [
+            { "side": "front", "points": [[0, 0], [8.4, 0], [8.4, 9], [0, 9]], "holes": [[4.2, 5, 2.7]], "thick": 0.7, "out": 0.52, "color": "#dbb081" },
+            { "side": "left", "points": [[29.6, 0], [38.5, 0], [38.5, 9], [29.6, 9]], "holes": [[34, 5, 2.7]], "thick": 0.7, "out": 0.02, "color": "#dbb081" },
+            { "side": "front", "across": 8.1, "points": [[-8.4, 0], [0, 0], [0, 9], [-8.4, 9]], "holes": [[-4.2, 5, 2.7]], "thick": 0.7, "color": "#dbb081" },
+            {
+              "side": "left",
+              "across": 30,
+              "points": [[-8.4, 0], [-0.8, 0], [-0.8, 9], [-8.4, 9]],
+              "holes": [[-4.4, 5, 2.7]],
+              "thick": 0.7,
+              "color": "#dbb081"
+            }
+          ]
+        },
+        {
+          "plan": [27.3, 38],
+          "at": [-21.5, 0.6],
+          "from": 2,
+          "to": 24,
+          "sides": {
+            "front": "ochre:1.2 tray:2.6 win:3.4 ochre:0.9 win:3.2 tray:3 win:3 ochre:0.9 win:3 tray:2.6 ochre:1.2",
+            "right": "small:8 cream:6 win:4 tray:4 dark:3 tray:4 win ochre:1",
+            "left": "win:14 dark:3 win small2:8.5",
+            "back": "win:4 tray:3 win tray:3 win:4"
+          },
+          "levels": [
+            { "from": 18, "to": 23, "sides": { "front": "ochre:1.2 tray:2.6 teal:3.4 ochre:0.9 win:3.2 tray:3 win:3 ochre:0.9 win:3 tray:2.6 ochre:1.2" } }
+          ],
+          "roof": "#b3aa99",
+          "rim": 1.4,
+          "rimColor": "#dbb081",
+          "plates": [
+            { "side": "front", "points": [[0, 0], [8.4, 0], [8.4, 9], [0, 9]], "holes": [[4.2, 5, 2.7]], "thick": 0.7, "out": 0.52, "color": "#dbb081" },
+            { "side": "left", "points": [[29.6, 0], [38.5, 0], [38.5, 9], [29.6, 9]], "holes": [[34, 5, 2.7]], "thick": 0.7, "out": 0.02, "color": "#dbb081" },
+            { "side": "front", "across": 8.1, "points": [[-8.4, 0], [0, 0], [0, 9], [-8.4, 9]], "holes": [[-4.2, 5, 2.7]], "thick": 0.7, "color": "#dbb081" },
+            {
+              "side": "left",
+              "across": 30,
+              "points": [[-8.4, 0], [-0.8, 0], [-0.8, 9], [-8.4, 9]],
+              "holes": [[-4.4, 5, 2.7]],
+              "thick": 0.7,
+              "color": "#dbb081"
+            }
+          ]
+        },
+        {
+          "plan": [27.3, 38],
+          "at": [25.5, -0.6],
+          "from": 2,
+          "to": 24,
+          "sides": {
+            "front": "ochre:1.2 tray:2.6 win:3.4 ochre:0.9 win:3.2 tray:3 win:3 ochre:0.9 win:3 tray:2.6 ochre:1.2",
+            "right": "small:8 cream:6 win:4 tray:4 dark:3 tray:4 win ochre:1",
+            "left": "win:14 dark:3 win small2:8.5",
+            "back": "win:4 tray:3 win tray:3 win:4"
+          },
+          "levels": [
+            { "from": 18, "to": 23, "sides": { "front": "ochre:1.2 tray:2.6 teal:3.4 ochre:0.9 win:3.2 tray:3 win:3 ochre:0.9 win:3 tray:2.6 ochre:1.2" } }
+          ],
+          "roof": "#b3aa99",
+          "rim": 1.4,
+          "rimColor": "#dbb081",
+          "plates": [
+            { "side": "front", "points": [[0, 0], [8.4, 0], [8.4, 9], [0, 9]], "holes": [[4.2, 5, 2.7]], "thick": 0.7, "out": 0.52, "color": "#dbb081" },
+            { "side": "left", "points": [[29.6, 0], [38.5, 0], [38.5, 9], [29.6, 9]], "holes": [[34, 5, 2.7]], "thick": 0.7, "out": 0.02, "color": "#dbb081" },
+            { "side": "front", "across": 8.1, "points": [[-8.4, 0], [0, 0], [0, 9], [-8.4, 9]], "holes": [[-4.2, 5, 2.7]], "thick": 0.7, "color": "#dbb081" },
+            {
+              "side": "left",
+              "across": 30,
+              "points": [[-8.4, 0], [-0.8, 0], [-0.8, 9], [-8.4, 9]],
+              "holes": [[-4.4, 5, 2.7]],
+              "thick": 0.7,
+              "color": "#dbb081"
+            }
+          ]
+        },
+        {
+          "plan": [27.3, 38],
+          "at": [62.8, -1.6],
+          "from": 2,
+          "to": 29,
+          "sides": {
+            "front": "ochre:1.2 tray:2.6 win:3.4 ochre:0.9 win:3.2 tray:3 win:3 ochre:0.9 win:3 tray:2.6 ochre:1.2",
+            "right": "small:8 cream:6 win:4 tray:4 dark:3 tray:4 win ochre:1",
+            "left": "win:14 dark:3 win small2:8.5",
+            "back": "win:4 tray:3 win tray:3 win:4"
+          },
+          "levels": [
+            { "from": 23, "to": 28, "sides": { "front": "ochre:1.2 tray:2.6 teal:3.4 ochre:0.9 win:3.2 tray:3 win:3 ochre:0.9 win:3 tray:2.6 ochre:1.2" } }
+          ],
+          "roof": "#b3aa99",
+          "rim": 1.4,
+          "rimColor": "#dbb081",
+          "plates": [
+            { "side": "front", "points": [[0, 0], [8.4, 0], [8.4, 9], [0, 9]], "holes": [[4.2, 5, 2.7]], "thick": 0.7, "out": 0.52, "color": "#dbb081" },
+            { "side": "left", "points": [[29.6, 0], [38.5, 0], [38.5, 9], [29.6, 9]], "holes": [[34, 5, 2.7]], "thick": 0.7, "out": 0.02, "color": "#dbb081" },
+            { "side": "front", "across": 8.1, "points": [[-8.4, 0], [0, 0], [0, 9], [-8.4, 9]], "holes": [[-4.2, 5, 2.7]], "thick": 0.7, "color": "#dbb081" },
+            {
+              "side": "left",
+              "across": 30,
+              "points": [[-8.4, 0], [-0.8, 0], [-0.8, 9], [-8.4, 9]],
+              "holes": [[-4.4, 5, 2.7]],
+              "thick": 0.7,
+              "color": "#dbb081"
+            }
+          ]
+        },
+        {
+          "plan": [18.6, 20],
+          "at": [-44.2, -3],
+          "from": 2,
+          "to": 7,
+          "sides": { "long": "win tray:2.6 dark tray:2.6 win", "ends": "cream" },
+          "roof": "#b3aa99",
+          "rim": 1,
+          "rimColor": "#dbb081"
+        },
+        {
+          "plan": [18.6, 14],
+          "at": [-44.2, 2],
+          "from": 13,
+          "to": 16,
+          "sides": { "long": "dark", "ends": "cream" },
+          "roof": "#8a4a34",
+          "rim": 0.8,
+          "rimColor": "#dbb081"
+        },
+        {
+          "plan": [20.3, 20],
+          "at": [2, -3],
+          "from": 2,
+          "to": 7,
+          "sides": { "long": "win tray:2.6 dark tray:2.6 win", "ends": "cream" },
+          "roof": "#b3aa99",
+          "rim": 1,
+          "rimColor": "#dbb081"
+        },
+        {
+          "plan": [20.3, 14],
+          "at": [2, 2],
+          "from": 13,
+          "to": 16,
+          "sides": { "long": "dark", "ends": "cream" },
+          "roof": "#8a4a34",
+          "rim": 0.8,
+          "rimColor": "#dbb081"
+        },
+        {
+          "plan": [10.6, 20],
+          "at": [44.2, -3],
+          "from": 2,
+          "to": 7,
+          "sides": { "long": "win tray:2.6 dark tray:2.6 win", "ends": "cream" },
+          "roof": "#b3aa99",
+          "rim": 1,
+          "rimColor": "#dbb081"
+        },
+        {
+          "plan": [10.6, 14],
+          "at": [44.2, 2],
+          "from": 13,
+          "to": 16,
+          "sides": { "long": "dark", "ends": "cream" },
+          "roof": "#8a4a34",
+          "rim": 0.8,
+          "rimColor": "#dbb081"
+        }
+      ],
+      "photos": [
+        { "file": "the-centrium-the-centrium-4121.jpg", "from": 56, "away": 205, "aim": 54, "fov": 56, "aside": -14, "sun": [110, 40] },
+        { "file": "the-centrium-the-centrium-4126.jpg", "from": 116, "away": 235, "aim": 48, "fov": 56, "aside": 4, "sun": [120, 45] }
+      ],
+      "source": "propsearch.ae page the-centrium, 7 own photographs (about 2015 to 2019); looked up in December 2026"
+    },
+    {
+      "id": "e8e82937",
+      "name": "The Square (Tiger Properties)",
+      "at": [25.046666, 55.206257],
+      "front": 282,
+      "floors": [[1, 5], [4, 4], [37, 3.3]],
+      "height": 143,
+      "skins": {
+        "sand": { "is": "wall", "color": "#efcf9b", "joints": [9, 4] },
+        "louvre": { "is": "slats", "color": "#d8b67f", "back": "#4a4238", "size": 0.45, "share": 0.55 },
+        "strip": { "is": "glass", "color": "#e2c18d", "glass": "#2f8384", "each": 1.6, "band": 0.2 },
+        "shop": { "is": "shops", "color": "#3a3835", "glass": "#2f4a49", "each": 6 },
+        "teal": { "is": "glass", "color": "#2a6f77", "glass": "#2f8f98", "each": 1.6, "band": 0.2, "mirror": 1 },
+        "dark": { "is": "slats", "way": "upright", "color": "#4b4a4c", "back": "#2c2c2e", "size": 0.4, "share": 0.6 },
+        "beige": { "is": "wall", "color": "#efcf9b" },
+        "bal": { "is": "balcony", "color": "#e9c791", "glass": "#2f6f74", "rail": "glass", "tint": "#2f9a96", "edge": "#d9b57e", "deep": 1.6, "each": 2 },
+        "jut": {
+          "is": "balcony",
+          "color": "#4b5054",
+          "glass": "#2c7f88",
+          "rail": "glass",
+          "tint": "#2f8f8c",
+          "edge": "#46464a",
+          "deep": 1.3,
+          "each": 1.9,
+          "share": 0.7
+        },
+        "win": { "is": "windows", "color": "#efcf9b", "glass": "#22383c", "each": 3, "size": [1.5, 1.5] },
+        "wide": { "is": "balcony", "color": "#2a6f77", "glass": "#2f8088", "rail": "glass", "tint": "#2b8a80", "edge": "#4e4c49", "deep": 1.7, "each": 2.4 },
+        "jut2": {
+          "is": "balcony",
+          "color": "#4b5054",
+          "glass": "#2c7f88",
+          "rail": "glass",
+          "tint": "#2f8f8c",
+          "edge": "#46464a",
+          "deep": 1.3,
+          "each": 1.9,
+          "share": 0.7
+        }
+      },
+      "parts": [
+        {
+          "plan": { "map": 0 },
+          "to": 5,
+          "sides": { "front": "louvre:22 strip:16 louvre:15 sand", "all": "sand" },
+          "levels": [{ "from": 0, "to": 1, "sides": { "front": "shop:54 sand", "all": "sand" } }],
+          "roof": "#c9b48e",
+          "rim": 1.4,
+          "rimColor": "#efcf9b",
+          "words": [{ "text": "TIGER", "side": "right", "u": 13, "at": 4, "high": 4.4, "color": "#ffffff" }]
+        },
+        {
+          "plan": [32.2, 9.7],
+          "from": 5,
+          "to": 42,
+          "sides": { "long": "teal", "ends": "dark:0.8 teal dark:0.8" },
+          "rim": 0,
+          "roof": "#6d6a66",
+          "crown": [{ "is": "comb", "each": 1.85, "wide": 0.35, "high": 4.2, "color": "#4b4650" }],
+          "words": [
+            { "text": "TIGER", "side": "right", "u": 4.85, "at": 41.2, "high": 1.5, "color": "#ffffff" },
+            { "text": "TIGER", "side": "left", "u": 4.85, "at": 41.2, "high": 1.5, "color": "#ffffff" }
+          ],
+          "boxes": [
+            { "side": "front", "u": [7.5, 23], "from": 38.6, "to": 42, "out": 2.2, "skin": "dark" },
+            { "side": "back", "u": [9.2, 24.7], "from": 38.6, "to": 42, "out": 2.2, "skin": "dark" }
+          ]
+        },
+        {
+          "plan": [31.6, 21.3],
+          "at": [0, 0],
+          "from": 5,
+          "to": 26,
+          "sides": {
+            "front": "teal:3.2 jut:3.4 jut2:3.6 jut:3.4 wide:7.4 beige:3.2 bal",
+            "back": "bal:6.4 beige:3.2 wide:7.4 jut:3.4 jut2:3.6 jut:3.4 teal",
+            "ends": "beige:5.8 teal beige:5.8"
+          },
+          "roof": "#bfa67c",
+          "rim": 1.2,
+          "rimColor": "#2a6f77"
+        },
+        {
+          "plan": [9.5, 21.3],
+          "at": [11, 0],
+          "from": 26,
+          "to": 28.5,
+          "sides": { "front": "teal:3 win", "back": "win teal:3", "ends": "beige:5.8 teal beige:5.8" },
+          "roof": "#bfa67c",
+          "rim": 1,
+          "rimColor": "#efcf9b"
+        },
+        {
+          "plan": [18.5, 19.6],
+          "at": [0.8, 0],
+          "from": 26,
+          "to": 38.6,
+          "sides": { "front": "beige teal:4 win:5", "back": "win:5 teal:4 beige", "ends": "beige" },
+          "roof": "#bfa67c",
+          "rim": 1.2,
+          "rimColor": "#efcf9b"
+        },
+        {
+          "plan": [12.4, 22.4],
+          "at": [-2.6, 0],
+          "from": 26,
+          "to": 36,
+          "sides": { "front": "jut:3 teal jut:3 bal:3", "back": "bal:3 jut:3 teal jut:3", "ends": "beige" },
+          "roof": "#bfa67c",
+          "rim": 1,
+          "rimColor": "#2a6f77"
+        }
+      ],
+      "photos": [
+        { "file": "the-square-zudeL.jpg", "from": 228, "away": 172, "aim": 76, "fov": 53 },
+        { "file": "the-square-9IOU4.jpg", "from": 122, "away": 330, "aim": 68, "fov": 30, "sun": [230, 30] }
+      ],
+      "source": "propsearch.ae, 7 own photographs after completion; looked up in December 2026"
+    },
+    {
+      "id": "aecd9643",
+      "name": "Hadley Heights (LEOS)",
+      "at": [25.058394, 55.211201],
+      "front": 160,
+      "floors": [[1, 5], [4, 3.6], [22, 3.3]],
+      "height": 92,
+      "skins": {
+        "base": { "is": "wall", "color": "#cfc9ba", "joints": [2.4, 1.2] },
+        "slot": { "is": "slats", "color": "#b9b2a3", "back": "#3a3734", "size": 0.5, "share": 0.5 },
+        "shop": { "is": "lobby", "color": "#8b8478", "glass": "#3a4443", "each": 6 },
+        "rib": { "is": "wall", "color": "#7d4540", "out": 0.9 },
+        "side": {
+          "is": "balcony",
+          "color": "#d5d0c2",
+          "glass": "#5a6064",
+          "rail": "glass",
+          "tint": "#8a9296",
+          "edge": "#e6e1d3",
+          "deep": 1.2,
+          "each": 2,
+          "band": 0.45
+        },
+        "bay": {
+          "is": "balcony",
+          "color": "#a8a49b",
+          "glass": "#4a5157",
+          "rail": "glass",
+          "tint": "#6f7478",
+          "edge": "#e6e1d3",
+          "deep": 1.5,
+          "each": 2.1,
+          "band": 0.5
+        },
+        "mid": {
+          "is": "balcony",
+          "color": "#7b7a78",
+          "glass": "#34393d",
+          "rail": "glass",
+          "tint": "#4b4f53",
+          "edge": "#5a5c5f",
+          "deep": 1.5,
+          "each": 2.1,
+          "band": 0.5
+        },
+        "dark": {
+          "is": "balcony",
+          "color": "#77756f",
+          "glass": "#2f3438",
+          "rail": "glass",
+          "tint": "#4b4f53",
+          "edge": "#d9d4c7",
+          "deep": 1.5,
+          "each": 2.1,
+          "out": -1,
+          "band": 0.5
+        },
+        "darkmid": {
+          "is": "balcony",
+          "color": "#5d5c5b",
+          "glass": "#2b2f33",
+          "rail": "glass",
+          "tint": "#3e4246",
+          "edge": "#4f5154",
+          "deep": 1.5,
+          "each": 2.1,
+          "out": -1,
+          "band": 0.5
+        },
+        "grid": { "is": "holes", "color": "#7d4540", "back": "#dcd7c8", "size": [2.6, 3.3], "share": 0.16 },
+        "lace": { "is": "holes", "form": "round", "color": "#c9cdd0", "back": "#59636b", "size": 1.6, "share": 0.35 }
+      },
+      "parts": [
+        {
+          "plan": { "map": 0 },
+          "to": 5,
+          "sides": { "all": "base:5 *x(slot:9 base:2.5) base:2" },
+          "levels": [{ "from": 0, "to": 1, "sides": { "front": "base:5 shop base:5", "all": "base" } }],
+          "roof": "#b3aa9b",
+          "rim": 1.1,
+          "rimColor": "#cfc9ba",
+          "garden": { "palms": 10 }
+        },
+        {
+          "plan": [46.3, 25.3],
+          "notch": { "br": [33.1, 9] },
+          "from": 5,
+          "to": 27,
+          "sides": {
+            "front": "rib:1 side:6 rib:0.9 bay:12.4 rib:0.9 bay:11.2 rib:1.3 dark rib:1",
+            "back": "rib:1 bay rib:0.9 bay rib:1",
+            "notch": "base",
+            "right": "rib:1 grid rib:1",
+            "left": "rib:1 grid rib:1"
+          },
+          "levels": [
+            {
+              "from": 12,
+              "to": 20,
+              "sides": { "front": "rib:1 side:6 rib:0.9 mid:12.4 rib:0.9 mid:11.2 rib:1.3 darkmid rib:1", "back": "rib:1 mid rib:0.9 mid rib:1" }
+            }
+          ],
+          "roof": "#a79f92",
+          "rim": 0.8,
+          "rimColor": "#d9d4c7",
+          "crown": [
+            { "is": "screen", "skin": "lace", "out": -1.8, "high": 4.6 },
+            { "is": "lid", "out": 1.6, "up": 4.6, "thick": 0.7, "color": "#84403a", "plan": [49.5, 28.5] }
+          ],
+          "words": [{ "text": "LEOS", "side": "front", "u": 23, "at": 27.75, "high": 2.3, "color": "#ffffff" }]
+        }
+      ],
+      "guess": "podium: only its height is known",
+      "photos": [
+        { "file": "hadley-heights-na3eM.jpg", "from": 128, "away": 150, "aim": 52, "fov": 54 },
+        { "file": "hadley-heights-wctED.jpg", "from": 172, "away": 170, "aim": 46, "fov": 54 }
+      ],
+      "source": "propsearch.ae, 4 own photographs after completion (2026); looked up in December 2026"
+    },
+    {
+      "id": "5952701b",
+      "name": "Wembley Tower",
+      "front": 146,
+      "floors": [[1, 4.4], [2, 3.2], [18, 3.4]],
+      "height": 72,
+      "skins": {
+        "grey": { "is": "wall", "color": "#a9a196", "joints": [1.8, 0.8] },
+        "dim": { "is": "wall", "color": "#5d5b5a", "joints": [1.8, 0.8] },
+        "slot": { "is": "slats", "color": "#a9a49c", "back": "#2a2927", "size": 0.7, "share": 0.62 },
+        "open": { "is": "loggia", "color": "#efe7da", "glass": "#2c3a46", "rail": "glass", "tint": "#2f6f96", "each": 5, "size": [4.7, 2.8], "deep": 1.6 },
+        "blue": { "is": "glass", "color": "#2b78a8", "glass": "#1f86c4", "each": 1.4, "band": 0.15, "mirror": 1 },
+        "cream": { "is": "windows", "color": "#efe7da", "glass": "#35679a", "each": 2.6, "size": [1.2, 1.4], "sill": 0.9 },
+        "corner": { "is": "balcony", "color": "#e9e0d1", "glass": "#3a5f80", "rail": "glass", "tint": "#2f6f96", "edge": "#8a837c", "deep": 1.4, "each": 2.2 },
+        "yard": {
+          "is": "balcony",
+          "color": "#efe3c9",
+          "glass": "#4a5a66",
+          "rail": "glass",
+          "tint": "#6d8a99",
+          "edge": "#efe7da",
+          "deep": 1.2,
+          "each": 2.4,
+          "out": -0.8
+        },
+        "dim2": { "is": "wall", "color": "#5f5b59" },
+        "shop": { "is": "lobby", "color": "#8b857d", "glass": "#262a2c", "each": 7 },
+        "open2": { "is": "loggia", "color": "#77716c", "glass": "#2c3a46", "rail": "glass", "tint": "#2f6f96", "each": 5, "size": [4.7, 2.8], "deep": 1.6 },
+        "cream2": { "is": "windows", "color": "#77716c", "glass": "#35679a", "each": 2.6, "size": [1.2, 1.4], "sill": 0.9 }
+      },
+      "parts": [
+        {
+          "plan": { "map": 0 },
+          "to": 3,
+          "sides": { "all": "dim:2 *x(slot:11 dim:2)" },
+          "levels": [
+            { "from": 0, "to": 1, "sides": { "front": "dim:2 shop dim:8", "all": "dim:2 shop dim:2" } },
+            { "from": 1, "to": 2, "sides": { "all": "dim:2 *x(grey:11 dim:2)" } }
+          ],
+          "roof": "#b5ada0",
+          "rim": 1.1,
+          "rimColor": "#8d867c",
+          "words": [{ "text": "WEMBLEY TOWER", "side": "front", "u": 35, "at": 2.35, "high": 0.8, "color": "#ffffff" }]
+        },
+        {
+          "plan": [40, 27],
+          "from": 3,
+          "to": 21,
+          "sides": {
+            "ends": "blue:5 cream:2.6 open:5.2 cream:1 open:5.2 cream:2.6 blue",
+            "front": "corner:3.6 cream:7.4 blue:1.4 yard:8.4 dim2:1 cream:6 corner:4 cream",
+            "back": "corner:3.6 cream:7.4 blue:1.4 yard:8.4 dim2:1 cream:6 corner:4 cream"
+          },
+          "roof": "#b5ada0",
+          "rim": 1.3,
+          "rimColor": "#e9dfcd",
+          "frames": [
+            { "side": "left", "u": [4.8, 21.8], "from": 6.6, "over": 3, "bar": 1.1, "out": 0.9, "deep": 3.4, "color": "#a82832" },
+            { "side": "right", "u": [4.8, 21.8], "from": 6.6, "over": 3, "bar": 1.1, "out": 0.9, "deep": 3.4, "color": "#a82832" },
+            { "side": "front", "u": [11.6, 21.6], "from": 6.6, "over": 3, "bar": 1.1, "out": 0.9, "deep": 3.4, "color": "#a82832" },
+            { "side": "back", "u": [11.6, 21.6], "from": 6.6, "over": 3, "bar": 1.1, "out": 0.9, "deep": 3.4, "color": "#a82832" }
+          ],
+          "levels": [{ "from": 3, "to": 6, "sides": { "ends": "blue:5 cream2:2.6 open2:5.2 cream2:1 open2:5.2 cream2:2.6 blue" } }]
+        }
+      ],
+      "photos": [
+        { "file": "wembley-tower-Af6ru.jpg", "from": 196, "away": 97, "aim": 39, "fov": 53, "sun": [250, 25] },
+        { "file": "wembley-tower-zTsnQ.jpg", "from": 214, "away": 96, "aim": 40, "fov": 53, "sun": [265, 18] }
+      ],
+      "source": "propsearch.ae, 2 own photographs after completion; looked up in December 2026"
+    },
+    {
+      "id": ["554a15f8", "eadee860"],
+      "name": "The F1fth by Object 1 (building site)",
+      "at": [25.069855, 55.207083],
+      "front": 212,
+      "floors": [[1, 5], [4, 3.6], [31, 3.35]],
+      "height": 124,
+      "skins": {
+        "bare": { "is": "raw", "color": "#a8a196", "back": "#8f8a82", "each": 4.2, "share": 0.03 },
+        "built": { "is": "raw", "color": "#a8a196", "back": "#96918a", "each": 3.6, "share": 0.2 },
+        "core": { "is": "wall", "color": "#b5afa5", "joints": [4, 3.35] },
+        "guard": { "is": "raw", "color": "#a8a196", "each": 7, "share": 0.0 },
+        "pier": { "is": "wall", "color": "#a9a398", "out": 0.5 }
+      },
+      "parts": [
+        {
+          "plan": { "map": 0 },
+          "to": 5,
+          "sides": "guard",
+          "roof": "#a39d93",
+          "rim": 0.9,
+          "rimColor": "#8fa39b",
+          "lines": [{ "every": 1, "high": 0.4, "out": 0.35, "color": "#5f8f7c" }]
+        },
+        {
+          "plan": [35.9, 21.1],
+          "from": 5,
+          "to": 36,
+          "sides": { "long": "bare:8 pier:0.7 built:5 pier:0.7 built:5 pier:0.7 built:5 bare core:4.5", "ends": "core:3 bare core:3" },
+          "levels": [{ "from": 27, "to": 36, "sides": { "all": "bare" } }],
+          "roof": "#9d978d",
+          "rim": 0,
+          "lines": [{ "every": 1, "high": 0.3, "out": 0.9, "color": "#a8a196" }],
+          "crown": [
+            { "is": "posts", "high": 2.6, "each": 3.4, "wide": 0.3, "color": "#8b857b" },
+            { "is": "crane", "at": [14, -13.5], "up": 0, "high": 22, "arm": 48, "turn": 60, "color": "#3a6ea8" },
+            { "is": "crane", "at": [-12, -13.5], "up": 0, "high": 12, "arm": 42, "turn": -70, "color": "#c9c6bf" }
+          ]
+        }
+      ],
+      "photos": [
+        { "file": "the-fifth-DHLFf.jpg", "from": 235, "away": 165, "aim": 56, "fov": 54 },
+        { "file": "the-fifth-axcRc.jpg", "from": 190, "away": 170, "aim": 56, "fov": 54 }
+      ],
+      "source": "propsearch.ae, photographs of the site May 2026 and the developer's pictures; looked up in December 2026"
+    }
+  ]
+}
