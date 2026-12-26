@@ -726,6 +726,9 @@ ${hallFace}
   base = face;
 }
 if (gm > .01) {
+  // The rollers that glass is made on leave faint waves in every pane.
+  float along_ = dot(vWorldP.xz, vec2(N.z, -N.x)), fine_ = 1. - smoothstep(.04, .2, max(fw.x, fw.y));
+  if (fine_ > 0.) Ng = normalize(Ng + (vec3(N.z, 0., -N.x) * .0016 * sin(along_ * 5.9) + vec3(0., .0028 * sin(vWorldP.y * 7.1 + 1.7 * sin(along_ * 2.3)), 0.)) * fine_);
   float fr = f0 + (1. - f0) * pow(1. + clamp(dot(V, Ng), -1., 0.), 5.);
   vec3 seen = cityMirror(reflect(V, Ng), vWorldP);
   glint += gm * fr * coat * mix(vec3(dot(seen, vec3(.3, .5, .2))), seen, .7);

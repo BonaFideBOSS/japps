@@ -4,7 +4,7 @@
 // go on its own. For three.js this is a `BatchedMesh`, of which only the drawing
 // is used: that class keeps a second copy of all numbers on the page.
 import * as THREE from "three";
-import { shownTo } from "../layers";
+import { MIRRORED, REFLECTED, shownTo } from "../layers";
 import type { Column } from "./parcel";
 import type { Load } from "./unpack";
 
@@ -12,6 +12,10 @@ import type { Load } from "./unpack";
 const FADE = 0.45;
 /** Room is added for at least so many corners at a time. */
 const STEP = [16384, 98304];
+/** Pieces that show in lakes and so in windows, too. */
+const LAKES = 1 << MIRRORED;
+/** Radius that counts in a window, as a share of the distance. */
+const GRAIN = 0.035;
 type Gl = WebGL2RenderingContext;
 
 /** Hands out stretches of a line and takes them back. */
@@ -188,6 +192,8 @@ export class Quarter extends THREE.Mesh {
     this.kept += piece.index.byteLength;
     this.pieces.add(piece);
     this.layers.mask |= mask;
+    // What stands large in a lake stands in the windows opposite as well.
+    if (mask & LAKES) this.layers.enable(REFLECTED);
     this.fit(this.places);
     at.toArray(
       this._matricesTexture.image.data as Float32Array,
@@ -512,6 +518,8 @@ export class Quarter extends THREE.Mesh {
   private choose(camera: THREE.Camera) {
     const { mask } = camera.layers;
     const view = (mask & 1) > 0;
+    const glass = mask === 1 << REFLECTED;
+    const wanted = glass ? LAKES : mask;
     matrix
       .multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
       .multiply(this.matrixWorld);
@@ -524,7 +532,10 @@ export class Quarter extends THREE.Mesh {
     const { list } = this;
     list.length = 0;
     for (const piece of this.pieces) {
-      if (!piece.level || !(piece.mask & mask) || piece.due.length) continue;
+      if (!piece.level || !(piece.mask & wanted) || piece.due.length) continue;
+      // In so small a picture small things are only grain.
+      if (glass && piece.radius < piece.centre.distanceTo(spot) * GRAIN)
+        continue;
       // Only the view itself fades; elsewhere what goes is gone.
       if (!view && !(piece.on && piece.near)) continue;
       if (!frustum.intersectsSphere(ball.set(piece.centre, piece.radius)))

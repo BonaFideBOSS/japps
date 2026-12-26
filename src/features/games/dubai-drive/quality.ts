@@ -136,7 +136,7 @@ const stops: Omit<Quality, "share">[] = [
     ratio: 2,
     samples: 4,
     occlusion: 16,
-    mirror: 256,
+    mirror: 384,
     lamps: 384,
     detail: 1024,
     trees: 1,

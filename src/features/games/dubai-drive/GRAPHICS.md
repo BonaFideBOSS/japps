@@ -110,6 +110,11 @@ day: morning, day, afternoon, sunset, dusk and night.
 - **Windows** of hand-made houses each have a number of their own that follows from their
   place: it draws curtains and blinds by day, tilts the panes a little, so that no two
   mirror the same, and lights a room of its own at night (`coat.ts`).
+- **Mirror glass**: glass walls with hardly any solid part between the panes are one flush
+  skin. Each pane swells or sinks a little and has faint waves from the rollers it was
+  made on, so the houses opposite show broken and wavy as on photographs. The live view
+  of the city that glass shows (`reflections.ts`) holds the hand-made houses as well,
+  as long as they are more than a few pixels large in it (`GRAIN` in `quarter.ts`).
 - **Night** follows 262 photographs of lakes, streets and towers after dark. Their mean
   colour strength is 15 (CIELAB C\*), a fifth of the picture is strongly coloured, and in
   busy streets only 2 to 4 % is nearly black. So the tone curve keeps colours after dark

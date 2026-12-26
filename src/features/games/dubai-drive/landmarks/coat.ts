@@ -245,6 +245,9 @@ if (kind == 0.) {
   gGlow += base * cityMirror(reflect(V, N), vWorldP) * .4 + base * vTint.a * flood;
 } else if (kind == 2.) {
   vec2 size = vGrid.xy * 12.75; float band = vGrid.z, pier = vGrid.w, depth = vTint.a * 3.1875;
+  // Hardly any wall between the panes: a skin of mirror glass, glued on flush.
+  float skin = 1. - smoothstep(.1, .14, band + pier);
+  depth = mix(depth, min(depth, .03), skin); band *= 1. - .5 * skin; pier *= 1. - .5 * skin;
   vec2 lo = vec2(pier * .5, band) * size, hi = vec2(1. - pier * .5, 1.) * size;
   vec3 T = normalize(vec3(N.z, 0., -N.x) + vec3(1e-5, 0., 0.));
   if (dot(dFdx(vWorldP), T) * dFdx(vAt.x) + dot(dFdy(vWorldP), T) * dFdy(vAt.x) < 0.) T = -T;
@@ -273,20 +276,27 @@ if (kind == 0.) {
   // By day: curtains half drawn, blinds let down, or a dark room.
   vec2 at_ = (q - lo) / w;
   float h3 = hash12(mine * 1.9 + 5.), h4 = hash12(mine * 2.7 + 8.);
-  float drawn = step(.42, h3) * max(step(at_.x, .08 + .42 * h4), step(1.02 - .4 * fract(h4 * 7.), at_.x)) * (1. - office);
+  float drawn = step(.55, h3) * max(step(at_.x, .08 + .42 * h4), step(1.02 - .4 * fract(h4 * 7.), at_.x)) * (1. - office);
   drawn = max(drawn, step(mix(.8, .72, office), fract(h3 * 11.)) * step(1. - .2 - .65 * fract(h4 * 5.), at_.y));
-  drawn *= step(.7, size.x) * step(size.y, 6.);
+  // Small panes one above the other are the skin of a tower, which only mirrors, and
+  // so are high ones with hardly any wall between them.
+  drawn *= step(.7, size.x) * step(1.45, size.y) * step(size.y, 6.) * max(step(.09, band + pier), step(size.y, 2.95));
   vec3 cloth = mix(vec3(.34, .29, .22), vec3(.42, .42, .4), step(.45, fract(h3 * 23.)));
   cloth *= 1. - .3 * (.5 + .5 * sin(q.x * 57. + 6. * h4)) * (1. - smoothstep(.02, .06, px));
-  vec3 inside = mix(tint * .5, cloth * .8, mix(.27, drawn, near)) * mix(.5, 1., lit);
+  // Cloth is seen through the tint of the glass, in the shade of the room.
+  cloth *= mix(vec3(.62), tint / max(max(tint.r, tint.g), max(tint.b, .02)) * .62, .5);
+  vec3 inside = mix(tint * mix(.5, .34, skin), cloth, mix(.2 * (1. - skin), drawn, near)) * mix(.5, 1., lit);
   inside = mix(inside, base * .3, mull);
   inside = mix(inside, wall * .55, side);
   base = mix(wall, inside, open);
   float pane = open * (1. - side) * (1. - mull);
-  // No two panes hang quite alike, and none is quite flat.
-  vec3 n2 = normalize(N + (T * (h1 - .5) + vec3(0., h2 - .5, 0.)) * .03 * near);
-  float fr = .25 + .75 * pow(1. + clamp(dot(V, n2), -1., 0.), 5.);
-  vec3 coat_ = mix(vec3(1.), tint / max(max(tint.r, tint.g), max(tint.b, .02)), .42);
+  // No two panes hang quite alike, and none is flat: each one swells or sinks a little
+  // and has faint waves from the rollers it was made on.
+  vec2 swell = (at_ - .5) * (.026 * h3 - .01) + vec2(.0014 * sin(q.x * 6.3 + 6. * h2), .0026 * sin(q.y * 7.4 + 6. * h1 + .8 * sin(q.x * 3.1)));
+  float hung = mix(.024, .009, skin);
+  vec3 n2 = normalize(N + (T * ((h1 - .5) * hung + swell.x) + vec3(0., (h2 - .5) * hung + swell.y, 0.)) * near);
+  float base_ = mix(.25, .36, skin), fr = base_ + (1. - base_) * pow(1. + clamp(dot(V, n2), -1., 0.), 5.);
+  vec3 coat_ = mix(vec3(1.), tint / max(max(tint.r, tint.g), max(tint.b, .02)), mix(.42, .58, skin));
   vec3 R = reflect(V, n2);
   gGlow += pane * fr * coat_ * cityMirror(R, vWorldP) * mix(.55, 1., lit);
   gGlow += pane * uSunColor * pow(max(dot(R, uSun), 0.), 700.) * 8. * GLINT;
