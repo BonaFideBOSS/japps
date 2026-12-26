@@ -50,6 +50,20 @@ export class Watch {
     const touch = window.matchMedia("(pointer: coarse)").matches;
     this.material = mesh.material as THREE.MeshStandardMaterial;
     this.small = this.material.map;
+    // These opaque ground drawings do not cut holes in the shadow.
+    // Keep the short-lived high-resolution image out of the shared depth pass.
+    if (!this.material.alphaTest && !this.material.alphaHash) {
+      mesh.onBeforeShadow = (
+        _renderer,
+        _scene,
+        _camera,
+        _light,
+        _geometry,
+        depth,
+      ) => {
+        if (depth instanceof THREE.MeshDepthMaterial) depth.map = null;
+      };
+    }
     this.paint = () => paint(touch ? coarse : fine);
     this.plan = plan;
     mesh.updateWorldMatrix(true, false);

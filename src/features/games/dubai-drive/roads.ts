@@ -225,29 +225,36 @@ export function roads(
       const up = p[1] + lift + step * free;
       const ly = ground(lx, lz) * (1 - free) + mid * free + up;
       const ry = ground(rx, rz) * (1 - free) + mid * free + up;
-      return { lx, ly, lz, rx, ry, rz, w, mid };
+      return { lx, ly, lz, rx, ry, rz, w, mid, free, up };
     });
     for (let i = 1; i < line.length; i++) {
       const [e, f] = [edge[i - 1], edge[i]];
       const [s, t] = [along[i - 1], along[i]];
-      if (!line[i - 1][1] && !line[i][1]) {
+      if (e.free < 1 || f.free < 1) {
+        // Close to the ground a road follows it, also where it begins to climb or to
+        // sink: as one stiff sheet it would part from the level road before it, and
+        // sand would show through.
+        const sunken = line[i - 1][1] < 0 || line[i][1] < 0;
         crease(
           [
-            [e.lx, e.lz, -e.w, s, e.w],
-            [f.lx, f.lz, -f.w, t, f.w],
-            [f.rx, f.rz, f.w, t, f.w],
-            [e.rx, e.rz, e.w, s, e.w],
+            [e.lx, e.lz, -e.w, s, e.w, e.free, e.mid, e.up],
+            [f.lx, f.lz, -f.w, t, f.w, f.free, f.mid, f.up],
+            [f.rx, f.rz, f.w, t, f.w, f.free, f.mid, f.up],
+            [e.rx, e.rz, e.w, s, e.w, e.free, e.mid, e.up],
           ],
           (piece) => {
             const first = surface.count;
-            for (const [x, z, u, v, w] of piece)
+            for (const [x, z, u, v, w, free, mid, up] of piece) {
+              const land = ground(x, z);
+              const y = land * (1 - free) + mid * free + up;
               surface.vertex(
                 x,
-                ground(x, z) + lift,
+                sunken ? y : Math.max(y, land + lift),
                 z,
                 [u, phase + v, w, v, total - v, ...lane(u, w, v)],
                 code,
               );
+            }
             for (let c = 2; c < piece.length; c++)
               surface.index.push(first, first + c - 1, first + c);
           },
@@ -316,16 +323,22 @@ function tramRails(
             y: e.ly + (e.ry - e.ly) * share + 0.008,
             z: line[k][2] - n[k][1] * u,
             data: [u, phase + along[k], e.w, along[k], total - along[k], 0, 1],
+            lie: [e.free, e.mid, e.up],
           };
         }),
       );
-      if (!line[i - 1][1] && !line[i][1]) {
+      if (edge[i - 1].free < 1 || edge[i].free < 1) {
+        const sunken = line[i - 1][1] < 0 || line[i][1] < 0;
         crease(
-          [a[0], b[0], b[1], a[1]].map((p) => [p.x, p.z, ...p.data]),
+          [a[0], b[0], b[1], a[1]].map((p) => [p.x, p.z, ...p.lie, ...p.data]),
           (piece) => {
             const first = surface.count;
-            for (const [x, z, ...data] of piece)
-              surface.vertex(x, ground(x, z) + lift + 0.008, z, data, code);
+            for (const [x, z, free, mid, up, ...data] of piece) {
+              const land = ground(x, z);
+              const y = land * (1 - free) + mid * free + up;
+              const high = sunken ? y : Math.max(y, land + lift);
+              surface.vertex(x, high + 0.008, z, data, code);
+            }
             for (let c = 2; c < piece.length; c++)
               surface.index.push(first, first + c - 1, first + c);
           },
@@ -348,6 +361,9 @@ type Edge = {
   rz: number;
   w: number;
   mid: number;
+  /** 0 on the ground, 1 where the road is free of it, and its height above it. */
+  free: number;
+  up: number;
 };
 
 /** Junction areas, kerb corners and car parks: polygons cut to terrain squares. */

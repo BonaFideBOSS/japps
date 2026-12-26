@@ -122,6 +122,8 @@ const BASE = "/dubai";
 const GROVE = 250;
 /** Squares that get real balconies, canopies and signs; PLOT in fitout.ts. */
 const PLOT = 250;
+/** Milliseconds before something that did not load is asked for again. */
+const PAUSE = 4000;
 
 const suns: Record<
   TimeOfDay,
@@ -2001,7 +2003,11 @@ export class World {
                 if (this.disposed || this.tiles.get(key) !== tile) return;
                 this.addStreet(key, tile, square, result as StreetResult);
               },
-              () => tile.streets.delete(square),
+              () => {
+                // Asked for again at once, a square that cannot be built would
+                // keep its place at the head of the queue and all others out.
+                window.setTimeout(() => tile.streets.delete(square), PAUSE);
+              },
             );
           },
         });
@@ -2371,7 +2377,7 @@ export class World {
     window.setTimeout(() => {
       store.delete(key);
       this.error = null;
-    }, 4000);
+    }, PAUSE);
   }
 
   // ----- public controls -----

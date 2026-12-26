@@ -257,11 +257,19 @@ export class Dock {
         if (!this.pieces.has(crate.piece)) continue;
         pieces.push(crate.piece as Piece);
       }
-      crate.send?.();
+      try {
+        crate.send?.();
+      } catch (error) {
+        // One broken picture must not keep all others, and whoever waits, for ever.
+        console.error("A picture could not be sent", error);
+      }
       sent += crate.bytes;
     }
-    if (pieces.length) this.land(pieces);
-    for (const call of done) call();
+    try {
+      if (pieces.length) this.land(pieces);
+    } finally {
+      for (const call of done) call();
+    }
     return sent;
   }
 
@@ -283,7 +291,19 @@ export class Dock {
     const { renderer } = this;
     const { generateMipmaps, onUpdate } = picture;
     const bands = bandsOf(picture);
+    // What it belongs to may be taken down before its turn comes. The page has given
+    // its pixels away by then, and three.js would look for them to send it again.
+    let gone = false;
+    const leave = () => {
+      gone = true;
+      this.sent.delete(picture);
+      picture.removeEventListener("dispose", leave);
+    };
+    picture.addEventListener("dispose", leave);
     const prepare = () => {
+      if (gone) return;
+      // Something drew it already, so three.js has sent all of it.
+      if (hollow(picture)) return leave();
       // Only makes room for it.
       picture.source.dataReady = false;
       picture.onUpdate = null;
@@ -294,10 +314,12 @@ export class Dock {
     bands.forEach(({ bytes, from, region, y, level }, k) => {
       const last = k === bands.length - 1;
       const send = () => {
+        if (gone) return;
         picture.generateMipmaps = last && generateMipmaps;
         const place = new THREE.Vector2(0, y);
         renderer.copyTextureToTexture(from, picture, region, place, 0, level);
         if (!last) return;
+        picture.removeEventListener("dispose", leave);
         // The pixels live on the card now; the page need not keep them, nor what is
         // called once that is so, as it may hold on to them.
         if (picture instanceof THREE.DataTexture) picture.image.data = null;
@@ -337,6 +359,10 @@ function weigh(piece: THREE.Object3D) {
     if (a instanceof THREE.BufferAttribute) bytes += a.array.byteLength;
   return bytes;
 }
+
+/** Whether the page has given the pixels of a packed picture away. */
+const hollow = (picture: THREE.Texture) =>
+  picture instanceof THREE.CompressedTexture && !picture.mipmaps?.length;
 
 interface Band {
   bytes: number;

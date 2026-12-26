@@ -317,15 +317,25 @@ export function crease(polygon: number[][], emit: (piece: number[][]) => void) {
   }
 }
 
-/** The part of a convex polygon where a·x + b·z + c >= 0. */
+/** Metres within which a corner counts as lying on the line it is cut along. */
+const ON_LINE = 1e-5;
+
+/**
+ * The part of a convex polygon where a·x + b·z + c >= 0. A corner on the line is
+ * part of it, and nothing crosses there: were one rule stricter than the other, a
+ * corner could get lost, and with it a triangle of road.
+ */
 function clip(p: number[][], a: number, b: number, c: number) {
+  const beyond = (q: number[]) => {
+    const d = q[0] * a + q[1] * b + c;
+    return Math.abs(d) <= ON_LINE ? 0 : d;
+  };
   const out: number[][] = [];
   for (let i = 0; i < p.length; i++) {
     const [u, v] = [p[i], p[(i + 1) % p.length]];
-    const du = u[0] * a + u[1] * b + c;
-    const dv = v[0] * a + v[1] * b + c;
+    const [du, dv] = [beyond(u), beyond(v)];
     if (du >= 0) out.push(u);
-    if (du * dv < 0 && Math.abs(du) > 1e-5 && Math.abs(dv) > 1e-5) {
+    if (du * dv < 0) {
       const t = du / (du - dv);
       out.push(u.map((q, k) => q + (v[k] - q) * t));
     }

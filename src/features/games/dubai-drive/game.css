@@ -257,7 +257,32 @@
   display: none;
 }
 .play-panel-fullscreen .dubai-surface {
-  min-height: 100dvh;
+  min-height: 0;
+}
+/*
+ * In fullscreen the map and its thumb controls fill what the settings leave of the
+ * screen: beside them, or below them on an upright phone. Only the settings scroll.
+ */
+.play-panel-fullscreen .dubai-play-area {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100dvh;
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  .play-panel-fullscreen:has(.dubai-play-area):not(.play-panel-collapsed) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .play-panel-fullscreen:not(.play-panel-collapsed) .dubai-play-area {
+    order: 1;
+    top: auto;
+    bottom: 0;
+    align-self: stretch;
+    height: max(52dvh, calc(100dvh - 288px));
+  }
 }
 @media (min-width: 761px) {
   .play-panel-collapsed:not(.play-panel-fullscreen) .dubai-surface {
@@ -326,13 +351,9 @@
     height: 68dvh;
     min-height: 380px;
   }
-  /* Fullscreen phones keep the map and its joystick on one screen. */
   .play-panel-fullscreen .dubai-surface {
-    height: calc(100dvh - 180px);
-    min-height: 260px;
-  }
-  .play-panel-fullscreen.play-panel-collapsed .dubai-surface {
-    height: 100dvh;
+    height: 100%;
+    min-height: 0;
   }
   .play-panel-fullscreen:not(.play-panel-collapsed)
     .game-toolbar:has(.dubai-search) {

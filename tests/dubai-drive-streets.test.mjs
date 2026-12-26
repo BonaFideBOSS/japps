@@ -128,6 +128,139 @@ test("every street has asphalt, also without a line down its middle", () => {
   }
 });
 
+/** Heights of all faces of a mesh above and below a place. */
+function heights({ position: p, index }) {
+  const cells = new Map();
+  for (let t = 0; t < index.length; t += 3) {
+    const v = [0, 1, 2].map((k) => index[t + k] * 3);
+    const face = [0, 1, 2].map((e) => v.map((q) => p[q + e]));
+    const [x0, x1, z0, z1] = [face[0], face[2]].flatMap((c) =>
+      [Math.min(...c), Math.max(...c)].map((c) => Math.floor(c / 20)),
+    );
+    for (let a = x0; a <= x1; a++)
+      for (let b = z0; b <= z1; b++) {
+        const key = a * 1000 + b;
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(face);
+      }
+  }
+  return (x, z) => {
+    const found = [];
+    const near = Math.floor(x / 20) * 1000 + Math.floor(z / 20);
+    for (const [xs, ys, zs] of cells.get(near) ?? []) {
+      const [[x0, x1, x2], [z0, z1, z2]] = [xs, zs];
+      const d = (z1 - z2) * (x0 - x2) + (x2 - x1) * (z0 - z2);
+      if (Math.abs(d) < 1e-9) continue;
+      const a = ((z1 - z2) * (x - x2) + (x2 - x1) * (z - z2)) / d;
+      const b = ((z2 - z0) * (x - x2) + (x0 - x2) * (z - z2)) / d;
+      if (Math.min(a, b, 1 - a - b) < -1e-6) continue;
+      found.push(a * ys[0] + b * ys[1] + (1 - a - b) * ys[2]);
+    }
+    return found;
+  };
+}
+
+test("no lane has a hole where its road crosses a fold of the ground", () => {
+  // 37a Street, Sheikh Mohammed bin Zayed Road and Sheikh Zayed Road at the Marina
+  // once lost triangles of up to 550 square metres, with their lines floating on sand.
+  for (const t of ["30_12", "38_9", "25_17", "24_31", "35_5"]) {
+    const packed = tile(t);
+    const made = roads(packed, ground(t), new Solid(), new Solid());
+    const above = faces(made.surface.build("aRoad", ROAD_SIZE, "aCode"));
+    let all = 0;
+    const bare = [];
+    for (const r of network(packed)) {
+      if (r.kind > 6 || !r.level || r.extra & 1) continue;
+      const half = Math.min(...r.half);
+      walk(r.line, 4, (x, z, _, [dx, dz]) => {
+        for (const u of [-0.7, -0.35, 0, 0.35, 0.7]) {
+          all++;
+          const [px, pz] = [x - dz * u * half, z + dx * u * half];
+          if (!above(px, pz)) bare.push([Math.round(px), Math.round(pz)]);
+        }
+      });
+    }
+    assert.ok(all > 1000, `${t}: ${all}`);
+    // At sharp bends the ribbon is a little narrower than its road.
+    assert.ok(
+      bare.length < all * 0.0005,
+      `${t}: ${bare.length} of ${all} places are bare, at ${bare.slice(0, 5).join(" ")}`,
+    );
+  }
+});
+
+test("a road that begins to climb follows the ground up to there", () => {
+  // The first metres of a ramp were once a stiff sheet: up to 60 cm away from the
+  // level road before it, and with the ground above its asphalt.
+  let [joints, places] = [0, 0];
+  for (const t of ["37_17", "43_12", "36_15", "73_29"]) {
+    const packed = tile(t);
+    const land = ground(t);
+    const made = roads(packed, land, new Solid(), new Solid());
+    const at = heights(made.surface.build("aRoad", ROAD_SIZE, "aCode"));
+    for (const { line, kind, half } of network(packed)) {
+      if (kind > 8 || line.every((p) => !p[1])) continue;
+      const wide = Math.min(...half) * 0.9;
+      const way = (i) => {
+        const [dx, dz] = [0, 2].map((k) => line[i][k] - line[i - 1][k]);
+        const long = Math.hypot(dx, dz) || 1;
+        return [dx / long, dz / long, long];
+      };
+      const level = (i) => !line[i - 1][1] && !line[i][1];
+      for (let i = 1; i < line.length; i++) {
+        const [x, y, z] = line[i];
+        const [dx, dz, long] = way(i);
+        if (i + 1 < line.length && level(i) !== level(i + 1)) {
+          const [ex, ez] = way(i + 1);
+          for (let u = -1; u <= 1; u += 0.2) {
+            const before = [
+              x - dz * u * wide - dx * 0.02,
+              z + dx * u * wide - dz * 0.02,
+            ];
+            const after = [
+              x - ez * u * wide + ex * 0.02,
+              z + ex * u * wide + ez * 0.02,
+            ];
+            const [a, b] = [before, after].map((p) =>
+              at(...p).filter((h) => Math.abs(h - land(...p)) < 1),
+            );
+            if (!a.length || !b.length) continue;
+            joints++;
+            const step = Math.max(
+              ...a.map((h) => Math.min(...b.map((q) => Math.abs(q - h)))),
+            );
+            assert.ok(
+              step < 0.06,
+              `${t}: a step of ${step.toFixed(2)} m at ${before.map(Math.round)}`,
+            );
+          }
+        }
+        if (level(i) || Math.min(y, line[i - 1][1]) < 0) continue;
+        if (Math.min(y, line[i - 1][1]) > 1.2) continue;
+        for (let s = 0.5; s < long; s += 1)
+          for (let u = -0.9; u <= 0.9; u += 0.2) {
+            const [px, pz] = [
+              line[i - 1][0] + dx * s - dz * u * wide,
+              line[i - 1][2] + dz * s + dx * u * wide,
+            ];
+            const found = at(px, pz);
+            if (!found.length) continue;
+            places++;
+            const over = land(px, pz) - Math.max(...found);
+            assert.ok(
+              over < 0.002,
+              `${t}: the ground lies ${over.toFixed(2)} m above a road at ${[px, pz].map(Math.round)}`,
+            );
+          }
+      }
+    }
+  }
+  assert.ok(
+    joints > 100 && places > 4000,
+    `${joints} joints, ${places} places`,
+  );
+});
+
 /** How many places on the main roads of a square lie in the opposite carriageway, and of how many. */
 function crossed(t) {
   const list = network(tile(t)).filter(

@@ -394,13 +394,87 @@ export function tramOnly(
   });
 }
 
-/** Triangle with a tram, "Do Not Stop on Tracks", an amber lamp with its panel. */
+/**
+ * Front of a tram as on the warning signs of Dubai: a line around the body, round at
+ * the shoulders and drawn in at the chin, six small lamps, two feet and a rail.
+ * `y` is the lower edge of the rail, `high` the height up to the roof.
+ */
+function tramFront(m: Street, y: number, z: number, high: number) {
+  const f = new Faces();
+  const line = high * 0.062;
+  const curve = (x: number, v: number, r: number, from: number): Point[] =>
+    Array.from({ length: 7 }, (_, k) => {
+      const t = from + (k / 6) * (Math.PI / 2);
+      return [x + Math.cos(t) * r, v + Math.sin(t) * r];
+    });
+  /** The right half of the outline from the chin to the roof, so far inside of it. */
+  const half = (by: number): Point[] => {
+    const [w, top, low] = [high * 0.33 - by, high - by, high * 0.13 + by];
+    const [chin, shoulder] = [high * 0.21 - by, high * 0.17 - by];
+    return [
+      [0, low],
+      ...curve(w * 0.93 - chin, low + chin, chin, -Math.PI / 2),
+      ...curve(w - shoulder, top - shoulder, shoulder, 0),
+      [0, top],
+    ];
+  };
+  const quad = (points: Point[], side: number) => {
+    const [a, b, c, d] = points.map(([u, v]): Vec => [u * side, y + v, z]);
+    if (side > 0) f.quad(a, b, c, d);
+    else f.quad(d, c, b, a);
+  };
+  const [outer, inner] = [half(0), half(line)];
+  const dot = high * 0.016;
+  for (const side of [1, -1]) {
+    for (let i = 1; i < outer.length; i++)
+      quad([outer[i - 1], outer[i], inner[i], inner[i - 1]], side);
+    for (const [u, v] of [
+      [0.19, 0.42],
+      [0.12, 0.35],
+      [0.21, 0.33],
+    ].map((p) => p.map((q) => q * high)))
+      quad(
+        [
+          [u - dot, v - dot],
+          [u + dot, v - dot],
+          [u + dot, v + dot],
+          [u - dot, v + dot],
+        ],
+        side,
+      );
+    // The feet spread down to the rail.
+    quad(
+      [
+        [high * 0.22, high * 0.04],
+        [high * 0.31, high * 0.04],
+        [high * 0.25, high * 0.17],
+        [high * 0.17, high * 0.15],
+      ],
+      side,
+    );
+    quad(
+      [
+        [0, 0],
+        [high * 0.36, 0],
+        [high * 0.36, high * 0.045],
+        [0, high * 0.045],
+      ],
+      side,
+    );
+  }
+  f.into(m, paint(DARK, 0.1));
+}
+
+/**
+ * Triangle with a tram, "Do Not Stop on Tracks", an amber warning lamp and its panel.
+ * The lamp is a field of small points in a dark case: it warns, but lights no street.
+ */
 export function noStopOnTracks(m: Street, [x, y, z]: Vec, turn: number) {
   m.at(x, y, z, turn, () => {
     m.bar(
       [
         [0, 0, 0],
-        [0, 4.15, 0],
+        [0, 4.4, 0],
       ],
       0.045,
       GREY,
@@ -413,33 +487,64 @@ export function noStopOnTracks(m: Street, [x, y, z]: Vec, turn: number) {
       color: "#f4f3ee",
       layer: 1,
     });
-    tram(m, 3.27, 0.054, 0.2, DARK);
-    m.box([0, 2.12, 0.036], [0.84, 0.82, 0.014], paint("#1b1c1e", 0.1));
-    m.box([0, 2.135, 0.042], [0.81, 0.79, 0.012], paint("#f1f0ec", 0.25));
+    tramFront(m, 3.18, 0.066, 0.295);
+    // The plate has round corners and a thin black line around it.
+    m.box([0, 2.025, 0.034], [0.8, 0.96, 0.012], paint("#8b9094", 0.3));
+    shape(m, "tile", [0, 2.505, 0.05], 0, {
+      size: 0.905,
+      tall: 0.985,
+      color: "#1b1c1e",
+    });
+    shape(m, "tile", [0, 2.505, 0.052], 0, {
+      size: 0.875,
+      tall: 0.955,
+      color: "#f1f0ec",
+      layer: 1,
+    });
     rows(
       m,
-      [0, 2.53, 0.052],
+      [0, 2.505, 0.054],
       0,
-      [0.78, 0.76],
+      [0.86, 0.94],
       [
-        { words: "ممنوع", high: 0.075, color: DARK, air: 0.035 },
-        { words: "الوقوف", high: 0.075, color: DARK, air: 0.035 },
-        { words: "على السكة", high: 0.075, color: DARK, air: 0.045 },
-        { words: "Do Not Stop", high: 0.085, color: DARK, air: 0.03 },
-        { words: "on Tracks", high: 0.085, color: DARK, air: 0.03 },
+        { words: "ممنوع", high: 0.088, color: DARK, air: 0.042, layer: 2 },
+        { words: "الوقوف", high: 0.088, color: DARK, air: 0.042, layer: 2 },
+        { words: "على السكة", high: 0.088, color: DARK, air: 0.05, layer: 2 },
+        { words: "Do Not Stop", high: 0.097, color: DARK, air: 0.03, layer: 2 },
+        { words: "on Tracks", high: 0.097, color: DARK, air: 0.03, layer: 2 },
       ],
     );
-    m.box([0, 3.86, 0.02], [0.3, 0.27, 0.1], paint("#1d1e20"));
+    const eye = 4.14;
+    const black = paint("#1d1e20", 0.2);
+    m.box([0, eye - 0.18, 0.03], [0.36, 0.36, 0.11], black);
     m.bar(
       [
-        [0, 3.99, 0.07],
-        [0, 3.99, 0.08],
+        [0, eye, 0.08],
+        [0, eye, 0.094],
       ],
-      0.1,
-      lamp("#ff9a1f", 1),
-      12,
+      0.152,
+      paint("#2c1a08", 0.35),
+      24,
     );
-    m.box([0, 4.2, 0], [0.36, 0.03, 0.3], paint("#20252d"), 0, 0.25);
+    // Points in rings, brighter than the dark glass they sit in.
+    // Any stronger, and lights.ts would hang a flare as wide as the case over it.
+    const glow = lamp("#ff9d1c", 0.5);
+    const f = new Faces();
+    const r = 0.0095;
+    for (let ring = 0; ring < 6; ring++)
+      for (let k = 0; k < Math.max(ring * 6, 1); k++) {
+        const t = (k / Math.max(ring * 6, 1)) * Math.PI * 2;
+        const [u, v] = [Math.sin(t), Math.cos(t)].map((q) => q * ring * 0.0265);
+        f.quad(
+          [u - r, eye + v - r, 0.107],
+          [u + r, eye + v - r, 0.107],
+          [u + r, eye + v + r, 0.107],
+          [u - r, eye + v + r, 0.107],
+        );
+      }
+    f.into(m, glow);
+    // Solar panel above it, tilted to the sky.
+    m.box([0, 4.47, -0.02], [0.3, 0.025, 0.24], paint("#20252d"), 0, 0.5);
   });
 }
 

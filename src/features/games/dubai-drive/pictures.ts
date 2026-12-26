@@ -35,6 +35,11 @@ export function toTexture(image: Picture, srgb = false): THREE.Texture {
   texture.flipY = false;
   texture.anisotropy = 8;
   texture.needsUpdate = true;
+  // Its pixels are gone by then. If anything still names it, such as the material that
+  // three.js shares between all shadows, it must not be sent again.
+  texture.addEventListener("dispose", () => {
+    Object.assign(texture, { version: 0 });
+  });
   return texture;
 }
 

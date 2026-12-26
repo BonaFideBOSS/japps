@@ -642,6 +642,7 @@ function furniture(
 ) {
   const { p_c, p_k, p_xz, p_y, p_a, p_m, p_t } = arrays;
   const [from, to] = range(p_c, c);
+  if (from === to) return;
   const cycle = turnsOf(arrays);
   for (let i = from; i < to; i++) {
     const kind = p_k[i];
