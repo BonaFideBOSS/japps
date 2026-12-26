@@ -6,7 +6,6 @@ import * as THREE from "three";
 import {
   fabric,
   facade,
-  grow,
   lamp,
   leaf,
   Model,
@@ -163,59 +162,6 @@ export function padelIslands() {
         1.05,
         BLACK,
       );
-  });
-  return m.build();
-}
-
-/**
- * Lake D: its south-west third is dry and fenced off (Khaleej Times, 19 February
- * 2026; satellite picture of 13 December 2026). What is built there so far is in
- * no picture, so only the ground and the fence are here.
- */
-const BAY: Point[] = [
-  [-68, -46],
-  [-64, -38],
-  [-62, -27],
-  [-67, -11],
-  [-56, -1],
-  [-53, 9],
-  [-49, 22],
-  [-37, 41],
-  [-26, 51],
-  [-15, 58],
-  [4, 63],
-  [19, 64],
-  [28, 61],
-  [43, 52],
-  [50, 45],
-  [58, 52],
-  [58, 25],
-  [58, -14],
-  [34, -58],
-  [15, -55],
-  [4, -54],
-  [-9, -56],
-  [-19, -59],
-  [-28, -64],
-  [-47, -60],
-];
-export function bay360() {
-  const m = new Model(500);
-  const sand = stone("#cdb88f");
-  // High enough to lie above the water, which rises towards the shore.
-  m.solid(BAY, -1.4, 1.2, stone("#b8a680"), sand);
-  // White hoarding all around.
-  const ring = grow(BAY, -0.8);
-  ring.forEach((a, i) => {
-    const b = ring[(i + 1) % ring.length];
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const [x, z] = along(a, b, 0.5);
-    m.box(
-      [x, 1.1, z],
-      [l + 0.05, 2.4, 0.08],
-      paint("#e9e6de", 0.08),
-      Math.atan2(a[1] - b[1], b[0] - a[0]),
-    );
   });
   return m.build();
 }

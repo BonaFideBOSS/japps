@@ -13,6 +13,18 @@ export const pixel = { value: 0.002 };
 
 const is = (part: keyof typeof PART) => `part == ${PART[part]}.`;
 
+/** 1 while the sites rest, set by index.ts after the rule in moves.ts. */
+export const rest = { value: 0 };
+
+/** Nothing drawn by a mesh is thinner than a pixel, whichever picture it is for. */
+export function keepPixel(mesh: THREE.Mesh) {
+  const size = new THREE.Vector2();
+  mesh.onBeforeRender = (renderer) => {
+    const target = renderer.getRenderTarget();
+    pixel.value = 2 / (target?.height ?? renderer.getDrawingBufferSize(size).y);
+  };
+}
+
 /** `partAt(part, p)` is the place in the world of a corner `p` of a part. */
 const placing = /* glsl */ `
 attribute vec3 aMast, aHead, aArm;
@@ -78,7 +90,7 @@ export function barSkin() {
     depthWrite: false,
   });
   return patch(material, "dubai-bars", {
-    uniforms: { uPixel: pixel },
+    uniforms: { uPixel: pixel, uRest: rest },
     vertexHead: /* glsl */ `
 attribute vec3 aOther, aEnds; attribute vec4 aBar;
 uniform float uPixel;
@@ -149,6 +161,7 @@ if (cover < .004) discard;`,
 export function blockSkin() {
   const material = new THREE.MeshStandardMaterial();
   return patch(material, "dubai-blocks", {
+    uniforms: { uRest: rest },
     vertexHead: /* glsl */ `
 attribute vec4 aBit;
 varying vec3 vTone, vOwn; varying vec2 vHue;
@@ -191,6 +204,7 @@ export const clock = {
   uWind: shared.uWind,
   uGust: shared.uGust,
   uAir: shared.uAir,
+  uRest: rest,
   uPixel: pixel,
 };
 export { placing };

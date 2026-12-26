@@ -3,9 +3,10 @@
 // openings, railings and garden walls. Measured on photographs from the street,
 // December 2026.
 import * as THREE from "three";
-import { type Finish, facade, metal, paint, type Vec } from "./coat";
+import { type Finish, facade, leaf, metal, paint, type Vec } from "./coat";
 import { Faces } from "./jlt-kit";
 import { adopt, type Point } from "./kit";
+import { plant } from "./street-green";
 import { block, near, pane, rod, Street } from "./street-kit";
 import { faces, lathe, raw } from "./street-shapes";
 
@@ -333,6 +334,34 @@ export function spot(m: Street, [x, y, z]: Vec, r: number, look: Finish) {
       [x - r, y, z + r],
     )
     .into(m, look);
+}
+
+/**
+ * Clipped hedge for places one passes at some distance: a block in leaf colour with
+ * loose bushes that break its upper edge. A tenth of the triangles of `clipped`.
+ */
+export function hedgeBlock(
+  m: Street,
+  [x0, x1]: Point,
+  [y0, y1]: Point,
+  [z0, z1]: Point,
+  green: "ficus" | "lime" | "box" = "ficus",
+) {
+  const hex = { ficus: "#33451f", lime: "#5c6e2b", box: "#3d4a26" }[green];
+  chest(m, [x0, x1], [y0, y1 - 0.12], [z0, z1], leaf(hex));
+  const n = Math.max(Math.round((x1 - x0) / 1.5), 1);
+  for (const i of count(0, n - 1))
+    plant(
+      m,
+      [x0 + ((i + 0.5) * (x1 - x0)) / n, y1 - 0.5, (z0 + z1) / 2],
+      "bush",
+      {
+        wide: Math.max((x1 - x0) / n, z1 - z0) * 1.02,
+        high: 0.52,
+        green,
+        seed: i * 7 + x0,
+      },
+    );
 }
 
 /** A box from corner to corner, for slabs, piers and frames. */

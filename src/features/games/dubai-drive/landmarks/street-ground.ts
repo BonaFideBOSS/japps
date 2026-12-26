@@ -52,6 +52,10 @@ const LAID = {
   setts: 22,
   /** Yellow slabs with knobs before a crossing. */
   studs: 23,
+  /** Cement slabs of 40 by 20 cm in running bond, two greys, trodden smooth. */
+  cycleway: 24,
+  /** Bricks like `clay`, laid across the way as on most pavements here. */
+  across: 25,
 } as const;
 export type Laid = keyof typeof LAID;
 
@@ -81,6 +85,8 @@ const HUES: Record<Laid, string> = {
   succulents: "#474a2b",
   setts: "#6b665f",
   studs: "#c2a35a",
+  cycleway: "#5a5e61",
+  across: "#776863",
 };
 
 export interface Look {
@@ -114,12 +120,22 @@ vec3 groundN;
 ${mirror}
 ${asphalt}
 // How much of a pixel a joint takes, w metres wide and d metres away.
-float seam(float d, float w, float px) { return smoothstep(w * .5 + px, w * .5 - min(px, w * .4), d) * min(w * 1.3 / px, 1.); }`,
+// Where a stone is no larger than a few pixels only the mean of it is left, or else
+// the ground breaks up into dots and arcs that crawl with every step.
+float gUnit;
+float seam(float d, float w, float px) {
+  float line = smoothstep(w * .5 + px, w * .5 - min(px, w * .4), d) * min(w * 1.3 / px, 1.);
+  return mix(line, min(w * 2. / gUnit, 1.), smoothstep(.16, .4, px / gUnit));
+}`,
     color: /* glsl */ `
 float code = floor(vOn.z + .5), coat_ = floor(code / 32.), kind = code - coat_ * 32.;
 vec2 at = vOn.xy; float px = max(max(fwidth(at.x), fwidth(at.y)) * .7, 1e-4);
 vec4 n1 = noise4(at * .33 + 3.), n2 = noise4(at * 2.3 + 11.);
-float close = 1. - smoothstep(.0012, .012, px), mid = 1. - smoothstep(.02, .16, px), worn = vHue.a;
+// Size of one stone in metres.
+gUnit = kind < 4.5 ? .133 : kind < 6.5 ? 1. : kind < 7.5 ? .6 : kind < 8.5 ? .45 : kind < 13.5 ? .3 : kind < 14.5 ? .6
+  : kind > 16.5 && kind < 17.5 ? .41 : kind > 17.5 && kind < 18.5 ? .8 : kind > 19.5 && kind < 20.5 ? .1
+  : kind > 22.5 && kind < 23.5 ? .4 : kind > 23.5 && kind < 24.5 ? .267 : .133;
+float close = 1. - smoothstep(.0012, .012, px), mid = 1. - smoothstep(.12, .38, px / gUnit), worn = vHue.a;
 float grain = (hash12(floor(at * 420.)) - .5) * close + (noise4(at * 55.).r - .5) * .4 * (1. - smoothstep(.006, .03, px));
 vec3 own = vHue.rgb * vHue.rgb, c = own; vec2 lean = vec2(0.); gRough = .86;
 float gap = 0.;
@@ -139,7 +155,7 @@ if (kind < .5) {
   c *= (1. + (h1 - .5) * mix(.2, .36, worn) * mid) * (.84 + .28 * n1.g + .1 * (n2.r - .5)) * (1. + grain * .35);
   c *= 1. - worn * .25 * smoothstep(.68, .86, noise4(at * .55 + 17.).b);
   c = mix(c, vec3(.3, .28, .235) * (.75 + .5 * n2.g), seam(d, .0075, px) * (.6 + .3 * n2.b));
-  lean = ((step(vec2(.05, .1), f) * 2. - 1.) * step(e, e.yx) * smoothstep(.013, .003, d) * .45 + (vec2(h1, h2) - .5) * .05) * mix(.2, 1., close);
+  lean = ((step(vec2(.05, .1), f) * 2. - 1.) * step(e, e.yx) * smoothstep(.013, .003, d) * .45 + (vec2(h1, h2) - .5) * .05) * mix(.2 * mid, 1., close);
   if (!red) lean = lean.yx;
   gRough = .82;
 } else if (kind > 16.5 && kind < 17.5) {
@@ -155,27 +171,32 @@ if (kind < .5) {
 } else if (kind > 17.5 && kind < 18.5) {
   vec2 size = vec2(.6, 1.2), cell = floor(at / size), f = mod(at, size), e = min(f, size - f); float h1 = hash12(cell + 9.);
   // Veins flow through all slabs in one direction, folded and torn on the way.
-  vec2 w = at + (noise4(at * .8 + 3.).rg - .5) * 1.3 + (noise4(at * 3.1).rg - .5) * .36 + (noise4(at * 13.).rg - .5) * .07; float run = w.x * .8 + w.y * 1.2, across = w.y - w.x;
+  vec2 w = at + (noise4(at * .7 + 3.).rg - .5) * .62 + (noise4(at * 2.7).rg - .5) * .3 + (noise4(at * 11.).rg - .5) * .1; float run = w.x * .8 + w.y * 1.2, across = w.y - w.x;
   float wide = noise4(vec2(run * 9., across * 1.1)).r, slim = noise4(vec2(run * 57., across * 3.4) + 9.).g, hair = mix(.5, noise4(vec2(run * 150., across * 7.) + 31.).b, 1. - smoothstep(.004, .02, px));
-  float vein = smoothstep(.44, .78, wide * .5 + slim * .32 + hair * .22);
-  c = mix(own * .15, own * 1.12 + .004, vein * (.42 + .6 * slim)) * (1. + (h1 - .5) * .16);
+  float vein = smoothstep(.34, .8, wide * .4 + slim * .3 + hair * .12 + noise4(w * vec2(1.3, 2.1) + 40.).b * .18);
+  c = mix(own * .14, own * .6, vein * (.5 + .5 * slim)) * (1. + (h1 - .5) * .22);
   c = mix(c, vec3(.2, .16, .12), .2 * smoothstep(.62, .8, n1.b)); c = mix(c, c * .4, seam(min(e.x, e.y), .004, px) * .8);
   vec3 way = normalize(vRay), up_ = normalize(vGroundN);
   float fr = .05 + .95 * pow(1. + clamp(dot(way, up_), -1., 0.), 5.), dull = worn * .5 * smoothstep(.45, .75, noise4(at * .45 + 23.).g);
-  gGlow += fr * cityMirror(reflect(way, up_), vRay + cameraPosition) * (.24 - dull * .2); gRough = .2 + dull * .5;
-} else if (kind > 18.5 && kind < 19.5) {
-  vec2 size = vec2(.1, .2), p = at; float row = floor(p.x / size.x); p.y += mod(row, 2.) * .1;
+  gGlow += fr * cityMirror(reflect(way, up_), vRay + cameraPosition) * (.2 - dull * .16);
+  // The house opposite and the storey above hide most of the bright sky from it.
+  gRough = .46 + dull * .3;
+} else if ((kind > 18.5 && kind < 19.5) || kind > 24.5) {
+  bool over = kind > 24.5; vec2 size = vec2(.1, .2), p = over ? at.yx : at; float row = floor(p.x / size.x); p.y += mod(row, 2.) * .1;
   vec2 cell = vec2(row, floor(p.y / size.y)), f = mod(p, size), e = min(f, size - f);
   float d = min(e.x, e.y), h1 = hash12(cell + 9.), h2 = hash12(cell + 71.);
-  c *= 1. + (h1 - .5) * mix(.24, .42, worn) * mid;
-  c = mix(c, c * vec3(.74, .8, .92), step(.86, h2) * .7 * mid);
-  c *= .84 + .3 * n1.g + .1 * (n2.r - .5);
-  c *= 1. - worn * .2 * smoothstep(.68, .86, noise4(at * .55 + 17.).b);
+  c *= 1. + (h1 - .5) * mix(.24, .9, worn) * mid;
+  // Dark grey ones among them, in some places a whole patch.
+  c = mix(c, own.ggg * vec3(.68, .6, .59), step(.95 - .3 * smoothstep(.56, .74, noise4(at * .31 + 7.).r) * worn, h2) * .85 * mid);
+  c *= .84 + .3 * n1.g + .12 * (n2.r - .5);
+  c *= 1. - worn * .5 * smoothstep(.58, .86, noise4(at * .55 + 17.).b);
+  // Dust dulls all of it, thicker by patches; pale sand in thin joints.
+  c = mix(c, vec3(.27, .25, .247), worn * (.12 + .4 * smoothstep(.35, .8, n1.r)));
   c *= 1. + grain * .34;
-  // Sand in the joints, swept out here and there.
-  c = mix(c, vec3(.4, .335, .265) * (.75 + .5 * n2.g), seam(d, .0085, px) * (.62 + .3 * n2.b));
-  lean = ((step(size * .5, f) * 2. - 1.) * step(e, e.yx) * smoothstep(.013, .003, d) * .45 + (vec2(h1, h2) - .5) * .05) * mix(.2, 1., close);
-  gRough = .84;
+  c = mix(c, vec3(.37, .335, .305) * (.75 + .5 * n2.g), seam(d, .0065, px) * (.55 + .3 * n2.b));
+  lean = ((step(size * .5, f) * 2. - 1.) * step(e, e.yx) * smoothstep(.013, .003, d) * .45 + (vec2(h1, h2) - .5) * .05) * mix(.2 * mid, 1., close);
+  if (over) lean = lean.yx;
+  gRough = .86;
 } else if (kind > 19.5 && kind < 20.5) {
   vec2 cell = floor(at / .1), f = mod(at, .1), e = min(f, .1 - f); float h1 = hash12(cell + 9.), h2 = hash12(cell + 71.);
   c *= (1. + (h1 - .5) * .2 * mid) * (.85 + .24 * n1.g + .1 * (n2.r - .5));
@@ -209,6 +230,14 @@ if (kind < .5) {
   c *= (1. + (h1 - .5) * .18 * mid) * (.8 + .3 * n1.g + .16 * (n2.r - .5)) * (1. - .34 * worn * smoothstep(.5, .8, noise4(at * 1.7 + 17.).b)) * (1. + grain * .3);
   c *= mix(.94, 1.1, smoothstep(.014, .01, r) * close); c = mix(c, c * .42, seam(min(e.x, e.y), .006, px));
   lean = q / .0135 * smoothstep(.018, .0125, r) * smoothstep(.006, .012, r) * .8 * close; gRough = .8;
+} else if (kind > 23.5 && kind < 24.5) {
+  vec2 size = vec2(.2, .4), p = at; float row = floor(p.x / size.x); p.y += mod(row, 2.) * .2;
+  vec2 cell = vec2(row, floor(p.y / size.y)), f = mod(p, size), e = min(f, size - f);
+  float d = min(e.x, e.y), h1 = hash12(cell + 9.), h2 = hash12(cell + 71.);
+  c *= mix(1., mix(.84, 1.2, step(.56, h1)) + (h2 - .5) * .12, mid) * (.88 + .22 * n1.g + .08 * (n2.r - .5));
+  c *= 1. - worn * .25 * smoothstep(.62, .84, noise4(at * .5 + 17.).b);
+  c = mix(c, c * .42, seam(d, .006, px) * .85) * (1. + grain * .22);
+  lean = (vec2(h1, h2) - .5) * .03 * close; gRough = .52 + .3 * n2.g;
 } else if (kind < 4.5 || kind > 14.5) {
   // Blocks and bricks: which one, and where on it.
   vec2 size = vec2(.1, .2), cell, f, p = at;
@@ -239,7 +268,7 @@ if (kind < .5) {
   // Rubber, oil and chewing gum.
   c *= 1. - worn * (.24 * smoothstep(.68, .86, noise4(at * .55 + 17.).b) + .3 * smoothstep(.93, .96, noise4(at * 3.7 + 5.).a) * close);
   c *= 1. + grain * .36;
-  lean = ((step(size * .5, f) * 2. - 1.) * step(e, e.yx) * smoothstep(.013, .003, d) * .5 + (vec2(h1, h2) - .5) * .05) * mix(.2, 1., close);
+  lean = ((step(size * .5, f) * 2. - 1.) * step(e, e.yx) * smoothstep(.013, .003, d) * .5 + (vec2(h1, h2) - .5) * .05) * mix(.2 * mid, 1., close);
   if (kind < 1.5 || kind > 2.5) {} else lean = mat2(.7071, -.7071, .7071, .7071) * lean;
   if (kind > 14.5) lean = lean.yx;
   c = mix(c, own * 1.42 + .02, rim * .5);

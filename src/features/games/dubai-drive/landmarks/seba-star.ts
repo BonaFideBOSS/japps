@@ -12,7 +12,7 @@ import { letters } from "./street-signs";
 
 type To = (p: Point) => Point;
 
-const HEX = "#c6c8c8";
+const HEX = "#b6b9bb";
 const SKIN = hung(HEX, 1.6, 1.65, 0.04);
 const WHITE = paint(HEX, 0.05);
 const UNDER = paint("#8d8a84", 0.03);
@@ -113,9 +113,9 @@ export function star(m: Street, to: To) {
     n: number,
     [p, q]: Point = [0, 0],
   ) => {
-    const inner = arc(a, mid, b, 8);
+    const inner = arc(a, mid, b, 6);
     const edge = inner.map(([x, z], i): Point => {
-      const t = i / 8;
+      const t = i / 6;
       const s = Math.sin(
         Math.min(Math.max(p + (1 - p - q) * t, 0), 1) * Math.PI,
       );
@@ -164,8 +164,8 @@ export function star(m: Street, to: To) {
     [-827.9, -823.6],
     [-822.2, -817.6],
   ]) {
-    const line = arc([x0, 1048.35], [(x0 + x1) / 2, 1050.6], [x1, 1048.65], 8);
-    const back = line.map((_, i): Point => [x0 + ((x1 - x0) * i) / 8, 1048.7]);
+    const line = arc([x0, 1048.35], [(x0 + x1) / 2, 1050.6], [x1, 1048.65], 6);
+    const back = line.map((_, i): Point => [x0 + ((x1 - x0) * i) / 6, 1048.35]);
     for (let k = 0; k < N; k++)
       deck(m, line.map(to), back.map(to), base + FOOT + F * k - 0.14, ROUND);
   }

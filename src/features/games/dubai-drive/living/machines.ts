@@ -7,7 +7,8 @@ import * as THREE from "three";
 import { thrift } from "../layers";
 import { craneLamps } from "./crane-lamps";
 import { machineBars, machineBlocks } from "./crane-shape";
-import { barSkin, blockSkin, pixel } from "./crane-skin";
+import { barSkin, blockSkin, keepPixel } from "./crane-skin";
+import { seedOf } from "./moves";
 
 export const KIND = { level: 0, flat: 1, luffer: 2, hoist: 3 } as const;
 
@@ -54,12 +55,6 @@ function numbers(count: number) {
 }
 const hex = (v: string) =>
   [1, 3, 5].map((i) => Number.parseInt(v.slice(i, i + 2), 16) / 255);
-
-/** A number between 0 and 1 that belongs to a place. */
-export const seedOf = ([x, z]: readonly [number, number]) => {
-  const v = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453;
-  return v - Math.floor(v);
-};
 
 export class Machines {
   readonly group = new THREE.Group();
@@ -108,14 +103,7 @@ export class Machines {
     this.lamps.geometry.instanceCount = 0;
     this.lamps.frustumCulled = false;
     this.group.add(this.lamps);
-    // Bars are never thinner than a pixel, whichever picture they are drawn into.
-    const size = new THREE.Vector2();
-    for (const m of [...this.meshes.slice(1), this.lamps])
-      m.onBeforeRender = (renderer: THREE.WebGLRenderer) => {
-        const target = renderer.getRenderTarget();
-        pixel.value =
-          2 / (target?.height ?? renderer.getDrawingBufferSize(size).y);
-      };
+    for (const each of [...this.meshes.slice(1), this.lamps]) keepPixel(each);
   }
 
   /** Puts the masts on the ground, as far as that is known by now. */

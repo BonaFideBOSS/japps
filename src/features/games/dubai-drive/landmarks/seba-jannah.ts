@@ -145,6 +145,22 @@ function lane(f: Front) {
     ],
     WHITE,
   );
+  // Cradle of the painters on its ropes before the loggias.
+  near(m, () => {
+    const alu = metal("#8d9092", 0.05);
+    m.box([7.5, 21.25, 0.75], [4.9, 0.12, 0.7], alu);
+    for (const z of [0.42, 1.08])
+      for (const y of [21.75, 22.3, 22.75])
+        rod(m, [5.05, y, z, 9.95, y, z], 0.025, alu, 4);
+    for (const x of [5.05, 6.3, 7.5, 8.7, 9.95])
+      for (const z of [0.42, 1.08])
+        rod(m, [x, 21.3, z, x, 22.75, z], 0.025, alu, 4);
+    for (const x of [5.2, 9.8]) {
+      m.box([x, 22.75, 0.75], [0.3, 0.45, 0.3], alu);
+      rod(m, [x, 23.2, 0.75, x, TOP + 1.4, 0.75], 0.012, alu, 3);
+      rod(m, [x, TOP + 1.4, 1, x, TOP + 0.6, -2.4], 0.06, alu, 4);
+    }
+  });
   // House, fin and dishes on the roof.
   f.box([6, TOP, 14, 31.2], [-7, -1.6], TILE);
   f.box([13.3, TOP, 14.2, 33.6], [-7, -0.8], WHITE);

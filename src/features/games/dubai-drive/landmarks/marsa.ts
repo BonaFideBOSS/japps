@@ -13,6 +13,7 @@ import { junctionGround } from "./marsa-ground";
 import { horizonFoot } from "./marsa-horizon";
 import { horizonDeck, horizonTower } from "./marsa-horizon-tower";
 import { marsaPart } from "./marsa-kit";
+import { marinaLiving } from "./marsa-living";
 import { millenniumTower } from "./marsa-millennium";
 import { millenniumFoot } from "./marsa-millennium-foot";
 import {
@@ -24,19 +25,20 @@ import {
   teaKiosk,
 } from "./marsa-outlet";
 import { carPark, trackSigns } from "./marsa-park";
+import { marinaResidence } from "./marsa-residence";
 import { alongTheTram, junctionThings, sideRoadSigns } from "./marsa-street";
 import { walkGround, walkThings } from "./marsa-walk";
 import { wavesTower } from "./marsa-waves";
 import { yachtBay } from "./marsa-yacht";
 import type { Street } from "./street-kit";
 
-/** Things with a front of their own: place in the plan, and where they look. */
-const facing = (
-  name: string,
-  at: Point,
+/** A thing with a front of its own, at a place of a larger model. */
+const stand = (
+  m: Street,
+  [x, z]: Point,
   turn: number,
   build: (m: Street) => void,
-) => marsaPart(name, at, (m) => m.at(0, 0, 0, turn, () => build(m)), [80, 160]);
+) => m.at(x, 0, z, turn, () => build(m));
 
 /** Towards Al Marsa Street. */
 const MARSA = 0.84;
@@ -61,8 +63,11 @@ export const marsa = [
   marsaPart(
     "Fences and signals at the junction of Al Marsa Street",
     GROUND,
-    junctionThings,
-    [70, 240],
+    (m, near) => {
+      junctionThings(m, near);
+      trackSigns(m, near);
+    },
+    [80, 260],
   ),
   marsaPart(
     "Guard rails of the tram at Al Sayorah Street",
@@ -76,7 +81,6 @@ export const marsa = [
     carPark,
     [80, 260],
   ),
-  marsaPart("Signs beside the tram", [-478, 892], trackSigns, [70, 220]),
   marsaPart("Dream Tower", [-381, 836], dreamTower, [140, 600]),
   marsaPart("Horizon Tower", [-250.6, 680], horizonTower, [150, 700]),
   marsaPart("Podium of Horizon Tower", [-285, 672], horizonDeck, [90, 420]),
@@ -108,12 +112,8 @@ export const marsa = [
   ),
   marsaPart("Southern end of Dreams Tower B", [-442, 822], dreamsB, [130, 420]),
   marsaPart("The Waves A", [-527, 791], wavesTower, [170, 700]),
-  marsaPart(
-    "Signs at Al Thamaneen Street",
-    [-330, 831],
-    sideRoadSigns,
-    [70, 220],
-  ),
+  marsaPart("Marina Residence", [-195, 606], marinaResidence, [150, 700]),
+  marsaPart("Marina Living", [-514, 979], marinaLiving, [150, 700]),
   marsaPart("Millennium Place", [-329.6, 775.8], millenniumTower, [150, 700]),
   marsaPart("Foot of Millennium Place", [-300, 766], millenniumFoot, [90, 400]),
   marsaPart("Bakery at Millennium Place", [-316, 797], (m, near) => {
@@ -127,6 +127,9 @@ export const marsa = [
       blockA(m, near);
       centralShops(m, near);
       louvreWall(m, near);
+      // Alone, things as small as these would rank last when memory runs short.
+      stand(m, near([-399, 901.3]), MARSA, oudKiosk);
+      stand(m, near([-401.9, 904.4]), MARSA, smokeShop);
     },
     [110, 600],
   ),
@@ -136,6 +139,7 @@ export const marsa = [
     (m, near) => {
       blockB(m, near);
       outlet(m, near);
+      stand(m, near([-459.75, 879.2]), -0.775, teaKiosk);
     },
     [100, 500],
   ),
@@ -154,16 +158,14 @@ export const marsa = [
     (m, near) => {
       dreamShops(m, near);
       dreamGarden(m, near);
+      sideRoadSigns(m, near);
     },
     [110, 400],
   ),
-  facing("Tea kiosk at Central 1 Dubai", [-459.75, 879.2], -0.775, teaKiosk),
   marsaPart(
     "Garden wall at Central 1 Dubai",
     [-455, 868],
     betweenBlocks,
     [90, 260],
   ),
-  facing("Perfume kiosk at Central 1 Dubai", [-399, 901.3], MARSA, oudKiosk),
-  facing("Smoke shop at Central 1 Dubai", [-401.9, 904.4], MARSA, smokeShop),
 ];

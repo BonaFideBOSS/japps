@@ -2,6 +2,7 @@
 // for what is needed next and tells the mixer where the listener is. Loaded only
 // once the player has clicked or pressed a key with the sound turned on.
 import { BLOCK, type MapIndex, TILE } from "../grid";
+import { heard } from "../living/heard";
 import type { Pose } from "../places";
 import { shared } from "../shaders";
 import { gustAt } from "../wind";
@@ -25,6 +26,10 @@ export interface City {
   terrain(x: number, z: number): number | null;
   /** Strength of dunes, below 0 for rock. */
   dunes(x: number, z: number): number;
+  /** Strength of the rain, light of a flash and strength of a dust storm, 0 to 1. */
+  raining?: number;
+  flash?: number;
+  dusty?: number;
 }
 
 type Job = Order extends infer O
@@ -151,6 +156,7 @@ export class Ambience {
       return;
     }
     const now = context.currentTime;
+    this.strike(city);
     if (this.step === STEPS && Math.abs(now - this.lastPlan) >= PLAN) {
       this.lastPlan = now;
       this.step = 0;
@@ -185,7 +191,21 @@ export class Ambience {
     ground: null,
     dunes: 0,
     speed: 0,
+    rain: 0,
+    dust: 0,
   };
+  private lit = false;
+
+  /** Every flash is followed by its thunder, two to six kilometres away. */
+  private strike(city: City) {
+    const lit = (city.flash ?? 0) > 0.12;
+    if (lit && !this.lit)
+      this.mixer.thunder(2 + 4 * Math.random(), Math.random() * 2 - 1);
+    this.lit = lit;
+    // Ready before the first flash is seen.
+    if (city.raining)
+      for (const k of [0, 1, 2]) this.clip(`thunder${k}` as Sound);
+  }
 
   private listen(city: City, now: number): Ear {
     const { pose } = city.controls;
@@ -211,6 +231,8 @@ export class Ambience {
       ground,
       dunes,
       speed: this.speed,
+      rain: city.raining ?? 0,
+      dust: city.dusty ?? 0,
     });
   }
 
@@ -339,7 +361,7 @@ export class Ambience {
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null);
     const [places, flags] = await Promise.all([read("sounds"), read("flags")]);
-    this.around.extras = readExtras(places, flags);
+    this.around.extras = { ...readExtras(places, flags), sites: heard() };
   }
 
   dispose() {

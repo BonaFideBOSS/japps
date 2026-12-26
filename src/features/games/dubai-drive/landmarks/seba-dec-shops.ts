@@ -3,7 +3,17 @@
 // photographs from the street, December 2026; y counts from the shop floor.
 import { lamp, paint } from "./coat";
 import type { Point } from "./kit";
-import { blade, foil, lightBox, lines, type Patch, room } from "./seba-prints";
+import {
+  BOWLS,
+  BREADS,
+  DELI,
+  GREENS,
+  MEATS,
+  pile,
+  ROOT,
+  SPICES,
+} from "./seba-food";
+import { blade, foil, lightBox, lines, room } from "./seba-prints";
 import type { Front, Rect } from "./seba-walls";
 import type { Trade } from "./shop-front";
 import { block, near } from "./street-shapes";
@@ -32,18 +42,6 @@ export function window(f: Front, x0: number, x1: number) {
   return [x0, 0, x1, FOIL] as Rect;
 }
 
-const VEGETABLES: Patch[] = [
-  ["#3f7a24", 9, 0.42, 0.36],
-  ["#9cc23a", 7, 0.3, 0.26],
-  ["#b7201d", 7, 0.42, 0.4],
-  ["#e2a90f", 4, 0.52, 0.5],
-  ["#d8d3a4", 4, 0.3, 0.26],
-];
-const ROOTS: Patch[] = [
-  ["#7a3246", 6, 0.36, 0.34],
-  ["#b98553", 7, 0.36, 0.3],
-];
-
 /** Way into the supermarket: sliding doors between two foils, board above. */
 export function choithrams(f: Front, x0: number, x1: number) {
   const { m } = f;
@@ -51,30 +49,28 @@ export function choithrams(f: Front, x0: number, x1: number) {
   f.wall([x0, FOIL - 0.02, a, HEAD - 0.5], BLACK, [], -0.06);
   f.wall([b, FOIL - 0.02, x1, HEAD - 0.5], BLACK, [], -0.06);
   foil(f, [x0, 0, a, FOIL], MINT, {
-    patches: VEGETABLES,
-    over: [0.35, 1],
     seed: 3,
     z: -0.05,
   });
+  pile(f, [x0 + (a - x0) * 0.35, 0, a, FOIL], GREENS, { seed: 3 });
   foil(f, [b, 0, x1, FOIL], "#22170f", {
-    patches: ROOTS,
     seed: 5,
     z: -0.05,
   });
+  pile(f, [b, 0, b + (x1 - b) * 0.45, FOIL], ROOT, { seed: 5 });
   // Doors with the same picture on them, the lit shop behind.
   room(f, [a, 0.02, b, HEAD - 0.5], "supermarket", { seed: 2, z: -0.12 });
   const step = (b - a) / 4;
-  for (const i of [0, 3])
-    foil(
-      f,
-      [a + i * step + 0.05, 0.1, a + (i + 1) * step - 0.05, FOIL],
-      "#2b2412",
-      {
-        patches: VEGETABLES,
-        seed: 9 + i,
-        z: -0.09,
-      },
-    );
+  for (const i of [0, 3]) {
+    const leaf: Rect = [
+      a + i * step + 0.05,
+      0.1,
+      a + (i + 1) * step - 0.05,
+      FOIL,
+    ];
+    foil(f, leaf, "#6b5a24", { z: -0.09 });
+    pile(f, leaf, GREENS, { seed: 9 + i, z: -0.085 });
+  }
   for (let i = 0; i <= 4; i++)
     m.box([a + i * step, 0, -0.06], [0.07, HEAD - 0.5, 0.08], STEEL);
   m.box([(a + b) / 2, FOIL + 0.32, -0.05], [b - a, 0.16, 0.12], STEEL);
@@ -122,17 +118,9 @@ export const FOILS: Record<string, (f: Front, r: Rect) => void> = {
   delectable(f, r) {
     const [x0, , x1] = r;
     const w = x1 - x0;
-    foil(f, r, "#1b1713", {
-      patches: [
-        ["#e8e2d2", 8, 0.4, 0.38],
-        ["#d9a441", 5, 0.38, 0.3],
-        ["#c98a55", 4, 0.26, 0.3],
-        ["#8ea06a", 4, 0.22, 0.18],
-      ],
-      over: [0, 0.68],
-      seed: 21,
-      z: -0.05,
-    });
+    foil(f, r, "#1b1713", { z: -0.05 });
+    foil(f, [x0, 0, x0 + w * 0.7, FOIL], "#7d6b46", { z: -0.048 });
+    pile(f, [x0, 0, x0 + w * 0.7, FOIL], DELI, { seed: 21 });
     shape(f.m, "ring", [x0 + w * 0.8, 1.05, -0.03], 0, {
       size: 1.35,
       color: "#3d8b3a",
@@ -155,16 +143,11 @@ export const FOILS: Record<string, (f: Front, r: Rect) => void> = {
   world(f, r) {
     const [x0, , x1] = r;
     foil(f, r, "#14201c", {
-      patches: [
-        ["#c9b48a", 8, 0.12, 0.7],
-        ["#a92a20", 5, 0.26, 0.2],
-        ["#6f9a35", 6, 0.26, 0.2],
-        ["#cf8f2e", 4, 0.26, 0.2],
-        ["#e9e4d4", 5, 0.16, 0.16],
-      ],
-      over: [0.22, 1],
-      seed: 33,
       z: -0.05,
+    });
+    pile(f, [x0 + (x1 - x0) * 0.19, 0.55, x1, FOIL], SPICES, {
+      seed: 33,
+      close: 0.6,
     });
     foil(f, [x0, 0, x0 + (x1 - x0) * 0.17, FOIL], MINT, { z: -0.045 });
     lines(
@@ -223,11 +206,9 @@ export const FOILS: Record<string, (f: Front, r: Rect) => void> = {
     const [x0, , x1] = r;
     const w = x1 - x0;
     foil(f, r, "#211a10", {
-      patches: [["#a59a58", 9, 0.62, 0.3]],
-      over: [0.6, 1],
-      seed: 41,
       z: -0.05,
     });
+    pile(f, [x0 + w * 0.62, 0, x1, FOIL], BREADS, { seed: 41 });
     near(f.m, () =>
       lines(
         f,
@@ -254,14 +235,9 @@ export const FOILS: Record<string, (f: Front, r: Rect) => void> = {
       z: -0.05,
     });
     foil(f, [x0, 0, x0 + w * 0.3, FOIL], "#2a2219", {
-      patches: [
-        ["#6b5a3a", 5, 0.4, 0.4],
-        ["#4c6a34", 5, 0.2, 0.2],
-        ["#d8d0be", 3, 0.24, 0.2],
-      ],
-      seed: 52,
-      z: -0.045,
+      z: -0.048,
     });
+    pile(f, [x0, 0, x0 + w * 0.3, FOIL], MEATS, { seed: 52 });
     shape(f.m, "disc", [x0 + w * 0.66, 0.32, -0.035], 0, {
       size: 1.2,
       tall: 0.6,
@@ -316,15 +292,9 @@ export const FOILS: Record<string, (f: Front, r: Rect) => void> = {
   },
   olives(f, r) {
     foil(f, r, "#1d1a14", {
-      patches: [
-        ["#6b7a2c", 10, 0.3, 0.26],
-        ["#b99a5a", 6, 0.3, 0.26],
-        ["#3a3026", 6, 0.4, 0.36],
-      ],
-      over: [0.12, 1],
-      seed: 61,
       z: -0.05,
     });
+    pile(f, [r[0] + (r[2] - r[0]) * 0.22, 0, r[2], FOIL], BOWLS, { seed: 61 });
     foil(f, [r[0], 0, r[0] + (r[2] - r[0]) * 0.2, FOIL], MINT, {
       patches: [["#6f9a35", 3, 0.4, 0.4]],
       seed: 62,

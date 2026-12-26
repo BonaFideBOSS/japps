@@ -8,7 +8,7 @@ import { plan } from "./kg-ground";
 import { count, Skin } from "./kg-kit";
 import { edge, FROM, height, place, STAIRS } from "./kg-road";
 import { fluted } from "./kg-skin";
-import { CAST, skin, steps } from "./kg-way";
+import { skin, steps } from "./kg-way";
 import type { Point } from "./kit";
 import { near, net, rod, type Street } from "./street-kit";
 
@@ -324,36 +324,7 @@ function stairs(m: Street) {
   }
 }
 
-/** Low concrete wall beside the pier, falling to the crossing. */
-function guard(m: Street) {
-  const line = plan([
-    [-1249.6, 941.6],
-    [-1252.7, 939.5],
-    [-1255.4, 937.8],
-    [-1257.4, 936.4],
-    [-1259.4, 935],
-    [-1261.5, 933.6],
-  ]);
-  const high = [0.95, 1, 0.97, 0.88, 0.62, 0.2];
-  skin(
-    m,
-    count(0, 5),
-    (i) => {
-      const [x, z] = line[i];
-      const [u, w] = [0.07, 0.1];
-      return [
-        [x + u, -0.1, z - w],
-        [x + u, high[i], z - w],
-        [x - u, high[i], z + w],
-        [x - u, -0.1, z + w],
-      ] as Vec[];
-    },
-    CAST,
-  );
-}
-
 export function kgWall(m: Street) {
   wall(m);
   stairs(m);
-  guard(m);
 }

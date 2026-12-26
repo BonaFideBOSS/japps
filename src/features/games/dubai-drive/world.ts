@@ -104,7 +104,8 @@ import type {
   TileResult,
 } from "./worker";
 
-export type TimeOfDay = "day" | "sunset" | "night";
+export type TimeOfDay =
+  "morning" | "day" | "afternoon" | "sunset" | "dusk" | "night";
 
 export interface Status {
   /** 0 to 1 while the surroundings load. */
@@ -147,6 +148,8 @@ const suns: Record<
     exposure: number;
     /** Density of the dust in the air at sea level. */
     haze: number;
+    /** Brightness of sunlit surroundings, 1 at noon. */
+    day: number;
   }
 > = {
   day: {
@@ -163,6 +166,41 @@ const suns: Record<
     night: 0,
     exposure: 0.9,
     haze: 1.4e-4,
+    day: 1,
+  },
+  // An hour after sunrise, low and golden from the desert side.
+  morning: {
+    elevation: 13,
+    azimuth: 122,
+    sun: "#ffdcb0",
+    power: 4.9,
+    sky: "#5b91cf",
+    horizon: "#e5d6c0",
+    seaward: "#c0cdd8",
+    ambient: 0.68,
+    shade: "#e4ecf8",
+    bounce: "#a28a6c",
+    night: 0,
+    exposure: 1,
+    haze: 2.1e-4,
+    day: 0.85,
+  },
+  // Half past four in December, as on photographs of streets in the Marina.
+  afternoon: {
+    elevation: 13,
+    azimuth: 233,
+    sun: "#ffd09a",
+    power: 4.7,
+    sky: "#5f95d3",
+    horizon: "#e4d3b8",
+    seaward: "#d2d1ca",
+    ambient: 0.66,
+    shade: "#e6edf8",
+    bounce: "#a68a68",
+    night: 0,
+    exposure: 1.02,
+    haze: 1.9e-4,
+    day: 0.85,
   },
   // Measured on photographs of 24 December, minutes after the sun was gone. What
   // little direction the light has comes from the bright sky above that place.
@@ -182,6 +220,25 @@ const suns: Record<
     night: 0.32,
     exposure: 1.15,
     haze: 1.7e-4,
+    day: 0.5,
+  },
+  // Half an hour after sunset: violet above, rose along the horizon, and all lamps
+  // are lit. Measured on a photograph of the lakes with Almas Tower.
+  dusk: {
+    elevation: 38,
+    azimuth: 140,
+    sun: "#aaa2cc",
+    power: 0.05,
+    sky: "#534c70",
+    horizon: "#6d5e74",
+    seaward: "#655b79",
+    ambient: 0.46,
+    shade: "#cfc7ea",
+    bounce: "#8c7363",
+    night: 1,
+    exposure: 2.35,
+    haze: 1.2e-4,
+    day: 0.17,
   },
   night: {
     elevation: 38,
@@ -200,6 +257,7 @@ const suns: Record<
     night: 1,
     exposure: 2.35,
     haze: 9e-5,
+    day: 0.03,
   },
 };
 
@@ -2365,6 +2423,16 @@ export class World {
   get dark() {
     return this.night === 1 ? 1 : 0;
   }
+  /** Strength of the rain, light of a flash, and a dust storm, for the ears. */
+  get raining() {
+    return weatherUniforms.uRain.value.w;
+  }
+  get flash() {
+    return weatherUniforms.uRain.value.z;
+  }
+  get dusty() {
+    return this.weather === "dust" ? 1 : 0;
+  }
   /** Strength of dunes at a place, below 0 for rock. */
   dunes(x: number, z: number) {
     const [u, v] = [x - this.index.x0, z - this.index.z0];
@@ -2415,8 +2483,7 @@ export class World {
     this.night = s.night;
     shared.uNight.value = s.night;
     // Painted light pales against a sky that is still bright.
-    this.materials.pool.opacity =
-      (time === "night" ? 0.42 : 0.2) * s.night ** 2;
+    this.materials.pool.opacity = (s.night === 1 ? 0.42 : 0.2) * s.night ** 2;
     this.materials.spill.opacity = 0.36 * s.night;
     // At dusk a lamp is a bright point, not yet a ball of light.
     this.materials.lamp.opacity = s.night ** 1.4;
@@ -2425,7 +2492,7 @@ export class World {
     // The moon lights the night scene but should not be drawn as a sun.
     shared.uSun.value.copy(this.sunDirection);
     shared.uLight.value.copy(this.sunDirection);
-    if (time === "night") shared.uSun.value.set(0, -1, 0);
+    if (s.night === 1) shared.uSun.value.set(0, -1, 0);
     if (s.disc !== undefined) {
       const low = (s.disc * Math.PI) / 180;
       shared.uSun.value
@@ -2440,7 +2507,7 @@ export class World {
     this.sun.intensity = s.power;
     this.fill.color.set(s.shade);
     shared.uSunColor.value.set(s.sun);
-    shared.uDay.value = time === "day" ? 1 : time === "sunset" ? 0.5 : 0.03;
+    shared.uDay.value = s.day;
     shared.uAir.value.x = s.haze;
     this.fill.groundColor.set(s.bounce);
     this.fill.intensity = this.calm = s.ambient;
@@ -2688,6 +2755,7 @@ export class World {
       pose.x,
       pose.z,
       [night > 0.2 && pose.altitude < 700, wide],
+      pose.altitude,
       `${this.changes},${this.plots},${night},${this.gathered}`,
     );
     // Loading comes first; a missing reflection is hardly noticed.

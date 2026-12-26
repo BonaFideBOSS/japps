@@ -18,7 +18,9 @@ const PLAIN = paint("#c9c7bf", 0.04);
 const YELLOW = paint("#b98f49", 0.05);
 const CREAM = paint("#cdbf9f", 0.06);
 /** Shops below, storeys above them; the parapet of the roof is the last wave. */
-const [FOOT, STOREY, FLOORS] = [4.4, 3.55, 7];
+const [FOOT, STOREY, FLOORS] = [4.75, 3.5, 7];
+/** Flat edge of the shops below the first floor. */
+const EDGE = 5.5;
 const ROOF = FOOT + FLOORS * STOREY;
 
 /** Corners: western and eastern end of the street front, end of the eastern side. */
@@ -118,7 +120,7 @@ function balconies(
   const line = wave(x0, x1, n, out);
   for (let k = 0; k < FLOORS; k++) {
     const y = FOOT + k * STOREY;
-    f.loggia([x0, y + 0.02, x1, y + STOREY - 0.32], YELLOW, {
+    f.loggia([x0, k ? y + 0.02 : EDGE, x1, y + STOREY - 0.32], YELLOW, {
       deep: 1.7,
       door: k % 2 ? [0.12, 0.62] : [0.3, 0.86],
       bars: [0.5],
@@ -128,8 +130,20 @@ function balconies(
       floor: "#a59a86",
     });
     f.wall([x0, y + STOREY - 0.34, x1, y + STOREY], YELLOW, [], -0.02);
-    skirt(f, line, y - 0.28, y + 0.95);
-    rail(f, line, y + 0.95);
+    // The first floor opens on the roof edge of the shops and has glass alone.
+    if (k) {
+      skirt(f, line, y - 0.28, y + 0.95);
+      rail(f, line, y + 0.95);
+    } else
+      rail(
+        f,
+        [
+          [x0, 0.24],
+          [x1, 0.24],
+        ],
+        EDGE,
+        0.62,
+      );
   }
   skirt(f, line, ROOF - 0.28, ROOF + 1.3);
 }
@@ -177,14 +191,14 @@ function glassBay(f: Front, x0: number, x1: number, hex: string, bow: number) {
 /** The canopy over the way in, a cream shell rolled up at its edge. */
 function canopy(f: Front, x0: number, x1: number) {
   const { m } = f;
-  const y = 4.25;
+  const y = 4.05;
   m.sheet(
     8,
     8,
     (u, v) => [
       x0 + (x1 - x0) * u,
-      y + 0.98 - Math.cos(v * Math.PI * 0.62 - 0.5) * 0.62 + v * 0.25,
-      0.1 + (2.6 + 0.35 * Math.sin(u * Math.PI)) * Math.sin((v * Math.PI) / 2),
+      y + 0.98 - Math.cos(v * Math.PI * 0.62 - 0.5) * 0.8 + v * 0.3,
+      0.1 + (3 + 0.45 * Math.sin(u * Math.PI)) * Math.sin((v * Math.PI) / 2),
     ],
     CREAM,
   );
@@ -194,9 +208,9 @@ function canopy(f: Front, x0: number, x1: number) {
       p: [
         [x0, 0],
         [x1, 0],
-        [x1, 2.6],
-        [(x0 + x1) / 2, 2.95],
-        [x0, 2.6],
+        [x1, 3],
+        [(x0 + x1) / 2, 3.42],
+        [x0, 3],
       ],
     },
     PLAIN,
@@ -210,12 +224,12 @@ function canopy(f: Front, x0: number, x1: number) {
     light: "front",
     strong: 0.35,
   } as const;
-  letters(m, "AL SHEEBANI RESIDENCE", [x0 + 4.7, y + 1.42, 2.7], 0, {
+  letters(m, "AL SHEEBANI RESIDENCE", [x0 + 4.7, y + 1.72, 2.9], 0, {
     high: 0.55,
     wide: 7.2,
     ...cream,
   });
-  letters(m, "RESIDENCE", [x1 + 0.05, y + 1.42, 1.2], Math.PI / 2, {
+  letters(m, "RESIDENCE", [x1 + 0.05, y + 1.72, 1.4], Math.PI / 2, {
     high: 0.42,
     wide: 2.2,
     ...cream,
@@ -233,7 +247,8 @@ function shops(f: Front) {
     [17, 0, 19.6, 3.6],
     [20, 0, 23.8, 3.6],
   ];
-  f.wall([0, -0.4, f.wide, FOOT - 0.28], tiles, holes);
+  f.wall([0, -0.4, f.wide, EDGE], tiles, holes);
+  f.box([0, EDGE - 0.16, f.wide, EDGE], [0, 0.3], paint("#d2d0c8", 0.05));
   const back = paint("#8f7348", 0.05);
   const floor = paint("#a99a80");
   for (const r of holes.slice(0, 3)) {
@@ -259,36 +274,40 @@ function shops(f: Front) {
   for (const x of [17, 18.3, 19.6, 20, 21.3, 22.6, 23.8])
     m.box([x, 0, -0.08], [0.07, 3.6, 0.08], bar);
   // Smok Vape: a deep box of dull gold.
-  f.box([16.7, 4.0, 19.7, 5.75], [0, 0.7], paint("#94886f", 0.12));
+  f.box([16.9, 3.68, 20.05, 5.46], [0, 0.7], paint("#94886f", 0.12));
   const gold = {
     color: "#ece4d0",
     light: "front",
     strong: 0.5,
     deep: 0.05,
   } as const;
-  letters(m, "SMOK VAPE", [18.2, 4.33, 0.7], 0, {
+  letters(m, "SMOK VAPE", [18.45, 4.02, 0.7], 0, {
     high: 0.38,
     font: "bold",
     wide: 2.7,
     ...gold,
   });
-  letters(m, "سموك", [19.05, 5, 0.7], 0, { high: 0.28, ...gold });
-  letters(m, "فيب", [17.3, 5, 0.7], 0, { high: 0.28, ...gold });
-  letters(m, "7", [18.2, 5.2, 0.7], 0, { high: 0.7, font: "heavy", ...gold });
-  // The barber: black laths with scissors over it.
-  f.box([19.8, 4.1, 25, 6.1], [0, 0.32], paint("#17171a", 0.04));
-  near(m, () => {
-    for (let x = 19.95; x < 24.9; x += 0.17)
-      m.box([x, 4.12, 0.33], [0.07, 1.96, 0.04], paint("#232327", 0.04));
+  letters(m, "سموك", [19.3, 4.72, 0.7], 0, { high: 0.28, ...gold });
+  letters(m, "فيب", [17.6, 4.72, 0.7], 0, { high: 0.28, ...gold });
+  letters(m, "7", [18.45, 4.92, 0.7], 0, {
+    high: 0.66,
+    font: "heavy",
+    ...gold,
   });
-  const c = 22.35;
+  // The barber: black laths with scissors over it.
+  f.box([20.1, 3.82, 25.05, 5.52], [0, 0.42], paint("#17171a", 0.04));
+  near(m, () => {
+    for (let x = 20.2; x < 25; x += 0.17)
+      m.box([x, 3.84, 0.43], [0.07, 1.66, 0.04], paint("#232327", 0.04));
+  });
+  const c = 22.5;
   for (const s of [-1, 1])
-    shape(m, "scissors", [c + s * 0.4, 5.14, 0.36], 0, {
-      size: 1.15,
+    shape(m, "scissors", [c + s * 0.36, 4.82, 0.46], 0, {
+      size: 1.05,
       color: "#dcd9d4",
       roll: s * 0.7,
     });
-  letters(m, "BARBERSHOP", [c, 5.18, 0.38], 0, {
+  letters(m, "BARBERSHOP", [c, 4.86, 0.48], 0, {
     high: 0.24,
     font: "roman",
     color: "#d8486a",
@@ -296,19 +315,19 @@ function shops(f: Front) {
     wide: 1.75,
   });
   near(m, () => {
-    letters(m, "ALEX LE GARCON GENTS SALON", [21.35, 4.36, 0.37], 0, {
+    letters(m, "ALEX LE GARCON GENTS SALON", [21.55, 4.02, 0.47], 0, {
       high: 0.13,
       font: "narrow",
       wide: 2.7,
     });
-    letters(m, "صالون أليكس لي جارسون للرجال", [23.75, 4.38, 0.37], 0, {
+    letters(m, "صالون أليكس لي جارسون للرجال", [23.85, 4.04, 0.47], 0, {
       high: 0.14,
       wide: 2.1,
     });
   });
-  m.box([25.05, 3.6, 0.5], [0.12, 2.5, 0.42], paint("#1c1c20", 0.05));
+  m.box([25.2, 3.5, 0.6], [0.12, 2.1, 0.42], paint("#1c1c20", 0.05));
   for (const s of [1, -1])
-    letters(m, "SALON", [25.05 + s * 0.065, 4.85, 0.5], (s * Math.PI) / 2, {
+    letters(m, "SALON", [25.2 + s * 0.065, 4.55, 0.6], (s * Math.PI) / 2, {
       high: 0.26,
       stack: true,
       light: "front",
@@ -369,7 +388,7 @@ export function sheebani(m: Street, to: To) {
     to(c),
     (f) => {
       const w = f.wide;
-      f.wall([0, -0.4, w, FOOT - 0.28], hung("#cccbc5", 0.95, 0.62, 0.02));
+      f.wall([0, -0.4, w, EDGE], hung("#cccbc5", 0.95, 0.62, 0.02));
       glassBay(f, 0.5, 7.5, "#4a8794", 0);
       const swing = (t: number) => 0.25 + 1.15 * Math.sin(t * Math.PI) ** 0.8;
       balconies(f, 8.1, 15, swing, 8);

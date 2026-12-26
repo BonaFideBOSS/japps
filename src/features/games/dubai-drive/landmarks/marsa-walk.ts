@@ -14,6 +14,7 @@ import {
   WALK_KERBS,
 } from "./marsa-ground-data";
 import { medianLamp } from "./marsa-median";
+import { attention, noRiding, toTheBeach } from "./marsa-plates";
 import { signal, slotBin, steelPost } from "./marsa-things";
 import { dense, Pavement } from "./street-ground";
 import { near as close, type Street, shade } from "./street-kit";
@@ -32,8 +33,8 @@ const ALONG = Math.atan2(U[1], U[0]);
 /** Turn of something that looks down the street, away from the metro. */
 const DOWN = Math.atan2(U[0], U[1]);
 
-const BRICK = "#5f4a48";
-const GREY = "#565a5d";
+const BRICK = "#5e5452";
+const GREY = "#5c6063";
 /** Fields of the pavement between the side lanes, from s to s. */
 const FIELDS: Point[] = [
   [36.4, 59.5],
@@ -49,7 +50,7 @@ export function walkGround() {
   // Herringbone at the towers, running bond on the broad place at the bakery.
   for (const ring of WALK) {
     const plaza = ring.some(([x, z]) => x < -300 && z > 790);
-    g.lay(ring, plaza ? "bricks" : "zigzag", {
+    g.lay(ring, plaza ? "clay" : "zigzag", {
       along: ALONG,
       hue: BRICK,
       worn: 0.7,
@@ -91,23 +92,23 @@ export function walkGround() {
   for (const [s0, s1] of FIELDS) {
     // The strip ends straight before each side lane.
     const [a, b] = [s0 + (s0 < 40 ? 0 : 1.6), Math.min(s1 - 1.6, 168.8)];
-    g.strip(line(a, b, 0), "slate", [NEAR, FAR], {
+    g.strip(line(a, b, 0), "cycleway", [NEAR, FAR], {
       up: 0.014,
       hue: GREY,
       worn: 0.5,
     });
     for (const n of [NEAR + 0.06, FAR - 0.06])
-      g.stroke(line(a, b, n), 0.12, "yellow", "slate", {
+      g.stroke(line(a, b, n), 0.12, "yellow", "cycleway", {
         up: 0.014,
         worn: 0.5,
       });
     for (let s = a + 1.2; s + 1.5 < b; s += 4)
-      g.stroke(line(s, s + 1.5, (NEAR + FAR) / 2), 0.1, "yellow", "slate", {
+      g.stroke(line(s, s + 1.5, (NEAR + FAR) / 2), 0.1, "yellow", "cycleway", {
         up: 0.014,
         worn: 0.6,
       });
     if (b < 168)
-      g.stroke([spot(b, NEAR), spot(b, FAR)], 0.12, "yellow", "slate", {
+      g.stroke([spot(b, NEAR), spot(b, FAR)], 0.12, "yellow", "cycleway", {
         up: 0.014,
       });
     // Triangles as arrows, one for each direction.
@@ -122,7 +123,7 @@ export function walkGround() {
           spot(s + way * 0.8, n),
           spot(s - way * 0.7, n + 0.32),
         ],
-        "slate",
+        "cycleway",
         { up: 0.03, paint: "white", worn: 0.6 },
       );
     // Strip of concrete behind it, where the docks for bicycles are bolted down.
@@ -223,6 +224,15 @@ export function walkThings(m: Street, near: (p: Point) => Point) {
     const [x, , z] = at(s, n);
     m.box([x, 1.05, z], [0.16, 0.24, 0.2], paint("#e3b41f", 0.15));
   }
+  // Warnings of the tram at the kerb and on the median, the way to the beach.
+  attention(m, at(82, 2), DOWN + Math.PI);
+  attention(m, at(124, -8.9), DOWN + Math.PI);
+  toTheBeach(m, at(128, 2.3), DOWN + Math.PI);
+  noRiding(m, at(42.4, 0.75), DOWN);
+  trafficSign(m, "stop", at(74.5, 2.4), DOWN + Math.PI, {
+    high: 2.2,
+    size: 0.45,
+  });
   // The median: a lamp every forty metres, posters on two, signals on the last.
   medianLamp(m, at(108, -8.9), { poster: true });
   medianLamp(m, at(148, -8.9), { poster: true });

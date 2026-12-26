@@ -1,15 +1,5 @@
-// Vida Dubai Marina & Yacht Club, Emerald Residence, Azure, Marina Residence
-// and The Cascades.
-import {
-  dome,
-  finned,
-  louvres,
-  metal,
-  oval,
-  paint,
-  turned,
-  weave,
-} from "./coat";
+// Vida Dubai Marina & Yacht Club, Emerald Residence, Azure and The Cascades.
+import { finned, louvres, metal, paint, weave } from "./coat";
 import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
 import {
@@ -323,72 +313,6 @@ function azure(p: Place) {
   h.sign(0, -30, 4.6, "AZURE", 0.8, "#3c4650", false, 1.5);
 }
 
-/** Marina Residence: blue-grey bays, a tan portal and a round steel roof. */
-function residence(p: Place) {
-  const grey = "#93a5b5";
-  const tan = "#cfae88";
-  const skin = paint(grey, 0.14);
-  const clay = paint(tan, 0.14);
-  const F = 3.4;
-  const slab = {
-    out: 0.9,
-    edge: skin,
-    rail: "solid" as const,
-    high: 0.35,
-    thick: 0.5,
-  };
-  const h = new House(p, PLANS.residence, F, skin, {
-    w: { look: windows(grey, "#2f4a68", 2.6, 0.36, 0.3) },
-    b: { look: loggia(grey, { band: 0.12, inside: "#33424e", pane: 6 }), slab },
-    g: { look: curtain(grey, "#35587a", { band: 0.24, pane: 1.3 }), out: 0.3 },
-  });
-  const foot = 6;
-  const top = foot + F * 16;
-  h.body(0, foot, windows(tan, "#4a3f36", 4, 0.2, 0.4)(40, foot));
-  h.walls(
-    [
-      "w3 g4 w3",
-      "w3 b8 w3",
-      "w3 g4 w3",
-      "w1",
-      "w1",
-      "g1",
-      "g1",
-      "w1",
-      "w3 b5 w3",
-      "w3 b8 w3",
-      "w3 g4 w3",
-      "w1",
-      "w3 b5 w3",
-      "g1",
-      "w3 b5 w3",
-      "w1",
-    ],
-    foot,
-    top,
-  );
-  h.body(top, top + 1, skin);
-  // Tan portal over the middle of both broad sides.
-  for (const k of [1, 9])
-    h.on(k, (m, l) => {
-      const w = l * 0.62;
-      const y = top - F * 3;
-      for (const s of [-1, 1]) m.box([(s * w) / 2, 0, 0.9], [2, y, 1.8], clay);
-      for (let i = 0; i < 4; i++)
-        m.box([0, y - i * F, 0.9], [w + 2, 1.3, 1.8], clay);
-    });
-  const [cx, cz] = p.ring([[-194, 604]])[0];
-  const m = p.m;
-  m.solid(
-    oval(12, 12, 20).map(([x, z]): Point => [x + cx, z + cz]),
-    top,
-    top + 3,
-    louvres("#a9b4bd", 2, 0.4),
-    skin,
-  );
-  turned(m, [cx, top + 3, cz], dome(17, 4.6, 6), metal("#9fa9b0", 0.12), 28);
-}
-
 /** The Cascades: two white fins over dark glass, wavy balconies, a wave roof. */
 function cascades(p: Place) {
   const white = "#dedcd4";
@@ -484,6 +408,5 @@ export function yacht(p: Place) {
   vida(p);
   emerald(p);
   azure(p);
-  residence(p);
   cascades(p);
 }

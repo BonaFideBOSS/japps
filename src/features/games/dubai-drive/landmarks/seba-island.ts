@@ -2,16 +2,18 @@
 // pillar of Stratum with the gate house behind it, the way in that is closed to cars, the
 // louvres with the tower's name over the garage ramp, frangipani behind the wall of the
 // mosque. After photographs from the street, December 2026.
-import { louvres, paint, tile } from "./coat";
+import { lamp, louvres, metal, paint, tile } from "./coat";
+import { planted } from "./garden-sprays";
+import { heartTree } from "./garden-trees";
 import type { Point } from "./kit";
 import { CORNER } from "./seba-ground";
 import { paving } from "./seba-plan";
 import { louvreDoors } from "./seba-things";
-import { onWall } from "./seba-walls";
-import { palm, plant, tree } from "./street-green";
+import { onWall, type Rect } from "./seba-walls";
+import { palm, plant } from "./street-green";
 import { type Street, shade } from "./street-kit";
-import { block, near, rod } from "./street-shapes";
-import { letters, trafficSign } from "./street-signs";
+import { block, lathe, near, rod } from "./street-shapes";
+import { letters, shape, trafficSign } from "./street-signs";
 
 type To = (p: Point) => Point;
 
@@ -95,6 +97,38 @@ export function islandThings(m: Street, to: To) {
         );
     });
   }
+  // Pole at the edge of the forecourt with two cameras in white housings.
+  {
+    const [u, y, w] = foot(-800.04, 1049.54, 0);
+    lathe(
+      m,
+      [u, y, w],
+      [0.09, 0, 0.085, 3.8, 0, 3.82],
+      paint("#c9c3b6", 0.05),
+      12,
+    );
+    near(m, () => {
+      m.box([u, y + 3.42, w], [0.3, 0.3, 0.24], paint("#8d8a82", 0.04));
+      for (const [turn, high] of [
+        [0.5, 3.52],
+        [2.5, 3.2],
+      ])
+        m.at(u, y + high, w, turn, () => {
+          rod(m, [0, 0, 0, 0, 0.02, 0.24], 0.022, paint("#8d8a82"), 5);
+          block(
+            m,
+            [0, -0.02, 0.36],
+            [0.13, 0.13, 0.3],
+            paint("#d8d5cc", 0.07),
+            {
+              r: 0.02,
+            },
+          );
+          m.box([0, 0.02, 0.515], [0.08, 0.08, 0.01], tile("#17191b", 0));
+        });
+    });
+    shade(m, [u, y, w], 0.3, 0.3, 0, { round: true });
+  }
   // Mouth of the garage: louvres over a dark opening, letters of steel.
   onWall(
     m,
@@ -132,7 +166,8 @@ export function islandThings(m: Street, to: To) {
     },
     paving(-808, 1016) - 0.12,
   );
-  // Frangipani behind the wall of the mosque, leaning over it.
+  mosqueWall(m, to);
+  // Broad-leaved trees behind that wall, their crowns over it.
   const wall = CORNER.wall;
   const at = (z: number) => {
     let i = 1;
@@ -140,15 +175,137 @@ export function islandThings(m: Street, to: To) {
     const [[a, p], [b, q]] = [wall[i - 1], wall[i]];
     return a + ((b - a) * (z - p)) / (q - p);
   };
-  for (const [z, high, wide, seed] of [
-    [1045.4, 4.6, 3.6, 2],
-    [1041.4, 5, 4.2, 5],
-    [1036.6, 4.4, 3.8, 9],
-    [1031.4, 4.7, 4, 12],
-    [1026, 4.3, 3.6, 17],
-    [1020.4, 4.6, 4, 23],
-    [1014, 4.4, 3.8, 31],
-    [1007, 4.5, 3.8, 37],
-  ])
-    tree(m, foot(at(z) + 1.7, z), "frangipani", { high, wide, seed });
+  const crowns = [
+    [1046.2, 1.08, 0.3, 1.7],
+    [1043.2, 1.22, 2.1, 2.2],
+    [1039.4, 1.12, 4, 1.8],
+    [1035, 1.24, 1.2, 2],
+    [1030.4, 1.14, 5.2, 1.7],
+    [1025.6, 1.26, 3.1, 2],
+    [1020.4, 1.16, 0.8, 1.8],
+    [1015, 1.24, 2.7, 2],
+    [1009, 1.18, 4.6, 1.8],
+    [1002, 1.24, 1.6, 2],
+    [994, 1.16, 3.6, 1.8],
+  ];
+  return [
+    planted(
+      heartTree,
+      crowns.map(([z, size, turn, back]) => ({
+        at: foot(at(z) + back + 0.7, z),
+        size,
+        turn,
+        // Fresh green of leaves in the low sun.
+        hue: [1.9, 1.75, 1.1] as [number, number, number],
+      })),
+      260,
+    ),
+  ];
+}
+
+const LIME = "#cabda2";
+const STONE = paint(LIME, 0.05);
+const EDGE = paint("#d8ccb2", 0.06);
+const CUT = paint("#b39f78", 0.03);
+
+/**
+ * Wall of pale stone along the lane: smooth above, long blocks below, in turn a round
+ * and a square field with carved rings, piers with a lantern on a stepped cap.
+ */
+function mosqueWall(m: Street, to: To) {
+  const HIGH = 1.88;
+  const path = [...CORNER.wall].reverse();
+  for (let k = 1; k < path.length; k++) {
+    const [a, b] = [path[k - 1], path[k]];
+    onWall(
+      m,
+      to(a),
+      to(b),
+      (f) => {
+        const w = f.wide;
+        const n = Math.max(1, Math.round(w / 4.8));
+        const step = w / n;
+        const squares: Rect[] = [];
+        if (w > 4)
+          for (let i = 0; i < n; i++)
+            squares.push([i * step + 2.7, 0.32, i * step + 3.9, 1.5]);
+        f.wall([0, -0.3, w, HIGH], STONE, squares);
+        f.box([0, HIGH, w, HIGH + 0.07], [-0.32, 0.03], EDGE);
+        f.box([0, -0.3, w, 0.2], [0, 0.03], paint("#b8a787", 0.03));
+        f.wall([0, -0.3, w, HIGH], STONE, [], -0.3);
+        near(m, () => {
+          for (const y of [0.52, 0.94, 1.36])
+            f.box([0, y, w, y + 0.014], [0, 0.004], CUT);
+          for (let x = 1.6; x < w; x += 1.93)
+            for (const [i, y] of [0.2, 0.52, 0.94].entries())
+              f.box(
+                [x + (i % 2) * 0.9, y, x + (i % 2) * 0.9 + 0.014, y + 0.4],
+                [0, 0.004],
+                CUT,
+              );
+        });
+        for (const [i, r] of squares.entries()) {
+          f.reveal(r, 0.07, CUT);
+          f.wall(r, paint("#c2b395", 0.04), [], -0.07);
+          medal(m, [(r[0] + r[2]) / 2, 0.91, -0.06], 0.98);
+          medal(m, [i * step + 1.25, 0.98, 0.006], 0.68);
+          near(m, () => {
+            for (const [u, v] of [
+              [0.12, 0.12],
+              [1.08, 0.12],
+              [0.12, 1.06],
+              [1.08, 1.06],
+            ])
+              shape(m, "ring", [r[0] + u, r[1] + v, -0.064], 0, {
+                size: 0.13,
+                color: "#b39f78",
+              });
+          });
+          pier(m, i * step + 0.12, HIGH);
+        }
+      },
+      paving(...b) - 0.1,
+    );
+  }
+}
+
+/** Rings and a star of eight points, cut into the stone. */
+function medal(m: Street, [x, y, z]: [number, number, number], size: number) {
+  shape(m, "disc", [x, y, z], 0, { size, color: "#c6b188" });
+  near(m, () => {
+    shape(m, "thinRing", [x, y, z + 0.002], 0, {
+      size: size * 0.98,
+      color: "#a8936b",
+      layer: 1,
+    });
+    shape(m, "rosette", [x, y, z + 0.004], 0, {
+      size: size * 0.72,
+      color: "#d6c49d",
+      layer: 2,
+    });
+    shape(m, "thinRing", [x, y, z + 0.006], 0, {
+      size: size * 0.46,
+      color: "#a8936b",
+      layer: 3,
+    });
+  });
+}
+
+/** Stepped cap on the wall with a black lantern. */
+function pier(m: Street, x: number, high: number) {
+  m.box([x, 0, -0.12], [0.5, high + 0.1, 0.5], STONE);
+  m.box([x, high + 0.1, -0.12], [0.66, 0.1, 0.66], EDGE);
+  m.box([x, high + 0.2, -0.12], [0.46, 0.12, 0.46], EDGE);
+  near(m, () => {
+    const iron = metal("#26231f", 0.03);
+    lathe(
+      m,
+      [x, high + 0.32, -0.12],
+      [0.07, 0, 0.05, 0.08, 0.13, 0.12],
+      iron,
+      8,
+    );
+    m.box([x, high + 0.44, -0.12], [0.2, 0.26, 0.2], lamp("#f3e3bd", 0.6));
+    lathe(m, [x, high + 0.7, -0.12], [0.17, 0, 0.05, 0.12, 0, 0.18], iron, 8);
+  });
 }

@@ -71,8 +71,8 @@ decides where (`scripts/dubai-map/roadsides.py`); the page only knows codes.
 The look was measured, not guessed: brightness, contrast and colour by distance, in
 photographs taken from the air on clear winter days and in the game from the same
 spots. Everything here is a number or a few operations in shaders that ran before;
-there is no extra pass. `suns` in `world.ts` holds one set of values for day, dusk
-and night.
+there is no extra pass. `suns` in `world.ts` holds one set of values for each time of
+day: morning, day, afternoon, sunset, dusk and night.
 
 - **Tone curve** (`grade` in `shaders.ts`): shadows fall away with a power of 1.5,
   mid-tones are straight, white walls end at 96 %. The shadows are deepened by their
@@ -88,13 +88,28 @@ and night.
 - **Sky** (`skyColor`): two colours for the horizon, `uHorizon` over the desert and
   `uSeaward` over the sea, and a blue that deepens fast above them. Water, glass and
   the air all take their light from it.
-- **Dusk** is the quarter of an hour after sunset, measured on eight photographs taken
+- **Morning and afternoon** have the sun 13 degrees above the horizon: long shadows, warm
+  light on one side of every street and a paler sky, as on photographs of the Marina at
+  half past four in December.
+- **Sunset** is the quarter of an hour after it, measured on eight photographs taken
   in JLT, by height and by direction from the sun, which stands a degree below the
   horizon in the west-south-west (`disc`). The clear sky is strong orange over that
   place up to 5 degrees, cream at 10, and blue-grey from 25 on, darker with the height
   and never lilac (`uDusk` in `skyColor`). Nearly all light comes from the whole sky,
   and asphalt and paving mirror the west where they are seen at a flat angle
   (`skySheen`). The first lamps burn but light nothing yet.
+- **Dusk** is half an hour later: a violet sky that turns to rose along the horizon, all
+  lamps lit, and towers about half as bright as the sky. Sky and towers were measured on
+  a photograph of the lakes with Almas Tower.
+- **Shade under trees**: plants do not take part in the light that all else gets from the
+  picture of the sky, so wood and leaves get it as a factor (`through` in `foliage.ts`).
+  A stem in the shade is a sixth as bright as a pale wall beside it, as on photographs.
+- **Paving** keeps its single stones only as long as each is larger than a few pixels
+  (`gUnit` in `street-ground.ts`); beyond, the mean of joints and stones is left. Before,
+  brick and herringbone broke up into dots and arcs that crawled with every step.
+- **Windows** of hand-made houses each have a number of their own that follows from their
+  place: it draws curtains and blinds by day, tilts the panes a little, so that no two
+  mirror the same, and lights a room of its own at night (`coat.ts`).
 - **Night** follows 262 photographs of lakes, streets and towers after dark. Their mean
   colour strength is 15 (CIELAB C\*), a fifth of the picture is strongly coloured, and in
   busy streets only 2 to 4 % is nearly black. So the tone curve keeps colours after dark
@@ -262,13 +277,15 @@ Landmarks, whole districts and the metro are code: 1,444 models, 509 of them wit
    them on the finished models; run it after adding or changing one. A test says when
    that was forgotten, and that something stands where the map leaves out an outline
    (`scripts/dubai-map/removed.json`, written by `tiles.py`).
-2. `raiser.ts` ranks all models four times a second: large, near and in view first. Each
+2. `raiser.ts` ranks all models four times a second: whatever stands within 60 m of the
+   viewer first, however small it is, then what is large, near and in view. Each
    is built in two steps (`stage` in `layers.ts`): _early_ is what always shows, _late_ the
    parts that `fading` and `m.fine` show nearby. Low and flat models are built within one
    to two and a half kilometres, towers by the angle they fill (`sightOf`), unless their
    `within` says otherwise. What is left behind goes again, and so does what matters
    least once the models take more memory than `models` in `quality.ts` allows: from 45
-   to 140 MB, and never more than 52 MB on phones.
+   to 280 MB, and never more than 52 MB on phones. What does not fit leaves its place to
+   smaller things behind it.
 3. One to three workers build them (`worker.ts`, `crew.ts`) and send parcels
    (`parcel.ts`): numbers for the graphics card, and materials as the few settings and
    shader edits that make them up (`recipes` in `shaders.ts`). Every parcel is complete,

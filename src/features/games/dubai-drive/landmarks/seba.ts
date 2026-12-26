@@ -24,7 +24,7 @@ import { stairHouse } from "./seba-stairs";
 import { star } from "./seba-star";
 import { backTowers } from "./seba-towers";
 import { trident, zen } from "./seba-waterfront";
-import { substation, westernEnd } from "./seba-west";
+import { darkYard, substation, westernEnd } from "./seba-west";
 import { hotelYard } from "./seba-yard";
 
 const GROUND = at(200, 0);
@@ -104,10 +104,9 @@ export const seba = [
     glassRow(m, to);
     return [];
   }),
-  part("Round the island of Al Seba Street", [-803, 1052], (to, m) => {
-    islandThings(m, to);
-    return [];
-  }),
+  part("Round the island of Al Seba Street", [-803, 1052], (to, m) =>
+    islandThings(m, to),
+  ),
   part("Trees in the gardens of Al Seba Street", [-865, 1085], (to, m) =>
     gardenTrees(m, to),
   ),
@@ -121,6 +120,7 @@ export const seba = [
   }),
   part("Substation beside the car park", [-1062, 952], (to, m) => {
     substation(m, to);
+    darkYard(m, to);
     return [];
   }),
   part("Pale block beside Al Husn", [-1144, 895], (to, m) => {

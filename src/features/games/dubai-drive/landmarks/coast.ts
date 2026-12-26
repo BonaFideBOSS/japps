@@ -1,6 +1,9 @@
 // Landmarks along the coast, the creek and the southern districts.
 
 import type * as THREE from "three";
+import { lakeSite } from "../living/lake-site";
+import { livingPlots } from "../living/plots";
+import { roadWorks } from "../living/road-works";
 import { academicCity } from "./academic-city";
 import { academicParts } from "./academic-core";
 import { BITS_PORCH, bitsEntrance } from "./academic-core-bits";
@@ -101,7 +104,6 @@ import { JBR_WALK } from "./jbr-walk";
 import { globalLakeView } from "./jlt-cde-global";
 import {
   bareFrames,
-  bay360,
   dogPark,
   padelIslands,
   paintedCourt,
@@ -332,7 +334,7 @@ export function coastLandmarks(
   for (const { name, at, build } of emiratesMall) put(name, build, ...at);
   list.push(...emiratesAround());
   put("JLT Park gym", jltPark, -12953.5, 13579.9);
-  put("JLT Lake D building site", bay360, -12690, 13270);
+  put("JLT Lake D building site", lakeSite, -12690, 13270);
   put("JLT padel courts on the lake", padelIslands, -13270, 14070);
   put("JLT Cluster H frames", bareFrames, -13100, 14112);
   put("JLT dog park of Cluster V", dogPark, -12300, 13232);
@@ -515,5 +517,9 @@ export function coastLandmarks(
     put(name, build, ...at);
   // big-east end
   put("Mosque of Jumeirah Lakes Towers", jltMosque, ...JLT_MOSQUE);
+  // living begin
+  for (const { name, at, build } of livingPlots) put(name, build, ...at);
+  for (const { name, at, build } of roadWorks) put(name, build, ...at);
+  // living end
   return list;
 }

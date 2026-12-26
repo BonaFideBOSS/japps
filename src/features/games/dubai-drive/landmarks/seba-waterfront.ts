@@ -72,10 +72,10 @@ function slabFront(f: Front, words: boolean) {
   // Dark recess with panes, then the big round balconies over a drum of glass.
   f.wall([9.9, 0, 12.9, TOP], greenGlass(1.5), [], -1);
   f.box([12.9, FOOT + 5, 13.3, TOP], [-1, 0.1], WHITE);
-  const edge = arc([13.2, 0.1], [17.4, 5.2], [20.6, -1.6], 12).map(
+  const edge = arc([13.2, 0.1], [17.4, 5.2], [20.6, -1.6], 8).map(
     ([x, z]): Point => [x, z],
   );
-  const wall = edge.map((_, i): Point => [13.2 + (7.2 * i) / 12, -2.2]);
+  const wall = edge.map((_, i): Point => [13.2 + (7.2 * i) / 8, -2.2]);
   cells(f, [13.3, 20.4], FOOT + 2 * F + 0.3, N - 2, {
     storey: F,
     open: [6, 2.9],
@@ -86,7 +86,7 @@ function slabFront(f: Front, words: boolean) {
   });
   for (let k = 2; k < N; k++) deck(m, edge, wall, FOOT + F * k - 0.5, ROUND);
   const drum = (y0: number, y1: number, k: number) => {
-    const line = arc([13.2, 0.1], [17.4, 5.2 * k], [20.6, -1.6], 10);
+    const line = arc([13.2, 0.1], [17.4, 5.2 * k], [20.6, -1.6], 8);
     for (let i = 1; i < line.length; i++)
       onWall(m, line[i - 1], line[i], (g) =>
         g.wall(

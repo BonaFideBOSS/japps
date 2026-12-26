@@ -2,15 +2,17 @@
 import * as THREE from "three";
 import { kgBack } from "./kg-back";
 import { kgDeck } from "./kg-deck";
+import { kgDrive } from "./kg-drive";
 import { FIRST, FIRST_TURN, firstCollection } from "./kg-first";
 import { kgFlyover } from "./kg-flyover";
 import { CORNER, kgGround } from "./kg-ground";
-import { HOUSES, stationHouses } from "./kg-houses";
+import { HOUSES, stationHouses, YELLOW, yellowHouse } from "./kg-houses";
 import { part, TOWER, TOWER_TURN } from "./kg-kit";
+import { kgLane } from "./kg-lane";
 import { kgLobby } from "./kg-lobby";
 import { HOUSE, HOUSE_TURN, marinaFirst } from "./kg-marina-first";
 import { PANORAMIC, PANORAMIC_TURN, panoramic } from "./kg-panoramic";
-import { northWalk, plazaPaving } from "./kg-paving";
+import { drift, northWalk, plazaPaving } from "./kg-paving";
 import { kgPit, pitGround, pitTrees } from "./kg-pit";
 import { kgRoad } from "./kg-road";
 import { kgRove, ROVE, ROVE_TURN } from "./kg-rove";
@@ -42,11 +44,14 @@ function plaza() {
   const ground = kgGround(m);
   kgStreet(m);
   kgWalkway(m);
+  kgLane(m);
+  kgDrive(m);
   kgPit(m);
   return new THREE.Group().add(
     ground,
     northWalk(),
     plazaPaving(),
+    drift(),
     pitGround(),
     pitTrees(),
     m.build(),
@@ -72,5 +77,6 @@ export const kgCorner = [
   part("Tanks behind KG Tower", TANKS, kgTanks),
   part("Jebel Ali power station", STATION, kgStation),
   part("White houses of the power station", HOUSES, stationHouses),
+  part("Yellow house at King Salman Street", YELLOW, yellowHouse),
   part("Cranes of the port of Jebel Ali", PORT, portCranes),
 ];

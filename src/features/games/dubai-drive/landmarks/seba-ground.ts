@@ -23,9 +23,9 @@ import { lie, MARINA, ROAD, WALK } from "./seba-plan";
 import { beside, dense, type Look, Pavement, smooth } from "./street-ground";
 
 /** Blocks of the bays and drives, bricks of the pavements, the row along kerbs. */
-const BAY = "#67666a";
-const DRIVE = "#716d68";
-const RED = "#765f5b";
+const BAY = "#5d5b5c";
+const DRIVE = "#5f564d";
+const RED = "#6d5c57";
 const EDGE = "#6a6d6b";
 const KERB = "#918e87";
 const FLAT = ROAD + 0.012;
@@ -45,9 +45,11 @@ export const ISLAND: Point[] = [
   [21.7, 1.4],
   [21.1, -0.8],
   [18.6, -4.2],
-  [17, -7.2],
-  [11.4, -5.4],
-  [5.6, -5.4],
+  [18.2, -8.2],
+  [16.6, -10.9],
+  [12, -10.7],
+  [8, -9.9],
+  [4, -9.1],
   [0, -8],
 ].map(([s, n]) => at(s, n));
 
@@ -336,9 +338,35 @@ export function sebaGround(middle: Point): THREE.Object3D {
       [73, 13.8],
       [66, 14],
     ],
-    "#6f7376",
+    "#7b8082",
     WALK - 0.004,
     "concrete",
+  );
+  // The way in to the lounge is paved like the drive, with a worn yellow line.
+  drive(
+    [
+      [94.6, 7.9],
+      [101, 8],
+      [109, 8.1],
+      [106, 13.2],
+      [98, 13.2],
+      [95.6, 13.4],
+    ],
+    DRIVE,
+    WALK + 0.006,
+  );
+  const yellow = { up: WALK + 0.012, worn: 0.75 };
+  g.stroke(
+    [
+      [68, 10.6],
+      [78, 10.2],
+      [90, 10.1],
+      [94, 10.2],
+    ].map(([s, n]) => to(at(s, n))),
+    0.12,
+    "yellow",
+    "concrete",
+    yellow,
   );
   const small = smooth(
     [
@@ -530,7 +558,6 @@ function covers(g: Pavement, to: (p: Point) => Point) {
     [48, 7, 1.1, 0.8],
     [62, 6.6, 0.9, 0.7],
     [118, 6.4, 1, 0.8],
-    [201.6, 8, 1.5, 1.3],
     [246, 8.4, 0.7, 0.5],
     [293, 6.1, 0.9, 0.7],
     [302.4, 6.4, 0.9, 0.6],
@@ -541,7 +568,18 @@ function covers(g: Pavement, to: (p: Point) => Point) {
     [288, -8.4, 1, 0.8],
   ])
     g.cover(to(at(s, n)), [long, wide], way(s), WALK, 0.12);
-  g.lid(to(at(201.6, 8)), 0.34, WALK + 0.014);
+  // Round lid in a patch of rough concrete.
+  g.lay(
+    [
+      [203.7, 6.9],
+      [205.9, 6.8],
+      [206.1, 8.3],
+      [203.9, 8.5],
+    ].map(([s, n]) => to(at(s, n))),
+    "concrete",
+    { up: WALK + 0.008, along: way(205), worn: 0.9, hue: "#7d7a74" },
+  );
+  g.lid(to(at(204.8, 7.6)), 0.36, WALK + 0.014);
 }
 
 export { beside, MARINA };
@@ -566,18 +604,30 @@ function gardens(g: Pavement, to: (p: Point) => Point) {
   );
   for (const ring of [
     [
-      [-873.3, 1104.9],
-      [-848.8, 1098.6],
+      [-873.6, 1102.8],
+      [-861, 1099.3],
+      [-848.7, 1096.6],
       [-848.2, 1124],
       [-874, 1124],
     ],
     [
-      [-840.2, 1098.6],
-      [-827.6, 1099.6],
-      [-812.4, 1091.4],
-      [-803.4, 1110.4],
-      [-797.6, 1124],
+      [-840.1, 1093.4],
+      [-827, 1089.3],
+      [-814.6, 1085.9],
+      [-811.2, 1088.4],
+      [-803.4, 1098],
+      [-800, 1106],
+      [-798.6, 1124],
       [-839.4, 1124],
+    ],
+    [
+      [-802.6, 1089.4],
+      [-791.4, 1083.9],
+      [-787, 1087],
+      [-786.6, 1112],
+      [-793.2, 1112],
+      [-795, 1102],
+      [-798, 1095],
     ],
     [
       [-899.6, 1111.4],
@@ -587,4 +637,60 @@ function gardens(g: Pavement, to: (p: Point) => Point) {
     ],
   ] as Point[][])
     lay(ring, "slant", "#8f8a82");
+  // Red bricks along the southern lane, on the side of the garden wall.
+  g.lay(
+    (
+      [
+        [-812.6, 1078.3],
+        [-825, 1080.2],
+        [-844, 1086],
+        [-861, 1091.2],
+        [-877, 1096],
+        [-877, 1098.7],
+        [-861, 1093.8],
+        [-844, 1088.5],
+        [-825, 1082.8],
+        [-813, 1079.3],
+      ] as Point[]
+    ).map(to),
+    "bricks",
+    { up, along: 2.85, worn: 0.8, hue: RED },
+  );
+  // And beside the walkway of the lane to the water.
+  g.lay(
+    (
+      [
+        [-799.3, 1046],
+        [-798.1, 1046],
+        [-799.4, 1000],
+        [-800.6, 1000],
+      ] as Point[]
+    ).map(to),
+    "bricks",
+    { up: FLAT + 0.012, along: Math.PI / 2, worn: 0.8, hue: "#74524c" },
+  );
+  // Strips between the lanes of the car park at the western end.
+  for (const ring of [
+    [
+      [-1128.6, 931.4],
+      [-1123.1, 932.2],
+      [-1084.1, 942.8],
+      [-1081.7, 946.3],
+      [-1087, 945],
+      [-1117.3, 937.4],
+      [-1127.7, 934.6],
+    ],
+    [
+      [-1131.6, 945.2],
+      [-1122.2, 946.4],
+      [-1120.2, 948.4],
+      [-1123.8, 960],
+      [-1123.2, 966.3],
+      [-1129, 971],
+      [-1131, 978],
+      [-1139.6, 981.6],
+      [-1137.6, 966.5],
+    ],
+  ] as Point[][])
+    lay(ring, "slant", "#99948a");
 }

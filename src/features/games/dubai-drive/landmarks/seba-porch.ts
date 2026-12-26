@@ -17,7 +17,7 @@ type To = (p: Point) => Point;
 export function porch(m: Street, to: To) {
   const y = paving(-826, 1050);
   const stone = hung("#a8a196", 0.42, 0.2, 0.05);
-  const under = paint("#7d7164", 0.05);
+  const under = hung("#5a5046", 0.36, 0.22, 0.03);
   const line: Point[] = [
     [-809.6, 1040],
     [-808.6, 1051.4],
@@ -141,24 +141,21 @@ export function porch(m: Street, to: To) {
       );
   }
   for (const [i, x] of [
-    -811, -813.4, -816.2, -819.4, -823, -827, -831, -836,
+    -810.6, -812.4, -814.4, -816.6, -819, -821.6, -824.4, -827.4, -830.8, -836,
   ].entries()) {
     const [u, w] = to([x, 1050.4]);
-    potted(
-      m,
-      [u, y, w],
-      i % 3 === 2
-        ? {
-            plant: "bougainvillea",
-            wide: 0.7,
-            high: 0.6,
-            color: "#a9aaa4",
-            grows: { petals: ["magenta"] },
-          }
-        : { plant: "bush", wide: 0.7, high: 0.6, color: "#d8d6cf" },
-    );
-    // Young fan palms stand in every other tub.
-    if (i % 3 === 0) palm(m, [u, y + 0.5, w], "washingtonia", { high: 0.35 });
+    const fan = i % 5 === 0 || i % 5 === 2;
+    potted(m, [u, y, w], {
+      plant: fan ? "bush" : "bougainvillea",
+      wide: 0.72,
+      high: 0.6,
+      color: "#d8d6cf",
+      grows: fan
+        ? { wide: 0.7, high: 0.4 }
+        : { petals: ["magenta"], wide: 1.25, high: 0.95 },
+    });
+    // Young fan palms in some of the tubs.
+    if (fan) palm(m, [u, y + 0.5, w], "washingtonia", { high: 0.4 });
   }
   const [px, pz] = to([-841, 1049]);
   parasol(m, [px, y, pz], 0, { wide: 2.6, color: "#d9d2c2" });

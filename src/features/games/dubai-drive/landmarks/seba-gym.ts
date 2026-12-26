@@ -85,7 +85,7 @@ function lantern(m: Street, [x, y, z]: Vec) {
   });
 }
 
-/** Five steps whose edges run in one soft bow round the left end. */
+/** Six steps whose edges run in one soft bow round the left end. */
 function stairs(m: Street) {
   const [x0, x1] = [8.3, 20.4];
   const edge = (i: number): Point[] => {
@@ -95,26 +95,26 @@ function stairs(m: Street) {
       const t = (k / 14) ** 1.7;
       const x = left + (x1 - left) * t;
       const u = Math.min((x - left) / 5.4, 1);
-      list.push([x, -0.3 + 1.5 * Math.sqrt(1 - (1 - u) ** 2) - 0.27 * i]);
+      list.push([x, -0.3 + 1.5 * Math.sqrt(1 - (1 - u) ** 2) - 0.27 * (i - 1)]);
     }
     return list;
   };
   const top = tile("#6f7985", 0.02);
-  const face = tile("#3a4450", 0.02);
+  const face = hung("#4a5462", 0.1, 0.125, 0.03);
   const nose = paint("#98a1aa", 0.03);
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     const line = edge(i);
-    const y = 0.15 * (i + 1);
+    const y = 0.125 * (i + 1);
     m.sheet(
       14,
       1,
       (u, v) => {
         const [x, z] = line[Math.round(u * 14)];
-        return [x, y - 0.17 + 0.17 * v, z];
+        return [x, y - 0.14 + 0.14 * v, z];
       },
       face,
     );
-    const next = i < 4 ? edge(i + 1) : line.map(([x]): Point => [x, -2.4]);
+    const next = i < 5 ? edge(i + 1) : line.map(([x]): Point => [x, -2.4]);
     m.sheet(
       14,
       1,
@@ -123,7 +123,7 @@ function stairs(m: Street) {
         const [a, b] = [line[k], next[k]];
         return [a[0] + (b[0] - a[0]) * v, y, a[1] + (b[1] - a[1]) * v];
       },
-      i < 4 ? top : tile("#a8a498", 0.03),
+      i < 5 ? top : tile("#a8a498", 0.03),
     );
     near(m, () =>
       m.sheet(
@@ -356,6 +356,12 @@ function parking(m: Street) {
   m.box([23.4, -0.4, -9.6], [9.2, 1.9, 0.2], paint("#7c3c2a", 0.03));
   for (const x of [19.6, 24, LONG - 0.4])
     post(m, [x, -0.4, -9.2], 0.5, 4.7, grey);
+  // Dark red grid over the cars further back.
+  const red = paint("#6b2a24", 0.03);
+  for (let i = 0; i <= 8; i++)
+    m.box([18.9 + i * 1.13, 3.85, -21], [0.12, 0.24, 10], red);
+  for (let i = 0; i <= 8; i++)
+    m.box([23.4, 3.87, -16.2 - i * 1.2], [9.2, 0.2, 0.12], red);
   m.box([22.4, 0, -6.4], [2.6, 0.55, 0.6], paint("#cfcabd", 0.05));
   near(m, () => {
     letters(m, "THE MARINA GYM", [22.4, 0.72, -6.1], 0, {
@@ -381,8 +387,8 @@ function things(m: Street) {
     m.box([x + 0.25, 2.05, z], [0.1, 1.9, 0.42], paint("#b9bcbf", 0.1));
     near(m, () => {
       for (const [words, y, high] of [
-        ["24/7", 3.72, 0.14],
-        ["GYM", 3.1, 0.2],
+        ["24/7", 3.68, 0.19],
+        ["GYM", 2.95, 0.3],
       ] as const)
         letters(m, words, [x + 0.305, y, z], Math.PI / 2, {
           high,

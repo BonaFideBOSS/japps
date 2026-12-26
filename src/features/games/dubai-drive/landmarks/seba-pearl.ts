@@ -5,6 +5,7 @@
 import { facade, louvres, metal, paint, tile } from "./coat";
 import type { Point } from "./kit";
 import { bow, glassRail, porthole, skirt } from "./seba-balcony";
+import { BOWLS, MEATS, pile } from "./seba-food";
 import { paving } from "./seba-plan";
 import { type Front, hung, onWall, type Rect } from "./seba-walls";
 import type { Street } from "./street-kit";
@@ -14,8 +15,8 @@ import { letters, shape } from "./street-signs";
 type To = (p: Point) => Point;
 
 const SILVER = hung("#c3c5c8", 1.05, 1.17, 0.03);
-const GOLD = hung("#bf9a5e", 1.15, 1.17, 0.03);
-const GOLDEN = paint("#bf9a5e", 0.05);
+const GOLD = hung("#c0a478", 1.15, 1.17, 0.03);
+const GOLDEN = paint("#c0a478", 0.05);
 const PALE = paint("#d2d1cb", 0.04);
 const HOOK = paint("#4b4538", 0.02);
 const LETTER = "#74777d";
@@ -93,7 +94,7 @@ function street(f: Front, words: boolean) {
       f.loggia(r, GOLD, {
         deep: 1.5,
         glass: "#46555a",
-        side: "#c9a466",
+        side: "#cdb184",
         door: [0.12, 0.62],
       });
     for (let k = 0; k < 5; k++) {
@@ -109,7 +110,7 @@ function street(f: Front, words: boolean) {
     m.at(0, 0, 1.6, 0, () => {
       f.wall(box, SILVER, holes);
       for (const h of holes) {
-        f.loggia(h, GOLD, { deep: 1.5, glass: "#46555a", side: "#c9a466" });
+        f.loggia(h, GOLD, { deep: 1.5, glass: "#46555a", side: "#cdb184" });
         f.box([h[0], h[1], h[2], h[1] + 1.05], [-0.3, -0.08], GOLDEN);
       }
     });
@@ -200,7 +201,7 @@ function side(f: Front, flip: boolean, words: boolean) {
       deep: 1.5,
       glass: "#2f6157",
       frame: "#e6e8e6",
-      side: "#b8945a",
+      side: "#bfa273",
       bars: [0.12, 0.24, 0.36, 0.5, 0.62, 0.74],
       rows: [0.62],
     });
@@ -323,22 +324,31 @@ function carPark(m: Street, to: To) {
   );
 }
 
-/** Dark poster of the restaurants upstairs. */
+/** Dark posters of the restaurants upstairs: name, an arrow or bowls of food. */
 function board(f: Front, x: number) {
   const { m } = f;
-  f.box([x - 1, 3.9, x + 1, 5.6], [0, 0.06], tile("#241d1a", 0.05));
-  near(m, () => {
-    letters(m, "The Market", [x, 5.2, 0.062], 0, {
-      high: 0.2,
-      font: "script",
-      color: "#c3a04e",
+  for (const [i, u] of [x - 1.05, x + 1.05].entries()) {
+    f.box([u - 0.95, 3.75, u + 0.95, 5.65], [0, 0.06], tile("#241d1a", 0.05));
+    letters(m, i ? "SUSHI AND RAMEN" : "The Market", [u, 5.32, 0.062], 0, {
+      high: i ? 0.13 : 0.26,
+      font: i ? "bold" : "script",
+      color: i ? "#efe8dc" : "#c3a04e",
+      wide: 1.5,
     });
-    for (let i = 0; i < 3; i++)
-      shape(m, "disc", [x - 0.6 + i * 0.6, 4.4, 0.064], 0, {
-        size: 0.42,
-        color: ["#8a3b22", "#b98a3c", "#6d2b1f"][i],
+    if (!i)
+      near(m, () => {
+        m.box([u, 4.96, 0.062], [1.1, 0.035, 0.005], tile("#c3a04e", 0.1));
+        shape(m, "arrow", [u + 0.62, 4.98, 0.064], 0, {
+          size: 0.24,
+          color: "#c3a04e",
+          roll: -Math.PI / 2,
+        });
       });
-  });
+    pile(f, [u - 0.86, 3.84, u + 0.86, i ? 5.1 : 4.8], i ? BOWLS : MEATS, {
+      seed: 71 + i,
+      z: 0.063,
+    });
+  }
 }
 
 export function pearl(m: Street, to: To) {

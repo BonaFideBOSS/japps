@@ -44,6 +44,8 @@ const ear = (more) => ({
   ground: 3,
   dunes: 0,
   speed: 0,
+  rain: 0,
+  dust: 0,
   ...more,
 });
 const steady = () => 1;
@@ -88,7 +90,8 @@ test("every sound is whole: no gaps, no clipping, about as loud as meant", () =>
       assert.ok(Math.abs(mean / c.length) < 1e-3, `${name} has an offset`);
     }
   }
-  assert.ok(bytes < 32e6, `${bytes} bytes`);
+  // Weather and building sites are only made where they are heard.
+  assert.ok(bytes < 46e6, `${bytes} bytes`);
 });
 
 test("loops close without a click and single sounds begin and end in silence", () => {
@@ -97,7 +100,7 @@ test("loops close without a click and single sounds begin and end in silence", (
     if (name === "echo") continue;
     for (const c of channels) {
       const n = c.length;
-      if (/^(wave|creak|shot)/.test(name)) {
+      if (/^(wave|creak|shot|thunder)/.test(name)) {
         assert.ok(Math.abs(c[0]) < 0.002 && Math.abs(c[n - 1]) < 0.002, name);
         continue;
       }
@@ -116,7 +119,7 @@ test("loops close without a click and single sounds begin and end in silence", (
           sum += c[(i + n) % n] ** 2;
         return 10 * Math.log10(sum + 1e-9);
       };
-      if (!/halyard|lap|flag|scrub/.test(name))
+      if (!/halyard|lap|flag|scrub|hammer|net/.test(name))
         assert.ok(Math.abs(level(0) - level(-rate / 20)) < 7, name);
     }
   }

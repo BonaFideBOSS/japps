@@ -106,10 +106,27 @@ class Cards {
   }
 }
 
+/** The same path with a point wherever `repeat` metres of bark end. */
+function folded(path: number[][], repeat: number) {
+  const out = [path[0]];
+  let rise = 0;
+  for (let k = 1; k < path.length; k++) {
+    const [a, b] = [path[k - 1], path[k]];
+    const long = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    for (let n = Math.floor(rise / repeat) + 1; n * repeat < rise + long; n++) {
+      const t = (n * repeat - rise) / long;
+      if (t > 0.02 && t < 0.98) out.push(a.map((v, i) => v + (b[i] - v) * t));
+    }
+    out.push(b);
+    rise += long;
+  }
+  return out;
+}
+
 /** A tapering tube through the given points: x, y, z, radius. */
 function limb(
   cards: Cards,
-  path: number[][],
+  points: number[][],
   art: Art,
   shade: number[],
   sides = 7,
@@ -120,6 +137,7 @@ function limb(
   const first = cards.count;
   cards.loose = 0;
   const [u, v, w, h] = art;
+  const path = folded(points, repeat);
   let rise = 0;
   path.forEach(([x, y, z, r], k) => {
     if (k)
@@ -504,7 +522,8 @@ function ball() {
   const [u, v, w, h] = ART.hedge;
   const [rows, cols] = [8, 14];
   const first = cards.count;
-  const tint = [0.2, 0.27, 0.1];
+  // Clipped ficus is a bright yellowish green.
+  const tint = [0.34, 0.41, 0.15];
   for (let j = 0; j <= rows; j++)
     for (let i = 0; i <= cols; i++) {
       const a = (i / cols) * Math.PI * 2;
@@ -520,7 +539,7 @@ function ball() {
         [n[0] * r, 1.95 + n[1] * r, n[2] * r],
         n,
         [
-          u + (Math.abs(((i / cols) * 4) % 2) - 1) ** 2 * w * 0.96 + w * 0.02,
+          u + w * (0.02 + 0.96 * Math.abs((((i / cols) * 4) % 2) - 1)),
           v + h * (0.02 + (0.96 * j) / rows),
         ],
         tint.map((k) => k * light),
@@ -540,11 +559,11 @@ function ball() {
   crown(
     cards,
     {
-      boughs: [[0, 1.95, 0, 0.98]],
-      each: 46,
-      size: [0.13, 0.26],
+      boughs: [[0, 1.95, 0, 0.86]],
+      each: 70,
+      size: [0.11, 0.17],
       arts: [ART.broad, ART.broad2],
-      tint: [0.2, 0.27, 0.1],
+      tint: [0.38, 0.46, 0.17],
       lift: 0,
       squash: 1,
     },
@@ -675,39 +694,88 @@ function fronds(
   }
 }
 
+/** Stubs of cut fronds: scales that stand off the trunk, wound up around it. */
+function stubs(
+  cards: Cards,
+  path: number[][],
+  [low, high]: [number, number],
+  count: number,
+  random: () => number,
+) {
+  const [u, v, w, h] = ART.boots;
+  cards.lever = 0;
+  cards.loose = 0;
+  for (let i = 0; i < count; i++) {
+    const y = low + ((high - low) * (i + random() * 0.5)) / count;
+    const k = Math.max(
+      path.findIndex((p) => p[1] >= y),
+      1,
+    );
+    const [a, b] = [path[k - 1], path[k]];
+    const t = (y - a[1]) / (b[1] - a[1]);
+    const [x0, , z0, r] = a.map((q, n) => q + (b[n] - q) * t);
+    const turn = i * 2.39996 + (random() - 0.5) * 0.3;
+    const [c, s] = [Math.cos(turn), Math.sin(turn)];
+    const half = 0.085 + random() * 0.03;
+    const tall = 0.13 + random() * 0.07;
+    const out = 0.045 + random() * 0.045;
+    const tone = 0.85 + random() * 0.4;
+    const [cell, row] = [i % 4, (i * 7) % 23];
+    const first = cards.count;
+    for (const [p, q] of [
+      [-1, 0],
+      [1, 0],
+      [0.7, 1],
+      [-0.7, 1],
+    ]) {
+      const far = r * (Math.abs(p) > 0.8 ? 0.9 : 1) + (q ? out : 0.004);
+      cards.point(
+        [
+          x0 + c * far - s * p * half,
+          y + q * tall,
+          z0 + s * far + c * p * half,
+        ],
+        [c - s * p * 0.4, 0.45, s + c * p * 0.4],
+        [
+          u + w * (0.02 + 0.2 * cell + 0.1 * (p + 1)),
+          v + h * (0.03 + 0.04 * (row + 1 - q)),
+        ],
+        [1, 0.97, 0.93].map((m) => m * tone * (q ? 1.25 : 0.5)),
+      );
+    }
+    cards.quad(first);
+  }
+}
+
 function palm() {
   const cards = new Cards();
   const H = 6.6;
-  limb(
-    cards,
-    [
-      [0, -0.3, 0, 0.34],
-      [0, 0.3, 0, 0.25],
-      [0.05, 3, 0.02, 0.23],
-      [0.1, 5.5, 0.03, 0.23],
-      [0.11, 6, 0.02, 0.31],
-      [0.12, 6.5, 0, 0.34],
-      [0.12, 6.95, 0, 0.16],
-    ],
-    ART.boots,
-    [0.6, 0.58, 0.55],
-    10,
-    1.9,
-  );
+  const trunk = [
+    [0, -0.3, 0, 0.36],
+    [0, 0.3, 0, 0.26],
+    [0.05, 3, 0.02, 0.245],
+    [0.1, 5.4, 0.03, 0.24],
+    [0.11, 5.95, 0.02, 0.27],
+    [0.12, 6.5, 0, 0.3],
+    [0.12, 6.95, 0, 0.14],
+  ];
+  limb(cards, trunk, ART.boots, [0.72, 0.72, 0.7], 9, 1.9);
+  stubs(cards, trunk, [0.1, 5.7], 104, seeded(29));
+  stubs(cards, trunk, [5.6, 6.6], 34, seeded(37));
   fronds(
     cards,
     0.12,
     H + 0.1,
     {
-      count: 46,
-      length: 3.5,
-      half: 0.44,
+      count: 56,
+      length: 4,
+      half: 0.4,
       art: ART.frond,
-      tint: [0.34, 0.38, 0.21],
-      rise: [1.42, -0.55],
-      bend: 0.2,
-      fold: 0.5,
-      dead: 0.94,
+      tint: [0.35, 0.36, 0.29],
+      rise: [1.42, -0.5],
+      bend: 0.29,
+      fold: 0.6,
+      dead: 0.97,
     },
     seeded(31),
   );
@@ -1185,6 +1253,10 @@ const through = /* glsl */ `
   reflectedLight.directSpecular *= .1 * seen_;
   // Without this the far side of a crown is grey with a sky it does not mirror.
   reflectedLight.indirectSpecular *= .25 * seen_;
+  // Nor do plants get their share of the light that the sky gives all else, so stems
+  // and the lower fronds would stand black in the shade.
+  float wood_ = 1. - smoothstep(-.01, .02, diffuseColor.g - diffuseColor.r);
+  reflectedLight.indirectDiffuse *= 1. + mix(.7, 1.9, wood_) * smoothstep(0., .4, uDay);
 }`;
 
 function material(

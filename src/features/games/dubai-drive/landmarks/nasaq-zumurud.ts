@@ -63,8 +63,8 @@ function grooves(
     const line = (span: Point, y: number) => {
       if (span[1] - span[0] > 0.05) strip(f, span, [y - 0.02, y + 0.02], z);
     };
-    // They fade out of sight above the twelfth floor.
-    for (const y of floors.slice(0, 12)) {
+    // They fade out of sight above the eighth floor.
+    for (const y of floors.slice(0, 8)) {
       for (const k of [0, 2, 3]) line([a, b], y + 0.35 + (F * k) / 4);
       let x = a;
       for (const [p, q] of windows) {
@@ -95,7 +95,7 @@ function stonePier(
   f.into(m, STONE);
   const cheeks = new Faces();
   for (const h of holes) {
-    if (h[2] < 40) lining(cheeks, h, 0, -0.16);
+    if (h[2] < 24) lining(cheeks, h, 0, -0.16);
     glazed(m, h, -0.16, [1, 2], WINDOW);
   }
   near(m, () => cheeks.into(m, PALE));

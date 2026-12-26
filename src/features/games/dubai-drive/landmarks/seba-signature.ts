@@ -105,6 +105,22 @@ function base(f: Front) {
     block(m, [13.4, 3.1, 0.03], [0.16, 0.2, 0.12], paint("#c9b23a"));
     block(m, [8, 2.55, 0.05], [0.3, 0.14, 0.14], paint("#d9d6d3", 0.08));
   });
+  // Camera on its box beside the doors, cables down the wall.
+  near(m, () => {
+    const pale = paint("#d4d2cc", 0.06);
+    m.box([13.1, 3.05, 0], [0.18, 0.24, 0.12], pale);
+    m.box([12.75, 3.3, 0.14], [0.34, 0.12, 0.12], pale);
+    m.box([12.5, 3.32, 0.14], [0.17, 0.17, 0.14], tile("#1d2022", 0));
+    const cable = paint("#3a383a", 0.02);
+    rod(
+      m,
+      [13.1, 3.05, 0.04, 13.12, 2.4, 0.03, 13.5, 2.2, 0.03, 13.52, 2.9, 0.04],
+      0.012,
+      cable,
+      3,
+    );
+    rod(m, [12.62, 3.28, 0.05, 12.6, 1.4, 0.03], 0.012, cable, 3);
+  });
   parkingBoard(m, 11.7, 2.85);
 }
 
@@ -166,7 +182,7 @@ function front(f: Front) {
   });
   f.wall([7.7, y1, 15.2, TOP], PANEL, [], -0.1);
   // Leaning slab: its front, its deep right side and its end.
-  const granite = paint("#6f665e", 0.02);
+  const granite = hung("#6f675f", 1.6, 1.1, 0.02);
   const slab = (list: Vec[]) => faces(m, list, granite);
   slab([
     [13.15, 8.7, 0.35],
@@ -194,7 +210,7 @@ function front(f: Front) {
   ]);
   // Its foot is a crystal of dark glass in thin bars.
   const crystal = (list: Vec[]) => {
-    faces(m, list, tile("#36424a", 0));
+    faces(m, list, paint("#2b353b", 0.02));
     near(m, () => {
       for (const [p, q] of [
         [0, 1],

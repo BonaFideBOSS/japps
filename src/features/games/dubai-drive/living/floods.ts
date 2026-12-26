@@ -36,7 +36,7 @@ varying vec2 vAt; varying float vGround;
 void main() {
   float r = length(vAt);
   if (r > 1.) discard;
-  vec3 c = vec3(1., .97, .88) * .95 * (1. - r * r) / (1. + r * r);
+  vec3 c = vec3(1., .97, .88) * .62 * (1. - r * r) / (1. + r * r);
   gl_FragColor = vec4(c, dot(c, vec3(1.)) * vGround);
 }`,
     });

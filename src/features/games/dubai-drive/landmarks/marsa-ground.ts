@@ -7,6 +7,7 @@ import { RING_A } from "./marsa-central";
 import { RING as DIAMOND } from "./marsa-diamond";
 import {
   AREAS,
+  BACK,
   BANDS,
   CAR_PARK,
   ON_ISLES,
@@ -22,39 +23,33 @@ const ROAD = -0.185;
 /** What lies on the paving, and on that. */
 const [ON, OVER, TOP] = [0.014, 0.028, 0.042];
 
-const RED = "#6d5254";
+const RED = "#6a5d5a";
 const BROWN = "#67615f";
 const GREY = "#7a7f81";
 const STONE = "#474d50";
 
-/** The line under the red posts that parts the two ways past the island. */
+/** Feet of the red posts on the line that parts the two lanes past the island. */
 export const POSTS: Point[] = [
-  [-430.4, 920.4],
-  [-434.6, 919.9],
-  [-439.4, 918],
-  [-446, 913.4],
-  [-452, 908.4],
-  [-457.6, 903.4],
+  [-421.5, 929.2],
+  [-423.1, 929],
+  [-424.7, 928.75],
+  [-426.4, 928.4],
+  [-427.9, 927.9],
+  [-429.5, 927.3],
+  [-430.9, 926.7],
+  [-432.4, 926],
+  [-433.9, 925.3],
+  [-435.2, 924.4],
+  [-436.5, 923.6],
+  [-438, 922.6],
+  [-439.3, 921.7],
+  [-441.2, 920.4],
 ];
 
 /** Direction of a street from a to b, as the paving counts it. */
 const way = (a: Point, b: Point) => Math.atan2(b[1] - a[1], b[0] - a[0]);
 const MARSA = way([-336.2, 830.3], [-371.6, 871]);
 const SAYORAH = way([-450.1, 890.1], [-423, 912.7]);
-
-/** The piece of a line from the point nearest to `a` to the one nearest to `b`. */
-function stretch(line: Point[], a: Point, b: Point): Point[] {
-  const nearest = (p: Point) =>
-    line.reduce(
-      (best, q, i) => {
-        const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
-        return d < best[0] ? [d, i] : best;
-      },
-      [Infinity, 0],
-    )[1];
-  const [i, j] = [nearest(a), nearest(b)];
-  return i <= j ? line.slice(i, j + 1) : line.slice(j, i + 1).reverse();
-}
 
 /**
  * Edge of an area: kerb, a row of grey blocks, bricks that follow it. Islands
@@ -217,8 +212,11 @@ export function junctionGround() {
   edge(g, diamond.kerbs, BROWN, { laid: "bricks" });
   edge(g, island.kerbs, RED, { follow: 0, island: true });
   edge(g, tip.kerbs, RED, { follow: 0, island: true });
-  for (const ring of [...CAR_PARK, ...YARD])
+  for (const ring of [...CAR_PARK, ...YARD, ...BACK])
     g.lay(ring, "asphalt", { up: -0.03, along: SAYORAH, worn: 0.9 });
+  bays(g, [-508.5, 942], [-501.5, 924], 6);
+  bays(g, [-550.5, 960], [-508, 911], 24);
+  bays(g, [-521, 942.5], [-487, 974.6], 18);
   corner(g);
   outletSide(g);
   narrow(g);
@@ -228,6 +226,28 @@ export function junctionGround() {
   paint(g);
   covers(g);
   return g.build();
+}
+
+/** White lines of parking bays, five metres deep, to the right of a line. */
+function bays(g: Pavement, a: Point, b: Point, n: number) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const [ux, uz] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+  for (let i = 0; i <= n; i++) {
+    const [x, z] = [a[0] + (ux * l * i) / n, a[1] + (uz * l * i) / n];
+    g.stroke(
+      [
+        [x, z],
+        [x - uz * 5, z + ux * 5],
+      ],
+      0.1,
+      "white",
+      "asphalt",
+      {
+        up: -0.022,
+        worn: 0.6,
+      },
+    );
+  }
 }
 
 /** Pale tiles round the free pillar at the corner of Marina Diamond 2. */
@@ -335,21 +355,22 @@ function narrow(g: Pavement) {
 function lawns(g: Pavement) {
   for (const ring of [
     [
-      [-421.8, 926.4],
-      [-418.6, 926.2],
-      [-415.6, 926],
-      [-414.6, 927.6],
-      [-416.6, 932.6],
-      [-418.6, 935.6],
-      [-421.2, 934.4],
-      [-421.6, 930.6],
+      [-419.4, 932.4],
+      [-417.5, 932.1],
+      [-415.6, 932.3],
+      [-414.9, 933.2],
+      [-417, 937.4],
+      [-419, 939.8],
+      [-420.6, 938.6],
+      [-419.8, 935],
     ],
     [
-      [-410.6, 924.2],
-      [-407.4, 923.9],
-      [-406.7, 924.7],
-      [-411.4, 931],
-      [-412.6, 930.2],
+      [-412.4, 931.7],
+      [-411.4, 931.4],
+      [-411.6, 932.2],
+      [-416.4, 938.2],
+      [-416.6, 937],
+      [-413.7, 933.4],
     ],
     [
       [-438.7, 943.9],
@@ -362,13 +383,13 @@ function lawns(g: Pavement) {
       [-438.2, 950],
     ],
     [
-      [-444.6, 919.8],
-      [-438.2, 924.5],
-      [-431.6, 928],
-      [-430, 930.2],
-      [-431.4, 931],
-      [-436.6, 927.6],
-      [-446.2, 919.4],
+      [-444.2, 925.1],
+      [-439.2, 928.4],
+      [-435.9, 930.2],
+      [-432.2, 932.1],
+      [-433.4, 932.9],
+      [-438.6, 930.7],
+      [-443.2, 926.6],
     ],
   ] as Point[][])
     g.lay(smooth([...ring, ring[0]], 0.7).slice(1), "succulents", {
@@ -379,10 +400,10 @@ function lawns(g: Pavement) {
 
 /** Shaft covers in frames of concrete. */
 function covers(g: Pavement) {
-  g.cover([-446.4, 901.2], [1.9, 1.5], SAYORAH, ON, 0.22);
+  g.cover([-429, 916.6], [1.9, 1.5], SAYORAH, ON, 0.22);
   g.cover([-411.6, 914.6], [1.2, 1.2], SAYORAH, ON, 0.16);
   g.cover([-378.2, 884.4], [1.8, 1.4], MARSA, ON, 0.2);
-  g.lid([-443.2, 903.6], 0.42, ON);
+  g.lid([-432.6, 917.6], 0.42, ON);
   g.lid([-462.6, 921.8], 0.42, ON);
 }
 
@@ -400,18 +421,52 @@ function paint(g: Pavement) {
     if (p && q) g.stroke([p, q], 0.15, "white", "asphalt", { up: ROAD });
   }
   // The line under the red posts, and on round the big island.
-  g.stroke(POSTS, 0.15, "yellow", "asphalt", { up: ROAD });
-  const north = stretch(
-    dense(AREAS.island.kerbs[0], 1.2),
-    [-423.6, 934.6],
-    [-405.3, 924.7],
+  g.stroke(POSTS.slice(0, 4), 0.15, "yellow", "asphalt", { up: ROAD });
+  bay(g);
+  g.stroke(
+    [
+      [-410, 929.5],
+      [-412.5, 929.95],
+      [-415.8, 930.1],
+      [-419.2, 929.8],
+      POSTS[0],
+    ],
+    0.14,
+    "yellow",
+    "asphalt",
+    { up: ROAD },
   );
-  g.stroke(beside(north, -0.45), 0.13, "yellow", "asphalt", {
-    up: ROAD,
-  });
+  g.stroke(
+    [
+      [-423.2, 937.6],
+      [-422.9, 934],
+      [-423.3, 931.7],
+      [-424, 930.4],
+      [-424.8, 929.4],
+      POSTS[3],
+    ],
+    0.14,
+    "yellow",
+    "asphalt",
+    { up: ROAD },
+  );
   // Crossings: Al Raiha Street, and from the pavement to the big island.
   zebra(g, [-386.6, 887.9], [-389.2, 892.6], 2.6);
-  zebra(g, [-411.4, 917.4], [-410.8, 922.5], 3);
+  // Give way at the mouth of the side street.
+  for (let k = 0; k < 7; k++)
+    g.stroke(
+      [
+        [-382.3 + k * 0.33, 895.8 - k * 1.07],
+        [-382.05 + k * 0.33, 895 - k * 1.07],
+      ],
+      0.3,
+      "white",
+      "asphalt",
+      { up: ROAD, worn: 0.4 },
+    );
+  turnRight(g, [-393.9, 913.7], [-0.64, 0.77]);
+  turnRight(g, [-402.6, 921.8], [-0.83, 0.55]);
+  zebra(g, [-412.8, 925.5], [-412.8, 930.1], 2.8);
   zebra(g, [-445.4, 953.9], [-439.6, 953.7], 3);
   for (const ring of RED_FIELDS)
     g.lay(ring, "asphalt", { up: ROAD + 0.022, hue: "#8e3b3f", worn: 0.8 });
@@ -421,6 +476,73 @@ function paint(g: Pavement) {
     g.lay(ring, "asphalt", { hue: "#8e3b3f", worn: 0.8 });
   rails(g, TRACK, ROAD + 0.034);
   for (const line of ON_ISLES) rails(g, line, 0.014);
+}
+
+/** Lines of the turning lane past the posts, and the bay behind the bulge. */
+function bay(g: Pavement) {
+  const white = { up: ROAD, worn: 0.4 };
+  g.stroke(
+    [...POSTS.slice(3), [-443, 918.9], [-446.2, 916.1], [-452, 911.1]],
+    0.14,
+    "white",
+    "asphalt",
+    white,
+  );
+  for (const [a, b] of [
+    [
+      [-453.7, 909.4],
+      [-455, 908.2],
+    ],
+    [
+      [-458.8, 905.2],
+      [-460.1, 904.1],
+    ],
+    [
+      [-435.2, 919.2],
+      [-436, 918.6],
+    ],
+    [
+      [-436.9, 917.95],
+      [-437.7, 917.35],
+    ],
+    [
+      [-438.6, 916.7],
+      [-439.4, 916.1],
+    ],
+    [
+      [-440.3, 915.4],
+      [-441.1, 914.8],
+    ],
+    [
+      [-442, 914.1],
+      [-442.8, 913.5],
+    ],
+  ] as [Point, Point][])
+    g.stroke([a, b], 0.13, "white", "asphalt", white);
+  // Asphalt where the map has none: in the bay, and at the western tip of the island.
+  for (const ring of [
+    [
+      [-432.6, 920.8],
+      [-433.2, 917],
+      [-436, 915.2],
+      [-438.5, 913.3],
+      [-440.2, 912.6],
+      [-442.9, 912.7],
+      [-445.4, 912.1],
+      [-446.4, 913.6],
+      [-440.6, 919],
+      [-436, 922],
+    ],
+    [
+      [-419.5, 930],
+      [-423.6, 929.2],
+      [-425, 930.2],
+      [-423.4, 936.6],
+      [-424.2, 939.6],
+      [-420.6, 938],
+    ],
+  ] as Point[][])
+    g.lay(ring, "asphalt", { up: ROAD - 0.004, along: SAYORAH, worn: 0.9 });
 }
 
 /** Rails with the groove beside each, along the middle of a track. */
@@ -433,6 +555,28 @@ function rails(g: Pavement, middle: Point[], up: number) {
     const groove = { up, hue: "#1b1b1c", worn: 0.1 };
     g.strip(line, "concrete", [inner, inner + 0.045], groove);
   }
+}
+
+/** Arrow to the right: a shaft along the lane from `p`, a bend, its head. */
+function turnRight(g: Pavement, p: Point, [dx, dz]: Point) {
+  const [rx, rz] = [-dz, dx];
+  // s along the lane, t to the right of who drives.
+  const at = (s: number, t: number): Point => [
+    p[0] + dx * s + rx * t,
+    p[1] + dz * s + rz * t,
+  ];
+  const look = { up: ROAD + 0.004, paint: "white" as const, worn: 0.45 };
+  g.lay(
+    [at(0, -0.09), at(4.1, -0.09), at(4.1, 0.09), at(0, 0.09)],
+    "asphalt",
+    look,
+  );
+  g.lay(
+    [at(3.75, 0.08), at(4.1, 0.08), at(4.1, 0.62), at(3.75, 0.62)],
+    "asphalt",
+    look,
+  );
+  g.lay([at(3.4, 0.6), at(4.45, 0.6), at(3.92, 1.6)], "asphalt", look);
 }
 
 /** Arrow ahead and to the left on the lane before Marina Diamond 2. */

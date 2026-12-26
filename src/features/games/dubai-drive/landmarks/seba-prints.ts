@@ -135,28 +135,27 @@ export function screens(
     });
 }
 
-/** The room behind a pane that fills a part of the wall. */
+/**
+ * The room behind a pane that fills a part of the wall. A room counts its metres from
+ * its own left foot, so the pane is placed there and not along the wall.
+ */
 export function room(
   f: Front,
   [x0, y0, x1, y1]: Rect,
   trade: Trade,
   { seed = 1, z = -0.08, late = 1 } = {},
 ) {
-  roomPane(
-    f.m,
-    [
-      [x0, y0],
-      [x1, y0],
-      [x1, y1],
-      [x0, y1],
-    ],
-    {
-      room: ROOMS[trade] as Room,
-      wide: x1 - x0,
-      high: y1 - y0,
-      seed,
-      late,
-      z,
-    },
+  const [w, h] = [x1 - x0, y1 - y0];
+  f.m.at(x0, y0, 0, 0, () =>
+    roomPane(
+      f.m,
+      [
+        [0, 0],
+        [w, 0],
+        [w, h],
+        [0, h],
+      ],
+      { room: ROOMS[trade] as Room, wide: w, high: h, seed, late, z },
+    ),
   );
 }

@@ -1,22 +1,22 @@
 # Handoff
 
-State of 25 December 2026, night, revision the commit that brings the foot of the Burj Khalifa, Jumeirah Lakes Towers and the first streets of the southern Marina. Read the owner's mission in short: every visible street of Dubai like the real one, seen
+State of 26 December 2026, morning, revision the commit that brings morning, afternoon and dusk, palms after photographs, Jannah Place, Rove Dubai Marina and fourteen building sites. Read the owner's mission in short: every visible street of Dubai like the real one, seen
 from a driver's seat in both directions; McDonald's at Cluster M in JLT is the minimum standard; no people, animals, vehicles or
 driving yet; the page must stay fast; report verified, provisional, unseen and missing places separately; do not stop at milestones.
 
 ## Counts
 
-| Area           | Scenes | Verified | Built, not reviewed | Open | No evidence yet | Open details |
-| -------------- | ------ | -------- | ------------------- | ---- | --------------- | ------------ |
-| jlt-metro      | 150    | 2        | 17                  | 131  | 0               | 422          |
-| marina         | 255    | 0        | 138                 | 117  | 0               | 281          |
-| jbr-bluewaters | 192    | 0        | 39                  | 153  | 0               | 587          |
-| burj-lake      | 142    | 0        | 33                  | 109  | 0               | 403          |
-| boulevard      | 125    | 0        | 0                   | 125  | 0               | 587          |
-| mall-evening   | 126    | 0        | 9                   | 117  | 0               | 535          |
-| old-dubai      | 128    | 0        | 4                   | 124  | 0               | 582          |
-| skyline        | 167    | 0        | 14                  | 153  | 0               | 527          |
-| districts      | 233    | 0        | 59                  | 174  | 0               | 391          |
+| Area | Scenes | Verified | Built, not reviewed | Open | No evidence yet | Open details |
+| ---- | ------ | -------- | ------------------- | ---- | --------------- | ------------ |
+| jlt-metro | 150 | 2 | 17 | 131 | 0 | 422 |
+| marina | 255 | 0 | 138 | 117 | 0 | 281 |
+| jbr-bluewaters | 192 | 0 | 39 | 153 | 0 | 587 |
+| burj-lake | 142 | 0 | 33 | 109 | 0 | 403 |
+| boulevard | 125 | 0 | 0 | 125 | 0 | 587 |
+| mall-evening | 126 | 0 | 9 | 117 | 0 | 535 |
+| old-dubai | 128 | 0 | 4 | 124 | 0 | 582 |
+| skyline | 167 | 0 | 14 | 153 | 0 | 527 |
+| districts | 233 | 0 | 59 | 174 | 0 | 391 |
 
 Real places missing or misplaced in the game: 253 in `ledger/gaps.csv`. The inventories of the owner (revision 8ae0d2c) count 111,223
 names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: these are records of the game, not proof of anything real.
@@ -25,7 +25,7 @@ names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: th
 
 - Foot of the Burj Khalifa after twenty pictures: terraces with their black pools, plaza with the round opening, wings, entry drums, offices, sickle house and entry side stand in this revision. Next: hotel side and town side from the ground, dusk, fewer triangles from far away (56,000 of the tower alone), the steel pavilion mirrors too much, trunks of the olive grove are too bright at night.
 - Jumeirah Lakes Towers after 101 photographs of December 2026: deck edges, paving, winding stairs, promenade, plot and mosque at Cluster M, entrances of 21 clusters in the common design, Almas Tower with its island and the plaza at the metro station DMCC stand in this revision. Next: fronts of Clusters C and E at street level, the court of Cluster C, the street to Almas, the remaining entrances.
-- Streets of the southern Marina at eye level: in this revision the houses at the junction Al Marsa Street and Al Sayorah Street, Nasaq Street with its roundabout and Al Seba Street between the mosque and The First Collection, with pavements, shops in their exact words, walls and lamps. Next: ground and signals of the junction, Horizon Tower, the remaining houses above Al Seba Street, trees; the ground of two street parts meets with a bend of 4 m.
+- Streets of the southern Marina at eye level, judged on 26 December by six reviewers who built nothing of it: 89 photographs beside the revision before this one, 54 close, 14 not yet, 21 with a camera that stood wrong, none the same place yet; 1,205 findings, 433 of them heavy. Four builders work through them by weight. Done since: pavement at the junction Al Marsa Street and Al Sayorah Street, Jannah Place, Rove Dubai Marina, bricks, palms, windows, paving far away.
 - Towers described as data (`towers/`, TOWERS.md): the kit works, the towers of Jumeirah Village come first, then Business Bay, Sheikh Zayed Road and the old city.
 - Palm Jumeirah: the fronds at street level, hotel gardens on the crescent, villas of XXII Carat and Grandeur. The trunk road with its median, lamps and underpass stands in this revision.
 - Petrol stations of all brands (about 220 mapped), McDonald's with drive-through, large Carrefour signs.
@@ -35,9 +35,9 @@ names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: th
 ## Next
 
 - Marina first, photograph by photograph: nothing generic may be left in a place of which photographs exist, houses behind the first row included; then the same for the five Marina packs.
-- Night, third round: `roomLight`, `strayLight`, `gDim` and `LATE` in `shaders.ts`, the two lamp maps (`lamp-light.ts`), the lamps of all models (`landmarks/lights.ts`, `lamps.bin`) and the drawn-out lamps in `still-water.ts` follow 262 night photographs. Still to do: crowns and edges of single towers after pictures, palms wound with lamps, judges who have not built it.
+- Times of day: morning, day, afternoon, sunset, dusk and night (`suns` in `world.ts`). Night, third round: crowns and edges of single towers after pictures, palms wound with lamps, judges who have not built it. Dusk and afternoon were compared with one photograph each only.
 - Weather (`weather.ts`): compare fog, rain, dust and summer with photographs of Dubai; sounds of rain, thunder and dust storms; roofs and arcades should stay dry.
-- Living city (`living/`): real grounds for bare building plots, welding, nets, road works, screens; the next cranes when their towers are in the map.
+- Living city (`living/`): 111 cranes, 7 hoists, 14 building plots with nets and welders, two road works and the site at Lake D of Jumeirah Lakes Towers stand, with sounds that nobody has listened to yet. Next: screens, sprinklers, the next cranes when their towers are in the map.
 - New foot and cycle bridges, boards of the renamed metro stations, sites of the Blue Line, Dubai Islands, the closed Floating Bridge.
 - Parks and halls (Global Village, IMG Worlds, Dubai Parks, World Trade Centre), hotels, hospitals, campuses.
 - Road equipment: Salik gates (22 points), speed cameras (496 mapped), message signs, mesh fences.

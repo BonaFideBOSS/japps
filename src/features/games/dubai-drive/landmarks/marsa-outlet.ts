@@ -410,8 +410,8 @@ export function oudKiosk(m: Street) {
       roomPane(
         m,
         [
-          [-half + 0.1, 0.14],
-          [half - 0.1, 0.14],
+          [-half + 0.1, 1.04],
+          [half - 0.1, 1.04],
           [half - 0.1, h - 0.04],
           [-half + 0.1, h - 0.04],
         ],
@@ -423,6 +423,29 @@ export function oudKiosk(m: Street) {
           z: z - 0.06,
         },
       );
+      // Counter behind the pane: grey wood with long eight-sided panels.
+      const wood = paint("#8d8578", 0.12);
+      field(m, [-half + 0.12, half - 0.12], [0.14, 1.04], z - 0.09, wood, 0.05);
+      const n = Math.max(2, Math.round((wide - 0.5) / 0.62));
+      for (let i = 0; i < n; i++) {
+        const x = -half + 0.35 + ((wide - 0.7) * (i + 0.5)) / n;
+        for (const [w2, tall, hue, k] of [
+          [0.42, 0.6, "#6f675b", 0.052],
+          [0.38, 0.56, "#9a9285", 0.058],
+        ] as const) {
+          const own = paint(hue, 0.12);
+          m.box(
+            [x, 0.6 - tall / 2, z - 0.09 + k],
+            [w2 * 0.62, tall, 0.004],
+            own,
+          );
+          m.box(
+            [x, 0.6 - tall / 2 + 0.08, z - 0.09 + k],
+            [w2, tall - 0.16, 0.004],
+            own,
+          );
+        }
+      }
       for (const x of [-half + 0.05, half - 0.05])
         field(m, [x - 0.07, x + 0.07], [0.1, h], z - 0.05, white, 0.08);
       for (const y of [0.12, h - 0.06])
@@ -476,7 +499,7 @@ export function smokeShop(m: Street) {
   m.box([0, h + 0.42, 0], [w + 0.1, 0.06, d + 0.1], black);
   letters(
     m,
-    "Qaser Al Basha General Trading LLC",
+    "Qaser Al barsha General Trading LLC",
     [0, h + 0.21, d / 2 + 0.005],
     0,
     { high: 0.2, wide: 3.7, metal: true, color: "#e4e2da", deep: 0.02 },

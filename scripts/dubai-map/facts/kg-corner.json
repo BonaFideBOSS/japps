@@ -1,0 +1,10 @@
+{
+  "area": "kg-corner",
+  "buildings": [
+    {
+      "id": "425f46b8",
+      "name": "Yellow house at King Salman Street",
+      "remove": true
+    }
+  ]
+}

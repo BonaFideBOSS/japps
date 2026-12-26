@@ -7,7 +7,7 @@ import { ISLE, KERB, plan, rise } from "./kg-ground";
 import { count, soft } from "./kg-kit";
 import { amber, kgWorks, spot } from "./kg-works";
 import type { Point } from "./kit";
-import { hedge, potted } from "./street-green";
+import { hedge } from "./street-green";
 import { cone, near, pool, rod, type Street } from "./street-kit";
 import { letters, shape, trafficSign } from "./street-signs";
 
@@ -631,17 +631,6 @@ function planting(m: Street) {
     0.74,
     { wide: 0.86, high: 0.3, green: "dark" },
   );
-  for (const [x, z, wide] of [
-    [-1190.2, 916.1, 0.95],
-    [-1192, 915.8, 1],
-  ])
-    potted(m, spot(x, z), {
-      shape: "round",
-      wide,
-      high: 0.95,
-      color: "#2e2f31",
-      plant: "ball",
-    });
   const [x, y, z] = spot(-1218.8, 904, KERB + 0.018);
   m.at(x, y, z, -0.29, () => {
     m.box([0, -0.05, 0], [1.75, 0.05, 1.15], paint("#8e8a83"));
@@ -664,6 +653,7 @@ export function kgStreet(m: Street) {
   lampCone(m, -1251.4, 895.5);
   lampCone(m, -1258.25, 922.88);
   lampCone(m, -1216.2, 904.05);
+  lampCone(m, -1202.01, 977.33);
   trafficSign(m, "parking", spot(-1216.15, 904.15), 1.27, {
     high: 2.6,
     size: 0.5,

@@ -5,8 +5,8 @@
 // while the hook runs along the jib, is set down on the top floor, and the crane
 // comes back for the next one. Speeds are those of real cranes of 250 to 400
 // metre-tons: up 1.15 m/s, down 1.7 m/s, half a turn a minute, trolley 0.7 m/s.
-// At night nobody works: the brake of the turntable is open and all jibs point
-// down the wind like weather vanes.
+// At night, in rain and in a dust storm nobody works: the brake of the turntable is
+// open and all jibs point down the wind like weather vanes.
 
 /** Seconds: loading, setting down, the last metres to the floor, the slew. */
 export const TRIP = { load: 24, set: 46, drop: 13, way: 60, pause: 10 };
@@ -18,6 +18,10 @@ const TURNING = 3;
 const TROLLEY = 0.7;
 /** Metres of the slings between the hook and what hangs on it. */
 export const SLING = 4.4;
+
+/** Whether all sites rest: one rule for cranes, hoists, welders and their sounds. */
+export const rests = (night: boolean, rain: number, dust: number) =>
+  night || rain > 0.3 || dust > 0.5;
 
 const fract = (v: number) => v - Math.floor(v);
 const clamp = (v: number, low: number, high: number) =>
@@ -37,6 +41,22 @@ const chance = (k: number, seed: number) =>
   [0.754877, 0.569841, 0.438579, 0.330598].map((s, i) =>
     fract(Math.sin((k + 1) * (12.9898 + i * 7.13) + seed * 78.233) * 437.5 + s),
   );
+
+/** A number between 0 and 1 that belongs to a place. */
+export const seedOf = ([x, z]: readonly [number, number]) =>
+  fract(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453);
+
+/** Whether the arc of a welder burns at a moment, as in flashes.ts. */
+export function burning(x: number, z: number, seconds: number) {
+  const some = (n: number) => fract(Math.sin(n) * 43758.5453);
+  const own = seedOf([x, z]);
+  const turn = seconds / (15 + 13 * own) + own * 9;
+  const k = Math.floor(turn);
+  return (
+    some(k * 7.1 + own * 91) > 0.2 &&
+    fract(turn) < mix(0.08, 0.3, some(k * 3.3 + own * 17))
+  );
+}
 
 export interface Crane {
   /** Lengths in metres; heights are counted from the foot of the mast. */
@@ -102,7 +122,7 @@ const f = (v: number) => v.toFixed(4);
  */
 export const movesShader = /* glsl */ `
 attribute vec4 aPlace, aShape, aWork;
-uniform float uTime, uNight, uMotion;
+uniform float uTime, uNight, uMotion, uRest;
 #define LUFFS (aShape.w == 2.)
 #define HOIST (aShape.w == 3.)
 float ride(float t, float long_, float soft) {
@@ -139,7 +159,7 @@ void work() {
   float s1 = t - t1 + 4., s2 = s1 - slew, s3 = t - t5 + 2., s4 = s3 - slew;
   vec4 since = vec4(s1, s2, s3, s4), dying = exp(-max(since, 0.) / 17.) * step(0., since) * sin(since * beat);
   gSwing = still ? 0. : dot(dying, vec4(-1., 1., 1., -1.)) * .55 * sign(swing) * clamp(gOut / 30., .3, 1.4);
-  if (uNight > .9) {
+  if (uRest > .5) {
     float own = seed * 6.283, sway = still ? 0. : sin(uTime * .071 + own) * .11 + sin(uTime * .029 + own * 3.) * .09;
     gTurn = atan(uWind.x, -uWind.y) + (sway + (seed - .5) * .12) * (.6 + .5 * uWind.z);
     gOut = jib * (LUFFS ? .36 + .12 * seed : .16); gHook = LUFFS ? high + jib * .62 : high - 5.; gLoad = gGrow = 0.;
@@ -148,7 +168,7 @@ void work() {
 }
 /** Height of a cage of a hoist above its foot; it stops at floors of 3.6 m. */
 float cageAt(float seed) {
-  if (uNight > .9 || uMotion < .5 || uWind.w < .5) return .35;
+  if (uRest > .5 || uMotion < .5 || uWind.w < .5) return .35;
   float high = aPlace.w - 5., trip = high / .85 + 34., turns = uTime / trip + seed * 9., k = floor(turns);
   // Every other stop is the ground, where people and goods come from.
   vec2 stop_ = vec2(chance(k, seed).x, chance(k + 1., seed).x) * (mod(k, 2.) < .5 ? vec2(0., 1.) : vec2(1., 0.));

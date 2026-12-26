@@ -1397,14 +1397,8 @@
     },
     {
       "id": "b8fb8dad",
-      "name": "Old Town block",
-      "style": "apartment",
-      "look": "arabic",
-      "wall": "#d6b98f",
-      "trim": "#6d5a48",
-      "glass": "clear",
-      "crown": "flat",
-      "source": "Old Town: warm sand coloured Arabian blocks with wooden screens (bayut.com, aigentsrealty.com area guides)"
+      "remove": true,
+      "source": "building site of Baccarat Hotel and Residences (propsearch.ae, picture of October 2026); living/plots.ts stands there"
     },
     {
       "id": "29dc994c",

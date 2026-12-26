@@ -491,14 +491,14 @@ void main() {
   // They lie so high that they hardly move against the sky.
   float veil = smoothstep(.03, .3, h) * smoothstep(.35, .65, noise4(q * .16 + 5.).r);
   if (veil > 0.) veil *= smoothstep(.56, .9, fbm(q * .8 - uCloud.xy * 1.3e-4));
-  vec3 cloud = mix(uHorizon, vec3(1.), .4) * (1. - uNight * .95) + uSunColor * pow(s, 5.) * .25 * up;
+  vec3 cloud = mix(uHorizon, vec3(1.), .4) * (1. - uNight * mix(.95, .2, smoothstep(.05, .17, uDay) * step(.99, uNight))) + uSunColor * pow(s, 5.) * .25 * up;
   // The evening sky is clear.
   float cloudy = uDusk.r > 0. ? .15 : 1.;
   c = mix(c, cloud, veil * .42 * cloudy);
   if (uNight > .2) {
     // The city outshines all but the brightest stars.
     vec2 st = d.xz / (abs(d.y) + .3) * 190.;
-    c += step(.9996, hash12(floor(st))) * uNight * uNight * .1 * smoothstep(.08, .35, h) * smoothstep(.5, .1, length(fract(st) - .5));
+    c += step(.9996, hash12(floor(st))) * uNight * uNight * .1 * smoothstep(.6, .05, uDay * step(.99, uNight) * 4.) * smoothstep(.08, .35, h) * smoothstep(.5, .1, length(fract(st) - .5));
   }
   // The sheet of small clouds that also shades the ground, seen from below.
   float low = ${DECK}. - cameraPosition.y;
@@ -528,7 +528,7 @@ void main() {
         whole += here;
       }
       // At night the city lights them from below and the moon their rims.
-      lit = lit * mix(1., .06, uNight) + whole * (vec3(.033, .029, .029) + vec3(.05, .055, .06) * pow(max(dot(d, uLight), 0.), 12.)) * step(.99, uNight);
+      lit = lit * mix(1., mix(.06, .92, smoothstep(.05, .17, uDay) * step(.99, uNight)), uNight) + whole * (vec3(.033, .029, .029) + vec3(.05, .055, .06) * pow(max(dot(d, uLight), 0.), 12.)) * step(.99, uNight);
       c = mix(c, lit / max(whole, 1e-3), whole * .92 * far * cloudy * smoothstep(.0, .05, d.y));
     }
   }

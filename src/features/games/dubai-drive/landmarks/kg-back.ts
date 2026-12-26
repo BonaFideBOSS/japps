@@ -13,7 +13,7 @@ import { bin, near, rod, type Street } from "./street-kit";
 import { letters, shape } from "./street-signs";
 
 const BLACK = paint("#2b2a29", 0.04);
-const LINE = paint("#9a948a", 0.04);
+const LINE = paint("#6a635a", 0.03);
 const DARK = paint("#17181a", 0.02);
 /** One slab. */
 const [LONG, HIGH] = [0.6, 0.3];
@@ -164,9 +164,9 @@ function sign(m: Street) {
 /** White steel stairs and the black recess behind the pier. */
 function recess(m: Street) {
   // A dish of 2.6 m on a frame of steel, on a foot of concrete.
-  const [x, z] = [32, 7.6];
+  const [x, z] = [34.3, 6.75];
   const steel = metal("#c9c4b8", 0.05);
-  m.at(x, 0, z, 0.35, () => {
+  m.at(x, 0, z, Math.PI / 2 + 0.12, () => {
     m.box([0, -0.1, 0], [2.9, 0.42, 1.5], paint("#b9ae9a", 0.04));
     for (const s of [-1.1, 1.1]) {
       rod(m, [s, 0.3, 0.45, s, 2.1, 0.45], 0.05, steel, 5);
@@ -187,7 +187,7 @@ function recess(m: Street) {
       10,
     );
     // A bowl looking up to the south-west.
-    const [r, deep, tilt] = [1.35, 0.42, 0.75];
+    const [r, deep, tilt] = [1.3, 0.4, 0.62];
     const put = (a: number, k: number, back = 0): Vec => {
       const [p, q, d] = [
         Math.cos(a) * r * k,
@@ -196,7 +196,7 @@ function recess(m: Street) {
       ];
       return [
         p,
-        2.75 + q * Math.cos(tilt) + d * Math.sin(tilt),
+        2.4 + q * Math.cos(tilt) + d * Math.sin(tilt),
         0.1 - q * Math.sin(tilt) + d * Math.cos(tilt),
       ];
     };
@@ -260,7 +260,7 @@ export function kgBack(m: Street) {
     [-2.35, -2.1, 0.75],
   ])
     bin(m, [u, 0.14, -v], turn, { kind: "wheels", color: "#b3262a" });
-  trolley(m, [0.55, 0.14, 3.75], 0.45, "#cf4f2a");
+  trolley(m, [1.35, 0.14, 3.82], 0.45, "#cf4f2a");
   trolley(m, [-0.5, 0.14, 3.1], 0.6);
   trolley(m, [-3.4, 0.14, 1.45], 0.8);
 }

@@ -1,8 +1,7 @@
 // What stands along Nasaq Street and Al Seba Street, and the hoarding before Al
 // Rahim Mosque: places read off photographs from the street, December 2026.
-import { metal, paint, stone, type Vec } from "./coat";
+import { lamp, metal, paint, stone, type Vec } from "./coat";
 import type { Point } from "./kit";
-import { park, pearl } from "./nasaq-ground";
 import {
   along,
   count,
@@ -13,6 +12,7 @@ import {
   type Street,
   walk,
 } from "./nasaq-kit";
+import { park, pearl } from "./nasaq-plan";
 import {
   armLamp,
   bringBox,
@@ -28,7 +28,7 @@ import {
   worksSign,
 } from "./nasaq-things";
 import { shade } from "./street-kit";
-import { block, faces, frontOf } from "./street-shapes";
+import { block, faces, frontOf, lathe } from "./street-shapes";
 import { letters, picture, trafficSign } from "./street-signs";
 
 /** Turns a heading of the compass into a turn of the kit: 0 looks north. */
@@ -133,7 +133,6 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
   // Lamps: a heavy post at the corner, slim ones with glass cones along the bays.
   armLamp(m, at(pearl(-2.2, 22.9)), facing(150));
   armLamp(m, at([-622.6, 850.4]), facing(222));
-  armLamp(m, at([-637.6, 928.4]), facing(42));
   for (const p of [
     pearl(16.6, 12.3),
     pearl(-24, 9.6),
@@ -176,7 +175,6 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
     ["شارع الصبا", "Al Seba St"],
     ["شارع المطلاعي", "Al Mattla'ee St"],
   ]);
-  wayToMotorway(m, at([-630.6, 929.6]), facing(312));
   // Light boxes and boxes for bottles.
   lightBox(m, at(pearl(21.6, 9.2)), facing(262), {
     seed: 7.2,
@@ -217,7 +215,7 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
     [[-596.2, 932], 45],
     [[-619.4, 962.2], 230],
     [[-589.6, 963], 130],
-    [[-618.6, 935], 312],
+    [[-617.6, 932.6], 312],
   ] as [Point, number][])
     trafficSign(m, "keep-right", at(p), facing(h), { high: 1.9, size: 0.6 });
   for (const p of [
@@ -237,6 +235,42 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
     [-590.2, 923.2],
   ] as Point[])
     flexPost(m, at(p, -0.13));
+  // The bend by Jannah Place: posts on the yellow line, a lamp, two name plates.
+  for (const p of [
+    [-658.9, 891.9],
+    [-659.5, 890.8],
+    [-660.8, 888.2],
+    [-662.3, 885.1],
+    [-662.7, 882.8],
+    [-662.7, 880.4],
+    [-662.1, 878.6],
+  ] as Point[])
+    flexPost(m, at(p, -0.13));
+  armLamp(m, at([-659.6, 896.8]), facing(44), 7.2);
+  // Its words are too small to read off the photographs, so they stay plain.
+  m.at(...at([-664.4, 873.6]), facing(150), () => {
+    rod(m, [0, 0, 0, 0, 2.75, 0], 0.035, paint("#4b4f51"), 7);
+    const plate = paint("#b9bab2", 0.14);
+    m.box([-0.5, 2.3, 0], [0.95, 0.3, 0.02], plate);
+    m.box([0.02, 2.62, 0.42], [0.02, 0.3, 0.85], plate);
+  });
+  // Along the pavement to the roundabout: the sign, a dark steel post, the triangle.
+  wayToMotorway(m, at([-631.3, 922.5]), facing(313), 2.8);
+  {
+    const p = at([-636.6, 917.6]);
+    const steel = paint("#6a6c6b", 0.08);
+    lathe(m, p, [0.105, 0, 0.1, 0.85], paint("#1f2021", 0.05), 10);
+    lathe(m, p, [0.1, 0.85, 0.07, 7.1], steel, 10);
+    m.at(...p, facing(44), () => {
+      m.box([0, 7, 0.55], [0.3, 0.09, 1.3], steel);
+      m.box([0, 6.98, 0.8], [0.24, 0.02, 0.6], lamp("#fff0d4", 0.9));
+    });
+  }
+  trafficSign(m, "yield", at([-622.9, 929.6]), facing(313), { high: 2.7 });
+  near(m, () => {
+    const [x, y, z] = at([-630.9, 924.2]);
+    rod(m, [x, y, z, x, y + 1, z], 0.022, metal("#9a9d9e"), 6);
+  });
 }
 
 /** Two boards with red arrows round the hub. */

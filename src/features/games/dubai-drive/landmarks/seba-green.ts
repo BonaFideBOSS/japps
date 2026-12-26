@@ -19,7 +19,12 @@ export function gardenTrees(m: Street, to: To) {
   };
   // Behind the garden wall of The Belvedere.
   const copies = (list: [number, number, number, number][]) =>
-    list.map(([x, z, size, turn]) => ({ at: foot([x, z]), size, turn }));
+    list.map(([x, z, size, turn]) => ({
+      at: foot([x, z]),
+      size,
+      turn,
+      hue: [1.45, 1.35, 0.95] as [number, number, number],
+    }));
   const crowns = [
     planted(
       heartTree,
@@ -30,6 +35,10 @@ export function gardenTrees(m: Street, to: To) {
         [-911.4, 1055.4, 1.9, 4.4],
         [-916, 1052, 1.8, 3.1],
         [-926.5, 1046.6, 1.6, 5],
+        // Dark crowns at the eastern end of that garden.
+        [-846, 1075, 1.75, 2.2],
+        [-852.6, 1076, 1.95, 0.7],
+        [-859.6, 1075.4, 1.7, 4.1],
         // By the shade roofs of the car park further west.
         [-1076.6, 960, 1.1, 2],
       ]),

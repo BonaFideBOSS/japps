@@ -5,10 +5,13 @@
 import {
   BAND,
   BAYS,
+  BEND,
   FAR,
+  far,
   HOUSE,
   KERB,
   LANE,
+  LOT,
   NEAR,
   near,
   plan,
@@ -17,7 +20,7 @@ import {
   WALK,
 } from "./kg-ground";
 import type { Point } from "./kit";
-import { type Laid, type Look, Pavement } from "./street-ground";
+import { dense, type Laid, type Look, Pavement } from "./street-ground";
 
 /** Pavement before Marina First and on to the east, on the other side. */
 export function northWalk() {
@@ -97,12 +100,54 @@ function band(g: Pavement, a: Point[], b: Point[], laid: Laid, look: Look) {
   g.between(...((right ? [a, b] : [b, a]) as [Point[], Point[]]), laid, look);
 }
 
+/** Foot of the ramp's wall, from the far end of the lane to the stairs. */
+const WALL_FOOT = plan([
+  [-1199.2, 996.4],
+  [-1211.4, 985.7],
+  [-1222.8, 975.9],
+  [-1234.2, 966.1],
+  [-1245.3, 956.3],
+  [-1251, 951],
+  [-1253.9, 948],
+  [-1256.7, 945],
+  [-1261.3, 939.1],
+  [-1265.6, 932.8],
+  [-1269.1, 927],
+  [-1271.2, 915.4],
+]);
+/** Sand the wind has piled up against that wall. */
+export function drift() {
+  const foot = dense(WALL_FOOT.slice(0, 8), 2);
+  const g = new Pavement((x, z) => {
+    const near = Math.min(...foot.map(([a, b]) => Math.hypot(a - x, b - z)));
+    return rise(x, z) + 0.24 * Math.max(0, 1 - near / 2.6) ** 1.6;
+  });
+  const by = (k: number) =>
+    foot.map(([x, z]): Point => [x + 0.694 * k, z - 0.72 * k]);
+  const look = { up: KERB - 0.02, hue: "#b49d77", worn: 1 };
+  for (const [p, q] of [
+    [0, 0.9],
+    [0.9, 1.8],
+    [1.8, 3],
+  ])
+    band(g, by(p), by(q), "concrete", look);
+  return g.build();
+}
+
 export function plazaPaving() {
   const g = new Pavement(rise);
   const brick = { up: KERB, hue: BRICK, worn: 0.9, along: COURSES };
   const sett = { up: KERB, worn: 0.9, along: COURSES, hue: "#7f786d" };
-  band(g, NEAR.slice(0, LANE.length), LANE, "clay", brick);
-  band(g, LANE, HOUSE, "setts", sett);
+  const kerb = NEAR.slice(0, LANE.length);
+  const inner = (k: number) =>
+    kerb.map(([x, z], i): Point => {
+      const [a, b] = LANE[i];
+      const l = Math.hypot(a - x, b - z);
+      return [x + ((a - x) / l) * k, z + ((b - z) / l) * k];
+    });
+  band(g, kerb, inner(0.48), "border", { up: KERB, worn: 0.6 });
+  band(g, inner(0.48), LANE, "clay", { ...brick, hue: "#9c7568" });
+  band(g, LANE, HOUSE, "setts", { ...sett, hue: "#9d9a92" });
   g.lay(
     [...NEAR.slice(near(3), near(19) + 1), ...[...BAND].reverse()],
     "clay",
@@ -223,24 +268,66 @@ export function plazaPaving() {
       [a, b].map(([u, w]): Point => [u + x * k, w + z * k]);
     band(g, by(0), by(0.8), "studs", { up: KERB + 0.007, worn: 0.8 });
   }
-  // Walk to the stairs and below the wall of the ramp.
+  // Car park and drive of the hotel: dark blocks, asphalt where it meets the street.
+  const dense3 = dense([...LOT, LOT[0]], 3).slice(0, -1);
+  g.lay(dense3, "zigzag", { up: 0.03, along: 0.29, worn: 0.7, hue: "#6d6d70" });
+  g.lay(
+    plan([
+      [-1190.6, 911.1],
+      [-1183, 912.4],
+      [-1183.4, 916.3],
+      [-1187.7, 912.9],
+      [-1190.3, 915.6],
+      [-1190.8, 914.6],
+    ]),
+    "asphalt",
+    { up: 0.04, hue: "#5d5e61" },
+  );
+  // Before the trough of KG Tower: bricks, a border of grey blocks at the kerb.
+  const front = NEAR.slice(near(19));
   g.lay(
     [
-      ...FAR,
+      ...front,
       ...plan([
-        [-1240.9, 951.5],
-        [-1246.7, 954.8],
-        [-1251, 950.8],
-        [-1256.4, 945],
-        [-1261.3, 938.9],
-        [-1265.7, 932.5],
-        [-1269, 927],
-        [-1271.2, 915.4],
+        [-1190.8, 914.6],
+        [-1193, 916],
+        [-1209.4, 911.4],
       ]),
+      BAND[BAND.length - 1],
     ],
     "clay",
-    { ...brick, hue: "#8a6e66" },
+    { ...brick, along: 0.29, hue: "#93736b" },
   );
+  band(
+    g,
+    front,
+    front.map(([x, z]): Point => [x - 0.29 * 0.42, z + 0.957 * 0.42]),
+    "border",
+    { up: KERB + 0.004, worn: 0.6 },
+  );
+  // Walk to the stairs and below the wall of the ramp: bricks as far as the pier
+  // of the flyover, from there bare concrete under blown sand.
+  g.lay([...FAR.slice(0, BEND + 1), ...WALL_FOOT.slice(7)], "clay", {
+    ...brick,
+    hue: "#8a6e66",
+  });
+  const sand = { up: KERB, hue: "#b09a76", worn: 1 };
+  const ground = [...FAR.slice(BEND), ...dense(WALL_FOOT.slice(0, 8), 3)];
+  g.lay(ground, "concrete", sand);
+  // Bays along the lane, their blocks full of sand.
+  const lane = dense(
+    plan([
+      [-1196.4, 990.7],
+      [-1252.3, 936.8],
+    ]),
+    2.5,
+  );
+  g.lay([...lane, ...dense(FAR.slice(far(8)), 2.5)], "zigzag", {
+    up: 0.016,
+    along: 0.82,
+    worn: 0.8,
+    hue: "#8b8072",
+  });
   // Bays before Panoramic, blocks laid in zigzag, blackened by tyres.
   g.lay([...BAYS, ...BAYS.map(recessed).reverse()], "zigzag", {
     up: 0.02,

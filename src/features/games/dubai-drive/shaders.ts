@@ -164,6 +164,8 @@ float awake(float on, float own) { return uDusk.r > 0. ? on * step(.92, own) : o
 vec3 early(vec3 lamp) { return uDusk.r > 0. ? vec3(.74, .48, .25) : lamp; }
 // Deep in the night, not at dusk.
 #define LATE (uDusk.r > 0. ? 0. : uNight)
+// The same without the half hour in which the sky itself still gives light.
+#define GLOOM (LATE * smoothstep(.12, .05, uDay))
 // Light of one room, measured on photographs of the lakes and Downtown: half of the
 // rooms are dim, one in ten is bright. Homes shine from orange to yellow, some white
 // or like a screen; offices mostly white with a touch of green or blue. "hue" and

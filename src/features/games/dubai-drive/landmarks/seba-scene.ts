@@ -3,7 +3,6 @@
 // seba-lines.ts, after photographs from the street, December 2026.
 import { lamp, metal, paint, tile } from "./coat";
 import type { Point } from "./kit";
-import { CORNER } from "./seba-ground";
 import {
   at,
   level,
@@ -175,25 +174,6 @@ export function easternThings(m: Street, to: To) {
   clothesBox(m, [ox, paving(-794, 1044), oz], -0.42);
   const [dx, dz] = to([-793.2, 1046.3]);
   drumBin(m, [dx, paving(-793, 1046), dz], 0.2, { ash: true });
-  // Wall of the mosque along the lane, a disc of carved stone in every field.
-  const lane = CORNER.wall;
-  wall(m, to, [...lane].reverse(), 2.05, "#c4b08a", { deep: 0.3, cap: 0.12 });
-  near(m, () => {
-    for (let i = 0; i < 12; i++) {
-      const z = 1042 - i * 4.6;
-      const x = -792.9 - (1042 - z) * 0.055;
-      const [u, w] = to([x, z]);
-      shape(m, "disc", [u - 0.05, paving(x, z) + 1.12, w], -Math.PI / 2, {
-        size: 1,
-        color: "#b39c74",
-      });
-      shape(m, "rosette", [u - 0.055, paving(x, z) + 1.12, w], -Math.PI / 2, {
-        size: 0.8,
-        color: "#cdb994",
-        layer: 1,
-      });
-    }
-  });
   // Garden wall of The Belvedere with a globe on every pier.
   const garden = trace(SOUTH_BACK, 25.5, 141, 4);
   wall(m, to, garden, 1.92, "#cfc9ba", { deep: 0.22, cap: 0.07 });
@@ -402,7 +382,7 @@ export function westernThings(m: Street, to: To) {
     cap: 0,
   });
   for (const [x, z, wide] of [
-    [-1072.6, 947.4, 1.6],
+    [-1075.3, 942.2, 1.7],
     [-1091.6, 951.5, 2.1],
     [-1103.9, 950.2, 2.1],
     [-1109.2, 942.4, 2.1],
@@ -481,14 +461,14 @@ function pearlWalls(m: Street, to: To) {
     cap: 0.12,
     foot: "#5b4c48",
   });
-  const stone = paint("#6d5a55", 0.04);
-  for (const [s, w] of [
-    [289.9, 2.6],
-    [300.2, 2.4],
+  const stone = paint("#544a45", 0.03);
+  for (const [s, w, n] of [
+    [289.4, 3, 1],
+    [300.2, 1.9, 3],
   ])
-    for (let i = 0; i < 4; i++) {
-      const p = put(to, s, level(NORTH_BACK, s) + 0.45 + i * 0.36);
-      m.box(p, [w, 0.16 * (i + 1), 0.5], stone, southward(s));
+    for (let i = 0; i < n; i++) {
+      const p = put(to, s, level(NORTH_BACK, s) + 1 + i * 0.4);
+      m.box(p, [w, 0.15 * (i + 1), n > 1 ? 0.5 : 1.7], stone, southward(s));
     }
   // Doors of the inlets for the fire brigade.
   near(m, () => {

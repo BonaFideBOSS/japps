@@ -3,12 +3,12 @@
 // house with its oval portal. Read off photographs from the street, December 2026.
 import { lamp, louvres, metal, paint, panels, type Vec } from "./coat";
 import type { Point } from "./kit";
-import { glassLine } from "./nasaq-ground";
 import {
   along,
   chest,
   count,
   Faces,
+  hedgeBlock,
   long,
   near,
   off,
@@ -16,6 +16,7 @@ import {
   type Street,
   walk,
 } from "./nasaq-kit";
+import { glassLine } from "./nasaq-plan";
 import { clipped, plant, tree } from "./street-green";
 import { shade } from "./street-kit";
 import { board, letters, roundSign } from "./street-signs";
@@ -165,20 +166,25 @@ function greens(m: Street, to: Place) {
         seed: p[0] * 7 + s,
       });
   }
-  for (const [a, b, high, wide] of [
-    [[-648, 849.2], [-642.7, 843], 1.4, 1.1],
-    [[-635.2, 834.4], [-631.2, 829.6], 2.5, 1],
-  ] as [Point, Point, number, number][]) {
-    const [p, q] = [to(a), to(b)];
-    const c = off(a, b, long(a, b) / 2);
-    clipped(m, at(c), along(p, q), {
-      long: long(a, b),
-      wide,
-      high,
-      green: high > 2 ? "lime" : "box",
-      seed: high,
-    });
-  }
+  // Low hedge behind the glass, a tall light one before the foot of the tower.
+  const low: [Point, Point] = [
+    [-648, 849.2],
+    [-642.7, 843],
+  ];
+  stretch(m, to, low[0], low[1], (l) =>
+    hedgeBlock(m, [0, l], [0, 1.4], [-0.55, 0.55], "box"),
+  );
+  const [a, b]: Point[] = [
+    [-635.2, 834.4],
+    [-631.2, 829.6],
+  ];
+  clipped(m, at(off(a, b, long(a, b) / 2)), along(to(a), to(b)), {
+    long: long(a, b),
+    wide: 1,
+    high: 2.5,
+    green: "lime",
+    seed: 2.5,
+  });
 }
 
 /** Points of an arch with round corners from its right foot to the left one. */
@@ -199,54 +205,85 @@ function arch(x0: number, x1: number, high: number, r: number): Point[] {
   return list;
 }
 
-/** Grey house of metal panels; x runs from its corner along the portal. */
+/** Corners of the gate house: along the street, then back to the harbour side. */
+const [K, N, Q, R]: Point[] = [
+  [-647.8, 851.6],
+  [-663.4, 869.9],
+  [-677.3, 854.5],
+  [-664.4, 842.8],
+];
+/** Where its drive passes through, metres along the street from the first corner. */
+const [WAY0, WAY1] = [10.6, 17.7];
+
+/** Grey house of metal panels, a drive through it under a broad oval portal. */
 function gateHouse(m: Street, to: Place) {
-  const [K, L, R]: Point[] = [
-    [-647.8, 851.6],
-    [-655.6, 863.9],
-    [-664.4, 842.8],
-  ];
-  const back: Point = [L[0] + R[0] - K[0] + 1, L[1] + R[1] - K[1]];
   const base = walk(K);
-  const ring = [K, L, back, R].map(to);
-  m.at(0, 0, 0, 0, () => {
+  const far = long(K, N);
+  const deep = long(N, Q);
+  /** A place `x` along the street and `d` back from it, along the drive. */
+  const spot = (x: number, d: number): Point => {
+    const p = off(K, N, x);
+    return [
+      p[0] + ((Q[0] - N[0]) * d) / deep,
+      p[1] + ((Q[1] - N[1]) * d) / deep,
+    ];
+  };
+  for (const ring of [
+    [K, spot(WAY0, 0), spot(WAY0, deep - 1), R],
+    [spot(WAY1, 0), N, Q, spot(WAY1, deep)],
+  ]) {
+    const [a, b, c, d] = ring.map(to);
     const f = new Faces();
-    f.band([ring[1], ring[0]], base - 0.4, base + 4.72);
-    f.band([ring[0], ring[3]], base - 0.4, base + 4.62);
-    f.band([ring[3], ring[2], ring[1]], base - 0.4, base + 4.62);
+    f.band([a, d, c, b, a].reverse(), base - 0.4, base + 4.66);
     f.into(m, GREY);
-    m.plate({ y: base + 4.6, p: ring }, paint("#a7a49d", 0.04));
-  });
-  // The front to the street: seen from there it runs from its left end to the corner.
-  stretch(m, to, L, K, (l) => {
+    m.plate({ y: base + 4.64, p: [a, b, c, d] }, paint("#a7a49d", 0.04));
+  }
+  // Ceiling over the first metres of the drive.
+  const roof = [
+    spot(WAY0 - 0.1, 0),
+    spot(WAY1 + 0.1, 0),
+    spot(WAY1 + 0.1, 5.2),
+    spot(WAY0 - 0.1, 5.2),
+  ].map(to);
+  const lid = new Faces();
+  lid.slab(roof, base + 3.98, base + 4.62, true);
+  lid.into(m, CREAM);
+  // The front to the street: seen from there it runs from its far end to the corner.
+  stretch(m, to, N, K, (l) => {
     const at = (x: number) => l - x;
     const span = (p: number, q: number): Point => [at(q), at(p)];
-    chest(m, span(0.4, 8.2), [0, 4.78], [0, 0.12], CREAM);
+    chest(m, span(0.4, WAY0), [0, 4.72], [0, 0.12], CREAM);
+    chest(m, span(WAY0, WAY1), [3.96, 4.72], [-0.3, 0.12], CREAM);
+    chest(m, span(WAY1, far - 0.02), [0, 4.72], [0, 0.1], CREAM);
     near(m, () => {
       const f = new Faces();
-      for (const y of [1.05, 2.1, 3.12, 3.95])
-        f.band(
-          [
-            [at(8.2), 0.126],
-            [at(0.4), 0.126],
-          ],
-          y,
-          y + 0.02,
-        );
-      for (const x of [1.4, 4.85, 7.6])
+      for (const [p, q] of [
+        [0.4, WAY0],
+        [WAY1, far - 0.02],
+      ])
+        for (const y of [1.05, 2.1, 3.12, 3.95])
+          f.band(
+            [
+              [at(q), 0.126],
+              [at(p), 0.126],
+            ],
+            y,
+            y + 0.02,
+          );
+      for (const x of [1.4, 5.3, 9.3, 19.8, 22])
         f.quad(
           [at(x) - 0.01, 0, 0.127],
           [at(x) + 0.01, 0, 0.127],
-          [at(x) + 0.01, 4.78, 0.127],
-          [at(x) - 0.01, 4.78, 0.127],
+          [at(x) + 0.01, 4.72, 0.127],
+          [at(x) - 0.01, 4.72, 0.127],
         );
       f.into(m, paint("#9c9484"));
     });
     for (const [p, q] of [
-      [2.35, 4.35],
-      [5.35, 7.2],
+      [1.75, 4.45],
+      [5.9, 8.45],
     ]) {
-      chest(m, span(p, q), [0.02, 3.03], [0.12, 0.17], paint("#8e8778", 0.05));
+      chest(m, span(p, q), [0.02, 2.75], [0.12, 0.17], paint("#8e8778", 0.05));
       const mid = (p + q) / 2;
       for (const [u, v] of [
         [p + 0.08, mid - 0.03],
@@ -257,16 +294,16 @@ function gateHouse(m: Street, to: Place) {
         f.quad(
           [a, 0.1, 0.182],
           [b, 0.1, 0.182],
-          [b, 2.95, 0.182],
-          [a, 2.95, 0.182],
+          [b, 2.67, 0.182],
+          [a, 2.67, 0.182],
         );
         f.into(m, louvres("#e4e1d8", 1, 0.15));
       }
     }
     // The oval: a broad flat band of cream metal round the whole front.
     const [outer, inner] = [
-      arch(1.55, l - 0.1, 4.45, 2.2),
-      arch(2, l - 0.6, 3.98, 1.85),
+      arch(0.35, l - 0.05, 4.62, 2.2),
+      arch(0.8, l - 0.55, 4.12, 1.85),
     ];
     const f = new Faces();
     for (let i = 1; i < outer.length; i++) {
@@ -291,29 +328,69 @@ function gateHouse(m: Street, to: Place) {
       );
     }
     f.into(m, CREAM);
-    roundSign(m, [at(1.78), 3.62, 0.97], 0, {
+    roundSign(m, [at(0.75), 3.3, 0.97], 0, {
       r: 0.38,
       deep: 0.06,
       color: "#1c1f24",
       lit: true,
       rows: [{ words: "TAXI", high: 0.15, font: "bold", color: "#4fc3d6" }],
     });
-    letters(m, "Orra", [at(13.2), 3.3, 0.05], 0, {
-      high: 0.95,
-      wide: 2.1,
+    // The name beyond the drive, thin letters that stand off the wall.
+    letters(m, "Orra Marina", [at(20.75), 2.75, 0.13], 0, {
+      high: 1.15,
+      wide: 4.5,
       font: "script",
-      color: "#8d9094",
+      color: "#8a7a5e",
       metal: true,
       deep: 0.06,
     });
-    roundSign(m, [at(10.84), 2.4, 0.03], 0, {
-      r: 0.4,
+  });
+  // Far wall of the drive: a mirror for those who come out, a yellow plate.
+  stretch(m, to, spot(WAY1, deep), spot(WAY1, 0), (l) => {
+    roundSign(m, [l - 2.1, 2.05, 0.12], -0.5, {
+      r: 0.42,
       deep: 0.06,
-      color: "#b9bdbf",
-      rim: "#a03038",
-      rows: [{ words: "P", high: 0.4, font: "bold", color: "#a03038" }],
+      color: "#c6ccce",
+      rim: "#a8443c",
+      rows: [],
     });
-    m.box([at(8.95), 2.36, 0.06], [0.42, 0.32, 0.05], paint("#d79a34", 0.12));
+    m.box([l - 4.2, 2, 0.04], [0.42, 0.42, 0.05], paint("#d79a34", 0.12));
+    near(m, () => {
+      m.box([l - 3.4, 3.4, 0.12], [0.12, 0.12, 0.24], paint("#dcdcd8", 0.1));
+    });
+  });
+  // Plaster before its southern end: a low wall with a golden board, a higher box.
+  const plaster = paint("#d5cdbf", 0.13);
+  stretch(m, to, [-668.5, 876.4], [-664.2, 870.6], (l) => {
+    chest(m, [0, l], [-0.4, 1.42], [-0.3, 0], plaster);
+    chest(m, [-0.02, l + 0.02], [1.42, 1.46], [-0.33, 0.03], plaster);
+    chest(m, [1.95, l], [-0.4, 3.35], [-4.4, -0.62], plaster);
+    chest(m, [0.12, 2.06], [0.2, 1.3], [0, 0.05], paint("#c39b45", 0.2));
+    chest(m, [0, l], [-0.3, 0.05], [0, 0.22], paint("#3d3c3c", 0.03));
+    // Two letters drawn as one line in relief; the small words cannot be read.
+    near(m, () => {
+      const gold = metal("#e3c274", 0.12);
+      const x = 1.09;
+      const oval = count(0, 12).flatMap((i) => {
+        const a = 0.6 + (i / 12) * 5.2;
+        return [x - 0.14 + Math.cos(a) * 0.16, 0.86 - Math.sin(a) * 0.18, 0.06];
+      });
+      rod(m, oval, 0.014, gold, 4);
+      rod(
+        m,
+        [
+          ...[x - 0.12, 0.66, 0.06],
+          ...[x + 0.02, 1.02, 0.06],
+          ...[x + 0.1, 0.72, 0.06],
+          ...[x + 0.18, 1.04, 0.06],
+          ...[x + 0.3, 0.68, 0.06],
+        ],
+        0.014,
+        gold,
+        4,
+      );
+    });
+    shade(m, [l / 2, 0, 0.1], l, 0.3, 0, { dark: 0.4, rim: 0.3 });
   });
   // The side behind the clipped trees: the name in relief, the black kiosk.
   stretch(m, to, K, R, (l) => {

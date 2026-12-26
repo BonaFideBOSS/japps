@@ -582,6 +582,30 @@ test("what is large, near and in view is built first, and nothing twice", async 
   assert.ok(NearbyWorker.all.every(({ gone }) => gone));
 });
 
+test("small things beside the viewer come before all that is far away", async () => {
+  await calm();
+  const { raiser } = hire(NearbyWorker);
+  while (!raiser.complete) await pause();
+  const limit = 40e6;
+  const small = raiser.marks.filter(
+    (mark) =>
+      mark.body.radius < 6 && mark.body.late && far({ mark }, MARINA) < 1500,
+  );
+  assert.ok(small.length > 10, `${small.length} small models`);
+  for (const { body, group, early, late } of small) {
+    const { x, y, z } = group.position;
+    const eye = new THREE.Vector3(x + 18, y + 2, z);
+    raiser.plan({ ...viewAt([x, z]), eye, limit });
+    const parts = raiser.marks.flatMap((mark) => [mark.early, mark.late]);
+    const kept = parts.filter((part) => part.worth && part.wanted);
+    assert.ok(late.wanted, "a sign has its letters");
+    assert.ok(early.wanted || !body.early);
+    assert.ok(kept.length < parts.filter((part) => part.worth).length);
+    assert.ok(kept.reduce((sum, { bytes }) => sum + bytes, 0) <= limit);
+  }
+  raiser.dispose();
+});
+
 test("every model has a reach of its own size", () => {
   const { models } = survey;
   const bodies = new Bodies(survey);

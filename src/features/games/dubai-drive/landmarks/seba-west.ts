@@ -4,12 +4,12 @@
 import { louvres, metal, paint, tile } from "./coat";
 import type { Point } from "./kit";
 import { paving } from "./seba-plan";
-import { louvreDoors } from "./seba-things";
+import { drumBin, louvreDoors } from "./seba-things";
 import { type Front, onWall, type Rect } from "./seba-walls";
 import { plant } from "./street-green";
 import { type Street, shade } from "./street-kit";
 import { near, rod } from "./street-shapes";
-import { notice } from "./street-signs";
+import { notice, trafficSign } from "./street-signs";
 
 type To = (p: Point) => Point;
 
@@ -63,7 +63,17 @@ export function substation(m: Street, to: To) {
     });
   });
   m.plate({ y: y + high - 0.1, p }, paint("#bdb9ae"));
-  // Kerb in yellow and black where cars turn in.
+  // Blue round sign on its post and a slatted bin at the corner before the recess.
+  {
+    const [u, w] = to([-1054.9, 946.2]);
+    trafficSign(m, "keep-right", [u, y + 0.08, w], 1.2, {
+      high: 2.5,
+      size: 0.6,
+    });
+    const [b, d] = to([-1056.1, 946]);
+    drumBin(m, [b, y + 0.08, d], 0.3);
+  }
+  // Kerb in yellow and black round the fenced recess.
   const list: Point[] = [
     [-1053, 949.6],
     [-1056, 949.35],
@@ -88,6 +98,75 @@ export function substation(m: Street, to: To) {
       );
     }
   }
+}
+
+/** Dark walled yard west of the white house, and the low dark house behind both. */
+export function darkYard(m: Street, to: To) {
+  const y = paving(-1074, 945) - 0.1;
+  const grey = paint("#5f646b", 0.03);
+  const cap = paint("#71767c", 0.04);
+  const wall: [Point, Point][] = [
+    [
+      [-1082.9, 960.3],
+      [-1079.4, 944],
+    ],
+    [
+      [-1079.4, 944],
+      [-1073.2, 945.2],
+    ],
+    [
+      [-1073.2, 945.2],
+      [-1068.9, 945.5],
+    ],
+  ];
+  // Both faces, the street seen from outside, the yard from within.
+  for (const [i, [a, b]] of wall.entries())
+    onWall(
+      m,
+      to(b),
+      to(a),
+      (f) => {
+        const w = f.wide;
+        f.box([0, -0.3, w, 2.42], [0, 0.22], grey);
+        f.box([-0.03, 2.42, w + 0.03, 2.5], [-0.04, 0.26], cap);
+        if (!i) return;
+        near(m, () => {
+          const iron = metal("#1f2123", 0.03);
+          for (const v of [0.42, 0.62])
+            rod(m, [0.2, v, 0.34, w - 0.2, v, 0.34], 0.04, iron, 5);
+        });
+        if (i > 1) return;
+        near(m, () =>
+          m.box([w * 0.72, 1.7, 0.23], [0.3, 0.5, 0.01], paint("#c9cdd0", 0.1)),
+        );
+      },
+      y,
+    );
+  const [x, z] = to([-1058.6, 975.4]);
+  const turn = Math.atan2(-6.1, 21.4);
+  const dark = paint("#4d5157", 0.03);
+  m.at(x, y, z, turn, () => {
+    m.box([0, -0.3, 0], [24.6, 7.2, 17], dark);
+    m.box([0, 6.9, 0], [25, 0.25, 17.4], cap);
+    m.box([-6, 7.1, 1], [9, 2.2, 8], paint("#c9c7c0", 0.04));
+    // Screens of black slats before it under a dark pergola.
+    m.box([-2, -0.3, 10.2], [21, 6, 0.16], louvres("#3f4247", 0.22, 0.45));
+    m.box([-2, 5.7, 9.4], [21.4, 0.2, 2], paint("#3a3735", 0.03));
+    for (let i = 0; i < 8; i++)
+      m.box(
+        [-11 + i * 2.6, 5.9, 9.4],
+        [0.12, 0.16, 2.2],
+        paint("#3a3735", 0.03),
+      );
+  });
+  // White flat roof over glass towards the car park, west of the dark house.
+  const [u, w] = to([-1078.4, 973.6]);
+  m.at(u, y, w, turn, () => {
+    m.box([0, 6, 0], [12.6, 0.7, 13], WHITE);
+    m.box([0, -0.3, -0.6], [11, 6.3, 10.6], tile("#23282c", 0));
+    for (const s of [-5.6, -1.9, 1.9, 5.6])
+      m.box([s, -0.3, 5.9], [0.4, 6.4, 0.4], WHITE);
+  });
 }
 
 /** Pale block, tan wall and the steps at the western door of Al Husn. */

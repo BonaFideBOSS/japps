@@ -46,6 +46,7 @@ interface Playing extends Voice, Chain {
   ends: number;
 }
 
+type BedName = "wind" | "hum" | "draught" | "rain" | "storm" | "grit";
 interface Bed {
   gain: GainNode;
   filter: BiquadFilterNode;
@@ -101,7 +102,7 @@ export class Mixer {
   private playing = new Map<number, Playing>();
   private leaving = new Set<Playing>();
   private spare: Chain[] = [];
-  private beds = new Map<"wind" | "hum" | "draught", Bed>();
+  private beds = new Map<BedName, Bed>();
   private clock = -1;
   private seen = { ear: 0, now: 0, pace: 1 };
   private shot = false;
@@ -146,6 +147,31 @@ export class Mixer {
   /** Looks around anew; called a few times a second. */
   plan(ear: Ear) {
     for (let step = 0; step < STEPS; step++) this.step(step, ear);
+  }
+
+  /** Thunder some seconds after a flash, from where it stood and far off. */
+  thunder(away: number, side: number) {
+    const clip = this.clip(`thunder${Math.floor(this.random() * 3)}` as Sound);
+    if (!clip) return;
+    const { context } = this;
+    const source = context.createBufferSource();
+    source.buffer = clip.buffer;
+    // From further off it is deeper and longer, and only its low notes arrive.
+    source.playbackRate.value = 1.12 - 0.045 * away;
+    const filter = context.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = Math.max(900 / away, 110);
+    const gain = context.createGain();
+    gain.gain.value = db(1 - 3.2 * away);
+    const pan = context.createStereoPanner();
+    pan.pan.value = side * 0.6;
+    source.connect(filter).connect(gain).connect(pan).connect(this.outside);
+    source.start(context.currentTime + away * 2.9);
+    source.onended = () => {
+      pan.disconnect();
+      gain.disconnect();
+      filter.disconnect();
+    };
   }
 
   /** One of the STEPS of a look around, so that none takes long. */
@@ -379,6 +405,9 @@ export class Mixer {
   private settleAir(air: Air, now: number) {
     this.bed("wind", "wind", air.wind, now, air.bright);
     this.bed("hum", "hum", air.hum, now, 2500);
+    this.bed("rain", "rain", air.rain, now, 14000);
+    this.bed("storm", "storm", air.storm, now, 6000);
+    this.bed("grit", "grit", air.grit, now, 14000);
     this.bed(
       "draught",
       "draught",
@@ -414,7 +443,7 @@ export class Mixer {
 
   /** A sound from all around, taken away once nobody hears it. */
   private bed(
-    name: "wind" | "hum" | "draught",
+    name: BedName,
     sound: Sound,
     loud: number,
     now: number,

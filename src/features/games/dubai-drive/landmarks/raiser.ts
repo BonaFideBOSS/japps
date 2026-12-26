@@ -69,6 +69,8 @@ const AHEAD = 2;
 const PILE = 24;
 /** Seconds after which workers with nothing to do are sent home. */
 const REST = 25;
+/** Metres within which small things count as much as large ones. */
+const BESIDE = 60;
 
 /** Somebody who builds: a worker, or the page itself. */
 class Hand {
@@ -291,9 +293,11 @@ export class Raiser {
     for (const part of near) {
       const { state, bytes } = part;
       const there = state === "up" || state === "here";
-      room -= bytes;
-      part.wanted = room >= 0 || (there && room > -spare);
+      const left = room - bytes;
+      part.wanted = left >= 0 || (there && left > -spare);
+      // What does not fit leaves its place to smaller things behind it.
       if (!part.wanted) continue;
+      room = left;
       if (state === "away") this.queue.push(part);
       missing ||= state !== "up" && state !== "lost";
     }
@@ -336,12 +340,15 @@ export class Raiser {
     const { body, early, late } = mark;
     const d = this.distance(mark, eye);
     const size = sizeOf(body) / (d + 20);
+    // Whatever stands beside the viewer comes before all that is far away, however
+    // small it is: signs, counters, letters. Together it is a tenth of the memory.
+    const beside = 1 - d / BESIDE;
     const seen = (sees(middle, body.radius) ? 1 : 0.3) * weight;
     if (body.early && d < this.sight(early))
-      early.worth = Math.max(early.worth, size * seen);
+      early.worth = Math.max(early.worth, Math.max(size, beside) * seen);
     // Railings are small, however large the building that has them.
     if (body.late && d < this.sight(late))
-      late.worth = Math.max(late.worth, size * seen * 0.12);
+      late.worth = Math.max(late.worth, Math.max(size * 0.12, beside) * seen);
   }
 
   /** Keeps everybody busy with what matters most. */

@@ -159,12 +159,12 @@ const STEM: Pier["shape"] = [
 ];
 /** The same for the outer columns of the portal, which open to one side only. */
 const SIDE: Pier["shape"] = [
-  [-0.8, -1.35, 1.5],
-  [5.5, -1.35, 1.5],
-  [7.5, -1.35, 1.75],
-  [9.3, -1.35, 2.25],
-  [10.7, -1.35, 2.9],
-  [11.7, -1.35, 3.6],
+  [-0.8, -1.3, 1.3],
+  [5.5, -1.3, 1.3],
+  [7.5, -1.3, 1.6],
+  [9.3, -1.3, 2.15],
+  [10.7, -1.3, 2.85],
+  [11.7, -1.3, 3.55],
 ];
 
 function columns(m: Street) {
@@ -211,30 +211,30 @@ function columns(m: Street) {
     });
   }
   // The portal: a beam across the lane and the raised road on three columns.
-  const s = 211.6;
-  put(s, -2.65, { shape: SIDE, deep: 2.7, ribs: [0.9, 0.35], aside: 0.35 });
-  put(s, 15.4, {
+  const s = 213;
+  put(s, -2.05, { shape: SIDE, deep: 3.1, ribs: [0.9, 0.35], aside: 0.35 });
+  put(s, 10.6, {
     shape: SIDE.map(([y, , r]) => [y, -r, r]),
-    deep: 2.7,
+    deep: 3.1,
     ribs: [1.1, 0.4],
   });
-  put(s, 33.4, {
+  put(s, 24, {
     shape: SIDE.map(([y, l, r]) => [y, -r, -l]),
-    deep: 2.7,
+    deep: 3.1,
     ribs: [0.9, 0.35],
     aside: -0.35,
   });
   const [x, , z] = place(s, 0, 0);
   m.at(x, 0, z, turn(s), () => {
     const ring: Point[] = [
-      [-4.1, -1],
-      [-4.1, 1],
-      [-3.7, 1.42],
-      [34.4, 1.42],
-      [34.8, 1],
-      [34.8, -1],
-      [34.4, -1.42],
-      [-3.7, -1.42],
+      [-4.1, -1.2],
+      [-4.1, 1.2],
+      [-3.7, 1.62],
+      [25.1, 1.62],
+      [25.5, 1.2],
+      [25.5, -1.2],
+      [25.1, -1.62],
+      [-3.7, -1.62],
     ];
     m.solid(ring, 11.68, 13.6, CONCRETE, CONCRETE);
     m.plate({ y: 11.68, p: ring }, SHADE);

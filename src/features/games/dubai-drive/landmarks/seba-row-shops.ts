@@ -1,7 +1,9 @@
 // The five shops in the glass row beside Studio One, words and colours after
 // photographs from the street, December 2026. x counts from the left post of a shop
 // to its right one, y from the pavement.
+
 import { lamp, paint } from "./coat";
+import { EGGS, FRUIT, pile } from "./seba-food";
 import { foil, lightBox, lines, room, screens } from "./seba-prints";
 import { type Front, glazing, type Rect } from "./seba-walls";
 import { block, near, rod } from "./street-shapes";
@@ -219,7 +221,7 @@ export function karkafi(f: Front, w: number) {
     [[q * 2, 0, q * 2.86, 2.5]],
     -0.06,
   );
-  room(f, [q * 2, 0, q * 2.86, 2.5], "perfumery", { seed: 6 });
+  room(f, [q * 2, 0, q * 2.86, 2.5], "salon", { seed: 6 });
   // Long hair seen from behind, before a pale and before a green ground.
   const locks = (
     x: number,
@@ -228,6 +230,7 @@ export function karkafi(f: Front, w: number) {
     high: number,
     back: string,
     hex: string,
+    glint: string,
   ) => {
     f.wall([x - wide, y0, x + wide, y0 + high], paint(back, 0.12), [], -0.045);
     f.m.sheet(
@@ -247,10 +250,30 @@ export function karkafi(f: Front, w: number) {
       },
       paint(hex, 0.05),
     );
+    // Lighter strands run down in soft waves.
+    near(f.m, () => {
+      for (let i = 0; i < 9; i++) {
+        const u = (i + 0.5) / 9 - 0.5;
+        const pale = i % 3 === 1;
+        f.m.sheet(
+          1,
+          9,
+          (k, v) => [
+            x +
+              u * wide * (1.05 + 0.4 * (1 - v)) +
+              Math.sin(v * 13 + i * 1.7) * wide * 0.05 +
+              (k - 0.5) * (pale ? 0.035 : 0.02),
+            y0 + 0.08 + v * (high - 0.34) * (1 - Math.abs(u) * 0.24),
+            -0.03 + i * 0.0004,
+          ],
+          paint(pale ? glint : hex, pale ? 0.16 : 0.1),
+        );
+      }
+    });
   };
-  locks(q * 1.5, 0.05, q * 0.46, 2.42, "#b9c6d6", "#34344a");
-  locks(q * 0.45, 0.5, q * 0.4, 1.85, "#5f7f78", "#17141a");
-  locks(q * 3.42, 0.4, q * 0.38, 1.95, "#8fb0ae", "#2b1424");
+  locks(q * 1.5, 0.05, q * 0.46, 2.42, "#b9c6d6", "#34344a", "#7d86a8");
+  locks(q * 0.45, 0.5, q * 0.4, 1.85, "#5f7f78", "#17141a", "#4c5560");
+  locks(q * 3.42, 0.4, q * 0.38, 1.95, "#8fb0ae", "#2b1424", "#7a3656");
   near(f.m, () => {
     lines(
       f,
@@ -297,38 +320,29 @@ export function emptyShop(f: Front, w: number) {
 /** Buymore: fruit over a black board, the lit shop between two pictures. */
 export function buymore(f: Front, w: number) {
   const q = w / 3;
-  const fruit = (
-    r: Rect,
-    ground: string,
-    seed: number,
-    over: [number, number] = [0, 1],
-  ) =>
-    foil(f, r, ground, {
-      patches: [
-        ["#d8602a", 3, 0.6, 0.6],
-        ["#c22a22", 4, 0.46, 0.44],
-        ["#e0a922", 3, 0.42, 0.44],
-        ["#7fae35", 5, 0.32, 0.3],
-        ["#5e2a57", 2, 0.6, 0.66],
-        ["#f0dcd6", 3, 0.3, 0.28],
-      ],
-      over,
-      seed,
-      z: -0.05,
-    });
+  const fruit = (r: Rect, ground: string, seed: number) => {
+    foil(f, r, ground, { z: -0.05 });
+    pile(f, r, FRUIT, { seed, z: -0.046, close: 0.62 });
+  };
   fruit([0, 3.05, w, TALL], "#1f3a1b", 81);
   fruit([0, 2.62, w, 3.05], "#24421f", 82);
-  foil(f, [0, 0, q, 2.62], "#2f5fa8", {
-    patches: [
-      ["#dfe8f2", 6, 0.36, 0.4],
-      ["#c81f2a", 3, 0.2, 0.42],
-      ["#1f3a86", 4, 0.2, 0.42],
-      ["#e08a2a", 2, 0.24, 0.24],
-      ["#f2f1ec", 2, 0.5, 0.5],
-    ],
-    seed: 83,
-    z: -0.05,
+  // Cartons and bottles in blue and white, eggs and corn below them.
+  foil(f, [0, 0, q, 2.62], "#2f5fa8", { z: -0.05 });
+  near(f.m, () => {
+    for (let i = 0; i < 6; i++) {
+      const x = q * (0.14 + (i % 3) * 0.33);
+      const y = i < 3 ? 1.72 : 1.2;
+      const tint = ["#e9eef4", "#c81f2a", "#dfe8f2"][i % 3];
+      f.m.box([x, y, -0.045], [q * 0.22, 0.44, 0.012], paint(tint, 0.1));
+      f.m.box([x, y + 0.44, -0.045], [q * 0.12, 0.12, 0.012], paint(tint, 0.1));
+      f.m.box(
+        [x, y + 0.14, -0.037],
+        [q * 0.2, 0.15, 0.006],
+        paint(i % 2 ? "#1f3a86" : "#3f79c4", 0.1),
+      );
+    }
   });
+  pile(f, [0, 0, q, 0.82], EGGS, { seed: 83, z: -0.046, close: 0.6 });
   near(f.m, () =>
     letters(f.m, "Milk", [q * 0.5, 0.95, -0.02], 0, {
       high: 0.17,

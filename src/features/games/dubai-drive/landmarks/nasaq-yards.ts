@@ -4,13 +4,6 @@
 import { lamp, louvres, metal, paint } from "./coat";
 import type { Point } from "./kit";
 import {
-  bedLine,
-  wallEast,
-  wallNorth,
-  wallSouth,
-  wallWest,
-} from "./nasaq-ground";
-import {
   along,
   barRail,
   chest,
@@ -19,9 +12,11 @@ import {
   long,
   near,
   off,
+  rod,
   type Street,
   walk,
 } from "./nasaq-kit";
+import { bedLine, entry, wallEast, wallNorth, wallWest } from "./nasaq-plan";
 import { plant, tree } from "./street-green";
 import { shade } from "./street-kit";
 import { rows } from "./street-signs";
@@ -156,6 +151,205 @@ function bed(m: Street, to: Place, path: Point[], high: number, back: number) {
     });
 }
 
+/** Two leaves of white bars with a green board on them, seen from the street. */
+function gate(
+  m: Street,
+  to: Place,
+  [from, end]: Point,
+  [board, words]: [number, string],
+) {
+  stretch(m, to, entry(from), entry(end), (l) => {
+    barRail(
+      m,
+      [
+        [0, 0],
+        [l, 0],
+      ],
+      0.05,
+      WHITE,
+      { high: 1.5, step: 0.15 },
+    );
+    for (const x of [0, l / 2, l]) m.box([x, 0, 0], [0.09, 1.6, 0.09], WHITE);
+    m.box([board, 1, 0.06], [1.15, 0.46, 0.02], paint("#12623c", 0.2));
+    rows(
+      m,
+      [board, 1.23, 0.072],
+      0,
+      [1.1, 0.42],
+      words.split(" ").map((w) => ({
+        words: w,
+        high: 0.14,
+        font: "bold" as const,
+        color: "#f2f1ec",
+      })),
+    );
+  });
+}
+
+/** Side to Jannah Place: x in metres from the middle of the house, see `entry`. */
+function entrance(m: Street, to: Place) {
+  const at = (p: Point, up = 0): [number, number, number] => {
+    const [x, z] = to(p);
+    return [x, walk(p) + up, z];
+  };
+  const pier = (x: number, high: number, wide = 0.6) => {
+    const [u, y, w] = at(entry(x, -0.1));
+    const turn = along(to(entry(x)), to(entry(x + 1)));
+    m.at(u, y, w, turn, () => {
+      m.box([0, -0.4, 0], [wide, high + 0.4, 0.42], CREAM);
+      m.box([0, high, 0], [wide + 0.18, 0.09, 0.6], CAP);
+    });
+  };
+  /** Tall white bars on a low wall. */
+  const bars = (from: number, end: number) =>
+    stretch(m, to, entry(from), entry(end), (l) => {
+      chest(m, [0, l], [-0.4, 0.42], [-0.22, 0], CREAM);
+      barRail(
+        m,
+        [
+          [0.3, -0.11],
+          [l - 0.3, -0.11],
+        ],
+        0.42,
+        WHITE,
+        { high: 1.14, step: 0.13 },
+      );
+      shade(m, [l / 2, 0, 0.02], l, 0.12, 0, { dark: 0.4, rim: 0.2 });
+    });
+  // A plain wall by the corner, three fields of bars, the way out.
+  stretch(m, to, entry(-21.6), entry(-17.2), (l) => {
+    chest(m, [0, l], [-0.4, 1.75], [-0.22, 0], CREAM);
+    chest(m, [-0.05, l + 0.05], [1.75, 1.84], [-0.3, 0.08], CAP);
+    shade(m, [l / 2, 0, 0.02], l, 0.14, 0, { dark: 0.42, rim: 0.22 });
+  });
+  for (const [a, b] of [
+    [-17.2, -14.9],
+    [-14.9, -12.2],
+    [-12.2, -8.8],
+  ])
+    bars(a, b);
+  for (const x of [-14.9, -12.2, -8.8]) pier(x, 1.78);
+  gate(m, to, [-8.5, -5.1], [1.1, "EXIT ONLY"]);
+  // Low wall of a bed with four trees clipped to tall domes, a loose one first.
+  stretch(m, to, entry(-5.1), entry(-1.2), (l) => {
+    chest(m, [0, l], [-0.3, 0.42], [-0.18, 0], CAP);
+    chest(m, [0, l], [-0.3, 0.34], [-1.9, -0.18], paint("#6a5540"));
+    shade(m, [l / 2, 0, 0.02], l, 0.12, 0, { dark: 0.4, rim: 0.2 });
+  });
+  for (const [x, wide, high] of [
+    [-4.5, 1.8, 2.1],
+    [-3.5, 1.85, 2.5],
+    [-2.4, 1.85, 2.35],
+    [-1.4, 1.7, 2.1],
+  ])
+    plant(m, at(entry(x, -1), 0.3), "bush", {
+      wide,
+      high,
+      green: "ficus",
+      seed: x * 9,
+    });
+  // Walls with the bell and the number of the house, a small gate under an arch.
+  for (const [a, b] of [
+    [-1.2, -0.36],
+    [0.52, 1.4],
+  ])
+    stretch(m, to, entry(a), entry(b), (l) => {
+      chest(m, [0, l], [-0.4, 1.78], [-0.3, 0], CREAM);
+      chest(m, [-0.06, l + 0.06], [1.78, 1.88], [-0.38, 0.08], CAP);
+      m.box([l * 0.5, 1.28, 0.03], [0.2, 0.3, 0.05], paint("#3b3f42", 0.1));
+      if (a < 0) return;
+      m.box([l * 0.5, 0.86, 0.02], [0.27, 0.22, 0.02], paint("#22386b", 0.2));
+      rows(
+        m,
+        [l * 0.5, 0.97, 0.032],
+        0,
+        [0.2, 0.2],
+        [{ words: "7", high: 0.15, font: "bold", color: "#f2f1ec" }],
+      );
+    });
+  stretch(m, to, entry(-0.36), entry(0.52), (l) => {
+    barRail(
+      m,
+      [
+        [0, -0.12],
+        [l, -0.12],
+      ],
+      0.05,
+      WHITE,
+      { high: 1.62, step: 0.11 },
+    );
+    const arch = count(0, 8).flatMap((i) => {
+      const a = (Math.PI * i) / 8;
+      return [l / 2 - Math.cos(a) * l * 0.36, 1.68 + Math.sin(a) * 0.24, -0.12];
+    });
+    rod(m, arch, 0.018, WHITE, 5);
+  });
+  // The dense tree before the portal, loose shrubs, bars up to the way in.
+  for (const [out, up, wide, high, seed] of [
+    [-1.2, 0.2, 2.3, 2.5, 3],
+    [-1.3, 1.6, 2.6, 2.5, 8],
+  ])
+    plant(m, at(entry(2.1, out), up), "bush", {
+      wide,
+      high,
+      green: "ficus",
+      seed,
+    });
+  bars(1.4, 6);
+  pier(6.1, 1.86, 0.72);
+  for (const [x, wide, high] of [
+    [3.4, 1.5, 2.1],
+    [4.5, 1.1, 1.3],
+    [5.6, 1, 1.9],
+  ])
+    plant(m, at(entry(x, -0.8), 0.2), "bush", {
+      wide,
+      high,
+      green: "olive",
+      seed: x * 11,
+    });
+  gate(m, to, [6.5, 10.2], [1.35, "ENTRANCE ONLY"]);
+  pier(10.6, 1.8);
+}
+
+/** Low white house with dark panes between slim posts, by the southern corner. */
+function pavilion(m: Street, to: Place) {
+  stretch(m, to, entry(13.6, -1.9), entry(24.4, -1.9), (l) => {
+    const [white, top] = [paint("#e4e2dc", 0.14), 2.95];
+    m.solid(
+      [
+        [0.1, -0.12],
+        [l - 0.1, -0.12],
+        [l - 0.1, -3.6],
+        [0.1, -3.6],
+      ],
+      -0.3,
+      2.6,
+      paint("#2a2724", 0.05),
+      paint("#d9d6cd", 0.05),
+    );
+    chest(m, [-0.15, l + 0.15], [2.58, top], [-3.8, 0.14], white);
+    chest(m, [0, l], [-0.3, 1.05], [-0.2, 0], white);
+    for (const k of count(0, 7))
+      chest(
+        m,
+        [(l * k) / 7 - 0.07, (l * k) / 7 + 0.07],
+        [1.05, 2.58],
+        [-0.16, 0.02],
+        white,
+      );
+    // Four slim posts side by side where its rooms part.
+    for (const k of count(0, 3))
+      chest(
+        m,
+        [l * 0.8 + k * 0.17, l * 0.8 + k * 0.17 + 0.09],
+        [1.05, 2.58],
+        [-0.1, 0.05],
+        white,
+      );
+  });
+}
+
 /** Everything between the kerbs of Nasaq Street and the houses on it. */
 export function yards(m: Street, to: Place) {
   const at = (p: Point, up = 0): [number, number, number] => {
@@ -170,65 +364,10 @@ export function yards(m: Street, to: Place) {
   latticeWall(m, to, [wallEast[5], ...wallNorth.slice(0, turn + 1)], low);
   latticeWall(m, to, wallNorth.slice(turn), high);
   latticeWall(m, to, [wallNorth[wallNorth.length - 1], ...wallWest], high);
-  latticeWall(m, to, wallEast, low);
-  // Entrance side: gates with green plates, low beds and clipped trees between.
-  const s0 = wallSouth[0];
-  const s1 = wallSouth[wallSouth.length - 1];
-  const wide = long(s0, s1);
-  const at2 = (d: number, out = 0): Point => off(s0, s1, d, out);
-  const open = { solid: 0.45, field: 1.05, pier: 1.75 };
-  const [exit, way] = [wide * 0.5 - 8, wide * 0.5 + 11];
-  latticeWall(m, to, [at2(0), at2(exit - 3)], open);
-  latticeWall(m, to, [at2(way + 3), at2(wide)], open);
-  for (const [d, words] of [
-    [exit, "EXIT ONLY"],
-    [way, "ENTRANCE ONLY"],
-  ] as [number, string][])
-    stretch(m, to, at2(d - 2.8), at2(d + 2.8), (l) => {
-      barRail(
-        m,
-        [
-          [0, 0],
-          [l, 0],
-        ],
-        0.05,
-        WHITE,
-        { high: 1.55, step: 0.15 },
-      );
-      for (const x of [0, l / 2, l]) m.box([x, 0, 0], [0.1, 1.68, 0.1], WHITE);
-      m.box([l / 2, 0.95, 0.06], [1.35, 0.5, 0.02], paint("#12623c", 0.2));
-      rows(
-        m,
-        [l / 2, 1.2, 0.072],
-        0,
-        [1.3, 0.46],
-        words.split(" ").map((w) => ({
-          words: w,
-          high: 0.15,
-          font: "bold" as const,
-          color: "#f2f1ec",
-        })),
-      );
-    });
-  stretch(m, to, at2(exit + 3), at2(way - 3), (l) => {
-    chest(m, [0, l], [-0.3, 0.42], [-0.18, 0], CAP);
-    chest(m, [0, l], [-0.3, 0.34], [-1.9, -0.18], paint("#6a5540"));
-    shade(m, [l / 2, 0, 0.02], l, 0.12, 0, { dark: 0.4, rim: 0.2 });
-    for (const [x, w, h] of [
-      [1.6, 2.2, 2.7],
-      [4, 2.3, 2.5],
-      [6.2, 2, 2.3],
-      [10.4, 2.4, 3.6],
-      [12.6, 1.6, 1.9],
-    ])
-      if (x < l)
-        plant(m, [x, 0.34, -1], h > 3 ? "bush" : "ball", {
-          wide: w,
-          high: h,
-          green: "olive",
-          seed: x * 3,
-        });
-  });
+  // Beyond the way in the same wall goes on to the roundabout and round its corner.
+  latticeWall(m, to, [entry(10.6), ...wallEast], low);
+  pavilion(m, to);
+  entrance(m, to);
   // Low house with louvred doors at the western corner of the yard.
   stretch(m, to, [-646, 866.8], [-651.4, 873.4], (l) => {
     chest(m, [0, l], [-0.4, 3.1], [-5, -0.6], CREAM);
@@ -278,7 +417,7 @@ export function yards(m: Street, to: Place) {
     1.62,
   );
   for (const i of count(0, 33)) {
-    if (i % 2) continue;
+    if (i % 3) continue;
     const t = (i % 17) / 17;
     const p: Point =
       i < 17
@@ -288,8 +427,8 @@ export function yards(m: Street, to: Place) {
           : off([-575.6, 881.2], [-594, 865], (i - 26) * 3.2, -1);
     const low = i < 17 || i > 25;
     plant(m, at(p, low ? 1.24 : 1.58), i % 7 === 1 ? "grass" : "bush", {
-      wide: 0.62,
-      high: 0.34 + (0.34 * ((i * 7) % 4)) / 3,
+      wide: 0.95,
+      high: 0.38 + (0.34 * ((i * 7) % 4)) / 3,
       green: "olive",
       seed: i,
     });

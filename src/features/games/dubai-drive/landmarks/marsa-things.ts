@@ -11,6 +11,7 @@ import {
   turned,
   type Vec,
 } from "./coat";
+import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
 import { lens } from "./marsa-lights";
 import { shade } from "./street-core";
@@ -455,25 +456,34 @@ export function markerPlate(m: Street, [x, y, z]: Vec, turn: number) {
       8,
     );
     shade(m, [0, 0, 0], 0.14, 0.14, 0, { round: true });
-    m.box([0, 0.72, 0.042], [0.44, 0.76, 0.014], paint("#eeece6", 0.25));
-    const r = { color: "#cf2b26" };
-    shape(m, "diamond", [0, 1.1, 0.051], 0, { size: 0.44, tall: 0.42, ...r });
+    const [w, h, y0] = [0.4, 0.68, 0.76];
+    m.box([0, y0, 0.042], [w, h, 0.014], paint("#eeece6", 0.25));
+    const mid = y0 + h / 2;
+    shape(m, "diamond", [0, mid, 0.051], 0, {
+      size: 0.32,
+      tall: 0.36,
+      color: "#cf2b26",
+    });
+    // Red corners, and the grey post that shows down the middle.
+    const f = new Faces();
+    const [cx, cy, z1] = [w * 0.44, h * 0.38, 0.0515];
     for (const [a, b] of [
       [-1, -1],
       [1, -1],
       [1, 1],
       [-1, 1],
-    ])
-      m.sheet(
-        1,
-        1,
-        (u, v): Vec => [
-          a * (0.22 - u * 0.15 * (1 - v)),
-          1.1 + b * (0.38 - v * 0.19 * (1 - u)),
-          0.052,
-        ],
-        paint("#cf2b26", 0.3),
-      );
+    ]) {
+      const [px, py] = [(a * w) / 2, mid + (b * h) / 2];
+      const [q, r, s]: Vec[] = [
+        [px - a * cx, py, z1],
+        [px - (a * cx) / 2, py - (b * cy) / 2, z1],
+        [px, py - b * cy, z1],
+      ];
+      if (a * b > 0) f.quad([px, py, z1], q, r, s);
+      else f.quad([px, py, z1], s, r, q);
+    }
+    f.into(m, paint("#cf2b26", 0.3));
+    m.box([0, y0, 0.05], [0.055, h, 0.008], GREY);
   });
 }
 
@@ -482,36 +492,70 @@ export function ribbedLamp(
   m: Street,
   [x, y, z]: Vec,
   turn: number,
-  { high = 9.2, reach = 1.9, number = "", ribs = 2.35 } = {},
+  {
+    high = 9.2,
+    reach = 1.9,
+    number = "",
+    ribs = 2.35,
+    /** A steel drum round a thin post at the height of a head. */
+    drum = false,
+  } = {},
 ) {
   m.at(x, y, z, turn, () => {
     m.box([0, 0, 0], [0.62, 0.05, 0.62], paint("#a7a59d", 0.03));
-    turned(
-      m,
-      [0, 0.05, 0],
-      [
-        [0.23, 0],
-        [0.22, 0.1],
-        [0.15, 0.13],
-        [0.145, ribs],
-        [0.16, ribs + 0.02],
-        [0.16, ribs + 0.16],
-        [0.1, ribs + 0.24],
-      ],
-      PALE,
-      16,
-    );
-    near(m, () => {
-      for (let i = 0; i < 16; i++) {
-        const a = (i / 16) * Math.PI * 2;
-        m.box(
-          [Math.sin(a) * 0.148, 0.2, Math.cos(a) * 0.148],
-          [0.02, ribs - 0.2, 0.016],
-          PALE,
-          a,
-        );
-      }
-    });
+    if (drum) {
+      m.bar(
+        [
+          [0, 0.05, 0],
+          [0, 2, 0],
+        ],
+        0.095,
+        PALE,
+        12,
+      );
+      turned(
+        m,
+        [0, 1.93, 0],
+        [
+          [0.1, 0],
+          [0.2, 0.03],
+          [0.215, 0.1],
+          [0.215, 1.42],
+          [0.2, 1.5],
+          [0.1, 1.53],
+        ],
+        metal("#a9abab", 0.05),
+        18,
+      );
+      m.box([0, 2.12, 0.205], [0.13, 0.16, 0.03], paint("#1b1c1e"));
+    } else
+      turned(
+        m,
+        [0, 0.05, 0],
+        [
+          [0.23, 0],
+          [0.22, 0.1],
+          [0.15, 0.13],
+          [0.145, ribs],
+          [0.16, ribs + 0.02],
+          [0.16, ribs + 0.16],
+          [0.1, ribs + 0.24],
+        ],
+        PALE,
+        16,
+      );
+    if (!drum)
+      near(m, () => {
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          m.box(
+            [Math.sin(a) * 0.148, 0.2, Math.cos(a) * 0.148],
+            [0.02, ribs - 0.2, 0.016],
+            PALE,
+            a,
+          );
+        }
+      });
     if (number)
       letters(m, number, [0, ribs + 0.14, 0.162], 0, {
         high: 0.09,
@@ -575,7 +619,7 @@ export function ribbedLamp(
 
 /** Round bin in a ring of upright silver laths. */
 export function slotBin(m: Street, [x, y, z]: Vec) {
-  const silver = metal("#c4c7c7", 0.08);
+  const silver = paint("#8f9497", 0.08);
   turned(
     m,
     [x, y, z],

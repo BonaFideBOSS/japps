@@ -705,7 +705,7 @@ ${homeOpenings}
 ${hallFace}
   }`
 }
-  gDim = mix(1., .34, smoothstep(4., 42., v) * LATE);
+  gDim = mix(1., .34, smoothstep(4., 42., v) * GLOOM);
   if (uNight > 0.) {
     // Street lamps reach the lowest floors; the rest of a tower stays dark.
     glint += face * vec3(1., .6, .27) * uNight * uNight * (.22 * gFar * exp(-v * .13) + .008) * (1. - gm);

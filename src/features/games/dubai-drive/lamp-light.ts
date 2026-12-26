@@ -31,14 +31,16 @@ const additive = {
 const lampMaterial = () =>
   new THREE.ShaderMaterial({
     ...additive,
+    uniforms: { uAloft: { value: 0 } },
     vertexShader: /* glsl */ `
-varying vec2 vAt; varying vec3 vTint; varying float vGround;
+uniform float uAloft; varying vec2 vAt; varying vec3 vTint; varying float vGround;
 void main() {
   vec4 p = modelMatrix * instanceMatrix * vec4(position, 1.);
   // Higher lamps are stronger, but masts over motorways spread their light so wide that
-  // the ground stays dark: 40 to 80 of 255 on pictures from moving cars.
+  // the ground stays dark: 40 to 80 of 255 on pictures from moving cars. Pictures from
+  // the air are exposed longer: there the same roads are rivers of light.
   float wide = instanceMatrix[0][0];
-  vAt = position.xz * 2.; vTint = instanceColor * min(.35 + wide * .03, 1.25) * mix(1., .28, smoothstep(26., 46., wide)); vGround = p.y;
+  vAt = position.xz * 2.; vTint = instanceColor * min(.35 + wide * .03, 1.25) * mix(1., mix(.28, .85, uAloft), smoothstep(26., 46., wide)); vGround = p.y;
   gl_Position = projectionMatrix * viewMatrix * p;
 }`,
     fragmentShader: /* glsl */ `
@@ -161,7 +163,7 @@ export class LampLight {
   }
 
   /**
-   * `state` names what is lit; the maps are drawn again when it changes. At dusk only
+   * `named` tells what is lit; the maps are drawn again when it changes. At dusk only
    * the near one is, as lamps hardly light anything yet.
    */
   update(
@@ -169,8 +171,15 @@ export class LampLight {
     x: number,
     z: number,
     [near, far]: [boolean, boolean],
-    state: string,
+    /** Metres above the ground. */
+    altitude: number,
+    named: string,
   ) {
+    // In four steps, as the maps are drawn anew for each.
+    const aloft =
+      Math.round(THREE.MathUtils.smoothstep(altitude, 25, 130) * 4) / 4;
+    this.lamp.uniforms.uAloft.value = far ? aloft : 0;
+    const state = `${named},${far ? aloft : 0}`;
     this.sheets.forEach((sheet) => {
       if (sheet.side ? far : near) return;
       sheet.box.w = 0;

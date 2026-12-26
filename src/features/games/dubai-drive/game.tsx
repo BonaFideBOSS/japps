@@ -286,8 +286,11 @@ export function DubaiDrive() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent onCloseAutoFocus={backToMap}>
+                  <SelectItem value="morning">Morning</SelectItem>
                   <SelectItem value="day">Day</SelectItem>
+                  <SelectItem value="afternoon">Afternoon</SelectItem>
                   <SelectItem value="sunset">Sunset</SelectItem>
+                  <SelectItem value="dusk">Dusk</SelectItem>
                   <SelectItem value="night">Night</SelectItem>
                 </SelectContent>
               </Select>

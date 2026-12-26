@@ -7,6 +7,15 @@ import { POSTS } from "./marsa-ground";
 import { AREAS } from "./marsa-ground-data";
 import { lie, long, part } from "./marsa-line";
 import {
+  noWalking,
+  posterColumn,
+  roofedPost,
+  solarPost,
+  streetName,
+  tramWay,
+  walkersAhead,
+} from "./marsa-plates";
+import {
   diamondFence,
   flexPost,
   markerPlate,
@@ -42,17 +51,16 @@ const placed =
 function fences(m: Street, near: To) {
   for (const line of [
     [
-      [-414.2, 925.3],
-      [-418.4, 925.5],
-      [-422.7, 925.7],
-      [-422.2, 929.8],
-      [-422, 932.2],
-      [-422.1, 934.2],
-      [-423.1, 936.5],
+      [-415.4, 931.5],
+      [-417.6, 931.5],
+      [-419.9, 931.5],
+      [-420.1, 933.2],
+      [-420.4, 935.4],
+      [-421.2, 937.6],
     ],
     [
-      [-406.4, 924.9],
-      [-416, 937],
+      [-411.1, 931.2],
+      [-416.6, 938.2],
     ],
     [
       [-427.4, 942.3],
@@ -71,12 +79,9 @@ function fences(m: Street, near: To) {
 
 /** Red posts on the line that parts the two ways; two were run over. */
 function redPosts(m: Street, at: At) {
-  const all = long(POSTS);
-  for (let i = 0; i < 13; i++) {
-    const d = (all * (i + 0.5)) / 13;
-    const [p] = part(POSTS, d, d + 0.01);
-    if (p) flexPost(m, at(p, ROAD), i === 3 || i === 8 ? 0.17 : 0, i * 1.7);
-  }
+  POSTS.forEach((p, i) => {
+    flexPost(m, at(p, ROAD), i === 5 || i === 9 ? 0.17 : 0, i * 1.7);
+  });
 }
 
 /** Signals: each approach has a way of its own in the round of the junction. */
@@ -87,7 +92,7 @@ function signals(m: Street, at: At) {
   ];
   for (const [p, way, look] of [
     // From Al Marsa Street, at both sides of the lanes and beyond them.
-    [[-406.5, 923.9], 0, { walk: -1.7 }],
+    [[-410.7, 931.6], 0, { walk: -1.7 }],
     [[-396.4, 928.4], 0, {}],
     [[-414.6, 947.4], 0, { arm: 5.2 }],
     // From Al Sayorah Street, before the track.
@@ -134,12 +139,12 @@ export function junctionThings(m: Street, near: To) {
   // Tram only: a sign on either side of the track, seen by who turns.
   const eye: Point = [-419, 934];
   for (const p of [
-    [-433.4, 931.2],
-    [-436.9, 936.5],
+    [-433.6, 935.2],
+    [-438, 933.4],
   ] as Point[])
     tramOnly(m, at(p), facing(p, eye));
   const north: Point = [-470, 900];
-  plates(m, at([-422.9, 931.9]), facing([-422.9, 931.9], north), [
+  plates(m, at([-421.4, 935.4]), facing([-421.4, 935.4], north), [
     [1.2, 0.6, 0.68],
   ]);
   plates(
@@ -157,33 +162,56 @@ export function junctionThings(m: Street, near: To) {
   // Corner of Al Raiha Street: marker at the tip, lamp, warning of the tracks.
   const comes: Point = [-352, 858];
   markerPlate(m, at([-382.6, 895]), facing([-382.6, 895], comes));
-  noStopOnTracks(m, at([-384.6, 897.4]), facing([-384.6, 897.4], comes));
+  noStopOnTracks(m, at([-392, 906.2]), facing([-392, 906.2], comes));
   noStopOnTracks(m, at([-381.5, 908.3]), facing([-381.5, 908.3], comes));
-  ribbedLamp(m, at([-387.4, 900.6]), facing([-387.4, 900.6], [-380, 907]), {
-    ribs: 1.1,
+  ribbedLamp(m, at([-386.2, 898.8]), facing([-386.2, 898.8], [-379, 905]), {
+    ribs: 3.3,
+    drum: true,
   });
-  trafficSign(m, "yield", at([-396.2, 906.6]), facing([-396.2, 906.6], comes), {
-    high: 3.1,
-  });
+  const gives: Point = [-400.4, 909.8];
+  trafficSign(m, "yield", at(gives), facing(gives, comes), { high: 3.1 });
+  noWalking(m, at(gives), facing(gives, comes), 2.3);
+  roofedPost(m, at([-401.6, 912.4]), facing([-401.6, 912.4], comes));
+  // Nose of the big island, and the plates behind its fences.
+  markerPlate(m, at([-410.3, 930.8]), facing([-410.3, 930.8], comes));
+  streetName(m, at([-418.4, 940.9]), facing([-418.4, 940.9], comes), [
+    "شارع السابورة",
+    "Al Sayora St",
+  ]);
+  streetName(
+    m,
+    at([-424.4, 942.9]),
+    facing([-424.4, 942.9], comes),
+    ["شارع خدمات", "Service Rd"],
+    { arrow: true, way: true },
+  );
+  walkersAhead(m, at([-420.2, 942.7]), facing([-420.2, 942.7], comes));
+  tramWay(m, at([-425.6, 946.4]), facing([-425.6, 946.4], comes));
+  tramOnly(m, at([-422.6, 944.6]), facing([-422.6, 944.6], comes));
+  for (const p of [
+    [-423.8, 946.6],
+    [-426.4, 944.6],
+  ] as Point[])
+    solarPost(m, at(p), 0.4);
   cameras(m, at([-376, 902.5]), facing([-376, 902.5], [-400, 930]));
 
   // Pavement of Central 1 Dubai: lamp 141 with the speed limit, bin, cabinets.
-  const lamp: Point = [-424.4, 916.9];
-  ribbedLamp(m, at(lamp), facing(lamp, [-425.4, 926]), { number: "141" });
+  const lamp: Point = [-419.8, 923.7];
+  ribbedLamp(m, at(lamp), facing(lamp, [-421, 932]), { number: "141" });
   const [lx, ly, lz] = at(lamp);
-  m.at(lx, ly, lz, facing(lamp, [-404, 921]), () =>
+  m.at(lx, ly, lz, facing(lamp, [-404, 926.5]), () =>
     trafficSign(m, 60, [0, 0, 0.17], 0, { high: 3.35, size: 0.74, bare: true }),
   );
-  ribbedLamp(m, at([-461.6, 894]), facing([-461.6, 894], [-466, 899]));
+  ribbedLamp(m, at([-443.4, 911.2]), facing([-443.4, 911.2], [-448, 916]));
   close(m, () => {
-    slotBin(m, at([-444.9, 905]));
+    slotBin(m, at([-432.7, 915.8]));
     slotBin(m, at([-331.6, 827.2]));
     for (const [x, z, h] of [
-      [-449.4, 901.3, 1.75],
-      [-447.3, 902.9, 1.85],
+      [-435.6, 914.3, 1.75],
+      [-436.8, 913.3, 1.85],
     ])
       cabinet(m, at([x, z]), 0.72, { size: [0.95, h, 0.5], color: "#c9cbc4" });
-    const [sx, sy, sz] = at([-446, 904.1]);
+    const [sx, sy, sz] = at([-434.8, 912.7]);
     m.box([sx, sy, sz], [1.2, 0.45, 0.5], paint("#b5b3ac", 0.03), -0.72);
   });
   // Lamps before Marina Diamond 2.
@@ -260,20 +288,8 @@ export function sideRoadSigns(m: Street, near: (p: Point) => Point) {
   });
   const give: Point = [-332.6, 827.6];
   trafficSign(m, "yield", at(give), facing(give, comes), { high: 3.1 });
-  trafficSign(m, "no-walkers", at(give), facing(give, comes), {
-    high: 2.3,
-    size: 0.62,
-    bare: true,
-  });
+  noWalking(m, at(give), facing(give, comes), 2.3);
   warnings(m, at([-329.4, 834.4]), facing([-329.4, 834.4], comes));
-  // Column with posters that change; it shows waves of two plain colours.
-  const [x, z] = near([-331.2, 832.8]);
-  m.at(x, 0, z, facing([-331.2, 832.8], comes), () => {
-    m.box([0, 0, 0], [0.9, 0.75, 0.32], metal("#9ea3a5", 0.04));
-    m.box([0, 0.75, 0], [1.36, 1.95, 0.24], paint("#3a3d40", 0.05));
-    for (const e of [0, Math.PI])
-      m.at(0, 0, 0, e, () =>
-        m.box([0, 0.83, 0.115], [1.2, 1.78, 0.02], paint("#6d2f24", 0.5)),
-      );
-  });
+  const column: Point = [-331.2, 832.8];
+  posterColumn(m, at(column), facing(column, comes));
 }

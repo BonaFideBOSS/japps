@@ -30,7 +30,7 @@ const smooth = (from: number, to: number, v: number) => {
  */
 const ENDS: [Point, Point, number, number][] = [
   [[-1289, 857], [-0.6, -0.8], 11, -0.44],
-  [[-1237, 944], [0.755, 0.657], 12, -0.12],
+  [[-1211.9, 973.6], [0.72, 0.694], 14, -0.12],
   [[-1166, 911], [0.957, 0.29], 13, -0.29],
 ];
 /** Height of the ground, 0 on the asphalt of the corner. */
@@ -47,8 +47,14 @@ export function rise(x: number, z: number) {
 /** The plaza's kerb from the lane behind it round to the bays and the drive. */
 export const NEAR = soft(
   plan([
-    [-1236.4, 945],
-    [-1243, 939.2],
+    [-1191.8, 988.8],
+    [-1201.2, 979.8],
+    [-1209.1, 972.2],
+    [-1218.5, 963.2],
+    [-1227.1, 954.8],
+    [-1234.3, 947.9],
+    [-1240.1, 942.4],
+    [-1245.2, 937.5],
     [-1249.3, 933.3],
     [-1254.2, 928.3],
     [-1258, 923.7],
@@ -74,7 +80,7 @@ export const NEAR = soft(
   3,
 );
 /** Its point `i` of the list above. */
-export const near = (i: number) => i * 3;
+export const near = (i: number) => (i + 6) * 3;
 /** Kerb of the walk before the stairs and the wall of the raised road. */
 export const FAR = soft(
   plan([
@@ -83,14 +89,28 @@ export const FAR = soft(
     [-1264.9, 923.5],
     [-1262.3, 927],
     [-1259.4, 930],
-    [-1256.3, 933],
-    [-1252.5, 936.5],
-    [-1247, 941.3],
-    [-1241, 946.5],
-    [-1238.8, 948.4],
+    [-1256.5, 933.1],
+    [-1255.5, 934.4],
+    [-1254.4, 936.1],
+    [-1253.1, 938],
+    [-1252.6, 938.9],
+    [-1253, 940],
+    [-1252.9, 941],
+    [-1251.3, 942.5],
+    [-1248.1, 944.9],
+    [-1241.9, 950],
+    [-1236.6, 954.5],
+    [-1229.1, 961.3],
+    [-1221.1, 968.7],
+    [-1213, 976.2],
+    [-1204.9, 983.7],
+    [-1195.4, 992.6],
   ]),
   3,
 );
+export const far = (i: number) => i * 3;
+/** From its bend on the kerb stands behind bays for cars. */
+export const BEND = far(11);
 /** Asphalt along the crash barrier above the building pit. */
 const WEST = soft(
   plan([
@@ -153,15 +173,24 @@ const SOUTH = plan([
 /** Edge of the grey blocks round the house; red ones lie outside it. */
 export const LANE = soft(
   plan([
-    [-1234.8, 943.2],
-    [-1241.6, 937.2],
+    [-1189.9, 986.9],
+    [-1199.3, 977.8],
+    [-1207.2, 970.2],
+    [-1216.6, 961.2],
+    [-1225.3, 952.9],
+    [-1232.5, 946],
+    [-1238.2, 940.4],
+    [-1243.3, 935.5],
     [-1248, 930.8],
     [-1251.4, 926.4],
   ]),
   3,
 );
 /** Foot of the house along the lane, opposite the points of `LANE`. */
-export const HOUSE = LANE.map(([x, z]): Point => [x + 2.8, z - 3.2]);
+export const HOUSE = LANE.map(([x, z], i): Point => {
+  const deep = i < 21 ? 1.45 : 1;
+  return [x + 2.8 * deep, z - 3.2 * deep];
+});
 export const BAND = soft(
   plan([
     [-1251.4, 926.4],
@@ -214,7 +243,8 @@ const ISLAND = soft(
 ).slice(1);
 const BED = plan([[-1264.7, 889.4]])[0];
 /** The car park of KG Tower and the drive to it. */
-const LOT = plan([
+/** Car park between the hotel and KG Tower, with the way in from the street. */
+export const LOT = plan([
   [-1190.6, 911.1],
   [-1183, 912.4],
   [-1183.4, 918.6],
@@ -397,6 +427,69 @@ function marks(m: Street) {
       0.27,
     );
   }
+  // Bays behind the lane under the flyover.
+  const bays = (list: Point[], wide: number) =>
+    stroke(m, plan(list), wide, WHITE, { up: 0.034 });
+  bays(
+    [
+      [-1250.7, 938.4],
+      [-1240.4, 948.4],
+      [-1228.8, 959.5],
+      [-1196.4, 990.7],
+    ],
+    0.13,
+  );
+  for (const [p, q] of [
+    [
+      [-1247.7, 941.3],
+      [-1249.8, 943.5],
+    ],
+    [
+      [-1243.3, 945.5],
+      [-1245, 947.3],
+    ],
+    [
+      [-1238.9, 949.8],
+      [-1240.3, 951.3],
+    ],
+    [
+      [-1234.5, 954],
+      [-1235.7, 955.3],
+    ],
+    [
+      [-1230.1, 958.2],
+      [-1231.2, 959.3],
+    ],
+    [
+      [-1225.7, 962.5],
+      [-1226.7, 963.5],
+    ],
+    [
+      [-1221.3, 966.7],
+      [-1222.2, 967.6],
+    ],
+    [
+      [-1216.9, 970.9],
+      [-1217.6, 971.6],
+    ],
+    [
+      [-1212.5, 975.1],
+      [-1213.2, 975.9],
+    ],
+    [
+      [-1208.1, 979.4],
+      [-1208.8, 980.1],
+    ],
+    [
+      [-1203.7, 983.6],
+      [-1204.4, 984.3],
+    ],
+    [
+      [-1199.3, 987.8],
+      [-1200, 988.5],
+    ],
+  ] as [Point, Point][])
+    bays([p, q], 0.11);
   // Arrows, five metres long.
   const arrow = (from: Point, to: Point, bend = false) => {
     const [a, b] = plan([from, to]);
@@ -423,7 +516,10 @@ function marks(m: Street) {
   arrow([-1264.6, 919.5], [-1262.1, 923.7]);
   arrow([-1272.7, 898.4], [-1271.4, 903.6]);
   arrow([-1222.4, 897.2], [-1227.4, 895.6], true);
+  arrow([-1245.7, 940.1], [-1242.2, 943.4]);
   arrow([-1204.2, 916.8], [-1201.4, 915.6]);
+  arrow([-1185, 914.3], [-1185.3, 918.3]);
+  arrow([-1188.4, 917.9], [-1187.6, 914]);
   arrow([-1189, 924], [-1190.6, 919.6]);
   arrow([-1187.4, 920], [-1186.4, 924.4]);
   // The car park: number 105, lanes in short strokes.
@@ -492,8 +588,8 @@ function posts(m: Street) {
       [-1253.6, 886.9],
     ]),
   ];
-  const orange = paint("#cf3a22", 0.12);
-  const pale = paint("#d3d0c8", 0.12);
+  const orange = paint("#b8412c", 0.02);
+  const pale = paint("#c9c5bb", 0.03);
   m.fine = true;
   for (const line of lines)
     for (const [x, z] of refine(line, 1.15)) {
@@ -534,21 +630,6 @@ export function kgGround(m: Street) {
   s.lay(
     [...WEST, ...FAR.slice(1), ...NEAR, ...SOUTH, ...[...NORTH].reverse()],
     "asphalt",
-  );
-  s.lay(LOT, "blocks", 0.03, 0.3);
-  s.lay(
-    [
-      ...NEAR.slice(near(19)),
-      ...plan([
-        [-1190.8, 914.6],
-        [-1193, 916],
-        [-1209.4, 911.4],
-      ]),
-      BAND[BAND.length - 1],
-    ],
-    "blocks",
-    KERB,
-    0.3,
   );
   s.kerb([...NEAR].reverse())
     .kerb([...FAR])

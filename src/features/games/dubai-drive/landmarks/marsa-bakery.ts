@@ -1,7 +1,7 @@
 // The glazed corner of a bakery at the crossing over Al Marsa Street: dark glass
 // in two rows on polished granite, with fine white drawings and words on it.
 // After photographs from the street, December 2026.
-import { metal, paint, paved, type Vec } from "./coat";
+import { metal, paint, type Vec } from "./coat";
 import type { Point } from "./kit";
 import { before } from "./marsa-kit";
 import { ROOMS, roomPane } from "./shop-room";
@@ -76,11 +76,11 @@ function mark(m: Street, x: number) {
 
 /** Foot of the glass: slabs of dark granite and a pale sill that slopes outwards. */
 function plinth(m: Street, l: number) {
-  m.box([l / 2, -0.05, 0.07], [l, SILL, 0.26], paved("#2b2c2f", 0.95, 0.9));
+  m.box([l / 2, -0.05, 0.07], [l, SILL, 0.26], paint("#161719"));
   m.box(
     [l / 2, SILL - 0.05, 0.1],
     [l, 0.05, 0.3],
-    paved("#8b9092", 0.95, 0.4),
+    paint("#6f7477", 0.04),
     0,
     0.12,
   );
@@ -105,12 +105,22 @@ export function bakery(m: Street, a: Point, b: Point) {
         [0, BAR],
       ],
       {
-        room: { ...ROOMS.cafe, tone: 0.16 },
+        // Dark behind the glass by day, as every picture shows it.
+        room: {
+          ...ROOMS.cafe,
+          wall: "#2c2420",
+          floor: "#39302a",
+          ceiling: "#1b1816",
+          wood: "#4d3626",
+          tone: 0.2,
+          bright: 0.5,
+        },
         wide: l,
         high: BAR + 0.4,
         z: 0.07,
         seed: 5,
         late: 1,
+        glass: 0.3,
       },
     );
     plinth(m, l);

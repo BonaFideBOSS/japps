@@ -88,7 +88,7 @@ function front(f: Front) {
         f.glass(
           [p + k * w + 0.02, lo, p + (k + 1) * w - 0.02, hi],
           -0.12,
-          i === 3 ? "#93a9a4" : "#34474c",
+          i === 3 ? "#9db0a8" : "#6f877f",
           "#2a2c2d",
         );
     const bar = paint("#2a2c2d", 0.03);

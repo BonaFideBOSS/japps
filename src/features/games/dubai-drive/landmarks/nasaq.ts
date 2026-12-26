@@ -3,6 +3,7 @@
 import type * as THREE from "three";
 import type { Point } from "./kit";
 import { PLANS } from "./marina-east-plans";
+import { bendCorner } from "./nasaq-corner";
 import {
   fenceRun,
   fieldsOf,
@@ -10,7 +11,10 @@ import {
   ornaments,
   schoolHouse,
 } from "./nasaq-fence";
-import { fenceLine, streets } from "./nasaq-ground";
+import { streets } from "./nasaq-ground";
+import { jannahHouse } from "./nasaq-jannah";
+import { jannahCourt } from "./nasaq-jannah-court";
+import { courtGround, jannah, MARK } from "./nasaq-jannah-ground";
 import { along, count, part, walk } from "./nasaq-kit";
 import { orraTower } from "./nasaq-orra";
 import { orraYard } from "./nasaq-orra-yard";
@@ -18,6 +22,7 @@ import { park } from "./nasaq-park";
 import { pearlHouse } from "./nasaq-pearl";
 import { pearlShops } from "./nasaq-pearl-shops";
 import { pearlTerraces } from "./nasaq-pearl-terrace";
+import { fenceLine } from "./nasaq-plan";
 import { streetThings } from "./nasaq-scene";
 import { gardenHouse, stellaMaris } from "./nasaq-stella";
 import { westside } from "./nasaq-westside";
@@ -116,6 +121,31 @@ const DEEP: [number, number, number] = [0.6, 0.72, 0.58];
 
 export const nasaq: { group: THREE.Group; at: Point }[] = [
   part("Ground of Nasaq Street", GROUND, (_, to) => streets(to, GROUND)),
+  part("Court of Jannah Place, its floor", jannah(8, 7), (_, to) =>
+    courtGround(to, jannah(8, 7)),
+  ),
+  part(
+    "Jannah Place",
+    jannah(6, 22),
+    (m, to) => {
+      const [x, z] = to(MARK);
+      m.at(x, walk(MARK), z, along(jannah(0, 0), jannah(1, 0)), () =>
+        jannahHouse(m),
+      );
+    },
+    [110, 300],
+  ),
+  part(
+    "Court of Jannah Place",
+    jannah(8, 6),
+    (m, to) => {
+      const [x, z] = to(MARK);
+      m.at(x, walk(MARK), z, along(jannah(0, 0), jannah(1, 0)), () =>
+        jannahCourt(m),
+      );
+    },
+    [50, 72],
+  ),
   part(
     "Lamps and signs of Nasaq Street",
     GROUND,
@@ -142,7 +172,7 @@ export const nasaq: { group: THREE.Group; at: Point }[] = [
         pearlTerraces(m),
       );
     },
-    [55, 75],
+    [48, 50],
   ),
   part("Marina Park", middle(...PARK), (m) => {
     m.at(0, walk(middle(...PARK)), 0, along(...PARK), () => park(m));
@@ -195,7 +225,7 @@ export const nasaq: { group: THREE.Group; at: Point }[] = [
         }),
       );
     },
-    [80, 160],
+    [70, 115],
   ),
   part(
     "Orra Marina",
@@ -213,6 +243,12 @@ export const nasaq: { group: THREE.Group; at: Point }[] = [
     [-720, 893],
     (m, to) => m.at(0, walk([-705, 885]), 0, 0, () => stellaMaris(m, to)),
     [130, 340],
+  ),
+  part(
+    "Corner at the court of Stella Maris",
+    [-674, 876],
+    bendCorner,
+    [70, 150],
   ),
   part(
     "White house before Stella Maris",

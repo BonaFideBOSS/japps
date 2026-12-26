@@ -387,7 +387,7 @@ export const towerSurface = /* glsl */ `
   glint += base * vec3(1., .6, .27) * uNight * uNight * (.22 * gFar * exp(-max(vWall.y, 0.) * .13) + .004);
   // The glow of the streets is lost further up.
   base *= mix(1., mix(.6, .3, smoothstep(5., 45., vWall.y)), uNight - LATE);
-  gDim = mix(1., .34, smoothstep(4., 42., vWall.y) * LATE);
+  gDim = mix(1., .34, smoothstep(4., 42., vWall.y) * GLOOM);
   glint += tone * glow_ * uNight * 4.;
   // Dust gathers at the foot of a wall.
   base *= 1. - .16 * smoothstep(1.4, 0., vWall.y) * step(abs(N.y), .5) * (.4 + .6 * g2.b);

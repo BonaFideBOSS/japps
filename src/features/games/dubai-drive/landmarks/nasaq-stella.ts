@@ -193,30 +193,37 @@ export function gardenHouse(m: Street, to: Place) {
   ];
   const HIGH = 14.6;
   const [c, s, w, b] = [corner, south, west, back].map(to);
-  // Side to the south-east, seen from the street: x from its southern end.
+  // Side to the south-east, seen from the street: x from its southern end. A tall
+  // open hall, two floors of glass between white slabs, a plain wall at the right.
   on(m, s, c, 0, (l) => {
+    const deep = -2.4;
     const f = new Faces();
-    f.quad([0, -0.5, 0], [l, -0.5, 0], [l, 8.2, 0], [0, 8.2, 0]);
-    f.quad([l - 7.4, 8.2, 0], [l, 8.2, 0], [l, 12.2, 0], [l - 7.4, 12.2, 0]);
+    f.quad([14, -0.5, 0], [l, -0.5, 0], [l, 12.2, 0], [14, 12.2, 0]);
+    f.quad([14, -0.5, deep], [14, -0.5, 0], [14, 12.2, 0], [14, 12.2, deep]);
     f.quad(
       [-1.5, 12.2, 1.4],
       [l + 1.4, 12.2, 1.4],
       [l + 1.4, HIGH + 0.6, 1.4],
       [-1.5, HIGH + 0.6, 1.4],
     );
-    f.quad(
-      [0, 8.2, 0],
-      [l - 7.4, 8.2, 0],
-      [l - 7.4, 8.2, -4.5],
-      [0, 8.2, -4.5],
-    );
-    f.quad(
-      [l - 7.4, 8.2, -4.5],
-      [l - 7.4, 8.2, 0],
-      [l - 7.4, 12.2, 0],
-      [l - 7.4, 12.2, -4.5],
-    );
+    for (const y of [6, 9.4])
+      f.slab(
+        [
+          [0, deep],
+          [0, 0],
+          [14, 0],
+          [14, deep],
+        ],
+        y,
+        y + 0.62,
+        true,
+      );
     f.into(m, PANELS);
+    for (const [a, b] of [
+      [0, 0.5],
+      [10.9, 11.35],
+    ])
+      chest(m, [a, b], [-0.5, 12.2], [deep, 0.05], PANELS);
     const u = new Faces();
     u.quad(
       [-1.5, 12.2, -4.5],
@@ -225,17 +232,15 @@ export function gardenHouse(m: Street, to: Place) {
       [-1.5, 12.2, 1.4],
     );
     u.into(m, UNDER);
-    glazed(m, [0, l - 7.4, 8.2, 12.2], -4.5, [8, 1], {
-      frame: "#3e464c",
-      glass: "#2f5688",
-      bar: 0.06,
-    });
-    for (const x of [2.4, 6, 9.6])
-      glazed(m, [x, x + 1.6, 1.2, 5.4], 0.03, [1, 2], {
-        frame: "#4d5256",
-        glass: "#2c3a44",
-        bar: 0.06,
-      });
+    const panes = { frame: "#3e464c", glass: "#2f4c66", bar: 0.06 };
+    for (const [y0, y1] of [
+      [0, 6],
+      [6.62, 9.4],
+      [10.02, 12.2],
+    ]) {
+      glazed(m, [0.5, 10.9, y0, y1], deep, [5, y0 ? 1 : 2], panes);
+      glazed(m, [11.35, 14, y0, y1], deep, [2, y0 ? 1 : 2], panes);
+    }
   });
   // Side to the north-east with one tall window in a deep reveal.
   on(m, c, w, 0, (l) => {

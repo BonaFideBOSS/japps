@@ -614,35 +614,57 @@ function restaurant(m: Street, [x0, x1]: Point, side: 0 | 1) {
 /** White tables and black chairs behind pots with ficus, two parasols on arms. */
 function terrace(m: Street, l: number) {
   const pot = (x: number, z: number, s = 1, i = 0) =>
-    potted(m, [x, 0.02, z], {
+    potted(m, [x, 0.1, z], {
       shape: "round",
-      wide: 0.72,
-      high: 0.72,
+      wide: 0.62,
+      high: 0.62,
       color: "#8f9394",
       made: "stone",
       plant: "ball",
       grows: { wide: 1.02 * s, high: 1.12 * s, green: "ficus", seed: 11 + i },
     });
+  // They stand on a low slab of pale stone, round at its outer corner.
+  m.solid(
+    [
+      [-1.75, 0.3],
+      [-1.6, 5.9],
+      [0, 7.45],
+      [0.3, 7.6],
+      [6.2, 7.6],
+      [8.4, 7.3],
+      [10.1, 6.4],
+      [10.4, 0.3],
+    ],
+    -0.1,
+    0.1,
+    paved("#6f6d69", 1.2, 0.35),
+    paint("#8d8b86", 0.05),
+  );
   const line: [number, number, number][] = [
-    [-2.4, 3.9, 1],
-    [-0.9, 4.3, 1.08],
-    [0.7, 4.6, 0.92],
-    [2.4, 4.7, 1],
-    [4.4, 4.7, 1.05],
-    [6.4, 4.6, 0.96],
-    [8.2, 4.4, 1.02],
+    [-1.3, 5.45, 1],
+    [1.04, 7.15, 1.08],
+    [2.6, 7.2, 0.96],
+    [4.1, 7.2, 1.04],
+    [5.6, 7.15, 0.94],
+    [7.1, 7, 1.06],
+    [8.5, 6.65, 1],
+    [9.75, 5.9, 0.96],
   ];
   line.forEach(([x, z, s], i) => {
     pot(x, z, s, i);
   });
   for (const [x, z, t] of [
-    [-0.9, 2.2, 0.1],
-    [1.4, 2.5, 0],
-    [3.7, 2.6, 0.05],
-    [6, 2.5, 0],
-    [8.2, 2.3, 0.1],
+    [-0.4, 2.4, 0.1],
+    [1.6, 2.7, 0],
+    [3.7, 2.8, 0.05],
+    [6, 2.7, 0],
+    [8.2, 2.4, 0.1],
+    [2.7, 5.5, 0],
+    [4.6, 5.6, 0.05],
+    [6.6, 5.4, 0],
+    [8.4, 4.9, 0],
   ]) {
-    table(m, [x, 0.02, z], t, {
+    table(m, [x, 0.1, z], t, {
       shape: "square",
       size: 0.8,
       high: 0.75,
@@ -654,23 +676,23 @@ function terrace(m: Street, l: number) {
       const a = t + (e * Math.PI) / 2;
       chair(
         m,
-        [x + Math.sin(a) * 0.68, 0.02, z + Math.cos(a) * 0.68],
+        [x + Math.sin(a) * 0.68, 0.1, z + Math.cos(a) * 0.68],
         a + Math.PI,
         { kind: "metal", color: "#26272a" },
       );
     }
   }
   for (const [x, z, t] of [
-    [-1.6, 3.5, 0.6],
-    [7.2, 3.9, 2.6],
+    [0.71, 4.79, 2.64],
+    [6, 5.35, 2.64],
   ])
-    parasol(m, [x, 0.02, z], t, {
+    parasol(m, [x, 0.1, z], t, {
       wide: 3.1,
       stand: "arm",
       color: "#cfcbbd",
       pole: "#3f444b",
     });
-  pool(m, [l / 2 - 1, 0.03, 3], 9, "#ffe2b8");
+  pool(m, [l / 2 - 1, 0.12, 3], 9, "#ffe2b8");
 }
 
 /** The brown band round the house, its glass rail and the walls below it. */

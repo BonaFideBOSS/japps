@@ -271,23 +271,24 @@ function paint(ctx: CanvasRenderingContext2D) {
   // Fronds, base at the bottom. Date palms are stiff and grey-green with
   // narrow leaflets in a V, royal palms long and soft with gaps between.
   const frond = (soft: boolean) => {
-    const n = soft ? 60 : 74;
+    const n = soft ? 60 : 58;
     for (let pass = 0; pass < 2; pass++)
       for (let i = 0; i < n; i++) {
         const t = (i + pass * 0.5) / n;
-        const y = 486 - t * 470;
+        const y = 486 - t * (soft ? 470 : 440);
         const swell = Math.min(Math.sin(Math.min(t * 3.4 + 0.2, 1.57)), 1);
-        const l = 121 * swell * (1 - t ** 2.6 * (soft ? 0.55 : 0.72));
+        const l =
+          121 * swell * (1 - t ** (soft ? 2.6 : 1.9) * (soft ? 0.55 : 0.88));
         for (const side of [-1, 1]) {
           if (random() < 0.05) continue;
           const tone = 92 + pass * 44 + random() * 66;
-          const up = (soft ? 0.42 : 0.62) + (random() - 0.5) * 0.3 + t * 0.35;
+          const up = (soft ? 0.42 : 0.78) + (random() - 0.5) * 0.3 + t * 0.35;
           leaf(
             128,
             y,
             side > 0 ? -up : Math.PI + up,
             Math.min(l / Math.cos(up), 150) * (0.86 + random() * 0.18),
-            soft ? 4.6 : 3.5,
+            soft ? 4.6 : 2.5,
             green(tone, 0.04),
             0.12,
           );
@@ -300,7 +301,7 @@ function paint(ctx: CanvasRenderingContext2D) {
     ctx.lineWidth = 5;
     ctx.beginPath();
     ctx.moveTo(128, 512);
-    ctx.lineTo(128, 12);
+    ctx.lineTo(128, soft ? 12 : 34);
     ctx.stroke();
   };
   inside(0, 2, 0.5, () => frond(false));
@@ -371,17 +372,17 @@ function paint(ctx: CanvasRenderingContext2D) {
   const strip = (x: number, draw: () => void) =>
     inside(1 + x / 4, 2, 0.25, draw);
   strip(0, () => {
-    // Date palm: cut leaf bases, overlapping like roof tiles.
-    ctx.fillStyle = "#5f4d38";
+    // Date palm: cut leaf bases, overlapping like roof tiles, grey with age.
+    ctx.fillStyle = "#4a4338";
     ctx.fillRect(0, 0, 128, 512);
     for (let j = 27; j > -2; j--)
       for (let i = -1; i < 6; i++) {
         const x = i * 25.6 + (j % 2 ? 12.8 : 0) + (random() - 0.5) * 5;
         const y = 512 - j * 19 + (random() - 0.5) * 6;
-        const tone = 108 + random() * 44;
+        const tone = 112 + random() * 52;
         const g = ctx.createLinearGradient(0, y - 22, 0, y + 8);
-        g.addColorStop(0, `rgb(${tone * 1.12},${tone * 0.97},${tone * 0.77})`);
-        g.addColorStop(1, `rgb(${tone * 0.62},${tone * 0.5},${tone * 0.38})`);
+        g.addColorStop(0, `rgb(${tone * 1.12},${tone * 1.04},${tone * 0.92})`);
+        g.addColorStop(1, `rgb(${tone * 0.55},${tone * 0.48},${tone * 0.4})`);
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.moveTo(x - 13, y + 7);

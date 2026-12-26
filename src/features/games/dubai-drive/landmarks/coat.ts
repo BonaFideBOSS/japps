@@ -210,9 +210,12 @@ if (kind == 16.) {
   blown = hoist + along * q.x + vec3(0., q.y, 0.) + side * q.z;
   objectNormal = along * n.x + vec3(0., n.y, 0.) + side * n.z;
 } else if (kind == 3. && uWind.w > 0.) {
-  // Awnings and sails tremble by a finger's breadth.
-  vec3 at = (modelMatrix * vec4(position, 1.)).xyz;
-  blown += objectNormal * gustAt(at.xz) * .02 * sin(uGust.w * 7.3 + dot(at, vec3(1.9, 1.1, 2.3))) * sin(uGust.w * 2.1 + dot(at, vec3(.7, 0., -.5)));
+  // Awnings and sails tremble by a finger's breadth. Nets and sheets belly out by as
+  // many metres as their grid says, in waves that run along them.
+  vec3 at = (modelMatrix * vec4(position, 1.)).xyz, along_ = vec3(.9, .62, .95);
+  float gust_ = gustAt(at.xz), slack = aGrid.x * 12.75 * gust_, turn_ = uGust.w * 2.3 + dot(at, along_);
+  blown += objectNormal * (gust_ * .02 * sin(uGust.w * 7.3 + dot(at, vec3(1.9, 1.1, 2.3))) * sin(uGust.w * 2.1 + dot(at, vec3(.7, 0., -.5))) + slack * (.4 + .6 * sin(turn_)));
+  if (slack > 0.) objectNormal = normalize(objectNormal - along_ * (slack * cos(turn_)));
 }
 ${wheel ? "blown = ridden(blown); if (uCabins < .5) objectNormal.xy = wheel() * objectNormal.xy;" : ""}`,
       vertexMain: `transformed = blown;
@@ -232,7 +235,7 @@ gRough = .75;
 // Floodlights stand at the foot, to one side, and fade with height.
 vec3 flood = vec3(1., .94, .85) * uNight * (.2 + .5 * max(dot(N, vec3(.62, -.37, .69)), 0.) + .35 * max(-N.y, 0.))
   * mix(1., .5, smoothstep(5., 190., vUp)) * (.85 + .3 * g1.r);
-gDim = mix(1., .34, smoothstep(4., 42., vUp) * LATE);
+gDim = mix(1., .34, smoothstep(4., 42., vUp) * GLOOM);
 if (kind == 0.) {
   base *= .86 + .14 * g1.r + .08 * g2.g;
   gGlow += base * vTint.a * flood;
@@ -261,15 +264,29 @@ if (kind == 0.) {
   float lit = mix(mean.x * mean.y, sun.x * sun.y, near) * step(0., Lt.z);
   float mull = stripe(q.x / max(size.x / ceil(size.x / 1.9), .5), .05, fw.x / 1.5) * near;
   vec3 wall = base * (.86 + .14 * g1.r + .08 * g2.g) * (1. - .18 * smoothstep(1.5, 0., vUp));
-  float h1 = hash12(cell + 3.), h2 = hash12(cell * 1.3 + 9.);
-  vec3 inside = mix(tint * .5, vec3(.3, .275, .23) * .55, step(.68, h1) * near * step(size.y, 6.) * .5) * mix(.5, 1., lit);
+  // Every window that a model sets into its wall counts its panes from its own
+  // corner: that place, too, decides which room lies behind it.
+  vec3 own_ = floor((vLocal - T * vAt.x - vec3(0., vAt.y, 0.)) * vec3(1.1, .9, 1.1) + .5);
+  vec2 corner_ = own_.xz + own_.y * vec2(57., 113.), mine = cell + corner_;
+  float h1 = hash12(mine + 3.), h2 = hash12(mine * 1.3 + 9.);
+  float office = step(size.x, 2.6) * step(2.9, size.y);
+  // By day: curtains half drawn, blinds let down, or a dark room.
+  vec2 at_ = (q - lo) / w;
+  float h3 = hash12(mine * 1.9 + 5.), h4 = hash12(mine * 2.7 + 8.);
+  float drawn = step(.42, h3) * max(step(at_.x, .08 + .42 * h4), step(1.02 - .4 * fract(h4 * 7.), at_.x)) * (1. - office);
+  drawn = max(drawn, step(mix(.8, .72, office), fract(h3 * 11.)) * step(1. - .2 - .65 * fract(h4 * 5.), at_.y));
+  drawn *= step(.7, size.x) * step(size.y, 6.);
+  vec3 cloth = mix(vec3(.34, .29, .22), vec3(.42, .42, .4), step(.45, fract(h3 * 23.)));
+  cloth *= 1. - .3 * (.5 + .5 * sin(q.x * 57. + 6. * h4)) * (1. - smoothstep(.02, .06, px));
+  vec3 inside = mix(tint * .5, cloth * .8, mix(.27, drawn, near)) * mix(.5, 1., lit);
   inside = mix(inside, base * .3, mull);
   inside = mix(inside, wall * .55, side);
   base = mix(wall, inside, open);
   float pane = open * (1. - side) * (1. - mull);
-  vec3 n2 = normalize(N + (T * (h1 - .5) + vec3(0., h2 - .5, 0.)) * .014 * near);
-  float fr = .21 + .79 * pow(1. + clamp(dot(V, n2), -1., 0.), 5.);
-  vec3 coat_ = mix(vec3(1.), tint / max(max(tint.r, tint.g), max(tint.b, .02)), .66);
+  // No two panes hang quite alike, and none is quite flat.
+  vec3 n2 = normalize(N + (T * (h1 - .5) + vec3(0., h2 - .5, 0.)) * .03 * near);
+  float fr = .25 + .75 * pow(1. + clamp(dot(V, n2), -1., 0.), 5.);
+  vec3 coat_ = mix(vec3(1.), tint / max(max(tint.r, tint.g), max(tint.b, .02)), .42);
   vec3 R = reflect(V, n2);
   gGlow += pane * fr * coat_ * cityMirror(R, vWorldP) * mix(.55, 1., lit);
   gGlow += pane * uSunColor * pow(max(dot(R, uSun), 0.), 700.) * 8. * GLINT;
@@ -278,18 +295,14 @@ if (kind == 0.) {
   bool open_ = abs(size.y - 4.55) < .06;
   // Panes of one room, some four metres wide, are lit together.
   vec2 room_ = cell;
-  if (LATE > 0.) {
-    // Every window that a model sets into its wall counts its panes from its own
-    // corner: that place, too, decides which room lies behind it.
-    vec3 own_ = floor((vLocal - T * vAt.x - vec3(0., vAt.y, 0.)) * vec3(1.1, .9, 1.1) + .5);
-    room_ = floor(cell / max(floor(vec2(4.4, 3.1) / size + vec2(.3, .2)), 1.)) + own_.xz + own_.y * vec2(57., 113.);
-  }
+  if (LATE > 0.)
+    room_ = floor(cell / max(floor(vec2(4.4, 3.1) / size + vec2(.3, .2)), 1.)) + corner_;
   float on = step(open_ ? .08 : uDusk.r > 0. ? .84 : mix(.86, .9, step(2.9, size.y)), hash12(room_ * vec2(1.3, 1.7) + 21.));
   if (!open_) on = awake(on, fract(h1 * 17.3 + h2 * 5.1));
   vec3 lamp = mix(vec3(1., .66, .34), vec3(.9, .93, 1.), step(.6, h2));
   if (open_ || uDusk.r > 0.) gGlow += pane * (open_ ? lamp : early(lamp)) * mix(.06 * EARLY, on, near * .6 + .4) * uNight * (.3 + 1.3 * h1);
   else if (uNight > 0.) {
-    float office = step(size.x, 2.6) * step(2.9, size.y), crisp = 1. - smoothstep(1.1, 3., px);
+    float crisp = 1. - smoothstep(1.1, 3., px);
     // Rows of lamps under the ceilings of offices; curtains, half drawn, at home.
     vec2 in2 = (q - lo) / w;
     float tubes = mix(.25, 1.5, smoothstep(.4, .72, in2.y)) * (.7 + .6 * stripe(q.x / 1.25, .45, fw.x / 1.25));
@@ -457,7 +470,9 @@ if (kind == 0.) {
   // Leaves: clumps, twigs and the light between them.
   vec2 q = vWorldP.xz + vWorldP.y * vec2(.62, -.41);
   float twigs = mix(.5, noise4(q * 31.).g, smoothstep(.09, .02, px)), spots = mix(.5, noise4(q * 74. + 7.).b, smoothstep(.04, .008, px));
-  base *= .34 + .4 * noise4(q * 4.).r + .75 * twigs * (.55 + .9 * spots);
+  base *= .42 + .42 * noise4(q * 4.).r + .8 * twigs * (.55 + .9 * spots);
+  // The sun behind a crown shines through its leaves, more yellow than green.
+  gGlow += base * vec3(1.05, 1., .5) * uSunColor * (.04 + .3 * max(-dot(N, uSun), 0.)) * uDay * gSunny * GLINT;
   gRough = 1.;
 }
 diffuseColor.rgb = base;`,
