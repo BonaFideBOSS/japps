@@ -529,8 +529,19 @@ function arm(m: Street, _land: Land) {
   hall(m, rect(x0, -216, x1, -134), top, LINK, { trim: CREAM, foot: low });
   m.plate({ y: low + 0.01, p: rect(x0, -216, x1, -134).reverse() }, SLAB);
   hall(m, rect(x0, -232.6, x1, -216), top, LINK, { trim: CREAM });
-  for (const z of [-214, -200, -186, -170, -153, -137])
+  // Rows of columns stand between the lanes and on the medians, which run a little
+  // aslant below the hall; the first bay has a gap in the median for U-turns.
+  for (const [a, b] of [
+    [-214, -214],
+    [-199.8, -199],
+    [-186, -186.8],
+    [-170.6, -171.6],
+    [-156.9, -155.7],
+    [-137, -137],
+  ])
     for (const x of [x0 + 2, x0 + 17, x1 - 17, x1 - 2]) {
+      if (a === -156.9 && x < x0 + 3) continue;
+      const z = a + ((b - a) * (x - x0)) / (x1 - x0);
       m.box([x, DEEP, z], [1.1, low - DEEP, 1.1], CREAM);
       m.box([x, low - 0.9, z], [2, 0.9, 2], CREAM);
     }
@@ -612,15 +623,9 @@ function arm(m: Street, _land: Land) {
     tile("#c9d9d6", 0.4),
     20,
   );
-  // Glass hall with the lifts, on the side of the hotel.
-  const [ax, az] = [84, -140];
-  m.solid(
-    rect(ax, az - 13, x0 - 0.1, az + 13),
-    DEEP,
-    11,
-    TEAL_GLASS,
-    PALE_ROOF,
-  );
+  // Glass hall with the lifts, on the side of the hotel and behind the pavement.
+  const [ax, az] = [84, -136];
+  m.solid(rect(ax, az - 9, x0 - 0.1, az + 9), DEEP, 11, TEAL_GLASS, PALE_ROOF);
   machines(m, [x0 + 6, -128, x1 - 6, -20], top - 0.9, 51, 0.4);
   ridge(m, [127.6, -122], [127.6, 40], 9, top - 0.9, 2, GLASS);
 }

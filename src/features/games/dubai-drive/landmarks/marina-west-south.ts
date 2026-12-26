@@ -1,6 +1,14 @@
 // The southern end of the west bank: Dorra Bay, Durrat al Marsa, the two sails
 // of The Jewels, The Sea Residence and the dark Sparkle Towers.
-import { type Finish, facade, louvres, metal, paint, type Vec } from "./coat";
+import {
+  type Finish,
+  facade,
+  louvres,
+  metal,
+  paint,
+  type Vec,
+  weave,
+} from "./coat";
 import { bow } from "./jlt-kit";
 import type { Point } from "./kit";
 import {
@@ -630,9 +638,12 @@ function seaResidence(place: Place) {
   });
 }
 
-const NIGHT = sheer("#4d6472", "#2f638c", 0.95, 0.035);
+const NIGHT = sheer("#a9bccb", "#7fb2da", 0.95, 0.035);
 const inset = windows("#d2d8d9", "#22333f", 2.6, 0.36, 0.05, 1);
-/** Sparkle Towers: blue glass, a stack of white balconies, a roof cut on the slant. */
+/**
+ * Sparkle Towers: light blue mirror glass, a broad stack of white balconies, a roof
+ * cut on the slant with a lattice along its edge.
+ */
 function sparkle(
   place: Place,
   ring: Point[],
@@ -685,7 +696,7 @@ function sparkle(
       2.4 +
       peak *
         Math.max(1 - Math.hypot((x + w / 2) / w, (z - d / 2) / d) / 1.25, 0);
-    const skin = facade("#4a5f6b", "#2f638c", {
+    const skin = facade("#a9bccb", "#7fb2da", {
       pane: 0.95,
       storey: 1.6,
       band: 0.08,
@@ -700,9 +711,19 @@ function sparkle(
         1,
         (u, v): Vec => {
           const q: Point = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
-          return [q[0], top - 0.3 + v * (lift(q) + 0.3), q[1]];
+          return [q[0], top - 0.3 + v * (lift(q) * 0.72 + 0.3), q[1]];
         },
         skin,
+      );
+      // The lattice: bars across between the glass and the slanted edge.
+      m.sheet(
+        6,
+        1,
+        (u, v): Vec => {
+          const q: Point = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+          return [q[0], top + lift(q) * (0.72 + 0.28 * v), q[1]];
+        },
+        weave("#c9d3d9", "#5d7486", 1.5, 0.05),
       );
       m.fine = true;
       m.bar(
@@ -821,7 +842,7 @@ export function southEnd(place: Place) {
 
 export function sparkleTowers(place: Place) {
   const P = PLANS;
-  sparkle(place, P.sparkleA, 130, 28, 13, ["SPARKLE", "TOWERS"]);
+  sparkle(place, P.sparkleA, 130, 31, 22, ["SPARKLE", "TOWERS"]);
   sparkle(place, P.sparkleB, 225, 14, 8, ["SPARKLE", "TOWERS"]);
   place.shops(P.sparkleB, 3.5, [
     [-804.7, 654.6, "Carrefour Market", "#f2f2ee", "#c62f2f"],

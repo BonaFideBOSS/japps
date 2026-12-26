@@ -1,8 +1,8 @@
 // The two towers of Bluewaters Bay at the bridge to the island as they stand in
 // December 2026: raw concrete, floor over floor open to the wind, white columns, a
 // band of dark nets and hoists. After photographs from the street; the
-// number of floors, 53 and 44, after the plans that the builder shows. The back
-// and the second tower follow what the pictures show of the first.
+// number of floors, 53 and 44, from a dealer's page and not verified. The back and
+// the second tower follow what the pictures show of the first.
 import { facade, metal, paint } from "./coat";
 import { count } from "./kg-kit";
 import type { Point } from "./kit";

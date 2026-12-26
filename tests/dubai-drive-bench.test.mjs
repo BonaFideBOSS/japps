@@ -126,6 +126,8 @@ test("the report names what was measured and what the browser hides", () => {
     behind: 12,
     longest: 1.5,
     whole: null,
+    near: { behind: 4, longest: 0.6, whole: 3.1 },
+    bare: 0.4,
     before: memory,
     after: memory,
     scale: 0.78,
@@ -135,9 +137,17 @@ test("the report names what was measured and what the browser hides", () => {
   };
   const text = benchReport([result], "Head");
   assert.match(text, /^Head\n1\. Somewhere, cold/);
-  assert.match(text, /spare at 60\/s 70 %, slow frames 52 %.*processor only/);
+  assert.match(
+    text,
+    /at 60\/s: 70 % free, in the slowest 5% 52 % free.*processor only/,
+  );
+  // The road counts apart from the city further off.
+  assert.match(
+    text,
+    /road ahead.*missing for 0\.4 s.* 4 % .*0\.6 s; first complete after 3\.1 s/,
+  );
   assert.match(text, /graphics not told/);
-  assert.match(text, /not yet at the end/);
+  assert.match(text, /whole city.*12 %.*first complete not before the end/);
   assert.match(text, /graphics memory 320 to 320 MB/);
   assert.match(text, /lowest resolution 78 %, savings 2 of 6/);
 });
@@ -216,6 +226,15 @@ test("the whole drive runs on a stand-in for the game", async (t) => {
     tiles: new Map(),
     figures: { ready: true, scale: 1, draws: 9, triangles: 99, card: 6 },
     settled: async () => {},
+    eye: { x: 0, y: 2, z: 0 },
+    lacks: (places) => {
+      // Five places from the camera up to 150 m ahead, never past the end.
+      assert.equal(places.length, 5);
+      assert.ok(
+        Math.hypot(places[4].x - places[0].x, places[4].z - places[0].z) < 151,
+      );
+      return { road: 0, all: 0 };
+    },
     setTime: (time) => times.push(time),
     setQuality: (share, strict) => {
       assert.equal(share, 0.5);

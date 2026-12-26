@@ -195,7 +195,8 @@ function furniture(m: Model) {
     m.box([x, FLOOR, z], [l, 0.45, 0.9], BENCH, turn);
   for (let i = 0; i < 9; i++) seat(-417 + i * 8.4, -386 + i * 5.7, 0.45, 2.6);
   for (let i = 0; i < 6; i++) seat(-322 - i * 9, -322 - i * 9.2, 2.4, 2.4);
-  for (let i = 0; i < 12; i++) seat(-434.5 + i * 7.8, -28 - i * 17.5, 1.13);
+  // Along the street in the east, behind its kerb and not in the side street.
+  for (let i = 0; i < 11; i++) seat(-435.9 + i * 7.8, -28.6 - i * 17.5, 1.13);
   for (let i = 0; i < 12; i++) seat(-534 + i * 1.6, -250 + i * 21, 1.55);
   for (const [x, z] of [
     [-497, 20],
@@ -214,11 +215,11 @@ function furniture(m: Model) {
     [-425.5, -379],
     [-455, -322],
     [-445.6, -299],
-    [-470.6, -141],
+    [-469.4, -144.2],
     [-480, -139],
     [-512, 22],
     [-463, 20],
-    [-535, -170],
+    [-532.8, -170.3],
     [-538, -245],
     [-541, -322],
   ])

@@ -16,18 +16,19 @@ import {
   slabs,
   WHITE,
 } from "./kg-kit";
+import { towerFront } from "./kg-tower-front";
 import { brims } from "./kg-tower-roof";
 import { drum, roundTower } from "./kg-tower-round";
 import type { Point } from "./kit";
 import type { Street } from "./street-kit";
 import { letters } from "./street-signs";
 
-const CREAM = "#f1e7d5";
+const CREAM = "#e7e1d6";
 const SKIN = slabs(CREAM);
-const SOFFIT = paint("#a39e98", 0.04);
-const PAVING = paint("#b9afa2", 0.04);
-/** Cream walls at the back of recessed balconies, always in shade. */
-const INNER = paint("#d9cfc0", 0.12);
+const SOFFIT = paint("#9b9181", 0.07);
+const PAVING = paint("#968e80", 0.04);
+/** Walls at the back of recessed balconies, always in shade. */
+const INNER = paint("#8d8577", 0.08);
 const PANE = "#3a4552";
 const LOW = 5.4;
 const TOP = 77.3;
@@ -49,17 +50,8 @@ const PIER = [
   [28.2, -4.85],
 ].map(([u, v]) => at(u, v));
 export const FOOT = 4.76;
-/** The far half of the side to the hotel follows an arc. */
-const ARC = [
-  [55.9, 2.6],
-  [54.9, 4],
-  [52.6, 7.2],
-  [50.9, 9.1],
-  [47.4, 11.7],
-  [43.2, 13.2],
-  [42, 13.45],
-  [38.3, 13.9],
-].map(([u, v]) => at(u, v));
+/** Where the narrow side turns towards the arc of the street front. */
+const TURN = at(54.9, 4);
 
 function walls(m: Street) {
   const s = new Skin();
@@ -71,20 +63,11 @@ function walls(m: Street) {
     LOW,
     9.1,
   );
-  // Second and third pier stand on the deck.
-  for (const [u0, u1, v] of [
-    [18.6, 22.8, 14.4],
-    [31.5, 38.3, 13.9],
-  ])
-    s.walls([at(u1, 9), at(u1, v), at(u0, v), at(u0, 9)], LOW, 61.4);
   // Wall with the round window under the roof, and what stands back beside it.
-  s.walls([at(33.2, 8), at(33.2, 13.8), at(22.9, 13.95), at(22.9, 8)], 61, TOP);
-  // The corner towards Sheikh Zayed Road, and the arc beside it.
+  s.walls([at(31.7, 8), at(31.7, 13.8), at(21.6, 13.95), at(21.6, 8)], 61, TOP);
+  // The corner towards Sheikh Zayed Road.
   s.wall(S, E, LOW, TOP);
-  s.wall(ARC[0], ARC[1], LOW, 61.4).wall(ARC[2], ARC[3], LOW, 61.4);
-  s.walls([ARC[1], at(53.2, 2.4)], LOW, 61.4);
-  s.walls([at(50.9, 5.4), ARC[2]], LOW, 61.4);
-  s.walls([ARC[3], at(49, 7)], LOW, 61.4);
+  s.walls([E, TURN, at(53.2, 2.4)], LOW, 61.4);
   s.walls([E, at(54, 3.4)], 61, TOP).walls(
     [at(50.6, 5.6), at(47, 7.4)],
     61,
@@ -104,12 +87,9 @@ function walls(m: Street) {
     const n = Math.max(Math.round(l / 1.15), 1);
     g.hole(a, b, [0, l], [y0, y1], k, [l / n, STOREY / 2], 0);
   };
-  dark(at(14.6, 10.9), at(5.3, 10.9), LOW, 64, 0);
   dark(at(18, 9.4), at(5.3, 9.4), 68.6, 76.9, 7);
   dark(at(18, 14.3), at(5.3, 14.5), 65.3, 67.15, 40);
-  dark(at(50.9, 6.6), at(42.5, 11), LOW, 61.4, 12);
-  dark(at(29, 9.6), at(22.8, 9.6), LOW, 61.4, 3);
-  dark(at(53.2, 2.2), at(50.9, 4.6), LOW, 76.5, 5);
+  dark(at(53.2, 2.2), at(49.4, 5.9), LOW, 76.5, 5);
   dark(at(47, 7.3), at(39, 8.2), 61, 76.8, 21);
   dark(at(5.85, -4.87), at(7.4, -4.87), 5.9, 62, 2);
   dark(at(8.1, -4.87), at(12.8, -4.87), 62, 74.9, 9);
@@ -119,11 +99,8 @@ function walls(m: Street) {
   g.into(m, glazing(1.15));
   const f = new Faces();
   const plain = (path: Point[], y0: number, y1: number) => f.band(path, y0, y1);
-  plain([at(18.6, 10.9), at(14.6, 10.9)], LOW, 64);
-  plain([at(31.5, 9.6), at(29, 9.6)], LOW, 61.4);
-  plain([at(42.5, 11), at(38.3, 9.4)], LOW, 61.4);
-  plain([at(39, 8.2), at(33.2, 8.4)], 61, 76.9);
-  plain([at(22.9, 9.4), at(18, 9.4)], 64, 76.9);
+  plain([at(39, 8.2), at(31.7, 8.4)], 61, 76.9);
+  plain([at(21.7, 9.4), at(18, 9.4)], 64, 76.9);
   // The open storey on the deck, and its ceiling.
   plain([at(5.3, 8.6), at(1.4, 8.6), at(1.4, 5), at(0, 5)], LOW, 9.1);
   f.into(m, INNER);
@@ -154,12 +131,9 @@ function windows(m: Street) {
     s.into(m, opening(size[0], size[1], glass));
   };
   const nw: [Point, Point] = [N, at(0, 8)];
-  const low = count(2, 15);
   set([0.55, 1], nw, [5.75], count(1, 16), 1.42);
   set([3.2, 2.3], [at(5.3, 15), N], [1.1], [17, 18, 19], 0.5, "#46566c");
-  set([1.55, 1.3], [at(22.8, 14.4), at(18.6, 14.4)], [0.6], low, 1);
-  set([1.55, 1.3], [at(38.3, 13.9), at(31.5, 13.9)], [1.2], low, 1);
-  set([2, 1.45], [at(33.2, 13.8), at(22.9, 13.95)], [1.6, 6], [17], 0.9);
+  set([2, 1.45], [at(31.7, 13.8), at(21.6, 13.95)], [1.7, 6.2], [17], 0.9);
   const sw = (u0: number, u1: number, v: number): [Point, Point] => [
     at(u0, v),
     at(u1, v),
@@ -198,7 +172,7 @@ function windows(m: Street) {
     m.fine = false;
   }
   // The round window over the corner of the pool, white bars across it.
-  const [cu, cy, r] = [28.2, 72.2, 3.6];
+  const [cu, cy, r] = [26.6, 71.4, 3.05];
   const v = 13.88;
   m.sheet(
     36,
@@ -257,10 +231,9 @@ function balconies(m: Street) {
     path([0, v1], [-1.55, v1], [-1.55, v0], [0, v0]);
   put([17, 18, 19], box(9.65, 12.35));
   put([2, 3], box(9.85, 12.45));
-  // The groove: round ones before the glass, flat ones beside them.
-  put([2, ...count(4, 16), 19], half(10.1, 13.6, 1.95));
-  put(count(4, 16), path([18.6, 11], [18.6, 13.75], [12.4, 13.75], [12.4, 11]));
-  put([3], path([18.6, 11], [18.6, 14.4], [5.3, 15], [5.3, 11]));
+  // Two round ones high up under the roof, the lower one half hidden.
+  put([19], half(9.4, 13.9, 1.95));
+  put([18], half(14.6, 14.5, 1.05, 8), { low: 0.1, high: 0.9 });
   // A window band closes the groove below the terrace under the roof.
   const ribbon = path([18, 10], [18, 14.5], [5.3, 14.7], [5.3, 10]);
   beam(ribbon, 64.1, 65.35);
@@ -269,22 +242,13 @@ function balconies(m: Street) {
     low: 0,
     high: 0.35,
   });
-  // Between the second and the third pier.
-  put(
-    count(2, 15),
-    path([31.4, 10], [31.4, 12.4], [28.4, 12.4], [28.4, 13.3], [22.9, 13.3]),
-  );
-  // Long ones on the arc, single ones beside it.
-  const swell = ARC.slice(3, 6).map(([x, z]): Point => [x + 0.35, z - 0.75]);
-  put(count(2, 15), [ARC[3], ...swell, [43, -14.1], ARC[7]]);
-  put(count(2, 15), path([54.6, 4.4], [55.5, 5.1], [53.4, 8], [52.7, 7]));
   put([16, 17, 18, 19], path([53.6, 3.4], [54.6, 4.6], [52, 7], [51, 5.6]));
   for (const u of [35.4, 39.4, 42.9])
     put([17, 18, 19], path([u + 3, 8.4], [u + 3, 10], [u, 10.2], [u, 8.4]));
   // Side to the flyover.
   put(
-    count(2, 15),
-    path([8.4, -4.85], [8.4, -5.95], [13.2, -5.95], [13.2, -4.85]),
+    count(3, 15),
+    path([8.4, -4.85], [8.4, -5.95], [12.4, -5.95], [12.4, -4.85]),
   );
   put([17, 18], path([15.9, -4.85], [15.9, -5.7], [18.65, -5.7]));
   put([16, 17, 18], path([28.2, -5.7], [35.5, -5.7]), { low: 1.1 });
@@ -305,13 +269,19 @@ function balconies(m: Street) {
 
 export function kgTower(m: Street) {
   walls(m);
+  towerFront(m);
   windows(m);
   balconies(m);
   roundTower(m, SKIN);
   drum(m);
   brims(m);
   // Blue letters on the pier: the name upright, and once more below it.
-  const blue = { color: "#4a679c", weight: 800, deep: 0.08 };
+  const blue = {
+    color: "#5a86bd",
+    side: "#4a72a6",
+    weight: 800,
+    deep: 0.05,
+  };
   const z = 5.75;
   for (const [i, c] of [..."TOWER"].entries())
     letters(m, c, [20.9, 24.1 - i * 1.41, z], 0, { ...blue, high: 0.95 });

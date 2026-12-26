@@ -1,17 +1,17 @@
 // The First Collection Marina, the blue hotel behind Rove: mirror glass in a pale
 // frame that ends in an open crown of columns under a slab with square holes. x
 // runs along its west side to the south, z out of it; heights and places from
-// photographs of 25 December 2026, the crown's height from the plan's 139 m.
+// photographs of December 2026, the crown's height from the plan's 139 m.
 import { facade, metal, paint } from "./coat";
 import { count } from "./kg-kit";
 import type { Point } from "./kit";
 import { Street } from "./street-kit";
 import { letters } from "./street-signs";
 
-export const FIRST: Point = [-14734.1, 14179.8];
-export const FIRST_TURN = -1.8204;
+export const FIRST: Point = [-14736.6, 14175.3];
+export const FIRST_TURN = -1.791;
 
-const [LONG, DEEP, ROOF, TOP] = [48.6, 22, 124.6, 132];
+const [LONG, DEEP, ROOF, TOP] = [45, 22, 124.6, 132];
 const PALE = paint("#aaa7a1", 0.06);
 const BLUE = facade("#b9cde2", "#5f8fcb", {
   pane: 1.5,

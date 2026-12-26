@@ -1025,9 +1025,10 @@ function deiraEnds(m: Model) {
     });
   }
   m.fine = false;
-  // Rose-coloured prayer house with a net of arches at the western end.
+  // Rose-coloured prayer house with a net of arches at the western end, on the free
+  // corner between the lane of the Spice Souk and the long house.
   const rose = paint("#c98f74", 0.45);
-  const [rx, rz] = at(-289.5, -338.6);
+  const [rx, rz] = at(-280, -339.5);
   m.at(rx, 0, rz, -0.72, () => {
     m.box([0, -0.5, 0], [6.4, 5.4, 8], rose);
     m.box([0, 4.8, 0], [6.8, 0.3, 8.4], rose);

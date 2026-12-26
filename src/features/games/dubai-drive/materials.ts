@@ -95,12 +95,18 @@ vec3 seaLight(vec3 sea, vec3 V, vec3 n, float dist) {
   vec3 c = sea * (.42 + .5 * dusk_ + .8 * max(uSun.y, 0.) * gSunny) * (1. + thin * 1.3) * uDay * (1. - fres) + s * fres;
   // Glitter: sharp sparks close by, a broad shining path far away.
   float toSun = max(dot(normalize(R), uSun), 0.), spark = pow(toSun, mix(520., 130., calm_)) * mix(14., 2.6, calm_);
+  // Share of all waves that turn the sun to the eye: dense in the middle of a broad path
+  // and gone 34 degrees from it.
+  float share = (.0006 + .4 * pow(smoothstep(.83, .99, toSun), 1.8)) * (.6 + .5 * min(gust_, 1.));
+  // Where single waves cannot be told apart that is a soft field; a mirror would show the
+  // round disc of the sun.
+  spark = mix(spark, share * (.75 + .8 * noise4(spot_ * .0032).r), smoothstep(250., 1500., dist));
   // From the air it is a crowd of white grains half a metre wide, dense in the middle
   // of that path and gone 34 degrees from it. The noise is above level_ in just that
   // share of all places.
   float grainy = smoothstep(.25, .7, calm_) * smoothstep(4., 1.6, foot_);
   if (grainy > 0. && dusk_ + uNight <= 0.) {
-    float share = (.0006 + .4 * pow(smoothstep(.83, .99, toSun), 1.8)) * (.6 + .5 * min(gust_, 1.)), odds = log((1. - share) / share);
+    float odds = log((1. - share) / share);
     float level_ = .5 + .094 * odds / (1. + .1 * abs(odds));
     float grain = noise4(spot_ * 1.61 + uTime * vec2(1.7, -1.3)).r * .5 + noise4(spot_ * 3.7 - uTime * vec2(1.4, 2.1)).g * .5;
     spark = mix(spark, mix(smoothstep(level_ - .03, level_ + .07, grain), share, smoothstep(.45, 1.3, foot_)) * 1.15, grainy);
@@ -124,21 +130,64 @@ reflectedLight.indirectSpecular += skySheen(normal, geometryViewDir, roughnessFa
 reflectedLight.indirectSpecular *= 1. - wet;
 reflectedLight.directSpecular *= 1. - wet;`;
 
-/** Low-resolution photo of the whole emirate, continued to the horizon. */
-export function horizonMaterial(photo: THREE.IUniform<THREE.Texture | null>) {
+/** Streets too far off for their lamps to be drawn one by one, as seen from the air. */
+const cityLights = /* glsl */ `
+uniform sampler2D uLit; uniform vec4 uLitBox;
+vec3 cityLights(vec2 p) {
+  vec2 q = (p - uLitBox.xy) * uLitBox.zw;
+  if (min(q.x, q.y) < 0. || max(q.x, q.y) > 1.) return vec3(0.);
+  float l = texture2D(uLit, q).r;
+  // Fields of points rather than ribbons, as far as points can be made out.
+  float grain = smoothstep(.3, .75, noise4(p * .0105).r * .5 + noise4(p * .031).g * .5);
+  return mix(vec3(1., .47, .17), vec3(1., .74, .46), l * l) * l * (.5 + grain);
+}
+`;
+
+/** Metres that the pictures of the country round the map cover, see around.py. */
+export const AROUND = {
+  x: -500_000,
+  z: -300_000,
+  wide: 960_000,
+  high: 720_000,
+};
+
+/**
+ * Low-resolution photo of the whole emirate, and round it the country from the Gulf to
+ * Oman out to the horizon; at night the lights of its towns as satellites see them.
+ */
+export function horizonMaterial(pictures: {
+  own: THREE.IUniform<THREE.Texture | null>;
+  day: THREE.IUniform<THREE.Texture | null>;
+  night: THREE.IUniform<THREE.Texture | null>;
+}) {
   return patch(new THREE.MeshStandardMaterial(), "dubai-horizon", {
-    uniforms: { uPhoto: photo },
+    uniforms: {
+      uPhoto: pictures.own,
+      uAround: pictures.day,
+      uTowns: pictures.night,
+    },
     vertexHead: "varying vec2 vMap; varying vec3 vWorldP;",
     vertexMain:
       "vMap = uv; vWorldP = (modelMatrix * vec4(transformed, 1.)).xyz;",
-    fragmentHead: `varying vec2 vMap; varying vec3 vWorldP; uniform sampler2D uPhoto;\n${water}${reading}`,
+    fragmentHead: `varying vec2 vMap; varying vec3 vWorldP; uniform sampler2D uPhoto, uAround, uTowns;\n${water}${reading}${cityLights}`,
     color: /* glsl */ `
 // Pictures from the workers start at the top.
-vec3 photo = readPhoto(texture2D(uPhoto, vec2(vMap.x, 1. - vMap.y)));
+vec2 far_ = (vWorldP.xz - vec2(${AROUND.x}., ${AROUND.z}.)) / vec2(${AROUND.wide}., ${AROUND.high}.);
+vec2 rim_ = smoothstep(vec2(0.), vec2(.03, .05), min(vMap, 1. - vMap));
+vec3 photo = readPhoto(mix(texture2D(uAround, far_), texture2D(uPhoto, vec2(vMap.x, 1. - vMap.y)), rim_.x * rim_.y));
 float dist = length(vWorldP - cameraPosition);
 float wet = smoothstep(.0, .025, photo.b - photo.r);
-gGlow = wet * seaLight(seaColor(photo * 1.25), normalize(vWorldP - cameraPosition), vec3(0., 1., 0.), dist);
+spot_ = vWorldP.xz; calm_ = 1.;
+gGlow = wet * (seaLight(seaColor(photo * 1.25), normalize(vWorldP - cameraPosition), vec3(0., 1., 0.), dist) + vec3(.0035, .0045, .006) * uNight * step(.8, uNight));
+if (uNight > .2) {
+  // Beyond the map its neighbours shine, too: fields of points rather than clouds of light.
+  float town_ = texture2D(uTowns, far_).r;
+  town_ *= .06 + .5 * smoothstep(.38, .8, noise4(vWorldP.xz * .0011).r * .55 + noise4(vWorldP.xz * .0043).g * .45);
+  vec3 lit_ = mix(vec3(1., .5, .18), vec3(1., .74, .46), town_) * town_;
+  gGlow += mix(lit_, cityLights(vWorldP.xz) * .8, rim_.x * rim_.y) * uNight * uNight;
+}
 diffuseColor.rgb = mix(photo, vec3(0.), wet);
+gWater = wet;
 gRough = 1.;`,
     leaves: dry,
   });
@@ -191,7 +240,7 @@ varying vec4 vGround; varying vec3 vWorldP; varying vec3 vRelief; varying vec2 v
 uniform sampler2D uPhoto, uShore, uPaint, uSurface;
 uniform float uWet, uHasPaint;
 float wet = 0.; vec3 waveN = vec3(0., 1., 0.); vec2 bump = vec2(0.), slope = vec2(0.);
-${water}${surf}${nozzleShader}${showShader}${sandShader}${reading}${mirror}${detailShader}${threeSided}${reliefShader}${paving}
+${water}${surf}${nozzleShader}${showShader}${sandShader}${reading}${cityLights}${mirror}${detailShader}${threeSided}${reliefShader}${paving}
 // Turns a blurry map edge into a crisp, slightly ragged one.
 float edge(float v, float rag, float w) { return smoothstep(.5 - w, .5 + w, v + rag); }`,
     leaves: dry,
@@ -338,6 +387,11 @@ if (wet < 1. || beach > .02 && swash < 2.6) {
   float lamps = uHasPaint * smoothstep(.0, .5, textureLod(uSurface, vGround.zw, 4.).g);
   lamps *= .3 + 1.1 * smoothstep(.42, .66, noise4(gp * .021).g);
   gGlow = land * vec3(1., .54, .2) * uNight * (.006 + .11 * lamps * gFar) * (1. - pool);
+  // From the air the streets further off are rivers of light, whatever they are paved with.
+  if (gFar > 0.) {
+    float aloft_ = (1. - lampReach(vWorldP)) * smoothstep(900., 4200., dist);
+    gGlow += cityLights(vWorldP.xz) * (.62 * uNight * aloft_) * (1. - pool);
+  }
   // For a moment the sand the water left mirrors the sky.
   if (sheen_ * beach > .01) {
     float glance = pow(1. - clamp(-V.y, 0., 1.), 4.) * sheen_ * beach * damp;
@@ -420,19 +474,27 @@ if (shore > -3.) {
   if (mirror * wet > 0.) {
     // Still water between towers mirrors them, not the open sky.
     vec3 R = reflect(V, normalize(vec3(waveN.x * .6, 1., waveN.z * .6)));
-    // After dark its ripples show as much of the black sky as of the shore.
-    float fres = (.02 + .8 * pow(1. - clamp(-V.y, 0., 1.), 5.)) * mix(1., .7, LATE);
     vec4 seen_ = uMirrorOn > 0. ? towers(vWorldP, V, waveN) : vec4(0.);
+    // After dark its ripples show as much of the black sky as of the shore. What is lit
+    // on the shore opposite stands out all the more, as every photograph of a quay shows.
+    float fres = (.02 + .8 * pow(1. - clamp(-V.y, 0., 1.), 5.)) * mix(1., .7 + .55 * seen_.a, LATE);
     vec3 calm = sea * mix(.42 + .8 * max(uSun.y, 0.) * gSunny, .4 + .5 * max(uSun.y, 0.), inlandish) * uDay + fres * mix(cityMirror(vec3(R.x, abs(R.y) + .01, R.z), vWorldP), seen_.rgb, seen_.a);
     calm += sea * mix(uNight * mix(.12, .03, lagoon), .012, LATE);
-    if (uNight > .05) calm += streaks(V, abs(R.y), waveN, gp) * uNight * .5 * smoothstep(1., .55, abs(V.y) * 2.2) * (1. - LATE * uMirrorOn);
+    if (uNight > .05 && uMirrorOn < .5) {
+      // Lines of light only where lamps stand on the shore that is looked at.
+      vec2 on_ = normalize(V.xz + 1e-5);
+      vec3 shore_ = lampsAt(vWorldP + vec3(on_.x, 0., on_.y) * 24., 14.).rgb + lampsAt(vWorldP + vec3(on_.x, 0., on_.y) * 62., 30.).rgb + lampsAt(vWorldP + vec3(on_.x, 0., on_.y) * 150., 70.).rgb;
+      float far_ = smoothstep(500., 1100., distance(cameraPosition.xz, vWorldP.xz) + 150.);
+      calm += streaks(V, abs(R.y), waveN, gp) * uNight * .5 * smoothstep(1., .55, abs(V.y) * 2.2) * max(smoothstep(.02, .6, dot(shore_, vec3(.4))), far_);
+    }
     surface_ = mix(surface_, calm, mirror);
   }
   // The last of a wave is so thin that the sand shows through.
   float sheet = smoothstep(-.5, .5, swash / max(fwidth(swash), .15)) * mix(1., .3 + .7 * max(smoothstep(0., 2.6, swash), foam_), beach);
   gGlow = mix(gGlow, surface_, sheet);
   diffuseColor.rgb *= 1. - sheet;
-}`,
+}
+gWater = wet;`,
     normal: `
 {
   vec3 up_ = normalize((viewMatrix * vec4(waveN, 0.)).xyz);
@@ -537,8 +599,8 @@ void main() {
     vec3 m = cross(d, uLight);
     float off = length(m) / .0052;
     if (dot(d, uLight) > 0.) {
-      c += vec3(.92, .9, .82) * smoothstep(1.06, .94, off) * (1.1 - .5 * noise4(m.xz * 700. + 40.).r) * sqrt(max(1.05 - off * off, 0.));
-      c += vec3(.03, .034, .045) * exp(-off * .22);
+      c += (1. - uRain.y) * vec3(.92, .9, .82) * smoothstep(1.06, .94, off) * (1.1 - .5 * noise4(m.xz * 700. + 40.).r) * sqrt(max(1.05 - off * off, 0.));
+      c += (1. - uRain.y) * vec3(.03, .034, .045) * exp(-off * .22);
     }
   }
   if (uFog.w > 0.) c = mix(fogLight(d * 3000.), c, fogBefore(d));

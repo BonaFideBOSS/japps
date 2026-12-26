@@ -353,7 +353,17 @@ export const elite: Tower = (m, signs) => {
   for (const s of from(ELITE, 312))
     decked(m, s, face, [7], floors(foot, F, 73, 1), 0.7, white, null);
   // Parking behind flat arches of white stone, a gallery and round windows above.
-  const base = grow(ELITE, 6.5);
+  // At one corner it steps back to the tower: a lane passes close by there.
+  const [north, west, , east] = grow(ELITE, 6.5);
+  const base: Point[] = [
+    north,
+    west,
+    [838.4, -1249.3],
+    [843.2, -1253.3],
+    [850, -1258.6],
+    [859.6, -1262.6],
+    east,
+  ];
   const rust = paint("#b98c58", 0.16);
   m.solid(base, 0, 17, rust, paint("#b7a88d"));
   m.solid(grow(ELITE, 1.6), 17, foot, gold, gold);
@@ -361,7 +371,7 @@ export const elite: Tower = (m, signs) => {
   ledge(m, base, 9.2, 0.7, 0.4, white);
   each(m, from(base, 312), (s) => {
     const [f, d, rim] = [new Faces(), new Faces(), new Faces()];
-    const n = 6;
+    const n = Math.max(Math.round(s.w / 9), 1);
     for (let i = 0; i < n; i++) {
       const x = -s.w / 2 + ((i + 0.5) * s.w) / n;
       const wide = s.w / n;
@@ -568,7 +578,7 @@ export const marinaCrown: Tower = (m, signs) => {
     d.into(m, paint("#24464f"));
   });
   // Podium with arched shop windows, balustrades and small gables on top.
-  const base = grow(CROWN, 5.6);
+  const base = grow(CROWN, 4);
   m.solid(base, 0, foot - 3, paint("#d3b078", 0.2), paint("#bda67f"));
   ledge(m, base, 7.6, 0.7, 0.5, pale);
   ledge(m, base, foot - 3.2, 0.7, 0.6, pale);

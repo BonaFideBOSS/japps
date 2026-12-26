@@ -46,7 +46,7 @@ function hammer(): Take {
       s.ring(at + k * 0.07, 620 * (1 + 0.31 * k), 0.16, 0.16 / (1 + k), 0);
     s.brush(at, 240, 0.05, 0.5, 2);
   }
-  return s.take(-31);
+  return s.soften(19).take(-31);
 }
 
 /** A cutter that bites into steel, lets go and bites again. */
@@ -106,7 +106,7 @@ function grinder(): Take {
 
 /** Motors of a tower crane: a hum, the whine of its drive, steps of the gears. */
 function crane(): Take {
-  const s = new Strip(12, 16000, 73);
+  const s = new Strip(24, 12000, 73);
   const load = s.drift(0.2, 0.8);
   s.noise(
     [
@@ -194,12 +194,12 @@ function arc(): Take {
       6 * Math.abs(Math.sin(Math.PI * 100 * t)),
   );
   s.times(70, (t) => s.brush(t, s.between(1800, 7000), 0.002, 0.5 * s.rare(4)));
-  return s.take(-28);
+  return s.soften(14).take(-28);
 }
 
 /** A diesel generator behind its silencer: 25 beats a second. */
 function generator(): Take {
-  const s = new Strip(10, 16000, 76);
+  const s = new Strip(22, 8000, 76);
   const slow = s.drift(0.3, 1.2);
   s.noise(
     [
@@ -253,7 +253,7 @@ function net(): Take {
     s.brush(t, s.between(240, 420), 0.018, loud * 0.9, 1.4);
     s.brush(t + 0.012, s.between(1300, 2600), 0.006, loud * 0.55, 1.1);
   });
-  return s.take(-30);
+  return s.soften(16).take(-30);
 }
 
 const RAIN: Colour = [
@@ -304,7 +304,7 @@ function patter(): Take {
     s.brush(t, s.between(500, 1700), 0.004, loud, 1.5);
     s.brush(t, s.between(2200, 5200), 0.0015, loud * 0.7, 1);
   });
-  return s.take(-27);
+  return s.soften(13).take(-27);
 }
 
 /** Rain that drums on awnings and on the metal of louvres and ducts. */
@@ -329,7 +329,7 @@ function drum(): Take {
     s.ring(t, s.between(900, 2100), 0.005, loud * 0.34);
     s.brush(t, 3400, 0.0015, loud * 0.4);
   });
-  return s.take(-28);
+  return s.soften(14).take(-28);
 }
 
 /** Water in a downpipe and out of its foot onto the pavement. */

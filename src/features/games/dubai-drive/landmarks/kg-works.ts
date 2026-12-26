@@ -1,7 +1,7 @@
 // Works beside the corner of KG Tower in December 2026: warning triangles in
 // sandbags, the yellow board of the excavation, lamps on the plastic barriers,
 // the marker on the tip of the island, trolleys behind the supermarket.
-import { lamp, metal, paint, turned, type Vec } from "./coat";
+import { metal, paint, turned, type Vec } from "./coat";
 import { ISLE, KERB, plan, rise } from "./kg-ground";
 import { count } from "./kg-kit";
 import { near, rod, type Street } from "./street-kit";
@@ -41,6 +41,24 @@ function bags(m: Street, [x, y, z]: Vec, turn: number) {
         9,
       );
   });
+}
+
+/** Grey back of a triangle; `tip` 1 has its point above, -1 below. */
+export function triangleBack(
+  m: Street,
+  mid: number,
+  size: number,
+  tip: 1 | -1,
+) {
+  const h = 0.44 * size;
+  const [a, b, c]: Vec[] = [
+    [-0.51 * size, mid - h * tip, 0.034],
+    [0.51 * size, mid - h * tip, 0.034],
+    [0, mid + h * tip, 0.034],
+  ];
+  const plate = paint("#8d9193", 0.05);
+  m.sheet(1, 1, (u, v) => (v ? c : u ? b : a), plate);
+  m.sheet(1, 1, (u, v) => (v ? c : u ? a : b), plate);
 }
 
 /** Digging worker on a yellow triangle, on a wooden post in sandbags. */
@@ -149,7 +167,7 @@ export function excavation(m: Street, at: Vec, turn: number) {
   });
 }
 
-/** Amber lamp on a plastic barrier. */
+/** Amber lamp on a plastic barrier; living/flashes.ts lets it blink. */
 export function amber(m: Street, [x, y, z]: Vec) {
   turned(
     m,
@@ -170,7 +188,7 @@ export function amber(m: Street, [x, y, z]: Vec) {
       [0.08, 0.17],
       [0, 0.2],
     ],
-    lamp("#f09a22", 1),
+    paint("#dd8a1c", 0.3),
     9,
   );
 }
@@ -252,6 +270,8 @@ export function kgWorks(m: Street) {
     high: 2.75,
     size: 0.85,
   });
+  m.at(...spot(-1261.6, 911.2), 2.76, () => triangleBack(m, 2.325, 0.85, 1));
+  m.at(...spot(-1271.7, 911.2, 0), 2.6, () => triangleBack(m, 2.2, 0.8, 1));
   digging(m, spot(-1259.8, 904.45), 2.76);
   trafficSign(m, "crossing", spot(-1271.7, 911.2, 0), 2.6, {
     high: 2.6,

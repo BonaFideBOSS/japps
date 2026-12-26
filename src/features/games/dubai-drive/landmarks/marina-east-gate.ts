@@ -1,13 +1,14 @@
-// Between Al Seba Street and the ramps to Sheikh Zayed Road: Opal, Escan, Marina
-// Suites, Marina Park and Stella di Mare. Manchester Tower is in seba-manchester.ts.
-import { louvres, metal, paint, turned } from "./coat";
+// Between Al Seba Street and the ramps to Sheikh Zayed Road: Marina Suites and
+// Stella di Mare. Opal, Escan and Marina Park are in files nasaq-*, Manchester Tower
+// is in seba-manchester.ts.
+
+import type { Model } from "./coat";
+import { paint, paved, turned } from "./coat";
 import type { Point } from "./kit";
 import {
-  BLUE,
   blank,
   CLEAR,
   curtain,
-  DARK,
   door,
   frame,
   House,
@@ -17,159 +18,6 @@ import {
 } from "./marina-east-kit";
 import { PLANS } from "./marina-east-plans";
 import type { Place } from "./marina-west-kit";
-
-/** Opal Tower: white ribs, blue glass, two tilted wings on the roof. */
-function opal(p: Place) {
-  const white = "#dfe2e4";
-  const skin = paint(white, 0.14);
-  const F = 3.3;
-  const slab = { out: 1.5, edge: skin, rail: BLUE };
-  const h = new House(p, PLANS.opal, F, skin, {
-    p: { look: blank(white), out: 0.5 },
-    g: { look: curtain("#bfcdd6", "#1f5a92", { band: 0.12, pane: 1.4 }) },
-    b: { look: loggia(white, { band: 0.1, inside: "#2f4454" }), slab },
-    w: { look: windows(white, "#2f6190", 2.6, 0.38, 0.12) },
-  });
-  const foot = 9.6;
-  const top = foot + F * 28;
-  const base = new House(p, PLANS.opal, 4.8, skin);
-  base.body(0, 5, shops(white, 5), skin, 2.6);
-  base.body(
-    5,
-    foot,
-    loggia(white, { band: 0.16, pane: 5, pier: 0.16, depth: 2 })(24, 4.6),
-    skin,
-    2.6,
-  );
-  const long = "b5 w3 p1 g3 b6 g4 b6 g3 p1 w3 b5";
-  h.walls(
-    ["b4 w3 p1 g3 p1 w3 b4", long, "b4 w3 p1 g3 p1 w3 b4", long],
-    foot,
-    top,
-  );
-  h.body(top, top + 1, skin);
-  h.on(0, (m) => {
-    m.box(
-      [0, top, -18.5],
-      [13, 6.4, 26],
-      windows(white, "#2f6190", 3, 0.3, 0.3)(13, F),
-    );
-    for (const [z, s] of [
-      [-7, 1],
-      [-30, -1],
-    ]) {
-      m.box([0, top + 6, z], [3.5, 3, 5], skin);
-      m.sheet(
-        1,
-        1,
-        (u, v) => [
-          -9 + u * 18,
-          top + 8 + (s > 0 ? v : 1 - v) * 4.6,
-          z - 5.5 + v * 11,
-        ],
-        skin,
-      );
-      m.sheet(
-        1,
-        1,
-        (u, v) => [
-          9 - u * 18,
-          top + 7.6 + (s > 0 ? v : 1 - v) * 4.6,
-          z - 5.5 + v * 11,
-        ],
-        skin,
-      );
-    }
-  });
-  h.sign(3, 0, 8.2, "OPAL TOWER", 0.9, "#2b4f8a", false, 3);
-}
-
-/** Escan Tower: white balcony fronts over graphite, black glass corner. */
-function escan(p: Place) {
-  const white = "#e2e2df";
-  const skin = paint(white, 0.14);
-  const F = 3.3;
-  const front = {
-    out: 0.9,
-    edge: skin,
-    rail: "solid" as const,
-    high: 0.8,
-    thick: 0.75,
-  };
-  const inside = loggia("#5c5e60", {
-    band: 0.12,
-    inside: "#25282b",
-    pane: 3.6,
-    pier: 0.08,
-  });
-  const h = new House(p, PLANS.escan, F, skin, {
-    k: {
-      look: curtain("#2a2d31", "#33373d", { band: 0.06, pane: 1.2 }),
-      out: 0.5,
-    },
-    b: {
-      look: loggia(white, {
-        band: 0.5,
-        inside: "#25282b",
-        pane: 3.6,
-        pier: 0.04,
-      }),
-      slab: front,
-    },
-    c: {
-      look: loggia(white, {
-        band: 0.5,
-        inside: "#25282b",
-        pane: 3.6,
-        pier: 0.04,
-      }),
-      out: 0.7,
-      slab: front,
-    },
-    w: { look: windows(white, "#2f3a42", 2.6, 0.42, 0.3) },
-    d: { look: inside },
-  });
-  const foot = 6;
-  const belt = foot + F * 21;
-  const top = belt + 3.6 + F * 8;
-  h.body(0, foot, shops("#d6d6d2", foot));
-  const long = "b11 c9 b11 k3";
-  const other = "k3 b11 c9 b11";
-  const rows = ["w3 b6 k3 b6 w3", long, "w3 b6 k3 b6 w3", other];
-  h.walls(rows, foot, belt, null).walls(rows, belt + 3.6, top);
-  h.body(belt, belt + 3.6, louvres("#3b3d40", 1.4, 0.5), DARK);
-  h.body(top, top + 1, skin);
-  // A dark frame bends over the roof.
-  const bars = metal("#4a4d50");
-  h.on(3, (m, l) => {
-    for (const z of [0.4, -20]) {
-      const path = Array.from(
-        { length: 9 },
-        (_, i): [number, number, number] => {
-          const t = i / 8;
-          return [-l / 2 + l * t, top + 1.4 + Math.sin(t * Math.PI) * 3.4, z];
-        },
-      );
-      m.bar(path, 0.28, bars, 5);
-    }
-    m.fine = true;
-    for (let i = 0; i <= 14; i++) {
-      const t = i / 14;
-      const y = top + 1.4 + Math.sin(t * Math.PI) * 3.4;
-      m.bar(
-        [
-          [-l / 2 + l * t, y, 0.4],
-          [-l / 2 + l * t, y, -20],
-        ],
-        0.1,
-        bars,
-        4,
-      );
-    }
-    m.fine = false;
-    m.box([0, top, -10], [18, 3.4, 12], skin);
-  });
-}
 
 /** Marina Suites: rounded white balconies, green glass, brown lower floors. */
 function suites(p: Place) {
@@ -258,43 +106,55 @@ function suites(p: Place) {
 function diMare(p: Place) {
   const white = "#d9dcdc";
   const skin = paint(white, 0.14);
-  const F = 3.9;
-  const ribbon = curtain(white, "#1f5a96", {
-    band: 0.36,
+  const F = 3.5;
+  // Sky-blue mirror glass between pale bands of metal, two parts to one.
+  const ribbon = curtain(white, "#5a9fdc", {
+    band: 0.33,
     pane: 1.5,
-    pier: 0.03,
+    pier: 0.02,
   });
   const h = new House(p, PLANS.diMare, F, skin, {
     g: { look: ribbon },
     d: {
-      look: loggia("#3c4146", { band: 0.12, inside: "#1c2023", depth: 2.6 }),
+      look: loggia("#5a6066", { band: 0.16, inside: "#15181b", depth: 2.6 }),
     },
+    // Grey shaft with a dark recess to a storey.
+    s: { look: windows("#a4a9ac", "#1b2024", 2.6, 0.3, 0.42), out: 0.6 },
     p: { look: blank(white) },
   });
   const foot = 11;
-  const belt = foot + F * 19;
-  const top = belt + 5 + F * 8;
+  const belt = foot + F * 14;
+  const top = belt + 5 + F * 17;
   h.body(
     0,
     foot,
-    curtain("#3c4a50", "#1f3a42", { pane: 2, band: 0.05 })(30, 5.4),
+    // Closed walls of pale stone towards the street.
+    paved("#aca79b", 1.4, 0.7, 0.08),
     skin,
     1.6,
   );
   h.belt(foot - 0.6, foot + 0.6, 2, skin);
-  const rows = ["g15 d3 g13", "g8 d2 g12", "g13 d3 g15", "g20"];
-  h.walls(rows, foot, belt, null).walls(rows, belt + 5, top);
-  h.body(belt, belt + 5, louvres("#c9b28f", 1.2, 0.45, 0.2));
+  const rows = ["g15 d3 g13", "g7 s3 g12", "g13 d3 g15", "g20"];
+  const above = ["g15 g3 g13", "g7 s3 g12", "g13 g3 g15", "g20"];
+  h.walls(rows, foot, belt, null)
+    .walls(rows, belt + 5, belt + 5 + F * 7)
+    .walls(above, belt + 5 + F * 7, top);
+  // The storey of the machines: upright slats in brown grey.
+  h.body(
+    belt,
+    belt + 5,
+    curtain("#8f8373", "#5d5449", { pane: 0.7, band: 0.05, pier: 0.4 })(30, 5),
+  );
   h.body(
     top,
-    top + 5,
+    top + 6.5,
     loggia(white, {
       pane: 1.8,
-      pier: 0.4,
+      pier: 0.3,
       band: 0.3,
-      inside: "#8d979c",
+      inside: "#5f7488",
       depth: 0.5,
-    })(30, 5),
+    })(30, 3.25),
   );
   // Lower block with a white frame round a sky terrace on the eastern corner.
   h.on(3, (m, l) => {
@@ -314,40 +174,65 @@ function diMare(p: Place) {
       [2.6, y - foot + 3, 2.8],
       curtain("#a9b2b4", "#5f7f7c", { pane: 1.3 })(2.6, F),
     );
-    // A lattice in a frame at the northern corner of the roof.
-    frame(m, [-l / 2 - 0.4, -l / 2 + 7], [top - 12, top - 4], 0.8, 1.6, skin);
-    m.box([-l / 2 + 3.3, top - 12, 1.2], [7.4, 0.8, 0.8], skin);
-    m.fine = true;
-    for (let i = -3; i <= 3; i++) {
-      const at = -l / 2 + 3.3;
+    ornament(m, l / 2 - 9.6, l / 2 + 0.6);
+  });
+  h.on(1, (m, l) => {
+    ornament(m, -l / 2 - 0.6, -l / 2 + 6.4);
+    // Glass wing without bands at the right, an open storey over it.
+    const [x0, x1, y] = [l / 2 - 11.6, l / 2 + 0.6, foot + F * 5];
+    m.box(
+      [(x0 + x1) / 2, foot, 0.9],
+      [x1 - x0, y - foot, 1.8],
+      curtain("#7fb4d6", "#3c97d0", { pane: 1.5, band: 0.05, pier: 0.02 })(
+        x1 - x0,
+        F / 2,
+      ),
+    );
+    m.box([(x0 + x1) / 2, y, 1], [x1 - x0, 0.9, 2.2], skin);
+    m.box([(x0 + x1) / 2, y + 0.9, 0.2], [x1 - x0, 5, 0.4], paint("#22272b"));
+    for (const x of [x0 + 0.5, x0 + 4.2, x0 + 7.9, x1 - 0.5])
+      m.box([x, y + 0.9, 1], [1, 5, 1.8], skin);
+    m.box([(x0 + x1) / 2, y + 5.9, 1], [x1 - x0, 0.8, 2.2], skin);
+  });
+  /** Square frame round the front corner, white curves before the glass in it. */
+  function ornament(m: Model, x0: number, x1: number) {
+    const [y0, y1] = [top - 17, top - 2.6];
+    m.box([(x0 + x1) / 2, y0, 0.6], [x1 - x0, 0.9, 1.2], skin);
+    m.box([(x0 + x1) / 2, y1 - 0.9, 0.6], [x1 - x0, 0.9, 1.2], skin);
+    const edge = x0 < 0 && x1 < 0 ? x1 - 0.45 : x0 + 0.45;
+    m.box([edge, y0, 0.6], [0.9, y1 - y0, 1.2], skin);
+    m.box(
+      [(x0 + x1) / 2, y0 + 0.9, 0.15],
+      [x1 - x0, y1 - y0 - 1.8, 0.3],
+      paint("#234a78"),
+    );
+    const w = x1 - x0;
+    for (let i = 0; i < 9; i++) {
+      const from = x0 + 0.8 + (i / 8) * (w - 1.6);
+      const lean = Math.sin(i * 2.1) * 0.32 * w;
       m.bar(
-        [
-          [at + i, top - 11, 1.3],
-          [at - i, top - 5, 1.3],
-        ],
-        0.1,
-        skin,
-        4,
-      );
-      m.bar(
-        [
-          [at - 3, top - 8 + i, 1.3],
-          [at + 3, top - 8 - i, 1.3],
-        ],
-        0.1,
+        Array.from({ length: 9 }, (_, k): [number, number, number] => {
+          const t = k / 8;
+          const x = from + lean * Math.sin(t * Math.PI * (1 + (i % 3) * 0.4));
+          return [
+            Math.min(Math.max(x, x0 + 0.3), x1 - 0.3),
+            y0 + 0.9 + t * (y1 - y0 - 1.8),
+            0.75,
+          ];
+        }),
+        0.17,
         skin,
         4,
       );
     }
-    m.fine = false;
-  });
+  }
   const letters = "STELLA DI MARE";
   [...letters].forEach((c, i) => {
     if (c !== " ")
       h.sign(
         3,
         -11.2 + 3.4,
-        foot + F * 11 + 40 - i * 2.7,
+        foot + F * 12 + 40 - i * 2.7,
         c,
         1.9,
         "#55595c",
@@ -387,8 +272,6 @@ function diMare(p: Place) {
 }
 
 export function gate(p: Place) {
-  opal(p);
-  escan(p);
   suites(p);
   diMare(p);
 }

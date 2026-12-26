@@ -37,6 +37,7 @@ import {
 } from "./coat";
 import { swell } from "./emirates-mall-kit";
 import type { Point } from "./kit";
+import { cutOut, lined, type Way } from "./passage";
 import type { Street } from "./street-core";
 import { near } from "./street-kit";
 
@@ -96,6 +97,24 @@ const NEW: Point[] = [
   [-5.7, -25.6],
   [-22, -22],
 ];
+/**
+ * Lanes beside, below and through the houses, half of their width with the kerbs. The
+ * ground lies up to 1.3 m above the foot of the model.
+ */
+const LANES: Way[] = [
+  // biome-ignore format: a list of places
+  { line: [[266, 178.3], [269.7, 182], [272.7, 184.1], [300, 207.6], [308.1, 214.5], [312, 217.8]], half: 3.55, high: 6 },
+  // biome-ignore format: a list of places
+  { line: [[262, 178.6], [258.4, 180.2], [255.4, 183.6], [253.9, 186.2], [204, 256], [151.4, 323.9], [134.9, 345.8], [132, 349.6]], half: 3.05, high: 6 },
+  // biome-ignore format: a list of places
+  { line: [[253.4, 165.1], [244.5, 172.6]], half: 3.05, high: 6 },
+  // biome-ignore format: a list of places
+  { line: [[91, 357.2], [109, 335]], half: 3.55, high: 6 },
+  // biome-ignore format: a list of places
+  { line: [[162, 366.5], [165.1, 368.2], [168.2, 370.2], [172.3, 373.9], [175.6, 377.8], [177.7, 383.1], [180.8, 387.9], [186, 391.6], [190.1, 393.4]], half: 3.05, high: 6 },
+  // biome-ignore format: a list of places
+  { line: [[321.1, 414.8], [336, 415.6], [350.6, 415.8], [365.1, 414.4]], half: 3.05, high: 6 },
+];
 const [LOW, HIGH] = [15, 17.4];
 /** Middle of the round corner towards the metro station. */
 const DRUM: Point = [-23, -7];
@@ -149,15 +168,16 @@ function tent(m: Model, [x, z]: Point, r: number) {
 }
 
 /** Entrance under a wide round arch, as on both long sides. */
-function archway(m: Street, f: Front, s: number, r = 10.6) {
-  const out = 5;
+function archway(m: Street, f: Front, s: number, out = 5) {
+  const r = 10.6;
   f.block(TERRA, s - 16, s + 16, -1, LOW + 1.4, out);
   f.block(CORNICE, s - 16.4, s + 16.4, LOW + 0.4, LOW + 1.5, out + 0.5);
   const mid = { mid: s, half: r, sill: -1, spring: 3.2 };
   f.pane(ARCH_GLASS, { ...mid, d: out + 0.05, steps: 14 });
   near(m, () => {
     f.hood(CORNICE, { ...mid, d: out, steps: 14 }, 1.5, 0.7);
-    f.block(ZINC, s - r + 1, s + r - 1, 4, 4.4, out + 3, out);
+    // The canopy hangs over the lane before the doors, high enough for coaches.
+    f.block(ZINC, s - r + 1, s + r - 1, 5.9, 6.3, out + 3, out);
     f.flat(shopGlass(), s - 6, s + 6, -1, 3.6, out + 0.12);
     arches(f, s, 8.6, 0.5, out + 0.1);
     words(
@@ -201,7 +221,11 @@ function halls(m: Street) {
     machines(m, b, LOW - 0.7, seed++, 0.6);
   // Both long fronts: panels between white cornices, arches over the doors.
   const east = new Front(m, OLD[12], OLD[13]);
-  archway(m, east, 31);
+  // On this side a lane passes right before the doors.
+  archway(m, east, 31, 0.3);
+  lined(m, OLD, LANES[0], shopGlass());
+  lined(m, OLD, LANES[1]);
+  lined(m, OLD, LANES[2]);
   east.done();
   const west = new Front(m, OLD[0], OLD[1]);
   archway(m, west, 48);
@@ -307,6 +331,7 @@ function pullman(m: Street) {
     [394.9, 315.3],
   ];
   hall(m, foot, -2, 18, ROSE_WALL, { roof: PALE });
+  lined(m, foot, LANES[5], ROSE_WALL);
   const slab: Point[] = [
     [346, 393],
     [354.5, 397.5],
@@ -429,6 +454,7 @@ function aloft(m: Street) {
     [188.8, 381.1],
     [134.1, 362.6],
   ];
+  for (const i of [3, 4]) lined(m, ring, LANES[i]);
   const teal = facade("#b9cfd1", "#2a7d8f", {
     pane: 1.9,
     storey: 3.6,
@@ -532,7 +558,7 @@ function carPark(m: Street) {
   });
 }
 
-export const deira: Place = place(
+const centre = place(
   "City Centre Deira",
   [5700, -6300],
   {
@@ -550,4 +576,8 @@ export const deira: Place = place(
     carPark(m);
   },
 );
+export const deira: Place = {
+  ...centre,
+  build: () => cutOut(centre.build(), LANES),
+};
 export const deiraParts: Place[] = [deira];

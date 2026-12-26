@@ -10,6 +10,7 @@ import {
   type Vec,
 } from "./coat";
 import type { Point } from "./kit";
+import { soffit } from "./palm-coast-kit";
 
 /** Middle of each block in world metres and the way its broad front looks. */
 export const MARINA_RESIDENCES: [number, number, number][] = [
@@ -22,6 +23,38 @@ export const MARINA_RESIDENCES: [number, number, number][] = [
 ];
 
 /**
+ * What the drives of the map leave free before each block: the outer pillars of the
+ * porch left and right, as metres before the middle of the house, and the kiosks
+ * beside it, as metres from its axis, 0 where the drive takes their place.
+ */
+const BEFORE: [pillars: Point, kiosks: Point][] = [
+  [
+    [44, 44],
+    [18, 0],
+  ],
+  [
+    [44, 44],
+    [17.6, 18],
+  ],
+  [
+    [52.6, 52.6],
+    [0, 18],
+  ],
+  [
+    [44, 52],
+    [18, 0],
+  ],
+  [
+    [52, 52],
+    [0, 0],
+  ],
+  [
+    [52.6, 52.6],
+    [0, 20.6],
+  ],
+];
+
+/**
  * Marina Residences at the end of the trunk: six blocks alike, wedges of cream
  * plaster with two broad wings in front, a dark glazed shaft between them, set-back
  * storeys with loggias on top and domes over the turret and the drive. Outlines
@@ -29,6 +62,8 @@ export const MARINA_RESIDENCES: [number, number, number][] = [
  */
 export function marinaResidence(turn: number) {
   const m = new Model(500);
+  const [pillars, kiosks] =
+    BEFORE[MARINA_RESIDENCES.findIndex(([, , way]) => way === turn)];
   const cream = "#dcc49a";
   const plain = paint(cream, 0.14);
   const pale = paint("#dfd3b8", 0.24);
@@ -105,7 +140,8 @@ export function marinaResidence(turn: number) {
     m.solid(grow(inner, 0.5), top + 8.4, top + 9.2, pale, pale);
     cap(s * 22, top, 33, 2.6, 4.2);
     cap(s * 13.4, top + 9, 8, 3, 4);
-    cap(s * 18, 0, 47, 3.6, 5);
+    const kiosk = kiosks[s < 0 ? 0 : 1];
+    if (kiosk) cap(s * kiosk, 0, 47, 3.6, 5);
   }
   m.solid(
     rect(15, 66).map(([u, v]): Point => [u, v - 3]),
@@ -154,27 +190,18 @@ export function marinaResidence(turn: number) {
     5,
     0.05,
   );
-  // Drive under a dome in front of the glazed shaft.
-  m.solid(
-    rect(13, 11).map(([u, v]): Point => [u, v + 47]),
-    0,
-    6.6,
-    facade("#d9a869", "#3a3a34", {
-      pane: 5.4,
-      storey: 6.6,
-      band: 0.24,
-      pier: 0.4,
-      depth: 2,
-    }),
-    pale,
-  );
-  m.solid(
-    rect(14.4, 12.4).map(([u, v]): Point => [u, v + 47]),
-    6.6,
-    7.4,
-    pale,
-    pale,
-  );
+  // Drive under a dome in front of the glazed shaft, between four pillars.
+  const stone = paint("#d9a869", 0.14);
+  for (const s of [-1, 1])
+    for (const z of [40.6, pillars[s < 0 ? 0 : 1]]) {
+      m.box([s * 6, 0, z], [1.1, 5.6, 1.1], stone);
+      m.box([s * 6, 5.2, z], [1.6, 0.4, 1.6], pale);
+    }
+  const porch = (w: number, d: number) =>
+    rect(w, d).map(([u, v]): Point => [u, v + 46.6]);
+  m.solid(porch(13, 13), 5.6, 6.6, stone, pale);
+  soffit(m, porch(13, 13), 5.6, stone);
+  m.solid(porch(14.4, 14.4), 6.6, 7.4, pale, pale);
   turned(m, [0, 7.4, 47], dome(5, 3.6, 5), verdigris, 16);
   m.sheet(
     8,

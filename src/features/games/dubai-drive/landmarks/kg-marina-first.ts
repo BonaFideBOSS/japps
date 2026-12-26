@@ -9,7 +9,7 @@ import { count, opening, Skin, slabs } from "./kg-kit";
 import { shops } from "./kg-marina-shops";
 import type { Point } from "./kit";
 import { Pavement } from "./street-ground";
-import { pane, pool, rod, Street } from "./street-kit";
+import { near, pane, pool, rod, Street } from "./street-kit";
 import { letters } from "./street-signs";
 
 /** West end of the front as mapped, in the world, and the turn of the house. */
@@ -23,9 +23,9 @@ const [FRONT, BACK] = [0.86, -38.4];
 const [WEST, EAST] = [2.2, 29.4];
 const IN = 2.4;
 const ROOF = level(7);
-const WHITE = "#eae6dd";
+const WHITE = "#d3d4d1";
 const SLABS = slabs(WHITE, 0.42, 0.08, STOREY);
-const PLAIN = paint(WHITE, 0.1);
+const PLAIN = metal("#d6d8d7", 0.1);
 const FLOOR = paint("#b9b2a6", 0.05);
 const SOFFIT = paint("#b5aea2", 0.06);
 const DARK = paint("#33373b", 0.03);
@@ -43,7 +43,7 @@ function bay(m: Street, x0: number, x1: number, bow: number) {
       [w, y1 - y0],
     );
   const glass = (high: number) =>
-    facade("#5d6c78", "#2f6690", {
+    facade("#39454d", "#275d7a", {
       pane: w / 6,
       storey: high,
       band: 0.03,
@@ -210,7 +210,7 @@ function sides(m: Street) {
     }
     g.into(
       m,
-      facade("#5d6c78", "#2f6f86", {
+      facade("#39454d", "#27606f", {
         pane: 1.1,
         storey: 1.25,
         band: 0.03,
@@ -311,6 +311,9 @@ function roof(m: Street) {
 
 /** Top of the terrace above the street of the corner. */
 const TOP = 0.5;
+/** Where the platform ends in the west; where the steps end, and the ramp after them. */
+const WEST_END = 8.1;
+const [STEPS, SLOPE] = [20.55, 22.1];
 /** Terrace of polished marble: a platform, a ramp and two steps. */
 function terrace(m: Street) {
   const stone = paint("#5d625f", 0.04);
@@ -328,13 +331,66 @@ function terrace(m: Street) {
       stone,
       stone,
     );
-  block(5.6, 13.7, 3.35, TOP);
-  block(15, 19.8, 2.4, TOP);
-  block(19.8, 29.3, 3.6, TOP);
-  block(14.99, 19.82, 3, 0.33);
-  block(13.69, 15.01, -1.1, TOP);
-  // Black seat along the west end.
-  m.box([5.4, 0, 0.6], [0.5, 0.95, 5.4], paint("#1f2022", 0.05));
+  block(WEST_END, 13.7, 3.35, TOP);
+  block(15, STEPS, 2.4, TOP);
+  block(STEPS, SLOPE, 1.85, TOP);
+  block(SLOPE, 29.3, 3.35, TOP);
+  block(14.99, STEPS + 0.01, 3, 0.33);
+  block(13.69, 15.01, 2.1, TOP);
+  // A low black wall closes the west end, a little askew.
+  m.box(
+    [WEST_END - 0.38, 0, 1.1],
+    [4.8, 0.95, 0.3],
+    paint("#151617", 0.05),
+    -1.433,
+  );
+  // Behind it the two cream walls of the way down to the garage; the farther one
+  // climbs towards the house.
+  const cream = paint("#d6cba9", 0.08);
+  m.box([5.6, 0, 1.25], [0.3, 1.04, 5.2], cream);
+  m.solid(
+    [
+      [4, -1.35],
+      [4, 3.9],
+      [4.3, 3.9],
+      [4.3, -1.35],
+    ],
+    -0.2,
+    1.08,
+    cream,
+    cream,
+  );
+  m.sheet(1, 1, (u, v) => [4.3, 1.08 + 0.32 * u * v, 3.9 - 5.25 * u], cream);
+  m.sheet(
+    1,
+    1,
+    (u, v) => [4.3 - 0.3 * v, 1.08 + 0.32 * u, 3.9 - 5.25 * u],
+    cream,
+  );
+  // Pale grooves across the second ramp, pale nosings on the steps.
+  near(m, () => {
+    const groove = paint("#8f9393", 0.05);
+    for (const k of count(0, 12)) {
+      const z = 1.98 + k * 0.122;
+      m.box(
+        [(STEPS + SLOPE) / 2, 0.152 + ((3.5 - z) / 1.65) * 0.34, z],
+        [SLOPE - STEPS - 0.08, 0.014, 0.018],
+        groove,
+      );
+    }
+    const nosing = paint("#86837b", 0.05);
+    for (const [x0, x1, y, z] of [
+      [WEST_END, 13.7, TOP, 3.35],
+      [15, STEPS, TOP, 2.4],
+      [15, STEPS, 0.33, 3],
+      [SLOPE, 29.3, TOP, 3.35],
+    ])
+      m.box(
+        [(x0 + x1) / 2, y - 0.02, z - 0.008],
+        [x1 - x0, 0.024, 0.03],
+        nosing,
+      );
+  });
   // Small lamps in the ceiling burn all day.
   m.fine = true;
   for (const [x, z] of [
@@ -368,15 +424,21 @@ function marble() {
         [x0, z1],
       ],
       "marble",
-      { up, from: [0, 0], along: 0, worn: 0.3 },
+      { up, from: [0, 0], along: 0, worn: 0.3, hue: "#62625f" },
     );
-  field([5.6, 13.7], [-3.8, 3.35], TOP);
-  field([13.7, 15], [-3.8, -1.1], TOP);
-  field([15, 19.8], [-3.8, 2.4], TOP);
-  field([19.8, 29.3], [-3.8, 3.6], TOP);
-  field([15, 19.8], [2.4, 3], 0.33);
-  field([13.7, 15], [-1.1, 3.35], (_, z) => 0.16 + ((3.35 - z) / 4.45) * 0.34);
-  field([13.7, 19.8], [3, 3.5], 0.17);
+  field([WEST_END, 13.7], [-3.8, 3.35], TOP);
+  field([13.7, 15], [-3.8, 2.1], TOP);
+  field([15, STEPS], [-3.8, 2.4], TOP);
+  field([STEPS, SLOPE], [-3.8, 1.85], TOP);
+  field([SLOPE, 29.3], [-3.8, 3.35], TOP);
+  field([15, STEPS], [2.4, 3], 0.33);
+  field(
+    [STEPS, SLOPE],
+    [1.85, 3.5],
+    (_, z) => 0.16 + ((3.5 - z) / 1.65) * 0.34,
+  );
+  field([13.7, 15], [2.1, 3.35], (_, z) => 0.16 + ((3.35 - z) / 1.25) * 0.34);
+  field([13.7, STEPS], [3, 3.5], 0.17);
   // The same stone stands before every step.
   const rise = ([x1, z1]: Point, [x0, z0]: Point, from: number, to: number) =>
     g.kerb(
@@ -390,13 +452,18 @@ function marble() {
         laid: "marble",
         up: from + 0.004,
         worn: 0.6,
+        hue: "#6b6964",
       },
     );
-  rise([13.7, 3.35], [5.6, 3.35], 0.14, TOP);
-  rise([19.8, 2.4], [15, 2.4], 0.33, TOP);
-  rise([19.8, 3], [15, 3], 0.17, 0.33);
-  rise([29.3, 3.6], [19.8, 3.6], 0.14, TOP);
-  rise([13.71, -1.1], [13.71, 3.35], 0.14, TOP);
+  rise([13.7, 3.35], [WEST_END, 3.35], 0.14, TOP);
+  rise([STEPS, 2.4], [15, 2.4], 0.33, TOP);
+  rise([STEPS, 3], [15, 3], 0.17, 0.33);
+  rise([29.3, 3.35], [SLOPE, 3.35], 0.14, TOP);
+  // Both sides of the second ramp.
+  rise([STEPS + 0.01, 1.85], [STEPS + 0.01, 2.4], 0.14, TOP);
+  rise([STEPS + 0.01, 2.4], [STEPS + 0.01, 3], 0.14, 0.33);
+  rise([SLOPE - 0.01, 3.35], [SLOPE - 0.01, 1.85], 0.14, TOP);
+  rise([13.71, 2.1], [13.71, 3.35], 0.14, TOP);
   return g.build();
 }
 

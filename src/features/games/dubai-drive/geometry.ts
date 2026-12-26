@@ -72,6 +72,48 @@ export interface TileData {
   towers: Float32Array;
 }
 
+/** A breakwater that carries a road has its boulders beside the asphalt, not on it. */
+export function besideRoads(
+  stones: number[],
+  busy: ReturnType<typeof occupied>,
+) {
+  const kept: number[] = [];
+  for (let k = 0; k < stones.length; k += 5) {
+    const [x, , z, , size] = stones.slice(k, k + 5);
+    const reach = 0.6 + size;
+    const taken = [
+      [0, 0],
+      [reach, 0],
+      [-reach, 0],
+      [0, reach],
+      [0, -reach],
+    ].some(
+      ([u, v]) =>
+        // Beyond the border nothing is known, and the neighbour has its own.
+        Math.max(Math.abs(x + u), Math.abs(z + v)) < TILE / 2 &&
+        busy(x + u, z + v) & 2,
+    );
+    if (!taken) kept.push(...stones.slice(k, k + 5));
+  }
+  return kept;
+}
+
+/** The roads of a tile, a tenth of its work, for whoever arrives before its houses. */
+export function buildLanes(data: Packed, ground: Ground) {
+  const { surface, solid } = roads(
+    data,
+    ground.bare ?? ground,
+    new Solid(),
+    new Solid(),
+  );
+  const lanes = splitRoad(surface.build("aRoad", ROAD_SIZE, "aCode"));
+  return {
+    roads: split(weld(lanes), 16000),
+    structures: split(solid.build(), 30000),
+  };
+}
+export type Lanes = ReturnType<typeof buildLanes>;
+
 export function buildTile(
   data: Packed,
   ground: Ground,
@@ -160,7 +202,8 @@ export function buildTile(
     add(q[i + 2], q[i] / 10, q[i + 1] / 10, q[i + 3] / 100, q[i + 4] / 100);
 
   const shells = buildings(data, ground, busy);
-  if (shells.stones.length) points[BOULDER] = shells.stones;
+  const stones = besideRoads(shells.stones, busy);
+  if (stones.length) points[BOULDER] = stones;
   if (shells.palms.length) {
     points[1] ??= [];
     points[1].push(...shells.palms);

@@ -3,8 +3,8 @@
 // wing with balconies behind. Local x runs along the street to the south-east,
 // z to the street; its ground floor is in kg-carryfood.ts. After photographs from
 // the street, December 2026; the north and east sides follow the others.
-import { facade, louvres, metal, paint, type Vec } from "./coat";
-import { carryfood } from "./kg-carryfood";
+import { type Finish, facade, louvres, metal, paint, type Vec } from "./coat";
+import { CANOPY, carryfood } from "./kg-carryfood";
 import { count, STOREY } from "./kg-kit";
 import type { Point } from "./kit";
 import { near, pane, rod, Street } from "./street-kit";
@@ -15,14 +15,18 @@ export const PANORAMIC_TURN = -0.3311;
 /** Lowest slab line above the canopy, edge of the roof and top of its screen. */
 const [SLAB, ROOF, TOP] = [8.35, 35.1, 36.8];
 const FOOT = SLAB - STOREY;
-const GREEN = facade("#2f6453", "#62a883", {
-  pane: 1.25,
-  storey: STOREY,
-  band: 0.02,
-  pier: 0.05,
-  depth: 0.05,
-});
-const SPANDREL = metal("#245a4b", 0.04);
+const panes = (frame: string, glass: string) =>
+  facade(frame, glass, {
+    pane: 1.25,
+    storey: STOREY,
+    band: 0.02,
+    pier: 0.05,
+    depth: 0.05,
+  });
+/** Emerald glass towards the big junction, pale mint towards the street. */
+const GREEN = panes("#2f7a5c", "#4fb585");
+const MINT = panes("#5c8f80", "#8fc7b4");
+const SPANDREL = metal("#6d9c8f", 0.04);
 const TUBE = paint("#e4e6dc", 0.12);
 const RODS = metal("#56605c", 0.05);
 const WHITE = paint("#e8e9e4", 0.12);
@@ -32,7 +36,7 @@ const bay = count(0, 10).map((k): Point => {
   return [11.75 + 4.25 * Math.sin(a), -1.05 + 4.25 * Math.cos(a)];
 });
 /** The glass of the front wing ends here, above its shops and the canopy. */
-const HEM = 5.21;
+const HEM = CANOPY + 0.02;
 /** Walls of the front wing, left to right as seen from outside. */
 const FRONT: Point[] = [
   [-2.4, -12.3],
@@ -69,51 +73,88 @@ const wall = (a: Point, b: Point) => {
 function glass(m: Street, ring: Point[], top: number, foot = FOOT) {
   for (let i = 1; i < ring.length; i++) {
     const { l, at } = wall(ring[i - 1], ring[i]);
-    m.sheet(1, 1, (u, v) => at(u * l, 0, foot + (top - foot) * v), GREEN, [
-      l,
-      top - foot,
-    ]);
+    const mint = ring === FRONT && i > 1 && i < ring.length - 1;
+    m.sheet(
+      1,
+      1,
+      (u, v) => at(u * l, 0, foot + (top - foot) * v),
+      mint ? MINT : GREEN,
+      [l, top - foot],
+    );
     // A dark strip before every floor.
     for (let y = SLAB; y < top - 0.7; y += STOREY)
       m.sheet(1, 1, (u, v) => at(u * l, 0.03, y + 0.62 * v), SPANDREL);
   }
 }
 
-/** Pairs of tubes that cross once in every storey, held in front of a wall. */
-function lattice(
+interface Ribbons {
+  /** Metres up for every metre along, and metres from one pair to the next. */
+  slope?: number;
+  step?: number;
+  /** Where along the wall one of them crosses the lower edge. */
+  from?: number;
+  /** 1 for ribbons that rise to the right, -1 for those that fall. */
+  ways?: number[];
+  r?: number;
+  out?: number;
+  low?: number;
+  top?: number;
+  look?: Finish;
+}
+/** Pairs of slim tubes close before the glass, their ends on its edges. */
+function ribbons(
   m: Street,
   a: Point,
   b: Point,
   [x0, x1]: Point,
-  { r = 0.065, out = 0.42, low = 5.3, top = ROOF, look = TUBE } = {},
+  {
+    slope = 0.93,
+    step = (2 * STOREY) / 0.93,
+    from = x0,
+    ways = [-1, 1],
+    r = 0.042,
+    out = 0.24,
+    low = HEM + 0.4,
+    top = ROOF,
+    look = TUBE,
+  }: Ribbons = {},
 ) {
   const { at } = wall(a, b);
-  const slope = 0.93;
-  const step = STOREY / slope;
   const reach = (top - low) / slope;
-  for (const e of [-1, 1])
-    for (let c = x0 - reach; c < x1 + reach; c += step) {
-      // The tube runs through [c, low]; only its part before the wall is made.
+  const n = Math.ceil((reach + x1 - x0) / step) + 1;
+  for (const e of ways)
+    for (let k = -n; k <= n; k++) {
+      const c = from + k * step;
       const h = (x: number) => low + slope * e * (x - c);
       const across = [x0, x1, c, c + (e * (top - low)) / slope].sort(
         (p, q) => p - q,
       );
       const [p, q] = [across[1], across[2]];
-      if (q - p < 0.3 || h((p + q) / 2) < low || h((p + q) / 2) > top) continue;
-      for (const by of [out, out + 0.32])
-        rod(m, [at(p, by, h(p)), at(q, by, h(q))], r, look, 5);
-    }
-  near(m, () => {
-    for (let y = low; y < top; y += STOREY / 2)
-      for (let x = x0 + 0.1; x < x1; x += step / 2) {
-        const [i, j] = [
-          Math.round((y - low) / (STOREY / 2)),
-          Math.round((x - x0) / (step / 2)),
-        ];
-        if ((i + j) % 2 === 0)
-          rod(m, [at(x, 0, y), at(x, out + 0.32, y)], 0.03, look, 4);
+      if (q - p < 0.5 || h((p + q) / 2) < low || h((p + q) / 2) > top) continue;
+      for (const [by, up] of [
+        [out, 0],
+        [out + 0.1, 0.26],
+      ]) {
+        rod(m, [at(p, by, h(p) + up), at(q, by, h(q) + up)], r, look, 5);
       }
-  });
+      near(m, () => {
+        // Short brackets hold each pair to the glass.
+        for (let x = p + 0.5; x < q; x += 1.6)
+          rod(
+            m,
+            [at(x, 0, h(x) + 0.13), at(x, out + 0.1, h(x) + 0.13)],
+            0.022,
+            look,
+            4,
+          );
+      });
+    }
+}
+/** Thin dark tubes that run level round the glass, two to a storey. */
+function level(m: Street, a: Point, b: Point) {
+  const { l, at } = wall(a, b);
+  for (let y = SLAB - 1.2; y < ROOF; y += STOREY / 2)
+    rod(m, [at(0, 0.12, y), at(l, 0.12, y)], 0.028, RODS, 4);
 }
 
 /** Opening with a frame that stands out of the glass. */
@@ -251,18 +292,21 @@ function roof(m: Street) {
 export function panoramic() {
   const m = new Street(150, 240);
   glass(m, FRONT, ROOF, HEM);
-  m.plate({ y: HEM, p: FRONT }, paint("#7d8282", 0.06));
+  // Dark green plates close it from below; in them the house opposite shows.
+  m.plate({ y: HEM, p: FRONT }, paint("#223d36", 0.05));
   rearWing(m);
   roof(m);
   const [back, corner, strip] = FRONT;
   const west = wall(back, corner);
-  lattice(m, back, corner, [west.l - 13.9, west.l + 0.3]);
-  lattice(m, corner, strip, [-0.3, 8.7]);
-  lattice(m, [16.2, -1.5], [17, -13], [0, 11.5], {
-    r: 0.035,
-    out: 0.3,
-    look: RODS,
+  ribbons(m, back, corner, [west.l - 13.9, west.l - 0.02]);
+  ribbons(m, corner, strip, [0.02, 8.75], {
+    slope: 1.11,
+    step: 4.4,
+    from: 19.6,
+    ways: [-1],
   });
+  level(m, corner, strip);
+  ribbons(m, [16.2, -1.5], [17, -13], [0.02, 11.4], { look: RODS });
   // Windows that open in the west wall, one to every floor.
   for (let y = SLAB + 1.4; y < ROOF - 2; y += STOREY)
     frame(m, west, [west.l - 4.6, 2.1], [y, 1.45]);

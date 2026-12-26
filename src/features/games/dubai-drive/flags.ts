@@ -43,8 +43,12 @@ vec3 flagNormal(vec2 at, vec2 size, float gust, float own, vec3 here) {
   vec3 a = flagAt(at + vec2(.02, 0.), size, gust, own) - here, b = flagAt(at + vec2(0., .05), size, gust, own) - here;
   return normalize(cross(a, b) + vec3(0., 0., 1e-5));
 }
-/** Wind at the top of a pole: twice as strong at 120 m as in the street. */
-float aloft(vec2 p, float high) { return mix(.5, gustAt(p) * pow(max(high, 3.) / 10., .2), uWind.w); }
+uniform vec4 uRain;
+/**
+ * Wind at the top of a pole: twice as strong at 120 m as in the street. Cloth that is
+ * soaked is three times as heavy and hangs in all but the strongest gusts.
+ */
+float aloft(vec2 p, float high) { return mix(.5, gustAt(p) * pow(max(high, 3.) / 10., .2), uWind.w) * (1. - .62 * uRain.w); }
 `;
 
 export const flagPictures = /* glsl */ `

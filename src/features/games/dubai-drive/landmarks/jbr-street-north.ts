@@ -386,8 +386,9 @@ function island(s: Stage) {
 function lanterns(s: Stage) {
   const { m } = s;
   s.on(ROUND, INLAND, (l) => {
+    // On the pavement of Bahar, a metre from the lanes.
     for (let x = 14; x < l; x += 15)
-      lampPost(m, [x, 0, 7.4], 0, "iron", { high: 5, heads: 2 });
+      lampPost(m, [x, 0, 3.7], 0, "iron", { high: 5, heads: 2 });
   });
   s.on(SOUTH, EAST, (l) => {
     for (let x = 9; x < l - 4; x += 15)

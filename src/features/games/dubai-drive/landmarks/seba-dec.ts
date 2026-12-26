@@ -32,7 +32,7 @@ const side = (s0: number, s1: number, parts: number, back = 1) =>
     }),
     parts,
   );
-const [EAST, CORNER, SHOPS] = [142.7, 231.9, 226.2];
+const [EAST, CORNER, SHOPS] = [144.9, 236, 230.4];
 const LINE = side(EAST, CORNER, 7);
 /** Floor of the shops above the pavement, storeys and roof edge above that. */
 const FLOOR = 1.17;
@@ -169,7 +169,7 @@ export function decHouse(m: Street, to: To) {
   for (let i = 0; i < 7; i++)
     onWall(m, to(row[i]), to(row[i + 1]), (f) => shops(f, i), y);
   // The pharmacy reaches past the corner as a single storey.
-  const end: Point[] = [row[7], at(236.4, level(SOUTH_BACK, 236) - 1.3)];
+  const end: Point[] = [row[7], at(240.8, level(SOUTH_BACK, 240) - 1.3)];
   onWall(
     m,
     to(end[0]),

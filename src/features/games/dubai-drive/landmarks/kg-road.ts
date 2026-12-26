@@ -2,7 +2,7 @@
 // footway on a round white edge; its wall and stairs are in kg-wall.ts. The road
 // leans in its curve. Places are in the plan of the marina, heights above the
 // street of the corner; measured on photographs of December 2026.
-import { metal, paint, paved } from "./coat";
+import { metal, paint, paved, rect } from "./coat";
 import { plan } from "./kg-ground";
 import { count } from "./kg-kit";
 import { pier } from "./kg-pier";
@@ -84,7 +84,7 @@ const EDGE: Point[] = [
 ];
 /** The other edge of the road, to the left. */
 const FAR: Point[] = [
-  [-46, 12],
+  [-46, 13.2],
   [0, 14],
   [45, 13.4],
   [62, 12.4],
@@ -92,6 +92,22 @@ const FAR: Point[] = [
   [124, 12.1],
   [160, 12.1],
 ];
+/**
+ * Middle of a second barrier, metres to the left: down the hill the carriageways
+ * part, and the columns of the flyover stand between them.
+ */
+const SPLIT: Point[] = [
+  [-46, 8],
+  [-20, 7.8],
+  [0, 7.2],
+  [16, 5.7],
+  [33, 3.5],
+  [45, 1.6],
+  [57, 0],
+];
+const split = (s: number) => -level(SPLIT, s);
+/** Yellow line along it, and along the first barrier where there is no other. */
+const inner = (s: number) => Math.min(split(s) - 0.9, -1.1);
 /** Height of the asphalt at its edge towards the plaza. */
 const RISE: Point[] = [
   [-46, 0],
@@ -294,27 +310,43 @@ function bridge(m: Street) {
 
 /** Median, the far side and paint on the asphalt. */
 function lanes(m: Street) {
-  const line = steps(FROM, TO, 3);
-  barrier(
-    m,
-    place,
-    line.filter((s) => s > -30),
-    () => 0,
-    (s) => [road(s, 0.4), road(s, -0.4)],
-    (s) => road(s, 0) + 0.92,
-    0.42,
-  );
-  // A wide plinth in the median round the pier of the flyover.
+  const foot = FROM + 2;
+  for (const [to, right] of [
+    [TO, () => 0],
+    [51, split],
+  ] as [number, (s: number) => number][]) {
+    barrier(
+      m,
+      place,
+      steps(foot, to, 3),
+      right,
+      (s) => [road(s, right(s) + 0.4), road(s, right(s) - 0.4)],
+      (s) => road(s, right(s)) + 0.92,
+      0.42,
+    );
+    // Its lower end is closed.
+    const [x, y, z] = on(foot, right(foot));
+    const [p, , q] = place(foot + 1, right(foot), 0);
+    m.at(x, y, z, Math.atan2(z - q, p - x), () =>
+      m.tower(
+        [
+          { y: -0.05, p: rect(0.24, 0.86) },
+          { y: 0.35, p: rect(0.22, 0.4) },
+          { y: 0.925, p: rect(0.2, 0.34) },
+        ],
+        CAST,
+        CAST,
+      ),
+    );
+  }
+  // A plinth between the two round the middle column of the portal.
   skin(
     m,
-    steps(18, 40, 2.2),
+    steps(27.5, 40.5, 1),
     (s) => {
-      const w = 1.5 * Math.sin(((s - 18) / 22) * Math.PI) ** 0.5;
-      return [
-        place(s, w * 0.3, road(s, 0) + 0.7),
-        place(s, -w - 0.05, road(s, 0) + 0.7),
-        place(s, -w - 0.1, road(s, -w)),
-      ];
+      const h = 0.02 + 0.68 * Math.min(1, (s - 27.5) / 2, (40.5 - s) / 2);
+      const r = split(s) + 0.2;
+      return [place(s, -0.2, road(s, -0.2) + h), place(s, r, road(s, r) + h)];
     },
     CAST,
   );
@@ -399,11 +431,13 @@ function lanes(m: Street) {
   const [yellow, white] = ["#b8933f", "#cfd0cc"];
   stroke(FROM, TO, (s) => edge(s) - 0.7, yellow);
   stroke(FROM, TO, () => 1.15, yellow);
-  stroke(FROM, TO, () => -1.1, yellow);
+  stroke(FROM, TO, inner, yellow);
   stroke(FROM, TO, (s) => far(s) + 0.7, yellow);
   for (let s = FROM + 3; s < TO - 3; s += 8.2) {
     stroke(s, s + 2.4, (q) => (edge(q) + 0.4) * 0.45, white);
-    stroke(s + 3, s + 5.4, (q) => far(q) * 0.5, white);
+    // Further down the other carriageway has a single lane.
+    if (s > 21)
+      stroke(s + 3, s + 5.4, (q) => (far(q) + inner(q) + 1.1) * 0.5, white);
   }
   const bar = (s: number, r0: number, r1: number) =>
     m.sheet(

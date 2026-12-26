@@ -3,8 +3,12 @@
 // of arrow boards. Each point is one small square; the graphics card lets them flash
 // by the clock, and all of them are one draw call.
 import * as THREE from "three";
+import { lampThrough } from "../weather";
 import { clock, keepPixel } from "./crane-skin";
-import type { Flash } from "./flash-kinds";
+import { FLASH, type Flash } from "./flash-kinds";
+
+/** Metres from which an arc, and a lamp on a barrier, can still be made out. */
+const [ARCS, LAMPS] = [1500, 480];
 
 const rgb = (hex: string) =>
   [1, 3, 5].map((i) => (Number.parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
@@ -16,9 +20,22 @@ export class Flashes {
   >;
   private spot: THREE.InstancedBufferAttribute;
   private list: readonly Flash[];
+  private known = false;
+  /** Where welders sit and where lamps blink, one place for each group of them. */
+  private arcs: readonly Flash[];
+  private lamps: readonly Flash[];
 
   constructor(list: readonly Flash[]) {
     this.list = list;
+    const groups = (of: (kind: number) => boolean) => [
+      ...new Map(
+        list
+          .filter((f) => of(f[3]))
+          .map((f) => [`${Math.round(f[0] / 60)},${Math.round(f[1] / 60)}`, f]),
+      ).values(),
+    ];
+    this.arcs = groups((kind) => kind === FLASH.arc);
+    this.lamps = groups((kind) => kind > FLASH.spark);
     const g = new THREE.InstancedBufferGeometry();
     g.setAttribute(
       "position",
@@ -51,6 +68,7 @@ export class Flashes {
 attribute vec4 aSpot; attribute vec3 aDoes, aTint;
 uniform float uTime, uNight, uMotion, uPixel, uRest; uniform vec2 uAir; uniform vec4 uWind;
 varying vec2 vAt; varying vec3 vShine; varying float vSoft;
+${lampThrough}
 float chance(float n) { return fract(sin(n) * 43758.5453); }
 /** An arc burns for a few seconds, then the welder moves on. */
 float burning(float own) {
@@ -64,7 +82,7 @@ void main() {
   if (aSpot.y < -90.) return;
   vec3 spot = aSpot.xyz, ray = spot - cameraPosition;
   float far = length(ray), kind = aDoes.x, own = aSpot.w, size = aDoes.z, power = 0.;
-  if (far > (kind < 2.5 ? 1500. : 900.)) return;
+  if (far > (kind < 2.5 ? ${ARCS}. : ${LAMPS}.)) return;
   if (kind < 2.5) {
     float on = burning(own);
     if (on < .5) return;
@@ -89,7 +107,7 @@ void main() {
   float px = max(-p.z, .1) * uPixel / projectionMatrix[1][1];
   // A point smaller than its pixels keeps its light, spread over them.
   float drawn = max(size, px * 1.35);
-  vShine = aTint * power * max(size * size / (drawn * drawn), kind < .5 ? .3 : kind > 2.5 ? .12 : 0.) * exp(-uAir.x * far * .5);
+  vShine = aTint * power * max(size * size / (drawn * drawn), kind < .5 ? .3 : kind > 2.5 ? .12 : 0.) * exp(-uAir.x * far * .5) * lampThrough(spot);
   p.xy += position.xy * drawn;
   // Lamps lie on their boxes: a little nearer, or half of them would sink in.
   p.z += .12;
@@ -113,15 +131,22 @@ void main() {
 
   /** Stands the lights on the ground, as far as that is known by now. */
   settle(ground: (x: number, z: number) => number | null) {
-    let known = false;
     this.list.forEach(([x, z, y], i) => {
       const base = ground(x, z);
       if (base === null) return;
       this.spot.setY(i, base + y);
-      known = true;
+      this.known = true;
     });
     this.spot.needsUpdate = true;
-    this.mesh.visible = known;
+  }
+
+  /** Whether anything flashes near by. */
+  look(eye: THREE.Vector3, resting: boolean) {
+    const near = (list: readonly Flash[], far: number) =>
+      list.some(([x, z]) => Math.hypot(x - eye.x, z - eye.z) < far + 40);
+    this.mesh.visible =
+      this.known &&
+      (near(this.lamps, LAMPS) || (!resting && near(this.arcs, ARCS)));
   }
 
   dispose() {

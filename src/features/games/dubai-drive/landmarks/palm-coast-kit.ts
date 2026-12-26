@@ -208,6 +208,36 @@ export const span = (a: Point, b: Point) => ({
 });
 
 /**
+ * Outline of a strip along a line, from `from` to `to` metres on the right of
+ * somebody who walks from its first point to its last.
+ */
+export function strip(line: Point[], from: number, to: number): Point[] {
+  const beside = (d: number) =>
+    line.map(([x, z], i): Point => {
+      const [a, b] = [line[max(i - 1, 0)], line[min(i + 1, line.length - 1)]];
+      const l = hypot(b[0] - a[0], b[1] - a[1]);
+      return [x - ((b[1] - a[1]) * d) / l, z + ((b[0] - a[0]) * d) / l];
+    });
+  return [...beside(from), ...beside(to).reverse()];
+}
+
+/** The underside of floors that stand out over a drive, seen from below. */
+export function soffit(m: Model, p: Point[], y: number, finish: Finish) {
+  const g = new THREE.BufferGeometry();
+  const list = p.map(([x, z]): Vec => [x, y, z]);
+  g.setAttribute("position", new THREE.Float32BufferAttribute(list.flat(), 3));
+  g.setAttribute(
+    "normal",
+    new THREE.Float32BufferAttribute(
+      list.flatMap(() => [0, -1, 0]),
+      3,
+    ),
+  );
+  g.setIndex(fan(list).flatMap(([a, b, c]) => [a, c, b]));
+  m.add(g, finish);
+}
+
+/**
  * Boxes on the wall from a to b of an outline with positive area: `at` metres from
  * a, w wide, `out` metres before the wall, from `low` up to `top`.
  */

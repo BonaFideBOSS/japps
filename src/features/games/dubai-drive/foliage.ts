@@ -1085,6 +1085,14 @@ const tilted = (half: number, height: number) =>
  * across the wind as well. `tone` gives each plant a time of its own.
  */
 const leanGlsl = /* glsl */ `${windShader}
+/**
+ * Wind as a plant feels it. In a storm crowns give way far more than in a breeze: fronds
+ * let go of their shape and stream to one side.
+ */
+float pull(vec2 p) {
+  float gust = gustAt(p) * uWind.w;
+  return gust * (1. + clamp(gust - 1.45, 0., 1.1) * 2.);
+}
 vec4 leanTurn(float tone) {
   float start = tone + uGust.w * mix(.24, .37, fract(tone * 7.));
   return vec4(start, start * .83 + tone * 1.4, 0., 0.);
@@ -1112,7 +1120,7 @@ vThere = clamp((uLeafRange - distance(root, cameraPosition)) / (uLeafRange * .08
 if (vThere <= 0.) transformed *= 0.;
 #endif
 if (uWind.w > 0. && vThere > 0.) {
-  float gust = gustAt(root.xz) * uWind.w, t = uGust.w;
+  float gust = pull(root.xz), t = uGust.w;
   // The wind as the plant sees it, which was turned when it was set.
   vec2 axis = normalize(mat3(modelMatrix)[0].xz * instanceMatrix[0].x + mat3(modelMatrix)[2].xz * instanceMatrix[0].z + 1e-6);
   vec2 to = vec2(dot(uWind.xy, axis), dot(uWind.xy, vec2(-axis.y, axis.x))), side = vec2(-to.y, to.x);
@@ -1195,7 +1203,7 @@ vec2 own_ = ownOf(root.xz); vTone = own_.x;
   if (vThere <= 0.) transformed *= 0.;
   // The picture leans as its plant would, so none jumps where they change.
   else if (uWind.w > 0. && uMotion > .5) {
-    vec2 lean = leanOf(gustAt(root.xz) * uWind.w, wave4(leanTurn(vTone))) * f.w * size_ * max(position.y, above * .8);
+    vec2 lean = leanOf(pull(root.xz), wave4(leanTurn(vTone))) * f.w * size_ * max(position.y, above * .8);
     swing.xz = uWind.xy * lean.x + vec2(-uWind.y, uWind.x) * lean.y;
   }
 #endif
@@ -1466,6 +1474,9 @@ void main() { vec4 t = texture2D(map, vUv); if (t.a < .3) discard; gl_FragColor 
   return { photos, faces };
 }
 
+/** Rain drips through leaves: where shadow maps tell what is roofed they have no say. */
+const noShade = "if (uRain.y > .5) gl_Position = vec4(0., 0., 2., 1.);";
+
 export function buildFoliage(
   renderer: THREE.WebGLRenderer,
   /** Width of the leaf atlas and of one photograph; share of all leaves. */
@@ -1502,11 +1513,12 @@ export function buildFoliage(
     shader.uniforms.uLeafRange = leafRange;
     shader.uniforms.uPlantShare = plantShare;
     shader.uniforms.uLight = shared.uLight;
+    shader.uniforms.uRain = shared.uRain;
     shader.uniforms.uPhotos = { value: photos.texture };
     shader.vertexShader = shader.vertexShader
       .replace(
         "#include <common>",
-        `#include <common>\n#define SHADOW\n${farVertex.head}`,
+        `#include <common>\n#define SHADOW\nuniform vec4 uRain;\n${farVertex.head}`,
       )
       .replace(
         "#include <begin_vertex>",
@@ -1515,7 +1527,8 @@ export function buildFoliage(
       .replace(
         "#include <project_vertex>",
         `vec4 mvPosition = modelViewMatrix * vec4(${farVertex.place}, 1.);
-gl_Position = projectionMatrix * mvPosition;`,
+gl_Position = projectionMatrix * mvPosition;
+${noShade}`,
       );
     shader.fragmentShader = shader.fragmentShader
       .replace(
@@ -1533,16 +1546,23 @@ gl_Position = projectionMatrix * mvPosition;`,
     side: THREE.DoubleSide,
   });
   leafShadowMaterial.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, windUniforms, { uLeafRange: leafRange });
+    Object.assign(shader.uniforms, windUniforms, {
+      uLeafRange: leafRange,
+      uRain: shared.uRain,
+    });
     // At rest unless the slider is at its top, see `sway` in shaders.ts.
     shader.vertexShader = shader.vertexShader
       .replace(
         "#include <common>",
-        `#include <common>\n#define SHADOW\n${nearVertex.head}`,
+        `#include <common>\n#define SHADOW\nuniform vec4 uRain;\n${nearVertex.head}`,
       )
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>\n${nearVertex.main}\nif (uMotion > 2.5) transformed += swing;`,
+      )
+      .replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>\n${noShade}`,
       );
   };
   const greenery: Greenery = {

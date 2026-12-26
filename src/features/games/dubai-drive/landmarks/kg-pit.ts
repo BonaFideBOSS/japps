@@ -276,12 +276,21 @@ function green(m: Street) {
       ],
       1.5,
     ],
+    // Beside the lane that bends away under the ramp, and beyond the way in.
     [
       [
-        [-1324, 865],
-        [-1317, 858],
-        [-1306, 853.4],
-        [-1300, 851],
+        [-1315.2, 857.1],
+        [-1310, 856.9],
+        [-1305.5, 857.7],
+        [-1302, 859.3],
+      ],
+      1.2,
+    ],
+    [
+      [
+        [-1325.2, 868.4],
+        [-1325.6, 863.5],
+        [-1326.2, 859],
       ],
       1.2,
     ],
@@ -333,7 +342,7 @@ function green(m: Street) {
     });
   });
   // Green direction board behind it, seen too far away for its words.
-  m.at(...at(-1309, 851.5), 1.05, () => {
+  m.at(...at(-1309, 849.9), 1.05, () => {
     for (const x of [-0.95, 0.95])
       m.box([x, 0, -0.06], [0.1, 3.9, 0.1], metal("#9ba0a2", 0.06));
     m.box([0, 2.3, 0], [2.1, 1.55, 0.05], paint("#eceeea", 0.15));

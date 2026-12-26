@@ -31,7 +31,8 @@ const FINGERS: Limb[] = [
   [[-1.7, 2.8, 0.6], [-1.45, 1.8, 0.95], 0.4, 0.34],
 ];
 
-export function museumGarden(slope: Slope) {
+/** `front` is the distance from the middle to the foot of the hill at the road. */
+export function museumGarden(slope: Slope, front: number) {
   const m = new Model(900);
   const lay = (
     [a0, a1]: [number, number],
@@ -135,19 +136,24 @@ export function museumGarden(slope: Slope) {
         z - Math.sin(a) * 1.2,
       ];
     });
-  const [inner, outer] = [arch(8.4, 7, -41.6), arch(9.8, 8.4, -40.4)];
+  const [inner, outer] = [
+    arch(8.4, 7, -front - 4.6),
+    arch(9.8, 8.4, -front - 3.4),
+  ];
   m.sheet(20, 1, (u, v) => (v ? inner : outer)[Math.round(u * 20)], WHITE);
-  const deep = arch(8.4, 7, -33);
+  const deep = arch(8.4, 7, 4 - front);
   m.sheet(20, 1, (u, v) => (v ? deep : inner)[Math.round(u * 20)], WHITE);
-  const cover = arch(9.8, 8.4, -33);
+  const cover = arch(9.8, 8.4, 4 - front);
   m.sheet(20, 1, (u, v) => (v ? outer : cover)[Math.round(u * 20)], STEEL);
 
   // Its palm looks away from the museum, the thumb points at the doors.
-  m.box([69, -0.8, -21], [4.4, 1.15, 6.4], paint("#aeaba3"));
+  const [x, z, turn] = [75.47, -9.37, -0.145];
+  // The plinth lies along the lane at its foot, clear of the kerb.
+  m.box([x, -0.8, z], [4.4, 1.15, 6.4], paint("#aeaba3"), turn + 0.5);
   m.add(
     blob(FINGERS, 0.15, 0.13, [1, 1, 1.25])
-      .rotateY(Math.PI / 2)
-      .translate(69, 0.35, -21),
+      .rotateY(Math.PI / 2 + turn)
+      .translate(x, 0.35, z),
     chrome("#eef0f1"),
   );
   return m.build();

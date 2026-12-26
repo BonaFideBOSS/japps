@@ -1,6 +1,7 @@
 // Marina Quays, two long blocks that reach out over the canal next to a tower,
 // and the two Al Sahab towers across the bridge.
 import { facade, finned, louvres, metal, paint, type Vec } from "./coat";
+import { type Drive, moved, passage, pierced } from "./drive-under";
 import type { Point } from "./kit";
 import {
   type Bay,
@@ -497,6 +498,20 @@ function quayBlock(place: Place, ring: Point[], heading: number, tall: 1 | -1) {
   t.sign("EMAAR", 1.9, 0, 0, 13.7, 1.15, "#3a3c3e", false);
 }
 
+/** The way in under the northern corner of Marina Quays West, through the gate. */
+const GATE: Drive = {
+  // biome-ignore format: a line of places
+  floor: [[-307.2, 169.9], [-329.9, 145.2], [-326.4, 141.4], [-325.8, 141.1], [-325, 141.3], [-312.9, 152.1], [-301.4, 164.6]],
+  // biome-ignore format: a line of places
+  roof: [[-307.2, 169.9], [-301.4, 164.6], [-304.6, 161.2], [-325.7, 142.3], [-329.1, 146.1]],
+  // biome-ignore format: lines of places
+  walls: [[[-304.4, 161.5], [-301.4, 164.6], [-307.2, 169.9], [-329.1, 146.1]]],
+  // biome-ignore format: a line of places
+  lamps: [[-320.5, 149.7], [-315.9, 154.7], [-311.2, 159.7], [-306.6, 164.8]],
+};
+/** Height of its ceiling. */
+const HEAD = 4.65;
+
 /** Marina Quays West, 140 m. */
 function quayTower(place: Place) {
   const t = place.tower(PLANS.quayWest, 132);
@@ -652,19 +667,30 @@ function quayTower(place: Place) {
       deck(0),
     );
     m.fine = false;
-    m.solid(
+    // The plan of the Marina as this tower sees it, from its own middle.
+    const own = ([x, z]: Point): Point => {
+      const [u, v] = [x + 321.05, z - 164.65];
+      const [c, s] = [Math.cos(t.turn), Math.sin(t.turn)];
+      return [u * c - v * s, u * s + v * c];
+    };
+    const gate = moved(GATE, own);
+    pierced(
+      m,
       boxOf(-w / 2, w / 2 + 0.2, -d / 2 - 0.2, d / 2 + 0.2),
-      -2.5,
-      base,
-      facade(SAND, "#3a4243", {
-        pane: 4.4,
-        storey: 4.8,
-        band: 0.22,
-        pier: 0.16,
-        depth: 0.5,
-      }),
-      lid,
+      [-2.5, HEAD, base],
+      [
+        facade(SAND, "#3a4243", {
+          pane: 4.4,
+          storey: 4.8,
+          band: 0.22,
+          pier: 0.16,
+          depth: 0.5,
+        }),
+        lid,
+      ],
+      [gate],
     );
+    passage(m, gate, HEAD, [sand, paint("#8f8677", 0.1)]);
   });
 }
 
@@ -774,31 +800,34 @@ export function marinaQuays(place: Place) {
   // Under the screen: a porch on square posts; brown louvres in the base.
   const m = place.m;
   const [[px, pz]] = place.ring([[-334, 139]]);
-  m.box([px, 3.9, pz], [15, 1.1, 8], sand, 0.72);
+  const [co, si] = [Math.cos(0.72), Math.sin(0.72)];
+  m.box([px + 0.45 * co, 4.65, pz - 0.45 * si], [15.9, 0.95, 8], sand, 0.72);
+  // Two of them stand on the far side of the drive.
   for (const [dx, dz] of [
     [-6, -3],
-    [6, -3],
+    [7.2, -3],
     [-6, 3],
-    [6, 3],
+    [7.2, 3],
   ]) {
-    const [co, si] = [Math.cos(0.72), Math.sin(0.72)];
     m.box(
       [px + dx * co + dz * si, -1, pz - dx * si + dz * co],
-      [1.3, 5, 1.3],
+      [1.3, 5.7, 1.3],
       sand,
       0.72,
     );
   }
   const west = facingOut(P.quayWest);
   const [w0, w1] = longest(west, 312);
+  // The gate takes the first metres of it.
+  const from = 5.8 / Math.hypot(w1[0] - w0[0], w1[1] - w0[1]);
   place.wall(
-    w0,
+    [w0[0] + (w1[0] - w0[0]) * from, w0[1] + (w1[1] - w0[1]) * from],
     w1,
     0,
     8.4,
     4.4,
     [
-      { w: 6, look: shopGlass },
+      { w: 3, look: shopGlass },
       { w: 1, look: plain, out: 0.4 },
       { w: 8, look: () => louvres("#6d5f50", 4, 0.16) },
       { w: 1, look: plain, out: 0.4 },

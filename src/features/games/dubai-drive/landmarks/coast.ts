@@ -2,6 +2,7 @@
 
 import type * as THREE from "three";
 import { lakeSite } from "../living/lake-site";
+import { lightWalls } from "../living/light-walls";
 import { livingPlots } from "../living/plots";
 import { roadWorks } from "../living/road-works";
 import { academicCity } from "./academic-city";
@@ -520,6 +521,7 @@ export function coastLandmarks(
   // living begin
   for (const { name, at, build } of livingPlots) put(name, build, ...at);
   for (const { name, at, build } of roadWorks) put(name, build, ...at);
+  for (const { name, at, build } of lightWalls) put(name, build, ...at);
   // living end
   return list;
 }

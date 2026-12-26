@@ -181,6 +181,9 @@ const dice = (i: number, j: number) => {
   return v - Math.floor(v);
 };
 
+/** Where a road from the southern roundabout runs onto the walk, along its line. */
+const MOUTH: Point = [1098.4, 1107.3];
+
 const promenade =
   (line: Point[], sea: number[], reef: boolean) =>
   (from: number, to: number, [x0, z0]: Point) =>
@@ -213,27 +216,40 @@ const promenade =
       ].reverse() as Point[],
       SEAWALL,
     );
-    // Wall towards the road, lower on the side of the walk.
-    m.run(
-      path,
-      [
-        [-2.75, 0],
-        [-2.75, 0.6],
-        [-3.15, 0.6],
-        [-3.15, -1],
-      ],
-      SAND,
-    );
-    m.run(
-      path,
-      [
-        [-2.68, 0.6],
-        [-2.68, 0.7],
-        [-3.22, 0.7],
-        [-3.22, 0.6],
-      ],
-      SAND,
-    );
+    // Wall towards the road, lower on the side of the walk, open at the mouth.
+    const mouth = reef && from < MOUTH[0] && to > MOUTH[1] ? MOUTH : null;
+    const inland = mouth
+      ? [
+          [from, mouth[0]],
+          [mouth[1], to],
+        ]
+      : [[from, to]];
+    for (const [a, b] of inland) {
+      const k = max(round((b - a) / 14), 1);
+      const wall = Array.from({ length: k + 1 }, (_, i) =>
+        spot(a + ((b - a) * i) / k, 0, DECK),
+      );
+      m.run(
+        wall,
+        [
+          [-2.75, 0],
+          [-2.75, 0.6],
+          [-3.15, 0.6],
+          [-3.15, -1],
+        ],
+        SAND,
+      );
+      m.run(
+        wall,
+        [
+          [-2.68, 0.6],
+          [-2.68, 0.7],
+          [-3.22, 0.7],
+          [-3.22, 0.6],
+        ],
+        SAND,
+      );
+    }
     m.fine = true;
     for (const y of [0.64, 0.76, 0.88, 1])
       m.run(
@@ -264,7 +280,8 @@ const promenade =
       if (round((s - from) / 2.25) % 4)
         m.box(spot(s, 3, DECK + 0.5), [0.05, 0.62, 0.03], RAIL, turned(s));
     // Crossed diagonals in relief along the wall towards the road.
-    for (let s = from; s < to - 1.5; s += 1.5)
+    for (let s = from; s < to - 1.5; s += 1.5) {
+      if (mouth && s > mouth[0] - 1.5 && s < mouth[1]) continue;
       for (const [off, y0, y1] of [
         [-2.735, 0.06, 0.56],
         [-3.165, -0.35, 0.56],
@@ -280,6 +297,7 @@ const promenade =
             RELIEF,
           );
         }
+    }
     m.fine = false;
     // Rock armour between the wall and the open sea.
     const cols = round((to - from) / 2.3);

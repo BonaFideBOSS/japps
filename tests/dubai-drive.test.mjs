@@ -16,9 +16,9 @@ const { decodeLines, unpack } = await import(
   "../src/features/games/dubai-drive/format.ts"
 );
 const grid = await import("../src/features/games/dubai-drive/grid.ts");
-const { buildTile, fitout, occupied, PLOT, tileGround } = await import(
-  "../src/features/games/dubai-drive/geometry.ts"
-);
+const { buildLanes, buildTile, fitout, occupied, PLOT, tileGround } =
+  await import("../src/features/games/dubai-drive/geometry.ts");
+const { BOULDER } = await import("../src/features/games/dubai-drive/rubble.ts");
 const { greensAt, readGreens, SPOTS } = await import(
   "../src/features/games/dubai-drive/greens.ts"
 );
@@ -266,6 +266,180 @@ test("barriers stand on the edge of their own road deck", () => {
   }
   assert.ok(e_z.length > 1000);
   assert.ok(lost < e_z.length / 100, `${lost} barrier points are off the deck`);
+});
+
+test("roads that come before their houses are the very same roads", () => {
+  for (const [i, j] of [
+    [25, 18],
+    [31, 10],
+  ]) {
+    const { packed, ground, built } = tile(i, j);
+    const { roads, structures } = buildLanes(packed, ground);
+    assert.equal(roads.length, built.roads.length);
+    roads.forEach((piece, k) => {
+      for (const [name, numbers] of Object.entries(piece))
+        if (ArrayBuffer.isView(numbers))
+          assert.deepEqual(numbers, built.roads[k][name], name);
+    });
+    // Bridges are there, garden walls and railings come with the whole tile.
+    assert.ok(structures.length <= built.structures.length);
+  }
+});
+
+/** Asphalt of several tiles as triangles, found by squares of 4 m. */
+function asphalt() {
+  const cells = new Map();
+  return {
+    /** Of a tile, whose middle is at `ox`, `oz`, everything that is `near`. */
+    add({ built }, ox, oz, near = () => true) {
+      const { position: p, index } = whole(built.roads);
+      for (let k = 0; k < index.length; k += 3) {
+        const t = [0, 1, 2].map((q) => index[k + q] * 3);
+        if (!t.some((v) => near(p[v], p[v + 2]))) continue;
+        const xs = t.map((v) => p[v] + ox);
+        const zs = t.map((v) => p[v + 2] + oz);
+        for (
+          let x = Math.floor(Math.min(...xs) / 4);
+          x <= Math.max(...xs) / 4;
+          x++
+        )
+          for (
+            let z = Math.floor(Math.min(...zs) / 4);
+            z <= Math.max(...zs) / 4;
+            z++
+          ) {
+            const cell = `${x},${z}`;
+            if (!cells.has(cell)) cells.set(cell, []);
+            cells.get(cell).push([xs, zs]);
+          }
+      }
+    },
+    at: (x, z) =>
+      (cells.get(`${Math.floor(x / 4)},${Math.floor(z / 4)}`) ?? []).some(
+        ([xs, zs]) => {
+          const side = [0, 1, 2].map((q) => {
+            const r = (q + 1) % 3;
+            return (
+              (xs[r] - xs[q]) * (z - zs[q]) - (zs[r] - zs[q]) * (x - xs[q])
+            );
+          });
+          return side.every((v) => v >= -1e-3) || side.every((v) => v <= 1e-3);
+        },
+      ),
+  };
+}
+/** Both ends of all streets of a tile: place, half width, the way out. */
+function streetEnds({ packed: { arrays } }, ox, oz) {
+  const xy = decodeLines(arrays.r_xy, arrays.r_n, 0.1);
+  const at = (i) => [
+    xy[i * 2] + arrays.r_xr[i * 3] / 100,
+    xy[i * 2 + 1] + arrays.r_xr[i * 3 + 1] / 100,
+  ];
+  const ends = [];
+  for (let k = 0, i = 0; k < arrays.r_n.length; i += arrays.r_n[k++]) {
+    const last = i + arrays.r_n[k] - 1;
+    if (arrays.r_a[k * 6] > 8 || arrays.r_a[k * 6 + 1] & 8 || last <= i)
+      continue;
+    for (const [end, next, w] of [
+      [i, i + 1, arrays.r_a[k * 6 + 2] / 16],
+      [last, last - 1, arrays.r_a[k * 6 + 3] / 16],
+    ]) {
+      const [p, b] = [at(end), at(next)];
+      const long = Math.hypot(p[0] - b[0], p[1] - b[1]) || 1;
+      const out = [(p[0] - b[0]) / long, (p[1] - b[1]) / long];
+      const border = Math.max(Math.abs(p[0]), Math.abs(p[1])) > 999.98;
+      ends.push({ k, x: p[0] + ox, z: p[1] + oz, w, out, border });
+    }
+  }
+  return ends;
+}
+/** How many points right behind the end of a street are bare. */
+function bare(e, on, paved, ways) {
+  const w = Math.min(e.w, on.w) * 0.94;
+  let open = 0;
+  for (let u = -w; u <= w; u += w / 8)
+    for (const s of [
+      ...ways,
+      0.05 + Math.abs(u) * (ways.length > 2 ? 0.12 : 0),
+    ])
+      if (
+        !paved.at(
+          e.x - e.out[1] * u + e.out[0] * s,
+          e.z + e.out[0] * u + e.out[1] * s,
+        )
+      )
+        open++;
+  return open;
+}
+
+test("roads close where two tiles meet, in bends as well", () => {
+  // Al Marsa Street and the streets of Dubai Marina cross these borders.
+  const paved = asphalt();
+  const ends = [];
+  for (const [i, j] of [
+    [24, 18],
+    [25, 18],
+    [25, 17],
+  ]) {
+    const one = tile(i, j);
+    const [ox, oz] = [i * 2000 - 63000, j * 2000 - 21000];
+    paved.add(one, ox, oz, (x, z) => Math.max(Math.abs(x), Math.abs(z)) > 985);
+    for (const e of streetEnds(one, ox, oz))
+      if (e.border) ends.push({ ...e, own: `${i}_${j}` });
+  }
+  let [pairs, open] = [0, 0];
+  for (const e of ends) {
+    const on = ends.find(
+      (o) =>
+        o.own !== e.own &&
+        Math.hypot(o.x - e.x, o.z - e.z) < 0.3 &&
+        o.out[0] * e.out[0] + o.out[1] * e.out[1] < -0.97,
+    );
+    if (!on) continue;
+    pairs++;
+    open += bare(e, on, paved, [0.005, 0.02, 0.06]);
+  }
+  assert.ok(pairs > 40, `${pairs} roads cross these borders`);
+  assert.equal(open, 0, `${open} points without asphalt at ${pairs} joints`);
+});
+
+test("no hair of sand shows where one piece of a street follows another", () => {
+  const one = tile(24, 17);
+  const paved = asphalt();
+  paved.add(one, 0, 0);
+  const places = new Map();
+  for (const e of streetEnds(one, 0, 0)) {
+    const place = `${e.x.toFixed(2)},${e.z.toFixed(2)}`;
+    places.set(place, [...(places.get(place) ?? []), e]);
+  }
+  let [joints, gaps] = [0, 0];
+  for (const [e, on, ...more] of places.values()) {
+    if (!on || more.length || on.k === e.k) continue;
+    if (e.out[0] * on.out[0] + e.out[1] * on.out[1] > -0.64) continue;
+    joints++;
+    if (bare(e, on, paved, [0.004, 0.012])) gaps++;
+  }
+  assert.ok(joints > 300, `${joints} joints`);
+  assert.ok(gaps < 5, `${gaps} of ${joints} joints are open`);
+});
+
+test("boulders of a breakwater lie beside the road on it", () => {
+  // The show village on Palm Jebel Ali and the breakwater of Dubai Marina.
+  for (const [i, j] of [
+    [19, 22],
+    [24, 17],
+  ]) {
+    const { packed, built } = tile(i, j);
+    const busy = occupied(packed);
+    const stones = built.points[BOULDER];
+    assert.ok(stones.length > 100000, `${stones.length / 5} boulders`);
+    let on = 0;
+    for (let k = 0; k < stones.length; k += 5) {
+      const [x, z] = [stones[k], stones[k + 2]];
+      if (Math.max(Math.abs(x), Math.abs(z)) < 999 && busy(x, z) & 2) on++;
+    }
+    assert.equal(on, 0, `${on} boulders on asphalt in ${i}_${j}`);
+  }
 });
 
 test("every fifth tile decodes into finite geometry", () => {

@@ -1,7 +1,7 @@
 // The power and water station of Jebel Ali as it stands on the horizon of Dubai
 // Marina: ribbed chimneys, red and white ones, dark stacks on blue feet, two blue
 // tanks; and far behind them the cranes of the port. Places from OpenStreetMap,
-// heights from photographs of 25 December 2026. Cheap shapes: nobody comes near.
+// heights from photographs of December 2026. Cheap shapes: nobody comes near.
 import { paint, turned, type Vec } from "./coat";
 import { count } from "./kg-kit";
 import type { Point } from "./kit";

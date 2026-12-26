@@ -32,11 +32,13 @@ names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: th
 - Large places without a model of their own, the most visible first: west (Outlet Village, Circle Mall, Me'aisem, Skylight Mall as a site) and east (Dragon Mart, Outlet Mall, Arabian Center).
 - What changed in Dubai since 2023: 178 dated findings (bridges, building sites, Blue Line, Dubai Islands, renamed and closed places). Clearances and names are in, the new structures are not built yet; a second reader has not checked the list.
 
+- Structures in the lanes of streets, reported by the owner on 26 December with three pictures of Jumeirah Lakes Towers. Cause: the squares before the clusters were fitted between the kerbs of the map, and a carriageway that climbs to a flyover has none. `onroad.mjs` builds every hand-made model and lists what of it stands in lanes; H and I are free since 032fb04. A second round went through 223 more models by area: what stood in streets is moved, cut back, raised to 4.5 m or explained (building sites with a fence, car parks above their own lanes, bridges that are the road). Service roads inside hotels, malls and car parks still run through some podiums as the map draws them. Run it after every model that stands beside a road. Walls, fences and trees of the map data in lanes, and single roads that lie wrong, are the next step.
+
 ## Next
 
 - Marina first, photograph by photograph: nothing generic may be left in a place of which photographs exist, houses behind the first row included; then the same for the five Marina packs.
 - Times of day: morning, day, afternoon, sunset, dusk and night (`suns` in `world.ts`). Night, third round: crowns and edges of single towers after pictures, palms wound with lamps, judges who have not built it. Dusk and afternoon were compared with one photograph each only.
-- Weather (`weather.ts`): compare fog, rain, dust and summer with photographs of Dubai; sounds of rain, thunder and dust storms; roofs and arcades should stay dry.
+- Weather (`weather.ts`): compare summer with photographs of Dubai; sounds of rain, thunder and dust storms.
 - Living city (`living/`): 111 cranes, 7 hoists, 14 building plots with nets and welders, two road works and the site at Lake D of Jumeirah Lakes Towers stand, with sounds that nobody has listened to yet. Next: screens, sprinklers, the next cranes when their towers are in the map.
 - New foot and cycle bridges, boards of the renamed metro stations, sites of the Blue Line, Dubai Islands, the closed Floating Bridge.
 - Parks and halls (Global Village, IMG Worlds, Dubai Parks, World Trade Centre), hotels, hospitals, campuses.
@@ -49,6 +51,29 @@ names, 377,243 solids, 14,973 boards, 503,815 pieces of ways and 1,123 tiles: th
 ## Open searches
 
 - About 45 towers of Marina and JLT without a usable photograph; Latifa Tower's front; City Tower One; the back of McDonald's at Cluster M; the second tower of Viewz; entrances of the stations Red 23, 26, 29, 36, 39 and 41.
+
+## Owner's road audit of 26 December
+
+144 numbered cameras 48 m above the roads, five highway approaches and 37a Street, by day and night. Findings and what became of them:
+
+- Asphalt lost triangles along folds of the ground (`clip` in `solid.ts`): whole again since 032fb04, with tests in `dubai-drive-clip.test.mjs` and `dubai-drive-streets.test.mjs`. The first metres of ramps follow the ground (`roads.ts`), which closed 44 more places.
+- Seven street squares without furniture were asked for without end: `dubai-drive-sparse.test.mjs`. Whatever fails now waits four seconds.
+- A texture error while going from one landmark to another came from the material that three.js shares between all shadows: `close-up.ts`, `pictures.ts`, `dock.ts`, `dubai-drive-uploads.test.mjs`.
+- The repeated streaks on desert roads are sand in the wind (`sandAt` in `wind.ts`), not part of the road; softened and rarer since.
+- Open: the number of lanes of Dubai - Al Ain Road at Bukadra (three one way, five the other) needs dated pictures of every branch; one slip road of Sheikh Zayed Road at (-12966,12030) lies 15 cm below the lanes beside it.
+- The preview refuses requests for a while when one address loads thousands of files within minutes. Map files carry the stamp of their content (`stamped` in `format.ts`, `next.config.ts`), so that browsers keep them.
+
+## Owner's checks of the preview, 26 December (light, weather, districts, drives)
+
+- Rain and wet asphalt stop under roofs (`weather.ts`, shelter from the shadow maps of the street): Infinity Bridge 25.2791854,55.3032981, an arcade at Bay Square and a canopy in Academic City are dry, the open Marina quay stays wet.
+- Lamps on a bridge no longer light its underside, and pale walls beside lamps have an upper limit (`strayOn` and `lampLight` in `shaders.ts`). Cameras: 25.2791854,55.3032981; 25.0697165,55.1332604; 25.069598,55.135199.
+- Still water went back to lines of light made by chance whenever the automatic quality saved work, and mirrored the sky of the hour before. It keeps its mirror near a quay now, the reflections follow a change of the hour, and lines appear only where lamps stand (`reflect` and `mirrorCity` in `world.ts`, `outOfDate` in `reflections.ts`). Camera: 25.265613,55.301557, headings 201, 216 and 25.
+- Museum of the Future: the script glows, the steel between stays dark (`museum.ts`).
+- From high up: the ground round the emirate is no longer grey, gaps of the satellite are filled from round about (`blocks.py`), beyond the map follow NASA's pictures of the region by day and night, and streets glow from the air by the length and class of the roads (`around.py`, `cityLights` in `materials.ts`).
+- The automatic quality took a graphics card for overloaded that only slowed its clock: at an even 60 frames a second the picture fell to 62 %. It goes by late frames now (`governor.ts`).
+- Drives: what lies within the next three seconds of a drive loads first (`way` in `raiser.ts`, scores in `plan` of `world.ts`), and `#bench` reports the road 150 m ahead apart from the whole city.
+- No faults: the long shapes in the air at 5 m over Al Ras are the balconies of the house in which that camera stands; the pins inside The Myriad, Design District, the airport and Mall of the Emirates lie inside buildings.
+- Open: a model of the forecourts of Terminals 1 and 3 and a second menu entry for them; the signal at Marina Diamond 2 flashes only if a dated clip shows it; the shore and pontoons at Hatta need dated pictures; approaches of Dragon Mart, Dubai Hills and Silicon Oasis.
 
 ## Known faults
 

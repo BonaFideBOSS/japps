@@ -25,7 +25,7 @@ import { letters } from "./street-signs";
 
 /** Long and narrow side of the tower, storeys, top of the stone. */
 export const LONG = 33;
-export const WIDE = 20.1;
+export const WIDE = 23.4;
 const F = 3.33;
 export const TOP = 100.3;
 /** Floors above the ground floor; the ninth one is a high one for machines. */
@@ -35,11 +35,11 @@ const FLOORS = [
 ];
 const HIGH = 8;
 
-const STONE = paint("#bfab90", 0.13);
-const PALE = paint("#cab9a2", 0.13);
+const STONE = paint("#b99c7c", 0.13);
+const PALE = paint("#c4ab8d", 0.13);
 const GROOVE = paint("#85765f");
 const SOFFIT = paint("#b3a690", 0.08);
-const DARK = paint("#2f3230");
+const _DARK = paint("#2f3230");
 const STEEL = metal("#aab0b2", 0.06);
 const BLUE = { hex: "#3a6f9f", body: 0.78 };
 const WINDOW = { frame: "#3a4146", glass: "#2d5f95", bar: 0.05, depth: 0.05 };
@@ -189,74 +189,53 @@ function blueBand(m: Street) {
   }
 }
 
-/** Grey ribs that rise from the wall over a door towards the street. */
-function ribs(m: Street, x0: number, step: number) {
-  const f = new Faces();
-  const [under, over]: Point[][] = [
-    [
-      [0, 3.45],
-      [0.9, 3.62],
-      [1.7, 3.95],
-      [2.45, 4.42],
-    ],
-    [
-      [0, 4.2],
-      [0.9, 4.1],
-      [1.7, 4.18],
-      [2.45, 4.45],
-    ],
+/**
+ * Canopy over a door: seven broad steel blades side by side with a gap between them,
+ * high at the wall and drawn out to a thin tip that rises over the drive.
+ */
+function blades(m: Street, x0: number, step: number) {
+  const [steel, under] = [new Faces(), new Faces()];
+  const low: Point[] = [
+    [0, 3.42],
+    [0.9, 3.55],
+    [1.8, 3.86],
+    [2.75, 4.4],
+  ];
+  const high: Point[] = [
+    [0, 4.14],
+    [0.9, 4.06],
+    [1.8, 4.14],
+    [2.75, 4.46],
   ];
   for (const i of count(0, 6)) {
-    const x = x0 + i * step;
-    for (const s of [1, -1]) {
-      const at = x + s * 0.05;
-      for (const k of count(1, 3)) {
-        const [a, b, c, d] = [under[k - 1], under[k], over[k], over[k - 1]].map(
-          ([z, y]): [number, number, number] => [at, y, z],
-        );
-        if (s > 0) f.quad(b, a, d, c);
-        else f.quad(a, b, c, d);
-      }
-    }
+    const [a, b] = [x0 + i * step, x0 + i * step + step * 0.82];
     for (const k of count(1, 3)) {
-      const [[z0, y0], [z1, y1]] = [under[k - 1], under[k]];
-      const [a, b] = [x - 0.05, x + 0.05];
-      f.quad([a, y0, z0], [b, y0, z0], [b, y1, z1], [a, y1, z1]);
-      const [[u0, v0], [u1, v1]] = [over[k - 1], over[k]];
-      f.quad([a, v1, u1], [b, v1, u1], [b, v0, u0], [a, v0, u0]);
+      const [[z0, p0], [z1, p1]] = [low[k - 1], low[k]];
+      const [q0, q1] = [high[k - 1][1], high[k][1]];
+      under.quad([a, p0, z0], [b, p0, z0], [b, p1, z1], [a, p1, z1]);
+      steel.quad([a, q1, z1], [b, q1, z1], [b, q0, z0], [a, q0, z0]);
+      steel.quad([b, p1, z1], [b, p0, z0], [b, q0, z0], [b, q1, z1]);
+      steel.quad([a, p0, z0], [a, p1, z1], [a, q1, z1], [a, q0, z0]);
     }
+    const [z, p, q] = [low[3][0], low[3][1], high[3][1]];
+    steel.quad([a, p, z], [b, p, z], [b, q, z], [a, q, z]);
   }
-  f.into(m, metal("#9a9da0", 0.12));
-  // Slats across them.
-  const end = x0 + step * 6;
-  for (const k of count(0, 8)) {
-    const z = 0.2 + k * 0.26;
-    const y = 3.62 + 0.13 * z * z;
-    m.box(
-      [(x0 + end) / 2, y, z],
-      [step * 6, 0.03, 0.17],
-      metal("#7f8487"),
-      0,
-      0.3,
-    );
-  }
-  m.box([(x0 + end) / 2, 3.4, 0.06], [step * 6 + 0.4, 0.85, 0.1], STEEL);
+  steel.into(m, metal("#a4a8aa", 0.12));
+  under.into(m, paint("#4d5254", 0.06));
 }
 
-/** Deep porch with a glass door behind the ribs; `x0` and `x1` are its sides. */
+/** Deep porch with a glass door behind the blades; `x0` and `x1` are its sides. */
 function porch(m: Street, [x0, x1]: Point, door: Point) {
-  const back = -2.2;
+  const back = -1.35;
   const f = new Faces();
   const hole: Hole = [x0, x1, 0, 3.42];
   lining(f, hole, 0, back);
   pierced(f, hole, [[...door, 0, 3.05]], back);
   f.into(m, STONE, SOFFIT);
-  glazed(m, [...door, 0.02, 3.05], back - 0.06, [3, 3], {
-    frame: "#a4a9aa",
-    glass: "#2a3236",
-    bar: 0.06,
-    depth: 0.05,
-  });
+  // Dark panes: lights above, fixed glass at the sides, the door in the middle.
+  const dark = { frame: "#5b6062", glass: "#171d1f", bar: 0.07, depth: 0.05 };
+  glazed(m, [...door, 2.35, 3.05], back - 0.06, [4, 1], dark);
+  glazed(m, [...door, 0.02, 2.35], back - 0.06, [4, 2], dark);
   near(m, () => {
     for (const x of [x0 + 0.8, x1 - 0.8])
       m.box([x, 3.36, -1], [0.22, 0.05, 0.22], paint("#fff1d6", 0.8));
@@ -307,16 +286,16 @@ export function longFront(m: Street, named: boolean) {
     for (const x of [0.8, 7.85, 15.9, 25.2, 32.2])
       m.box([x, 3, 0.09], [0.34, 0.2, 0.17], paint("#d8d6cf", 0.7));
   });
-  porch(m, porches[0], [2.6, 5.6]);
-  porch(m, porches[1], [27.4, 30.4]);
-  ribs(m, 1.75, 0.9);
-  ribs(m, 25.85, 0.9);
+  porch(m, porches[0], [2.3, 6.8]);
+  porch(m, porches[1], [26.2, 30.7]);
+  blades(m, 1.5, 0.86);
+  blades(m, 25.6, 0.86);
   if (!named) return;
   const look = {
     font: "bold",
-    color: "#cfc9b6",
+    color: "#a59a83",
     metal: true,
-    side: "#8f8a7c",
+    side: "#5d5648",
     deep: 0.12,
     free: true,
     light: "back",
@@ -420,14 +399,14 @@ function cornerBalcony(
 /** A narrow side above its ground floor: x runs from corner to corner. */
 export function shortFront(m: Street, from = 0) {
   const strips: Point[] = [
-    [3.8, 9],
-    [11.1, 16.3],
+    [4.4, 10.4],
+    [13, 19],
   ];
   const f = new Faces();
   for (const span of [
-    [3, 3.8],
-    [9, 11.1],
-    [16.3, 17.1],
+    [3.6, 4.4],
+    [10.4, 13],
+    [19, 19.8],
   ] as Point[]) {
     strip(f, span, [Math.max(from, 0) - 0.6, TOP], 0);
     grooves(
@@ -446,13 +425,13 @@ export function shortFront(m: Street, from = 0) {
     strip(f, span(0, 0.45), [from - 0.6, TOP], 0);
     // The high storey for machines has a blank wall here.
     const doors = FLOORS.filter((y, i) => y >= from - 1 && i !== HIGH).map(
-      (y): Hole => [...span(0.9, 2.5), y + 0.05, y + 2.25],
+      (y): Hole => [...span(1.1, 3), y + 0.05, y + 2.25],
     );
-    pierced(f, [...span(0.45, 3), Math.max(from, 0) - 0.6, TOP], doors, -1.4);
+    pierced(f, [...span(0.45, 3.6), Math.max(from, 0) - 0.6, TOP], doors, -1.4);
     for (const h of doors) glazed(m, h, -1.45, [2, 1], ROOM);
     for (const [p, turn] of [
       [0.45, 1],
-      [3, -1],
+      [3.6, -1],
     ]) {
       const path: Point[] = [
         [x(p), -1.4],
@@ -462,7 +441,7 @@ export function shortFront(m: Street, from = 0) {
     }
     for (const [i, y] of FLOORS.entries())
       if (y >= from - 1 && i !== HIGH)
-        cornerBalcony(m, span(0.3, 3), y, i > HIGH ? 1.15 : 0.7, !s);
+        cornerBalcony(m, span(0.3, 3.6), y, i > HIGH ? 1.15 : 0.7, !s);
   }
   f.into(m, STONE);
 }
@@ -482,51 +461,58 @@ export function crown(m: Street) {
     },
     SOFFIT,
   );
-  const low = { frame: "#2c3a48", glass: "#2c4a6b", bar: 0.05, depth: 0.03 };
-  // A screen of glass round the roof, higher over the middle.
+  const blue = { frame: "#7f95ab", glass: "#2c62a6", bar: 0.05, depth: 0.03 };
+  // Two storeys of blue mirror glass over the stone, a pale band between them.
   const walls: [Point, Point][] = [
     [
-      [0.5, -0.5],
-      [L - 0.5, -0.5],
+      [0.4, -0.4],
+      [L - 0.4, -0.4],
     ],
     [
-      [L - 0.5, -0.5],
-      [L - 0.5, -W + 0.5],
+      [L - 0.4, -0.4],
+      [L - 0.4, -W + 0.4],
     ],
     [
-      [L - 0.5, -W + 0.5],
-      [0.5, -W + 0.5],
+      [L - 0.4, -W + 0.4],
+      [0.4, -W + 0.4],
     ],
     [
-      [0.5, -W + 0.5],
-      [0.5, -0.5],
+      [0.4, -W + 0.4],
+      [0.4, -0.4],
     ],
   ];
+  const [pale, cap] = [paint("#a9aca2", 0.1), paint("#6d7f92", 0.06)];
   for (const [i, [a, b]] of walls.entries())
     on(m, a, b, TOP, (w) => {
-      glazed(m, [0, w, 0, 3], 0, [i % 2 ? 9 : 15, 2], low);
-      m.box([w / 2, 3, -0.1], [w, 0.12, 0.3], STEEL);
+      const n = i % 2 ? 14 : 20;
+      glazed(m, [0, w, 0, 5], 0, [n, 4], blue);
+      glazed(m, [0, w, 5.9, 8.6], 0, [n, 2], blue);
+      const f = new Faces();
+      strip(f, [0, w], [5, 5.9], 0.01);
+      f.into(m, pale);
     });
+  m.plate({ y: TOP + 8.6, p: walls.map(([a]) => a) }, cap);
+  // The middle rises on, a long wall of stone with glass between two fins at its ends.
+  const [z0, z1, high] = [-W / 2 - 4.6, -W / 2 + 4.6, TOP + 18];
+  chest(m, [0.7, L - 0.7], [TOP, high - 0.7], [z0 + 0.2, z1 - 0.2], STONE);
   for (const [a, b] of [
     [
-      [L + 0.02, -6.9],
-      [L + 0.02, -13.2],
+      [L - 0.35, z1],
+      [L - 0.35, z0],
     ],
     [
-      [-0.02, -13.2],
-      [-0.02, -6.9],
+      [0.35, z0],
+      [0.35, z1],
     ],
   ] as [Point, Point][])
-    on(m, a, b, TOP - 2, (w) => {
-      glazed(m, [0.6, w - 0.6, 2, 12.6], -0.6, [4, 8], low);
+    on(m, a, b, TOP, (w) => {
+      glazed(m, [1.2, w - 1.2, 0, 17.2], 0.02, [6, 14], blue);
       for (const [p, q] of [
-        [0, 0.65],
-        [w - 0.65, w],
+        [0, 1.2],
+        [w - 1.2, w],
       ] as Point[])
-        chest(m, [p, q], [0, 13], [-2.4, 0.12], STONE);
-      m.box([w / 2, 12.6, -1.4], [w, 0.3, 2.2], DARK);
+        chest(m, [p, q], [-0.4, 18], [-3, 0.4], STONE);
     });
-  chest(m, [1.2, L - 1.2], [TOP + 3, TOP + 9.4], [-13, -7.1], paint("#5a6876"));
 }
 
 /** Bodies that fill the house behind its fronts, and its shade on the ground. */

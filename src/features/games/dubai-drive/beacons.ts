@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { MIRRORED } from "./layers";
 import { shared } from "./shaders";
+import { lampThrough, weatherUniforms } from "./weather";
 
 /** Buildings from this height on carry them, in metres. */
 export const TALL = 110;
@@ -33,8 +34,13 @@ export class Beacons {
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      uniforms: { uTime: shared.uTime, uAir: shared.uAir },
+      uniforms: {
+        uTime: shared.uTime,
+        uAir: shared.uAir,
+        uFog: weatherUniforms.uFog,
+      },
       vertexShader: /* glsl */ `
+${lampThrough}
 uniform float uTime; uniform vec2 uAir; varying float vLit;
 void main() {
   vec4 p = modelViewMatrix * vec4(position, 1.);
@@ -42,8 +48,11 @@ void main() {
   float far = length(p.xyz), own = fract(position.x * .137 + position.z * .071);
   // Thirty to forty flashes a minute, each fading in and out like a bulb.
   float beat = fract(uTime / (1.5 + .5 * own) + own);
-  vLit = (.08 + smoothstep(0., .12, beat) * smoothstep(.55, .38, beat)) * exp(-uAir.x * far * .5);
-  gl_PointSize = clamp(3600. / far, 3.6, 30.);
+  vLit = (.08 + smoothstep(0., .12, beat) * smoothstep(.55, .38, beat)) * exp(-uAir.x * far * .5) * lampThrough((modelMatrix * vec4(position, 1.)).xyz);
+  gl_PointSize = clamp(3600. / far, 2.4, 30.);
+  // A lamp smaller than its pixels pales with the distance. The hundreds of a district
+  // twenty kilometres off would flow together into one red blot.
+  vLit *= mix(1., .09, smoothstep(2200., 13000., far));
   if (position.y < -90.) gl_Position = vec4(0., 0., 2., 1.);
 }`,
       fragmentShader: /* glsl */ `

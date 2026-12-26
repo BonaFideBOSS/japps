@@ -2,25 +2,19 @@
 // red board, louvred doors beside it, the canopy with the name of the house and
 // the entrance of polished steel with the flags of the Emirates. Same frame as
 // kg-panoramic.ts; words as on photographs of December 2026, without numbers.
-import {
-  facade,
-  lamp,
-  louvres,
-  metal,
-  paint,
-  paved,
-  turned,
-  type Vec,
-} from "./coat";
+import { facade, lamp, louvres, metal, paint, turned, type Vec } from "./coat";
 import { count } from "./kg-kit";
+import { groceries, order, toys, trolley } from "./kg-prints";
 import type { Point } from "./kit";
+import { hung } from "./seba-walls";
 import { ROOMS, roomPane } from "./shop-front";
+import type { Room } from "./shop-room";
 import { near, pane, rod, type Street } from "./street-kit";
-import { blade, board, letters, picture, shape } from "./street-signs";
+import { blade, board, letters, shape } from "./street-signs";
 
 const LOW = 0.14;
-const WINE = "#6b2833";
-const STEEL = metal("#bdbbb4", 0.1);
+const WINE = "#7d2f3a";
+const STEEL = metal("#8f8e89", 0.08);
 const GREY = paint("#a9aba7", 0.08);
 const DARK = paint("#1b1d1e", 0.03);
 const PALE = paint("#d8d4c8", 0.12);
@@ -32,17 +26,18 @@ const room = (
   [x0, x1]: Point,
   [y0, y1]: Point,
   z: number,
-  look: (typeof ROOMS)[keyof typeof ROOMS],
+  look: Room,
 ) => {
   const w = x1 - x0;
-  m.at((x0 + x1) / 2, y0, z, 0, () =>
+  // A room counts from its own left foot.
+  m.at(x0, y0, z, 0, () =>
     roomPane(
       m,
       [
-        [-w / 2, 0],
-        [w / 2, 0],
-        [w / 2, y1 - y0],
-        [-w / 2, y1 - y0],
+        [0, 0],
+        [w, 0],
+        [w, y1 - y0],
+        [0, y1 - y0],
       ],
       { room: look, wide: w, high: y1 - y0 },
     ),
@@ -52,13 +47,28 @@ const room = (
 /** Halls with dark stone and wood, as one sees them from the bright street. */
 export const HALL = {
   ...ROOMS.lobby,
-  wall: "#4f4940",
-  floor: "#837f77",
-  ceiling: "#8f8a80",
-  bright: 0.34,
+  wall: "#2c2925",
+  floor: "#c9cac6",
+  ceiling: "#77736b",
+  wood: "#3a352f",
+  bright: 0.3,
 };
-/** Shelves full of colours in a room without daylight. */
-const SHELVES = { ...ROOMS.supermarket, wall: "#6b645a", bright: 0.45 };
+/** A small dark shop, its shelves full to the ceiling with small coloured things. */
+const SHELVES: Room = {
+  ...ROOMS.supermarket,
+  wall: "#1f1c19",
+  floor: "#5d4f40",
+  ceiling: "#2d2a26",
+  wood: "#2f2b27",
+  goods: "#c8364e",
+  mixed: 0.9,
+  cell: [0.09, 0.2],
+  shelves: [1, 2.6],
+  middle: "none",
+  window: "none",
+  bright: 0.3,
+  deep: 2.4,
+};
 
 /** Doors of white slats for the electricity, a bin before them. */
 function louvred(m: Street) {
@@ -126,7 +136,7 @@ function louvred(m: Street) {
 /** The shop: board, prints, open door and glass. */
 function shop(m: Street) {
   const deep = 0.45;
-  m.box([6.35, LOW, -2.2], [7.75, 4.7, 4.1], PALE);
+  m.box([6.35, LOW, -2.2], [7.75, 4.62, 4.1], DARK);
   m.box([6.33, 2.96, deep / 2], [7.7, 1.86, deep], paint(WINE, 0.35));
   m.box([6.33, 4.82, deep / 2 - 0.06], [7.76, 0.05, deep + 0.1], DARK);
   const face = deep + 0.004;
@@ -158,13 +168,13 @@ function shop(m: Street) {
   word("اكسبرس", 7.05, 3.56, 0.18, 1.05);
   word("ميني مارت", 8.2, 3.16, 0.26, 1.75, mini);
   for (const x of [5.3, 7.15]) {
-    shape(m, "leaf", [x, 4.42, face], 0, {
+    shape(m, "leaf", [x - 0.03, 4.23, face + 0.075], 0, {
       size: 0.27,
       color: "#2f9a57",
       roll: 0.5,
     });
-    shape(m, "leaf", [x + 0.17, 4.4, face], 0, {
-      size: 0.2,
+    shape(m, "leaf", [x + 0.09, 4.25, face + 0.08], 0, {
+      size: 0.22,
       color: "#a9cf95",
       roll: -0.3,
     });
@@ -195,7 +205,7 @@ function shop(m: Street) {
       color: "#ece6e4",
       weight: 500,
     });
-  goods(m, 4.22, 1.85, 0.064);
+  groceries(m, [4.22, 1.92, 0.066], 1.02);
   m.box([4.2, 0.3, 0.063], [1.46, 0.98, 0.008], paint("#eef0ee", 0.2));
   m.box([4.62, 1.02, 0.07], [0.5, 0.11, 0.008], paint("#b3243f", 0.2));
   letters(m, "FREE HOME", [4.62, 1.19, 0.07], 0, {
@@ -223,7 +233,7 @@ function shop(m: Street) {
     color: "#f0592a",
     weight: 800,
   });
-  m.box([4.78, 0.42, 0.069], [0.22, 0.5, 0.008], paint("#2f3238", 0.1));
+  order(m, [4.2, 0.79, 0.071]);
   // The way in between two posts, shelves behind it.
   room(m, [5.12, 6.45], [LOW, 2.85], -0.16, SHELVES);
   m.box([5.08, LOW, 0], [0.16, 2.8, 0.3], GREY);
@@ -239,26 +249,27 @@ function shop(m: Street) {
     { hex: "#a8c9bd", body: 0.1 },
   );
   m.box([7.13, LOW, 0.03], [1.32, 1.22, 0.05], paint(WINE, 0.2));
-  letters(m, "FILL YOUR", [7.35, 1, 0.06], 0, {
+  toys(m, [7.15, 2.15, 0.03], 1.25, 1.4);
+  letters(m, "FILL YOUR", [7.42, 0.98, 0.06], 0, {
     high: 0.1,
-    wide: 0.75,
+    wide: 0.6,
     color: "#ffffff",
     weight: 800,
   });
-  letters(m, "CART!", [7.45, 0.85, 0.06], 0, {
+  letters(m, "CART!", [7.5, 0.83, 0.06], 0, {
     high: 0.1,
-    wide: 0.42,
+    wide: 0.36,
     color: "#f2c230",
     weight: 800,
   });
-  goods(m, 7.05, 0.52, 0.06, 0.6);
+  trolley(m, [6.88, 0.6, 0.058], 0.78);
   m.box([7.13, 1.17, 0.062], [1.05, 0.15, 0.008], paint("#eef0ee", 0.2));
   // Green glass from floor to board.
   m.sheet(
     1,
     1,
     (u, v) => [7.84 + 2.38 * u, 0.1 + 2.86 * v, 0.02],
-    facade("#1d2624", "#2c5d4d", {
+    facade("#0f1513", "#12302a", {
       pane: 1.19,
       storey: 2.86,
       band: 0.01,
@@ -270,13 +281,13 @@ function shop(m: Street) {
   for (const x of [7.83, 9.03, 10.2])
     m.box([x, 0.1, 0.04], [0.05, 2.86, 0.07], paint("#30413c", 0.08));
   // Its sign at the corner, read by those who come along the pavement.
-  blade(m, [2.36, 4.38, 0.02], 0, {
+  blade(m, [2.36, 4.3, 0.5], 0, {
     w: 1.5,
     h: 1.2,
     deep: 0.24,
     gap: 0.04,
-    color: "#4d2029",
-    rim: "#8a8d8c",
+    color: "#5f2831",
+    rim: "#c9cccb",
     rows: [
       { words: "carryfood", high: 0.22, color: "#d9ccd1", italic: true },
       { words: "Minimart", high: 0.09, color: "#6f9a45", align: "right" },
@@ -284,39 +295,6 @@ function shop(m: Street) {
       { words: "ميني مارت", high: 0.09, color: "#8f7d45", align: "left" },
     ],
   });
-}
-
-/** Fruit, bread and greens of a print, heaped as in a bag. */
-function goods(m: Street, x: number, y: number, z: number, k = 1) {
-  picture(m, [x, y, z], 0, {
-    w: 1.16 * k,
-    h: 0.92 * k,
-    seed: 7,
-    colors: [WINE, "#d99a45"],
-    glow: 0.3,
-  });
-  for (const [u, v, size, color] of [
-    [-0.42, 0.12, 0.3, "#d8a866"],
-    [-0.24, 0.34, 0.24, "#e9e2c4"],
-    [0.02, 0.42, 0.22, "#7f9a34"],
-    [0.05, 0.12, 0.34, "#e08a3a"],
-    [0.3, 0.3, 0.26, "#e8c08a"],
-    [-0.12, -0.08, 0.26, "#c93a4a"],
-    [0.44, -0.08, 0.28, "#d8344a"],
-    [0.22, -0.06, 0.24, "#f0d048"],
-    [-0.3, -0.18, 0.24, "#d9762f"],
-    [0.1, -0.26, 0.26, "#eef0e6"],
-  ] as [number, number, number, string][])
-    shape(m, "disc", [x + u * k, y + v * k, z + 0.006], 0, {
-      size: size * k,
-      color,
-      layer: 1,
-    });
-  m.box(
-    [x, y - 0.5 * k, z + 0.004],
-    [0.72 * k, 0.22 * k, 0.008],
-    paint("#8a4a2c", 0.12),
-  );
 }
 
 /** Steel round the entrance, glass doors and a lit hall behind, flags. */
@@ -329,7 +307,7 @@ function entrance(m: Street) {
     m.box([(x0 + x1) / 2, LOW, z - 0.65], [x1 - x0, 2.74, 1.3], STEEL);
   m.box([11.83, 2.88, z - 0.62], [5.17, 0.35, 1.36], STEEL);
   // Dark green glass of the hall, left, right and above.
-  const glass = facade("#1e2a27", "#1f4a3d", {
+  const glass = facade("#121917", "#143329", {
     pane: 1.3,
     storey: 2.35,
     band: 0.02,
@@ -344,9 +322,9 @@ function entrance(m: Street) {
     m.sheet(
       1,
       1,
-      (u, v) => [x0 + (x1 - x0) * u, y0 + (5.2 - y0) * v, 0.3],
+      (u, v) => [x0 + (x1 - x0) * u, y0 + (CANOPY - y0) * v, 0.3],
       glass,
-      [x1 - x0, 5.2 - y0],
+      [x1 - x0, CANOPY - y0],
     );
   room(m, [9.6, 14], [LOW, 2.88], -0.28, HALL);
   const clear = (x0: number, x1: number, at: number, body: number) =>
@@ -413,10 +391,10 @@ function entrance(m: Street) {
       },
       paint(hex, 0.12),
     );
-  cloth(9.38, 10.85, 3.33, 4.43, FLAG.red);
-  cloth(10.85, 14.3, 4.09, 4.43, FLAG.green);
-  cloth(10.85, 14.3, 3.58, 4.09, FLAG.white);
-  cloth(10.85, 14.3, 3.33, 3.58, "#1c1c1e");
+  cloth(9.38, 10.85, 3.33, 4.76, FLAG.red);
+  cloth(10.85, 14.3, 4.3, 4.76, FLAG.green);
+  cloth(10.85, 14.3, 3.68, 4.3, FLAG.white);
+  cloth(10.85, 14.3, 3.33, 3.68, "#1c1c1e");
   for (const x of [9.86, 13.26]) {
     m.box([x + 0.21, 2.24, -0.17], [0.42, 0.56, 0.01], paint(FLAG.red, 0.12));
     for (const [k, hex] of ["#1c1c1e", FLAG.white, FLAG.green].entries())
@@ -440,37 +418,46 @@ function entrance(m: Street) {
     );
 }
 
-/** The canopy: grey plates below, a white edge, the name standing on it. */
+/** Underside of the canopy, level with the board of the shop and the long flag. */
+export const CANOPY = 4.8;
+/** The canopy: anthracite plates below, a white edge, the name before it. */
 function canopy(m: Street) {
   const ring: Point[] = [
-    [7, 1.1],
-    [5, 5.45],
-    [18.8, 5.45],
+    [8.05, 1.1],
+    [5.56, 5.58],
+    [18.8, 5.58],
     [20.4, 0.3],
   ];
-  m.solid(ring, 5.2, 5.72, paint("#d9dddf", 0.15), paint("#9fa4a4", 0.05));
-  m.plate({ y: 5.195, p: ring }, paved("#8e9194", 1.97, 1.6, 0.08));
+  const top = CANOPY + 0.56;
+  m.solid(ring, CANOPY, top, metal("#c3ccd3", 0.15), paint("#9fa4a4", 0.05));
+  m.plate({ y: CANOPY - 0.005, p: ring }, hung("#53565a", 2.6, 1.95, 0.06));
   for (const x of count(0, 4).map((k) => 8.98 + k * 1.97))
     turned(
       m,
-      [x, 5.165, 3.4],
+      [x, CANOPY - 0.035, 3.4],
       [
         [0, 0],
         [0.125, 0],
         [0.14, 0.028],
       ],
-      lamp("#f4efe2", 0.9),
+      lamp("#e9e6da", 0.7),
       14,
     );
-  letters(m, "PANORAMIC", [8.56, 6.07, 5.28], 0, {
-    high: 0.62,
-    wide: 3.85,
-    color: "#59636b",
-    side: "#15171a",
-    deep: 0.2,
-    weight: 800,
-    free: true,
-  });
+  // Letters of satin steel on the edge, as high as it is; the second is turquoise.
+  for (const [words, x, wide, color] of [
+    ["P", 7.6, 0.31, "#8c98a3"],
+    ["A", 7.88, 0.37, "#3fa3b8"],
+    ["NORAMIC", 9.47, 2.78, "#8c98a3"],
+  ] as [string, number, number, string][])
+    letters(m, words, [x, CANOPY + 0.25, 5.72], 0, {
+      high: 0.5,
+      wide,
+      color,
+      side: words === "A" ? "#1d6f80" : "#1b1d20",
+      deep: 0.13,
+      weight: 800,
+      free: true,
+    });
 }
 
 /** Rendered wall of the yard next door, on a plinth. */

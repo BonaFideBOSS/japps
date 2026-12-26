@@ -1,6 +1,7 @@
 // Lets the city be heard: starts and stops with the page, asks the sound worker
 // for what is needed next and tells the mixer where the listener is. Loaded only
 // once the player has clicked or pressed a key with the sound turned on.
+import { stamped } from "../format";
 import { BLOCK, type MapIndex, TILE } from "../grid";
 import { heard } from "../living/heard";
 import type { Pose } from "../places";
@@ -357,7 +358,7 @@ export class Ambience {
 
   private async loadExtras(signal: AbortSignal) {
     const read = (name: string) =>
-      fetch(`/dubai/${name}.json`, { signal })
+      fetch(stamped(`/dubai/${name}.json`), { signal })
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null);
     const [places, flags] = await Promise.all([read("sounds"), read("flags")]);

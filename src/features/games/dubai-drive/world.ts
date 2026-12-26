@@ -20,8 +20,9 @@ import {
   plantShare,
   whenGrown,
 } from "./foliage";
-import { fetchPacked } from "./format";
-import type { MeshData, TileData } from "./geometry";
+import { footingAt } from "./footings";
+import { fetchPacked, stamped } from "./format";
+import type { Lanes, MeshData, TileData } from "./geometry";
 import { Governor } from "./governor";
 import { BLOCK, heightAt, type MapIndex, STEP, TILE, toLatLon } from "./grid";
 import { type Label, LabelLayer } from "./labels";
@@ -40,6 +41,7 @@ import {
 } from "./layers";
 import { Living } from "./living/index";
 import {
+  AROUND,
   buildingMaterial,
   fitRange,
   type GroundUniforms,
@@ -447,14 +449,7 @@ export class World {
       }),
       "dubai-solar",
     ),
-    lamp: new THREE.PointsMaterial({
-      vertexColors: true,
-      size: 9,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      map: glowTexture(),
-    }),
+    lamp: lampPoints(),
   };
   private foliage: Foliage;
   private detail: THREE.WebGLRenderTarget;
@@ -670,11 +665,12 @@ export class World {
         })),
     ];
     this.scene.matrixWorldAutoUpdate = false;
-    // Leave cores for the page, the browser and later the physics.
-    const helpers = Math.min(
-      Math.max(Math.floor((navigator.hardwareConcurrency ?? 4) / 3), 2),
-      4,
-    );
+    // Leave cores for the page, the browser and later the physics. They only work while
+    // something new comes into sight.
+    const cores = navigator.hardwareConcurrency ?? 4;
+    const helpers = window.matchMedia("(pointer: coarse)").matches
+      ? 2
+      : Math.min(Math.max(Math.floor(cores / 2) - 1, 2), 4);
     for (let i = 0; i < helpers; i++) {
       const worker = new Worker(new URL("./worker.ts", import.meta.url), {
         type: "module",
@@ -960,32 +956,50 @@ export class World {
 
   // ----- scenery that is always present -----
 
+  /** Light of all streets as seen from far; every world brings its own picture. */
+  private lit: THREE.Texture | null = null;
   private addHorizon() {
     const { nx, ny, x0, z0 } = this.index;
-    const photo = { value: null as THREE.Texture | null };
-    this.pack({ file: "overview.webp", wide: 2048, high: 1024 }).then(
-      (image) => {
-        if (this.disposed) return;
-        photo.value = this.texture(image, true);
-        this.city?.forget();
-      },
-      () => this.fail("Part of the map did not load. Check your connection."),
-    );
-    // The picture's edge pixels stretch outwards to meet the horizon.
-    const reach = 5;
+    const pictures = {
+      own: { value: null as THREE.Texture | null },
+      day: { value: null as THREE.Texture | null },
+      night: { value: null as THREE.Texture | null },
+    };
+    shared.uLitBox.value.set(x0, z0, 1 / (nx * BLOCK), 1 / (ny * BLOCK));
+    for (const [slot, file, wide, high] of [
+      [pictures.own, "overview.webp", 2048, 1024],
+      [pictures.day, "around.webp", 1024, 1024],
+      [pictures.night, "around-night.webp", 1024, 1024],
+      [shared.uLit, "lights.webp", 2048, 1024],
+    ] as const)
+      this.pack({ file, wide, high }).then(
+        (image) => {
+          if (this.disposed) return;
+          slot.value = this.texture(image, true);
+          if (slot === shared.uLit) this.lit = slot.value;
+          this.city?.forget();
+        },
+        () => this.fail("Part of the map did not load. Check your connection."),
+      );
     // Many small squares: two triangles hundreds of kilometres long lose so much
     // precision that they flicker through the ground next to the camera.
-    const geometry = new THREE.PlaneGeometry(nx * BLOCK, ny * BLOCK, 80, 60);
-    const uv = geometry.getAttribute("uv");
+    const { wide, high } = AROUND;
+    const geometry = new THREE.PlaneGeometry(wide, high, 96, 72);
+    geometry.rotateX(-Math.PI / 2);
+    geometry.translate(AROUND.x + wide / 2, 0, AROUND.z + high / 2);
+    // Where a corner lies in the picture of the map itself, from its lower left.
+    const [at, uv] = [
+      geometry.getAttribute("position"),
+      geometry.getAttribute("uv"),
+    ];
     for (let k = 0; k < uv.count; k++)
       uv.setXY(
         k,
-        (uv.getX(k) - 0.5) * reach + 0.5,
-        (uv.getY(k) - 0.5) * reach + 0.5,
+        (at.getX(k) - x0) / (nx * BLOCK),
+        1 - (at.getZ(k) - z0) / (ny * BLOCK),
       );
-    geometry.scale(reach, reach, 1).rotateX(-Math.PI / 2);
-    const plane = new THREE.Mesh(geometry, horizonMaterial(photo));
-    plane.position.set(x0 + (nx * BLOCK) / 2, -14, z0 + (ny * BLOCK) / 2);
+    const plane = new THREE.Mesh(geometry, horizonMaterial(pictures));
+    plane.position.y = -14;
     // So large a plane has too coarse a depth near the camera and would cover
     // the streets, so it is drawn last, only where nothing else has been.
     plane.renderOrder = 101;
@@ -1120,7 +1134,9 @@ export class World {
   private flags = new Flags();
   private async loadFlags() {
     try {
-      const poles = readPoles(await (await fetch(`${BASE}/flags.json`)).json());
+      const poles = readPoles(
+        await (await fetch(stamped(`${BASE}/flags.json`))).json(),
+      );
       if (this.disposed) return;
       this.flags.raise(poles);
       this.settleFlags();
@@ -1683,6 +1699,7 @@ export class World {
   }
 
   private removeTile(key: string, tile: Tile) {
+    this.dropLanes(key);
     this.scene.remove(tile.group);
     this.town.dock.forget(tile.group.children);
     const sharedGeometry = new Set<THREE.BufferGeometry>([
@@ -1828,6 +1845,16 @@ export class World {
       this.quality.models,
       this.view,
       goal && new THREE.Vector3(goal.x, goal.altitude, goal.z),
+      goal || this.speed < 6 || !low
+        ? []
+        : [1.5, 3].map((s) => {
+            const on = Math.min(s, 300 / this.speed);
+            return new THREE.Vector3(
+              cam.x + this.going.x * on,
+              cam.y,
+              cam.z + this.going.z * on,
+            );
+          }),
     );
     this.nearTowers.plan(cam);
     let pending = raising ? 1 : 0;
@@ -1835,6 +1862,11 @@ export class World {
     let paved = Number.POSITIVE_INFINITY;
     let near = false;
     const below = { ...pose, altitude: 0 };
+    const { x, z } = goal ?? pose;
+    /** The square of 8 km in which the camera is, or will be. */
+    const own = [x - this.index.x0, z - this.index.z0]
+      .map((v) => Math.floor(v / BLOCK))
+      .join("_");
     for (const [key, kind] of this.blockKinds) {
       const [i, j] = key.split("_").map(Number);
       const d = this.reach(i, j, BLOCK) - pose.altitude * 0.8;
@@ -1872,7 +1904,7 @@ export class World {
         if (flat < 4000) pending += 1;
         if (!state)
           wanted.push({
-            score: flat,
+            score: key === own ? -1 : flat,
             run: () => this.requestBlock(key, i, j, kind),
           });
       }
@@ -1887,7 +1919,10 @@ export class World {
         ready++;
         if (Math.min(d, then) > radius * 1.35) this.removeTile(key, state);
         else {
-          paved = Math.min(paved, this.sort(state, i, j));
+          const open = this.sort(state, i, j);
+          // Its own roads are on the card now as far as they show.
+          if (open === Number.POSITIVE_INFINITY) this.dropLanes(key);
+          else if (!this.firstLanes.has(key)) paved = Math.min(paved, open);
           if (
             Math.min(d, then) < this.quality.streets * 1.4 &&
             this.streetKeys.has(key)
@@ -1898,18 +1933,29 @@ export class World {
         continue;
       }
       // As long as it is missing, the coarse roads have to do there.
-      paved = Math.min(paved, this.reach(i, j, TILE, false, below));
+      if (!this.firstLanes.has(key))
+        paved = Math.min(paved, this.reach(i, j, TILE, false, below));
       if (then >= radius) continue;
       pending++;
       near ||= then < 500;
       if (!state && typeof this.blocks.get(`${i >> 2}_${j >> 2}`) === "object")
         wanted.push({
-          score: then * 0.8 - 500,
-          run: () => this.requestTile(key, i, j),
+          // Its roads and houses come before kerbs and signs that are further off.
+          score: then * 1.6 - 1000,
+          run: () => this.requestTile(key, i, j, then < 700),
         });
     }
     wanted.sort((a, b) => a.score - b.score);
-    for (const w of wanted.slice(0, Math.max(0, 5 - this.busy))) w.run();
+    // First of all the ground under the driver. Squares further off, asked for at the
+    // same moment, would keep the workers busy just when its roads are wanted.
+    const under = this.blockKinds.has(own) ? this.blocks.get(own) : null;
+    if (under === undefined) wanted[0]?.run();
+    else
+      for (const w of wanted.slice(
+        0,
+        Math.max(0, (under === "loading" ? 2 : 5) - this.busy),
+      ))
+        w.run();
     this.progress = ready + pending ? ready / (ready + pending) : 1;
     // The circle moves on with the camera until the next plan.
     this.paved = paved - this.speed * 0.5;
@@ -1957,6 +2003,44 @@ export class World {
     return 0.0024 / thrift.reach;
   }
 
+  /** Where the camera is. */
+  get eye(): THREE.Vector3Like {
+    return this.camera.position;
+  }
+
+  /**
+   * What a driver sees first: how much is missing of the road at these places, and in
+   * all, with its houses, kerbs and signs and the models beside it. The city further off
+   * does not count.
+   */
+  lacks(places: readonly THREE.Vector3Like[], beside = 60) {
+    let [road, rest] = [0, this.town.lacks(places, beside)];
+    const per = TILE / CHUNK;
+    let far = 0;
+    for (const { x, z } of places) {
+      far = Math.max(far, Math.hypot(x - places[0].x, z - places[0].z));
+      const [u, v] = [
+        (x - this.index.x0) / TILE,
+        (z - this.index.z0) / TILE,
+      ] as const;
+      const [i, j] = [Math.floor(u), Math.floor(v)];
+      const key = `${i}_${j}`;
+      if (!this.tileKeys.has(key)) continue;
+      const tile = this.tiles.get(key);
+      if (typeof tile !== "object") {
+        rest++;
+        if (!this.firstLanes.has(key)) road++;
+      } else if (this.streetKeys.has(key)) {
+        const square =
+          Math.floor((v - j) * per) * per + Math.floor((u - i) * per);
+        const street = tile.streets.get(square);
+        if (!street || street === "loading") rest++;
+      }
+    }
+    if (this.paved < far) road++;
+    return { road, all: road + rest };
+  }
+
   /** Bring in or drop the kerbs and furniture around the camera. */
   private settleStreets(
     key: string,
@@ -1992,12 +2076,14 @@ export class World {
         tile.streets.delete(square);
       } else if (!street && (goal ? there : d) < near)
         wanted.push({
-          score: d - 900,
+          score: d * 1.5 - 900,
           run: () => {
             tile.streets.set(square, "loading");
             this.ask(
               { type: "street", i, j, square },
               (i >> 2) + (j >> 2),
+              [],
+              true,
             ).then(
               (result) => {
                 if (this.disposed || this.tiles.get(key) !== tile) return;
@@ -2349,8 +2435,62 @@ export class World {
     );
   }
 
-  private requestTile(key: string, i: number, j: number) {
+  /** Roads of tiles whose houses are still being built: whoever drives needs them first. */
+  private firstLanes = new Map<string, THREE.Group>();
+
+  private requestLanes(key: string, i: number, j: number) {
+    const wanted = () =>
+      !this.disposed &&
+      this.tiles.get(key) === "loading" &&
+      !this.firstLanes.has(key);
+    this.ask<Lanes>({ type: "lanes", i, j }, (i >> 2) + (j >> 2), [], true)
+      .then(async ({ roads, structures }) => {
+        if (!wanted()) return;
+        const group = new THREE.Group();
+        const [x, z] = this.tileCentre(i, j);
+        group.position.set(x, 0, z);
+        for (const [parts, material] of [
+          [roads, this.materials.road],
+          [structures, this.materials.street],
+        ] as const)
+          for (const data of parts) {
+            const mesh = new THREE.Mesh(toGeometry(data), material);
+            mesh.receiveShadow = true;
+            if (parts === structures) casts(mesh, "large");
+            group.add(mesh);
+          }
+        group.traverse((o) => {
+          o.matrixAutoUpdate = false;
+          o.updateMatrix();
+        });
+        await this.town.dock.bring(group.children);
+        this.firstLanes.get(key)?.removeFromParent();
+        const late = !wanted();
+        this.firstLanes.set(key, group);
+        if (late) return this.dropLanes(key);
+        this.scene.add(group);
+        group.updateMatrixWorld(true);
+        this.stale();
+        this.sincePlan = 1;
+      })
+      // The whole tile is on its way and brings them as well.
+      .catch(() => {});
+  }
+
+  private dropLanes(key: string) {
+    const group = this.firstLanes.get(key);
+    if (!group) return;
+    this.firstLanes.delete(key);
+    group.removeFromParent();
+    this.town.dock.forget(group.children);
+    for (const o of group.children)
+      if (o instanceof THREE.Mesh) o.geometry.dispose();
+    this.stale();
+  }
+
+  private requestTile(key: string, i: number, j: number, near: boolean) {
     this.tiles.set(key, "loading");
+    if (near) this.requestLanes(key, i, j);
     this.ask<TileResult>(
       {
         type: "tile",
@@ -2385,7 +2525,7 @@ export class World {
   /** Height of whatever can be stood on: the ground, a terrace or a raised deck. */
   terrain(x: number, z: number): number | null {
     if (this.bareTerrain(x, z) === null) return null;
-    return terraceAt(x, z) ?? this.mapped(x, z);
+    return terraceAt(x, z) ?? footingAt(x, z) ?? this.mapped(x, z);
   }
 
   /** The ground or a deck of the map, on which models are set. */
@@ -2732,6 +2872,7 @@ export class World {
     const { fov } = this.camera;
     const high = this.renderer.domElement.height || 1;
     const pixel = (2 * Math.tan((fov * Math.PI) / 360)) / high;
+    this.rain.shelter(this.lights());
     const flash = this.rain.update(this.timer, dt, pixel, this.pace < 1);
     weatherUniforms.uRain.value.z = flash * (this.night ? 0.5 : 0.35);
     this.fill.intensity = this.calm * (1 + flash * 1.5);
@@ -2764,13 +2905,20 @@ export class World {
       pose.altitude,
       `${this.changes},${this.plots},${night},${this.gathered}`,
     );
-    // Loading comes first; a missing reflection is hardly noticed.
-    if (this.city && this.governor.effort.mirror && !this.arrived.length)
+    // Loading comes first; a missing reflection is hardly noticed. One of another hour
+    // is, so a change of the light is followed even while work is saved.
+    const mood = `${night},${shared.uDusk.value.r},${this.weather}`;
+    if (
+      this.city &&
+      !this.arrived.length &&
+      (this.governor.effort.mirror || this.city.outOfDate(mood))
+    )
       this.city.update(
         scene,
         this.camera.position,
-        `${this.changes >> 1},${night},${town.changes >> 4}`,
+        `${this.changes >> 1},${mood},${town.changes >> 4}`,
         this.clear,
+        mood,
       );
   }
   /** Squares of shop fronts put up so far. */
@@ -2796,10 +2944,12 @@ export class World {
     }
     const { d, x, z, own } = nearestInland(pose.x, pose.z);
     const level = mirrorLevel(this.camera) ?? own ?? this.terrain(x, z);
+    // Whoever stands at the quay looks into the mirror, also while work is saved:
+    // it is drawn less often then, and further away left out.
+    const saving = this.reach_ < 0.7;
     if (
-      d > 450 ||
-      pose.altitude > 260 ||
-      this.reach_ < 0.7 ||
+      d > (saving ? 60 : 450) ||
+      pose.altitude > (saving ? 40 : 260) ||
       level === null ||
       !waterInView(this.camera, 700)
     ) {
@@ -2808,7 +2958,7 @@ export class World {
       return;
     }
     const state = `${key},${this.changes},${this.night},${this.town.changes}`;
-    if (state === this.reflected || ++this.turn % 2) return;
+    if (state === this.reflected || ++this.turn % (saving ? 4 : 2)) return;
     if (!this.water.ready(this.renderer, this.scene)) return;
     this.reflected = state;
     this.water.draw(this.renderer, this.scene, this.camera, level);
@@ -3013,6 +3163,7 @@ export class World {
     for (const w of this.workers) w.terminate();
     this.town.dispose();
     this.nearTowers.dispose();
+    for (const key of [...this.firstLanes.keys()]) this.dropLanes(key);
     for (const [key, t] of this.tiles)
       if (typeof t === "object") this.removeTile(key, t);
     for (const [key, b] of this.blocks)
@@ -3028,6 +3179,8 @@ export class World {
     this.pool.dispose();
     for (const g of Object.values(this.rocks)) g.dispose();
     grids.clear();
+    this.lit?.dispose();
+    if (shared.uLit.value === this.lit) shared.uLit.value = null;
     this.environment?.dispose();
     this.water.dispose();
     for (const mesh of this.leafy.values()) mesh.dispose();
@@ -3238,6 +3391,37 @@ function isSculpted(relief: Int8Array | null, ti: number, tj: number) {
     for (let i = ti * n; i <= ti * n + n; i++)
       if (Math.abs(relief[j * (BLOCK / STEP + 1) + i]) > 4) return true;
   return false;
+}
+
+/** The heads of street lamps, one point each. */
+function lampPoints() {
+  const material = new THREE.PointsMaterial({
+    vertexColors: true,
+    size: 9,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    map: glowTexture(),
+  });
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying float vOff;")
+      .replace(
+        "#include <project_vertex>",
+        "#include <project_vertex>\nvOff = smoothstep(30., 170., -mvPosition.z);",
+      );
+    // Close by, the head itself dazzles and its glare fades softly round it; a ball of
+    // light as wide as its glow would hang there. Further off the two run together.
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying float vOff;")
+      .replace(
+        "#include <map_particle_fragment>",
+        `#include <map_particle_fragment>
+float r_ = length(gl_PointCoord - .5) * 2.;
+diffuseColor.a = mix(opacity * (exp(-r_ * r_ * 34.) + .06 * pow(max(1. - r_, 0.), 2.5)), diffuseColor.a, vOff);`,
+      );
+  };
+  return material;
 }
 
 function glowTexture() {

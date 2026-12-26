@@ -286,6 +286,8 @@ test("every landmark comes from the workers in two steps as the page would build
 const THIN = new Set([
   ...["-12486,26170", "13480,4175", "14037,3265", "-510,-4897"],
   ...["-3022,872", "-8940,6980", "2100,-7258", "86850,41748", "-13621,9250"],
+  // Lines of light: the frame on the V Hotel and the mast at the canal.
+  ...["-2014,1432", "-1981,1132"],
   // Chimneys of the power station and cranes of the port of Jebel Ali.
   ...["-15300,14620", "-20800,18200"],
   // Rings, see HOLLOW in bodies.mjs, and the open lace of the funnels.
@@ -580,6 +582,41 @@ test("what is large, near and in view is built first, and nothing twice", async 
   assert.ok(drop.every((p) => far(p, [0, 0]) > 5000));
   raiser.dispose();
   assert.ok(NearbyWorker.all.every(({ gone }) => gone));
+});
+
+test("on a drive the fronts along the road ahead come first", async () => {
+  await calm();
+  const { raiser } = hire(NearbyWorker);
+  while (!raiser.complete) await pause();
+  // Along the ring road of Jumeirah Lakes Towers, 90 m of it every three seconds.
+  const [x, z] = [-13180, 13730];
+  const eye = new THREE.Vector3(x, 6, z);
+  const way = [1.5, 3].map((s) => new THREE.Vector3(x + 21 * s, 6, z + 21 * s));
+  const ahead = [eye, ...way];
+  const beside = ({ body, group, place }) => {
+    const middle = group.position.clone();
+    middle.y = (place.placed ? 0 : middle.y) + body.middle;
+    const off = ahead.map((at) => middle.distanceTo(at) - body.radius * 0.8);
+    return Math.max(Math.min(...off), 0);
+  };
+  const rank = (view) => {
+    raiser.plan(view);
+    const queue = raiser.queue;
+    const near = queue.filter((p) => p.step === "early" && beside(p.mark) < 25);
+    assert.ok(near.length > 5, `${near.length} models beside the road`);
+    return near.reduce((sum, p) => sum + queue.indexOf(p), 0) / near.length;
+  };
+  const view = { ...viewAt([x, z]), eye };
+  const [without, with_] = [rank(view), rank({ ...view, way })];
+  assert.ok(with_ < without, `${with_} instead of ${without}`);
+  // What is missing there is counted, and what is far away is not.
+  const missing = raiser.lacks(ahead, 60);
+  assert.ok(missing > 5, `${missing}`);
+  assert.ok(missing < raiser.queue.length / 2);
+  for (const { early, late } of raiser.marks)
+    for (const part of [early, late]) part.state = "up";
+  assert.equal(raiser.lacks(ahead, 60), 0);
+  raiser.dispose();
 });
 
 test("small things beside the viewer come before all that is far away", async () => {

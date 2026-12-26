@@ -15,6 +15,7 @@ import {
   type Vec,
 } from "./coat";
 import type { Point } from "./kit";
+import { soffit } from "./palm-coast-kit";
 
 /** Origin of the outline in world metres. */
 export const NAKHEEL: Point = [-13674, 9175];
@@ -32,6 +33,19 @@ const EAST = ring([-136, -15, -140, 9, -74, 7, -79, 74, -27, 77, -28, 71, -19, 6
 // biome-ignore format: a table of coordinates
 const WEST = ring([-133, -31, 117, -31, 117, -35, 150, -35, 134, -90, 116, -122, 78, -148, 23, -154, -13, -136, -83, -126, -84, -116, -128, -113]);
 const HIGH = 24.5;
+/** Height of the ways into the car park, which run below the edges of both halves. */
+const LOW = 4.8;
+// What of the halves stands on the ground beside them.
+// biome-ignore format: a table of coordinates
+const EAST_FEET = [
+  ring([-140, 9, -74, 7, -78.3, 64, -73.3, 63.6, -66.5, 64.1, -59.7, 65.4, -56.6, 66.5, -52.1, 71, -50.8, 75.7, -27, 77, -28, 71, -19, 69, -18, 57, -7, 52, 5, 57, 5.2, 67.8, 7.5, 71.8, 8.1, 74.9, 57, 74, 85, 78, 117, 54, 138, 28, 151, -7, 120, -7, 119, -15, -136, -15]),
+  ring([-79, 74, -58.5, 75.2, -60.3, 73.3, -61.7, 72.8, -73.4, 71.3, -75.6, 71.3, -78.9, 72.4]),
+];
+// biome-ignore format: a table of coordinates
+const WEST_FEET = [
+  ring([117, -31, 117, -35, 150, -35, 146, -48.1, 142.4, -49.5, 144.2, -54.3, 134, -90, 122.6, -110, 113.8, -117.8, 104.7, -124.4, 103.4, -114.2, 101.5, -109.8, 96, -102, 84.8, -90, 78.4, -96.1, 89.1, -107.8, 93.6, -114, 94.7, -116.2, 95.2, -124.4, 96.6, -128.7, 82.7, -134.8, 68.4, -138.3, 57.3, -139.3, 35.3, -140.2, 12.7, -140.2, -7.4, -138.4, -13, -135.8, -83, -126, -84, -116, -128, -113, -133, -31]),
+  ring([78, -148, 23, -154, 10.5, -148.2, 35.5, -148.4, 63.5, -147.1, 75, -145.4, 87, -141.8]),
+];
 
 export function nakheelMall() {
   const m = new Model(800);
@@ -46,8 +60,13 @@ export function nakheelMall() {
   const deck = paved("#bdb7ab", 2.4, 2.4, 0.15);
   const turf = leaf("#7d9445");
   const steel = metal("#e4e7e8", 0.3);
-  for (const half of [EAST, WEST]) {
-    m.solid(half, 0, HIGH, wall, deck);
+  for (const [half, feet] of [
+    [EAST, EAST_FEET],
+    [WEST, WEST_FEET],
+  ] as const) {
+    for (const p of feet) m.solid(p, 0, LOW, wall, deck);
+    soffit(m, half, LOW, white);
+    m.solid(half, LOW, HIGH, wall, deck);
     m.tower(
       [
         { y: HIGH - 0.6, p: half },

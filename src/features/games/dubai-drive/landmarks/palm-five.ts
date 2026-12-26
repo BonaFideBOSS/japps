@@ -9,6 +9,31 @@ import {
   weave,
 } from "./coat";
 import type { Point } from "./kit";
+import { ringOf, soffit } from "./palm-coast-kit";
+
+/** Height below the first floor where the drives of the hotel pass. */
+const LOW = 4.6;
+/**
+ * What stands on the ground beside them: the fronts, whose outer corners the ramps
+ * of the car park cut, and the blocks behind the gate, round the loop of its drive.
+ */
+const FRONTS = [
+  ringOf([-94, -16, -27, -16, -27, -44, -85.2, -44, -85.2, -39.3, -94, -39.2]),
+  ringOf([
+    27, -16, 94, -16, 94, -44, 93, -44, 93, -41.8, 83.4, -41.8, 83.4, -44, 27,
+    -44,
+  ]),
+];
+const GATE_BLOCKS = [
+  ringOf([
+    -26.8, -32, -10.8, -32, -10.8, -33.7, -12.6, -34.7, -15.3, -37.4, -18.1,
+    -41.2, -19.4, -44, -26.8, -44,
+  ]),
+  ringOf([
+    11.6, -32, 26.8, -32, 26.8, -44, 23.1, -44, 20.4, -39.3, 18, -36, 14.6,
+    -33.3,
+  ]),
+];
 
 /** Middle of the gate in world metres. */
 export const FIVE: Point = [-12696, 10296];
@@ -38,20 +63,27 @@ export function fivePalm() {
     depth: 0.1,
   });
   const top = 62;
-  const slab = (x0: number, x1: number, z0: number, z1: number, h: number) =>
-    m.solid(
-      rect(x1 - x0, z1 - z0).map(
-        ([u, v]): Point => [u + (x0 + x1) / 2, v + (z0 + z1) / 2],
-      ),
-      0,
-      h,
-      rooms,
-      roof,
+  const slab = (
+    x0: number,
+    x1: number,
+    z0: number,
+    z1: number,
+    h: number,
+    foot?: Point[],
+  ) => {
+    const p = rect(x1 - x0, z1 - z0).map(
+      ([u, v]): Point => [u + (x0 + x1) / 2, v + (z0 + z1) / 2],
     );
+    if (foot) {
+      m.solid(foot, 0, LOW, rooms, roof);
+      soffit(m, p, LOW, white);
+    }
+    m.solid(p, foot ? LOW : 0, h, rooms, roof);
+  };
   for (const s of [-1, 1]) {
     const side = (a: number, b: number): [number, number] =>
       s < 0 ? [-b, -a] : [a, b];
-    slab(...side(27, 94), -44, -16, top);
+    slab(...side(27, 94), -44, -16, top, FRONTS[s < 0 ? 0 : 1]);
     slab(...side(76, 94), -16, 36, top);
     // The tips step down to the beach, two storeys at a time.
     slab(...side(76, 94), 36, 43, top - 7);
@@ -90,7 +122,12 @@ export function fivePalm() {
       ],
       blue,
     );
-    m.box([s * (w2 + 7.8), 0, back - 6], [16, h2, 12], rooms);
+    const block = rect(16, 12).map(
+      ([u, v]): Point => [u + s * (w2 + 7.8), v + back - 6],
+    );
+    m.solid(GATE_BLOCKS[s < 0 ? 0 : 1], 0, LOW, rooms, roof);
+    soffit(m, block, LOW, white);
+    m.solid(block, LOW, h2, rooms, roof);
     m.fine = true;
     // White balconies hang in two loose rows on the slanting glass.
     for (let i = 0; i < 14; i++) {

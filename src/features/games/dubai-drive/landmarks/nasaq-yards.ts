@@ -1,7 +1,7 @@
 // Garden walls on Nasaq Street: cream plaster with orange lattice fields round the
 // yard of Westside Marina, raised beds before Zumurud Tower and the wall along the
 // bend. After photographs from the street, December 2026.
-import { lamp, louvres, metal, paint } from "./coat";
+import { type Finish, lamp, leaf, louvres, metal, paint } from "./coat";
 import type { Point } from "./kit";
 import {
   along,
@@ -19,11 +19,13 @@ import {
 import { bedLine, entry, wallEast, wallNorth, wallWest } from "./nasaq-plan";
 import { plant, tree } from "./street-green";
 import { shade } from "./street-kit";
+import { lathe } from "./street-shapes";
 import { rows } from "./street-signs";
 
 const CREAM = paint("#d8cdb4", 0.14);
 const CAP = paint("#e0d7c1", 0.14);
-const PINK = paint("#ded5cb", 0.12);
+const PINK = paint("#d2c6bb", 0.12);
+const COPING = paint("#e8e1da", 0.14);
 const ORANGE = paint("#b98a63", 0.06);
 const WHITE = metal("#e2ddd0", 0.06);
 
@@ -62,7 +64,7 @@ function latticeWall(
   for (let i = 1; i < all.length; i++)
     stretch(m, to, all[i - 1], all[i], (l) => {
       chest(m, [0, l], [-0.4, solid], [-0.22, 0], CREAM);
-      chest(m, [0, l], [solid, solid + 0.05], [-0.25, 0.03], CAP);
+      chest(m, [0, l], [solid, solid + 0.05], [-0.23, 0.01], CREAM);
       shade(m, [l / 2, 0, 0.02], l, 0.12, 0, { dark: 0.4, rim: 0.2 });
       for (const x of i === all.length - 1 ? [0, l] : [0]) {
         m.box([x, -0.4, -0.1], [0.6, pier + 0.4, 0.42], CREAM);
@@ -134,21 +136,115 @@ function spaced(path: Point[], step: number): Point[] {
   return out;
 }
 
-/** Wall of a bed with its soil, plants along it by a seed. */
-function bed(m: Street, to: Place, path: Point[], high: number, back: number) {
-  for (let i = 1; i < path.length; i++)
-    stretch(m, to, path[i - 1], path[i], (l) => {
-      chest(m, [0, l], [-0.4, high], [-0.24, 0], PINK);
-      chest(m, [0, l], [high, high + 0.05], [-0.27, 0.03], PINK);
-      chest(
-        m,
-        [0, l],
-        [high - 0.5, high - 0.1],
-        [-back, -0.24],
-        paint("#6a5540"),
-      );
-      shade(m, [l / 2, 0, 0.02], l, 0.14, 0, { dark: 0.42, rim: 0.22 });
+/**
+ * One wall along a path without joints, its outer face `out` metres to the right of
+ * the path: both faces and the top, mitred at the corners.
+ */
+function wallRun(
+  m: Street,
+  to: Place,
+  path: Point[],
+  { y0 = -0.4, y1 = 1, out = 0, thick = 0.24, closed = false },
+  look: Finish,
+) {
+  const p = path.map(to);
+  const n = p.length;
+  const side = (d: number) =>
+    p.map((q, i): Point => {
+      const [a, b] = closed
+        ? [p[(i + n - 1) % n], p[(i + 1) % n]]
+        : [p[i - 1], p[i + 1]];
+      const right = (u: Point, v: Point): Point => {
+        const l = long(u, v);
+        return [(u[1] - v[1]) / l, (v[0] - u[0]) / l];
+      };
+      const r = a ? right(a, q) : right(q, b);
+      const s = b ? right(q, b) : r;
+      const k = d / (1 + r[0] * s[0] + r[1] * s[1]);
+      return [q[0] + (r[0] + s[0]) * k, q[1] + (r[1] + s[1]) * k];
     });
+  const [front, back] = [side(out), side(out - thick)];
+  const foot = path.map((q) => walk(q));
+  const f = new Faces();
+  for (let i = closed ? 0 : 1; i < n; i++) {
+    const h = (i + n - 1) % n;
+    const [a, b, c, d] = [front[h], front[i], back[i], back[h]];
+    const [u, v] = [foot[h], foot[i]];
+    f.quad(
+      [a[0], u + y0, a[1]],
+      [b[0], v + y0, b[1]],
+      [b[0], v + y1, b[1]],
+      [a[0], u + y1, a[1]],
+    );
+    f.quad(
+      [c[0], v + y0, c[1]],
+      [d[0], u + y0, d[1]],
+      [d[0], u + y1, d[1]],
+      [c[0], v + y1, c[1]],
+    );
+    f.quad(
+      [a[0], u + y1, a[1]],
+      [b[0], v + y1, b[1]],
+      [c[0], v + y1, c[1]],
+      [d[0], u + y1, d[1]],
+    );
+  }
+  if (!closed)
+    for (const [a, b, y] of [
+      [back[0], front[0], foot[0]],
+      [front[n - 1], back[n - 1], foot[n - 1]],
+    ] as [Point, Point, number][])
+      f.quad(
+        [a[0], y + y0, a[1]],
+        [b[0], y + y0, b[1]],
+        [b[0], y + y1, b[1]],
+        [a[0], y + y1, a[1]],
+      );
+  f.into(m, look);
+}
+
+/** Plastered wall of a bed with its coping and the shade at its foot. */
+function bed(
+  m: Street,
+  to: Place,
+  path: Point[],
+  high: number,
+  closed = false,
+) {
+  wallRun(m, to, path, { y1: high, closed }, PINK);
+  wallRun(
+    m,
+    to,
+    path,
+    { y0: high, y1: high + 0.06, out: 0.03, thick: 0.3, closed },
+    COPING,
+  );
+  for (let i = 1; i < path.length; i++)
+    stretch(m, to, path[i - 1], path[i], (l) =>
+      shade(m, [l / 2, 0, 0.02], l, 0.14, 0, { dark: 0.42, rim: 0.22 }),
+    );
+}
+
+/** Tree clipped to a tall dome: a body of leaves, loose ones over its outline. */
+function dome(
+  m: Street,
+  at: [number, number, number],
+  r: number,
+  high: number,
+) {
+  lathe(
+    m,
+    at,
+    [r * 0.7, 0, r, high * 0.3, r, high * 0.58, r * 0.72, high * 0.84, 0, high],
+    leaf("#2f3d1f"),
+    9,
+  );
+  plant(m, at, "bush", {
+    wide: r * 2.35,
+    high: high * 1.05,
+    green: "ficus",
+    seed: at[0] * 9,
+  });
 }
 
 /** Two leaves of white bars with a green board on them, seen from the street. */
@@ -236,18 +332,13 @@ function entrance(m: Street, to: Place) {
     chest(m, [0, l], [-0.3, 0.34], [-1.9, -0.18], paint("#6a5540"));
     shade(m, [l / 2, 0, 0.02], l, 0.12, 0, { dark: 0.4, rim: 0.2 });
   });
-  for (const [x, wide, high] of [
-    [-4.5, 1.8, 2.1],
-    [-3.5, 1.85, 2.5],
-    [-2.4, 1.85, 2.35],
-    [-1.4, 1.7, 2.1],
+  for (const [x, r, high] of [
+    [-4.5, 0.85, 2.7],
+    [-3.45, 0.95, 3.2],
+    [-2.3, 0.95, 3],
+    [-1.35, 0.8, 2.6],
   ])
-    plant(m, at(entry(x, -1), 0.3), "bush", {
-      wide,
-      high,
-      green: "ficus",
-      seed: x * 9,
-    });
+    dome(m, at(entry(x, -1), 0.3), r, high);
   // Walls with the bell and the number of the house, a small gate under an arch.
   for (const [a, b] of [
     [-1.2, -0.36],
@@ -361,7 +452,7 @@ export function yards(m: Street, to: Place) {
   const low = { solid: 1.25, field: 0.62, pier: 2.15, orange: true };
   const high = { solid: 1.25, field: 0.62, pier: 2.15 };
   const turn = wallNorth.findIndex(([x]) => x < -624);
-  latticeWall(m, to, [wallEast[5], ...wallNorth.slice(0, turn + 1)], low);
+  latticeWall(m, to, wallNorth.slice(0, turn + 1), low);
   latticeWall(m, to, wallNorth.slice(turn), high);
   latticeWall(m, to, [wallNorth[wallNorth.length - 1], ...wallWest], high);
   // Beyond the way in the same wall goes on to the roundabout and round its corner.
@@ -386,9 +477,13 @@ export function yards(m: Street, to: Place) {
     [-574.6, 881.2],
     [-570.2, 885],
   ];
-  bed(m, to, [...street].reverse(), 1.4, 0.3);
-  bed(m, to, [...drive].reverse(), 1.4, 0.3);
-  bed(m, to, [drive[0], street[6]], 1.4, 0.3);
+  bed(
+    m,
+    to,
+    [...[...street].reverse(), ...[...drive].reverse().slice(1)],
+    1.4,
+    true,
+  );
   bed(
     m,
     to,
@@ -397,10 +492,9 @@ export function yards(m: Street, to: Place) {
       [-577.5, 886.2],
       [-574.1, 880.5],
       [-585, 870.9],
-      [-588.6, 876.2],
     ],
-    1.74,
-    0.3,
+    1.8,
+    true,
   );
   const soil = (ring: Point[], up: number) => {
     const list = ring.map(to);
@@ -414,8 +508,18 @@ export function yards(m: Street, to: Place) {
       [-574.1, 880.5],
       [-585, 870.9],
     ],
-    1.62,
+    1.68,
   );
+  // Small palms in black pots, bushes that hang over both walls.
+  for (const [p, up] of [
+    [[-584.6, 882.6], 1.68],
+    [[-590.9, 876.1], 1.28],
+    [[-598.6, 867.6], 1.28],
+  ] as [Point, number][]) {
+    const [x, y, z] = at(p, up);
+    lathe(m, [x, y, z], [0.2, 0, 0.27, 0.42, 0.22, 0.42], paint("#262728"), 8);
+    plant(m, [x, y + 0.38, z], "areca", { wide: 1.3, high: 1.5, seed: x });
+  }
   for (const i of count(0, 33)) {
     if (i % 3) continue;
     const t = (i % 17) / 17;
@@ -426,7 +530,7 @@ export function yards(m: Street, to: Place) {
           ? off([-577.4, 885], [-575.2, 881.4], ((i - 17) / 9) * 4.2, -0.4)
           : off([-575.6, 881.2], [-594, 865], (i - 26) * 3.2, -1);
     const low = i < 17 || i > 25;
-    plant(m, at(p, low ? 1.24 : 1.58), i % 7 === 1 ? "grass" : "bush", {
+    plant(m, at(p, low ? 1.26 : 1.66), i % 7 === 1 ? "grass" : "bush", {
       wide: 0.95,
       high: 0.38 + (0.34 * ((i * 7) % 4)) / 3,
       green: "olive",
@@ -443,7 +547,6 @@ export function yards(m: Street, to: Place) {
       (a, b) => a[0] - b[0],
     ) as Point[],
     1.36,
-    0.5,
   );
   tree(m, at([-614.6, 837.4], 0), "olive", { high: 5.6, wide: 3.6 });
   // Garden of Westside Marina behind its wall: dense dark trees, a shrub that
@@ -456,7 +559,21 @@ export function yards(m: Street, to: Place) {
     [51, -2.7, 7, 7],
   ])
     tree(m, at(row(s, back), 0.3), "round", { high, wide, green: "dark" });
-  tree(m, at([-629.8, 861.4], 0.3), "round", { high: 4.4, wide: 3.2 });
+  for (const [s, back, up, wide, tall] of [
+    [35.6, -1.1, 1.1, 3.4, 2.9],
+    [39.8, -0.9, 1.6, 3.8, 3.2],
+    [44.2, -1, 2, 3.8, 3.4],
+    [48.8, -0.8, 1.5, 3.6, 3],
+    [41.6, -2.4, 4, 4.2, 3.6],
+    [47, -2.4, 4.4, 4, 3.4],
+  ])
+    plant(m, at(row(s, back), up), "bush", {
+      wide,
+      high: tall,
+      green: "ficus",
+      seed: s * 3,
+    });
+  tree(m, at([-629.8, 861.4], 0.3), "olive", { high: 4.6, wide: 3 });
   // Two cameras on a white post at the bend.
   near(m, () => {
     const [x, y, z] = at([-632, 857.1], 2.2);

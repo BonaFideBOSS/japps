@@ -349,12 +349,13 @@ function shell(type: ClassicType, shape: Shape, clear: Strip[]) {
       },
       HULL,
     );
-  // Panelled lining, seen under the tongues.
+  // Panelled lining, seen under the tongues; above a street it ends with the glass.
+  const hang = cut ? floor + 1 : -42;
   cover(
     16,
     14,
-    () => 222,
-    () => -42,
+    () => 180 - hang,
+    () => hang,
     SOFFIT,
     [half * 2, 44],
     -1.25,
@@ -362,8 +363,14 @@ function shell(type: ClassicType, shape: Shape, clear: Strip[]) {
   );
 
   for (const e of [1, -1]) {
-    hoop(m, s, e, cut && !stands(clear, e, shape) ? floor : LOW);
-    gable(m, s, e, shape, type === "triple" ? 15 : 4.9);
+    // A hoop needs room for both feet; the glass within ends above a street.
+    const busy = [false, true].map(
+      (right) => cut && taken(clear, e, shape, right),
+    );
+    hoop(m, s, e, busy.some(Boolean) ? floor : LOW);
+    gable(m, s, e, shape, type === "triple" ? 15 : 4.9, (z) =>
+      busy[z > 0 ? 1 : 0] ? -4.85 : shape.deep,
+    );
   }
   const hall = half * 1.24;
   if (type === "triple")
@@ -429,15 +436,13 @@ function shell(type: ClassicType, shape: Shape, clear: Strip[]) {
   return m;
 }
 
-/** Both feet of a hoop find room beside the streets. */
-const stands = (clear: Strip[], e: number, shape: Shape) => {
+/** A street runs where a hoop would stand on this side. */
+const taken = (clear: Strip[], e: number, shape: Shape, right: boolean) => {
   const x = e * shape.half * shape.mouth;
   const foot = shape.wide * (1 - shape.tuck);
-  return !clear.some(
-    ([a, b, c, d]) =>
-      a < x + 2 &&
-      b > x - 2 &&
-      ((c < foot && d > foot - 2.5) || (c < 2.5 - foot && d > -foot)),
+  const [from, to] = right ? [foot - 2.5, foot] : [-foot, 2.5 - foot];
+  return clear.some(
+    ([a, b, c, d]) => a < x + 2 && b > x - 2 && c < to && d > from,
   );
 };
 
@@ -512,8 +517,10 @@ function gable(
   m: Model,
   { point, reach }: Skin,
   e: number,
-  { half, mouth, deep }: Shape,
+  { half, mouth }: Shape,
   gate: number,
+  /** Where the glass ends at the bottom, right and left of the track. */
+  low: (z: number) => number,
 ) {
   const foot = half * mouth;
   m.sheet(
@@ -530,9 +537,10 @@ function gable(
         0.4 + 4.9 * Math.abs(Math.sin(a)) ** 0.5,
         gate * Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.45,
       ];
+      const sole = Math.max(y, low(z));
       return [
         e * (x + (open[0] - x) * v),
-        Math.max(y, deep) + (open[1] - Math.max(y, deep)) * v,
+        sole + (open[1] - sole) * v,
         z + (open[2] - z) * v,
       ];
     },
@@ -1100,13 +1108,17 @@ function legs(ground: number, clear: Strip[]) {
           DOORS,
         );
   }
-  for (const at of [-64, -51, -38, -25, 25, 38, 51, 64])
-    for (const side of [1, -1]) {
-      const spot = [0, 2.5, -2.5, 5, -5]
+  for (const at of [-64, -51, -38, -25, 25, 38, 51, 64]) {
+    const pair = [1, -1].map((side) =>
+      [0, 2.5, -2.5, 5, -5]
         .flatMap((dx) =>
           [6.2, 5, 7.6, 3.4, 9].map((z): Point => [at + dx, side * z]),
         )
-        .find(([x, z]) => open(x, z));
+        .find(([x, z]) => open(x, z)),
+    );
+    // Between two streets there may be room for one in the middle.
+    if (!pair.some(Boolean) && open(at, 0.35)) pair.push([at, 0.35]);
+    for (const spot of pair) {
       if (!spot) continue;
       const plan = rect(1.9, 1.3).map(
         ([a, b]): Point => [a + spot[0], b + spot[1]],
@@ -1120,6 +1132,7 @@ function legs(ground: number, clear: Strip[]) {
         null,
       );
     }
+  }
   return m;
 }
 

@@ -19,9 +19,9 @@ const BLACK = tile("#1c1c1e", 0);
 export function clinic(m: Street, to: To) {
   // Left end of the piers, their right end at the ramp, and the corner behind.
   const [a, b, c]: Point[] = [
-    [-969.6, 974.6],
-    [-964.2, 981.5],
-    [-950.4, 970.4],
+    [-971.5, 969.5],
+    [-963.8, 977.4],
+    [-950.2, 966.4],
   ];
   const y = paving(-968, 976);
   const HIGH = 5.15;
@@ -134,12 +134,12 @@ export function clinic(m: Street, to: To) {
   // The body behind the steps, flat roof one storey up.
   m.solid(
     [
-      [-968.4, 973.2],
-      [-963.4, 980.4],
+      [-970.2, 968.2],
+      [-963, 976.2],
       [c[0], c[1] - 0.6],
-      [-957, 960.4],
-      [-964, 958.6],
-      [-971.2, 968.4],
+      [-957, 956.4],
+      [-964, 954.6],
+      [-973, 963.6],
     ].map((p) => to(p as Point)),
     y - 0.4,
     y + 4.6,
@@ -195,7 +195,7 @@ function pergola(m: Street, [x0, z0]: Point, y: number, turn: number) {
 /** On the granite: board of the clinic, two tubs with ficus, a round bed. */
 export function forecourt(m: Street, to: To) {
   const y = paving(-982, 960);
-  const [bx, bz] = to([-985.4, 960.6]);
+  const [bx, bz] = to([-990.6, 954.4]);
   m.at(bx, y, bz, 0.62, () => {
     m.box([0, 0, 0], [1.35, 0.42, 0.5], paint("#c9c7c0", 0.06));
     m.box([0, 0.42, 0], [1.62, 1.95, 0.3], lamp("#23318a", 0.25));
@@ -225,8 +225,8 @@ export function forecourt(m: Street, to: To) {
     shade(m, [0, 0, 0], 1.4, 0.5);
   });
   for (const p of [
-    [-986.6, 955.4],
-    [-983.9, 956.1],
+    [-993.2, 951.7],
+    [-990.4, 952.4],
   ] as Point[]) {
     const [x, z] = to(p);
     planter(m, [x, y, z], -0.25, {
@@ -239,7 +239,7 @@ export function forecourt(m: Street, to: To) {
   }
   const bed = Array.from({ length: 14 }, (_, i): Point => {
     const t = (i / 14) * Math.PI * 2;
-    return to([-974.4 + Math.cos(t) * 1.9, 960.4 + Math.sin(t) * 1.6]);
+    return to([-977.4 + Math.cos(t) * 1.9, 955.6 + Math.sin(t) * 1.6]);
   });
   m.solid(bed, y - 0.1, y + 0.3, tile("#1e1e20", 0), paint("#3a3026"));
   hedge(m, [...bed.slice(3, 12)], y + 0.3, {

@@ -51,8 +51,11 @@ export class Paving {
     return this.position.length / 3 - 1;
   }
 
-  /** A flat piece over an outline, `up` metres above the paving. */
-  lay(ring: Spot[], ground: Ground, up = 0, holes: Spot[][] = []) {
+  /**
+   * A flat piece over an outline, `up` metres above the paving. `worn` is the age of
+   * asphalt as in roads.ts, 1 to 15.
+   */
+  lay(ring: Spot[], ground: Ground, up = 0, holes: Spot[][] = [], worn = 0) {
     const all = [ring, ...holes];
     const flat = all.map((r) => r.map(([b, a]) => new THREE.Vector2(b, a)));
     const first = this.position.length / 3;
@@ -63,7 +66,8 @@ export class Paving {
         this.lie(b, a) + PAVED + up,
         a,
         [0, 1, 0],
-        [b, a + START, GROUND[ground]],
+        // Less than half of the way to the next kind of ground.
+        [b, a + START, GROUND[ground] + worn / 32],
       );
     const [outer, ...inner] = flat;
     for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(outer, inner)) {

@@ -125,6 +125,7 @@ function length(
   const over = within(feet, p, q).flatMap(([a, c]) => steps(a, c, 5));
   const all = steps(p, q, 6);
   const half = (side: Side, d: number) => along(side.outer, d) + side.walk;
+  const inner = (side: Side, d: number) => along(side.inner, d);
   /** Half the width of the underside of the arch. */
   const foot = (side: Side, d: number) =>
     half(side, d) - 0.05 - Math.max(deep(d) - 0.78, 0);
@@ -232,18 +233,21 @@ function length(
     if (b.middle !== "tram") return;
     kerb(
       m,
-      line(() => side.inner, 0),
+      line((d) => inner(side, d), 0),
       s,
     );
     tramRail(
       m,
-      line(() => side.inner - 0.17, 0.02),
+      line((d) => inner(side, d) - 0.17, 0.02),
       s,
     );
     skin(
       m,
       all,
-      (d) => [place(d, 1.68, 0.015), place(d, side.inner - 0.3, 0.04)],
+      (d) => [
+        place(d, 1.68, 0.015),
+        place(d, Math.max(inner(side, d) - 0.3, 1.7), 0.04),
+      ],
       BED,
     );
   };
@@ -251,21 +255,26 @@ function length(
   wing(b.right, 1);
   wing(b.left, -1);
   if (b.middle === "wall") {
-    // The median: a low kerb with a concrete wall on it.
-    const w = Math.min(b.left.inner, b.right.inner) - 0.1;
-    m.run(
-      all.map((d) => at(d, 0, y(d))),
-      [
-        [w, -0.05],
-        [w, 0.2],
-        [-w, 0.2],
-        [-w, -0.05],
+    // The median: a low kerb with a concrete wall on it. Where the carriageways
+    // swing aside at an end, it goes with them.
+    const [l, r] = [
+      (d: number) => 0.1 - inner(b.left, d),
+      (d: number) => inner(b.right, d) - 0.1,
+    ];
+    skin(
+      m,
+      all,
+      (d) => [
+        at(d, r(d), y(d) - 0.05),
+        at(d, r(d), y(d) + 0.2),
+        at(d, l(d), y(d) + 0.2),
+        at(d, l(d), y(d) - 0.05),
       ],
       CONCRETE,
     );
     barrier(
       m,
-      all.map((d) => at(d, 0, y(d) + 0.17)),
+      all.map((d) => at(d, (l(d) + r(d)) / 2, y(d) + 0.17)),
     );
   }
   // Flat underside between the sloping faces, and the walls it stands at.

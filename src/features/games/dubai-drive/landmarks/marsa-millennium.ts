@@ -7,7 +7,7 @@ import { facade, lamp, metal, paint } from "./coat";
 import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
 import { curtain } from "./lake-kit";
-import { before, boxed, hung, RAIL, strips } from "./marsa-kit";
+import { before, boxed, clearRail, hung, strips } from "./marsa-kit";
 import { near as close, type Street } from "./street-kit";
 import { letters } from "./street-signs";
 
@@ -204,19 +204,11 @@ function front(m: Street, l: number) {
   // Balconies further on.
   const [edge, rail] = [new Faces(), new Faces()];
   const floors = Array.from({ length: 20 }, (_, k) => 9.9 + k * F);
-  strips(
-    edge,
-    rail,
-    boxed(33, 41, 1.4).map(([x, z]) => [x, z]),
-    floors,
-    {
-      low: 0.3,
-      high: 0.1,
-      rail: 1.1,
-    },
-  );
+  const row: Point[] = boxed(33, 41, 1.4);
+  strips(edge, rail, row, floors, { low: 0.3, high: 0.1, rail: 0.1 });
+  clearRail(m, rail, row, floors, [0.1, 1.06]);
   edge.into(m, paint("#a7a99f", 0.08), paint("#7d7f78", 0.05));
-  rail.into(m, RAIL);
+  rail.into(m, paint("#c6cacb", 0.08));
   portal(m);
 }
 

@@ -78,7 +78,7 @@ export function roundTower(m: Street, skin: Finish) {
   panels.into(m, skin);
   glass.into(
     m,
-    facade("#454c54", "#3d4a5a", {
+    facade("#2f3a40", "#24606f", {
       pane: 1.1,
       storey: 2.5,
       band: 0,

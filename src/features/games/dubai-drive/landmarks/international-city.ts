@@ -21,12 +21,22 @@ export const PERSIA_AT: Point = [13480, 4175];
 export const CHINA_AT: Point = [14036.7, 3264.9];
 export const DRAGON_AT: Point = [14545, 2489];
 
-// x, z and ground height from the group's place, the way it faces and its width.
+// x, z and ground height from the group's place, the way it faces, its width and, where
+// a lane leaves no room for a porch, how deep it is.
 // biome-ignore format: a table of places
-const PORTALS = [[189.9,140.4,0.52,3.08,13.8],[21.3,132.5,0.53,2.95,12.7],[51.3,115.1,0.46,-1.51,14.0],[-14.9,82.6,0.26,2.81,10.0],[-63.3,74.7,0.2,-3.0,13.4],[-72.1,55.1,0.12,1.45,11.1],[-67.8,6.4,-0.07,1.71,11.9],[-50.7,-7.0,-0.11,-0.4,12.4],[-0.2,-0.3,0.0,0.02,12.2],[73.2,-22.1,-0.09,-1.75,14.0],[144.7,-107.0,-0.32,1.23,11.0],[238.9,68.8,0.18,1.18,10.5],[244.7,95.0,0.24,-3.09,11.6],[293.9,100.1,0.25,2.75,12.0],[89.2,-164.6,-0.48,2.99,14.0],[-9.4,-241.8,-0.79,1.12,13.9],[4.2,-222.4,-0.73,-3.1,13.8],[57.7,-215.6,-0.61,2.67,11.2],[-3.2,-285.7,-0.94,1.19,13.9]];
-// The same with the storeys of the block instead of the width.
+const PORTALS = [[189.9,140.4,0.52,3.08,13.8],[21.3,132.5,0.53,2.95,12.7],[51.3,115.1,0.46,-1.51,14.0],[-14.9,82.6,0.26,2.81,10.0],[-63.3,74.7,0.2,-3.0,13.4],[-72.1,55.1,0.12,1.45,11.1],[-67.8,6.4,-0.07,1.71,11.9],[-50.7,-7.0,-0.11,-0.4,12.4],[-0.2,-0.3,0.0,0.02,12.2],[73.2,-22.1,-0.09,-1.75,14.0],[143.9,-107.3,-0.32,1.23,11.0,1],[238.9,68.8,0.18,1.18,10.5],[244.7,95.0,0.24,-3.09,11.6],[293.9,100.1,0.25,2.75,12.0],[89.2,-164.6,-0.48,2.99,14.0],[-9.4,-241.8,-0.79,1.12,13.9],[4.2,-222.4,-0.73,-3.1,13.8],[57.7,-215.6,-0.61,2.67,11.2],[-3.2,-285.7,-0.94,1.19,13.9]];
+// The same with the storeys of the block instead of the width. Streets pass close to
+// some corners: there the last number tells how far the porch reaches, 0 for none. The
+// shafts stand far enough out of the blocks to take in the ends of their balconies.
 // biome-ignore format: a table of places
-const TOWERS = [[-124.5,111.5,0.03,-3.12,5],[21.1,125.6,0.35,2.86,5],[38.9,112.8,0.36,-1.57,5],[195.9,125.4,0.78,3.14,4],[336.5,138.7,1.29,2.85,4],[248.3,87.1,0.89,-3.04,4],[301.8,95.0,1.1,2.74,4],[242.9,13.9,0.83,1.74,4],[178.4,108.7,0.71,1.04,4],[-1.7,70.1,0.19,-1.31,5],[-9.7,112.2,0.26,-0.02,5],[-65.3,68.9,0.06,-2.97,5],[-79.1,53.6,0.0,1.18,5],[5.5,13.7,0.09,-2.09,5],[-137.7,97.0,-0.03,0.92,5],[-253.3,-184.2,-0.82,-2.03,5],[-33.7,-22.4,-0.06,2.18,5],[0.0,0.0,0.05,0.43,5],[-106.6,-46.7,-0.25,1.61,5],[-90.5,-57.4,-0.24,-0.31,5],[53.5,-37.3,0.11,0.08,5],[64.3,-24.8,0.15,-1.91,5],[211.2,-34.3,0.64,1.6,4],[115.5,-197.5,0.09,-1.61,5],[67.2,-172.4,-0.05,-2.26,5],[-27.2,-148.4,-0.28,-0.01,5],[-57.8,-217.5,-0.44,1.32,5],[-171.2,-346.7,-0.98,-1.84,5],[18.4,-378.3,-0.56,1.25,5],[-26.8,-355.2,-0.61,1.59,5],[113.8,-388.9,-0.15,-2.87,5],[161.0,-303.3,0.14,0.3,5],[165.9,-457.8,0.07,1.57,5],[-16.8,-464.0,-0.77,-1.65,5],[-185.6,-366.9,-1.05,0.06,5]];
+const TOWERS = [[19.9,125.5,0.35,2.86,5,4],[38.9,112.8,0.36,-1.57,5],[195.9,125.7,0.78,3.14,4],[336.5,138.7,1.29,2.85,4],[248.3,87.1,0.89,-3.04,4,4.6],[301.8,95.0,1.1,2.74,4],[242.9,13.9,0.83,1.74,4],[178.4,108.7,0.71,1.04,4],[-9.7,112.2,0.26,-0.02,5],[-79.2,53.6,0,1.18,5,4.8],[7.8,15.0,0.1,-2.09,5,0],[-137.7,97.0,-0.03,0.92,5],[-251.1,-183.1,-0.81,-2.03,5,0],[-33.7,-22.4,-0.06,2.18,5],[-1.3,-2.8,0.04,0.43,5,4.2],[-108.3,-46.6,-0.25,1.61,5,4],[-90.5,-57.4,-0.24,-0.31,5],[64.3,-24.8,0.15,-1.91,5],[115.5,-197.5,0.09,-1.61,5],[66.8,-171.7,-0.05,-2.26,5,0],[-27.2,-150.4,-0.28,-0.01,5,0],[-57.8,-217.5,-0.44,1.32,5],[-171.2,-346.7,-0.98,-1.84,5],[16.1,-379.1,-0.57,1.25,5,4],[-27.7,-355.2,-0.61,1.59,5,0],[113.8,-388.9,-0.15,-2.87,5],[161.0,-303.3,0.14,0.3,5],[165.9,-457.8,0.07,1.57,5],[-16.8,-464.0,-0.77,-1.65,5],[-185.6,-366.9,-1.05,0.06,5]];
+// Where a lane leaves no room at the corner, the shaft begins at a height above a foot
+// that stands further back: at the end of a row how far, and that height, and 1 where
+// balconies of the block meet its sides, which have no windows then.
+// biome-ignore format: a table of places
+const LEANING = [[-65.1,70.3,0.06,-2.97,5,1,2.95,0],[51.8,-37.9,0.1,0.08,5,1.7,4.25,1],[209.1,-34.2,0.63,1.6,4,0.9,3.6,1]];
+/** A slim one between two balconies above a narrow lane. */
+const SLIM = [-1.2, 70, 0.19, -1.31, 5];
 // x, z and direction of the lane.
 // biome-ignore format: a table of places
 const LAMPS = [[167.4,95.5,2.65],[162.8,104.1,2.65],[146.2,84.2,2.65],[141.6,92.9,2.65],[125.0,73.0,2.65],[120.4,81.6,2.65],[104.2,61.4,2.62],[99.2,69.8,2.62],[83.5,49.2,2.62],[78.5,57.7,2.62],[62.8,37.1,2.62],[57.8,45.6,2.62],[42.1,25.0,2.62],[37.1,33.4,2.62],[21.4,12.8,2.62],[16.4,21.3,2.62],[0.4,0.5,2.67],[-4.0,9.3,2.67],[-21.2,-10.4,2.71],[-25.3,-1.4,2.71],[-45.0,-18.3,2.95],[-46.9,-8.7,2.95],[-70.8,-17.2,-2.91],[-68.7,-7.6,-2.91],[-94.1,-9.9,-2.83],[-91.1,-0.6,-2.83],[-115.6,-7.5,3.02],[-116.8,2.2,3.02],[-138.5,-11.9,2.88],[-162.2,-18.0,2.98]];
@@ -104,9 +114,9 @@ function trimmed(
 }
 
 /** The bevelled corner of a Persia block, about five storeys tall. */
-function portal(m: Model, wide: number) {
+function portal(m: Model, wide: number, deep = 3.3) {
   const half = wide / 2;
-  const [front, deep, high] = [wide * 0.29, 3.3, 7.6];
+  const [front, high] = [wide * 0.29, 7.6];
   // The porch: three arches ahead, a broader one on either side.
   const step = (front * 2) / 3;
   m.at(-front, 0, deep, 0, () =>
@@ -132,11 +142,12 @@ function portal(m: Model, wide: number) {
   ];
   m.plate({ y: high, p: lid }, SHADE);
   m.plate({ y: 0.12, p: lid }, stone("#b9a58c"));
-  // Doors in the shade of the porch.
+  // Doors in the shade of the porch, or right behind its arches.
+  const back = deep > 2 ? 0.12 : deep - 0.55;
   m.sheet(
     1,
     1,
-    (u, v) => [(u - 0.5) * 3.4, 0.12 + v * 3.6, 0.12],
+    (u, v) => [(u - 0.5) * 3.4, 0.12 + v * 3.6, back],
     paint("#23323c"),
   );
   // The wall above, a little proud of the block and higher than its roof.
@@ -213,33 +224,45 @@ const CREAM = paint("#e6d6b4", 0.35);
 const TAN = paint("#cf9f7c", 0.3);
 const TILES = tile("#a9705c");
 
-/** Eight-sided stairs with eight-sided openings and a hat of tiles. */
-function tower(m: Model, storeys: number) {
-  const [r, y0, storey] = [3.5, 4.1, storeys === 4 ? 3.35 : 3.4];
-  const ring = (radius: number): Point[] =>
+/**
+ * Eight-sided stairs with eight-sided openings and a hat of tiles: `r` metres from the
+ * middle to an edge, the foot `back` metres behind the shaft, which is whole from the
+ * height `lift`. A `blind` one has no windows in its sides.
+ */
+function tower(
+  m: Model,
+  storeys: number,
+  out = 5.4,
+  { r = 3.5, back = 0, lift = 0, blind = false } = {},
+) {
+  const [y0, storey] = [4.1, storeys === 4 ? 3.35 : 3.4];
+  const ring = (radius: number, z = 0): Point[] =>
     Array.from({ length: 8 }, (_, i): Point => {
       const a = ((i + 0.5) / 8) * Math.PI * 2;
-      return [Math.sin(a) * radius, Math.cos(a) * radius];
+      return [Math.sin(a) * radius, Math.cos(a) * radius + z];
     });
   const top = y0 + storey * storeys;
+  const foot = [
+    { y: 0, p: ring(r, -back) },
+    { y: lift - 0.65, p: ring(r, -back) },
+    { y: lift, p: ring(r) },
+  ];
   m.tower(
-    [
-      { y: 0, p: ring(r) },
-      { y: top, p: ring(r) },
-    ],
+    [...(back ? foot : [{ y: 0, p: ring(r) }]), { y: top, p: ring(r) }],
     CREAM,
     null,
   );
+  const brim = r * 1.314;
   m.tower(
     [
-      { y: top - 0.2, p: ring(r + 1.1) },
-      { y: top + 0.1, p: ring(r + 1.1) },
-      { y: top + 1.7, p: ring(1.1) },
+      { y: top - 0.2, p: ring(brim) },
+      { y: top + 0.1, p: ring(brim) },
+      { y: top + 1.7, p: ring(r * 0.314) },
     ],
     TILES,
     TILES,
   );
-  m.plate({ y: top - 0.2, p: ring(r + 1.1) }, TAN);
+  m.plate({ y: top - 0.2, p: ring(brim) }, TAN);
   const flat = r * Math.cos(Math.PI / 8);
   const wide = 2 * r * Math.sin(Math.PI / 8);
   for (const k of [-2, -1, 0, 1, 2])
@@ -259,38 +282,61 @@ function tower(m: Model, storeys: number) {
             },
             finish,
           );
-        hole(wide * 0.68, 2.45, flat + 0.03, paint("#f0e6cf", 0.3));
-        hole(wide * 0.58, 2.2, flat + 0.05, paint("#2b2724"));
+        if (!blind || Math.abs(k) < 2) {
+          hole(wide * 0.68, 2.45, flat + 0.03, paint("#f0e6cf", 0.3));
+          hole(wide * 0.58, 2.2, flat + 0.05, paint("#2b2724"));
+        }
+        const [low, high] = [Math.max(y - 0.35, lift), y + 0.35];
         m.sheet(
           1,
           1,
-          (u, v) => [(u - 0.5) * wide * 0.96, y - 0.35 + v * 0.7, flat + 0.02],
+          (u, v) => [
+            (u - 0.5) * wide * 0.96,
+            low + v * (high - low),
+            flat + 0.02,
+          ],
           TAN,
         );
       }
-      // The round porch: an apron of tiles over arches between square posts.
       if (Math.abs(k) === 2) return;
-      const out = 5.4;
-      const w = 2 * out * Math.tan(Math.PI / 8);
+      const door = () =>
+        m.sheet(
+          1,
+          1,
+          (u, v) => [
+            (u - 0.5) * Math.min(1.8, wide * 0.8),
+            v * 2.6,
+            flat + 0.04,
+          ],
+          paint("#2f3a40"),
+        );
+      // Straight below the shaft, or with the foot behind it.
+      if (!back) door();
+      else {
+        const a = (k * Math.PI) / 4;
+        m.at(Math.sin(a) * back, 0, -Math.cos(a) * back, 0, door);
+      }
+      if (back || r < 3.5) return;
+      // The round porch: an apron of tiles over arches between square posts. Without
+      // a porch the apron is a short one over the door.
+      const [edge, low, rise] = out
+        ? [out + 0.6, 3.3, 1.1]
+        : [flat + 0.3, 3.9, 0.5];
+      const w = 2 * (out || flat) * Math.tan(Math.PI / 8);
       m.sheet(
         1,
         1,
         (u, v) => [
           (u - 0.5) * (v ? wide : w * 1.12),
-          3.3 + v * 1.1,
-          v ? flat : out + 0.6,
+          low + v * rise,
+          v ? flat : edge,
         ],
         TILES,
       );
-      m.at(-w / 2, 0, out, 0, () =>
-        arcade(m, w, 3.4, [{ x: w / 2, w: w - 1.1, high: 2.9 }], CREAM, TAN),
-      );
-      m.sheet(
-        1,
-        1,
-        (u, v) => [(u - 0.5) * 1.8, v * 2.6, flat + 0.04],
-        paint("#2f3a40"),
-      );
+      if (out)
+        m.at(-w / 2, 0, out, 0, () =>
+          arcade(m, w, 3.4, [{ x: w / 2, w: w - 1.1, high: 2.9 }], CREAM, TAN),
+        );
     });
 }
 
@@ -472,14 +518,21 @@ export function dragonLane() {
   return m.build();
 }
 
-const corners = (
-  table: number[][],
-  build: (m: Model, size: number) => void,
-) => {
+export function persiaPortals() {
   const m = new Model(600);
-  for (const [x, z, y, turn, size] of table)
-    m.at(x, y, z, turn, () => build(m, size));
+  for (const [x, z, y, turn, wide, deep] of PORTALS)
+    m.at(x, y, z, turn, () => portal(m, wide, deep));
   return m.build();
-};
-export const persiaPortals = () => corners(PORTALS, portal);
-export const chinaTowers = () => corners(TOWERS, tower);
+}
+export function chinaTowers() {
+  const m = new Model(600);
+  for (const [x, z, y, turn, size, out] of TOWERS)
+    m.at(x, y, z, turn, () => tower(m, size, out));
+  for (const [x, z, y, turn, size, back, lift, blind] of LEANING)
+    m.at(x, y, z, turn, () =>
+      tower(m, size, 0, { back, lift, blind: blind > 0 }),
+    );
+  const [x, z, y, turn, size] = SLIM;
+  m.at(x, y, z, turn, () => tower(m, size, 0, { r: 1.9 }));
+  return m.build();
+}

@@ -29,9 +29,18 @@ const KEEPING = 2;
 /** Milliseconds between frames that count as late, and as on time. */
 const LATE = 23;
 const EVEN = 17.8;
-/** Milliseconds of graphics work per frame that leave room for phase 2. */
-const FULL = 12.5;
-const ROOMY = 8;
+/**
+ * Milliseconds of graphics work with which the next frame may come late. Alone they say
+ * little: a card that keeps up slows its clock, until its work fills nearly the whole
+ * frame. So as long as frames come on time, nothing is taken away.
+ */
+const FULL = 15.6;
+/** What the work may grow to when the picture gets finer again. */
+const ROOMY = 14.5;
+/** After so many times the usual wait with even frames it is simply tried. */
+const TRIED = 2;
+/** Seconds after which a step up has held. */
+const HELD = 12;
 
 export class Governor {
   rung = 0;
@@ -40,6 +49,8 @@ export class Governor {
   /** Seconds since the last change; the first frames are not judged. */
   private since = -2;
   private patience = 4;
+  /** The last change was a step up. */
+  private climbed = false;
 
   /**
    * With a quality the player chose, nothing may vanish: only the resolution
@@ -59,6 +70,7 @@ export class Governor {
     this.strict = strict;
     this.rung = 0;
     this.patience = 4;
+    this.climbed = false;
     this.settle();
     this.since = -2;
   }
@@ -74,18 +86,26 @@ export class Governor {
     if (card !== null) this.work += (card - this.work) * 0.06;
     this.since += gap / 1000;
     if (this.since < 1.2) return false;
-    const late = this.pace > LATE || (card !== null && this.work > FULL * 1.25);
+    const late =
+      this.pace > LATE ||
+      (card !== null && this.pace > EVEN && this.work > FULL);
     if (late && this.rung < this.lowest) {
       // Far too slow: skip a rung.
       const jump = this.pace > 45 ? 2 : 1;
+      // A step up that soon fails is retried ever less often.
+      if (this.climbed && this.since < HELD)
+        this.patience = Math.min(this.patience * 2, 60);
+      this.climbed = false;
       this.rung = Math.min(this.rung + jump, this.lowest);
       return this.settle();
     }
-    const room = this.pace < EVEN && (card === null || this.work < ROOMY);
-    if (room && this.rung > 0 && this.since > this.patience) {
+    if (this.rung === 0 || this.pace >= EVEN) return false;
+    const finer = LADDER[this.rung - 1].scale / this.effort.scale;
+    const room = card === null || this.work * finer ** 2 < ROOMY;
+    if (this.since > this.patience * (room ? 1 : TRIED)) {
       this.rung--;
-      // A step up that soon fails is retried ever less often.
-      this.patience = Math.min(this.patience * 1.7, 60);
+      if (this.climbed && this.since > HELD) this.patience = 4;
+      this.climbed = true;
       return this.settle();
     }
     return false;

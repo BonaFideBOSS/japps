@@ -4,6 +4,8 @@ import type * as THREE from "three";
 import type { Point } from "./kit";
 import { PLANS } from "./marina-east-plans";
 import { bendCorner } from "./nasaq-corner";
+import { emerald } from "./nasaq-emerald";
+import { escanTower, troughs } from "./nasaq-escan";
 import {
   fenceRun,
   fieldsOf,
@@ -16,13 +18,14 @@ import { jannahHouse } from "./nasaq-jannah";
 import { jannahCourt } from "./nasaq-jannah-court";
 import { courtGround, jannah, MARK } from "./nasaq-jannah-ground";
 import { along, count, part, walk } from "./nasaq-kit";
+import { opalTower } from "./nasaq-opal";
 import { orraTower } from "./nasaq-orra";
 import { orraYard } from "./nasaq-orra-yard";
 import { park } from "./nasaq-park";
 import { pearlHouse } from "./nasaq-pearl";
 import { pearlShops } from "./nasaq-pearl-shops";
 import { pearlTerraces } from "./nasaq-pearl-terrace";
-import { fenceLine } from "./nasaq-plan";
+import { fenceLine, PEARL_FRONT } from "./nasaq-plan";
 import { streetThings } from "./nasaq-scene";
 import { gardenHouse, stellaMaris } from "./nasaq-stella";
 import { westside } from "./nasaq-westside";
@@ -37,6 +40,7 @@ import {
 } from "./nasaq-zumurud";
 import { lowBlock } from "./nasaq-zumurud-low";
 import { supermarket } from "./nasaq-zumurud-shop";
+import { plant } from "./street-green";
 import { umbrellaTrees } from "./umbrella-trees";
 
 const middle = (a: Point, b: Point): Point => [
@@ -44,10 +48,6 @@ const middle = (a: Point, b: Point): Point => [
   (a[1] + b[1]) / 2,
 ];
 /** Street fronts, left to right as seen from the street. */
-const PEARL: [Point, Point] = [
-  [-530, 883.8],
-  [-575.8, 935.6],
-];
 const PARK: [Point, Point] = [
   [-603.9, 970.8],
   [-657.8, 1022.1],
@@ -75,24 +75,36 @@ const ZUMURUD: [Point, Point] = [
   [-573.1, 873],
 ];
 
+/** Fronts of Escan and Opal Tower, left to right as seen from the street. */
+const ESCAN: [Point, Point] = [
+  [-656, 1041.3],
+  [-673.6, 1053],
+];
+const OPAL: [Point, Point] = [
+  [-706.1, 1064.1],
+  [-726.2, 1071.6],
+];
+
 /** Middle of Orra Marina and a place on its axis before the front. */
 const ORRA: [Point, Point] = [
   [-653.3, 814.9],
   [-635.3, 830.5],
 ];
 
-/** Stretches of the fence between its gates, and which of their ends have one. */
-const RUNS: [number, number, boolean, boolean][] = [
-  [-689.2, -696.4, false, true],
-  [-700.4, -730.4, true, true],
-  [-733.2, -770, true, true],
-  [-776.6, -790, true, false],
+/** Stretches of the fence between its gates: which of their ends have one, and
+ * the metres between piers; beside the first gate there are only iron posts. */
+const RUNS: [number, number, boolean, boolean, number][] = [
+  [-689.2, -699, false, true, 6],
+  [-703.9, -730.4, true, true, 3.05],
+  [-733.2, -770, true, true, 3.05],
+  // Its last pier stands at the corner to the lane, where seba-ground.ts goes on.
+  [-776.6, -785.2, true, false, 3.05],
 ];
 const runPath = (from: number, end: number) =>
   [from, ...bends(from, end), end].map(fence);
 /** Spears and scrolls, four fields to a model: one sees them from a few steps. */
-const IRONS = RUNS.flatMap(([from, end]) => {
-  const all = fieldsOf({ path: runPath(from, end) });
+const IRONS = RUNS.flatMap(([from, end, , , step]) => {
+  const all = fieldsOf({ path: runPath(from, end), step });
   return count(0, Math.ceil(all.length / 4) - 1).map((i) =>
     all.slice(i * 4, i * 4 + 4),
   );
@@ -117,7 +129,7 @@ const YARDS: Point = [-612, 880];
 const GROUND: Point = [-655, 960];
 
 /** Deeper green than that of the trees at the metro station. */
-const DEEP: [number, number, number] = [0.6, 0.72, 0.58];
+const DEEP: [number, number, number] = [0.46, 0.54, 0.4];
 
 export const nasaq: { group: THREE.Group; at: Point }[] = [
   part("Ground of Nasaq Street", GROUND, (_, to) => streets(to, GROUND)),
@@ -134,6 +146,20 @@ export const nasaq: { group: THREE.Group; at: Point }[] = [
       );
     },
     [110, 300],
+  ),
+  part(
+    "Emerald at Jannah Place",
+    [-638, 953],
+    (m, to) => {
+      // Along the south-eastern front of the house, from its southern end.
+      const [a, b]: Point[] = [
+        [-653.5, 964.8],
+        [-629.2, 938.3],
+      ];
+      const [x, z] = to(a);
+      m.at(x, walk([-638, 953]), z, along(a, b), () => emerald(m));
+    },
+    [45, 50],
   ),
   part(
     "Court of Jannah Place",
@@ -158,17 +184,17 @@ export const nasaq: { group: THREE.Group; at: Point }[] = [
     (m, to) => yards(m, to),
     [80, 160],
   ),
-  part("Marina Pearl", middle(...PEARL), (m) => {
-    m.at(0, walk(middle(...PEARL)), 0, along(...PEARL), () => {
+  part("Marina Pearl", middle(...PEARL_FRONT), (m) => {
+    m.at(0, walk(middle(...PEARL_FRONT)), 0, along(...PEARL_FRONT), () => {
       pearlHouse(m);
       pearlShops(m);
     });
   }),
   part(
     "Terraces of Marina Pearl",
-    middle(...PEARL),
+    middle(...PEARL_FRONT),
     (m) => {
-      m.at(0, walk(middle(...PEARL)), 0, along(...PEARL), () =>
+      m.at(0, walk(middle(...PEARL_FRONT)), 0, along(...PEARL_FRONT), () =>
         pearlTerraces(m),
       );
     },
@@ -206,12 +232,42 @@ export const nasaq: { group: THREE.Group; at: Point }[] = [
     [-645, 848],
     (m, to) => {
       orraYard(m, to);
+      // Dense dark crowns behind them that hang down to the wall, bushes below.
+      for (const [px, pz, high, wide, k] of [
+        [-618.2, 827.6, 9, 6.2, 3],
+        [-621.2, 829.4, 6.6, 4.8, 8],
+      ])
+        for (const i of count(0, 9)) {
+          const r = wide * 0.4 * Math.sqrt((i + 0.4) / 10);
+          const p: Point = [
+            px + Math.cos(i * 2.4 + k) * r,
+            pz + Math.sin(i * 2.4 + k) * r,
+          ];
+          const [u, v] = to(p);
+          const up = high * (0.16 + (0.6 * ((i * 7) % 10)) / 10);
+          plant(m, [u, walk(p) + up, v], "bush", {
+            wide: 3 - (i % 3) * 0.35,
+            high: 2.3,
+            green: (["ficus", "dark", "olive"] as const)[i % 3],
+            seed: i * 7 + k,
+          });
+        }
+      for (const i of count(0, 5)) {
+        const p: Point = [-630.6 + i * 1.7, 832.6 - i * 0.5];
+        const [u, v] = to(p);
+        plant(m, [u, walk(p) + 0.5, v], "bush", {
+          wide: 1.9,
+          high: 1.25 + (i % 3) * 0.2,
+          green: i % 2 ? "ficus" : "olive",
+          seed: i * 3,
+        });
+      }
       // Broad trees with feathered leaves between the tower and its neighbour.
       return umbrellaTrees(
         (
           [
-            [-627.8, 832.2, 1.6, 0.4],
-            [-623.6, 833.4, 1.5, 2.1],
+            [-627.8, 832.2, 1.75, 0.4],
+            [-623.6, 833.4, 1.6, 2.1],
           ] as [number, number, number, number][]
         ).map(([x, z, size, turn]) => {
           const [u, v] = to([x, z]);
@@ -257,6 +313,38 @@ export const nasaq: { group: THREE.Group; at: Point }[] = [
     [110, 240],
   ),
   part(
+    "Escan Tower",
+    ESCAN[0],
+    (m, to) => {
+      const [x, z] = to(middle(...ESCAN));
+      const y = walk(ESCAN[0]);
+      m.at(x, y, z, along(...ESCAN), () => escanTower(m));
+      // Rows of small trees between the pavement and the bays before the tower.
+      for (const [a, b] of [
+        [
+          [-664.6, 1029],
+          [-684.4, 1043.6],
+        ],
+        [
+          [-690.4, 1046.6],
+          [-698.6, 1050.4],
+        ],
+      ] as [Point, Point][]) {
+        const [p, q] = [to(a), to(b)];
+        m.at(p[0], walk(a), p[1], along(p, q), () =>
+          troughs(m, [0, Math.hypot(q[0] - p[0], q[1] - p[1])], 0),
+        );
+      }
+    },
+    [120, 300],
+  ),
+  part(
+    "Opal Tower",
+    OPAL[0],
+    (m) => m.at(0, walk(OPAL[0]), 0, along(...OPAL), () => opalTower(m)),
+    [120, 300],
+  ),
+  part(
     "Fence and school of Al Rahim Mosque",
     FENCE,
     (m, to) => {
@@ -265,9 +353,36 @@ export const nasaq: { group: THREE.Group; at: Point }[] = [
         { wall: 4, at: [2.1, 4.9] },
         { wall: 3, at: [3.4, 8.2, 13, 17.8, 22.6] },
       ]);
-      for (const [from, end, ...gates] of RUNS)
-        fenceRun(m, { path: runPath(from, end).map(to), gates }, y);
-      gateway(m, to(fence(-696.4)), to(fence(-700.4)), y);
+      for (const [from, end, a, b, step] of RUNS)
+        fenceRun(
+          m,
+          { path: runPath(from, end).map(to), gates: [a, b], step },
+          y,
+        );
+      gateway(m, to(fence(-699)), to(fence(-703.9)), y);
+      // Loose shrubs in the court lean over the iron beside the first gate.
+      for (const [k, [px, back, up]] of [
+        [-697.6, 1.2, 0.9],
+        [-697, 1.7, 1.5],
+        [-696.4, 1.1, 1.9],
+        [-695.7, 1.6, 1.2],
+        [-695.2, 1, 1.8],
+        [-694.5, 1.5, 1.6],
+        [-693.6, 1.1, 1],
+        [-692.8, 1.5, 1.7],
+        [-691.9, 1.1, 1.3],
+        [-690.9, 1.5, 1.8],
+      ].entries()) {
+        const [x, z] = fence(px);
+        const p: Point = [x - 0.55 * back, z - 0.83 * back];
+        const [u, v] = to(p);
+        plant(m, [u, walk(p) + up * 0.55, v], "bush", {
+          wide: 1.25,
+          high: 0.95,
+          green: k % 3 ? "lime" : "box",
+          seed: k * 5 + 1,
+        });
+      }
       gateway(m, to(fence(-730.4)), to(fence(-733.2)), y);
       gateway(m, to(fence(-770)), to(fence(-776.6)), y);
     },

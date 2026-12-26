@@ -181,7 +181,7 @@ function sign(m: Street, [x, y, z]: Vec, size: number, hex: string) {
 /** Canopy over the drive on round columns, the lobby behind it, the lit board. */
 function entrance(f: Front) {
   const { m } = f;
-  const [x0, x1, y0, y1, out] = [23.4, 36, 8.75, 9.5, 10.4];
+  const [x0, x1, y0, y1, out] = [22.9, 35.4, 8.65, 9.4, 12.9];
   const skin = metal("#8f8e8a", 0.04);
   f.box([x0, y0, x1, y1], [0.5, out - 0.8], skin);
   faces(
@@ -200,13 +200,13 @@ function entrance(f: Front) {
   );
   near(m, () => {
     for (let x = x0 + 1; x < x1; x += 1.6)
-      m.box([x, y0 - 0.03, 5], [0.08, 0.03, 9], DARK);
-    for (const x of [25, 28, 31, 34])
-      for (const z of [3, 7])
+      m.box([x, y0 - 0.03, 6.4], [0.08, 0.03, 11.6], DARK);
+    for (const x of [24.6, 27.6, 30.6, 33.6])
+      for (const z of [3, 7, 11])
         m.box([x + 0.4, y0 - 0.05, z], [0.24, 0.05, 0.24], lamp("#fff0d2", 1));
   });
-  for (const x of [25.7, 34.3])
-    for (const z of [2.4, 8]) {
+  for (const x of [24.7, 33.6])
+    for (const z of [3.4, 11.1]) {
       lathe(m, [x, -0.2, z], [0.42, 0, 0.42, 9], PLAIN, 14);
     }
   f.wall(
@@ -227,9 +227,9 @@ function entrance(f: Front) {
       rod(m, [x, 0, 0.85, x, y0, 0.85], 0.05, metal("#c3c5c4", 0.07), 6);
   });
   // Board in black with letters of copper.
-  const Z = 5;
-  f.box([27, 10.2, 35.7, 12.7], [Z - 0.3, Z], DARK);
-  for (const x of [28, 34.6])
+  const Z = 11.4;
+  f.box([24.9, 10.2, 33.4, 12.7], [Z - 0.3, Z], DARK);
+  for (const x of [25.8, 32.5])
     m.box([x, 9.5, Z - 0.15], [0.16, 0.8, 0.16], GREY);
   const ink = {
     color: COPPER,
@@ -242,24 +242,24 @@ function entrance(f: Front) {
     ["COLLECTION", 11.3, 0.52],
     ["MARINA", 10.68, 0.26],
   ] as const)
-    letters(m, words, [29.1, y, Z], 0, {
+    letters(m, words, [27, y, Z], 0, {
       ...ink,
       high,
       font: "serif",
       wide: y > 11 ? 3.5 : 1.6,
     });
-  sign(m, [31.9, 11.45, Z + 0.02], 1.7, COPPER);
+  sign(m, [29.7, 11.45, Z + 0.02], 1.7, COPPER);
   for (const [words, y] of [
     ["ذا فيرست", 12.05],
     ["كوليكشن", 11.3],
     ["مارينا", 10.7],
   ] as const)
-    letters(m, words, [34.2, y, Z], 0, {
+    letters(m, words, [32, y, Z], 0, {
       ...ink,
       high: y > 11 ? 0.42 : 0.2,
       wide: y > 11 ? 2.5 : 1.1,
     });
-  rod(m, [37.2, 0, 7, 37.2, 15.5, 7], 0.06, paint("#dcdcd8", 0.08), 7);
+  rod(m, [36.6, 0, 9.4, 36.6, 15.5, 9.4], 0.06, paint("#dcdcd8", 0.08), 7);
 }
 
 /** Glass floors between the tower and the Blacksmith. */
@@ -442,8 +442,8 @@ function terrace(f: Front) {
 
 /** Line of the front: eastern end of the Blacksmith and corner of the tower. */
 export const LINE: [Point, Point] = [
-  [-1090.4, 980.3],
-  [-1129.45, 970.33],
+  [-1096, 980.3],
+  [-1135.7, 971.4],
 ];
 
 export function firstFront(m: Street, to: To) {

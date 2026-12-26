@@ -25,25 +25,25 @@ type Board = {
 
 const BOARDS: Board[] = [
   {
-    at: [-888.7, 657],
+    at: [-885.8, 662.5],
     way: [0.86, -0.51],
     lines: ["Attention", "Tram Ahead", "Reduce Speed"],
     big: true,
   },
   {
-    at: [-880.5, 671],
+    at: [-878.8, 675.5],
     way: [0.86, -0.51],
     lines: ["Attention", "Penalty for red light", "violation at the tram"],
     big: true,
   },
   {
-    at: [-349, 118.5],
+    at: [-350.1, 117.8],
     way: [-0.6, 0.8],
     lines: ["Do Not Stop", "on Tracks"],
     big: false,
   },
   {
-    at: [-436, 200.5],
+    at: [-436.3, 199.8],
     way: [0.87, -0.5],
     lines: ["Do Not Stop", "on Tracks"],
     big: false,

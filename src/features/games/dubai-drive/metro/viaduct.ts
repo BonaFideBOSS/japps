@@ -2,6 +2,7 @@
 
 import * as THREE from "three";
 import {
+  type Finish,
   louvres,
   Model,
   metal,
@@ -12,6 +13,7 @@ import {
 } from "../landmarks/coat";
 import type { Point } from "../landmarks/kit";
 import type { Stretch } from "./data";
+import { beamAt, beamOver, parapetAt, stopsAt } from "./mend";
 
 const CONCRETE = paint("#c4bcac", 0.12);
 const SHADE = paint("#aba394");
@@ -20,6 +22,7 @@ const SINGLE = trackBed("#8d887d", 0);
 const RAIL = metal("#8f8a84");
 const HAND = metal("#aab0b3");
 const RED = paint("#b3202c", 0.3);
+const GREEN = paint("#3a8557", 0.3);
 const WHITE = paint("#e4e2dc", 0.3);
 /** From the top of the rail down to the underside of the trough. */
 export const DEPTH = 1.35;
@@ -48,6 +51,9 @@ const local =
   (cx: number, cz: number) =>
   ([x, z, y]: number[]): Vec => [x - cx, y, z - cz];
 
+/** A point of a line as surveyed, even where it climbs over a street. */
+const surveyed = (q: number[]) => (q.length > 4 ? [q[5], q[6], q[4], q[3]] : q);
+
 /** Stretches of a line where `f`, which runs straight between points, is positive. */
 function clip(piece: number[][], f: (q: number[]) => number) {
   const out: number[][][] = [];
@@ -71,17 +77,49 @@ function clip(piece: number[][], f: (q: number[]) => number) {
 
 /** The open cut of a line, from the street down to the mouth of its tunnel. */
 function openCut(piece: number[][], mouths: number[][]) {
-  return clip(piece, ([, , y, g]) => 0.6 - y + g).flatMap((run) => {
-    const far = ([x, z]: number[]) =>
-      Math.min(...run.map((q) => Math.hypot(q[0] - x, q[1] - z)));
-    const mouth = mouths.find((m) => far(m) < 60);
-    if (!mouth) return [];
-    const [mx, mz, , , turn] = mouth;
-    return clip(
-      run,
-      ([x, z]) => (mx - x) * Math.cos(turn) - (mz - z) * Math.sin(turn),
-    );
+  return clip(piece.map(surveyed), ([, , y, g]) => 0.6 - y + g).flatMap(
+    (run) => {
+      const far = ([x, z]: number[]) =>
+        Math.min(...run.map((q) => Math.hypot(q[0] - x, q[1] - z)));
+      const mouth = mouths.find((m) => far(m) < 60);
+      if (!mouth) return [];
+      const [mx, mz, , , turn] = mouth;
+      return clip(
+        run,
+        ([x, z]) => (mx - x) * Math.cos(turn) - (mz - z) * Math.sin(turn),
+      ).map((line) => ({ line, mouth }));
+    },
+  );
+}
+
+/** The line of a parapet beside an open cut, drawn in where a street overlaps it. */
+function parapet(line: number[][], mouth: number[], side: 1 | -1) {
+  const close: number[][] = [];
+  for (const b of line) {
+    const a = close.at(-1);
+    const n = a ? Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6) : 0;
+    for (let k = 1; a && k < n; k++)
+      close.push(b.map((v, i) => a[i] + ((v - a[i]) * k) / n));
+    close.push(b);
+  }
+  return close.map(([x, z, , g], i) => {
+    const [a, b] = [close[i - 1] ?? close[i], close[i + 1] ?? close[i]];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const out = side * parapetAt(mouth, side, x, z);
+    return [x - ((b[1] - a[1]) / l) * out, z + ((b[0] - a[0]) / l) * out, g];
   });
+}
+
+/** The wall across a trough where a track ends in the open. */
+function buffer(model: Model, [x, y, z]: Vec, away: Vec, out: number) {
+  const ring = half(out).slice(0, 7);
+  const shape = new THREE.Shape(
+    [...ring, ...flip(ring)].map(([u, v]) => new THREE.Vector2(u, v)),
+  );
+  const turn = Math.atan2(away[2] - z, x - away[0]);
+  model.at(x, y, z, turn, () =>
+    model.add(new THREE.ShapeGeometry(shape).rotateY(Math.PI / 2), CONCRETE),
+  );
 }
 
 /** What is always there: trough, track bed and the walls of low ramps. */
@@ -128,6 +166,13 @@ export function trough(
     twin ? BED : SINGLE,
     ends,
   );
+  const tips = [
+    [piece[0], piece[1], before],
+    [piece[piece.length - 1], piece[piece.length - 2], after],
+  ] as const;
+  for (const [end, next, beyond] of tips)
+    if (!beyond && stopsAt(end[0], end[1]))
+      buffer(model, seat(end), seat(next), out);
   // Where the line comes down to the street, solid walls carry the trough.
   let low: number[][] = [];
   const close = () => {
@@ -144,7 +189,7 @@ export function trough(
             const [a, b] = [line[Math.max(i - 1, 0)], line[Math.min(i + 1, n)]];
             const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
             const w = (out - 0.3) / l;
-            const foot = Math.min(g, y) - 0.8;
+            const foot = Math.min(g, surveyed(line[i])[2]) - 0.8;
             return [
               x - cx - (b[1] - a[1]) * w,
               v ? Math.max(y - 0.5, foot) : foot,
@@ -161,19 +206,19 @@ export function trough(
     else close();
   close();
   if (twin)
-    for (const cut of openCut(piece, mouths))
-      for (const s of [1, -1]) {
+    for (const { line, mouth } of openCut(piece, mouths))
+      for (const s of [1, -1] as const) {
         // A parapet guards the open cut down to the tunnel.
-        const line: Point[] = [
-          [s * 5.25, -0.7],
-          [s * 5.6, -0.7],
-          [s * 5.6, 1],
-          [s * 5.25, 1],
-          [s * 5.25, -0.7],
+        const wall: Point[] = [
+          [0, -0.7],
+          [s * 0.35, -0.7],
+          [s * 0.35, 1],
+          [0, 1],
+          [0, -0.7],
         ];
         model.run(
-          cut.map(([x, z, , g]): Vec => [x - cx, g, z - cz]),
-          s > 0 ? line : line.reverse(),
+          parapet(line, mouth, s).map(([x, z, g]): Vec => [x - cx, g, z - cz]),
+          s > 0 ? wall : wall.reverse(),
           CONCRETE,
         );
       }
@@ -243,10 +288,13 @@ export function fittings(
   return model;
 }
 
-/** Round columns that open like a palm under the deck. */
+/**
+ * Round columns that open like a palm under the deck. `aside` puts a single one
+ * so many metres to the left of the line, where a street takes the middle.
+ */
 export function pier(
   model: Model,
-  [x, z, top, foot, turn, right, left, beams]: number[],
+  [x, z, top, foot, turn, right, left, beams, aside = 0]: number[],
   cx: number,
   cz: number,
 ) {
@@ -257,23 +305,27 @@ export function pier(
     model.box([px, under - 1.3, pz], [1.7, 1.3, 6.2], CONCRETE, turn);
     return;
   }
-  if (right) {
-    // Two columns and a beam where a street passes right below.
+  if (right || aside) {
+    // Two columns and a beam where a street passes right below, or one column
+    // and a crosshead that reaches from it to the far side of the deck.
     const [c, s] = [Math.cos(turn), Math.sin(turn)];
     // Python measures to the left of the line; +z here is its right.
     const at = (d: number): Point => [px - s * d, pz - c * d];
-    const mid = (right - left) / 2;
-    const [bx, bz] = at(mid);
-    model.box(
-      [bx, under - 2.1, bz],
-      [2.3, 2.1, right + left + 2.6],
-      CONCRETE,
-      turn,
-    );
-    for (const d of [right, -left]) {
+    const feet = right ? [right, -left] : [aside];
+    const from = Math.min(right ? -left : -1.55, ...feet) - 1.3;
+    const to = Math.max(right || 1.55, ...feet) + 1.3;
+    const high = right ? beamAt(x, z) : 1.7;
+    const [bx, bz] = at((from + to) / 2);
+    model.box([bx, under - high, bz], [2.3, high, to - from], CONCRETE, turn);
+    for (const d of feet) {
       const [qx, qz] = at(d);
-      column(model, qx, qz, foot - 0.6, under - 2, 1.05);
+      column(model, qx, qz, foot - 0.6, under - high + 0.1, 1.05);
     }
+    return;
+  }
+  // Where a ramp is still low, traffic would touch the head.
+  if (under - foot < 5.2) {
+    column(model, px, pz, foot - 0.6, under, 0.98);
     return;
   }
   const rows: [number, number, number, number][] = [
@@ -317,18 +369,19 @@ function column(
   );
 }
 
-/** The red six-sided shield on both ends of a pier's head. */
+/** The six-sided shield on both ends of a pier's head, in the colour of its line. */
 export function shield(
   model: Model,
-  [x, z, top, , turn, right, , beams]: number[],
+  line: string,
+  [x, z, top, foot, turn, right, , beams, aside]: number[],
   cx: number,
   cz: number,
 ) {
-  if (right || beams) return;
+  if (right || beams || aside || top - DEPTH - foot < 5.2) return;
   const y = top - DEPTH - 0.62;
   model.at(x - cx, y, z - cz, turn, () => {
     for (const s of [1, -1]) {
-      const plate = (r: number, out: number, finish = RED) =>
+      const plate = (r: number, out: number, finish: Finish) =>
         model.add(
           new THREE.CylinderGeometry(r, r, 0.06, 6)
             .rotateX(Math.PI / 2)
@@ -338,7 +391,7 @@ export function shield(
           finish,
         );
       plate(0.98, 2.72, WHITE);
-      plate(0.84, 2.75);
+      plate(0.84, 2.75, line === "green" ? GREEN : RED);
     }
   });
 }
@@ -349,14 +402,28 @@ export function portal([x, z, y, ground, turn]: number[]) {
   // The lining of the tunnel is part of the road map; this frames its end.
   const roof = y + 4.7;
   const high = Math.max(ground + 1.1 - roof, 1.2);
-  model.box([0, roof, 0], [1, high, 12.4], CONCRETE);
+  // Below a carriageway beside the mouth the frame ends under the asphalt.
+  const [from, to] = beamOver(x, z) ?? [-6.2, 6.2];
+  const mid = (from + to) / 2;
+  const lid = ground - 0.15;
+  const bare = to - from < 12.4;
+  if (bare) model.box([0, roof, 0], [1, lid - roof, 12.4], CONCRETE);
+  model.box(
+    [0, bare ? lid : roof, mid],
+    [1, roof + high - (bare ? lid : roof), to - from],
+    CONCRETE,
+  );
   for (const s of [1, -1])
-    model.box([0, y - 1, s * 5.75], [1, roof - y + 1 + high, 0.9], CONCRETE);
+    model.box(
+      [0, y - 1, s * 5.75],
+      [1, (bare ? lid : roof + high) - y + 1, 0.9],
+      CONCRETE,
+    );
   model.box([30, y - 1, 0], [0.4, 7, 12], paint("#050506"));
   model.add(
     new THREE.PlaneGeometry(3.4, 0.5)
       .rotateY(-Math.PI / 2)
-      .translate(-0.55, roof + high * 0.55, 0),
+      .translate(-0.55, roof + high * 0.55, mid),
     louvres("#8a8f92", 1, 0.2),
   );
   const group = model.build();

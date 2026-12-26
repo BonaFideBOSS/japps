@@ -341,8 +341,9 @@ export const hiltonGarden: Tower = (m, signs) => {
       for (let k = 0; k < 3; k++)
         hoop(f, [x, x + 7.5], [5 + k * 6.6, 11.6 + k * 6.6], [0.4, 1.3], 0.55);
     f.into(m, paint("#a8242b", 0.3));
+    // The street passes two metres from the wall, so the roof ends over the pavement.
     const roofOver = new Faces();
-    block(roofOver, [-9, 9], [4.1, 4.8], [0.4, 5.5]);
+    block(roofOver, [-9, 9], [4.1, 4.8], [0.4, 1.2]);
     roofOver.into(m, paint("#8f1f26"), lamp("#ffe2b0", 0.5));
   });
   plant(m, ring, top);

@@ -2,10 +2,10 @@
 // mast of the island, plaza lamps, traffic signs, crash barrier, barriers along
 // the building pit, the stone trough and pots before the car park. Places are in
 // the plan of the marina, heights from photographs of December 2026.
-import { lamp, metal, oval, paint, paved, turned, type Vec } from "./coat";
+import { lamp, metal, paint, paved, turned, type Vec } from "./coat";
 import { ISLE, KERB, plan, rise } from "./kg-ground";
 import { count, soft } from "./kg-kit";
-import { amber, kgWorks, spot } from "./kg-works";
+import { amber, kgWorks, spot, triangleBack } from "./kg-works";
 import type { Point } from "./kit";
 import { hedge } from "./street-green";
 import { cone, near, pool, rod, type Street } from "./street-kit";
@@ -26,7 +26,7 @@ function islandSign(m: Street) {
     m.at(x, y, z, turn, () => {
       m.box([0, -0.1, 0], [0.42, 0.17, 0.42], GREY);
       m.box([0, 0.07, 0], [0.34, 0.03, 0.34], STEEL);
-      m.box([0, 0.1, 0], [0.115, i ? 1.55 : 2.3, 0.055], STEEL);
+      m.box([0, 0.1, 0], [0.115, i ? 1.55 : 2.22, 0.055], STEEL);
       near(m, () => {
         for (const [u, w] of [
           [-1, -1],
@@ -117,15 +117,15 @@ function islandSign(m: Street) {
       );
   };
   m.at(...a, turn, () => {
-    plate(-0.92, 0.88, 1.76, -1);
+    plate(-0.92, 0.88, 1.69, -1);
     plate(-0.7, 2.43, 1, 1);
     const look = { color: WHITE, light: "front" as const, weight: 600 };
-    letters(m, "مرسى دبي", [0.12, 2.26, 0.102], 0, {
+    letters(m, "مرسى دبي", [0.12, 2.19, 0.102], 0, {
       ...look,
       high: 0.17,
       wide: 1.05,
     });
-    letters(m, "Dubai Marina", [0.12, 1.96, 0.102], 0, {
+    letters(m, "Dubai Marina", [0.12, 1.89, 0.102], 0, {
       ...look,
       high: 0.17,
       wide: 1.3,
@@ -228,7 +228,7 @@ function lampCone(m: Street, x: number, z: number) {
       [0.1, 6.02],
       [0.4, 6.42],
     ],
-    lamp("#cfc6b6", 0.95),
+    metal("#5e6061", 0.05),
     18,
   );
   turned(
@@ -252,8 +252,9 @@ function crossingSign(m: Street, x: number, z: number, turn: number) {
   const at = spot(x, z);
   trafficSign(m, "yield", at, turn, { high: 3.36, size: 0.78 });
   m.at(...at, turn, () => {
+    triangleBack(m, 2.97, 0.78, -1);
     m.box([0, 2.1, 0.05], [0.52, 0.52, 0.014], paint(WHITE, 0.2));
-    m.box([0, 2.1, 0.036], [0.5, 0.52, 0.012], paint("#4a4e51", 0.04));
+    m.box([0, 2.1, 0.036], [0.52, 0.52, 0.012], paint("#8d9193", 0.05));
     m.box([0, 2.125, 0.062], [0.47, 0.47, 0.012], paint("#a51d2d", 0.25));
     shape(m, "walker", [0, 2.36, 0.076], 0, { size: 0.36, color: WHITE });
   });
@@ -306,8 +307,8 @@ function signs(m: Street) {
     high: 2.63,
     size: 0.66,
   });
-  carsOnly(m, -1196.8, 909.7);
-  carsOnly(m, -1203, 907.6);
+  carsOnly(m, -1196.6, 909.05);
+  carsOnly(m, -1202.8, 907.5);
   // Pale posts on both sides of the crossing.
   for (const [x, z] of [
     [-1253.55, 936.41],
@@ -321,17 +322,17 @@ function signs(m: Street) {
       m,
       spot(x, z),
       [
-        [0.085, 0],
-        [0.085, 0.41],
-        [0.07, 0.42],
-        [0.07, 0.44],
-        [0.085, 0.45],
-        [0.085, 0.55],
-        [0.06, 0.58],
-        [0, 0.585],
+        [0.13, 0],
+        [0.13, 0.4],
+        [0.11, 0.415],
+        [0.11, 0.44],
+        [0.13, 0.455],
+        [0.13, 0.54],
+        [0.115, 0.56],
+        [0, 0.565],
       ],
-      paint("#d9cba4", 0.06),
-      12,
+      paint("#d3c6a3", 0.06),
+      14,
     );
 }
 
@@ -374,30 +375,20 @@ function litter(m: Street, x: number, z: number, hex: string) {
       );
     }
   });
+  // A flat rim round the dark opening.
   turned(
     m,
     at,
     [
-      [0.29, 0.86],
-      [0.27, 1.08],
-      [0.1, 1.15],
-      [0, 1.15],
+      [0.3, 0.84],
+      [0.3, 0.88],
+      [0.19, 0.885],
+      [0.19, 0.6],
+      [0, 0.6],
     ],
     steel,
-    16,
+    18,
   );
-  near(m, () => {
-    for (const s of [-1, 1])
-      m.plate(
-        {
-          y: at[1] + 1.12,
-          p: oval(0.08, 0.08, 10).map(
-            ([u, w]): Point => [at[0] + u + 0.12 * s, at[2] + w],
-          ),
-        },
-        paint("#1c1d1e"),
-      );
-  });
 }
 
 /** Steel crash barrier along the west road, a double rail on posts. */
@@ -629,7 +620,7 @@ function planting(m: Street) {
       [to, far],
     ],
     0.74,
-    { wide: 0.86, high: 0.3, green: "dark" },
+    { wide: 0.95, high: 0.42, green: "ficus" },
   );
   const [x, y, z] = spot(-1218.8, 904, KERB + 0.018);
   m.at(x, y, z, -0.29, () => {

@@ -3,6 +3,7 @@
 // turntable shine down on the site. One draw call for all of them.
 import * as THREE from "three";
 import { MIRRORED } from "../layers";
+import { lampThrough } from "../weather";
 import { clock, placing } from "./crane-skin";
 import { FOR, PART } from "./parts";
 
@@ -77,6 +78,7 @@ export function craneLamps() {
 attribute vec2 aCorner; attribute vec4 aLamp;
 uniform vec2 uAir; uniform float uPixel;
 varying vec2 vAt; varying vec3 vShine;
+${lampThrough}
 ${placing}
 bool lampOwns(float who) { return mod(floor(who / exp2(aShape.w)), 2.) > .5; }
 void main() {
@@ -99,9 +101,9 @@ void main() {
     float into = max(dot(beam, -normalize(ray)), 0.);
     vShine = vec3(1., .98, .92) * (.7 + 16. * into * into * into); size = max(.42 + .5 * into, px * (1.8 + 1.4 * into));
   }
-  vShine *= smoothstep(.1, .3, uNight) * mix(.55, 1., uNight) * exp(-uAir.x * far * .5);
+  vShine *= smoothstep(.1, .3, uNight) * mix(.55, 1., uNight) * exp(-uAir.x * far * .5) * lampThrough(spot);
   // Smaller than its pixels it fades with the distance, though slower than a surface.
-  vShine *= mix(1., .35, smoothstep(1200., 6000., far));
+  vShine *= mix(1., .35, smoothstep(1200., 6000., far)) * mix(1., .3, smoothstep(6000., 18000., far));
   // In the small picture that water mirrors a lamp is a pixel wide and far too strong.
   if (uPixel > .0045) vShine *= .16;
   p.xy += aCorner * size;

@@ -83,9 +83,10 @@ vec3 glass_ = vec3(.012, .017, .022);
 float gf = .06 + .94 * pow(1. + clamp(dot(V, N), -1., 0.), 5.);
 diffuseColor.rgb = mix(diffuseColor.rgb, glass_ + lip * vec3(.12), cut);
 gGlow += cut * gf * cityMirror(reflect(V, N), vWorldP) * (1. - uNight);
-// After dark the strokes glow from edge to edge.
-gGlow += cut * vec3(1., .9, .74) * uNight * (.95 + .5 * smoothstep(.5, 0., edge));
-gGlow += (1. - cut) * vec3(.9, .86, .8) * exp(min(edge, 0.) * 2.2) * uNight * .12;
+// After dark the strokes glow from edge to edge, brightest at their rims; the steel
+// between them stays dark and catches only a breath of it, or the script is lost.
+gGlow += cut * vec3(1., .9, .74) * uNight * (.4 + .17 * smoothstep(.5, 0., edge));
+gGlow += (1. - cut) * vec3(.9, .86, .8) * exp(min(edge, 0.) * 3.6) * uNight * .035;
 gRough = mix(.38, .1, cut); gMetal = .5 * (1. - cut);`,
     },
   );
@@ -152,18 +153,23 @@ gRough = mix(.38, .1, cut); gMetal = .5 * (1. - cut);`,
   return new THREE.Mesh(g, material);
 }
 
-const [long, wide, high] = [67, 37, 15.5];
+/**
+ * Half sizes and height of the hill. OpenStreetMap draws the house as a band of 139 by
+ * 39 m; the lawn round it ends before the pavement of the road below.
+ */
+const [long, wide, high] = [66, 29, 15.5];
+/** Compass bearing of the long side in OpenStreetMap, along Sheikh Zayed Road. */
+const BEARING = 39.7;
 /** Point of the hill at angle `a`, from its foot (0) to its crown (1). */
 const at = (a: number, t: number) => {
   const [c, s] = [Math.cos(a), Math.sin(a)];
   // Superelliptic plan: full at the ends, with a crown wide enough for the ring.
   const r = (Math.abs(c) ** 2.4 + Math.abs(s) ** 2.4) ** (-1 / 2.4);
-  const reach = 1 - t * 0.62;
   const lift = Math.sin(t * Math.PI * 0.5) ** 1.25;
   return new THREE.Vector3(
-    c * r * long * reach,
+    c * r * long * (1 - t * 0.62),
     lift * high,
-    s * r * wide * reach,
+    s * r * wide * (1 - t * 0.49),
   );
 };
 
@@ -279,8 +285,8 @@ export function museumOfTheFuture(skin: THREE.Material) {
   const texture = fileTexture("/dubai/museum.webp");
   texture.anisotropy = 8;
   texture.generateMipmaps = true;
-  group.add(steelRing(texture), hill(skin), ...museumGarden(at).children);
+  group.add(steelRing(texture), hill(skin), ...museumGarden(at, wide).children);
   // The long side follows Sheikh Zayed Road; its front (-z) faces the road.
-  group.rotation.y = Math.atan2(90, 100);
+  group.rotation.y = ((90 - BEARING) * Math.PI) / 180;
   return group;
 }

@@ -262,6 +262,17 @@ export class Strip {
     }
   }
 
+  /**
+   * Rounds off what stands more than so many decibels above the whole. The air and the
+   * walls in between do that to a blow as well, and the rest may be louder for it.
+   */
+  soften(crest: number) {
+    const top = effective(this.channels) * db(crest);
+    for (const c of this.channels)
+      for (let i = 0; i < c.length; i++) c[i] = top * Math.tanh(c[i] / top);
+    return this;
+  }
+
   /** Brings the whole strip to a loudness and hands it over. */
   take(level: number, smoothEnds = false): Take {
     if (smoothEnds)

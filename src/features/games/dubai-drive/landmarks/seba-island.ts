@@ -26,7 +26,7 @@ export function islandThings(m: Street, to: To) {
     return [u, paving(x, z) + up, w];
   };
   // Pillar with the sign like two waves; the number below it is left out.
-  m.at(...foot(-795.9, 1087), Math.PI - 0.06, () => {
+  m.at(...foot(-791.6, 1090.6), Math.PI - 0.06, () => {
     block(m, [0, 0, 0], [2.3, 1.35, 0.7], WHITE, { r: 0.05 });
     m.box([0, 1.35, 0], [2.1, 0.42, 0.5], tile("#24282b", 0.02));
     block(m, [0, 1.77, 0], [2.4, 2.05, 0.6], WHITE, { r: 0.06 });
@@ -63,29 +63,29 @@ export function islandThings(m: Street, to: To) {
   // Gate house with a grey double door, white wall beside it.
   onWall(
     m,
-    to([-800.8, 1090.9]),
-    to([-797.2, 1091]),
+    to([-796.6, 1094.6]),
+    to([-793, 1094.7]),
     (f) => {
       const w = f.wide;
       f.box([0, -0.3, w, 3.55], [-3, 0], WHITE);
       f.box([-0.12, 3.55, w + 0.12, 3.75], [-3.1, 0.12], WHITE);
       louvreDoors(m, [1.6, 0.05, 0.02], 0, [2.1, 2.5], 2, "#a9aaa7");
     },
-    paving(-799, 1091) - 0.1,
+    paving(-795, 1094) - 0.1,
   );
-  palm(m, foot(-793.4, 1096.6), "washingtonia", { high: 3.4 });
+  palm(m, foot(-789.2, 1100.2), "washingtonia", { high: 3.4 });
   for (const [x, z] of [
-    [-792.6, 1088.4],
-    [-791, 1090.4],
+    [-788.2, 1092],
+    [-786.6, 1094],
   ])
     plant(m, foot(x, z), "bush", { wide: 2, high: 1.6 });
   // No entry, on the corner of the garden wall; a dark cabinet on that wall.
-  const [sx, sy, sz] = foot(-819.7, 1077.4, 0);
+  const [sx, sy, sz] = foot(-818.4, 1083, 0);
   trafficSign(m, "no-entry", [sx, sy, sz], 2.9, { high: 2.5, size: 0.6 });
   // Posts of parking signs on the brick island.
   for (const [x, z] of [
-    [-806.4, 1066.4],
-    [-816.6, 1064],
+    [-801, 1070.6],
+    [-808.8, 1068.6],
   ]) {
     const [u, y, w] = foot(x, z, 0);
     rod(m, [u, y, w, u, y + 2.9, w], 0.035, paint("#8d9193", 0.05), 6);
@@ -99,11 +99,11 @@ export function islandThings(m: Street, to: To) {
   }
   // Pole at the edge of the forecourt with two cameras in white housings.
   {
-    const [u, y, w] = foot(-800.04, 1049.54, 0);
+    const [u, y, w] = foot(-797.2, 1051.6, 0);
     lathe(
       m,
       [u, y, w],
-      [0.09, 0, 0.085, 3.8, 0, 3.82],
+      [0.125, 0, 0.12, 3.85, 0, 3.88],
       paint("#c9c3b6", 0.05),
       12,
     );
@@ -132,8 +132,8 @@ export function islandThings(m: Street, to: To) {
   // Mouth of the garage: louvres over a dark opening, letters of steel.
   onWall(
     m,
-    to([-814, 1016]),
-    to([-801.4, 1015.6]),
+    to([-804.6, 1020.6]),
+    to([-795.6, 1020.5]),
     (f) => {
       const w = f.wide;
       const skin = paint("#6f7275", 0.03);
@@ -149,7 +149,7 @@ export function islandThings(m: Street, to: To) {
         side: "#8a8d8f",
         metal: true,
         deep: 0.08,
-        wide: 4,
+        wide: 3.4,
       });
       near(m, () => {
         m.box(
@@ -164,7 +164,7 @@ export function islandThings(m: Street, to: To) {
         );
       });
     },
-    paving(-808, 1016) - 0.12,
+    paving(-800, 1020) - 0.12,
   );
   mosqueWall(m, to);
   // Broad-leaved trees behind that wall, their crowns over it.
@@ -176,17 +176,18 @@ export function islandThings(m: Street, to: To) {
     return a + ((b - a) * (z - p)) / (q - p);
   };
   const crowns = [
-    [1046.2, 1.08, 0.3, 1.7],
-    [1043.2, 1.22, 2.1, 2.2],
-    [1039.4, 1.12, 4, 1.8],
-    [1035, 1.24, 1.2, 2],
-    [1030.4, 1.14, 5.2, 1.7],
-    [1025.6, 1.26, 3.1, 2],
-    [1020.4, 1.16, 0.8, 1.8],
-    [1015, 1.24, 2.7, 2],
-    [1009, 1.18, 4.6, 1.8],
-    [1002, 1.24, 1.6, 2],
-    [994, 1.16, 3.6, 1.8],
+    [1048.4, 1.18, 0.3, 1.7],
+    [1045.4, 1.3, 2.1, 2.3],
+    [1042.6, 1.2, 4, 1.8],
+    [1039, 1.3, 1.2, 2.2],
+    [1035.6, 1.18, 5.2, 1.7],
+    [1031.4, 1.3, 3.1, 2.2],
+    [1027, 1.22, 0.8, 1.8],
+    [1022, 1.3, 2.7, 2.2],
+    [1016.4, 1.24, 4.6, 1.8],
+    [1010, 1.28, 1.6, 2],
+    [1003, 1.2, 3.6, 1.8],
+    [995, 1.24, 2.4, 2],
   ];
   return [
     planted(
@@ -213,7 +214,7 @@ const CUT = paint("#b39f78", 0.03);
  * and a square field with carved rings, piers with a lantern on a stepped cap.
  */
 function mosqueWall(m: Street, to: To) {
-  const HIGH = 1.88;
+  const HIGH = 2.12;
   const path = [...CORNER.wall].reverse();
   for (let k = 1; k < path.length; k++) {
     const [a, b] = [path[k - 1], path[k]];

@@ -698,17 +698,20 @@ export function parkGate() {
     }
   });
   m.fine = true;
-  // Steel posts keep cars off the walk.
-  for (let i = -6; i <= 6; i++)
+  // Steel posts keep cars off the walk, the last of them along the kerb.
+  for (let i = -6; i <= 6; i++) {
+    const k = Math.max(i + 1, 0);
+    const [x, z] = [13 - k * 0.94, Math.min(i, -1) * 1.6 + k * 1.3];
     m.bar(
       [
-        [13, 0, i * 1.6],
-        [13, 1, i * 1.6],
+        [x, 0, z],
+        [x, 1, z],
       ],
       0.06,
       STEEL,
       6,
     );
+  }
   return m.build();
 }
 

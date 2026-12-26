@@ -69,7 +69,8 @@ vec4 towers(vec3 P, vec3 V, vec3 n) {
   vec4 q = uMirrorView * vec4(P + vec3(V.x, abs(V.y), V.z) * 120., 1.);
   vec2 side = normalize(vec2(-V.z, V.x) + 1e-5);
   vec2 uv = q.xy / q.w + vec2(dot(n.xz, side) * .22, dot(n.xz, vec2(side.y, -side.x)) * .4);
-  vec2 rim = smoothstep(vec2(0.), vec2(.04), uv) * smoothstep(vec2(1.), vec2(.96), uv);
+  // What a wave pulls in from beyond the picture is like its edge.
+  vec2 rim = smoothstep(vec2(-.1), vec2(-.02), uv) * smoothstep(vec2(1.1), vec2(1.02), uv);
   vec3 seen = texture2D(uMirror, clamp(uv, .002, .998), .8).rgb;
   if (LATE > 0.) {
     // Every ripple catches the lamps at another height. Nearby one sees the single

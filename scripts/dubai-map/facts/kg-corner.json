@@ -5,6 +5,19 @@
       "id": "425f46b8",
       "name": "Yellow house at King Salman Street",
       "remove": true
+    },
+    {
+      "id": "cf36487a",
+      "height": 8.5,
+      "wall": "#d2ccbe",
+      "trim": "#b7b2a7",
+      "look": "warehouse",
+      "source": "photographs from the street, December 2026"
+    },
+    {
+      "id": "d9d1e27b",
+      "name": "Two grey tanks beside the power station",
+      "remove": true
     }
   ]
 }

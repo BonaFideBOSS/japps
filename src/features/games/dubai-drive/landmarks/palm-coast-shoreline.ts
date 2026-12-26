@@ -13,7 +13,15 @@ import {
   turned,
 } from "./coat";
 import type { Point } from "./kit";
-import { boxOn, gable, onWalls, plant, plot, span } from "./palm-coast-kit";
+import {
+  boxOn,
+  gable,
+  onWalls,
+  plant,
+  plot,
+  soffit,
+  span,
+} from "./palm-coast-kit";
 import { Street } from "./street-kit";
 import { letters } from "./street-signs";
 
@@ -24,39 +32,57 @@ const { PI } = Math;
 /**
  * Middle in world metres, height of the roof and the name over the porch (the map
  * calls the sixth Palm Terrace, no picture shows its sign); the court looks at the road.
+ * Then the end where a ramp of the car park runs below the first floor, right 1 or
+ * left -1, twice as much if it reaches the round tower; and 1 for a parking lane
+ * along the slanted wall on the right.
  */
-type House = [number, number, number, string];
+type House = [number, number, number, string, number?, number?];
 const SEA_TURN = -0.6966;
 const LAND_TURN = -0.7008 + PI;
 const SEA_ROW: House[] = [
-  [-12430.7, 9981.9, 49, "Al Basari"],
-  [-12515.5, 9914.3, 45, "Al Dabas"],
-  [-12602.8, 9841.2, 41, "Al Sultana"],
-  [-12685.7, 9772.5, 41, "Jash Falqa"],
-  [-12774, 9699.4, 45, "Al Hatimi"],
-  [-12856.7, 9630.5, 49, ""],
-  [-13129.7, 9403.5, 49, "Al Haseer"],
-  [-13213.4, 9333.3, 45, "Al Nabat"],
-  [-13300.5, 9260.1, 45, "Al Msalli"],
-  [-13384.2, 9191.6, 41, "Al Das"],
+  [-12430.7, 9981.9, 49, "Al Basari", 2],
+  [-12515.5, 9914.3, 45, "Al Dabas", -1, 1],
+  [-12602.8, 9841.2, 41, "Al Sultana", 2],
+  [-12685.7, 9772.5, 41, "Jash Falqa", -1, 1],
+  [-12774, 9699.4, 45, "Al Hatimi", 2],
+  [-12856.7, 9630.5, 49, "", -1, 1],
+  [-13129.7, 9403.5, 49, "Al Haseer", 2],
+  [-13213.4, 9333.3, 45, "Al Nabat", 0, 1],
+  [-13300.5, 9260.1, 45, "Al Msalli", 2],
+  [-13384.2, 9191.6, 41, "Al Das", 0, 1],
 ];
 const LAND_ROW: House[] = [
-  [-12538.4, 10084.2, 49, "Al Khushkar"],
-  [-12625, 10011.3, 45, "Al Hamri"],
-  [-12713, 9937.8, 41, "Jash Hamad"],
-  [-12800.2, 9866.7, 41, "Abu Keibal"],
-  [-12888, 9793.2, 45, "Al Shahla"],
-  [-12975.2, 9720.6, 49, "Al Tamr"],
-  [-13214.7, 9520.2, 49, "Al Hallawi"],
-  [-13302.7, 9448.4, 45, "Al Sarrood"],
-  [-13391, 9375.4, 45, "Al Anbara"],
-  [-13477, 9302.2, 41, "Al Habool"],
+  [-12538.4, 10084.2, 49, "Al Khushkar", 1],
+  [-12625, 10011.3, 45, "Al Hamri", -2],
+  [-12713, 9937.8, 41, "Jash Hamad", 1],
+  [-12800.2, 9866.7, 41, "Abu Keibal", -2],
+  [-12888, 9793.2, 45, "Al Shahla", 1],
+  [-12975.2, 9720.6, 49, "Al Tamr", -2],
+  [-13214.7, 9520.2, 49, "Al Hallawi", 2],
+  [-13302.7, 9448.4, 45, "Al Sarrood", -2],
+  [-13391, 9375.4, 45, "Al Anbara", 1],
+  [-13477, 9302.2, 41, "Al Habool", -2],
 ];
 
 /** Right half of the plan from the sea side to the court, its mirror is the left. */
 // biome-ignore format: a table of coordinates
 const HALF: Point[] = [[7.2, -23.6], [7.2, -20.9], [14.5, -20.9], [28, -6.6], [30.4, -8.2], [44.4, 7.2], [40.6, 10.9], [43.6, 14.8], [33.6, 23.6], [18.6, 23.6], [18.6, 11.4], [12.4, 5.1]];
-const PLAN = [...HALF, ...[...HALF].reverse().map(([x, z]): Point => [-x, z])];
+const whole = (right: Point[], left: Point[]) => [
+  ...right,
+  ...[...left].reverse().map(([x, z]): Point => [-x, z]),
+];
+const PLAN = whole(HALF, HALF);
+/** The right half at the ground: behind the ramp at its end, or behind the lane. */
+const foot = (ramp: boolean, lane: boolean) =>
+  HALF.map((p, i): Point => {
+    if (ramp && i === 8) return [37.4, 20.2];
+    if (ramp && i === 9) return [18.6, 20.2];
+    if (lane && i === 7) return [42.1, 12.8];
+    if (lane && i === 8) return [30.8, 23.6];
+    return p;
+  });
+/** Height of the ground floor, and so of the ramps below the others. */
+const LOW = 4.5;
 
 const CREAM = "#ddd5c1";
 const cream = paint(CREAM, 0.14);
@@ -99,16 +125,32 @@ const flats = (storey: number) => ({
   }),
 });
 
-/** Round tower at a corner: a ring half way up and a lantern or a crown on top. */
-function minaret(m: Model, [x, z]: Point, high: number, lantern: boolean) {
+/**
+ * Round tower at a corner: a ring half way up and a lantern or a crown on top. It
+ * stands on the ground or hangs on the wall over a ramp.
+ */
+function minaret(
+  m: Model,
+  [x, z]: Point,
+  high: number,
+  lantern: boolean,
+  hangs = false,
+) {
   const ring = high * 0.56;
   turned(
     m,
     [x, 0, z],
     [
-      [2.9, 0],
-      [2.9, 4.4],
-      [2.4, 5],
+      ...(hangs
+        ? ([
+            [0.05, LOW],
+            [2.4, 5.6],
+          ] as Point[])
+        : ([
+            [2.9, 0],
+            [2.9, 4.4],
+            [2.4, 5],
+          ] as Point[])),
       [2.3, ring - 1.2],
       [3.1, ring],
       [3.1, ring + 1.1],
@@ -198,25 +240,29 @@ function minaret(m: Model, [x, z]: Point, high: number, lantern: boolean) {
   m.fine = false;
 }
 
-export function shorelineHouse([, , high, words]: House, turn: number) {
+export function shorelineHouse(
+  [, , high, words, ramp = 0, lane = 0]: House,
+  turn: number,
+) {
   const m = new Street(900, 160);
   const storey = (high - 4.6) / Math.round((high - 4.6) / 3.95);
   const look = flats(storey);
   // Ground floor in brown stone, eleven storeys of plaster and a crested cornice.
   m.solid(
-    grow(PLAN, 0.35),
+    grow(whole(foot(ramp > 0, lane > 0), foot(ramp < 0, false)), 0.35),
     0,
-    4.2,
+    LOW,
     facade("#b29f82", "#39403a", {
       pane: 6.2,
-      storey: 4.2,
+      storey: LOW,
       band: 0.3,
       pier: 0.52,
       depth: 1,
     }),
     roof,
   );
-  m.solid(grow(PLAN, 0.6), 4.2, 4.7, base, base);
+  m.solid(grow(PLAN, 0.6), LOW, 5, base, base);
+  soffit(m, grow(PLAN, 0.6), LOW, base);
   m.solid(PLAN, 4.7, high, cream, roof);
   m.tower(
     [
@@ -270,7 +316,7 @@ export function shorelineHouse([, , high, words]: House, turn: number) {
     put(u(10, 4.4), 5.8, look.balcony, 0.3);
     minaret(m, [s * 42, 11.2], high, false);
     minaret(m, [s * 28.8, -7.9], high - 1, true);
-    minaret(m, [s * 18.8, 23], high - 0.5, true);
+    minaret(m, [s * 18.8, 23], high - 0.5, true, ramp === s * 2);
     // Set-back flats on the roof with their own cornice.
     const attic = plot(s * 23.5, 3.5, 17, 13, s * 0.82);
     m.solid(attic, high, high + 4.2, look.single, roof);
@@ -333,7 +379,18 @@ const MILE: Point[] = [
 ];
 
 const OCHRE = "#b0977a";
-export function goldenMile() {
+/** The sixth block has a ramp of the car park at either end. */
+const RAMPS: Point[] = [
+  [-42.7, 3.6],
+  [-39.9, 3.6],
+  [-39.7, 16.2],
+  [38.4, 16.2],
+  [38.6, 6.8],
+  [42.7, 6.9],
+  [42.7, -16.2],
+  [-42.7, -16.2],
+];
+export function goldenMile(foot?: Point[]) {
   const m = new Model(900);
   const wall = paint(OCHRE, 0.1);
   const pale = paint("#bda586", 0.14);
@@ -355,8 +412,9 @@ export function goldenMile() {
   });
   // Shops in dark brown stone behind an arcade, awnings over their windows.
   const [w, d, top] = [84.4, 31.4, 41];
+  if (foot) soffit(m, rect(w + 1, d + 1), 5.2, pale);
   m.solid(
-    rect(w, d),
+    foot ?? rect(w, d),
     0,
     5.2,
     facade("#6d5642", "#3b3f40", {
@@ -374,7 +432,8 @@ export function goldenMile() {
   m.fine = true;
   for (const s of [-1, 1])
     for (let i = 0; i < 16; i++)
-      if (i % 4 !== 3)
+      // No awning over the ramp.
+      if (i % 4 !== 3 && !(foot && s > 0 && !i))
         m.box(
           [-w / 2 + 2.6 + i * 5.3, 3.5, s * (d / 2 + 0.7)],
           [4.2, 0.12, 1.7],
@@ -459,5 +518,9 @@ export const palmFlats = [
     at: [at[0], at[1]] as Point,
     build: () => shorelineHouse(at, LAND_TURN),
   })),
-  ...MILE.map((at) => ({ name: "Golden Mile", at, build: goldenMile })),
+  ...MILE.map((at, i) => ({
+    name: "Golden Mile",
+    at,
+    build: () => goldenMile(i === 5 ? RAMPS : undefined),
+  })),
 ];

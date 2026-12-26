@@ -6,9 +6,12 @@ import {
   BAND,
   BAYS,
   BEND,
+  bayLift,
   FAR,
   far,
   HOUSE,
+  ISLAND,
+  ISLE,
   KERB,
   LANE,
   LOT,
@@ -42,8 +45,8 @@ export function northWalk() {
   const line = [mid, ...east];
   const back = (by: number) =>
     line.map(([x, z]): Point => [x + by * 0.29, z - by * 0.957]);
-  g.between(back(1.97), back(0.42), "clay", { up: KERB, hue: "#6f5753" });
-  g.between(back(0.42), back(0), "border", { up: KERB });
+  g.between(back(1.97), back(0.42), "bricks", { up: KERB, hue: "#8a5f56" });
+  g.between(back(0.44), back(0.17), "border", { up: KERB, hue: "#77787a" });
   g.between(back(2.42), back(1.97), "bricks", { up: KERB, hue: "#85807a" });
   g.between(back(2.7), back(2.42), "border", { up: KERB, hue: "#3f4446" });
   // Before Panoramic: red blocks at the wall next door, slabs of slate in two
@@ -89,7 +92,7 @@ export function northWalk() {
   return g.build();
 }
 
-const BRICK = "#8d746c";
+const BRICK = "#8f7168";
 /** Direction of the courses: along the lane behind the house. */
 const COURSES = 0.71;
 
@@ -124,13 +127,13 @@ export function drift() {
   });
   const by = (k: number) =>
     foot.map(([x, z]): Point => [x + 0.694 * k, z - 0.72 * k]);
-  const look = { up: KERB - 0.02, hue: "#b49d77", worn: 1 };
+  const look = { up: KERB - 0.02, hue: "#a68f6b", worn: 1 };
   for (const [p, q] of [
     [0, 0.9],
     [0.9, 1.8],
     [1.8, 3],
   ])
-    band(g, by(p), by(q), "concrete", look);
+    band(g, by(p), by(q), "soil", look);
   return g.build();
 }
 
@@ -146,11 +149,11 @@ export function plazaPaving() {
       return [x + ((a - x) / l) * k, z + ((b - z) / l) * k];
     });
   band(g, kerb, inner(0.48), "border", { up: KERB, worn: 0.6 });
-  band(g, inner(0.48), LANE, "clay", { ...brick, hue: "#9c7568" });
-  band(g, LANE, HOUSE, "setts", { ...sett, hue: "#9d9a92" });
+  band(g, inner(0.48), LANE, "bricks", { ...brick, hue: "#9a7365" });
+  band(g, LANE, HOUSE, "setts", { ...sett, hue: "#8c867c" });
   g.lay(
     [...NEAR.slice(near(3), near(19) + 1), ...[...BAND].reverse()],
-    "clay",
+    "bricks",
     brick,
   );
   g.lay(
@@ -169,11 +172,17 @@ export function plazaPaving() {
   );
   // A row of grey blocks and a narrow stone part bricks and setts.
   for (const line of [LANE, BAND]) {
-    g.strip(line, "border", [-0.16, 0.05], { up: KERB + 0.004, worn: 0.8 });
-    g.strip(line, "concrete", [0.05, 0.16], {
+    g.strip(line, "border", [-0.2, 0.01], { up: KERB + 0.004, worn: 0.8 });
+    g.strip(line, "concrete", [0.01, 0.11], {
       up: KERB + 0.006,
       hue: "#8f8b83",
       worn: 0.8,
+    });
+    // Beside it two rows of dark red setts.
+    g.strip(line, "setts", [0.11, 0.35], {
+      up: KERB + 0.004,
+      hue: "#6f4a42",
+      worn: 0.6,
     });
   }
   // Fields that were taken up and laid again with darker bricks.
@@ -201,10 +210,10 @@ export function plazaPaving() {
       [-1255.61, 924.81],
     ],
   ] as Point[][])
-    g.lay(plan(field), "clay", {
+    g.lay(plan(field), "bricks", {
       ...brick,
       up: KERB + 0.003,
-      hue: "#5f4442",
+      hue: "#74443c",
       worn: 0.6,
     });
   g.lay(
@@ -214,8 +223,8 @@ export function plazaPaving() {
       [-1248.31, 930.6],
       [-1248.62, 930.75],
     ]),
-    "clay",
-    { ...brick, up: KERB + 0.005, hue: "#957c75" },
+    "bricks",
+    { ...brick, up: KERB + 0.005, hue: "#93776d" },
   );
   // Covers of shafts, the larger one in a frame of concrete.
   const [[fx, fz], [sx, sz], [hx, hz]] = plan([
@@ -257,8 +266,8 @@ export function plazaPaving() {
       [-1252.7, 937],
     ],
     [
-      [-1248.4, 932.45],
-      [-1251.35, 929.9],
+      [-1248.6, 932.28],
+      [-1250.75, 930.42],
     ],
   ] as Point[][]) {
     const [a, b] = plan([p, q]);
@@ -266,11 +275,11 @@ export function plazaPaving() {
     const [x, z] = [(b[1] - a[1]) / l, (a[0] - b[0]) / l];
     const by = (k: number): Point[] =>
       [a, b].map(([u, w]): Point => [u + x * k, w + z * k]);
-    band(g, by(0), by(0.8), "studs", { up: KERB + 0.007, worn: 0.8 });
+    band(g, by(0), by(0.65), "studs", { up: KERB + 0.007, worn: 0.8 });
   }
   // Car park and drive of the hotel: dark blocks, asphalt where it meets the street.
   const dense3 = dense([...LOT, LOT[0]], 3).slice(0, -1);
-  g.lay(dense3, "zigzag", { up: 0.03, along: 0.29, worn: 0.7, hue: "#6d6d70" });
+  g.lay(dense3, "zigzag", { up: 0.03, along: 0.29, worn: 0.7, hue: "#58595d" });
   g.lay(
     plan([
       [-1190.6, 911.1],
@@ -295,8 +304,8 @@ export function plazaPaving() {
       ]),
       BAND[BAND.length - 1],
     ],
-    "clay",
-    { ...brick, along: 0.29, hue: "#93736b" },
+    "bricks",
+    { ...brick, along: 0.29, hue: "#8f6d63" },
   );
   band(
     g,
@@ -307,13 +316,13 @@ export function plazaPaving() {
   );
   // Walk to the stairs and below the wall of the ramp: bricks as far as the pier
   // of the flyover, from there bare concrete under blown sand.
-  g.lay([...FAR.slice(0, BEND + 1), ...WALL_FOOT.slice(7)], "clay", {
+  g.lay([...FAR.slice(0, BEND + 1), ...WALL_FOOT.slice(7)], "bricks", {
     ...brick,
-    hue: "#8a6e66",
+    hue: "#8d6d63",
   });
-  const sand = { up: KERB, hue: "#b09a76", worn: 1 };
+  const sand = { up: KERB, hue: "#a68f6b", worn: 1 };
   const ground = [...FAR.slice(BEND), ...dense(WALL_FOOT.slice(0, 8), 3)];
-  g.lay(ground, "concrete", sand);
+  g.lay(ground, "soil", sand);
   // Bays along the lane, their blocks full of sand.
   const lane = dense(
     plan([
@@ -328,12 +337,20 @@ export function plazaPaving() {
     worn: 0.8,
     hue: "#8b8072",
   });
+  // Worn slabs of concrete round the island.
+  g.strip([...ISLAND, ISLAND[0]], "concrete", [-1.05, 0], {
+    up: ISLE + 0.016,
+    hue: "#7f7f7e",
+    worn: 1,
+  });
   // Bays before Panoramic, blocks laid in zigzag, blackened by tyres.
-  g.lay([...BAYS, ...BAYS.map(recessed).reverse()], "zigzag", {
-    up: 0.02,
+  const lifted = (x: number, z: number) => 0.02 + bayLift(x, z);
+  const bay = {
+    up: lifted,
     along: 0.3,
     worn: 0.9,
-    hue: "#5f5a55",
-  });
+    hue: "#67625d",
+  };
+  g.between(BAYS.map(recessed), BAYS, "zigzag", bay);
   return g.build();
 }

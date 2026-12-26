@@ -42,6 +42,10 @@ export const shared = {
   uLampBox: { value: new THREE.Vector4(0, 0, 1, 0) },
   /** The same for the coarse map that reaches further. */
   uLampFar: { value: new THREE.Vector4(0, 0, 1, 0) },
+  /** Light of all streets of the map from above, for far views, see around.py. */
+  uLit: { value: null as THREE.Texture | null },
+  /** Its western and northern edge, and 1 / its width and height. */
+  uLitBox: { value: new THREE.Vector4(0, 0, 1, 1) },
   /** Haze: density at sea level and 1 / the height at which it thins out. */
   uAir: { value: new THREE.Vector2(1e-4, 1 / 1100) },
   /** Wind, gusts and clouds, see wind.ts. */
@@ -147,7 +151,7 @@ uniform vec3 uSun, uSunColor, uSky, uHorizon, uSeaward, uDusk;
 uniform highp sampler2D uNoise;
 uniform vec2 uAir;
 /** Wet ground, cover of rain clouds, light of a flash, strength of the rain. */
-uniform vec4 uRain;
+uniform vec4 uRain; uniform vec3 uRoof;
 `;
 
 export const noise = /* glsl */ `
@@ -216,7 +220,8 @@ vec3 skyColor(vec3 d) {
   }
   // City light caught by the dust at night.
   if (uNight > .99) c += vec3(.02, .015, .012) * exp(-h * 12.) + vec3(.008, .008, .009) * exp(-h * 2.5);
-  return c + uRain.z * vec3(.5, .55, .7);
+  // What is mirrored on a rainy day is the grey underside of the clouds.
+  return c * (1. - .2 * uRain.y) + uRain.z * vec3(.5, .55, .7);
 }
 `;
 
@@ -232,7 +237,11 @@ vec3 grade(vec3 c) {
   // After dark colours stay strong, in dim corners as well as in the lights: on 256
   // photographs a fifth of the picture has strong colours.
   float late = smoothstep(1.9, 2.2, toneMappingExposure);
-  c = max(mix(vec3(l), c, mix(1.08 - .5 * smoothstep(.8, 4., l), 1.5 - .3 * smoothstep(2., 12., l), late)), 1e-5);
+  // What is strongly coloured already, like sand below a sodium lamp, stays as it is:
+  // pushed further it would lose its blue and be a flat orange instead of golden.
+  float rich = smoothstep(.55, .88, 1. - min(c.r, min(c.g, c.b)) / max(max(c.r, max(c.g, c.b)), 1e-5));
+  float strong = mix(1.5 - .3 * smoothstep(2., 12., l), 1.02, rich);
+  c = max(mix(vec3(l), c, mix(1.08 - .5 * smoothstep(.8, 4., l), strong, late)), 1e-5);
   c *= mix(vec3(.985, .99, 1.02), vec3(1.01, .995, .985), smoothstep(.02, .45, l));
   // Shade is deepened as a whole. Colour by colour it would turn sand blue-black
   // and the undersides of bridges orange; on photographs both are nearly grey.
@@ -325,6 +334,31 @@ float cascadeShadow() {
   }
   return mix(s, m, q);
 }
+/** Whether light from above gets to a place that lies o beside c in one of the maps. */
+#define OPEN(k, c, o) textureLod(directionalShadowMap[k], vec3(c.xy + (o), c.z + uRoof.z), 0.)
+/**
+ * How much of the rain gets to level ground, 0 to 1. On a rainy day light falls from
+ * straight above (see weather.ts), so the shadow maps tell what is roofed. Looking
+ * around within 1.2 m makes the edge as soft as wind and splashes do, and what is
+ * narrower than that, a mast or a sign, keeps nothing dry.
+ */
+float rained(vec3 p) {
+  vec3 n = vDirectionalShadowCoord[0].xyz, f = vDirectionalShadowCoord[1].xyz;
+  bool close = rimOf(n) < .47;
+  if (uRoof.z == 0. || (!close && rimOf(f) > .49)) return 1.;
+  // No roof drips along a straight line.
+  float metre = close ? uRoof.x : uRoof.y, sum = 0.;
+  vec2 drift = (noise4(p.xz * .8).rg - .5) * metre, u = vec2(1.11, .46) * metre, v = vec2(-.46, 1.11) * metre;
+  n.xy += drift; f.xy += drift;
+  if (close) sum = OPEN(0, n, u) + OPEN(0, n, -u) + OPEN(0, n, v) + OPEN(0, n, -v);
+  else sum = OPEN(1, f, u) + OPEN(1, f, -u) + OPEN(1, f, v) + OPEN(1, f, -v);
+  // All four agree in most places. On the border four more in between are asked.
+  if (sum < .01 || sum > 3.99) return sum * .25;
+  u = vec2(.23, .55) * metre; v = vec2(-.55, .23) * metre;
+  if (close) sum += OPEN(0, n, u) + OPEN(0, n, -u) + OPEN(0, n, v) + OPEN(0, n, -v);
+  else sum += OPEN(1, f, u) + OPEN(1, f, -u) + OPEN(1, f, v) + OPEN(1, f, -v);
+  return smoothstep(0., 1., sum * .125 + (noise4(p.xz * 5.).b - .5) * .3);
+}
 #endif
 `;
 
@@ -351,7 +385,7 @@ vec3 skySheen(vec3 n, vec3 toEye, float rough) {
   float flat_ = pow(1. - clamp(dot(w, v), 0., 1.), 5.);
   vec3 r = reflect(-v, w);
   float f = .02 + flat_ * mix(mix(.55, .95, uRain.x), .16, rough);
-  vec3 s = mix(uHorizon, uSky, clamp(r.y * 1.6 + rough * .25, 0., 1.)) * (1. - uNight * .97) * uDay;
+  vec3 s = mix(uHorizon, uSky, clamp(r.y * 1.6 + rough * .25, 0., 1.)) * (1. - uNight * .97) * uDay * (1. - .2 * uRain.y);
   // Low light lies on streets and paving that are looked at from a flat angle: the
   // mean of what skyColor shows up to 20 degrees above the horizon.
   if (uDusk.r > 0.) {
@@ -429,8 +463,9 @@ vec3 lampLight(vec3 p, vec3 n) {
     facing += (1. - abs(n.y)) * .5 * clamp(dot(n.xz, to), -.8, 1.);
   }
 #endif
-  // Where many lamps stand together a camera takes in less of each.
-  c.rgb /= 1. + .42 * LATE * max(c.r, max(c.g, c.b));
+  // Where many lamps stand together a camera takes in less of each. A pale wall beside
+  // them throws back ten times what the road does and still keeps its joints.
+  c.rgb /= 1. + mix(.42, 1.7, 1. - abs(n.y)) * LATE * max(c.r, max(c.g, c.b));
   return c.rgb * facing * below;
 }
 /**
@@ -445,14 +480,34 @@ vec3 strayLight(vec3 p) {
   c.rgb /= 1. + .42 * max(c.r, max(c.g, c.b));
   return c.rgb * exp(-max(h - 4., 0.) * .055) * smoothstep(-9., -3., h);
 }
-/** Rain darkens what it falls on and stands in the hollows, where sky and lamps mirror. */
-void soak(vec3 p, vec3 n, inout vec3 base, inout float rough, inout vec3 glow) {
+/**
+ * The same on a surface that looks along n. No light comes through a bridge: what lies
+ * under it gets nothing of the lamps on its deck, whose ground is above it.
+ */
+vec3 strayOn(vec3 p, vec3 n) {
+  vec4 c = lampsAt(p, 20.);
+  float sum = dot(c.rgb, vec3(1.));
+  if (sum < .002) return vec3(0.);
+  float h = p.y - c.a / sum;
+  c.rgb /= 1. + mix(1.5, .42, max(n.y, 0.)) * max(c.r, max(c.g, c.b));
+  // Undersides see lit ground only if it lies well below them, and less of it than walls do.
+  float under = clamp(-n.y * 1.5, 0., 1.);
+  float from = mix(smoothstep(-4.5, -.5, h), smoothstep(.8, 4., h) * .5, under);
+  return c.rgb * exp(-max(h - 4., 0.) * .055) * from;
+}
+/** Share of the sky that a wet place shows already, so that no second one is added. */
+float gMirrored = 0.;
+/**
+ * Rain darkens what it falls on and stands in the hollows, where sky and lamps mirror.
+ * "wet" is 0 on level ground under a roof.
+ */
+void soak(vec3 p, vec3 n, float wet, inout vec3 base, inout float rough, inout vec3 glow) {
   float level = smoothstep(.7, .95, n.y);
   float lie = noise4(p.xz * .19).r * .62 + noise4(p.xz * .83 + 7.).g * .38;
   float pool = smoothstep(.54, .61, lie) * level;
-  base *= 1. - uRain.x * mix(.14, mix(.38, .56, pool), level);
-  rough = mix(rough, mix(.3, .04, pool), uRain.x * level);
-  if (level < .5) return;
+  base *= 1. - wet * mix(.14, mix(.38, .56, pool), level);
+  rough = mix(rough, mix(.3, .04, pool), wet * level);
+  if (level < .5 || wet < .01) return;
   vec3 v = normalize(p - cameraPosition);
   float flat_ = 1. + min(v.y, 0.); flat_ *= flat_; flat_ *= flat_;
   if (uNight > .2 && lampNear(p) > 0.) {
@@ -460,17 +515,20 @@ void soak(vec3 p, vec3 n, inout vec3 base, inout float rough, inout vec3 glow) {
     vec2 on = normalize(v.xz + 1e-5);
     vec3 far = lampMap(uLampBox, 0., p.xz + on * 5., 0.).rgb + lampMap(uLampBox, 0., p.xz + on * 13., 0.).rgb
       + lampMap(uLampBox, 0., p.xz + on * 27., 0.).rgb * .8 + lampMap(uLampBox, 0., p.xz + on * 48., 0.).rgb * .5;
-    glow += far * flat_ * uRain.x * uNight * mix(.16, .55, pool) * (.55 + .9 * noise4(p.xz * 1.9).b);
+    glow += far * flat_ * wet * uNight * mix(.16, .55, pool) * (.55 + .9 * noise4(p.xz * 1.9).b);
   }
   if (uMirrorOn > 1.5) {
     // Pools mirror houses, signs and lamps; rough asphalt draws them out into streaks.
     vec2 torn = (vec2(noise4(p.xz * 2.7).r, noise4(p.xz * 2.7 + 9.).g) - .5) * mix(.09, .018, pool);
     vec4 q = uMirrorView * vec4(p + vec3(v.x, abs(v.y), v.z) * 60., 1.);
-    vec2 uv = q.xy / q.w + torn * vec2(.35, 1.), rim = smoothstep(vec2(0.), vec2(.05), uv) * smoothstep(vec2(1.), vec2(.95), uv);
+    vec2 uv = q.xy / q.w + torn * vec2(.35, 1.);
+    // Beside the picture its margin goes on; above it there is only sky.
+    float rim = smoothstep(1., .9, uv.y) * smoothstep(0., .05, uv.y);
     uv = clamp(uv, .002, .998);
     vec3 seen = mix(texture2D(uStreaks, uv).rgb * .8, texture2D(uMirror, uv, .4).rgb, pool);
     float fr = .03 + .87 * pow(1. - clamp(-v.y, 0., 1.), 5.);
-    glow += seen * fr * uRain.x * level * mix(.6, 1., pool) * rim.x * rim.y;
+    gMirrored = wet * level * mix(.6, 1., pool) * rim;
+    glow += seen * fr * gMirrored;
   }
   // Rings where drops hit the pools, near the eye only.
   float px = length(p - cameraPosition);
@@ -479,7 +537,7 @@ void soak(vec3 p, vec3 n, inout vec3 base, inout float rough, inout vec3 glow) {
     float own = hash12(cell), t = fract(uTime * (1.1 + own) + own * 7.);
     at += (vec2(hash12(cell + 3.7), hash12(cell + 9.1)) - .5) * .5;
     float ring = exp(-pow((length(at) - t * .42) * 34., 2.)) * (1. - t);
-    glow += ring * pool * uRain.w * smoothstep(9., 4., px) * (uHorizon * .16 + .006);
+    glow += ring * pool * uRain.w * wet * smoothstep(9., 4., px) * (uHorizon * .16 + .006);
   }
 }
 /** From the air the eye gets used to the dark, and lit streets shine up to it. */
@@ -563,6 +621,8 @@ export function patch<T extends THREE.MeshStandardMaterial>(
 ) {
   // Meshes drawn in one go each have a matrix of their own on top.
   const own = (code = "") => code.replaceAll("modelMatrix", "placed");
+  // What shows the city upside down by itself is water: no puddles stand on it.
+  const water = edits.color?.includes("towers(") ? "1." : "0.";
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, shared, edits.uniforms);
     shader.vertexShader = shader.vertexShader
@@ -647,7 +707,7 @@ gl_Position.z -= (${edits.nearer}) * gl_Position.w;
         "#include <color_fragment>",
         `#include <color_fragment>
 ${(shader as { batchingColor?: boolean }).batchingColor ? dissolve : ""}
-float gRough = roughness, gMetal = metalness; vec3 gGlow = vec3(0.);
+float gRough = roughness, gMetal = metalness, gWater = ${water}; vec3 gGlow = vec3(0.);
 // Share of the lamp light that has to be made up, beyond the lamp map.
 float gFar = LAMPS * uNight * (1. - lampReach(vRay + cameraPosition));
 gSunny = cloudShade(vRay + cameraPosition);
@@ -655,7 +715,12 @@ if (uFog.w > 0.) gSunny *= fogSun(vRay + cameraPosition);
 ${edits.color ?? ""}
 if (uRain.x > 0.) {
   vec3 face_ = normalize(cross(dFdx(vRay), dFdy(vRay)));
-  soak(vRay + cameraPosition, dot(face_, vRay) > 0. ? -face_ : face_, diffuseColor.rgb, gRough, gGlow);
+  if (dot(face_, vRay) > 0.) face_ = -face_;
+  float wet_ = uRain.x * (1. - gWater);
+#if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 1
+  if (receiveShadow && face_.y > .7) wet_ *= rained(vRay + cameraPosition);
+#endif
+  soak(vRay + cameraPosition, face_, wet_, diffuseColor.rgb, gRough, gGlow);
 }`,
       )
       .replace(
@@ -674,13 +739,25 @@ if (uRain.x > 0.) {
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
 totalEmissiveRadiance += gGlow;
-if (uNight > .2) totalEmissiveRadiance += diffuseColor.rgb * (LAMPS * uNight * uNight * ALOFT) * (lampLight(vRay + cameraPosition, inverseTransformDirection(normal, viewMatrix)) + .8 * LATE * strayLight(vRay + cameraPosition));`,
+if (uNight > .2) {
+  vec3 at_ = vRay + cameraPosition, up_ = inverseTransformDirection(normal, viewMatrix);
+  vec3 shone_ = diffuseColor.rgb * (LAMPS * uNight * uNight * ALOFT) * (lampLight(at_, up_) + .8 * LATE * strayOn(at_, up_));
+  // The longer exposure from the air is made for dark asphalt: beside it pale sand and
+  // paving keep their marks instead of running into one orange field.
+  shone_ /= 1. + mix(.12, .95, LATE * smoothstep(35., 130., cameraPosition.y)) * max(shone_.r, max(shone_.g, shone_.b));
+  totalEmissiveRadiance += shone_;
+  // From the air a camera takes in the lamps of the whole city, and what they do not
+  // reach is black: roofs, open desert, hills.
+  if (LATE > 0. && cameraPosition.y > 200.)
+    diffuseColor.rgb *= 1. - .62 * LATE * smoothstep(200., 1200., cameraPosition.y) * (1. - lampReach(at_)) * smoothstep(700., 3000., length(vRay));
+}`,
       )
       .replace("#include <lights_fragment_begin>", lights)
       .replace(
         "#include <lights_fragment_end>",
         `#include <lights_fragment_end>
-${edits.leaves ?? "reflectedLight.indirectSpecular += skySheen(normal, geometryViewDir, roughnessFactor);"}`,
+${edits.leaves ?? "reflectedLight.indirectSpecular += skySheen(normal, geometryViewDir, roughnessFactor);"}
+reflectedLight.indirectSpecular *= 1. - gMirrored;`,
       )
       .replace(
         "#include <shadowmap_pars_fragment>",

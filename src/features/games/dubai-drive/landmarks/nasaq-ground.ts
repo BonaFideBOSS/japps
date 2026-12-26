@@ -2,8 +2,18 @@
 // up to the fence of Al Rahim Mosque: asphalt, bays of grey blocks, red-brown
 // bricks, kerbs and paint, after photographs from the street, December 2026. Its
 // edges are in nasaq-plan.ts.
-import * as THREE from "three";
 import type { Point } from "./kit";
+import {
+  BAY,
+  BAYS,
+  BRICK,
+  EDGE,
+  KERB,
+  ROAD,
+  SOUTH_BRICK,
+  tools,
+} from "./nasaq-ground-kit";
+import { southern } from "./nasaq-ground-south";
 import { count, long, off, walk } from "./nasaq-kit";
 import {
   BED,
@@ -18,122 +28,21 @@ import {
   even,
   FAR,
   MOSQUE,
-  NORTH,
   PARK,
   PEARL,
   pearl,
   rightward,
   ring,
-  SEBA,
   SIDE,
-  SOUTH,
   turned,
-  west,
   YARD,
 } from "./nasaq-plan";
-import {
-  beside,
-  type Laid,
-  type Look,
-  Pavement,
-  smooth,
-} from "./street-ground";
-
-/** Heights below the pavement: the street, and the bays along it. */
-const ROAD = -0.145;
-const BAY = -0.12;
-
-/** Bricks of the pavements: dull rose under dust, wine-red ones before the mosque. */
-const BRICK: Look = { worn: 0.55, hue: "#776863" };
-const WINE: Look = { worn: 0.55, hue: "#6f5a58" };
-const GREY: Look = { worn: 0.8, hue: "#827c74" };
-/** The same by Jannah Place, greyer. */
-const SOUTH_BRICK: Look = { worn: 0.28, hue: "#7c6c65" };
-const EDGE = "#697069";
+import { Pavement, smooth } from "./street-ground";
 
 export function streets(to: (p: Point) => Point, middle: Point) {
   const g = new Pavement((x, z) => walk([x + middle[0], z + middle[1]]));
-  const line = (list: Point[]) => list.map(to);
-  /**
-   * A large flat piece in triangles of at most 13 m: the terrain below it is not
-   * level, and one that spans the whole street would cover its paint.
-   */
-  const sheet = (
-    ring: Point[],
-    laid: Laid,
-    look: Look & { along?: number; holes?: Point[][] },
-  ) => {
-    const { holes = [], ...rest } = look;
-    const all = [ring, ...holes].map(line);
-    const [outer, ...inner] = all.map((r) =>
-      r.map(([x, z]) => new THREE.Vector2(x, z)),
-    );
-    const spots = all.flat();
-    const put = (a: Point, b: Point, c: Point) => {
-      const sides = [long(a, b), long(b, c), long(c, a)];
-      const most = Math.max(...sides);
-      if (most <= 13) {
-        g.lay([a, b, c], laid, rest);
-        return;
-      }
-      const half = (p: Point, q: Point): Point => [
-        (p[0] + q[0]) / 2,
-        (p[1] + q[1]) / 2,
-      ];
-      const k = sides.indexOf(most);
-      const [p, q, r] = k === 0 ? [a, b, c] : k === 1 ? [b, c, a] : [c, a, b];
-      const m = half(p, q);
-      put(p, m, r);
-      put(m, q, r);
-    };
-    for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(outer, inner))
-      put(spots[i], spots[j], spots[k]);
-  };
-  /** Paving between two lines, whichever of them lies to the right. */
-  const fill = (a: Point[], b: Point[], laid: Laid, look: Look, n = 34) => {
-    const [p, q] = [even(a, n), even(b, n)];
-    if (rightward(p, q)) g.between(line(p), line(q), laid, look);
-    else g.between(line(q), line(p), laid, look);
-  };
-  /** A pavement: bricks, a row of green-grey blocks along the kerb, the kerb. */
-  const walkway = (
-    [kerb, wall]: [Point[], Point[]],
-    look: Look,
-    blocks = 0,
-    laid: Laid | null = "across",
-    rim: Point = [0.15, 0.4],
-  ) => {
-    const n = Math.max(Math.round(kerb.length * 0.75), 30);
-    if (laid) fill(kerb, wall, laid, look, n);
-    let p = even(kerb, n);
-    if (!rightward(p, even(wall, n))) p = [...p].reverse();
-    g.kerb(line(p), { up: ROAD });
-    g.strip(line(p), "border", rim, { up: 0.012, hue: EDGE });
-    if (blocks)
-      g.strip(line(p), "zigzag", [0.4, blocks], {
-        ...GREY,
-        up: 0.012,
-        hue: "#8c857b",
-      });
-  };
-  const paint = (
-    list: Point[],
-    wide: number,
-    hex: "white" | "yellow",
-    up = ROAD,
-    on: Laid = "asphalt",
-  ) => g.stroke(line(list), wide, hex, on, { up });
-  const dashes = (list: Point[], step = 7.4, size = 2.9) => {
-    for (let i = 1; i < list.length; i++) {
-      const l = long(list[i - 1], list[i]);
-      for (let s = 1; s + size < l; s += step)
-        paint(
-          [off(list[i - 1], list[i], s), off(list[i - 1], list[i], s + size)],
-          0.12,
-          "yellow",
-        );
-    }
-  };
+  const t = tools(g, to);
+  const { line, sheet, fill, walkway, paint } = t;
 
   // One sheet of asphalt lies below all of it; its rim ends under the pavements.
   const under = (a: Point[], b: Point[]) =>
@@ -189,16 +98,7 @@ export function streets(to: (p: Point) => Point, middle: Point) {
     });
   }
   walkway(SIDE, BRICK);
-  // Red-brown before the cafe, wine red with a grey strip from the hoarding on.
-  const cut = MOSQUE.map((list) =>
-    list.reduce((m, [x], i) => (x > -664 ? i : m), 0),
-  );
-  walkway(
-    [MOSQUE[0].slice(0, cut[0] + 1), MOSQUE[1].slice(0, cut[1] + 1)],
-    BRICK,
-  );
-  walkway([MOSQUE[0].slice(cut[0]), MOSQUE[1].slice(cut[1])], WINE, 1.7);
-  walkway(PARK, BRICK);
+  southern(t);
 
   // Round Westside Marina: bricks outside its garden wall, blocks in its yard. Both
   // drives cut into them: a flat kerb, a ramp of concrete, the way to the gate.
@@ -227,13 +127,13 @@ export function streets(to: (p: Point) => Point, middle: Point) {
   for (const [a, b] of cuts) {
     const [i, j] = [a, b].map((q) => whole.findIndex((p) => long(p, q) < 0.05));
     const piece = whole.slice(from, i + 1);
-    g.kerb(line(piece), { up: ROAD });
-    g.strip(line(piece), "border", [0.15, 0.4], { up: 0.012, hue: EDGE });
+    g.kerb(line(piece), KERB);
+    g.strip(line(piece), "border", [0.15, 0.5], { up: 0.012, hue: EDGE });
     g.kerb(line([whole[i], whole[j]]), { up: ROAD, high: 0.035 });
     from = j;
   }
-  g.kerb(line(whole.slice(from)), { up: ROAD });
-  g.strip(line(whole.slice(from)), "border", [0.15, 0.4], {
+  g.kerb(line(whole.slice(from)), KERB);
+  g.strip(line(whole.slice(from)), "border", [0.15, 0.5], {
     up: 0.012,
     hue: EDGE,
   });
@@ -318,7 +218,7 @@ export function streets(to: (p: Point) => Point, middle: Point) {
       ? soft
       : [...soft].reverse();
     g.lay(line(list.slice(1)), "clay", { ...BRICK, along: 0.7 });
-    g.kerb(line(list), { up: ROAD });
+    g.kerb(line(list), KERB);
     paint(
       list.map(
         (p): Point => [
@@ -343,7 +243,7 @@ export function streets(to: (p: Point) => Point, middle: Point) {
       [14.4, 13.65],
     ]),
     "zigzag",
-    { ...GREY, up: BAY },
+    { ...BAYS, up: BAY },
     12,
   );
   for (const i of count(0, 7))
@@ -368,123 +268,52 @@ export function streets(to: (p: Point) => Point, middle: Point) {
   );
   paint(
     before([
-      [-34, 17.15],
-      [-16, 17.15],
-      [3.2, 17.05],
+      [-34, 19.45],
+      [-16, 19.4],
+      [-4.7, 19.35],
+      [3.6, 18.6],
     ]),
     0.13,
     "yellow",
   );
-  for (const i of count(0, 10))
+  for (const i of count(0, 8))
     paint(
       before([
-        [-31.3 + i * 2.98, 14.1],
-        [-31.2 + i * 2.98, 17],
+        [-28.5 + i * 3.32, 14.1],
+        [-28.3 + i * 3.32, 19.3],
       ]),
       0.17,
       "yellow",
     );
-  for (const x of [9, 16.5])
-    paint(
-      before([
-        [x, 16.9],
-        [x + 4.4, 16.7],
-      ]),
-      0.12,
-      "yellow",
-    );
-  // Broken white line where Nasaq Street gives way.
-  for (const i of count(0, 7))
+  paint(
+    before([
+      [11, 18.1],
+      [15.4, 17.7],
+    ]),
+    0.12,
+    "yellow",
+  );
+  // Ten short bars where Nasaq Street gives way, a line down its middle from there.
+  for (const i of count(0, 9))
     paint(
       [
-        off([-578.6, 903.6], [-571.4, 895.6], i * 1.3 + 0.4),
-        off([-578.6, 903.6], [-571.4, 895.6], i * 1.3 + 1.05),
+        off([-572.4, 896.9], [-578.6, 902.7], i * 0.83 + 0.2),
+        off([-572.4, 896.9], [-578.6, 902.7], i * 0.83 + 0.7),
       ],
-      0.3,
+      0.26,
       "white",
     );
+  paint(
+    smooth([
+      [-572.6, 896.8],
+      [-577.6, 895],
+      [-582.6, 892.2],
+      [-586.5, 889.6],
+    ]),
+    0.13,
+    "yellow",
+  );
 
-  // Along Al Seba Street to the west: bays on both sides, broken yellow line.
-  const clip = (list: Point[], a: Point, b: Point) => {
-    const k = (p: Point) =>
-      list.reduce((m, q, i) => (long(q, p) < long(list[m], p) ? i : m), 0);
-    const [i, j] = [k(a), k(b)].sort((u, v) => u - v);
-    return list.slice(i, j + 1);
-  };
-  // Bays between the lanes and both kerbs; `d` metres right of who walks west.
-  const bays = (middle: Point[], d: number, kerb: Point[]) => {
-    const lane = beside(middle, d);
-    const edge = clip(kerb, lane[0], lane[lane.length - 1]);
-    if (edge.length < 3) return;
-    fill(lane, edge, "zigzag", { ...GREY, up: BAY });
-    paint(beside(middle, d + Math.sign(d) * 0.03), 0.1, "yellow", BAY + 0.004);
-    const n = Math.max(Math.round((lane.length * 2.5) / 6), 2);
-    const [p, q] = [even(lane, n), even(edge, n)];
-    for (const [i, s] of p.entries())
-      paint(
-        [s, off(s, q[i], long(s, q[i]) - 0.1)],
-        0.1,
-        "white",
-        BAY,
-        "zigzag",
-      );
-  };
-  bays(west(SEBA, -645, -697), 3.65, MOSQUE[0]);
-  bays(west(SEBA, -645, -697), -3.65, PARK[0]);
-  bays(west(SEBA, -708, -724), 3.65, MOSQUE[0]);
-  bays(west(SEBA, -708, -724), -3.65, PARK[0]);
-  bays(west(NORTH, -740), 2.45, MOSQUE[0]);
-  bays(west(SOUTH, -742), -2.45, PARK[0]);
-  // The island: red-brown bricks in a kerb, a hatched nose before it.
-  const [upper, lower] = [
-    beside(west(NORTH, -760), -2.45),
-    beside(west(SOUTH, -760), 2.45),
-  ];
-  const island: Point[] = [[-757, 1053.7], ...upper, ...[...lower].reverse()];
-  g.lay(line(island), "clay", { ...BRICK, along: 2.7 });
-  const shore = [...upper].reverse().concat([[-757, 1053.7]], lower);
-  g.kerb(
-    line(
-      rightward(
-        shore,
-        shore.map(() => [-780, 1061]),
-      )
-        ? shore
-        : [...shore].reverse(),
-    ),
-    { up: ROAD },
-  );
-  for (const i of count(0, 5))
-    paint(
-      [
-        [-740 - i * 2.8, 1048.1 + i * 0.86],
-        [-741.6 - i * 2.8, 1048.9 + i * 1.12],
-      ],
-      0.35,
-      "white",
-    );
-  dashes(
-    [
-      [-583.4, 893.1],
-      [-597.2, 880.9],
-      [-610.8, 867.9],
-      [-626.4, 853.6],
-    ],
-    6.4,
-    1.9,
-  );
-  dashes([
-    [-643.7, 905.3],
-    [-621.3, 925.1],
-  ]);
-  dashes([
-    [-645, 986.2],
-    [-663.6, 1002.7],
-    [-680.5, 1015.8],
-    [-692.4, 1024.2],
-    [-709.3, 1033.3],
-    [-724, 1040],
-  ]);
   // The wedge at the northern bend: two yellow lines and white bars between them,
   // which meet in one line down the middle of the western side.
   const outer = smooth(
@@ -561,22 +390,37 @@ export function streets(to: (p: Point) => Point, middle: Point) {
     0,
     outer.findIndex(([x]) => x < -642.2),
   );
-  const [a, b] = [even(inner, 16), even(wedge, 16)];
-  for (const i of count(1, 14)) {
-    const [p, q] = [a[i], b[i + 1]];
-    const l = long(p, q);
-    if (l > 0.5) paint([off(p, q, 0.14), off(p, q, l - 0.14)], 0.22, "white");
-  }
-  // Zebra crossing at the way to the mosque, and covers of shafts.
-  for (const i of count(0, 6))
-    paint(
-      [
-        off([-700.4, 1024.2], [-704.6, 1034.4], i * 1.05 + 0.3, -1.4),
-        off([-700.4, 1024.2], [-704.6, 1034.4], i * 1.05 + 0.3, 1.4),
-      ],
-      0.5,
+  // Its bars all lie in one direction, and tyres have worn them.
+  const field = [...inner, ...[...wedge].reverse()];
+  const [ux, uz] = [0.669, 0.743];
+  for (const k of count(1, 17)) {
+    // The line of this bar, where it enters the wedge and where it leaves it.
+    const from: Point = [-629 - k * 0.77, 851 + k * 0.7 - 1.2];
+    const cuts: number[] = [];
+    field.forEach((p, n) => {
+      const q = field[(n + 1) % field.length];
+      const side = (r: Point) => (r[0] - from[0]) * uz - (r[1] - from[1]) * ux;
+      const [s0, s1] = [side(p), side(q)];
+      if (s0 < 0 === s1 < 0) return;
+      const t = s0 / (s0 - s1);
+      const at: Point = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+      cuts.push((at[0] - from[0]) * ux + (at[1] - from[1]) * uz);
+    });
+    if (cuts.length < 2) continue;
+    const [p, q] = [Math.min(...cuts) + 0.16, Math.max(...cuts) - 0.16];
+    if (q - p < 0.4) continue;
+    g.stroke(
+      line([
+        [from[0] + ux * p, from[1] + uz * p],
+        [from[0] + ux * q, from[1] + uz * q],
+      ]),
+      0.24,
       "white",
+      "asphalt",
+      { up: ROAD, worn: 0.9 },
     );
+  }
+  // Covers of shafts.
   for (const [p, turn] of [
     [[-590.6, 888.6], 0.72],
     [[-624.0, 929.9], 0.77],

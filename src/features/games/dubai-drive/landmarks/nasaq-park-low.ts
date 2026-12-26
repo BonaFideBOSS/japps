@@ -1,6 +1,6 @@
 // Ground floor of Marina Park and its garden wall towards Al Seba Street, after
 // photographs from the street, December 2026. Frame and measures as in nasaq-park.ts.
-import { lamp, louvres, metal, paint, stone } from "./coat";
+import { lamp, louvres, metal, paint, paved, stone } from "./coat";
 import type { Point } from "./kit";
 import {
   chest,
@@ -51,7 +51,7 @@ export function ground(m: Street) {
   chest(m, [X(-3.4), X(16.5)], [-0.4, deck], [-1.6, 3.5], paint("#a9a59c"));
   chest(m, [X(-3.4), X(16.5)], [deck, FOOT], [-DEEP, -1.6], WHITE);
   const film = paint("#eceae5", 0.4);
-  const orange = paint("#c9502d", 0.35);
+  const orange = paint("#e2572d", 0.45);
   const words = [
     "Slimming",
     "Dermatology",
@@ -125,8 +125,8 @@ export function ground(m: Street) {
     w: X(5.85) - X(-3.5),
     h: 1.5 * K,
     deep: 0.28,
-    color: "#d2532c",
-    rim: "#eceae6",
+    color: "#ee5a2a",
+    rim: "#f2f0ec",
     lit: true,
   });
   m.at((X(-3.5) + X(5.85)) / 2, Y(2.9), 0.3, 0, () => {
@@ -165,6 +165,28 @@ export function ground(m: Street) {
   for (const i of count(0, 6))
     pyramid(m, [X(16.45 + i * 1.02), Y(3), 0.51], 0.54);
   chest(m, [X(16.5), X(22.6)], [-0.4, FOOT], [-DEEP, -4], paint("#4b3c30"));
+  glazed(m, [X(16.7), X(20.3), 0.62, FOOT - 0.5], -3.95, [5, 1], {
+    frame: "#b9a98c",
+    glass: "#3a2f26",
+    bar: 0.07,
+    depth: 0.05,
+  });
+  // Wall of brown natural stone at the right, broad steps up to the doors.
+  chest(
+    m,
+    [X(20.5), X(22.6)],
+    [-0.4, FOOT],
+    [-4, -0.1],
+    paved("#8b6f57", 0.6, 0.22, 0.1),
+  );
+  for (const i of count(0, 3))
+    chest(
+      m,
+      [X(16.6), X(20.5)],
+      [-0.3, 0.15 * (i + 1)],
+      [-3.9, -0.6 - i * 0.4],
+      paint("#a89a88", 0.08),
+    );
   chest(m, [X(16.4), X(16.6)], [-0.4, FOOT], [-4, 0], WHITE);
   chest(m, [X(22.6), R], [-0.4, FOOT], [-DEEP, 0], WHITE);
   near(m, () => {

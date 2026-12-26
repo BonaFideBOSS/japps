@@ -10,6 +10,7 @@ import {
   grow,
   lamp,
   Model,
+  oval,
   paint,
   tile,
   turned,
@@ -26,6 +27,7 @@ import {
   plot,
   ringOf,
   type Site,
+  soffit,
   span,
   wound,
 } from "./palm-coast-kit";
@@ -45,7 +47,13 @@ const MARRIOTT = ringOf([
   89.4, -72.9, 114.2, -18.3, 55.1,
 ]);
 
-function stoneHotel(ring: Point[], high: number, words: string) {
+function stoneHotel(
+  ring: Point[],
+  high: number,
+  words: string,
+  /** Metres of the podium before the wall, up to the drive. */
+  deep: number,
+) {
   const m = new Street(900);
   const white = "#d9d4c9";
   const stone = paint(white, 0.2);
@@ -99,11 +107,11 @@ function stoneHotel(ring: Point[], high: number, words: string) {
   for (let i = 0; i < 4; i++) {
     const [u0, u1] = [gables[i] + 6.5, gables[i + 1] - 6.5];
     const [at, w] = [(u0 + u1) / 2, u1 - u0];
-    box(at, w, brown, 7.5, 0, 11.2);
-    box(at, w + 0.3, paint("#574b43", 0.2), 7.9, 11.2, 12);
+    box(at, w, brown, deep, 0, 11.2);
+    box(at, w + 0.3, paint("#574b43", 0.2), deep + 0.4, 11.2, 12);
     m.fine = true;
-    box(at, w - 0.6, rail, 7.5, 12, 13.1);
-    box(at, w - 0.7, roof, 7.42, 12, 12.02);
+    box(at, w - 0.6, rail, deep, 12, 13.1);
+    box(at, w - 0.7, roof, deep - 0.08, 12, 12.02);
     m.fine = false;
   }
   // Drive and flat canopy before the middle.
@@ -149,6 +157,17 @@ const FAIRMONT = [
   ringOf([-689.2, -486.4, -752, -409.6, -728.8, -390.8, -713.6, -409.3, -718, -412.8, -688.7, -449, -641.5, -410.9, -643.9, -408, -638.4, -403.3, -617.8, -428.5]),
 ];
 const TAN = "#b39d81";
+/** Room below the first floor where a drive passes under a house. */
+const DRIVE = 4.8;
+/** Podiums of the first two where the drives of the hotel pass below their floors. */
+// biome-ignore format: a table of coordinates
+const FEET = [
+  [ringOf([-373, -239.1, -379.2, -243, -388.1, -251.8, -404, -265, -404, -261.6, -409.9, -261.5, -416.6, -265.2, -431.1, -276.9, -441.8, -286.2, -456.1, -299.6, -460.3, -302.8, -483.8, -275.3, -418.2, -220.1, -446.5, -186.9, -451.3, -190.9, -468.2, -170.9, -436.5, -144.3, -363.1, -230.8])],
+  [
+    ringOf([-598.1, -431.2, -642.6, -376.7, -574, -319.5, -566.5, -310, -565.2, -291.4, -557.4, -305.1, -520.9, -273.7, -492, -307.6, -493.7, -308.9, -466.5, -345.4, -510, -383.1, -540.3, -346, -582.8, -380.3, -567, -401, -581.7, -414.3, -584.3, -417.3, -586.8, -421.6]),
+    ringOf([-568.9, -414.3, -561.4, -407.5, -554.5, -416.4, -561.4, -422.1]),
+  ],
+];
 
 /** Square turret with battlements that ends a row of arcades. */
 const fort = (m: Model, x: number, z: number, y: number, turn: number) => {
@@ -169,7 +188,7 @@ const fort = (m: Model, x: number, z: number, y: number, turn: number) => {
   });
 };
 
-function arcades(ring: Point[], high: number, top: boolean) {
+function arcades(ring: Point[], high: number, top: boolean, feet?: Point[][]) {
   const m = new Model(900);
   const wall = paint(TAN, 0.14);
   const flat = paint("#bfad93");
@@ -187,19 +206,15 @@ function arcades(ring: Point[], high: number, top: boolean) {
     pier: 0.2,
     depth: 1.9,
   });
-  m.solid(
-    grow(ring, 2.4),
-    0,
-    8.4,
-    facade(TAN, "#4a4138", {
-      pane: 5,
-      storey: 8.4,
-      band: 0.26,
-      pier: 0.34,
-      depth: 1.8,
-    }),
-    flat,
-  );
+  const podium = facade(TAN, "#4a4138", {
+    pane: 5,
+    storey: 8.4,
+    band: 0.26,
+    pier: 0.34,
+    depth: 1.8,
+  });
+  for (const p of feet ?? [grow(ring, 2.4)]) m.solid(p, 0, 8.4, podium, flat);
+  if (feet) soffit(m, grow(ring, 2.8), 8.4, wall);
   m.solid(grow(ring, 2.8), 8.4, 9.3, wall, flat);
   m.solid(ring, 9.3, high, windows, flat);
   m.solid(grow(ring, 0.5), high, high + 1.1, wall, flat);
@@ -207,7 +222,8 @@ function arcades(ring: Point[], high: number, top: boolean) {
     // Three loggias side by side under round arches, a storey higher or lower.
     const h = high + ((i + k) % 3 === 0 ? 3.8 : (i + k) % 3 === 1 ? 0 : -3.8);
     const [c, s] = [Math.cos(turn), Math.sin(turn)];
-    m.box([x, 0, z], [7.6, h, 3.8], loggia, turn);
+    // They begin behind the ledge of the podium.
+    m.box([x, 8.6, z], [7.6, h - 8.6, 3.8], loggia, turn);
     m.box([x, h, z], [8, 2.6, 4], wall, turn);
     for (const u of [-1.75, 1.75])
       gable(
@@ -246,7 +262,7 @@ function arcades(ring: Point[], high: number, top: boolean) {
 }
 
 export function fairmont() {
-  return arcades(FAIRMONT[1], 56, true);
+  return arcades(FAIRMONT[1], 56, true, FEET[1]);
 }
 
 // ----- Seven Palm with NH Collection -----
@@ -257,6 +273,23 @@ const SEVEN = ringOf([
   -560.3, -869.5, -536, -827.5, -526.6, -817, -521.6, -795.6, -503.3, -770.1,
   -466.9, -746.9, -480.2,
 ]);
+
+/** What of it stands on the ground: three drives pass below its first floor. */
+const SEVEN_FEET = [
+  ringOf([
+    -808.4, -547.2, -779.8, -599.4, -795.9, -610.5, -830.8, -553.9, -856.3,
+    -560.3, -869.5, -536, -827.5, -526.6, -820.4, -523.3, -807.2, -546.4,
+  ]),
+  ringOf([
+    -733.2, -536.7, -748.9, -549.4, -775, -519.5, -776, -520.8, -793.5, -500.4,
+    -770.1, -466.9, -746.9, -480.2, -762.4, -502.6,
+  ]),
+  ringOf([
+    -782.4, -528.9, -800.8, -541.9, -813.9, -519.2, -798.5, -506, -780.7,
+    -526.7,
+  ]),
+  ringOf([-718.9, -553.3, -734.6, -565.7, -743.3, -555.7, -727.7, -543.1]),
+];
 
 /** Slanted screens of white slats between the balconies, a triangle each. */
 function screens(
@@ -303,7 +336,9 @@ export function sevenPalm() {
     pier: 0.06,
     depth: 0.1,
   });
-  m.solid(SEVEN, 0, 8, glass, look.roof);
+  for (const p of SEVEN_FEET) m.solid(p, 0, DRIVE, glass, look.roof);
+  soffit(m, SEVEN, DRIVE, pale);
+  m.solid(SEVEN, DRIVE, 8, glass, look.roof);
   floors(m, SEVEN, 8, 50.6, 3.55, look, 1.2);
   screens(m, grow(SEVEN, 0.1), 22.2, 47, 3.55);
   // Grey piers and shafts of blue glass at the heads of the two wings.
@@ -334,7 +369,23 @@ const TWINS = [
     -618.1, -883.4, -623.2, -920.8, -581.6,
   ]),
 ];
-export function twin(ring: Point[], words: string) {
+/** What of Andaz stands on the ground: its drive passes below both arms. */
+const ANDAZ = [
+  ringOf([
+    -574.7, -964.9, -578.6, -968.1, -594.4, -972.3, -625.1, -935.4, -615, -925,
+    -610.2, -921.5, -606.9, -925.6, -594.1, -914.8, -596.3, -912.1, -586.1,
+    -905.5, -580.4, -912.6, -579.4, -911.8, -556.6, -938.2, -556.7, -948.7,
+    -560.8, -952, -571.5, -939.1, -586.1, -951,
+  ]),
+  ringOf([
+    -605.3, -901.6, -600.4, -897.5, -592.9, -896.2, -591.6, -898.2, -602.2,
+    -905.1,
+  ]),
+  ringOf([
+    -623.3, -917.3, -617.9, -912.7, -616, -914.8, -621.4, -919, -629, -927,
+  ]),
+];
+export function twin(ring: Point[], words: string, feet?: Point[][]) {
   const m = new Street(900);
   const white = "#d6d2c8";
   const [high, storey] = [66, 3.85];
@@ -362,7 +413,10 @@ export function twin(ring: Point[], words: string) {
   const pale = paint("#dedad0", 0.16);
   const maroon = paint("#54302b", 0.08);
   const roof = paint("#c6c2b8");
-  m.solid(ring, 0, high, grid, roof);
+  const low = feet ? DRIVE : 0;
+  for (const p of feet ?? []) m.solid(p, 0, low, grid, roof);
+  if (feet) soffit(m, ring, low, pale);
+  m.solid(ring, low, high, grid, roof);
   m.solid(grow(ring, 0.4), high - 0.4, high + 1, pale, roof);
   onWalls(ring, 40, 14, (x, z, turn, _i, _n, k) => {
     const { l } = span(ring[0], ring[1]);
@@ -372,8 +426,8 @@ export function twin(ring: Point[], words: string) {
     m.box([x, 7, z], [11, high - 10, 0.9], dark, turn);
     for (const e of [-1, 1])
       m.box(
-        [x + e * 7 * c, 4, z - e * 7 * s],
-        [2.6, high + 3, 1.7],
+        [x + e * 7 * c, DRIVE, z - e * 7 * s],
+        [2.6, high + 7 - DRIVE, 1.7],
         maroon,
         turn,
       );
@@ -385,11 +439,20 @@ export function twin(ring: Point[], words: string) {
     const b = p[(i + 1) % p.length];
     const { l, x, z } = span(a, b);
     if (l < 7 || l > 13) return;
+    // The bays at the ends of the arms begin over the drive.
+    const from = feet && l < 9 ? low : 0;
+    if (from)
+      soffit(
+        m,
+        oval(4.6, 4.6, 16).map(([u, v]) => [u + x, v + z]),
+        low - 0.05,
+        pale,
+      );
     turned(
       m,
       [x, 0, z],
       [
-        [4.6, 0],
+        [4.6, from],
         [4.6, high + 1.5],
       ],
       band,
@@ -432,25 +495,28 @@ export function twin(ring: Point[], words: string) {
 }
 
 // ----- the smaller blocks before the bridge over the park -----
+// Corners of the outlines that the map lays on a street give way to it.
 
 const AZURO = [
-  ringOf([-143, -77.3, -205.4, -132.4, -246.3, -84.6, -179.3, -30.3]),
+  ringOf([-143, -77.3, -207, -130.5, -246.3, -84.6, -179.3, -30.3]),
   ringOf([-198.1, -7.3, -219.7, -24.7, -244.5, 5.7, -222.8, 23.2]),
   ringOf([-230.4, -30.4, -257.3, -53.5, -280.9, -26.2, -253.9, -3.2]),
 ];
 const TUMBI = ringOf([
-  -220.4, -144.3, -256.7, -171.7, -295.4, -125, -261.2, -96.5,
+  -221.1, -143.5, -239.4, -158.6, -256.7, -171.7, -295.4, -125, -261.2, -96.5,
 ]);
 const DECK = [
   ringOf([-269.7, -166.9, -294.2, -186, -310.5, -165.3, -285.9, -146.2]),
   ringOf([-344.6, -132.3, -375.7, -96.9, -352.2, -76.4, -321, -111.9]),
 ];
 const ADAGIO = ringOf([
-  -357.6, -181.7, -340.5, -170, -320.8, -202, -340.7, -218.5, -366.9, -200.8,
-  -364.2, -194, -348.9, -200.3, -346.6, -198.5,
+  -357.6, -181.7, -341.3, -170.6, -335.6, -178, -323.7, -197.4, -323.2, -201.4,
+  -323.7, -204.4, -340.7, -218.5, -362.2, -204, -366.3, -199.2, -364.2, -194,
+  -348.9, -200.3, -346.6, -198.5,
 ]);
 const RADISSON = ringOf([
-  -434.8, -136.3, -392.8, -102.4, -344, -159.6, -385.3, -194.4,
+  -434.8, -136.3, -392.8, -102.4, -344, -159.6, -352.7, -167, -373.5, -182.9,
+  -377.2, -187.5, -385.3, -194.4,
 ]);
 
 /** Boxes of balconies that stand out on every second floor, column by column. */
@@ -516,7 +582,7 @@ export function smallHotels() {
   drawers(
     m,
     TUMBI,
-    [4.2, 33, 3.5],
+    [7.7, 33, 3.5],
     [4.6, 3, 1.5, 1.5],
     paint("#e6e4de", 0.1),
     pale,
@@ -564,7 +630,7 @@ export function smallHotels() {
   drawers(
     m,
     ADAGIO,
-    [4, 41, 3.45],
+    [7.45, 41, 3.45],
     [5.1, 3.6, 1.15, 1.6],
     tile("#33627c", 0.05),
     paint("#3b4348"),
@@ -610,18 +676,18 @@ const near = (name: string, build: () => Model, [x, z]: Point): Site => ({
 export const palmHotels: Site[] = [
   near(
     "Hilton Dubai Palm Jumeirah",
-    () => stoneHotel(HILTON, 58, "Hilton"),
+    () => stoneHotel(HILTON, 58, "Hilton", 3),
     [43, 150],
   ),
   near(
     "Marriott Resort Palm Jumeirah",
-    () => stoneHotel(MARRIOTT, 55, "MARRIOTT"),
+    () => stoneHotel(MARRIOTT, 55, "MARRIOTT", 7.5),
     [-104, 27],
   ),
   near("Hotels at Al Ittihad Park", smallHotels, [-300, -110]),
   near(
     "Fairmont Residences South",
-    () => arcades(FAIRMONT[0], 45, false),
+    () => arcades(FAIRMONT[0], 45, false, FEET[0]),
     [-425, -230],
   ),
   near("Fairmont The Palm", fairmont, [-552, -347]),
@@ -631,6 +697,10 @@ export const palmHotels: Site[] = [
     [-686, -438],
   ),
   near("Seven Palm and NH Collection", sevenPalm, [-792, -536]),
-  near("Andaz Dubai The Palm", () => twin(TWINS[0], "ANDAZ"), [-593, -935]),
+  near(
+    "Andaz Dubai The Palm",
+    () => twin(TWINS[0], "ANDAZ", ANDAZ),
+    [-593, -935],
+  ),
   near("Dukes The Palm", () => twin(TWINS[1], ""), [-882, -584]),
 ];

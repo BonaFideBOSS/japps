@@ -29,7 +29,7 @@ import {
 } from "./nasaq-things";
 import { shade } from "./street-kit";
 import { block, faces, frontOf, lathe } from "./street-shapes";
-import { letters, picture, trafficSign } from "./street-signs";
+import { letters, picture, roundSign, trafficSign } from "./street-signs";
 
 /** Turns a heading of the compass into a turn of the kit: 0 looks north. */
 const facing = (heading: number) => Math.PI - (heading * Math.PI) / 180;
@@ -42,7 +42,7 @@ export function siteCloth(
   first = 0,
 ) {
   const high = 3.35;
-  const green = paint("#20483a", 0.03);
+  const green = paint("#5a8f66", 0.05);
   const dark = paint("#2f4954", 0.05);
   // Fields of the print, from its eastern end: metres, picture or words.
   let k = first;
@@ -72,7 +72,7 @@ export function siteCloth(
             h: high - foot - 0.02,
             seed: kind === 1 ? 2.35 : 7.4,
             colors:
-              kind === 1 ? ["#262a58", "#f0a85c"] : ["#2b2f3a", "#d99a66"],
+              kind === 1 ? ["#5d6f72", "#c9cfca"] : ["#6b7672", "#d3cfc2"],
             glow: 0.05,
           });
         else {
@@ -131,20 +131,20 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
     return [x, walk(p) + up, z];
   };
   // Lamps: a heavy post at the corner, slim ones with glass cones along the bays.
-  armLamp(m, at(pearl(-2.2, 22.9)), facing(150));
+  armLamp(m, at(pearl(-2.5, 26.2)), facing(150));
   armLamp(m, at([-622.6, 850.4]), facing(222));
   for (const p of [
     pearl(16.6, 12.3),
     pearl(-24, 9.6),
     pearl(40.5, 5.6),
     [-611, 926.2],
-    [-626, 961.8],
+    [-620.7, 961.5],
+    [-622.8, 948.6],
     [-652.4, 981.4],
     [-677.6, 1002.4],
     [-716, 1028.6],
     [-745, 1043],
     [-783.5, 1053.9],
-    park(-2, 9.2),
     park(30, 9.4),
     [-697, 1038.6],
     [-738, 1056.6],
@@ -176,7 +176,7 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
     ["شارع المطلاعي", "Al Mattla'ee St"],
   ]);
   // Light boxes and boxes for bottles.
-  lightBox(m, at(pearl(21.6, 9.2)), facing(262), {
+  lightBox(m, at(pearl(27.4, 9)), facing(318), {
     seed: 7.2,
     colors: ["#8a8f94", "#d8d2c6"],
     words: [{ words: "botim", high: 0.16, color: "#4b545c" }],
@@ -185,7 +185,7 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
     seed: 3.4,
     colors: ["#6b3a26", "#d9a066"],
   });
-  lightBox(m, at([-627.4, 953.2]), facing(235), {
+  lightBox(m, at([-623.5, 951.2]), facing(235), {
     seed: 1.3,
     colors: ["#6a4aa8", "#f2a9b9"],
     words: [
@@ -213,7 +213,7 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
   trafficSign(m, "yield", at([-583.8, 911.2]), facing(40), { high: 3 });
   for (const [p, h] of [
     [[-596.2, 932], 45],
-    [[-619.4, 962.2], 230],
+    [[-621, 960], 236],
     [[-589.6, 963], 130],
     [[-617.6, 932.6], 312],
   ] as [Point, number][])
@@ -225,10 +225,32 @@ export function streetThings(m: Street, to: (p: Point) => Point) {
   ] as Point[])
     chevrons(m, at(p), Math.atan2(p[0] + 605.1, p[1] - 948.9));
   for (const [p, h] of [
-    [[-630, 960], 40],
+    [[-621.5, 961.9], 236],
+    [[-676.4, 1022.8], 313],
     [[-579.6, 970], 312],
   ] as [Point, number][])
     trafficSign(m, "yield", at(p), facing(h), { high: 3.1 });
+  // Below the first of them the blue disc of a roundabout: three white arrows.
+  m.at(...at([-621.5, 961.9]), facing(236), () => {
+    roundSign(m, [0, 1.95, 0.06], 0, {
+      r: 0.3,
+      deep: 0.02,
+      color: "#1d5bb0",
+      rim: "#e9edf2",
+      rows: [],
+    });
+    near(m, () => {
+      const white = paint("#f4f6f8", 0.2);
+      for (const i of [0, 1, 2]) {
+        const arc = [0, 1, 2, 3, 4].flatMap((k) => {
+          const a = (i * 2 * Math.PI) / 3 + k * 0.36;
+          return [Math.cos(a) * 0.17, 1.95 + Math.sin(a) * 0.17, 0.09];
+        });
+        rod(m, arc, 0.018, white, 4);
+        m.box([arc[0], arc[1] - 0.035, 0.09], [0.07, 0.07, 0.012], white, 0);
+      }
+    });
+  });
   for (const p of [
     [-585.2, 918.6],
     [-587.6, 921],

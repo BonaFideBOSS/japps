@@ -8,9 +8,9 @@ import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
 import { curtain } from "./lake-kit";
 import { clipped } from "./marsa-front";
-import { before, hung, RAIL, sheet } from "./marsa-kit";
+import { before, clearRail, hung, sheet } from "./marsa-kit";
 import { palm } from "./street-green";
-import type { Street } from "./street-kit";
+import { pane, type Street } from "./street-kit";
 import { letters } from "./street-signs";
 
 const BASE: Point[] = [
@@ -26,11 +26,11 @@ const SLAB: Point[] = [
   [-499.4, 991.7],
   [-531.6, 961],
   [-547, 977],
-  [-511.9, 1010.4],
+  [-515.1, 1007.5],
 ];
 
 /** Storey, roof of the podium, top floor, roof of the glass box, top of the stone. */
-const [F, DECK, HIGH, BOX, TOP] = [3.5, 16, 92.4, 96.9, 100];
+const [F, DECK, HIGH, BOX, TOP] = [3.5, 16, 88.4, 92.4, 95.5];
 /** How far floors and balconies stand before the stone. */
 const OUT = 2.6;
 const STONE = "#6b6b6f";
@@ -101,27 +101,28 @@ function long(m: Street, l: number, bays: Point[]) {
         [b - 0.1, y - 0.47, OUT - 0.1],
         [a + 0.15, y - 0.47, OUT - 0.1],
       );
-      if (y < HIGH)
-        rail.band(
-          a < x0 + 0.1
+      if (y >= HIGH) continue;
+      const path: Point[] =
+        a < x0 + 0.1
+          ? [
+              [a + 0.05, 0],
+              [a + 0.05, OUT],
+              [b, OUT],
+            ]
+          : b > x1 - 0.1
             ? [
-                [a + 0.05, 0],
-                [a + 0.05, OUT],
-                [b, OUT],
+                [a, OUT],
+                [b - 0.05, OUT],
+                [b - 0.05, 0],
               ]
-            : b > x1 - 0.1
-              ? [
-                  [a, OUT],
-                  [b - 0.05, OUT],
-                  [b - 0.05, 0],
-                ]
-              : [
-                  [a, OUT],
-                  [b, OUT],
-                ],
-          y + 0.05,
-          y + 1.15,
-        );
+            : [
+                [a, OUT],
+                [b, OUT],
+              ];
+      clearRail(m, rail, path, [y], [0.05, 1.12], {
+        hex: "#8c9aa4",
+        body: 0.38,
+      });
     }
   }
   // Glass between the balconies, and at their back.
@@ -141,17 +142,17 @@ function long(m: Street, l: number, bays: Point[]) {
   }
   edge.into(m, black);
   soffit.into(m, timber);
-  rail.into(m, paint("#7f9cae", 0.06));
+  rail.into(m, paint("#8d9294", 0.06));
 }
 
 /** Letters on the stone, cut off by the roof of the glass box below them. */
 function crown(m: Street) {
   const dark = paint("#1f2023", 0.05);
-  m.box([1.05, 93.3, 0.16], [0.85, 5.4, 0.3], dark);
-  m.box([1.9, 93.3, 0.16], [1, 0.75, 0.3], dark);
+  m.box([1.05, TOP - 6.7, 0.16], [0.85, 5.4, 0.3], dark);
+  m.box([1.9, TOP - 6.7, 0.16], [1, 0.75, 0.3], dark);
   const f = new Faces();
   for (const x of [5, 8.9, 13]) {
-    const [y0, y1, z] = [BOX, 99.2, 0.32];
+    const [y0, y1, z] = [BOX, TOP - 0.8, 0.32];
     f.quad(
       [x - 1.35, y0, z],
       [x + 1.35, y0, z],
@@ -163,14 +164,14 @@ function crown(m: Street) {
     f.quad(
       [x - 1, BOX, 0.32],
       [x - 0.2, BOX, 0.32],
-      [x - 0.2, 99.2, 0.32],
-      [x - 1, 99.2, 0.32],
+      [x - 0.2, TOP - 0.8, 0.32],
+      [x - 1, TOP - 0.8, 0.32],
     );
     f.quad(
-      [x - 0.2, 98.4, 0.32],
-      [x + 1, 98.4, 0.32],
-      [x + 1, 99.2, 0.32],
-      [x - 0.2, 99.2, 0.32],
+      [x - 0.2, TOP - 1.6, 0.32],
+      [x + 1, TOP - 1.6, 0.32],
+      [x + 1, TOP - 0.8, 0.32],
+      [x - 0.2, TOP - 0.8, 0.32],
     );
   }
   f.into(m, dark);
@@ -187,7 +188,7 @@ function end(m: Street, l: number) {
       [b, 0.08],
     ],
     DECK,
-    88,
+    HIGH - 4.4,
     blue,
     HIGH,
   );
@@ -199,14 +200,18 @@ function end(m: Street, l: number) {
       [b, 0],
     ];
     edge.slab(path, y - 0.45, y + 0.05, true);
-    rail.band(path, y + 0.05, y + 1.15);
+    clearRail(m, rail, path, [y], [0.05, 1.12], { hex: "#7f98a4", body: 0.3 });
   }
   edge.into(m, black, paint("#5d4130", 0.06));
-  rail.into(m, RAIL);
+  rail.into(m, paint("#8d9294", 0.06));
   for (const x of [a + 0.4, l / 2, b - 0.4])
-    m.box([x, DECK, 0.75], [0.18, 88 - DECK, 1.5], paint("#d8d6cf", 0.08));
+    m.box(
+      [x, DECK, 0.75],
+      [0.18, HIGH - 4.4 - DECK, 1.5],
+      paint("#d8d6cf", 0.08),
+    );
   // Black panels close the two highest storeys.
-  m.box([l / 2, 88.4, 0.6], [l - 1.4, TOP - 88.4, 1.2], black);
+  m.box([l / 2, HIGH - 4, 0.6], [l - 1.4, TOP - HIGH + 4, 1.2], black);
 }
 
 /** Podium towards the junction: stone in broad courses, the name, dark louvres. */
@@ -295,7 +300,9 @@ function corner(m: Street, l: number) {
   m.box([x, y + h, 0.4], [3, 0.06, 0.06], metal("#b9bcbc"));
 }
 
-export function marinaLiving(m: Street, near: (p: Point) => Point) {
+export function marinaLiving(m: Street, place: (p: Point) => Point) {
+  // Seen from three places at the junction the house stands so much further south.
+  const near = ([x, z]: Point) => place([x + 3.1, z + 3.5]);
   const base = BASE.map(near);
   const slab = SLAB.map(near);
   m.solid(base, -0.4, DECK, stone, paint("#a7a49c", 0.05));
@@ -342,26 +349,24 @@ export function marinaLiving(m: Street, near: (p: Point) => Point) {
       m.box([l / 2, y, 0.02], [l - 6, 4, 0.08], paint("#26282c", 0.04));
   });
   // Glass round the terrace, palms and shrubs behind it.
-  const glass = new Faces();
   const post = metal("#aeb2b2", 0.05);
   for (let k = 0; k < base.length; k++) {
     const [a, b] = [base[k], base[(k + 1) % base.length]];
     before(m, a, b, (l) => {
-      const f = new Faces();
       const from = k === 0 ? 4.8 : 0.2;
-      f.band(
+      pane(
+        m,
         [
-          [from, -0.25],
-          [l - 0.2, -0.25],
+          [from, DECK + 0.05, -0.25],
+          [l - 0.2, DECK + 0.05, -0.25],
+          [l - 0.2, DECK + 1.35, -0.25],
+          [from, DECK + 1.35, -0.25],
         ],
-        DECK + 0.05,
-        DECK + 1.35,
+        { hex: "#a9c9c2", body: 0.22 },
       );
-      f.into(m, paint("#8fb3a8", 0.12));
       m.box([(from + l) / 2, DECK + 1.35, -0.25], [l - from, 0.05, 0.06], post);
     });
   }
-  glass.into(m, RAIL);
   for (const [x, z, high] of [
     [-482.4, 991.8, 3.4],
     [-484.4, 994.4, 2.2],

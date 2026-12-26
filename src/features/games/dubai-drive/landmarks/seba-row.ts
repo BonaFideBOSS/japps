@@ -3,7 +3,6 @@
 // photograph from across the street, December 2026: metres from its left corner.
 import { lamp, paint } from "./coat";
 import type { Point } from "./kit";
-import { at } from "./seba-lines";
 import { paving } from "./seba-plan";
 import { ROW_SHOPS, TALL } from "./seba-row-shops";
 import { Front, hung, onWall, type Rect, TUBE } from "./seba-walls";
@@ -19,7 +18,10 @@ const [HIGH, DEEP] = [8.1, 21];
 const GREY = hung("#6f6d69", 1.6, 1.32, 0.03);
 const PALE = paint("#d2cfc6", 0.05);
 
-export const ROW: [Point, Point] = [at(271.8, -10.6), at(299.4, -10.6)];
+export const ROW: [Point, Point] = [
+  [-1030.6, 958.9],
+  [-1057.4, 950.9],
+];
 
 export function glassRow(m: Street, to: To) {
   const [a, b] = ROW;

@@ -2,6 +2,7 @@
 // slab with the letter of the cluster. All have the design of the corner of Cluster
 // M, see jlt-plaza.ts; jlt-gate-plans.ts says what lies where before each deck.
 import type * as THREE from "three";
+import { age } from "../roads";
 import { type Model as Coat, Model, metal, stone, type Vec } from "./coat";
 import { type Garden, gateGarden } from "./jlt-gate-garden";
 import { type Lie, PAVED, Paving, type Spot, square } from "./jlt-gate-ground";
@@ -41,6 +42,8 @@ export interface GatePlan extends Garden {
   zebras: [Spot, Spot, number][];
 }
 
+/** The street that all of our own asphalt belongs to. */
+const STREET = "First Al Khail Street";
 /** Half a square bed, metres. */
 const BED = 1.05;
 const STEEL = metal("#c6c4bf");
@@ -89,7 +92,8 @@ export function jltGate(plan: GatePlan): THREE.Group {
     }
     return hit;
   };
-  for (const ring of plan.asphalt) g.lay(ring, "asphalt", 0.075 - PAVED);
+  for (const ring of plan.asphalt)
+    g.lay(ring, "asphalt", 0.075 - PAVED, [], age(STREET));
   for (const ring of plan.slabs)
     g.lay(
       ring,

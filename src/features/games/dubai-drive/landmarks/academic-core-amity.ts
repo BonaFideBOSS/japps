@@ -596,11 +596,12 @@ function grounds() {
       });
     }
     m.fine = false;
+    // Rows of shades on both sides of the lanes that OpenStreetMap has.
     for (const [a, b, wide] of [
       [[1262, -1112], [1324, -1156], 10],
-      [[1238, -1083], [1335, -1146], 11],
-      [[1306, -1351], [1374, -1337], 9],
-      [[1183, -1146.5], [1156, -1165], 14],
+      [[1238.9, -1059.4], [1326.9, -1130.4], 11],
+      [[1354, -1343.4], [1378, -1339.8], 9],
+      [[1183, -1146.5], [1165, -1158.8], 14],
     ] as [Point, Point, number][])
       shade(m, a, b, wide);
     ridge(

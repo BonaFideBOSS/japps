@@ -23,14 +23,14 @@ export function hotelYard(m: Street, to: To) {
     return [x, paving(...p) + up, z];
   };
   for (const p of [
-    [-1108, 967.4],
-    [-1104.1, 956.4],
-    [-1113.8, 955.2],
-    [-1093, 960],
+    [-1113.3, 968],
+    [-1109.4, 957],
+    [-1119.1, 955.8],
+    [-1098.3, 960.6],
   ] as Point[])
     coneLamp(m, foot(p, -0.1), 4.6);
   tents(m, foot);
-  totem(m, foot([-1128.4, 935.2], -0.1));
+  totem(m, foot([-1133.7, 935.8], -0.1));
   guard(m, to);
 }
 
@@ -40,8 +40,8 @@ function tents(m: Street, foot: (p: Point, up?: number) => Vec) {
   const below = paint("#3a322c", 0.02);
   const white = paint("#dedcd5", 0.07);
   for (const [x, z] of [
-    [-1079, 965.6],
-    [-1086.6, 967.4],
+    [-1084.3, 966.2],
+    [-1091.9, 968],
   ] as Point[]) {
     const p = foot([x, z], -0.1);
     m.at(...p, 0.24, () => {
@@ -128,7 +128,7 @@ function totem(m: Street, p: Vec) {
 
 /** White guard house with its window, a grey wall with the hotel's name beside it. */
 function guard(m: Street, to: To) {
-  const [x, z] = to([-1134.2, 930.6]);
+  const [x, z] = to([-1137.2, 931.8]);
   const y = paving(-1134, 930) - 0.1;
   m.at(x, y, z, 0.27, () => {
     m.box([0, -0.1, 0], [2.5, 3.05, 2.5], WHITE);
@@ -148,8 +148,8 @@ function guard(m: Street, to: To) {
   });
   onWall(
     m,
-    to([-1132.4, 928.7]),
-    to([-1139.6, 926.7]),
+    to([-1135.4, 929.9]),
+    to([-1142.6, 927.9]),
     (f) => {
       f.box([0, -0.2, f.wide, 2.2], [-0.3, 0], paint("#8c8a86", 0.04));
       f.box(

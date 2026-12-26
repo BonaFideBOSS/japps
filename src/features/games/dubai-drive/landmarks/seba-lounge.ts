@@ -45,21 +45,21 @@ function plaster(f: Front) {
 }
 
 export function lounge(m: Street, to: To) {
-  const y = paving(-890, 1036) - 0.12;
+  const y = paving(-894, 1028) - 0.12;
   // From the far end along the street to the corner, then along the drive.
   const bow: Point[] = [
-    [-904.6, 1030.4],
-    [-901.6, 1032.4],
-    [-898.2, 1033.9],
-    [-894.8, 1034.9],
-    [-891.4, 1035.3],
-    [-888.2, 1035],
+    [-906.7, 1025.5],
+    [-903.5, 1026.6],
+    [-900.3, 1027.3],
+    [-897.1, 1027.7],
+    [-894, 1027.7],
+    [-891.1, 1027.3],
   ];
-  const end: Point = [-891.3, 1024.3];
+  const end: Point = [-892.2, 1014.6];
   const back: Point[] = [
-    [-894.6, 1016],
-    [-903.4, 1010.6],
-    [-912, 1023.8],
+    [-895.4, 1008.4],
+    [-901, 1011.6],
+    [-909.2, 1021.4],
   ];
   alongCurve(m, bow.map(to), plaster, y);
   onWall(m, to(bow[5]), to(end), sandstone, y);
@@ -104,8 +104,8 @@ export function lounge(m: Street, to: To) {
   // Sign box with the name in blue, and the window beside it.
   onWall(
     m,
-    to([-897.4, 1034.15]),
-    to([-888.2, 1035]),
+    to([-900.3, 1027.32]),
+    to([-891.1, 1027.34]),
     (f) => {
       const { m } = f;
       const white = paint("#dcd6d2", 0.12);
@@ -148,12 +148,12 @@ export function lounge(m: Street, to: To) {
 function things(m: Street, to: To) {
   const steel = metal("#c9cac8", 0.06);
   const posts: Point[] = [
-    [-885.1, 1040.7],
-    [-884.4, 1039.7],
-    [-883.6, 1038.8],
-    [-882.8, 1038],
-    [-882.1, 1037.1],
-    [-881.6, 1036.1],
+    [-888.8, 1031],
+    [-887.4, 1030.2],
+    [-886, 1029.4],
+    [-884.8, 1028.4],
+    [-884, 1027.2],
+    [-883.6, 1025.8],
   ];
   const tops = posts.map((p) => {
     const [x, z] = to(p);
@@ -182,15 +182,15 @@ function things(m: Street, to: To) {
     }
   });
   for (const [x, z, plant, wide, high, color] of [
-    [-889.6, 1036.6, "bush", 0.55, 0.45, "#2b2b2c"],
-    [-887.9, 1036.4, "flax", 0.7, 0.55, "#1f2021"],
-    [-886.6, 1035.6, "bush", 0.62, 1.05, "#b9924a"],
-    [-886.9, 1033.6, "bush", 0.7, 0.5, "#2b2b2c"],
-    [-887.3, 1031.8, "flax", 0.8, 0.5, "#26282a"],
-    [-887.9, 1029.9, "bush", 0.7, 0.45, "#e2e0da"],
-    [-888.4, 1028.1, "flax", 0.8, 0.5, "#26282a"],
-    [-889, 1026.2, "bush", 0.7, 0.45, "#e2e0da"],
-    [-889.6, 1024.2, "bush", 0.9, 0.5, "#2b2b2c"],
+    [-893.2, 1029.6, "bush", 0.55, 0.45, "#2b2b2c"],
+    [-891.6, 1029.7, "flax", 0.7, 0.55, "#1f2021"],
+    [-889.7, 1029, "bush", 0.62, 1.05, "#b9924a"],
+    [-889.3, 1026.6, "bush", 0.7, 0.5, "#2b2b2c"],
+    [-889.5, 1024.6, "flax", 0.8, 0.5, "#26282a"],
+    [-889.7, 1022.6, "bush", 0.7, 0.45, "#e2e0da"],
+    [-889.9, 1020.6, "flax", 0.8, 0.5, "#26282a"],
+    [-890.1, 1018.6, "bush", 0.7, 0.45, "#e2e0da"],
+    [-890.4, 1016.4, "bush", 0.9, 0.5, "#2b2b2c"],
   ] as const) {
     const [u, w] = to([x, z]);
     potted(m, [u, paving(x, z) - 0.06, w], {

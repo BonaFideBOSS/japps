@@ -251,9 +251,9 @@ function round(m: Street) {
 
 export function belvedere(m: Street, to: To) {
   // From the eastern end to the west along the street, and the depth behind.
-  const a: Point = [-875.2, 1071.8];
-  const b: Point = [a[0] - 0.977 * LONG, a[1] - 0.2141 * LONG];
-  const base = paving(-890, 1065);
+  const a: Point = [-871.4, 1077.7];
+  const b: Point = [a[0] - 0.971 * LONG, a[1] - 0.2391 * LONG];
+  const base = paving(-890, 1070);
   onWall(
     m,
     to(a),

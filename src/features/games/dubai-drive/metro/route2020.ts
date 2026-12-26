@@ -126,8 +126,8 @@ const PLACES: Record<number, Place> = {
       },
     ],
     barriers: [
-      [-2.6, -80, 91],
-      [8.4, -80, 91],
+      [-2.6, -80, 88],
+      [8.4, -80, 88],
     ],
     rooms: [
       [-81, -70],
@@ -787,7 +787,7 @@ function forecourt(m: Model, g: Gate) {
     // A row of bollards along the kerb, from the doors outwards.
     const gold = -g.gold * out;
     for (let i = 0; i < 9; i++)
-      bollard(m, gold * (half + 8.6 - i * 1.7), out * 9.6);
+      bollard(m, gold * (half + 8.6 - i * 1.7), out * 9);
     if (g.racks)
       // Flat canopies on bent frames over the bicycle stands.
       for (let i = 0; i < 3; i++) {

@@ -2,8 +2,10 @@
 // raiser.ts asks for them, each in two steps. Whatever is made of the common
 // materials goes into the buffers of its quarter; the rest hangs in the group of
 // the model.
+
 import * as THREE from "three";
 import type { Packing } from "../compress";
+import { stamped } from "../format";
 import { casts, extent, MIRRORED, maskOf, refade } from "../layers";
 import { Openings } from "../openings";
 import { fromBitmap } from "../pictures";
@@ -121,10 +123,10 @@ export class Town {
       this.painted.delete(m as THREE.MeshStandardMaterial),
     );
     // On their way already while the first picture is made.
-    this.file = fetch(`${site.base}/bodies.json`)
+    this.file = fetch(stamped(`${site.base}/bodies.json`))
       .then((answer) => (answer.ok ? answer.json() : null))
       .catch(() => null);
-    this.lampFile = fetch(`${site.base}/lamps.bin`)
+    this.lampFile = fetch(stamped(`${site.base}/lamps.bin`))
       .then((answer) => (answer.ok ? answer.arrayBuffer() : null))
       .catch(() => null);
     const cores = navigator.hardwareConcurrency ?? 4;
@@ -133,7 +135,7 @@ export class Town {
       leaves,
       packing,
       stock: own,
-      crew: touch || cores < 4 ? 1 : cores < 8 ? 2 : 3,
+      crew: touch || cores < 4 ? 1 : cores < 8 ? 2 : cores < 10 ? 3 : 4,
       onMarks: (marks) => {
         for (const { group } of marks) wishes.scene.add(group);
         this.introduce(marks);
@@ -481,12 +483,14 @@ export class Town {
     limit: number,
     view: THREE.Frustum,
     goal: THREE.Vector3 | null = null,
+    way: readonly THREE.Vector3[] = [],
   ) {
     this.eye.copy(eye);
     this.small = small;
     const { drop, missing } = this.raiser.plan({
       eye,
       goal,
+      way,
       sees: (centre, radius) =>
         view.intersectsSphere(seen.set(centre, radius * 1.2)),
       limit: this.wishes.touch ? Math.min(limit, 52e6) : limit,
@@ -511,6 +515,11 @@ export class Town {
         radius > centre.distanceTo(eye) * small && !this.dock.holds(mesh);
     if (changed) this.wishes.onChange();
     return missing || this.rising > 0;
+  }
+
+  /** How many models are missing beside a road, see raiser.ts. */
+  lacks(places: readonly THREE.Vector3Like[], reach: number) {
+    return this.raiser.lacks(places, reach);
   }
 
   /** Memory of all models, with what their buffers keep free. */

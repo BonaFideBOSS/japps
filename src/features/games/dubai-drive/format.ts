@@ -41,8 +41,18 @@ export async function gunzip(response: Response): Promise<ArrayBuffer> {
   ).arrayBuffer();
 }
 
+/**
+ * A file of the map with the stamp of all of its content, see next.config.ts. Browsers
+ * may keep it as long as they like, and ask anew once the map has changed: whoever
+ * comes again, or drives back, asks the server for next to nothing.
+ */
+export function stamped(url: string) {
+  const stamp = process.env.NEXT_PUBLIC_DUBAI_DATA;
+  return stamp ? `${url}?v=${stamp}` : url;
+}
+
 export async function fetchPacked(url: string, signal?: AbortSignal) {
-  return unpack(await gunzip(await fetch(url, { signal })));
+  return unpack(await gunzip(await fetch(stamped(url), { signal })));
 }
 
 /** Undo the per-line delta coding, returning metres in tile space. */

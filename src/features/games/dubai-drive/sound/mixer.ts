@@ -17,6 +17,7 @@ import {
   waveOf,
 } from "./hearing";
 import { CREAKS, WAVES } from "./names";
+import { Reading } from "./reading";
 import type { Sound } from "./synth";
 
 export interface Clip {
@@ -34,8 +35,8 @@ interface Chain {
 }
 
 interface Playing extends Voice, Chain {
-  /** What the rate of a loop hangs on. */
-  loop: AudioBufferSourceNode | null;
+  /** What goes on and on; waves and the like have none. */
+  loop: Reading | null;
   /** Waves and the like that are playing or on the calendar. */
   singles: Set<AudioBufferSourceNode>;
   /** Noise of the city at a beach, which sets the pace of its waves. */
@@ -50,12 +51,24 @@ type BedName = "wind" | "hum" | "draught" | "rain" | "storm" | "grit";
 interface Bed {
   gain: GainNode;
   filter: BiquadFilterNode;
-  source: AudioBufferSourceNode;
+  reading: Reading;
 }
 
 const db = (v: number) => 10 ** (v / 20);
 /** Sounds that are not one loop but come one at a time. */
 const single = (kind: Kind) => kind === "breaker" || kind === "pontoon";
+/** Machines that hold a tone. */
+const STEADY: ReadonlySet<Kind> = new Set<Kind>([
+  "roof",
+  "louvre",
+  "transformer",
+  "cooling",
+  "escalator",
+  "shaft",
+  "crane",
+  "beeper",
+  "generator",
+]);
 /** Steps of one look around: the places, the air, and the choice. */
 export const STEPS = PARTS + 2;
 /** Seconds that waves are put on the calendar ahead. */
@@ -160,9 +173,9 @@ export class Mixer {
     source.playbackRate.value = 1.12 - 0.045 * away;
     const filter = context.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.value = Math.max(900 / away, 110);
+    filter.frequency.value = Math.max(1300 / away, 220);
     const gain = context.createGain();
-    gain.gain.value = db(1 - 3.2 * away);
+    gain.gain.value = db(2 - 2.1 * away);
     const pan = context.createStereoPanner();
     pan.pan.value = side * 0.6;
     source.connect(filter).connect(gain).connect(pan).connect(this.outside);
@@ -196,7 +209,7 @@ export class Mixer {
       wanted.add(voice.key);
       const old = this.playing.get(voice.key);
       if (old) Object.assign(old, voice);
-      else if (begun < 2 && this.begin(voice, now)) begun++;
+      else if (begun < 2 && this.begin(voice)) begun++;
     }
     for (const [key, voice] of this.playing) {
       if (wanted.has(key)) {
@@ -270,20 +283,21 @@ export class Mixer {
       if (v.kind === "breaker") v.last = -1;
   }
 
-  private begin(voice: Voice, now: number): boolean {
+  private begin(voice: Voice): boolean {
     const { context } = this;
     const { sound } = natures[voice.kind];
     const clip = this.clip(sound);
     if (!clip) return false;
     const chain = this.chain(voice.kind === "shaft");
-    let loop: AudioBufferSourceNode | null = null;
-    if (!single(voice.kind)) {
-      loop = context.createBufferSource();
-      loop.buffer = clip.buffer;
-      loop.loop = true;
-      loop.connect(chain.filter);
-      loop.start(now, this.random() * clip.buffer.duration);
-    }
+    const loop = single(voice.kind)
+      ? null
+      : new Reading(context, {
+          buffer: clip.buffer,
+          to: chain.filter,
+          random: this.random,
+          steady: STEADY.has(voice.kind),
+          rate: voice.rate,
+        });
     const data = voice.kind === "breaker" ? this.options.noise() : null;
     this.playing.set(voice.key, {
       ...voice,
@@ -328,12 +342,11 @@ export class Mixer {
       now,
       0.25,
     );
-    v.loop?.playbackRate.setTargetAtTime(v.rate, now, 0.5);
+    v.loop?.keep(v.rate);
   }
 
   private end({ loop, singles, ...chain }: Playing) {
     loop?.stop();
-    loop?.disconnect();
     for (const source of singles) source.stop();
     const { panner, filter, gain, inside } = chain;
     const { currentTime } = this.context;
@@ -454,25 +467,26 @@ export class Mixer {
       if (loud < -52) return;
       const clip = this.clip(sound);
       if (!clip) return;
-      const source = this.context.createBufferSource();
-      source.buffer = clip.buffer;
-      source.loop = true;
       const filter = this.context.createBiquadFilter();
       filter.type = "lowpass";
       filter.Q.value = 0.2;
       filter.frequency.value = bright;
       const gain = this.context.createGain();
       gain.gain.value = 0;
-      source.connect(filter).connect(gain).connect(this.near);
-      source.start(now, this.random() * clip.buffer.duration);
-      bed = { gain, filter, source };
+      filter.connect(gain).connect(this.near);
+      const reading = new Reading(this.context, {
+        buffer: clip.buffer,
+        to: filter,
+        random: this.random,
+      });
+      bed = { gain, filter, reading };
       this.beds.set(name, bed);
     }
+    bed.reading.keep();
     bed.gain.gain.setTargetAtTime(loud < -55 ? 0 : db(loud), now, 0.5);
     bed.filter.frequency.setTargetAtTime(bright, now, 0.4);
     if (loud < -58 && bed.gain.gain.value < 0.0008) {
-      bed.source.stop();
-      bed.source.disconnect();
+      bed.reading.stop();
       bed.filter.disconnect();
       bed.gain.disconnect();
       this.beds.delete(name);
@@ -489,9 +503,8 @@ export class Mixer {
       panner.disconnect();
     }
     this.spare.length = 0;
-    for (const { source, filter, gain } of this.beds.values()) {
-      source.stop();
-      source.disconnect();
+    for (const { reading, filter, gain } of this.beds.values()) {
+      reading.stop();
       filter.disconnect();
       gain.disconnect();
     }

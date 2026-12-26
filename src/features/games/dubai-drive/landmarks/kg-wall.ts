@@ -13,10 +13,12 @@ import type { Point } from "./kit";
 import { near, net, rod, type Street } from "./street-kit";
 
 const RIBS = fluted("#d3c7ae");
-const JOINT = paint("#4d4538", 0.02);
+/** Joints are grooves in the same concrete, seen by their shade alone. */
+const JOINT = paint("#a2947a", 0.03);
 const ROUGH = paint("#9a8f7d", 0.05);
 const SMOOTH = paint("#d6c9b0", 0.1);
 const RAIL = paint("#c9bb9f", 0.1);
+const DISC = paint("#cdc0a6", 0.09);
 const STEEL = metal("#6f6a62", 0.05);
 
 /** Panels, and how far their broad middle reaches into the next column. */
@@ -137,7 +139,10 @@ function parapet(m: Street, line: number[]) {
       const [p, , q] = at(0.92, 0, 0);
       const [e, , f] = at(0.72, 0, 0);
       m.at(x, y, z, Math.atan2(p - e, q - f) + Math.PI / 2, () =>
-        m.add(new THREE.TorusGeometry(0.22, 0.022, 4, 16), JOINT),
+        m.add(
+          new THREE.CylinderGeometry(0.23, 0.25, 0.05, 18).rotateX(1.5708),
+          DISC,
+        ),
       );
     });
   }

@@ -2,12 +2,13 @@
 // wine shop on three sides of the block, garden walls of pale concrete with
 // scrolls cast into them, date palms behind. Words, colours and sizes after
 // photographs from the street, December 2026.
-import { lamp, metal, paint, turned, type Vec } from "./coat";
+import { lamp, metal, paint, type Vec } from "./coat";
 import type { Point } from "./kit";
+import { almayaSide, mark } from "./marsa-almaya";
 import { before, hung } from "./marsa-kit";
 import { shopFront } from "./shop-front";
-import { climber, palm } from "./street-green";
-import { near as close, curve, pool, rod, type Street } from "./street-kit";
+import { climber } from "./street-green";
+import type { Street } from "./street-kit";
 import { letters, picture, roundSign, rows, shape } from "./street-signs";
 
 /** West, south, east and north corner of the block with the shops. */
@@ -298,48 +299,10 @@ function northEast(m: Street) {
   });
 }
 
-/** Side towards Al Raiha Street: the long board over the terrace. */
-function southWest(m: Street, l: number) {
-  almaya(m, [l - 19, l - 0.35], 0, ["left", "right"]);
-  shopFront(m, [l - 12.2, 0, 0], 0, 11.2, {
-    trade: "supermarket",
-    high: 3.3,
-    bay: 1.6,
-    doors: [3],
-    open: [3],
-    frame: "#8f9294",
-    room: { bright: 1.3 },
-  });
-  // Small round marks in a row on yellow below the board.
-  field(m, [l - 17.6, l - 6.8], [3.4, 4.2], 0.13, lamp(YELLOW, 0.4), 0.06);
-  for (let i = 0; i < 6; i++) {
-    const x = l - 16.7 + i * 1.8;
-    if (i % 2) {
-      roundSign(m, [x, 3.8, 0.19], 0, {
-        r: 0.35,
-        deep: 0.03,
-        color: WINE,
-        lit: true,
-      });
-      shape(m, "bag", [x, 3.86, 0.224], 0, {
-        size: 0.32,
-        color: PALE,
-        layer: 2,
-      });
-      letters(
-        m,
-        i % 4 === 1 ? "delivery" : "توصيل مجاني",
-        [x, 3.62, 0.224],
-        0,
-        { high: 0.07, color: PALE, layer: 2 },
-      );
-    } else always(m, x, 3.8, 0.19, 0.35, i === 2);
-  }
-  wine(m, l, "west");
-}
-
 function southEast(m: Street, l: number) {
-  field(m, [0, 6.4], [4.35, 5.75], 0, lamp("#e39ab8", 0.3), 0.22);
+  field(m, [0, 6.4], [4.35, 5.75], 0, lamp(RED, 0.45), 0.22);
+  field(m, [3.4, 5.3], [4.35, 5.75], 0.22, lamp(YELLOW, 0.45), 0.02);
+  mark(m, [4.35, 5.05, 0.245], 0.62, "home");
   almaya(m, [6.4, 22], 0, ["left"]);
   wine(m, l, "south");
   field(m, [14.4, l], [4.35, 5.4], 0, hung("#b9ae9b", 1.3, 9, 0.9), 0.1);
@@ -358,205 +321,10 @@ function southEast(m: Street, l: number) {
     });
 }
 
-/** Strokes of one half of a scroll panel in metres from its middle. */
-const SCROLL: Point[][] = [
-  // The heart that both halves form, the leaf in it, the curls at its sides.
-  [
-    [0, -0.36],
-    [0.3, -0.42],
-    [0.56, -0.26],
-    [0.62, 0],
-    [0.54, 0.25],
-    [0.3, 0.38],
-    [0.08, 0.24],
-    [0.05, 0],
-  ],
-  [
-    [0.05, 0],
-    [0.16, -0.16],
-    [0.3, -0.12],
-    [0.31, 0.03],
-    [0.2, 0.08],
-    [0.17, -0.01],
-  ],
-  [
-    [0.52, 0.27],
-    [0.72, 0.16],
-    [0.88, 0.24],
-    [0.94, 0.36],
-    [0.85, 0.42],
-    [0.79, 0.34],
-  ],
-  [
-    [0.52, -0.29],
-    [0.72, -0.18],
-    [0.88, -0.26],
-    [0.94, -0.38],
-    [0.85, -0.44],
-    [0.79, -0.36],
-  ],
-];
-
-/** Flat raised bands along a line in the plane of a wall. */
-function relief(
-  m: Street,
-  path: Point[],
-  wide: number,
-  z: number,
-  look: ReturnType<typeof paint>,
-) {
-  const n = path.length - 1;
-  const side = (i: number, s: number): Vec => {
-    const [p, q] = [path[Math.max(i - 1, 0)], path[Math.min(i + 1, n)]];
-    const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
-    return [
-      path[i][0] + ((q[1] - p[1]) / l) * s,
-      path[i][1] - ((q[0] - p[0]) / l) * s,
-      z,
-    ];
-  };
-  m.sheet(
-    n,
-    1,
-    (u, v) => side(Math.round(u * n), (v ? -0.5 : 0.5) * wide),
-    look,
-  );
-}
-
-/**
- * Garden wall of pale concrete, seen from its right side: panels with a frame and
- * two scrolls that look at each other, as they were cast.
- */
-export function scrollWall(
-  m: Street,
-  a: Point,
-  b: Point,
-  high = 1.45,
-  panel = 2.35,
-) {
-  before(m, a, b, (l) => {
-    const stone = paint("#d9d2c4", 0.12);
-    const shadow = paint("#a59d8e", 0.06);
-    const edge = paint("#e4ded2", 0.14);
-    // The ground beside the pavement lies lower.
-    m.box([l / 2, -0.4, -0.11], [l, high + 0.4, 0.22], stone);
-    m.box([l / 2, high, -0.11], [l + 0.06, 0.05, 0.28], edge);
-    m.box([l / 2, -0.4, 0.02], [l, 0.56, 0.2], paint("#a7a69f", 0.05));
-    close(m, () => {
-      const n = Math.max(1, Math.round(l / panel));
-      const w = l / n;
-      for (let i = 0; i < n; i++) {
-        const c = (i + 0.5) * w;
-        const [h, y] = [w / 2 - 0.1, high * 0.54];
-        m.box([c + w / 2, 0.16, 0.004], [0.012, high - 0.16, 0.01], shadow);
-        for (const s of [-1, 1]) {
-          m.box([c + s * h, 0.27, 0.006], [0.022, high - 0.38, 0.014], shadow);
-          m.box(
-            [c, s < 0 ? 0.27 : high - 0.12, 0.006],
-            [h * 2, 0.022, 0.014],
-            shadow,
-          );
-          const k = Math.min(w / 2.2, 1);
-          for (const stroke of SCROLL) {
-            const line = curve(
-              stroke.map(([u, v]): Vec => [c + s * k * u, y + k * v, 0]),
-              3,
-            ).map(([u, v]): Point => [u, v]);
-            relief(m, line, 0.06, 0.013, shadow);
-            const lit = line.map(([u, v]): Point => [u - 0.012, v + 0.014]);
-            relief(m, lit, 0.03, 0.026, edge);
-          }
-        }
-      }
-    });
-  });
-}
-
-/** Garden lamp with a flat hat and a ring of glass, on a white post. */
-export function hatLamp(m: Street, [x, y, z]: Vec, high = 3.4) {
-  const white = paint("#e6e2d6", 0.1);
-  rod(m, [x, y, z, x, y + high, z], 0.05, white, 8);
-  turned(
-    m,
-    [x, y + high, z],
-    [
-      [0.05, -0.1],
-      [0.13, 0],
-      [0.13, 0.06],
-    ],
-    white,
-    12,
-  );
-  turned(
-    m,
-    [x, y + high + 0.06, z],
-    [
-      [0.11, 0],
-      [0.11, 0.2],
-    ],
-    lamp("#ffdfae", 1),
-    12,
-  );
-  turned(
-    m,
-    [x, y + high + 0.24, z],
-    [
-      [0.36, 0],
-      [0.38, 0.03],
-      [0.12, 0.09],
-      [0, 0.12],
-    ],
-    white,
-    16,
-  );
-  pool(m, [x, y + 0.03, z], 7, "#ffdfae");
-}
-
 /** The shops on three sides. */
 export function dreamShops(m: Street, near: (p: Point) => Point) {
   const [w, s, e, n] = BLOCK.map(near);
-  before(m, w, s, (l) => southWest(m, l));
+  before(m, w, s, (l) => almayaSide(m, l));
   before(m, s, e, (l) => southEast(m, l));
   before(m, e, n, () => northEast(m));
-}
-
-/** Walls with scrolls and the palms behind them, from the side road round the block. */
-export function dreamGarden(m: Street, near: (p: Point) => Point) {
-  const walls: Point[][] = [
-    // Before the pharmacy and round the corner to the pavement.
-    [
-      [-334.6, 827.8],
-      [-333.4, 826],
-      [-364.2, 799.6],
-    ],
-    // From Al Raiha Street round the corner; two metres are left open.
-    [
-      [-388.4, 883.7],
-      [-382.2, 884.7],
-      [-379, 881.3],
-    ],
-    // On to the corner of the house.
-    [
-      [-379.5, 878.3],
-      [-377.8, 879.9],
-      [-371.1, 872.2],
-    ],
-  ];
-  for (const wall of walls)
-    for (let i = 1; i < wall.length; i++)
-      scrollWall(m, near(wall[i - 1]), near(wall[i]));
-  const at = ([x, z]: Point): Vec => {
-    const [a, b] = near([x, z]);
-    return [a, 0.15, b];
-  };
-  // Those before the pharmacy come with the map.
-  for (const [x, z, high] of [
-    [-387.2, 881.4, 6.6],
-    [-383.9, 882.6, 8.8],
-    [-382.4, 879.2, 9.2],
-    [-377.8, 877.9, 8.2],
-  ])
-    palm(m, at([x, z]), "date", { high });
-  hatLamp(m, at([-381.4, 882.1]), 4.6);
-  hatLamp(m, at([-338.8, 821.2]), 4.6);
 }

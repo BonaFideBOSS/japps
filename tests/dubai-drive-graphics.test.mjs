@@ -109,10 +109,20 @@ test("the governor saves step by step and recovers when there is room", () => {
   const before = g.rung;
   g.feed(5000, null);
   assert.equal(g.rung, before, "a hidden tab is no reason to change");
-  // Smooth on the screen, but the card has no time left for driving.
+  // A card that keeps up slows its clock until its work fills the frame: with every
+  // frame on time that is no reason to blur the picture.
+  const even = new Governor();
+  for (let i = 0; i < 3600; i++) even.feed(16.7, 16.2);
+  assert.equal(even.rung, 0, "smooth and sharp stays as it is");
+  // With frames slipping now and then the same figure means that it is full.
   const full = new Governor();
-  for (let i = 0; i < 1200; i++) full.feed(16.7, 16.2);
+  for (let i = 0; i < 1200; i++) full.feed(i % 8 ? 16.7 : 33.4, 16.2);
   assert.ok(full.rung > 0);
+  // Once lowered, the picture gets sharp again although the clock hides the room.
+  const back = new Governor();
+  for (let i = 0; i < 600; i++) back.feed(40, 38);
+  for (let i = 0; i < 60 * 120; i++) back.feed(16.7, 15.5);
+  assert.equal(back.rung, 0, "nothing stays blurred on a smooth screen");
 });
 
 test("every step of the ladder is cheaper than the one before", () => {

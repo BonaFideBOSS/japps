@@ -6,12 +6,22 @@ import { adopt } from "../landmarks/kit";
 import { terminalOne, terminalThree } from "./airport";
 import { footbridge } from "./bridge";
 import { classic } from "./classic";
-import { type MetroMap, pieces, type Stretch } from "./data";
+import type { MetroMap, Stretch } from "./data";
 import { pod } from "./entrance";
 import { expoCity } from "./expo-city";
 import { gate } from "./gates";
 import { interchange } from "./interchange";
 import { gateOf, look } from "./looks";
+import {
+  courseOf,
+  floorOf,
+  piersOf,
+  podOf,
+  siteOf,
+  snugAt,
+  stretches,
+  tubesOf,
+} from "./mend";
 import { palmBeam, palmPier, palmStop, palmWalk } from "./palm-stops";
 import { ribbedBridge } from "./ribbed-bridge";
 import { route2020 } from "./route2020";
@@ -46,11 +56,16 @@ const middle = ({ points }: Stretch) => points[points.length >> 1];
 
 export function buildMetro(map: MetroMap): THREE.Group[] {
   const groups: THREE.Group[] = [];
-  const spans: { x: number; z: number; piers: number[][] }[] = [];
-  for (const { p, twin } of map.lines) {
-    for (const piece of pieces(p, 500)) {
+  const spans: { x: number; z: number; line: string; piers: number[][] }[] = [];
+  /** The line whose colour a pier bears. */
+  const bears = new Map<number[], string>();
+  const courses = map.lines.map(({ p }, k) => courseOf(k, p));
+  const piers = piersOf(map, courses);
+  const pods = map.pods.map(podOf);
+  for (const [k, { p, twin, line }] of map.lines.entries()) {
+    for (const piece of stretches(courses[k], p, 500)) {
       const [x, z] = middle(piece);
-      const span = { x, z, piers: [] as number[][] };
+      const span = { x, z, line, piers: [] as number[][] };
       spans.push(span);
       groups.push(
         waiting(x, z, () => {
@@ -63,7 +78,7 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
         }),
       );
     }
-    for (const piece of pieces(p, 260)) {
+    for (const piece of stretches(courses[k], p, 260)) {
       const [x, z] = middle(piece);
       groups.push(
         waiting(
@@ -71,8 +86,9 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
           z,
           () => {
             const model = (twin === 2 ? palmWalk : fittings)(piece, twin, x, z);
-            for (const q of map.piers)
-              if (Math.hypot(q[0] - x, q[1] - z) < 150) shield(model, q, x, z);
+            for (const q of piers)
+              if (Math.hypot(q[0] - x, q[1] - z) < 150)
+                shield(model, bears.get(q) ?? "red", q, x, z);
             return model.fineOnly(560);
           },
           NEAR.fittings,
@@ -80,20 +96,22 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
       );
     }
   }
-  for (const q of map.piers) {
-    let best = spans[0];
-    for (const s of spans)
-      if (
-        Math.hypot(s.x - q[0], s.z - q[1]) <
-        Math.hypot(best.x - q[0], best.z - q[1])
-      )
-        best = s;
+  for (const q of piers) {
+    let [best, least] = [spans[0], Infinity];
+    let [main, near] = [spans[0], Infinity];
+    for (const s of spans) {
+      const far = (s.x - q[0]) ** 2 + (s.z - q[1]) ** 2;
+      if (far < least) [best, least] = [s, far];
+      // Sidings bear the colour of the line they belong to.
+      if (s.line !== "side" && far < near) [main, near] = [s, far];
+    }
     best.piers.push(q);
+    bears.set(q, main.line);
   }
   for (const q of map.portals)
     groups.push(waiting(q[0], q[1], () => portal(q)));
-  for (const site of map.stations) {
-    const [x, z, y] = site.at;
+  for (const site of map.stations.map(siteOf)) {
+    const [x, z] = site.at;
     if (site.kind === "under") continue;
     const style = look(site);
     // The stations of the airport bring their own bridges.
@@ -122,7 +140,8 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
       ),
     );
     if (site.tubes?.length && !airport) {
-      const [first] = site.tubes;
+      const tubes = tubesOf(site, map.pods);
+      const [first] = tubes;
       groups.push(
         waiting(
           first[0],
@@ -130,22 +149,18 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
           () =>
             style
               ? ribbedBridge(
-                  site.tubes ?? [],
+                  tubes,
                   site.posts ?? [],
-                  site.floor ?? y - 5,
+                  floorOf(site),
                   style.link === "pale",
                 )
-              : footbridge(
-                  site.tubes ?? [],
-                  site.posts ?? [],
-                  site.floor ?? y - 5,
-                ),
+              : footbridge(tubes, site.posts ?? [], floorOf(site)),
           NEAR.street,
         ),
       );
     }
   }
-  for (const q of map.pods)
+  for (const [k, q] of pods.entries())
     groups.push(
       waiting(
         q[2],
@@ -155,7 +170,7 @@ export function buildMetro(map: MetroMap): THREE.Group[] {
           return kind
             ? gate(kind, q)
             : q[0] === "tram"
-              ? tramPod(q, map.pods)
+              ? tramPod(q, pods, snugAt(map.pods[k][2], map.pods[k][3]))
               : pod(q);
         },
         NEAR.street,

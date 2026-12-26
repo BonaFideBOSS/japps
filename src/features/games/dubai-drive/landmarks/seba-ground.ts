@@ -31,53 +31,53 @@ const KERB = "#918e87";
 const FLAT = ROAD + 0.012;
 
 /** Ends of the stretch, from the mosque to the way into the car park. */
-const [EAST, WEST] = [0, 398];
+const [EAST, WEST] = [0, 404];
 
 /** Kerb along the island by the porch, round its western end. */
 export const ISLAND: Point[] = [
-  [0, -2.3],
-  [2, -1.7],
-  [4.5, -0.4],
-  [7.5, 1.1],
-  [10.5, 1.85],
-  [14, 2.05],
-  [19, 2.1],
-  [21.7, 1.4],
-  [21.1, -0.8],
-  [18.6, -4.2],
-  [18.2, -8.2],
-  [16.6, -10.9],
-  [12, -10.7],
-  [8, -9.9],
-  [4, -9.1],
-  [0, -8],
+  [-1, -4.1],
+  [3.2, -3.95],
+  [6.5, -3.35],
+  [9.5, -2.75],
+  [14, -2.75],
+  [19, -3.15],
+  [21.6, -3.9],
+  [22, -5.6],
+  [20.6, -8.6],
+  [18.4, -10.6],
+  [14, -10.6],
+  [9, -9],
+  [4, -7.4],
+  [-1, -6],
 ].map(([s, n]) => at(s, n));
 
 /** Places of the plan before and beside the porch. */
 export const CORNER = {
   /** Eastern end of the pavement before the porch, and the kerb along the ramp. */
   porch: [
-    [-808.6, 1054.2],
-    [-806.4, 1053.2],
-    [-805.7, 1051.6],
-    [-805.8, 1048.6],
-    [-806.2, 1046],
+    [-805, 1057.6],
+    [-802.9, 1056.8],
+    [-802, 1055.2],
+    [-802, 1052.2],
+    [-802.6, 1049.6],
   ] as Point[],
   /** Ramp down to the garage under Marina Star. */
   ramp: [
-    [-806.2, 1046.2],
-    [-801.2, 1046.2],
-    [-801.8, 1016],
-    [-807, 1016],
+    [-803.2, 1049.8],
+    [-795.3, 1049.8],
+    [-796.7, 1020.6],
+    [-803.6, 1020.6],
   ] as Point[],
   /** Foot of the mosque's wall along the lane. */
   wall: [
-    [-790, 1051.2],
-    [-791.8, 1048.4],
-    [-793.6, 1036],
-    [-794.4, 1022],
-    [-795.4, 1000],
-    [-796, 984],
+    [-785.2, 1050.2],
+    [-785.4, 1045.2],
+    [-786.1, 1040.9],
+    [-787.2, 1035],
+    [-788.4, 1028],
+    [-790, 1014],
+    [-791.4, 1000],
+    [-792, 984],
   ] as Point[],
 };
 
@@ -122,8 +122,8 @@ export function sebaGround(middle: Point): THREE.Object3D {
           hue: BAY,
           worn: 0.8,
         });
-  bays(NORTH, NORTH_KERB, 3.5, 67, true);
-  bays(NORTH, WEST_KERB, 103, WEST, true);
+  bays(NORTH, NORTH_KERB, 3.5, 57, true);
+  bays(NORTH, WEST_KERB, 118, WEST, true);
   bays(SOUTH, SOUTH_KERB, 25, WEST, false);
   // The first bays behind the hatching are laid with red bricks.
   fill(shift(NORTH_KERB, 0.02), shift(NORTH, -0.02), [EAST, 3.5], "zigzag", {
@@ -177,29 +177,30 @@ export function sebaGround(middle: Point): THREE.Object3D {
       first = b;
     }
   };
-  walkway(NORTH_KERB, STAR_BACK, 17.5, 67, true, (s) => s > 58);
-  walkway(WEST_KERB, NORTH_BACK, 103, WEST, true, () => false);
-  walkway(SOUTH_KERB, SOUTH_BACK, 25, WEST, false, (s) => s > 326);
+  walkway(NORTH_KERB, STAR_BACK, 14.5, 57, true, (s) => s > 50);
+  walkway(WEST_KERB, NORTH_BACK, 118, WEST, true, () => false);
+  walkway(SOUTH_KERB, SOUTH_BACK, 25, WEST, false, (s) => s > 332);
 
   // ----- by the porch -----
   const slope = (_: number, z: number) => {
     // The blocks climb from the street to the height of the pavements.
-    const t = Math.min(Math.max((1053.4 - (z + middle[1])) / 3.2, 0), 1);
+    const t = Math.min(Math.max((1057.6 - (z + middle[1])) / 3.2, 0), 1);
     return FLAT + (WALK - FLAT) * t * t * (3 - 2 * t);
   };
   const mouth = [
-    ...trace(NORTH_KERB, EAST, 17, 3),
+    ...trace(NORTH_KERB, EAST, 14.5, 3),
     ...CORNER.porch,
     CORNER.ramp[1],
-    [-801, 1042],
-    [-800.8, 1036],
+    [-794.3, 1048.6],
+    [-795, 1036],
   ] as Point[];
   const lane = 0.02 + Math.PI / 2;
   const front: Point[] = [
     ...mouth,
-    [-793.6, 1036],
-    [-791.8, 1048.4],
-    [-790, 1051.2],
+    [-787, 1036],
+    [-786.1, 1040.9],
+    [-785.4, 1045.2],
+    [-785.2, 1050.2],
   ];
   const cells: Point[][] = [front];
   for (const ring of cells)
@@ -214,25 +215,26 @@ export function sebaGround(middle: Point): THREE.Object3D {
     g.lay(ring.map(to), "zigzag", { up: WALK, hue, along: lane, worn: 0.5 });
   lay(
     [
-      [-800.8, 1036],
-      [-799, 1036],
-      [-801.4, 984],
-      [-803.4, 984],
+      [-795, 1036],
+      [-793.7, 1036],
+      [-796.4, 984],
+      [-797.7, 984],
     ],
     "#745653",
   );
   lay(
     [
-      [-799, 1036],
-      [-793.6, 1036],
-      [-794.4, 1022],
-      [-795.4, 1000],
-      [-796, 984],
-      [-801.4, 984],
+      [-793.7, 1036],
+      [-787, 1036],
+      [-788.4, 1028],
+      [-790, 1014],
+      [-791.4, 1000],
+      [-792, 984],
+      [-796.4, 984],
     ],
     DRIVE,
   );
-  const flush = line(NORTH_KERB, EAST, 17.5, 3);
+  const flush = line(NORTH_KERB, EAST, 14.5, 3);
   g.strip(flush, "concrete", [0, 0.32], { up: FLAT + 0.013, hue: KERB });
   g.kerb([...CORNER.porch].reverse().map(to), {
     up: ROAD,
@@ -241,15 +243,14 @@ export function sebaGround(middle: Point): THREE.Object3D {
   });
   // Asphalt of the ramp, falling to the north behind a painted kerb.
   g.lay(CORNER.ramp.map(to), "asphalt", {
-    up: (_, z) => WALK + 0.02 - Math.max(1041 - (z + middle[1]), 0) * 0.11,
+    up: (_, z) => WALK + 0.02 - Math.max(1044 - (z + middle[1]), 0) * 0.075,
     along: lane,
   });
-  g.kerb(
-    dense([CORNER.ramp[0], [-807, 1016]], 4)
-      .map(to)
-      .reverse(),
-    { up: WALK - 0.1, high: 0.26, laid: "painted" },
-  );
+  g.kerb(dense([CORNER.ramp[0], CORNER.ramp[3]], 4).map(to).reverse(), {
+    up: WALK - 0.1,
+    high: 0.26,
+    laid: "painted",
+  });
 
   // ----- the brick island -----
   const rim = smooth([...ISLAND, ISLAND[0]], 1.3)
@@ -266,14 +267,14 @@ export function sebaGround(middle: Point): THREE.Object3D {
     high: WALK - ROAD + 0.012,
     hue: "#9d9a92",
   });
-  g.cover(to(at(5.4, 0.2)), [1.7, 1.3], way(5), WALK, 0.34);
+  g.cover(to(at(4.6, -5.9)), [1.6, 1.2], way(3), WALK, 0.34);
 
   // ----- drives of Signature -----
   const [mid, dir] = [at(82, 0), way(82)];
   const climb = (over: number) => (x: number, z: number) => {
     const [u, w] = [x + middle[0] - mid[0], z + middle[1] - mid[1]];
     const n = u * -Math.sin(dir) + w * Math.cos(dir);
-    const t = Math.min(Math.max((n - 3.4) / 2.6, 0), 1);
+    const t = Math.min(Math.max((n - 4.2) / 2.6, 0), 1);
     return FLAT + (WALK - FLAT) * t * t * (3 - 2 * t) + over;
   };
   const drive = (
@@ -287,56 +288,59 @@ export function sebaGround(middle: Point): THREE.Object3D {
       laid,
       { up, hue, along: way(82), worn: 0.7 },
     );
+  // Grey blocks up to the sliding gate, sand-coloured ones towards the porch.
   drive(
     [
-      [67, 1.9],
-      [74, 2.15],
-      [80, 2.4],
-      [88, 3.1],
-      [94.4, 3.4],
-      [94.4, 7.9],
-      [88, 7.7],
-      [80, 7.6],
-      [72, 8],
-      [67, 8.1],
+      [57, 4],
+      [70, 4],
+      [82, 3.9],
+      [91.6, 3.6],
+      [91.2, 10.4],
+      [82, 11],
+      [74, 12.4],
+      [57, 12.4],
+      [57.3, 9.5],
+      [58.6, 7.2],
     ],
     DRIVE,
   );
   drive(
     [
-      [101, 3.65],
-      [103.1, 3.75],
-      [103.1, 8.2],
-      [101, 8.1],
+      [107.6, 3.05],
+      [118, 3.05],
+      [118, 8.4],
+      [117, 10],
+      [111.6, 10.2],
+      [108, 7],
     ],
     DRIVE,
   );
+  // Red bricks round the big cover before the fence.
   drive(
     [
-      [75.6, 3.4],
-      [87, 3.6],
-      [88.4, 5],
-      [88.4, 7.55],
-      [75.6, 7.6],
+      [63.4, 12.3],
+      [62.4, 9.4],
+      [66, 6.4],
+      [80, 6.2],
+      [81, 9],
+      [80, 11.1],
+      [74, 12.3],
     ],
     "#745a57",
     climb(0.012),
   );
-  g.cover(to(at(77.8, 5.6)), [2, 1.6], way(78), WALK + 0.004, 0.3);
+  g.cover(to(at(69.7, 10.1)), [2.1, 1.5], way(70) - 0.12, WALK + 0.004, 0.42);
+  g.cover(to(at(65.3, 10.5)), [0.8, 0.6], way(66), WALK + 0.004, 0.08);
   // Painted concrete between the fence and the front of the hotel.
   drive(
     [
-      [66, 8.1],
-      [72, 7.9],
-      [83, 7.6],
-      [90, 7.7],
-      [101, 8],
-      [113, 8.2],
-      [113, 12.6],
-      [98, 13.4],
-      [86, 13.4],
-      [73, 13.8],
-      [66, 14],
+      [54, 12.6],
+      [64, 12.8],
+      [74, 12.6],
+      [82, 11.1],
+      [83, 20],
+      [70, 21],
+      [54, 21],
     ],
     "#7b8082",
     WALK - 0.004,
@@ -345,12 +349,13 @@ export function sebaGround(middle: Point): THREE.Object3D {
   // The way in to the lounge is paved like the drive, with a worn yellow line.
   drive(
     [
-      [94.6, 7.9],
-      [101, 8],
-      [109, 8.1],
-      [106, 13.2],
-      [98, 13.2],
-      [95.6, 13.4],
+      [81.8, 10.9],
+      [91, 10.4],
+      [111.6, 10.3],
+      [114.4, 17.2],
+      [106, 25],
+      [98, 28],
+      [83, 20],
     ],
     DRIVE,
     WALK + 0.006,
@@ -358,27 +363,46 @@ export function sebaGround(middle: Point): THREE.Object3D {
   const yellow = { up: WALK + 0.012, worn: 0.75 };
   g.stroke(
     [
-      [68, 10.6],
-      [78, 10.2],
-      [90, 10.1],
-      [94, 10.2],
+      [84.6, 11.6],
+      [92, 13.6],
+      [100, 15.4],
+      [106, 16.2],
     ].map(([s, n]) => to(at(s, n))),
     0.12,
     "yellow",
-    "concrete",
+    "zigzag",
     yellow,
+  );
+  // Rail of the sliding gate between its two piers.
+  g.strip([at(82.2, 10.6), at(90.4, 10.5)].map(to), "concrete", [0, 0.07], {
+    up: WALK + 0.012,
+    hue: "#3b3c3d",
+  });
+  // Pale pavement along the lounge.
+  drive(
+    [
+      [112.6, 15.6],
+      [114.4, 17.2],
+      [106, 25],
+      [98, 28],
+      [97, 26.6],
+      [104.6, 23.6],
+    ],
+    "#a9a69c",
+    WALK + 0.02,
+    "concrete",
   );
   const small = smooth(
     [
-      [94.8, 3.6],
-      [100, 3.7],
-      [101, 4.2],
-      [101.2, 6],
-      [101.1, 8],
-      [98, 8],
-      [94.6, 7.9],
-      [94.3, 5.6],
-      [94.8, 3.6],
+      [92.4, 3.7],
+      [100, 3.45],
+      [107.4, 3.2],
+      [108.2, 6],
+      [110.8, 9.6],
+      [101, 10],
+      [91.4, 10.1],
+      [91, 6.6],
+      [92.4, 3.7],
     ].map(([s, n]) => at(s, n)),
     0.8,
   )
@@ -399,36 +423,36 @@ export function sebaGround(middle: Point): THREE.Object3D {
   // ----- granite before the clinic and Al Sheebani -----
   g.lay(
     [
-      ...trace(NORTH_BACK, 203, 262),
-      [-1007.6, 947.4],
-      [-981, 954.2],
-      [-972, 952.6],
-      [-966.6, 958.4],
-      [-964.4, 980.8],
+      ...trace(NORTH_BACK, 206, 266),
+      [-1011.5, 945.8],
+      [-985.9, 952.1],
+      [-976, 950],
+      [-972.6, 963],
+      [-963.9, 977.4],
     ].map((p) => to(p as Point)),
     "granite",
     {
       up: WALK + 0.004,
-      along: way(222),
-      from: to(at(214, 9)),
+      along: way(224),
+      from: to(at(216, 10)),
       worn: 0.55,
       hue: "#5f646b",
     },
   );
   // Dark granite between the pavement and the first garden wall of Pearl Marina.
   g.lay(
-    [...trace(NORTH_BACK, 279, 290), at(290, 9), at(279, 9)].map(to),
+    [...trace(NORTH_BACK, 282, 292.4), at(292.4, 11), at(282, 11)].map(to),
     "granite",
-    { up: WALK + 0.004, along: way(285), hue: "#6d5a55", worn: 0.5 },
+    { up: WALK + 0.004, along: way(287), hue: "#6d5a55", worn: 0.5 },
   );
   // Sandstone before Al Husn.
   g.lay(
     [
-      ...trace(NORTH_BACK, 327, WEST),
-      at(398, 17),
-      at(362, 17),
-      at(330, 14),
-      at(327, 13),
+      ...trace(NORTH_BACK, 333, WEST),
+      at(404, 17),
+      at(368, 17),
+      at(336, 14.4),
+      at(333, 13.4),
     ].map(to),
     "flags",
     { up: WALK + 0.004, along: way(350), worn: 0.5 },
@@ -452,9 +476,9 @@ function marks(
   const on = (s: number, n: number) => to(at(s, n));
   const road = { up: ROAD } as const;
   // Strokes between the two lanes; before the crossing they nearly join.
-  for (let s = 32; s < 397; ) {
-    const close = s > 203 && s < 220;
-    if (s < 221 || s > 234)
+  for (let s = 28; s < 402; ) {
+    const close = s > 209 && s < 226;
+    if (s < 227 || s > 240)
       g.stroke(
         [on(s, mid(s)), on(s + 1.85, mid(s + 1.85))],
         0.12,
@@ -465,12 +489,12 @@ function marks(
     s += close ? 2.1 : 6.2;
   }
   // The yellow line and the hatching by the porch.
-  g.stroke(line(NORTH, 0, 24, 2), 0.13, "yellow", "zigzag", {
+  g.stroke(line(NORTH, 0, 18, 2), 0.13, "yellow", "zigzag", {
     up: FLAT + 0.002,
     hue: BAY,
     worn: 0.5,
   });
-  for (let s = 4.4; s < 21; s += 0.92) {
+  for (let s = 1.6; s < 15; s += 0.92) {
     const [a, b] = [level(NORTH, s + 1.7) + 0.1, level(NORTH_KERB, s) - 0.05];
     g.stroke([on(s, b), on(s + 1.7, a)], 0.2, "yellow", "zigzag", {
       up: FLAT,
@@ -478,7 +502,7 @@ function marks(
       worn: 0.65,
     });
   }
-  g.lid(on(4.3, 7.6), 0.42, FLAT + 0.006, "yellow");
+  g.lid(on(1.3, 2.9), 0.42, FLAT + 0.012);
   // White T marks of the bays, 6.2 m apart.
   const bay = (edge: Line, kerb: Line, s0: number, s1: number) => {
     const up = FLAT;
@@ -496,20 +520,21 @@ function marks(
       );
     }
   };
-  bay(NORTH, NORTH_KERB, 28, 66);
-  bay(NORTH, WEST_KERB, 153, 187);
-  bay(NORTH, WEST_KERB, 208, 220);
-  bay(NORTH, WEST_KERB, 238, 316);
-  bay(NORTH, WEST_KERB, 332, 396);
-  bay(SOUTH, SOUTH_KERB, 50, 217);
-  bay(SOUTH, SOUTH_KERB, 239, 250);
-  bay(SOUTH, SOUTH_KERB, 276, 310);
-  bay(SOUTH, SOUTH_KERB, 331, 369);
+  bay(NORTH, NORTH_KERB, 24, 50);
+  bay(NORTH, WEST_KERB, 153, 185);
+  bay(NORTH, WEST_KERB, 212.4, 225);
+  bay(NORTH, WEST_KERB, 245, 321);
+  bay(NORTH, WEST_KERB, 337.6, 402);
+  bay(SOUTH, SOUTH_KERB, 49.8, 119);
+  bay(SOUTH, SOUTH_KERB, 122.2, 222);
+  bay(SOUTH, SOUTH_KERB, 244, 257);
+  bay(SOUTH, SOUTH_KERB, 278.5, 315);
+  bay(SOUTH, SOUTH_KERB, 337.3, 376);
   // One bay that is kept free, crossed with yellow.
   {
     const look = { up: FLAT, hue: BAY, worn: 0.5 } as const;
-    const [a, b] = [197.4, 204.8];
-    const [lo, hi] = [level(NORTH, 200) + 0.12, level(WEST_KERB, 200) - 0.14];
+    const [a, b] = [198.6, 207.2];
+    const [lo, hi] = [level(NORTH, 203) + 0.12, level(WEST_KERB, 203) - 0.14];
     const stroke = (p: Point, q: Point, wide = 0.2) =>
       g.stroke([to(at(...p)), to(at(...q))], wide, "yellow", "zigzag", look);
     stroke([a, lo], [b, lo]);
@@ -520,7 +545,7 @@ function marks(
     }
   }
   // Arrows to the west on both lanes before the drive of the row of shops.
-  for (const s of [281.4, 371])
+  for (const s of [283.7, 377])
     for (const e of [-1, 1]) {
       const n = mid(s + 3) + e * 1.42;
       const p = (u: number, v: number) => to(at(s + u, n + v));
@@ -533,14 +558,14 @@ function marks(
       g.lay([p(3.3, -0.5), p(5.6, 0), p(3.3, 0.5)], "asphalt", look);
     }
   // The crossing: white bars on a hump, yellow triangles up both its slopes.
-  const [a, b] = [224.4, 229.8];
-  for (let n = level(SOUTH, 227) + 0.5; n < level(NORTH, 227) - 0.3; n += 1.05)
+  const [a, b] = [230, 236.4];
+  for (let n = level(SOUTH, 233) + 0.5; n < level(NORTH, 233) - 0.3; n += 1.05)
     g.stroke([on(a, n), on(b, n)], 0.52, "white", "asphalt", {
       up: ROAD,
       worn: 0.35,
     });
   const look = { up: ROAD + 0.013, paint: "yellow", worn: 0.35 } as const;
-  for (let n = level(SOUTH, 227) + 0.75; n < level(NORTH, 227) - 0.4; n += 1.5)
+  for (let n = level(SOUTH, 233) + 0.75; n < level(NORTH, 233) - 0.4; n += 1.5)
     for (const [s, e] of [
       [a - 0.3, -1],
       [b + 0.3, 1],
@@ -555,31 +580,29 @@ function marks(
 /** Covers of shafts in the pavements, each in its frame. */
 function covers(g: Pavement, to: (p: Point) => Point) {
   for (const [s, n, long, wide] of [
-    [48, 7, 1.1, 0.8],
-    [62, 6.6, 0.9, 0.7],
-    [118, 6.4, 1, 0.8],
-    [246, 8.4, 0.7, 0.5],
-    [293, 6.1, 0.9, 0.7],
-    [302.4, 6.4, 0.9, 0.6],
-    [326.6, 6.6, 2.2, 1.7],
-    [342, 7.4, 0.7, 0.4],
-    [347.4, 7.9, 0.7, 0.4],
-    [226, -7, 0.9, 0.7],
-    [288, -8.4, 1, 0.8],
+    [123, 6.6, 1, 0.8],
+    [256, 8.6, 0.7, 0.5],
+    [295.8, 7.4, 0.9, 0.7],
+    [309.1, 7.2, 0.9, 0.6],
+    [332.8, 6.7, 2.2, 1.7],
+    [349.2, 7.7, 0.7, 0.4],
+    [354.4, 8.2, 0.7, 0.4],
+    [229.9, -6.7, 0.9, 0.7],
+    [290.6, -8.2, 1, 0.8],
   ])
     g.cover(to(at(s, n)), [long, wide], way(s), WALK, 0.12);
   // Round lid in a patch of rough concrete.
   g.lay(
     [
-      [203.7, 6.9],
-      [205.9, 6.8],
-      [206.1, 8.3],
-      [203.9, 8.5],
+      [207.4, 8.6],
+      [209.6, 8.5],
+      [209.8, 10],
+      [207.6, 10.2],
     ].map(([s, n]) => to(at(s, n))),
     "concrete",
-    { up: WALK + 0.008, along: way(205), worn: 0.9, hue: "#7d7a74" },
+    { up: WALK + 0.008, along: way(208), worn: 0.9, hue: "#7d7a74" },
   );
-  g.lid(to(at(204.8, 7.6)), 0.36, WALK + 0.014);
+  g.lid(to(at(208.6, 9.3)), 0.36, WALK + 0.014);
 }
 
 export { beside, MARINA };
@@ -660,10 +683,10 @@ function gardens(g: Pavement, to: (p: Point) => Point) {
   g.lay(
     (
       [
-        [-799.3, 1046],
-        [-798.1, 1046],
-        [-799.4, 1000],
-        [-800.6, 1000],
+        [-794.35, 1048.4],
+        [-793.05, 1048.4],
+        [-793.7, 1036],
+        [-795, 1036],
       ] as Point[]
     ).map(to),
     "bricks",

@@ -4,6 +4,7 @@
 // and 061; the outline as mapped, the top at 82 m as surveyed there, all other
 // heights solved from the photographs.
 import {
+  type Finish,
   facade,
   type Model,
   metal,
@@ -240,15 +241,30 @@ function corner(m: Model, lights: Lights, u: number, v: number) {
   lantern(m, at(u, v), 7.1, 49, 54, 2.5, "#d9a75a", lights);
 }
 
+/**
+ * Two lanes of the drive run through the hall, between its arcade towards the motorway
+ * and a row of dark fronts at this distance; whatever stands above begins on the ceiling.
+ */
+const INNER = -256.4;
+const CEILING = 10.2;
+/** Foot of one of the four walls of a block whose front stands at v0. */
+function footing(f: Front, side: number, v0: number, wall: Finish, y1: number) {
+  const w = v0 < INNER ? INNER - v0 + 0.06 : 0;
+  f.flat(wall, 0, f.long, CEILING, y1);
+  if (side === 0 && w) return;
+  const [a, b] = [side === 1 ? w : 0, side === 3 ? f.long - w : f.long];
+  f.flat(wall, a, b, DEEP, CEILING);
+}
+
 function tower(m: Model, lights: Lights) {
   const [u0, u1, v0, v1] = [-200, -179, -259, -204.5];
   const s = sides(u0, u1, v0, v1);
   const low = 14.4;
   const rows = 13;
   const split = 58.9;
-  for (const [a, b] of [s.road, s.west, s.back, s.east]) {
+  for (const [k, [a, b]] of [s.road, s.west, s.back, s.east].entries()) {
     const f = new Front(m, a, b);
-    f.flat(clay, 0, f.long, DEEP, low);
+    footing(f, k, v0, clay, low);
     storeys(f, low, rows, 8, f.long > 30 ? { pane: 3.9 } : { pane: 4.2 });
     f.flat(ivory, 0, f.long, low + rows * STOREY, split);
     f.block(ivory, -0.3, f.long + 0.3, split - 0.3, split + 0.25, 0.55);
@@ -374,50 +390,83 @@ function base(m: Model, lights: Lights) {
   const top = 13;
   const deck = paint("#c8b391", 0.1);
   // Two storeys high arcade towards the motorway, gilded fans in its arches.
-  const hall = [-212, -136, -267, -222] as Plan;
+  const hall = [-212, -136, -268.15, -222] as Plan;
   m.plate({ y: top, p: box(...hall) }, deck);
   const w = sides(...hall);
-  for (const [from, to] of [
-    w.road,
-    [at(-212, -267), at(-212, -250)],
-    [at(-136, -251), at(-136, -267)],
+  // Its bays: even ones in front, at the ends a wide one for the drive, whose inner edge
+  // stands a little before the dark fronts.
+  for (const [from, to, bays] of [
+    [...w.road, null],
+    [at(-212, -268.15), at(-212, -250), [0, 12.75, 18.15]],
+    [at(-136, -251), at(-136, -268.15), [0, 4.4, 17.15]],
   ] as const) {
     const f = new Front(m, from, to);
+    const back = new Front(m, to, from);
     const n = Math.round(f.long / 7);
-    const l = f.long / n;
-    for (let i = 0; i < n; i++) {
+    const cuts =
+      bays ?? Array.from({ length: n + 1 }, (_, i) => (i * f.long) / n);
+    for (const [i, s] of cuts.slice(0, -1).entries()) {
+      const e = cuts[i + 1];
+      const half = (e - s) / 2 - 1.05;
       const a: Arch = {
-        half: l / 2 - 1.05,
+        half,
         spring: 6.4,
-        depth: 1.3,
+        tall: Math.min(half, 3.4),
+        depth: 1.2,
         steps: 10,
       };
-      f.arch(honey, [i * l, (i + 1) * l, DEEP, 11.4], a);
+      f.arch(honey, [s, e, DEEP, 11.4], a);
       f.pane(weave("#e8c27a", "#5b4630", 0.95, 0.75), {
         ...a,
-        mid: (i + 0.5) * l,
+        mid: (s + e) / 2,
         sill: 5.9,
         d: -0.9,
       });
-      f.block(clay, i * l - 0.2, i * l + 1.2, DEEP, 1.6, 0.25);
-      f.block(ivory, i * l - 0.1, i * l + 1.1, 5.7, 6.3, 0.2);
+      f.block(clay, s - 0.2, s + 1.2, DEEP, 1.6, 0.25);
+      f.block(ivory, s - 0.1, s + 1.1, 5.7, 6.3, 0.2);
+      if (half < 2) {
+        // Beside the wide one there are only doors.
+        const [p, q] = [f.at(s, 0, -1.24), f.at(e, 0, -1.24)];
+        lights.wall([p[0], p[2]], [q[0], q[2]], DEEP, 10, "#c98a3c", "#4b3826");
+        continue;
+      }
+      // A beam below the fan, and the same arch from inside.
+      f.block(ivory, s + 1.05, e - 1.05, 5.62, 5.92, -0.72, -1.08);
+      const [p, q] = [f.long - e + 1.05, f.long - s - 1.05];
+      back.flat(ivory, p, q, 5.62, 5.92, 1.08);
+      back.arch(honey, [f.long - e, f.long - s, DEEP, CEILING], {
+        ...a,
+        depth: 0.02,
+        d: 1.2,
+      });
     }
     f.block(ivory, 0, f.long, 11.4, 12, 0.35);
     f.flat(honey, 0, f.long, 12, top);
-    const [a, b] = [f.at(0, 0, -7), f.at(f.long, 0, -7)];
-    lights.wall([a[0], a[2]], [b[0], b[2]], DEEP, 10, "#c98a3c", "#4b3826");
-    f.quad(
-      paint("#cdb48c", 0.5),
-      [0, 10.2, -7],
-      [f.long, 10.2, -7],
-      [f.long, 10.2, -1.2],
-      [0, 10.2, -1.2],
-    );
+    if (!bays) {
+      const d = INNER - hall[2];
+      const [a, b] = [f.at(0, 0, -d), f.at(f.long, 0, -d)];
+      lights.wall(
+        [a[0], a[2]],
+        [b[0], b[2]],
+        DEEP,
+        CEILING,
+        "#c98a3c",
+        "#4b3826",
+      );
+      f.quad(
+        paint("#cdb48c", 0.5),
+        [0, CEILING, -d],
+        [f.long, CEILING, -d],
+        [f.long, CEILING, -1.1],
+        [0, CEILING, -1.1],
+      );
+    }
+    back.done();
     balustrade(m, f, top);
   }
   mass(m, box(-136, -95, -251, -222), DEEP, 11.6, honey, deck, { trim: ivory });
-  // Gate over the drive in front of the lobby.
-  const g = sides(-229.5, -212, -258.2, -250);
+  // Gate over the drive in front of the lobby, back from the lane beside it.
+  const g = sides(-229.5, -212, -256.3, -250);
   for (const [from, to] of [g.road, g.west, g.east]) {
     const f = new Front(m, from, to);
     f.arch(honey, [0, f.long, DEEP, 9.6], {
@@ -430,7 +479,7 @@ function base(m: Model, lights: Lights) {
     f.block(ivory, 0, f.long, 9.6, 10.1, 0.3);
     balustrade(m, f, 10.1);
   }
-  m.plate({ y: 10.1, p: box(-229.5, -212, -258.2, -250) }, deck);
+  m.plate({ y: 10.1, p: box(-229.5, -212, -256.3, -250) }, deck);
   // Terrace with the two pools between the wing and the pavilions.
   const terrace = box(-258, -212, -250, -222.5);
   mass(m, terrace, DEEP, 13, clay, deck, { edge: 0.05, trim: ivory });
@@ -518,7 +567,9 @@ function base(m: Model, lights: Lights) {
       ivory,
     );
   };
-  wall(13.4, 1.2, 4.4, Math.PI * 0.62, Math.PI * 1.45);
+  // The drive to the rotunda passes through a gap in it.
+  wall(13.4, 1.2, 1.7, Math.PI * 0.62, 2.35);
+  wall(13.4, 2.3, 4.4, 2.83, Math.PI * 1.45);
 }
 
 /** The round pavilion with the painted dome over the drive. */
@@ -696,14 +747,14 @@ const kempinski = part(
     cupola(m, [x, z], 49.6, 4.1, 8.6);
     // Lower blocks on both sides of the tower's foot.
     for (const [q, h, rows] of [
-      [[-214, -199.5, -266.6, -250.6], 31.4, 5],
+      [[-211.6, -199.5, -266.6, -250.6], 31.4, 5],
       [[-179.6, -164, -266.6, -250.6], 28, 4],
       [[-179.6, -168, -250.7, -226], 38, 7],
     ] as [[number, number, number, number], number, number][]) {
       const s = sides(...q);
-      for (const [a, b] of [s.road, s.west, s.back, s.east]) {
+      for (const [k, [a, b]] of [s.road, s.west, s.back, s.east].entries()) {
         const f = new Front(m, a, b);
-        f.flat(honey, 0, f.long, DEEP, 13.2);
+        footing(f, k, q[2], honey, 13.2);
         const y = storeys(f, 13.2, rows, 0, { pane: 3.8 });
         f.flat(honey, 0, f.long, y, h);
         cornice(f, h, 0, 0.6);
@@ -743,7 +794,7 @@ const kempinski = part(
         { reach },
       );
     };
-    const hall = new Front(m, at(-136, -267), at(-212, -267));
+    const hall = new Front(m, at(-136, -268.15), at(-212, -268.15));
     const e = sides(-271, -257.8, -222, -208);
     const end = new Front(m, ...e.west);
     return [

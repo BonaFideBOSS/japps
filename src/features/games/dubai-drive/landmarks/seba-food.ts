@@ -35,7 +35,10 @@ export function pile(
     const mean = foods.reduce((s, [, , , n, q]) => s + n * q, 0) / all;
     const rows = Math.max(1, Math.round((y1 - y0) / (mean * close)));
     const cols = Math.max(1, Math.round((x1 - x0) / (mean * close)));
-    let k = 0;
+    // Neighbours overlap, so each of nine lies on a step of its own, and so does every
+    // part of one thing: the order never depends on where the viewer stands.
+    let step = 0;
+    let part = 0;
     const put = (
       kind: "disc" | "leaf" | "ring" | "tile" | "moon",
       x: number,
@@ -48,14 +51,14 @@ export function pile(
       const [a, b] = [size / 2, tall / 2];
       if (x - a < x0 - 0.02 || x + a > x1 + 0.02) return;
       if (y - b < y0 - 0.02 || y + b > y1 + 0.02) return;
-      shape(m, kind, [x, y, z + 0.002 + k * 0.00025], 0, {
+      const lift = (step * 8 + Math.min(part++, 7)) * 0.0007;
+      shape(m, kind, [x, y, z + 0.002 + lift], 0, {
         size,
         tall,
         color,
         roll,
-        layer: k % 5,
+        layer: 1,
       });
-      k++;
     };
     for (let j = 0; j < rows; j++)
       for (let i = 0; i < cols; i++) {
@@ -67,6 +70,8 @@ export function pile(
         });
         if (!food) continue;
         const [kind, main, light, , size] = food;
+        step = (i % 3) + 3 * (j % 3);
+        part = 0;
         const s = size * (0.85 + dice(n, 2) * 0.35);
         const fit = (v: number, a: number, b: number) =>
           Math.min(Math.max(v, a + s / 2), b - s / 2);

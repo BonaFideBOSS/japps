@@ -39,6 +39,8 @@ export interface View {
   eye: THREE.Vector3;
   /** Where it will be in a moment, if that is known. */
   goal?: THREE.Vector3 | null;
+  /** What it passes within the next seconds of a drive. */
+  way?: readonly THREE.Vector3[];
   /** Whether a ball can be in the picture. */
   sees: (centre: THREE.Vector3, radius: number) => boolean;
   /** Bytes that models may take, and that they do take. */
@@ -267,7 +269,7 @@ export class Raiser {
    * Ranks all parts as seen from a place. Returns what has to go, and whether
    * anything is still missing in the picture.
    */
-  plan({ eye, goal, sees, limit, taken }: View): {
+  plan({ eye, goal, way = [], sees, limit, taken }: View): {
     drop: Part[];
     missing: boolean;
   } {
@@ -280,6 +282,7 @@ export class Raiser {
       }
       this.judge(mark, eye, sees);
       if (goal) this.judge(mark, goal, () => true, 4);
+      for (const spot of way) this.judge(mark, spot, sees, 0.95);
       if (mark.early.worth) near.push(mark.early);
       if (mark.late.worth) near.push(mark.late);
     }
@@ -319,7 +322,7 @@ export class Raiser {
     return Math.min(sightOf(body), place.within);
   }
 
-  private distance({ body, group, place }: Mark, eye: THREE.Vector3) {
+  private distance({ body, group, place }: Mark, eye: THREE.Vector3Like) {
     // What was surveyed counts its heights from the sea.
     middle.copy(group.position).setY(place.placed ? 0 : group.position.y);
     middle.y += body.middle;
@@ -345,10 +348,32 @@ export class Raiser {
     const beside = 1 - d / BESIDE;
     const seen = (sees(middle, body.radius) ? 1 : 0.3) * weight;
     if (body.early && d < this.sight(early))
-      early.worth = Math.max(early.worth, Math.max(size, beside) * seen);
-    // Railings are small, however large the building that has them.
+      early.worth = Math.max(early.worth, Math.max(size, beside * 1.4) * seen);
+    // Railings are small, however large the building that has them, and nobody misses
+    // them while the house ahead is not there.
     if (body.late && d < this.sight(late))
-      late.worth = Math.max(late.worth, Math.max(size * 0.12, beside) * seen);
+      late.worth = Math.max(
+        late.worth,
+        Math.max(size * 0.12, beside * 0.9) * seen,
+      );
+  }
+
+  /**
+   * How many models are missing beside a road: whole ones up to `reach` metres from
+   * one of its places, their finer parts up to half of that.
+   */
+  lacks(places: readonly THREE.Vector3Like[], reach: number) {
+    let n = 0;
+    for (const mark of this.marks)
+      for (const [part, far] of [
+        [mark.early, reach],
+        [mark.late, reach / 2],
+      ] as const) {
+        const { wanted, worth, state } = part;
+        if (!wanted || !worth || state === "up" || state === "lost") continue;
+        if (places.some((at) => this.distance(mark, at) < far)) n++;
+      }
+    return n;
   }
 
   /** Keeps everybody busy with what matters most. */

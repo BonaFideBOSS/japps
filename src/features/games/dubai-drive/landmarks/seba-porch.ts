@@ -1,6 +1,6 @@
 // Porch of Marina Star under a canopy clad in small pale stones, its terrace and shops.
 // After photographs from the street, December 2026.
-import { lamp, paint, type Vec } from "./coat";
+import { facade, lamp, paint, type Vec } from "./coat";
 import type { Point } from "./kit";
 import { STAR_BACK, trace } from "./seba-lines";
 import { paving } from "./seba-plan";
@@ -15,15 +15,15 @@ type To = (p: Point) => Point;
 
 /** Canopy, terrace and shops of Marina Star. */
 export function porch(m: Street, to: To) {
-  const y = paving(-826, 1050);
+  const y = paving(-818, 1050);
   const stone = hung("#a8a196", 0.42, 0.2, 0.05);
   const under = hung("#5a5046", 0.36, 0.22, 0.03);
   const line: Point[] = [
-    [-809.6, 1040],
-    [-808.6, 1051.4],
-    [-826, 1052.4],
-    [-849.2, 1052.8],
-    [-849.6, 1043.6],
+    [-803.9, 1039.7],
+    [-803.9, 1054.2],
+    [-818, 1055],
+    [-833.4, 1052.6],
+    [-833.4, 1039.7],
   ];
   const ring = line.map(to);
   m.tower(
@@ -49,22 +49,29 @@ export function porch(m: Street, to: To) {
   const [a, b, c, d, e] = flat(y + 4.6);
   faces(m, [a, e, d, c, a, c, b, b], under);
   near(m, () => {
-    for (let x = -846; x < -811; x += 4.4)
-      for (const z of [1046.4, 1050]) {
+    for (let x = -831; x < -805; x += 4.4)
+      for (const z of [1043.4, 1048, 1051.6]) {
         const [u, w] = to([x, z]);
         m.box([u, y + 4.56, w], [0.22, 0.05, 0.22], lamp("#ffe2b0", 0.9));
       }
   });
-  // Columns clad in pale slabs, and the end wall with the names of the shops.
-  const slab = hung("#b9b0a3", 1.1, 0.9, 0.04);
-  for (const x of [-813.6, -822, -830.4, -838.8]) {
-    const [u, w] = to([x, 1046.2]);
-    m.box([u, y - 0.2, w], [0.95, 4.82, 0.95], slab);
+  // Broad piers of smooth beige stone, stepped at one side, and the end wall with the
+  // names of the shops.
+  const slab = hung("#a8a093", 2.2, 2.3, 0.03);
+  for (const [x, z, long] of [
+    [-808.6, 1049.1, 2.1],
+    [-817.8, 1048.8, 1.6],
+    [-826.6, 1048.4, 1.6],
+    [-808.6, 1042.6, 1.4],
+  ]) {
+    const [u, w] = to([x, z]);
+    m.box([u, y - 0.2, w], [0.9, 4.82, long], slab);
+    m.box([u + 0.2, y - 0.2, w - 0.35], [0.9, 4.82, long - 0.7], slab);
   }
   onWall(
     m,
-    to([-849.5, 1050]),
-    to([-849.2, 1052.7]),
+    to([-833.5, 1048]),
+    to([-833.4, 1050.8]),
     (f) => {
       const w = f.wide;
       m.box(
@@ -104,27 +111,30 @@ export function porch(m: Street, to: To) {
     y,
   );
   // Shops behind the terrace: the supermarket and a cafe.
-  const front = to([-829, 1043.7]);
-  const turn = 0.02;
-  m.at(front[0], y, front[1], turn, () => {
-    shopFront(m, [-6.5, 0, 0], 0, 22, {
+  const front = to([-830.6, 1046.6]);
+  m.at(front[0], y, front[1], Math.PI / 2, () => {
+    shopFront(m, [0, 0, 0], 0, 12.6, {
       trade: "supermarket",
-      high: 3.4,
+      high: 3.1,
       seed: 4,
       board: {
-        rows: [{ words: "freshmart Supermarket", high: 0.5, light: "front" }],
+        high: 1.1,
+        color: "#141416",
+        rows: [{ words: "freshmart Supermarket", high: 0.62, light: "front" }],
       },
     });
-    shopFront(m, [11.4, 0, 0], 0, 12, { trade: "cafe", high: 3.4, seed: 9 });
+    m.box([5.4, 0.4, 0.3], [1.5, 2.2, 0.08], paint("#1a1b1d", 0.05));
+    m.box([5.4, 0.5, 0.35], [1.36, 2, 0.02], lamp("#6f7bd6", 0.8));
   });
+  lobby(m, to, y);
   // Tables under the canopy, fan palms and bougainvillea along the glass.
   for (const [x, z, k] of [
-    [-812.2, 1048.8, 1],
-    [-815.6, 1048.4, 2],
-    [-818.9, 1049, 3],
-    [-824.6, 1048.7, 4],
-    [-828, 1048.6, 5],
-    [-833.4, 1049, 6],
+    [-812.4, 1052, 1],
+    [-815.6, 1051.4, 2],
+    [-820.6, 1052.2, 3],
+    [-823.4, 1050.8, 4],
+    [-813, 1046.4, 5],
+    [-822, 1045.8, 6],
   ]) {
     const [u, w] = to([x, z]);
     table(m, [u, y, w], k, { shape: "round", size: 0.8, laid: k });
@@ -141,10 +151,10 @@ export function porch(m: Street, to: To) {
       );
   }
   for (const [i, x] of [
-    -810.6, -812.4, -814.4, -816.6, -819, -821.6, -824.4, -827.4, -830.8, -836,
+    -805.6, -807.4, -809.2, -811, -813, -815.2, -817.4, -819.8, -822.4, -825.4,
   ].entries()) {
-    const [u, w] = to([x, 1050.4]);
-    const fan = i % 5 === 0 || i % 5 === 2;
+    const [u, w] = to([x, 1054.1]);
+    const fan = i < 2 || i === 6;
     potted(m, [u, y, w], {
       plant: fan ? "bush" : "bougainvillea",
       wide: 0.72,
@@ -155,12 +165,12 @@ export function porch(m: Street, to: To) {
         : { petals: ["magenta"], wide: 1.25, high: 0.95 },
     });
     // Young fan palms in some of the tubs.
-    if (fan) palm(m, [u, y + 0.5, w], "washingtonia", { high: 0.4 });
+    if (fan) palm(m, [u, y + 0.5, w], "washingtonia", { high: 0.5 });
   }
-  const [px, pz] = to([-841, 1049]);
+  const [px, pz] = to([-826.8, 1052.6]);
   parasol(m, [px, y, pz], 0, { wide: 2.6, color: "#d9d2c2" });
   // Kerb of the terrace towards the pavement.
-  const edge = trace(STAR_BACK, 44, 67, 5).map(
+  const edge = trace(STAR_BACK, 44, 57, 5).map(
     (p): [number, number, number] => {
       const [x, z] = to(p);
       return [x, paving(...p) + 0.12, z];
@@ -215,4 +225,66 @@ function mosaic(f: Front, high: number, seed: number) {
     bar(0, high - t, f.wide, high);
     faces(m, joint, paint("#d6d0c4", 0.06));
   });
+}
+
+/** Lobby at the drive: a bow of glass with golden lamps, white tubs with bamboo. */
+function lobby(m: Street, to: To, y: number) {
+  const bow: Point[] = [
+    [-829.4, 1040.4],
+    [-821, 1040.2],
+    [-814, 1041.2],
+    [-810.4, 1040.8],
+    [-807.4, 1039.6],
+  ];
+  for (let i = 1; i < bow.length; i++)
+    onWall(
+      m,
+      to(bow[i - 1]),
+      to(bow[i]),
+      (f) => {
+        f.wall(
+          [0, 0, f.wide, 4.6],
+          facade("#2b2c2d", "#2c3638", {
+            pane: 1.4,
+            storey: 4.6,
+            band: 0.03,
+            pier: 0.05,
+            depth: 0.05,
+          }),
+        );
+        near(m, () => {
+          for (let x = 0.8; x < f.wide; x += 1.7)
+            m.box([x, 3.1, -0.5], [0.28, 0.5, 0.28], lamp("#f2c56a", 1.1));
+        });
+      },
+      y,
+    );
+  // Wall of dark stone with a round vent, and the tubs before it.
+  const [vx, vz] = to([-805.2, 1041.6]);
+  m.box([vx, y - 0.2, vz], [0.3, 4.8, 3.6], hung("#77756f", 1.4, 1.5, 0.03));
+  shape(m, "disc", [vx + 0.16, y + 2.4, vz], Math.PI / 2, {
+    size: 0.7,
+    color: "#55585a",
+  });
+  for (const [x, z] of [
+    [-804.4, 1046.2],
+    [-804.3, 1044.6],
+    [-804.4, 1042.6],
+  ]) {
+    const [u, w] = to([x, z]);
+    potted(m, [u, y, w], {
+      plant: "bush",
+      wide: 0.62,
+      high: 1,
+      color: "#e2e0da",
+      grows: { wide: 0.9, high: 2.1 },
+    });
+    potted(m, [u + 0.05, y + 0.02, w + 0.66], {
+      plant: "bougainvillea",
+      wide: 0.4,
+      high: 0.6,
+      color: "#e2e0da",
+      grows: { petals: ["magenta"], wide: 0.8, high: 0.9 },
+    });
+  }
 }

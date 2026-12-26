@@ -112,14 +112,14 @@ export function seefCorner() {
         );
       m.fine = false;
     });
-  // Petunias round the grass of the roundabout.
+  // Petunias round the grass of the roundabout, within its kerb.
   const [cx, cz] = q.p(231, -48);
   const ring = (r: number, y: number) => ({
     y,
     p: oval(r, r, 26).map(([x, z]): Point => [x + cx, z + cz]),
   });
   m.tower(
-    [ring(12.6, 0.1), ring(12.4, 0.45), ring(10.6, 0.45), ring(10.4, 0.1)],
+    [ring(10.4, 0.1), ring(10.2, 0.45), ring(8.4, 0.45), ring(8.2, 0.1)],
     bed("#44682c", "#b8309c", 0.66),
     null,
   );

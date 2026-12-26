@@ -214,7 +214,7 @@ if (kind == 16.) {
   // many metres as their grid says, in waves that run along them.
   vec3 at = (modelMatrix * vec4(position, 1.)).xyz, along_ = vec3(.9, .62, .95);
   float gust_ = gustAt(at.xz), slack = aGrid.x * 12.75 * gust_, turn_ = uGust.w * 2.3 + dot(at, along_);
-  blown += objectNormal * (gust_ * .02 * sin(uGust.w * 7.3 + dot(at, vec3(1.9, 1.1, 2.3))) * sin(uGust.w * 2.1 + dot(at, vec3(.7, 0., -.5))) + slack * (.4 + .6 * sin(turn_)));
+  blown += objectNormal * (gust_ * max(gust_, 1.) * .02 * sin(uGust.w * 7.3 + dot(at, vec3(1.9, 1.1, 2.3))) * sin(uGust.w * 2.1 + dot(at, vec3(.7, 0., -.5))) + slack * (.4 + .6 * sin(turn_)));
   if (slack > 0.) objectNormal = normalize(objectNormal - along_ * (slack * cos(turn_)));
 }
 ${wheel ? "blown = ridden(blown); if (uCabins < .5) objectNormal.xy = wheel() * objectNormal.xy;" : ""}`,

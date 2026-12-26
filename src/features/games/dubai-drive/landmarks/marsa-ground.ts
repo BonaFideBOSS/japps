@@ -1,55 +1,24 @@
-// Pavements, islands, kerbs and paint round the junction of Al Marsa and Al
-// Sayorah Street. They lie a finger above those of the map and hide them; the
-// asphalt stays the map's. After photographs from the street, December 2026.
-import { grow } from "./coat";
 import type { Point } from "./kit";
 import { RING_A } from "./marsa-central";
 import { RING as DIAMOND } from "./marsa-diamond";
-import {
-  AREAS,
-  BACK,
-  BANDS,
-  CAR_PARK,
-  ON_ISLES,
-  RED_FIELDS,
-  TRACK,
-  YARD,
-} from "./marsa-ground-data";
+import { AREAS, BACK, CAR_PARK, YARD } from "./marsa-ground-data";
 import { lie, long, part } from "./marsa-line";
+import { ROAD, roadPaint, SAYORAH } from "./marsa-paint";
 import { beside, dense, type Laid, Pavement, smooth } from "./street-ground";
 
-/** Asphalt of the map, seen from the top of the paving. */
-const ROAD = -0.185;
 /** What lies on the paving, and on that. */
 const [ON, OVER, TOP] = [0.014, 0.028, 0.042];
 
-const RED = "#6a5d5a";
+const RED = "#473d40";
+/** The plum bricks are one tone nearly everywhere: little wear in their pattern. */
+const EVEN = 0.16;
 const BROWN = "#67615f";
 const GREY = "#7a7f81";
 const STONE = "#474d50";
 
-/** Feet of the red posts on the line that parts the two lanes past the island. */
-export const POSTS: Point[] = [
-  [-421.5, 929.2],
-  [-423.1, 929],
-  [-424.7, 928.75],
-  [-426.4, 928.4],
-  [-427.9, 927.9],
-  [-429.5, 927.3],
-  [-430.9, 926.7],
-  [-432.4, 926],
-  [-433.9, 925.3],
-  [-435.2, 924.4],
-  [-436.5, 923.6],
-  [-438, 922.6],
-  [-439.3, 921.7],
-  [-441.2, 920.4],
-];
-
 /** Direction of a street from a to b, as the paving counts it. */
 const way = (a: Point, b: Point) => Math.atan2(b[1] - a[1], b[0] - a[0]);
 const MARSA = way([-336.2, 830.3], [-371.6, 871]);
-const SAYORAH = way([-450.1, 890.1], [-423, 912.7]);
 
 /**
  * Edge of an area: kerb, a row of grey blocks, bricks that follow it. Islands
@@ -60,7 +29,14 @@ function edge(
   g: Pavement,
   kerbs: Point[][],
   hue: string,
-  { follow = 2.4, laid = "clay" as Laid, island = false } = {},
+  {
+    follow = 2.4,
+    laid = "plum" as Laid,
+    island = false,
+    painted = false,
+    /** A row of grey blocks between kerb and bricks. */
+    blocks = true,
+  } = {},
 ) {
   for (const kerb of kerbs) {
     if (long(kerb) < 1) continue;
@@ -68,11 +44,11 @@ function edge(
     g.kerb(line, {
       up: ROAD,
       high: 0.2,
-      laid: island ? "painted" : "kerb",
-      hue: island ? undefined : "#85827c",
+      laid: painted || island ? "painted" : "kerb",
+      hue: painted || island ? undefined : "#85827c",
       worn: 0.7,
     });
-    if (!island)
+    if (!painted && !island)
       for (let d = 0.2; d + 1 < long(line); d += 2)
         g.stroke(
           beside(part(line, d, d + 0.98), 0.075),
@@ -81,37 +57,15 @@ function edge(
           "kerb",
           { up: 0.016, worn: 0.6 },
         );
-    g.strip(line, "border", [0.15, 0.36], { up: ON, hue: GREY, worn: 0.6 });
+    const from = blocks ? 0.36 : 0.15;
+    if (blocks)
+      g.strip(line, "border", [0.15, 0.36], { up: ON, hue: GREY, worn: 0.6 });
     if (follow)
-      g.strip(line, laid, [0.36, 0.36 + follow], { up: ON, hue, worn: 0.6 });
-  }
-}
-
-/** Stripes of a zebra from a to b, `wide` metres long, across the lanes. */
-export function zebra(
-  g: Pavement,
-  a: Point,
-  b: Point,
-  wide: number,
-  up = ROAD,
-) {
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const [ux, uz] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
-  const n = Math.round(l / 1.15);
-  for (let i = 0; i < n; i++) {
-    const t = ((i + 0.5) * l) / n;
-    const [x, z] = [a[0] + ux * t, a[1] + uz * t];
-    const h = wide / 2;
-    g.stroke(
-      [
-        [x - uz * h, z + ux * h],
-        [x + uz * h, z - ux * h],
-      ],
-      0.55,
-      "white",
-      "asphalt",
-      { up, worn: 0.5 },
-    );
+      g.strip(line, laid, [from, from + follow], {
+        up: ON,
+        hue,
+        worn: laid === "plum" ? EVEN : 0.6,
+      });
   }
 }
 
@@ -173,20 +127,12 @@ function forecourt(g: Pavement) {
 
 /** Polished dark granite before the shops of Central 1 Dubai. */
 function shopStrip(g: Pavement) {
-  const [e, , w, s, t] = RING_A;
-  const out = grow([w, s, t, e], 0);
-  const front: Point[] = [
-    [w[0] - 3.2, w[1] + 3.8],
-    [-438.4, 907.2],
-    [-424.6, 917],
-    [-408, 915.4],
-    [-393.8, 899.6],
-  ];
-  g.lay([...front, out[3], out[2], out[1], out[0]], "tiles", {
+  const [, , w, s] = RING_A;
+  g.lay([[-452.2, 892.6], [-425.1, 915.2], s, w], "tiles", {
     along: SAYORAH,
-    hue: STONE,
+    hue: "#4d4a48",
     up: ON,
-    worn: 1,
+    worn: 0.3,
   });
 }
 
@@ -200,15 +146,34 @@ export function junctionGround() {
     along: number,
     hue: string,
   ) => {
-    for (const ring of paved) g.lay(ring, laid, { along, hue, worn: 0.6 });
+    for (const ring of paved)
+      g.lay(ring, laid, { along, hue, worn: laid === "plum" ? EVEN : 0.6 });
   };
-  field(marsa, "clay", MARSA, RED);
-  field(central, "clay", SAYORAH, RED);
+  field(marsa, "plum", MARSA, RED);
+  field(central, "plum", SAYORAH, RED);
   field(diamond, "bricks", SAYORAH, BROWN);
-  field(island, "clay", MARSA, RED);
-  field(tip, "concrete", SAYORAH, "#b9b6ae");
-  edge(g, marsa.kerbs, RED);
-  edge(g, central.kerbs, RED);
+  field(island, "plum", MARSA, RED);
+  field(tip, "concrete", SAYORAH, "#a09e97");
+  edge(g, marsa.kerbs, RED, { blocks: false });
+  // White along the lane; black and white from the tip on along the side street.
+  const round = central.kerbs[0];
+  const turn = round.reduce(
+    (best, [x, z], i) =>
+      Math.hypot(x + 384.8, z - 897.5) <
+      Math.hypot(round[best][0] + 384.8, round[best][1] - 897.5)
+        ? i
+        : best,
+    0,
+  );
+  const [first, rest] = [round.slice(0, turn + 1), round.slice(turn)];
+  // Kerbs run with the paving on their right: of the two the side street's is that
+  // which lies further north.
+  const north = (line: Point[]) =>
+    line.reduce((sum, [, z]) => sum + z, 0) / line.length;
+  const [side, lane] =
+    north(first) < north(rest) ? [first, rest] : [rest, first];
+  edge(g, [side], RED, { painted: true });
+  edge(g, [lane, ...central.kerbs.slice(1)], RED);
   edge(g, diamond.kerbs, BROWN, { laid: "bricks" });
   edge(g, island.kerbs, RED, { follow: 0, island: true });
   edge(g, tip.kerbs, RED, { follow: 0, island: true });
@@ -223,7 +188,7 @@ export function junctionGround() {
   shopStrip(g);
   forecourt(g);
   lawns(g);
-  paint(g);
+  roadPaint(g);
   covers(g);
   return g.build();
 }
@@ -303,7 +268,7 @@ function outletSide(g: Pavement) {
   });
   // Between the narrow island and the kerb of the tram the lanes part.
   const [tip, end]: Point[] = [
-    [-467.9, 913],
+    [-467.5, 912.8],
     [-483.4, 898.9],
   ];
   const side = beside(dense(AREAS.tramWest.kerbs[1], 1.5), -0.35);
@@ -323,26 +288,31 @@ function outletSide(g: Pavement) {
 
 /** The narrow island before Marina Diamond 2, under the mesh fence. */
 const NARROW: Point[] = [
-  [-467.3, 913.4],
-  [-458.9, 920.6],
-  [-454.2, 925],
-  [-449.8, 929.9],
-  [-446.9, 933.4],
-  [-447.3, 933.9],
-  [-449, 931.9],
-  [-451.4, 929.4],
-  [-456.4, 924.7],
-  [-461.3, 920.2],
-  [-467.4, 913.9],
+  [-466.93, 912.32],
+  [-463.14, 915.59],
+  [-458.65, 919.57],
+  [-454.27, 923.67],
+  [-451.5, 926.58],
+  [-449.52, 928.88],
+  [-448.27, 930.49],
+  [-447.31, 931.82],
+  [-447.69, 932.26],
+  [-448.61, 930.88],
+  [-449.94, 929.36],
+  [-452.04, 927.21],
+  [-454.96, 924.47],
+  [-459.45, 920.49],
+  [-463.94, 916.5],
+  [-467.6, 913.09],
 ];
 function narrow(g: Pavement) {
   // A hand broader than on the map, so that the bricks show beside the kerbs.
-  const [cx, cz] = [-457, 923.4];
+  const [cx, cz] = [-457, 922.2];
   const ring = NARROW.map(([x, z]): Point => {
     const d = (x - cx) * 0.7 - (z - cz) * 0.71;
     return [x + Math.sign(d) * 0.2, z - Math.sign(d) * 0.2];
   });
-  g.lay(ring, "clay", { along: SAYORAH, hue: RED, worn: 0.5, up: 0.004 });
+  g.lay(ring, "plum", { along: SAYORAH, hue: RED, worn: EVEN, up: 0.004 });
   g.kerb(dense([...ring, ring[0]], 1), {
     up: ROAD,
     high: 0.2,
@@ -355,22 +325,23 @@ function narrow(g: Pavement) {
 function lawns(g: Pavement) {
   for (const ring of [
     [
-      [-419.4, 932.4],
-      [-417.5, 932.1],
-      [-415.6, 932.3],
-      [-414.9, 933.2],
-      [-417, 937.4],
-      [-419, 939.8],
-      [-420.6, 938.6],
-      [-419.8, 935],
+      [-418.7, 929.2],
+      [-416.9, 929],
+      [-415, 929.2],
+      [-414.3, 930.2],
+      [-415.9, 934.6],
+      [-417.4, 937.2],
+      [-418.3, 936.6],
+      [-418.5, 933],
+      [-418.7, 930.6],
     ],
     [
-      [-412.4, 931.7],
-      [-411.4, 931.4],
-      [-411.6, 932.2],
-      [-416.4, 938.2],
-      [-416.6, 937],
-      [-413.7, 933.4],
+      [-411.9, 928.5],
+      [-410.9, 928.1],
+      [-411.1, 928.9],
+      [-415.6, 935.1],
+      [-415.9, 933.9],
+      [-413.1, 930.2],
     ],
     [
       [-438.7, 943.9],
@@ -383,16 +354,20 @@ function lawns(g: Pavement) {
       [-438.2, 950],
     ],
     [
-      [-444.2, 925.1],
-      [-439.2, 928.4],
-      [-435.9, 930.2],
-      [-432.2, 932.1],
-      [-433.4, 932.9],
-      [-438.6, 930.7],
-      [-443.2, 926.6],
+      [-438.8, 926.6],
+      [-435.9, 928.2],
+      [-432.6, 929.8],
+      [-430.5, 930.7],
+      [-429.1, 931.5],
+      [-429.9, 932.4],
+      [-431.6, 931.3],
+      [-433.5, 930.4],
+      [-435.7, 929],
+      [-438, 927.4],
     ],
   ] as Point[][])
     g.lay(smooth([...ring, ring[0]], 0.7).slice(1), "succulents", {
+      hue: "#3d4527",
       up: OVER,
       worn: 0.7,
     });
@@ -400,313 +375,18 @@ function lawns(g: Pavement) {
 
 /** Shaft covers in frames of concrete. */
 function covers(g: Pavement) {
-  g.cover([-429, 916.6], [1.9, 1.5], SAYORAH, ON, 0.22);
-  g.cover([-411.6, 914.6], [1.2, 1.2], SAYORAH, ON, 0.16);
-  g.cover([-378.2, 884.4], [1.8, 1.4], MARSA, ON, 0.2);
-  g.lid([-432.6, 917.6], 0.42, ON);
+  // A steel grid in a frame of dirty concrete.
+  const [c, s] = [Math.cos(SAYORAH), Math.sin(SAYORAH)];
+  const grid = (a: number, b: number): Point[] =>
+    [
+      [-a, -b],
+      [a, -b],
+      [a, b],
+      [-a, b],
+    ].map(([p, q]): Point => [-429.1 + p * c - q * s, 914.1 + p * s + q * c]);
+  const look = { along: SAYORAH, from: [-429.1, 914.1] as Point };
+  g.lay(grid(1, 0.8), "concrete", { ...look, up: ON + 0.013, hue: "#5d6062" });
+  g.lay(grid(0.78, 0.58), "cover", { ...look, up: ON + 0.026, hue: "#3f4142" });
+  g.lid([-432.7, 915.2], 0.42, ON);
   g.lid([-462.6, 921.8], 0.42, ON);
-}
-
-/** Yellow edge lines, hatching, crossings, crossed boxes and the red field. */
-function paint(g: Pavement) {
-  const kerb = dense(AREAS.diamond.kerbs[0], 1.5);
-  const l = long(kerb);
-  const near = part(kerb, 14, l - 14);
-  g.stroke(beside(near, -4.1), 0.15, "yellow", "asphalt", { up: ROAD });
-  // White bars between the yellow line and the kerb of the narrow island.
-  const [a, b] = [beside(near, -4.25), beside(near, -5.3)];
-  const all = long(near);
-  for (let d = 1; d < all - 1; d += 1.05) {
-    const [p, q] = [part(a, d, d + 0.01)[0], part(b, d + 0.5, d + 0.51)[0]];
-    if (p && q) g.stroke([p, q], 0.15, "white", "asphalt", { up: ROAD });
-  }
-  // The line under the red posts, and on round the big island.
-  g.stroke(POSTS.slice(0, 4), 0.15, "yellow", "asphalt", { up: ROAD });
-  bay(g);
-  g.stroke(
-    [
-      [-410, 929.5],
-      [-412.5, 929.95],
-      [-415.8, 930.1],
-      [-419.2, 929.8],
-      POSTS[0],
-    ],
-    0.14,
-    "yellow",
-    "asphalt",
-    { up: ROAD },
-  );
-  g.stroke(
-    [
-      [-423.2, 937.6],
-      [-422.9, 934],
-      [-423.3, 931.7],
-      [-424, 930.4],
-      [-424.8, 929.4],
-      POSTS[3],
-    ],
-    0.14,
-    "yellow",
-    "asphalt",
-    { up: ROAD },
-  );
-  // Crossings: Al Raiha Street, and from the pavement to the big island.
-  zebra(g, [-386.6, 887.9], [-389.2, 892.6], 2.6);
-  // Give way at the mouth of the side street.
-  for (let k = 0; k < 7; k++)
-    g.stroke(
-      [
-        [-382.3 + k * 0.33, 895.8 - k * 1.07],
-        [-382.05 + k * 0.33, 895 - k * 1.07],
-      ],
-      0.3,
-      "white",
-      "asphalt",
-      { up: ROAD, worn: 0.4 },
-    );
-  turnRight(g, [-393.9, 913.7], [-0.64, 0.77]);
-  turnRight(g, [-402.6, 921.8], [-0.83, 0.55]);
-  zebra(g, [-412.8, 925.5], [-412.8, 930.1], 2.8);
-  zebra(g, [-445.4, 953.9], [-439.6, 953.7], 3);
-  for (const ring of RED_FIELDS)
-    g.lay(ring, "asphalt", { up: ROAD + 0.022, hue: "#8e3b3f", worn: 0.8 });
-  crossed(g);
-  arrow(g);
-  for (const ring of BANDS)
-    g.lay(ring, "asphalt", { hue: "#8e3b3f", worn: 0.8 });
-  rails(g, TRACK, ROAD + 0.034);
-  for (const line of ON_ISLES) rails(g, line, 0.014);
-}
-
-/** Lines of the turning lane past the posts, and the bay behind the bulge. */
-function bay(g: Pavement) {
-  const white = { up: ROAD, worn: 0.4 };
-  g.stroke(
-    [...POSTS.slice(3), [-443, 918.9], [-446.2, 916.1], [-452, 911.1]],
-    0.14,
-    "white",
-    "asphalt",
-    white,
-  );
-  for (const [a, b] of [
-    [
-      [-453.7, 909.4],
-      [-455, 908.2],
-    ],
-    [
-      [-458.8, 905.2],
-      [-460.1, 904.1],
-    ],
-    [
-      [-435.2, 919.2],
-      [-436, 918.6],
-    ],
-    [
-      [-436.9, 917.95],
-      [-437.7, 917.35],
-    ],
-    [
-      [-438.6, 916.7],
-      [-439.4, 916.1],
-    ],
-    [
-      [-440.3, 915.4],
-      [-441.1, 914.8],
-    ],
-    [
-      [-442, 914.1],
-      [-442.8, 913.5],
-    ],
-  ] as [Point, Point][])
-    g.stroke([a, b], 0.13, "white", "asphalt", white);
-  // Asphalt where the map has none: in the bay, and at the western tip of the island.
-  for (const ring of [
-    [
-      [-432.6, 920.8],
-      [-433.2, 917],
-      [-436, 915.2],
-      [-438.5, 913.3],
-      [-440.2, 912.6],
-      [-442.9, 912.7],
-      [-445.4, 912.1],
-      [-446.4, 913.6],
-      [-440.6, 919],
-      [-436, 922],
-    ],
-    [
-      [-419.5, 930],
-      [-423.6, 929.2],
-      [-425, 930.2],
-      [-423.4, 936.6],
-      [-424.2, 939.6],
-      [-420.6, 938],
-    ],
-  ] as Point[][])
-    g.lay(ring, "asphalt", { up: ROAD - 0.004, along: SAYORAH, worn: 0.9 });
-}
-
-/** Rails with the groove beside each, along the middle of a track. */
-function rails(g: Pavement, middle: Point[], up: number) {
-  const line = dense(middle, 1.5);
-  for (const s of [-0.7175, 0.7175]) {
-    const steel = { up: up + 0.002, hue: "#77797b", worn: 0.1 };
-    g.strip(line, "concrete", [s - 0.035, s + 0.035], steel);
-    const inner = s < 0 ? s + 0.035 : s - 0.08;
-    const groove = { up, hue: "#1b1b1c", worn: 0.1 };
-    g.strip(line, "concrete", [inner, inner + 0.045], groove);
-  }
-}
-
-/** Arrow to the right: a shaft along the lane from `p`, a bend, its head. */
-function turnRight(g: Pavement, p: Point, [dx, dz]: Point) {
-  const [rx, rz] = [-dz, dx];
-  // s along the lane, t to the right of who drives.
-  const at = (s: number, t: number): Point => [
-    p[0] + dx * s + rx * t,
-    p[1] + dz * s + rz * t,
-  ];
-  const look = { up: ROAD + 0.004, paint: "white" as const, worn: 0.45 };
-  g.lay(
-    [at(0, -0.09), at(4.1, -0.09), at(4.1, 0.09), at(0, 0.09)],
-    "asphalt",
-    look,
-  );
-  g.lay(
-    [at(3.75, 0.08), at(4.1, 0.08), at(4.1, 0.62), at(3.75, 0.62)],
-    "asphalt",
-    look,
-  );
-  g.lay([at(3.4, 0.6), at(4.45, 0.6), at(3.92, 1.6)], "asphalt", look);
-}
-
-/** Arrow ahead and to the left on the lane before Marina Diamond 2. */
-function arrow(g: Pavement) {
-  const kerb = part(dense(AREAS.diamond.kerbs[0], 1), 52.5, 69);
-  const lane = (from: number, to: number) => {
-    const [a, b] = [beside(kerb, -from), beside(kerb, -to)];
-    return [...a, ...b.reverse()];
-  };
-  g.lay(lane(0.25, 3.9), "asphalt", { up: ROAD + 0.026, worn: 0.6 });
-  const mid = beside(kerb, -2.1);
-  const [p, q] = [part(mid, 1.6, 1.62)[0], part(mid, 6.6, 6.62)[0]];
-  const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
-  const [ux, uz] = [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
-  // s along the lane, t to the left of who drives.
-  const at = (s: number, t: number): Point => [
-    p[0] + ux * s + uz * t,
-    p[1] + uz * s - ux * t,
-  ];
-  const paint = { up: ROAD + 0.04, paint: "white" as const, worn: 0.4 };
-  g.lay(
-    [at(0, -0.09), at(3.4, -0.09), at(3.4, 0.09), at(0, 0.09)],
-    "asphalt",
-    paint,
-  );
-  g.lay([at(3.4, -0.45), at(5, 0), at(3.4, 0.45)], "asphalt", paint);
-  g.lay(
-    [
-      at(1.5, 0.09),
-      at(2.3, 0.75),
-      at(1.9, 0.95),
-      at(3.3, 1.45),
-      at(3, 0.35),
-      at(2.6, 0.6),
-      at(2, 0.09),
-    ],
-    "asphalt",
-    paint,
-  );
-}
-
-/** Strokes of the word TRAM in a field of one by one, read from below. */
-const TRAM: Point[][] = [
-  [
-    [0, 0.95],
-    [0.2, 0.95],
-  ],
-  [
-    [0.1, 0],
-    [0.1, 0.9],
-  ],
-  [
-    [0.3, 0],
-    [0.3, 1],
-  ],
-  [
-    [0.3, 0.96],
-    [0.42, 0.93],
-    [0.45, 0.75],
-    [0.42, 0.56],
-    [0.3, 0.53],
-  ],
-  [
-    [0.36, 0.53],
-    [0.46, 0],
-  ],
-  [
-    [0.52, 0],
-    [0.62, 1],
-    [0.72, 0],
-  ],
-  [
-    [0.56, 0.3],
-    [0.68, 0.3],
-  ],
-  [
-    [0.79, 0],
-    [0.8, 1],
-    [0.895, 0.3],
-    [0.99, 1],
-    [1, 0],
-  ],
-];
-function word(
-  g: Pavement,
-  at: (x: number, y: number) => Point,
-  look: { up: number; worn: number },
-) {
-  for (const line of TRAM)
-    g.stroke(
-      dense(
-        line.map(([x, y]) => at(x, y)),
-        0.6,
-      ),
-      0.13,
-      "white",
-      "asphalt",
-      look,
-    );
-}
-
-/** Crossed boxes on the lanes before the track; the word stands before them. */
-function crossed(g: Pavement) {
-  const edgeOf = part(AREAS.marsa.kerbs[1], 84, 117.4);
-  const [p, q] = [edgeOf[0], edgeOf[edgeOf.length - 1]];
-  const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
-  const [ux, uz] = [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
-  // s metres before the corner of the pavement, t metres into the street.
-  const at = (s: number, t: number): Point => [
-    q[0] + ux * s + uz * t,
-    q[1] + uz * s - ux * t,
-  ];
-  const look = { up: ROAD, worn: 0.5 };
-  // An edge line beside the pavement, a crossed box on both lanes behind it.
-  g.stroke([at(-24, 0.95), at(16.5, 0.95)], 0.14, "white", "asphalt", look);
-  for (const t of [3, 6.4]) {
-    word(g, (x, y) => at(8.6 + y * 2.6, t + 1.15 - x * 2.3), look);
-    g.stroke(
-      [at(15, t - 1.1), at(18.6, t + 1.1)],
-      0.22,
-      "white",
-      "asphalt",
-      look,
-    );
-    g.stroke(
-      [at(15, t + 1.1), at(18.6, t - 1.1)],
-      0.22,
-      "white",
-      "asphalt",
-      look,
-    );
-  }
 }

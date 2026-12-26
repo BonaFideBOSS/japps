@@ -25,9 +25,9 @@ const ROOF = FOOT + FLOORS * STOREY;
 
 /** Corners: western and eastern end of the street front, end of the eastern side. */
 export const HOUSE: [Point, Point, Point] = [
-  [-1007.5, 947.2],
-  [-981, 954],
-  [-968.5, 921.5],
+  [-1011.4, 945.6],
+  [-985.9, 951.9],
+  [-974.6, 919.6],
 ];
 
 /** A line of points along x with the depth `out` tells for each share of it. */

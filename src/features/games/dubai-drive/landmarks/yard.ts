@@ -1,6 +1,8 @@
 // All hand-made models by number, whether they are built in the worker or, when
 // that does not work, on the page. Both count them in the same order.
+
 import type * as THREE from "three";
+import { stamped } from "../format";
 import { stage } from "../layers";
 import type { MetroMap } from "../metro/data";
 import { buildMetro } from "../metro/index";
@@ -38,7 +40,7 @@ export class Yard {
 
   /** The metro comes with a file of its own and is numbered last. */
   async addMetro(base: string) {
-    const answer = await fetch(`${base}/metro.json`);
+    const answer = await fetch(stamped(`${base}/metro.json`));
     if (!answer.ok) throw new Error(answer.statusText);
     this.groups.push(...buildMetro((await answer.json()) as MetroMap));
     this.complete = true;

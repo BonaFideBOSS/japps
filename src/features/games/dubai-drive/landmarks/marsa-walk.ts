@@ -4,7 +4,6 @@
 import { metal, paint } from "./coat";
 import type { Point } from "./kit";
 import { clipped } from "./marsa-front";
-import { zebra } from "./marsa-ground";
 import {
   COURT,
   HEDGE,
@@ -14,6 +13,7 @@ import {
   WALK_KERBS,
 } from "./marsa-ground-data";
 import { medianLamp } from "./marsa-median";
+import { zebra } from "./marsa-paint";
 import { attention, noRiding, toTheBeach } from "./marsa-plates";
 import { signal, slotBin, steelPost } from "./marsa-things";
 import { dense, Pavement } from "./street-ground";
@@ -33,7 +33,7 @@ const ALONG = Math.atan2(U[1], U[0]);
 /** Turn of something that looks down the street, away from the metro. */
 const DOWN = Math.atan2(U[0], U[1]);
 
-const BRICK = "#5e5452";
+const BRICK = "#453b3e";
 const GREY = "#5c6063";
 /** Fields of the pavement between the side lanes, from s to s. */
 const FIELDS: Point[] = [
@@ -50,17 +50,17 @@ export function walkGround() {
   // Herringbone at the towers, running bond on the broad place at the bakery.
   for (const ring of WALK) {
     const plaza = ring.some(([x, z]) => x < -300 && z > 790);
-    g.lay(ring, plaza ? "clay" : "zigzag", {
+    g.lay(ring, plaza ? "plum" : "zigzag", {
       along: ALONG,
       hue: BRICK,
-      worn: 0.7,
+      worn: 0.2,
     });
   }
   for (const ring of [...LANES, ...COURT])
     g.lay(ring, "asphalt", { up: -0.05, along: ALONG, worn: 0.9 });
-  // Gravel beside the tracks of the tram.
+  // Gravel beside the tracks of the tram, two fingers below the paving of the map.
   for (const [ring, ...holes] of TRAM_LAND)
-    g.lay(ring, "soil", { up: -0.04, holes, hue: "#9d968a", worn: 0.6 });
+    g.lay(ring, "soil", { up: -0.06, holes, hue: "#9d968a", worn: 0.6 });
   // Crossing of the lanes where the strip for bicycles ends, studs beside it.
   zebra(g, spot(171.2, -0.5), spot(171.2, -7), 3.2);
   for (let k = 0; k < 11; k++)
@@ -237,8 +237,21 @@ export function walkThings(m: Street, near: (p: Point) => Point) {
   medianLamp(m, at(108, -8.9), { poster: true });
   medianLamp(m, at(148, -8.9), { poster: true });
   medianLamp(m, at(188, -8.9), { arm: 4.2 });
-  for (const line of HEDGE)
-    clipped(m, line.map(near), -0.1, { wide: 1.2, high: 1.15, hue: "#6f7a3c" });
+  // Where the edge of the tram's land steps back across the lanes that leave the
+  // main road, the hedge ends, and goes on beyond them.
+  for (const line of HEDGE) {
+    const parts: Point[][] = [[]];
+    line.forEach((p, i) => {
+      if (i && p[0] < line[i - 1][0]) parts.push([]);
+      parts[parts.length - 1].push(p);
+    });
+    for (const part of parts)
+      clipped(m, part.map(near), -0.1, {
+        wide: 1.2,
+        high: 1.15,
+        hue: "#6f7a3c",
+      });
+  }
 }
 
 /** Green stele of the rental bicycles, twice a man's width and lit at the edges. */

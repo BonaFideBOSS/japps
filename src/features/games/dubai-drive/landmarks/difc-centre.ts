@@ -32,6 +32,7 @@ import {
 import type { Glazing } from "./difc-net";
 import { boxy, Faces } from "./jlt-kit";
 import type { Point } from "./kit";
+import { lined, type Way } from "./passage";
 
 const WHITE = paint("#e6e6e1", 0.16);
 /** Height of the promenade over the streets round it. */
@@ -459,6 +460,25 @@ function limestone(m: Model, ring: Point[], eaves: number, foot = 0) {
   rim(m, out, inn, eaves + 6.6, eaves + 7, louvres("#8f8a80", 6, 0.35, 0));
 }
 
+/** The drive round the hotel's inner block, below the wing that joins its two halves. */
+export const HOTEL_DRIVE: Way[] = [
+  [
+    [-11, 131.7],
+    [24.8, 151.3],
+    [28.1, 153.2],
+    [33.1, 155.5],
+    [36, 155.3],
+  ],
+  [
+    [47.5, 135],
+    [46.6, 131.7],
+    [45.2, 130.6],
+    [38.6, 127],
+    [17.2, 115.5],
+    [4.4, 108.1],
+  ],
+].map((line) => ({ line: line as Point[], half: 3.55, high: 4.8 }));
+
 export function ritz(m: Model) {
   // Hotel: a block along Al Sukook Street and wings round its court.
   const hotel: Point[][] = [
@@ -498,25 +518,22 @@ export function ritz(m: Model) {
   ];
   const tops = [46, 58, 46, 46];
   for (const [i, ring] of hotel.entries()) limestone(m, ring, tops[i]);
-  mass(
-    m,
-    [
-      [-4.5, 138.3],
-      [11.6, 109.8],
-      [18.5, 113.5],
-      [2.3, 141.9],
-    ],
-    0,
-    11,
-    facade("#5d5850", "#2d3b3d", {
-      pane: 6,
-      storey: 5.2,
-      band: 0.2,
-      pier: 0.34,
-      depth: 0.9,
-    }),
-    paved("#b9b1a2", 1, 1),
-  );
+  const link: Point[] = [
+    [-4.5, 138.3],
+    [11.6, 109.8],
+    [18.5, 113.5],
+    [2.3, 141.9],
+  ];
+  const dark = facade("#5d5850", "#2d3b3d", {
+    pane: 6,
+    storey: 5.2,
+    band: 0.2,
+    pier: 0.34,
+    depth: 0.9,
+  });
+  mass(m, link, 0, 11, dark, paved("#b9b1a2", 1, 1));
+  for (const way of HOTEL_DRIVE)
+    for (const ring of [link, ...hotel]) lined(m, ring, way, dark);
   // Limestone House beside the promenade.
   limestone(
     m,

@@ -2,37 +2,48 @@
 // seventeen floors and block B with seven, white panels behind long balconies of
 // brown metal and round ones on the corners. Counted and measured on photographs
 // from the street, December 2026. The shops below are in marsa-central-shops.ts.
-import { type Finish, facade, finned, paint, type Vec } from "./coat";
+import { type Finish, facade, finned, lamp, paint, type Vec } from "./coat";
 import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
 import {
   before,
   boxed,
+  clearRail,
   DARK,
   drum,
   hung,
-  RAIL,
   roofRail,
   sheet,
   strips,
 } from "./marsa-kit";
-import type { Street } from "./street-kit";
+import { SOFT, square, veil } from "./street-core";
+import { near as close, type Street } from "./street-kit";
 
 /** Height of the first floor above the street, and of every storey. */
 export const FOOT = 5.4;
 const F = 3.35;
 /** Balconies stand so far before the white walls. */
 const OUT = 1.4;
+/** On the short sides they stand further out, and round bays look out so far. */
+const DEEP = 2.72;
+const ROUND = 2.54;
 
-export const BROWN = "#7c7775";
+export const BROWN = "#5a5350";
 /** Block B is warmer: brown bands on sand. */
 export const UMBER = "#86776a";
 const SAND = "#ddcdb0";
-const PANEL = "#d6d5d1";
+const PANEL = "#b8ae9b";
+/** Upright strips of pale metal beside the round bays. */
+const METAL = "#8d9297";
 const brown = hung(BROWN, 1.2, 12, 0.9);
 const umber = hung(UMBER, 1.2, 12, 0.9);
 const white = hung(PANEL, 1.2, F, 0.5);
-const soffit = paint("#5b5755");
+/** Dark planks under the balconies, and what the glass and its tube are made of. */
+const soffit = paint("#343130");
+const tube = paint("#c6cacb", 0.08);
+/** Parapets reach from under the floor to the knee, glass from there to the hip. */
+const FRONT = { low: 0.92, high: 0.6, rail: 0.6 };
+const GLASS: Point = [0.6, 1.08];
 const room = "#cbc3b6";
 
 const floor = (k: number) => FOOT + F * (k - 1);
@@ -68,10 +79,10 @@ export const RING_A: Point[] = [
 ];
 /** Its white walls stand back from there: east, north, west, south. */
 const CORE_A: Point[] = [
-  [-404.44, 893],
+  [-402.7, 894.15],
   [-431.49, 869.06],
   [-448.95, 889.23],
-  [-421.56, 912.08],
+  [-420.67, 912.42],
 ];
 export const RING_B: Point[] = [
   [-471.5, 825.8],
@@ -95,38 +106,78 @@ interface Row {
 function row(
   m: Street,
   f: Faces,
-  g: Faces,
+  s: Faces,
   { span: [x0, x1], piers, bays, floors: [a, b] }: Row,
   top = floor(b + 1) - 0.73,
 ) {
-  strips(f, g, boxed(x0, x1, OUT), floors(a, b));
+  // On the first floor the band over the shops is the parapet.
+  const all = floors(Math.max(a, 2), b);
+  const path = boxed(x0, x1, OUT);
+  strips(f, s, path, all, FRONT);
+  clearRail(m, s, path, all, GLASS);
   const foot = floor(a) - (a === 1 ? 0.8 : 0);
-  for (const [x, w] of piers)
-    m.box([x, foot, OUT / 2 + 0.02], [w, top - foot, OUT + 0.04], brown);
+  const cream = paint("#cbbfa9");
+  for (const [x, w] of piers) {
+    m.box([x, foot, OUT - 0.14], [w, top - foot, 0.4], brown);
+    // Behind every pier a wall parts the flats.
+    if (x > x0 + 0.5 && x < x1 - 0.5)
+      m.box([x, foot, OUT / 2 - 0.16], [0.2, top - foot, OUT - 0.34], cream);
+  }
   const cuts = [x0, ...piers.map(([x]) => x), x1].filter(
     (x, i, all) => !i || x - all[i - 1] > 0.6,
   );
   cuts.slice(1).forEach((x, i) => {
     const w = x - cuts[i];
-    sheet(
+    const [y0, y1] = [floor(a) + 2.25 - F, floor(b) + 2.25];
+    sheet(m, [cuts[i], x], [y0, y1], 0.02, doors(w, bays[i] ?? 1));
+    // The balconies above keep the daylight from the doors.
+    veil(
       m,
-      [cuts[i], x],
-      [floor(a) + 2.25 - F, floor(b) + 2.25],
-      0.02,
-      doors(w, bays[i] ?? 1),
+      [
+        [cuts[i], y0, 0.06],
+        [x, y0, 0.06],
+        [x, y1, 0.06],
+        [cuts[i], y1, 0.06],
+      ],
+      square(w / 2, (y1 - y0) / 2),
+      [w / 2, (y1 - y0) / 2, 0.2, 0.52],
+      "#000000",
+      SOFT.box,
     );
   });
 }
 
+/** A corner of the tower, and the way its bay looks: away from both neighbours. */
+function bayAt([x, z]: Point, a: Point, b: Point) {
+  const to = ([px, pz]: Point): Point => {
+    const l = Math.hypot(px - x, pz - z);
+    return [(px - x) / l, (pz - z) / l];
+  };
+  const [p, q] = [to(a), to(b)];
+  const [ox, oz] = [-p[0] - q[0], -p[1] - q[1]];
+  const l = Math.hypot(ox, oz);
+  // The middle of the round lies inside the corner.
+  const c: Point = [x - (ox / l) * 1.61, z - (oz / l) * 1.61];
+  return { c, turn: Math.atan2(ox, oz) };
+}
+
 /** Block A from its first floor to the roof. */
 export function blockA(m: Street, near: (p: Point) => Point) {
-  const [e, n, w, s] = CORE_A.map(near);
+  const core = CORE_A.map(near);
+  const [e, n, w, s] = core;
   const top = floor(18) - 0.73;
   const roof = top + 3;
   m.solid([e, n, w, s], FOOT - 1, roof - 0.35, white, paint("#b9b3a6"));
   const f = new Faces();
-  const g = new Faces();
-  // Towards Al Sayorah Street. Below the drums of the west corner, up to the
+  const steel = new Faces();
+  const pale = hung(METAL, 1.2, F, 0.4);
+  const metalStrip = (x0: number, x1: number, out: number) =>
+    m.box(
+      [(x0 + x1) / 2, FOOT - 0.5, out / 2],
+      [x1 - x0, roof + 0.9 - FOOT + 0.5, out],
+      pale,
+    );
+  // Towards Al Sayorah Street. Below the bays of the west corner, up to the
   // seventh floor, the row runs on to the corner.
   const front = (l: number, mirrored: boolean) => {
     const x = (v: number) => (mirrored ? l - v : v);
@@ -140,20 +191,14 @@ export function blockA(m: Street, near: (p: Point) => Point) {
       [x(29.22), 0.4],
     ];
     const bays = [1, 2, 2, 1];
-    row(m, f, g, {
+    row(m, f, steel, {
       span: pair(6.05, 29.42),
       piers: mirrored ? [...piers].reverse() : piers,
       bays: mirrored ? [...bays].reverse() : bays,
-      floors: [2, 17],
+      floors: [1, 17],
     });
-    sheet(
-      m,
-      pair(6.4, 29.1),
-      [FOOT + 2.25 - F, FOOT + 2.25],
-      0.02,
-      doors(22.7, 6),
-    );
-    // Between the drum and the first pier: a window, in the west above the row.
+    metalStrip(...pair(29.44, 30.9), 0.6);
+    // Between the bay and the first pier: a window, in the west above the row.
     const low = mirrored ? 1 : 8;
     sheet(
       m,
@@ -163,22 +208,24 @@ export function blockA(m: Street, near: (p: Point) => Point) {
       column(1.7, 1.35),
     );
     if (!mirrored)
-      row(m, f, g, { span: [0, 6.3], piers: [], bays: [1], floors: [2, 7] });
-    // The white wall beside the drum of the other end.
-    sheet(
-      m,
-      pair(29.8, 30.3),
-      [floor(1) + 2.2 - F, floor(17) + 2.2],
-      0.03,
-      column(0.5, 1.3),
-    );
-    sheet(
-      m,
-      pair(31.9, 33.6),
-      [floor(1) + 2.2 - F, floor(17) + 2.2],
-      0.03,
-      column(1.7, 1.35),
-    );
+      row(m, f, steel, {
+        span: [0, 6.3],
+        piers: [],
+        bays: [1],
+        floors: [2, 7],
+      });
+    // The wall beside the bay of the other end: a small window, then a wide one.
+    for (const [a, b, high] of [
+      [31.3, 31.85, 1.3],
+      [l - 4.6, l - 2.6, 1.35],
+    ])
+      sheet(
+        m,
+        pair(a, b),
+        [floor(1) + 2.2 - F, floor(17) + 2.2],
+        0.03,
+        column(b - a, high),
+      );
     // Closed front above the last balconies.
     m.box(
       [(x(6.05) + x(29.42)) / 2, top, OUT / 2],
@@ -186,25 +233,34 @@ export function blockA(m: Street, near: (p: Point) => Point) {
       brown,
     );
     f.into(m, brown, soffit);
-    g.into(m, RAIL);
+    steel.into(m, tube);
   };
   before(m, w, s, (l) => front(l, false));
   before(m, e, n, (l) => front(l, true));
-  // The short sides: two boxes with a wall between them that stands out.
-  for (const [a, b, first] of [
-    [s, e, 4.6],
-    [n, w, 5.4],
-  ] as const)
+  // The short sides: two boxes, a dark blade between them, and a strip of pale
+  // metal between either box and the round bay.
+  for (const [a, b] of [
+    [s, e],
+    [n, w],
+  ])
     before(m, a, b, (l) => {
       const mid = l / 2;
+      const first = 6.4;
       const all = floors(2, 17);
-      strips(f, g, boxed(first, mid, OUT), all);
-      strips(f, g, boxed(mid, l - first, OUT), all);
+      for (const path of [
+        boxed(first, mid, DEEP),
+        boxed(mid, l - first, DEEP),
+      ]) {
+        strips(f, steel, path, all, FRONT);
+        clearRail(m, steel, path, all, GLASS);
+      }
       m.box(
-        [mid, FOOT, OUT / 2 + 0.1],
-        [0.42, top - FOOT + 3, OUT + 0.2],
+        [mid, FOOT - 0.5, DEEP / 2 + 0.1],
+        [0.42, roof + 0.2 - FOOT + 0.5, DEEP + 0.2],
         brown,
       );
+      metalStrip(first - 1.65, first, 0.6);
+      metalStrip(l - first, l - first + 1.65, 0.6);
       for (const [x0, x1] of [
         [first, mid - 0.2],
         [mid + 0.2, l - first],
@@ -216,35 +272,35 @@ export function blockA(m: Street, near: (p: Point) => Point) {
           0.02,
           doors(x1 - x0, 2),
         );
-      sheet(
-        m,
-        [first - 1.6, first - 1.1],
-        [FOOT + 2.2 - F, floor(17) + 2.2],
-        0.03,
-        column(0.5, 1.3),
-      );
-      m.box([mid, top, OUT / 2], [l - first * 2, roof - top, OUT], brown);
+      m.box([mid, top, DEEP / 2], [l - first * 2, roof - top, DEEP], brown);
       f.into(m, brown, soffit);
-      g.into(m, RAIL);
+      steel.into(m, tube);
     });
-  // Drums round the corners; the one in the west begins on the eighth floor.
-  const turn = Math.PI / 180;
-  for (const [[x, z], t, from] of [
-    [s, 4.1, 2],
-    [e, 93.3, 2],
-    [n, 183.8, 2],
-    [w, 274.6, 8],
-  ] as [Point, number, number][]) {
-    const c: Point = [
-      x + Math.sin(t * turn) * 0.35,
-      z + Math.cos(t * turn) * 0.35,
-    ];
-    const path = drum(c, 2.15, (t - 133) * turn, (t + 133) * turn, 11);
-    strips(f, g, path, floors(from, 17));
-    f.slab(path, roof - 1.6, roof - 0.3, true);
-  }
+  // Round bays at the corners; those in the west begin on the eighth floor.
+  const spots: Vec[] = [];
+  core.forEach((corner, i) => {
+    const { c, turn } = bayAt(corner, core[(i + 3) % 4], core[(i + 1) % 4]);
+    const from = i === 2 ? 8 : 2;
+    const wide = (109 * Math.PI) / 180;
+    const path = drum(c, ROUND, turn - wide, turn + wide, 13);
+    const all = floors(from, 16);
+    strips(f, steel, path, all, FRONT);
+    clearRail(m, steel, path, all, GLASS);
+    // The topmost ring is closed and higher.
+    f.slab(path, floor(17) - 0.92, floor(17) + 1.6, true);
+    for (const y of floors(from, from + 4))
+      for (const side of [-0.55, 0.55])
+        spots.push([
+          c[0] + Math.sin(turn + side) * 1.75,
+          y - 0.945,
+          c[1] + Math.cos(turn + side) * 1.75,
+        ]);
+  });
   f.into(m, brown, soffit);
-  g.into(m, RAIL);
+  steel.into(m, tube);
+  close(m, () => {
+    for (const at of spots) m.box(at, [0.17, 0.02, 0.17], lamp("#fff0d2", 0.5));
+  });
   // Steel rail of the window cleaners round the roof.
   const rail = [w, s, e, n];
   const out = 2;
@@ -333,8 +389,13 @@ export function blockB(m: Street, near: (p: Point) => Point) {
   for (const k of [3, 9])
     face(k, (l) => {
       const mid = l * 0.46;
-      strips(f, g, boxed(0.2, mid - 0.15, OUT), rows);
-      strips(f, g, boxed(mid + 0.15, l - 0.2, OUT), rows);
+      for (const path of [
+        boxed(0.2, mid - 0.15, OUT),
+        boxed(mid + 0.15, l - 0.2, OUT),
+      ]) {
+        strips(f, g, path, rows, { rail: 0.6 });
+        clearRail(m, g, path, rows, GLASS);
+      }
       m.box([mid, FOOT, OUT / 2 + 0.1], [0.3, top - FOOT, OUT + 0.2], umber);
       sheet(
         m,
@@ -345,7 +406,7 @@ export function blockB(m: Street, near: (p: Point) => Point) {
       );
       m.box([l / 2, top, OUT / 2], [l, roof - top, OUT], umber);
       f.into(m, umber, soffit);
-      g.into(m, RAIL);
+      g.into(m, tube);
     });
   // Round balconies fill the notches.
   for (const [k, turn] of [
@@ -368,9 +429,10 @@ export function blockB(m: Street, near: (p: Point) => Point) {
       z + Math.cos(turn * rad) * 1.9,
     ];
     const path = drum(c, 2.1, (turn - 105) * rad, (turn + 105) * rad, 8);
-    strips(f, g, path, rows);
+    strips(f, g, path, rows, { rail: 0.6 });
+    clearRail(m, g, path, rows, GLASS);
     f.into(m, umber, soffit);
-    g.into(m, RAIL);
+    g.into(m, tube);
   }
   // A drum of upright slats hides the plant on the roof.
   const [cx, cz] = near([-477.1, 841.9]);

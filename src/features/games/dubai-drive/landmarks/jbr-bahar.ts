@@ -172,12 +172,16 @@ function climb(s: Site) {
     flight(m, [-2.8, -0.2], [-0.4, -15], [0, DECK], paint("#cdbda2", 0.4));
     const dim = metal("#3a4046", 0.2);
     for (const x of [0.75, 2.05]) {
-      flight(
-        m,
-        [x - 0.42, x + 0.42],
-        [-1.6, -16],
-        [0.05, DECK],
-        metal("#5b6064"),
+      // The belt below the steps, which move: see living/escalators.ts.
+      m.sheet(
+        1,
+        1,
+        (u, v): Vec => [
+          x - 0.42 + 0.84 * u,
+          DECK - (DECK - 0.05) * v - 0.14,
+          -16 + 14.4 * v,
+        ],
+        metal("#3c4044"),
       );
       for (const e of [-0.6, 0.6])
         m.run(

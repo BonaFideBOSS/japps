@@ -159,8 +159,11 @@ export function frontage([from, to]: Point) {
   });
 }
 
-/** Hedges and planted verge on the outer side of the ring road. */
-export function outerVerge([from, to]: Point) {
+/**
+ * Hedges and planted verge on the outer side of the ring road, `out` metres further
+ * out where the road leaves its circle.
+ */
+export function outerVerge([from, to]: Point, out = 0) {
   const mid = ((from + to) / 2) * RAD;
   const at: Point = [
     RING[0] + Math.cos(mid) * 226,
@@ -168,15 +171,15 @@ export function outerVerge([from, to]: Point) {
   ];
   const c: Point = [RING[0] - at[0], RING[1] - at[1]];
   return place(at, 260, (m) => {
-    sector(m, [221.3, 223.9], 0.225, [from, to], SOIL, c);
-    kerb(m, 221.2, -1, [from, to], c);
+    sector(m, [221.3 + out, 223.9 + out], 0.225, [from, to], SOIL, c);
+    kerb(m, 221.2 + out, -1, [from, to], c);
     const step = 8.6 / 225 / RAD;
     every(from + step / 2, to - step / 2, step).forEach((a, k) => {
       const [u, v] = [Math.cos(a * RAD), Math.sin(a * RAD)];
       const turn = (90 - a) * RAD;
       hedge(
         m,
-        [c[0] + u * 222.7, 0.2, c[1] + v * 222.7],
+        [c[0] + u * (222.7 + out), 0.2, c[1] + v * (222.7 + out)],
         [k % 3 ? 7.8 : 5, 0.5, 1.7],
         turn,
         k % 2 ? DARK : HEDGE,
@@ -192,8 +195,11 @@ export function outerVerge([from, to]: Point) {
   });
 }
 
-/** Planted verge inside the ring road where the pavement has no cycle track. */
-export function innerVerge([from, to]: Point) {
+/**
+ * Planted verge inside the ring road where the pavement has no cycle track, `less`
+ * metres narrower where the road cuts its circle short.
+ */
+export function innerVerge([from, to]: Point, less = 0) {
   const mid = ((from + to) / 2) * RAD;
   const at: Point = [
     RING[0] + Math.cos(mid) * 211,
@@ -201,15 +207,15 @@ export function innerVerge([from, to]: Point) {
   ];
   const c: Point = [RING[0] - at[0], RING[1] - at[1]];
   return place(at, 260, (m) => {
-    sector(m, [208.6, 212.7], 0.225, [from, to], SOIL, c);
-    kerb(m, 212.9, 1, [from, to], c);
+    sector(m, [208.6, 212.7 - less], 0.225, [from, to], SOIL, c);
+    kerb(m, 212.9 - less, 1, [from, to], c);
     const step = 8.4 / 211 / RAD;
     every(from + step / 2, to - step / 2, step).forEach((a, k) => {
       const [u, v] = [Math.cos(a * RAD), Math.sin(a * RAD)];
       hedge(
         m,
-        [c[0] + u * 210.8, 0.2, c[1] + v * 210.8],
-        [k % 3 ? 7.4 : 5, 0.5, 2.4],
+        [c[0] + u * (210.8 - less / 2), 0.2, c[1] + v * (210.8 - less / 2)],
+        [k % 3 ? 7.4 : 5, 0.5, 2.4 - less],
         (90 - a) * RAD,
         k % 2 ? DARK : HEDGE,
       );
@@ -367,10 +373,15 @@ export function roundabout() {
   });
 }
 
+/**
+ * Edge of a strip: metres to the right of the line, or some metres beside a street
+ * that takes a way of its own, but not past `most` metres from the line.
+ */
+type Edge = number | [street: Point[], beside: number, most?: number];
 /** Strips beside a street, metres to the right of its line. */
 type Strip = [
-  from: number,
-  to: number,
+  from: Edge,
+  to: Edge,
   finish: Parameters<Model["sheet"]>[3],
   /** Height of a hedge; a paved strip without. */
   high?: number,
@@ -410,31 +421,59 @@ export function avenue(
         Math.atan2(-dz, dx),
       ];
     };
+    /** How far to the right of the line an edge lies there. */
+    const edge = (e: Edge, s: number) => {
+      if (typeof e === "number") return e;
+      const [street, beside, most = beside < 0 ? 1e3 : -1e3] = e;
+      const [x, z] = at(s, 0);
+      const [nx, nz] = at(s, 1).map((v, i) => v - [x, z, 0][i]);
+      let off = Number.POSITIVE_INFINITY;
+      street.slice(1).forEach(([bx, bz], i) => {
+        const [ax, az] = street[i];
+        const [dx, dz] = [bx - ax, bz - az];
+        const [px, pz] = [ax - mid[0] - x, az - mid[1] - z];
+        const turn = dx * nz - dz * nx;
+        const k = (nx * pz - nz * px) / turn;
+        if ((k < 0 && i) || (k > 1 && i < street.length - 2)) return;
+        const right = (dx * pz - dz * px) / turn;
+        if (Math.abs(right) < Math.abs(off)) off = right;
+      });
+      return beside < 0
+        ? Math.min(off + beside, most)
+        : Math.max(off + beside, most);
+    };
     for (const [from, to, finish, high, beat = [6, 0]] of strips) {
+      const across = (s: number, v: number) =>
+        edge(from, s) * (1 - v) + edge(to, s) * v;
+      const wide = (s: number) => across(s, 1) - across(s, 0);
       if (!high) {
-        m.sheet(
-          Math.ceil(total / 8),
-          1,
-          (u, v) => {
-            const [x, z] = at(u * total, from + (to - from) * v);
-            return [x, 0.235, z];
-          },
-          finish,
-          [total, to - from],
-        );
+        const n = Math.ceil(total / 8);
+        const bent = [from, to].some((e) => typeof e !== "number");
+        // Slabs keep their size where a strip changes its width.
+        for (const k of bent ? every(0, n - 1, 1) : [0]) {
+          const long = bent ? total / n : total;
+          m.sheet(
+            bent ? 1 : n,
+            1,
+            (u, v) => {
+              const s = k * long + u * long;
+              const [x, z] = at(s, across(s, v));
+              return [x, 0.235, z];
+            },
+            finish,
+            [long, wide((k + 0.5) * long)],
+          );
+        }
         if (finish !== PALE) continue;
         m.fine = true;
-        const parts = Math.max(Math.round((to - from) / 1.2), 2);
+        const parts = Math.max(Math.round(wide(total / 2) / 1.2), 2);
         for (const s of every(0.6, total - 0.6, 1.1))
           m.sheet(
             1,
             parts,
             (u, v) => {
               const sway = (Math.round(v * parts) % 2) * 0.35;
-              const [x, z] = at(
-                s + sway + (u - 0.5) * 0.5,
-                from + (to - from) * v,
-              );
+              const [x, z] = at(s + sway + (u - 0.5) * 0.5, across(s, v));
               return [x, 0.258, z];
             },
             DUNE,
@@ -450,8 +489,8 @@ export function avenue(
       for (let i = 0; i < n; i++) {
         const s = i * (long + beat[1]) + long / 2;
         if (paths.some((q) => Math.abs(q - s) < long / 2 + 1.4)) continue;
-        const [x, z, turn] = at(s, (from + to) / 2);
-        hedge(m, [x, 0.18, z], [long, high, to - from], turn, finish);
+        const [x, z, turn] = at(s, across(s, 0.5));
+        hedge(m, [x, 0.18, z], [long, high, wide(s)], turn, finish);
       }
     }
   });

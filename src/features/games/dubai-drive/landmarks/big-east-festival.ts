@@ -27,6 +27,7 @@ import {
 import { facade, lamp, louvres, paint, paved, type Vec } from "./coat";
 import { swell } from "./emirates-mall-kit";
 import type { Point } from "./kit";
+import { cutOut, lined, type Way } from "./passage";
 import type { Street } from "./street-core";
 import { near } from "./street-kit";
 import { standingLetters } from "./street-signs";
@@ -195,6 +196,15 @@ const RING: Point[] = [
   [-152.2, -80.9],
   [-124.8, -77.5],
   [-88.4, -59.6],
+];
+
+/** Lanes along the mall and into the shops; the ground there lies above its foot. */
+const LANES: Way[] = [
+  // biome-ignore format: a list of places
+  { line: [[158.7, -49.9], [159.9, -44.7], [161.7, -35.6], [164, -26.7], [165.3, -22.4], [167.1, -19.3], [169.9, -18.1]], half: 3.55, high: 5.8 },
+  // It turns round inside of the shops.
+  // biome-ignore format: a list of places
+  { line: [[435.7, 28.9], [432, 27.9], [428.9, 25.9], [427.8, 24.6], [427, 23.2], [426.2, 20.7], [426.4, 17.5], [427.3, 14.5], [428.9, 13], [430.9, 11.8], [433, 11.3], [435, 11.3], [436.8, 11.7], [438.2, 12.7], [439.3, 13.9], [440.7, 16.4], [441.5, 19.3], [442.7, 22], [445, 24.8], [446.7, 27.1], [448.8, 28.9]], half: 3.55, high: 7.2 },
 ];
 
 /** Zigzag bands of the shop walls along Crescent Drive. */
@@ -372,6 +382,7 @@ function vault(m: Street) {
 
 function mall(m: Street) {
   hall(m, RING, -5, TOP, BEIGE, { trim: CREAM, roof: ROOF });
+  lined(m, RING, LANES[0], shopGlass());
   // The outer street of shops under glass and the inner one under white vaults.
   barrel(m, arc(BAY, 286, -59, -15, 14), 13, TOP - 0.4, 3.6, GLASS_ROOF);
   barrel(m, arc(BAY, 286, -3, 21, 8), 13, TOP - 0.4, 3.6, GLASS_ROOF);
@@ -422,23 +433,24 @@ function bridge(m: Street) {
     [227.4, -75.1],
     [212, -84],
   ];
-  m.plate({ y: 5.9, p: ring }, SHADE);
-  mass(m, ring, 5.9, 15.4, BEIGE, PALE, { trim: STRIPE });
+  m.plate({ y: 6.05, p: ring }, SHADE);
+  mass(m, ring, 6.05, 15.4, BEIGE, PALE, { trim: STRIPE });
   machines(m, [176, -66, 288, -20], 14.5, 71, 0.35);
   near(m, () => {
+    // Columns stand on the pavements beside the lanes below.
     for (const [x, z] of [
-      [172, -48],
-      [180, -18],
-      [198, -58],
-      [205, -22],
+      [170, -48],
+      [178.9, -12.9],
+      [199.9, -58],
+      [207.7, -22],
       [231, -64],
       [236, -20],
-      [262, -72],
+      [260.1, -72],
       [268, -34],
       [290, -74],
       [294, -46],
     ])
-      m.box([x, -1, z], [1.6, 7, 1.6], CREAM);
+      m.box([x, -1, z], [1.6, 7.1, 1.6], CREAM);
     for (let i = 0; i < ring.length; i++) {
       const f = new Front(m, ring[i], ring[(i + 1) % ring.length]);
       f.flat(DARK, 0.3, f.long - 0.3, 6.2, 9.4, 0.06);
@@ -479,6 +491,7 @@ function eastShops(m: Street) {
     [431.5, -99.1],
   ];
   mass(m, shops, -2, 15.6, BEIGE, ROOF, { trim: CREAM });
+  lined(m, shops, LANES[1], BEIGE);
   // Fields of solar panels cover the roof, north of them lies a strip of glass.
   for (let i = 0; i < 6; i++)
     for (let j = 0; j < 4; j++)
@@ -527,7 +540,7 @@ function eastShops(m: Street) {
   });
 }
 
-export const festivalMall: Place = place(
+const crescent = place(
   "Dubai Festival City Mall",
   FESTIVAL,
   FESTIVAL_GROUND,
@@ -540,3 +553,8 @@ export const festivalMall: Place = place(
     eastShops(m);
   },
 );
+
+export const festivalMall: Place = {
+  ...crescent,
+  build: () => cutOut(crescent.build(), LANES),
+};

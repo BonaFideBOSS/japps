@@ -309,26 +309,26 @@ function gateHouse(m: Street, to: Place) {
     for (let i = 1; i < outer.length; i++) {
       const [a, b, c, d] = [outer[i - 1], outer[i], inner[i], inner[i - 1]];
       f.quad(
-        [at(a[0]), a[1], 0.95],
-        [at(d[0]), d[1], 0.95],
-        [at(c[0]), c[1], 0.95],
-        [at(b[0]), b[1], 0.95],
+        [at(a[0]), a[1], 0.3],
+        [at(d[0]), d[1], 0.3],
+        [at(c[0]), c[1], 0.3],
+        [at(b[0]), b[1], 0.3],
       );
       f.quad(
-        [at(a[0]), a[1], 0.95],
-        [at(b[0]), b[1], 0.95],
+        [at(a[0]), a[1], 0.3],
+        [at(b[0]), b[1], 0.3],
         [at(b[0]), b[1], 0.1],
         [at(a[0]), a[1], 0.1],
       );
       f.quad(
         [at(d[0]), d[1], 0.1],
         [at(c[0]), c[1], 0.1],
-        [at(c[0]), c[1], 0.95],
-        [at(d[0]), d[1], 0.95],
+        [at(c[0]), c[1], 0.3],
+        [at(d[0]), d[1], 0.3],
       );
     }
     f.into(m, CREAM);
-    roundSign(m, [at(0.75), 3.3, 0.97], 0, {
+    roundSign(m, [at(0.75), 3.3, 0.32], 0, {
       r: 0.38,
       deep: 0.06,
       color: "#1c1f24",

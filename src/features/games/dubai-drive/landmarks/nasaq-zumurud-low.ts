@@ -2,7 +2,7 @@
 // slats under their stone fronts, blue glass between them, louvred doors in the
 // base. In the frame of the tower's front to Nasaq Street: x along it, the block
 // left of the tower, z out to the street. The side away from it is a guess.
-import { louvres, metal, paint } from "./coat";
+import { metal, paint } from "./coat";
 import type { Point } from "./kit";
 import {
   count,
@@ -26,12 +26,12 @@ const LEVELS = count(0, 7).map((k) => FIRST + F * k);
 const ROOF = FIRST + F * 8;
 const DEEP = -20.1;
 
-const STONE = paint("#bfab90", 0.13);
+const STONE = paint("#b99c7c", 0.13);
 const PALE = paint("#cab9a2", 0.13);
 const GROOVE = paint("#85765f");
 const SOFFIT = paint("#a89c87", 0.08);
 const STEEL = metal("#aab0b2", 0.06);
-const DOORS = louvres("#bfae93", 1.2, 0.1);
+const DOORS = paint("#c3b299", 0.12);
 const BLUE = { hex: "#4a8199", body: 0.62 };
 const GLASS = { frame: "#33434f", glass: "#3f7aa6", bar: 0.06, depth: 0.04 };
 const ROOM = { frame: "#6f7a7c", glass: "#36474f", bar: 0.06, depth: 0.06 };
@@ -132,14 +132,14 @@ function prow(m: Street, path: Point[]) {
       const f = new Faces();
       const hole: Hole = [0.7, w - 0.7, -0.4, 2.95];
       pierced(f, [0, w, -0.8, FIRST + 0.15], [hole]);
-      lining(f, hole, 0, -0.14);
+      lining(f, hole, 0, -0.05);
       f.into(m, STONE);
       const d = new Faces();
       d.quad(
-        [0.7, -0.4, -0.14],
-        [w - 0.7, -0.4, -0.14],
-        [w - 0.7, 2.95, -0.14],
-        [0.7, 2.95, -0.14],
+        [0.7, -0.4, -0.05],
+        [w - 0.7, -0.4, -0.05],
+        [w - 0.7, 2.95, -0.05],
+        [0.7, 2.95, -0.05],
       );
       d.into(m, DOORS);
       near(m, () => {
@@ -162,13 +162,17 @@ function prow(m: Street, path: Point[]) {
             2.6,
             4.2,
           );
-        g.into(m, GROOVE);
-        for (const x of count(1, 4))
-          m.box(
-            [0.7 + ((w - 1.4) * x) / 5, -0.4, -0.12],
-            [0.06, 2.95, 0.05],
-            STEEL,
+        // The panels are fluted upright, so finely that they read as one surface.
+        for (const x of count(1, Math.floor((w - 1.4) / 0.24)))
+          g.band(
+            [
+              [0.7 + x * 0.24, -0.044],
+              [0.7 + x * 0.24 + 0.03, -0.044],
+            ],
+            -0.4,
+            2.95,
           );
+        g.into(m, GROOVE);
       });
     });
 }
@@ -214,10 +218,10 @@ function flat(m: Street, [a, b]: [Point, Point], turned: boolean) {
     inside.into(m, SOFFIT);
     const d = new Faces();
     d.quad(
-      [0.6, -0.4, -0.14],
-      [w - 0.7, -0.4, -0.14],
-      [w - 0.7, 2.95, -0.14],
-      [0.6, 2.95, -0.14],
+      [0.6, -0.4, -0.05],
+      [w - 0.7, -0.4, -0.05],
+      [w - 0.7, 2.95, -0.05],
+      [0.6, 2.95, -0.05],
     );
     d.into(m, DOORS);
     near(m, () => {

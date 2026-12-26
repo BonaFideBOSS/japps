@@ -25,7 +25,7 @@ if (kind_ > 139.5 && kind_ < 140.5) {
   float back = smoothstep(0., .2, f) * smoothstep(1., .66 + .2 * each, f);
   float torn = noise4(vec2(vAt.x * 31., vAt.y * 23.)).b;
   float tone = mix(.56, 1.07, back) + (.45 - f) * .2 * back + (torn - .5) * .2;
-  base *= mix(tone, .87, smoothstep(.1, .42, fw.x / W));
+  base *= mix(tone, .87, smoothstep(.2, .7, fw.x / W));
   base *= .86 + .24 * noise4(vAt * vec2(.35, .22) + 7.).r;
   // Dust in long streaks below the coping, dirt at the foot.
   base *= 1. - .2 * smoothstep(.55, .8, noise4(vec2(vAt.x * 2.1, vAt.y * .18)).g);

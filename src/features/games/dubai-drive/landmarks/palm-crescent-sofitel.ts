@@ -27,6 +27,7 @@ import {
   ringOf,
   type Site,
   span,
+  strip,
   tiled,
   wound,
 } from "./palm-coast-kit";
@@ -41,7 +42,7 @@ const SOFITEL_AT: Point = [-14240, 6390];
 // biome-ignore format: a table of coordinates
 const SOFITEL = ringOf([21.8, -73, 50.2, -56.9, 51.4, -59.3, 56.2, -57, 69.8, -87.3, 51.8, -96.1, 50.7, -93.8, 24.4, -109.2, 21.9, -104.1, 6.3, -111.7, 7.3, -113.8, -12, -120.7, -24.1, -96.3, -48.1, -68.1, -45.7, -65.4, -67.6, -49.1, -83.3, -42.2, -84.3, -45.4, -122.5, -36.1, -149.2, -34.5, -149.2, 3.4, -154.7, 3.4, -154.7, 16.9, -151.8, 16.9, -154.6, 53.6, -121.1, 53.8, -121, 47.3, -118.5, 47.3, -120.9, 17.1, -116, 17.1, -118.2, -11.6, -86.3, -14.1, -65.4, -21.7, -63, -16.8, -47.6, -25.2, -33.1, -35.3, -36.6, -39.5, -19.5, -54.5, -21.7, -56.6, -1, -84.1, 9.5, -79, 7.3, -74.5, 19.6, -68.5]);
 // biome-ignore format: a table of coordinates
-const CLUB = ringOf([-134.5, -90.2, -150.9, -85.3, -153.6, -94.6, -194, -82.5, -179.5, -34.9, -126.9, -50.6, -129, -57.7, -125.1, -58.9, -127.1, -65.4, -131.7, -66.6, -126.5, -68.2, -127.5, -71.5, -118.1, -74.4, -120.1, -81.2, -135.5, -79.1, -136.3, -81.9, -132.3, -83.1]);
+const CLUB = ringOf([-134.5, -90.2, -150.9, -85.3, -153.6, -94.6, -191, -83.4, -176.5, -35.8, -126.9, -50.6, -129, -57.7, -125.1, -58.9, -127.1, -65.4, -131.7, -66.6, -126.5, -68.2, -127.5, -71.5, -118.1, -74.4, -120.1, -81.2, -135.5, -79.1, -136.3, -81.9, -132.3, -83.1]);
 // biome-ignore format: a table of coordinates
 const KORU: Point[][] = [
   ringOf([118.1, -77.7, 131.3, -105.3, 86.8, -126.5, 73.5, -99]),
@@ -58,6 +59,17 @@ const LODGES: Point[][] = [
   ringOf([272.4, -42.2, 268, -42, 269.9, -48.8, 254.7, -45.3, 254.6, -48.4, 242.8, -47.8, 243.8, -30, 272.8, -34.8]),
   ringOf([-95.1, 14.4, -110.2, 19.9, -103.2, 38.9, -82.8, 34.2]),
 ];
+/** Beside Crescent Road East, open where drives lead to the hotel and the villas. */
+const ROADSIDE = [
+  [-149.6, -118.8, -127.8, -124.4, -121.4, -125.8],
+  [-110.2, -128.3, -99, -130.8],
+  [
+    -88.3, -133.1, -6.7, -151.3, 77, -165.6, 111.2, -170.7, 144.9, -175.3,
+    178.6, -179.3, 210, -182.4,
+  ],
+  [220.4, -183.5, 226.4, -184.1],
+  [237.3, -185.2, 254.2, -186.8, 259.7, -187.2],
+].map((flat) => ringOf(flat));
 const TILES = tile("#8c5a43", 0.03);
 
 export function sofitel() {
@@ -124,14 +136,11 @@ export function sofitel() {
       0.12,
     );
   // Clipped hedge and the cream wall with stone posts at the road.
-  const wall = span([-150, -128], [260, -152]);
-  m.box([wall.x, 0, wall.z], [wall.l, 1.7, 0.3], look.slab, wall.turn);
-  m.box(
-    [wall.x, 0, wall.z + 1.2],
-    [wall.l, 2.3, 1.2],
-    leaf("#5d7440"),
-    wall.turn,
-  );
+  const hedge = leaf("#5d7440");
+  for (const run of ROADSIDE) {
+    m.solid(strip(run, 0, 0.3), 0, 1.7, look.slab, look.slab);
+    m.solid(strip(run, 0.75, 1.95), 0, 2.3, hedge, hedge);
+  }
   return m;
 }
 
@@ -139,7 +148,13 @@ export function sofitel() {
 
 const SARAI_AT: Point = [-13850, 6290];
 // biome-ignore format: a table of coordinates
-const SARAI = ringOf([18.3, -65.6, 21.1, -47.6, 15, -47.6, 15, -53.8, 3.4, -57.7, 3.4, -67, -8, -67, -12.2, -53.8, -19.8, -53.8, -19, -65.1, -69.3, -68, -69.9, -58.1, -89.9, -59.3, -91.6, -31, -59.1, -29.1, -59.4, -24.9, -65.5, -25.3, -69.5, 44.2, -79.3, 43.7, -79.5, 62, -26.4, 66, -20.2, -27, -19.6, -14.2, -10.4, -14.6, -10.2, -10.5, 3.4, -15.1, 3.6, -10.6, 9.3, -10.9, 9.1, -15.4, 17.9, -15.7, 17.5, -26.3, 27.5, -26.7, 32.7, 44.2, 25, 44.8, 26.4, 64.5, 78, 60.7, 71.3, -29.3, 85.2, -30.3, 85.9, -56.5, 69.9, -58, 69.1, -69.3]);
+const SARAI = ringOf([18.3, -65.6, 21.1, -47.6, 15, -47.6, 15, -53.8, 3.4, -57.7, 3.4, -63.4, -8, -63.4, -12.2, -53.8, -19.8, -53.8, -19, -65.1, -69.3, -68, -69.9, -58.1, -89.9, -59.3, -91.6, -31, -59.1, -29.1, -59.4, -24.9, -65.5, -25.3, -69.5, 44.2, -78.5, 43.7, -78.9, 62, -26.4, 66, -20.2, -27, -19.6, -14.2, -10.4, -14.6, -10.2, -10.5, 3.4, -15.1, 3.6, -10.6, 9.3, -10.9, 9.1, -15.4, 17.9, -15.7, 17.5, -26.3, 27.5, -26.7, 32.7, 44.2, 25, 44.8, 26.4, 64.5, 78, 60.7, 71.3, -29.3, 85.2, -30.3, 85.9, -56.5, 69.9, -58, 69.1, -69.3]);
+/** Between Crescent Road East and the drive of the house, open at its two mouths. */
+const FENCE = [
+  [-101.5, -89, -90, -89.6, -13.1, -91.6],
+  [-4.6, -91.8, 11.9, -91.7],
+  [20.4, -91.6, 93.9, -90.2],
+].map((flat) => ringOf(flat));
 export function sarai() {
   const m = new Model(900);
   const sand = "#d2c19f";
@@ -210,19 +225,20 @@ export function sarai() {
   plant(m, SARAI, high + 1.2, 9);
   // Fence of upright grey blades that rise and fall like a wave.
   m.fine = true;
-  const f = span([-100, -84], [92, -72]);
-  const n = 120;
-  for (let i = 0; i < n; i++) {
-    const t = i / (n - 1);
-    const x = f.x + (t - 0.5) * f.l * cos(f.turn);
-    const z = f.z - (t - 0.5) * f.l * sin(f.turn);
-    m.box(
-      [x, 0, z],
-      [0.12, 2.1 + 0.5 * sin(i * 0.22), 0.5],
-      paint("#8d9193"),
-      f.turn,
-    );
-  }
+  const blade = paint("#8d9193");
+  let i = 0;
+  for (const run of FENCE)
+    run.slice(1).forEach((b, k) => {
+      const [x, z] = run[k];
+      const { l, turn } = span([x, z], b);
+      for (let at = 0; at < l; at += 1.6, i++)
+        m.box(
+          [x + at * cos(turn), 0, z - at * sin(turn)],
+          [0.12, 2.1 + 0.5 * sin(i * 0.22), 0.5],
+          blade,
+          turn,
+        );
+    });
   m.fine = false;
   return m;
 }
@@ -230,30 +246,27 @@ export function sarai() {
 // ----- The Alba, a building site -----
 
 const ALBA: Point = [-13604, 6310];
+/** Boards on the border of the mapped plot, open where its two drives come in. */
+const BOARDS = [
+  [117.2, 116.1, 153.6, -70.5, 72.9, -85.8],
+  [61.4, -87.6, 0.9, -96.1],
+  [
+    -7.9, -97.4, -11.6, -97.9, -71.1, -104.1, -81.1, -101.2, -89, -96.6, -97.3,
+    -94.4, -107.9, -97.2, -116.8, -103.3, -128.4, -107.4, -136, -107.8, -134,
+    -39.7, -127, 84,
+  ],
+].map((flat) => ringOf(flat));
 export function alba() {
   const m = new Model(700);
   const board = paint("#dfe0dc", 0.18);
-  const plot: Point[] = [
-    [-140, -100],
-    [-127, 84],
-    [0, 96],
-    [115, 112],
-    [150, -68],
-    [66, -86],
-    [-20, -98],
-    [-92, -96],
-  ];
-  plot.forEach((a, i) => {
-    if (i > 0 && i < 3) return;
-    const { x, z, l, turn } = span(a, plot[(i + 1) % plot.length]);
-    m.box([x, 0, z], [l, 3, 0.16], board, turn);
-  });
-  // Foundations and the first walls inside the pit.
+  for (const run of BOARDS)
+    m.solid(strip(run, -0.08, 0.08), 0, 3, board, board);
+  // Foundations and the first walls inside the pit, beside the ways through it.
   const raw = paint("#9d988d");
   for (const [x, z, w, d, high] of [
-    [-78, -34, 62, 34, 1.1],
+    [-78, -20, 62, 32, 1.1],
     [4, -26, 70, 40, 1.4],
-    [86, -14, 54, 44, 1.1],
+    [88, 6, 54, 26, 1.1],
     [-60, 26, 74, 30, 0.8],
     [50, 34, 90, 30, 0.8],
   ]) {

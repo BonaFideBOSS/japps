@@ -535,7 +535,8 @@ export const PLANS = {
     [62.8, 471.4],
     [62.7, 478.1],
     [59.2, 478.5],
-    [61.3, 497.7],
+    // Four metres short of the mapped corner, which reaches into the slip lane.
+    [63, 493],
     [90.3, 496.6],
     [100.1, 499.2],
     [110.7, 476.0],

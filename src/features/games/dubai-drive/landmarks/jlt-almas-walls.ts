@@ -18,8 +18,9 @@ const OUTER: Way = [
   [-436.1, 729.9, 1.4],
   [-432, 740.2, 1.5],
   [-426.5, 749.6, 1.6],
-  [-419.9, 758.9, 1.65],
-  [-412.3, 766.7, 1.7],
+  // Here both carriageways come so close that the wall just fits between them.
+  [-420.1, 759.1, 1.65],
+  [-412.5, 766.9, 1.7],
   [-400.9, 776.4, 1.75],
   [-387.9, 784, 1.85],
   [-373.8, 789.2, 1.9],
@@ -142,19 +143,27 @@ export function almasWalls() {
   const inner = beside(INNER, HALF);
   parapet(m, outer, 0.16);
   parapet(m, inner, -0.16);
-  // A low hedge stands behind the railing of the outer wall.
+  // A low hedge stands behind the railing of the outer wall, but for the stretch
+  // where the inner carriageway passes close behind it.
   const green = leaf("#4d6b33");
-  m.run(
-    beside(OUTER, -HALF - 1.05).slice(3, -3),
-    [
-      [0.55, -2.4],
-      [0.6, 0.3],
-      [0.35, 0.42],
-      [-0.35, 0.42],
-      [-0.6, 0.3],
-      [-0.55, -2.4],
-    ],
-    green,
-  );
+  const [from] = here([-431, 742]);
+  const [to, low] = here([-392, 742]);
+  const line = beside(OUTER, -HALF - 0.66).slice(3, -3);
+  const close = ([x, , z]: Vec) => x > from && x < to && z > low;
+  const first = line.findIndex(close);
+  const last = line.findLastIndex(close);
+  for (const part of [line.slice(0, first), line.slice(last + 1)])
+    m.run(
+      part,
+      [
+        [0.4, -2.4],
+        [0.44, 0.3],
+        [0.28, 0.42],
+        [-0.28, 0.42],
+        [-0.44, 0.3],
+        [-0.4, -2.4],
+      ],
+      green,
+    );
   return m.build();
 }

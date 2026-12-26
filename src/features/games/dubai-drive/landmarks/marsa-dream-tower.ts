@@ -8,7 +8,7 @@ import type { Point } from "./kit";
 import { curtain } from "./lake-kit";
 import { before, floorsOf, hung } from "./marsa-kit";
 import { ornament } from "./marsa-ornament";
-import type { Street } from "./street-kit";
+import { near as close, type Street } from "./street-kit";
 
 const SAND = "#d2bd9b";
 const [F, FOOT, N] = [3.3, 5.8, 28];
@@ -77,15 +77,15 @@ function out(line: Point[], by: number): Point[] {
 }
 
 export function dreamTower(m: Street, near: (p: Point) => Point) {
-  // Two grooves run round every band: joints of the panels a third of it high.
-  const band = hung(SAND, 5.2, F / 6, 1, 0.12);
+  const band = hung(SAND, 5.2, F, 1, 0.12);
   const skin = hung(SAND, 5.2, F, 1, 0.12);
   const under = paint("#8d7c64", 0.05);
-  const rooms = facade("#b49c78", "#2f3d38", {
-    pane: 2.35,
+  // Rooms lie deep in the shade of the balconies: doors with walls between them.
+  const rooms = facade("#8a7759", "#20302c", {
+    pane: 2.9,
     storey: F,
     band: 0.3,
-    pier: 0.16,
+    pier: 0.34,
     depth: 0.12,
   });
   // Walls run with the house on their left, as `curtain` wants them.
@@ -96,13 +96,46 @@ export function dreamTower(m: Street, near: (p: Point) => Point) {
   const f = new Faces();
   const floors = Array.from({ length: N }, (_, i) => FOOT + i * F);
   for (const side of [bow, back]) {
-    const [inner, outer] = [out(side, -1.5), out(side, 0.55)];
+    const [inner, outer] = [out(side, -2.3), out(side, 0.55)];
     curtain(m, inner, FOOT, TOP, rooms, FOOT);
     const deck = [...outer, ...[...inner].reverse()];
     for (const y of floors) f.band(outer, y - 0.42, y + 1.12);
     f.band(outer, TOP - 0.42, TOP + 1.6);
     floorsOf(m, deck, floors, 0.42, [under, under]);
     m.plate({ y: TOP - 0.42, p: deck }, under);
+    // Walls between the flats run out almost to the parapet.
+    const parts = new Faces();
+    const end = out(side, 0.1);
+    for (let i = 1; i < side.length - 1; i += 2) {
+      const [[ax, az], [bx, bz]] = [inner[i], end[i]];
+      const l = Math.hypot(bx - ax, bz - az);
+      const [nx, nz] = [(-(bz - az) / l) * 0.11, ((bx - ax) / l) * 0.11];
+      for (const s of [-1, 1]) {
+        const [p, q]: Point[] = [
+          [ax + nx * s, az + nz * s],
+          [bx + nx * s, bz + nz * s],
+        ];
+        parts.band(s > 0 ? [p, q] : [q, p], FOOT, TOP);
+      }
+      parts.band(
+        [
+          [bx + nx, bz + nz],
+          [bx - nx, bz - nz],
+        ],
+        FOOT,
+        TOP,
+      );
+    }
+    parts.into(m, paint("#bda784", 0.05));
+    // Three fine grooves in the upper half of every band, as far as one sees them.
+    close(m, () => {
+      const lines = new Faces();
+      const line = out(side, 0.556);
+      for (const y of floors.slice(0, 12))
+        for (const up of [0.52, 0.68, 0.84])
+          lines.band(line, y + up, y + up + 0.022);
+      lines.into(m, paint("#8e7a5c", 0.03));
+    });
     m.plate({ y: TOP + 1.6, p: deck }, skin);
   }
   f.into(m, band);

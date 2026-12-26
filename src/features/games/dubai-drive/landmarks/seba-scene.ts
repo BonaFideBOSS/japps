@@ -106,17 +106,16 @@ export function easternThings(m: Street, to: To) {
   const south = (s: number, n: number) => put(to, s, n);
   // Porch: glass on a kerb, lamp, the striped post at the end of the hatching.
   const rim: Point[] = [
-    [-808.4, 1046.4],
-    [-807.4, 1050.6],
-    [-809.4, 1051.2],
-    ...trace(STAR_BACK, 24, 44, 6),
+    [-805.9, 1047.4],
+    [-804.6, 1054.7],
+    ...trace(STAR_BACK, 15, 42, 6),
   ];
-  glassWall(m, rim.map(to), paving(-812, 1051), { high: 1.25 });
-  coneLamp(m, south(30.4, 9.3));
+  glassWall(m, rim.map(to), paving(-812, 1053), { high: 1.25 });
+  coneLamp(m, south(24.4, 7.4));
   {
-    const [x, y, z] = south(17.6, 8.2);
+    const [x, y, z] = south(14.1, 4.8);
     const low = y - 0.13;
-    m.box([x, low, z], [0.5, 0.09, 0.34], paint("#1c1c1d"), way(17));
+    m.box([x, low, z], [0.5, 0.09, 0.34], paint("#1c1c1d"), way(14));
     const red = paint("#b3342c", 0.1);
     const white = paint("#e6e2d8", 0.1);
     for (let i = 0; i < 6; i++)
@@ -131,56 +130,60 @@ export function easternThings(m: Street, to: To) {
     shade(m, [x, low, z], 0.5, 0.34);
   }
   // Ramp of Marina Star: barriers, camera post, walkway with its railings.
-  const y = paving(-803, 1045);
-  const [bx, bz] = to([-800.9, 1045.4]);
-  gateArm(m, [bx, y, bz], Math.PI - 0.02, 4.6);
-  const [cx, cz] = to([-806, 1040.5]);
-  gateArm(m, [cx, y - 0.1, cz], 0, 4.4);
-  const [px, pz] = to([-806.6, 1045]);
+  const y = paving(-799, 1048);
+  const [bx, bz] = to([-795.5, 1047.8]);
+  gateArm(m, [bx, y, bz], Math.PI - 0.02, 3.6);
+  const [cx, cz] = to([-803.1, 1048.4]);
+  gateArm(m, [cx, y, cz], 0, 3.6);
+  const [px, pz] = to([-797.7, 1047.2]);
   lathe(
     m,
     [px, y - 0.1, pz],
-    [0.11, 0, 0.11, 2.6, 0, 2.62],
+    [0.15, 0, 0.15, 2.33, 0, 2.35],
     paint("#d6d3ca", 0.05),
     10,
   );
   const white = paint("#d9d7ce", 0.05);
-  for (const x of [-800.75, -799.35]) {
-    const line = [1046.4, 1044.4, 1042.4, 1040.4, 1036, 1030, 1024, 1018, 1012];
+  for (const x0 of [-795.15, -794.3]) {
+    // The walkway climbs a little and leans to the west like the lane.
+    const line = [1048.3, 1046.4, 1044.4, 1040.4, 1036, 1030, 1024, 1018, 1012];
+    const at_ = (z: number) => x0 - (1048.3 - z) * 0.053;
     const h = (z: number) =>
-      paving(x, z) + Math.min(Math.max((1046 - z) * 0.045, 0), 1.2);
+      paving(x0, z) + Math.min(Math.max((1048 - z) * 0.03, 0), 0.9);
     for (const v of [0.45, 0.75, 1.05])
       rod(
         m,
         line.map((z): [number, number, number] => {
-          const [a, b] = to([x, z]);
+          const [a, b] = to([at_(z), z]);
           return [a, h(z) + v, b];
         }),
         0.028,
         white,
         5,
       );
-    for (let z = 1046.4; z > 1012; z -= 2.05) {
-      const [a, b] = to([x, z]);
+    for (let z = 1048.3; z > 1012; z -= 1.86) {
+      const [a, b] = to([at_(z), z]);
       post(m, [a, h(z), b], 0.05, 1.05, white);
     }
   }
   {
-    const [a, b] = to([-800.05, 1029]);
-    m.box([a, y - 0.4, b], [1.5, 0.42, 34], paint("#a9a59b", 0.03));
+    const [a, b] = to([-795.7, 1030.2]);
+    m.at(a, y - 0.4, b, 0.053, () =>
+      m.box([0, 0, 0], [1.05, 0.44, 36], paint("#a9a59b", 0.03)),
+    );
   }
   // Box for clothes and the bin before the mosque's wall.
-  const [ox, oz] = to([-794.5, 1044.3]);
-  clothesBox(m, [ox, paving(-794, 1044), oz], -0.42);
-  const [dx, dz] = to([-793.2, 1046.3]);
+  const [ox, oz] = to([-787.1, 1045.5]);
+  clothesBox(m, [ox, paving(-787, 1045), oz], 0.06);
+  const [dx, dz] = to([-786.3, 1048]);
   drumBin(m, [dx, paving(-793, 1046), dz], 0.2, { ash: true });
   // Garden wall of The Belvedere with a globe on every pier.
-  const garden = trace(SOUTH_BACK, 25.5, 141, 4);
-  wall(m, to, garden, 1.92, "#cfc9ba", { deep: 0.22, cap: 0.07 });
-  const [e, f] = [at(25.5, level(SOUTH_BACK, 25.5)), at(23.5, -14)];
-  wall(m, to, [f, e], 1.92, "#cfc9ba", { deep: 0.22, cap: 0.07 });
-  for (let s = 28; s < 141; s += 8.6) {
-    const p = put(to, s, level(SOUTH_BACK, s) - 0.1, 1.99);
+  const garden = trace(SOUTH_BACK, 25.5, 143, 4);
+  wall(m, to, garden, 2.35, "#cfc9ba", { deep: 0.22, cap: 0.07 });
+  const [e, f] = [at(25.5, level(SOUTH_BACK, 25.5)), at(23.5, -18)];
+  wall(m, to, [f, e], 2.35, "#cfc9ba", { deep: 0.22, cap: 0.07 });
+  for (let s = 28; s < 143; s += 8.6) {
+    const p = put(to, s, level(SOUTH_BACK, s) - 0.1, 2.42);
     block(m, p, [0.34, 0.1, 0.34], paint("#cfc9ba", 0.05), { turn: -way(s) });
     lathe(
       m,
@@ -190,29 +193,50 @@ export function easternThings(m: Street, to: To) {
       10,
     );
   }
-  for (const s of [62, 112.6])
+  for (const s of [55, 119])
     coneLamp(m, put(to, s, level(SOUTH_KERB, s) - 0.65));
   // Fence of Signature: blue bars with golden lilies between grey piers.
   const h = (x: number, z: number) => {
     const [a, b] = to([0, 0]);
     return paving(x - a, z - b);
   };
-  const row = (s0: number, s1: number) => {
-    const list: Point[] = [];
-    for (let s = s0; s <= s1 + 0.01; s += (s1 - s0) / 3)
-      list.push(to(at(s, 7.65)));
+  const row = (path: Point[]) => {
     // Left to right as seen from the street: from west to east.
+    const list = path.map(([s, n]) => to(at(s, n)));
     lilyFence(m, list.reverse(), h);
   };
-  row(69.6, 82.3);
-  row(82.7, 89.2);
-  row(94.4, 107.2);
-  for (const s of [69.4, 75.6, 82.5, 89.4, 94.2, 107.4])
-    fencePier(m, put(to, s, 7.7), -way(s));
+  row([
+    [55.9, 12.5],
+    [63.3, 12.7],
+  ]);
+  row([
+    [63.7, 12.7],
+    [70, 12.75],
+    [75.6, 12.4],
+  ]);
+  row([
+    [76, 12.35],
+    [82, 10.9],
+  ]);
+  row([
+    [90.4, 10.2],
+    [98, 10.1],
+    [105, 10],
+    [111.6, 10],
+  ]);
+  for (const [s, n] of [
+    [55.7, 12.5],
+    [63.5, 12.7],
+    [75.8, 12.4],
+    [82.2, 10.8],
+    [90.2, 10.2],
+    [111.8, 10],
+  ])
+    fencePier(m, put(to, s, n), -way(s));
   // Box of the dry riser and the steel hood of its inlets behind the bars.
   {
-    const p = put(to, 84.7, 8.5);
-    m.at(p[0], p[1], p[2], southward(85), () => {
+    const p = put(to, 78.6, 13.4);
+    m.at(p[0], p[1], p[2], southward(79), () => {
       const grey = paint("#8f8a86", 0.04);
       m.box([0, -0.1, 0], [1.3, 1.22, 0.6], grey);
       near(m, () => {
@@ -237,8 +261,8 @@ export function easternThings(m: Street, to: To) {
     });
   }
   {
-    const p = put(to, 94, 7.7);
-    m.at(p[0], p[1], p[2], eastward(94), () => {
+    const p = put(to, 90.2, 10.2);
+    m.at(p[0], p[1], p[2], eastward(90), () => {
       shape(m, "disc", [0, 0.98, 0.215], 0, { size: 0.42, color: "#f0eee8" });
       shape(m, "disc", [0, 0.98, 0.218], 0, {
         size: 0.39,
@@ -251,37 +275,48 @@ export function easternThings(m: Street, to: To) {
   }
   // House number on the last pier before the drive.
   {
-    const p = put(to, 89.4, 7.7);
-    m.at(p[0], p[1], p[2], southward(89), () => {
+    const p = put(to, 82.2, 10.8);
+    m.at(p[0], p[1], p[2], southward(82), () => {
       m.box([0, 0.72, 0.22], [0.34, 0.24, 0.02], paint("#1f4a94", 0.12));
       letters(m, "16", [0, 0.84, 0.232], 0, { high: 0.13, font: "bold" });
     });
   }
   for (const [s, hex] of [
-    [103.4, ["#1e7a45", "#e9e6de", "#1b1b1c"]],
-    [104.8, ["#1b1b1c", "#1e7a45"]],
-    [106.2, ["#b3202c", "#e9e6de"]],
+    [99.4, ["#1e7a45", "#e9e6de", "#1b1b1c"]],
+    [101.4, ["#1b1b1c", "#1e7a45"]],
+    [103.4, ["#b3202c", "#e9e6de"]],
   ] as [number, string[]][])
-    drapedFlag(m, put(to, s, 9.1), 0.6, { high: 6.6, colors: hex });
-  // Clipped ficus trees behind it, and one that hangs over the pier.
-  for (const [s, n, wide] of [
-    [98.4, 9.6, 2.2],
-    [101.6, 9.8, 2.4],
-    [109.8, 9.4, 2],
+    drapedFlag(m, put(to, s, 11.4), 0.6, { high: 8.4, colors: hex });
+  // Clipped ficus trees behind it in flat domes, oleander at the pier, a hedge between.
+  for (const [s, n, wide, high] of [
+    [94.8, 12.2, 3.1, 3.2],
+    [103.8, 12.4, 3.6, 3.4],
+    [107.4, 12.2, 3, 3.1],
   ])
-    plant(m, put(to, s, n), "lollipop", { wide, high: 2.9, green: "olive" });
+    plant(m, put(to, s, n), "lollipop", { wide, high, green: "olive" });
+  for (const [s, n, wide, high] of [
+    [91.3, 11.2, 1.7, 2.5],
+    [92.8, 11.4, 1.9, 2.1],
+    [98.4, 11, 1.8, 1.5],
+    [100, 11, 1.8, 1.6],
+    [101.6, 11, 1.8, 1.5],
+    [105.4, 11, 1.8, 1.5],
+    [109, 11, 1.8, 1.6],
+    [110.4, 11, 1.7, 1.5],
+  ])
+    plant(m, put(to, s, n), "bush", { wide, high });
 }
 
 /** Before the DEC Towers, the clinic and Al Sheebani, with the crossing. */
 export function middleThings(m: Street, to: To) {
   // Plinth of black granite below the shops, a steel rail along its edge.
-  const plinth = trace(SOUTH_BACK, 142, 243, 4);
+  const plinth = trace(SOUTH_BACK, 144.4, 247.5, 4);
   wall(m, to, plinth, 1.12, "#17171a", { deep: 1.5, cap: 0.05, out: 0.03 });
   const steel = paint("#a8abac", 0.06);
   for (const v of [0.42, 0.78])
     rod(
       m,
-      trace(SOUTH_BACK, 142, 243, 4).map((p): [number, number, number] => {
+      trace(SOUTH_BACK, 144.4, 247.5, 4).map((p): [number, number, number] => {
         const [x, z] = to(p);
         return [x, paving(...p) + 1.17 + v, z];
       }),
@@ -290,24 +325,24 @@ export function middleThings(m: Street, to: To) {
       5,
     );
   near(m, () => {
-    for (let s = 143; s < 243; s += 2.4) {
+    for (let s = 145.4; s < 247.5; s += 2.4) {
       const p = put(to, s, level(SOUTH_BACK, s) - 0.02, 1.17);
       rod(m, [...p, p[0], p[1] + 0.78, p[2]], 0.02, steel, 4);
     }
   });
-  for (const s of [163, 214.8])
+  for (const s of [165, 218.6])
     coneLamp(m, put(to, s, level(SOUTH_KERB, s) - 0.65));
-  drumBin(m, put(to, 234.6, -8.4), -way(234));
-  drumBin(m, put(to, 171, -8.6), -way(171));
+  drumBin(m, put(to, 241, -8.4), -way(241));
+  drumBin(m, put(to, 173, -8.6), -way(173));
   // Crossing: flashers on both sides, stubs at the kerb.
-  crossingPost(m, put(to, 220.6, -4.6), eastward(220));
-  crossingPost(m, put(to, 226, 4.15), eastward(226));
-  for (const s of [222.6, 224.1, 230.4, 231.9])
-    for (const n of [-4.15, 4.1]) stub(m, put(to, s, n));
+  crossingPost(m, put(to, 224.7, -4), eastward(224));
+  crossingPost(m, put(to, 231.8, 5), eastward(231));
+  for (const s of [226.6, 229, 237.6, 239.6])
+    for (const n of [-3.6, 4.7]) stub(m, put(to, s, n));
   {
     // One way, white arrow on red.
-    const [x, z] = to([-989.2, 966.2]);
-    m.at(x, paving(-989, 966) + 0.64, z, eastward(236), () => {
+    const [x, z] = to([-995.2, 961]);
+    m.at(x, paving(-995, 961) + 0.64, z, eastward(242), () => {
       rod(m, [0, -0.64, 0, 0, 2.3, 0], 0.03, paint("#8a8d8e"), 6);
       block(m, [0, 1.62, 0.04], [0.56, 0.72, 0.02], paint("#e9e6e0", 0.06), {
         r: 0.01,
@@ -327,8 +362,8 @@ export function middleThings(m: Street, to: To) {
   }
   // Board of a restaurant at the first garden wall, words upright on white.
   {
-    const p = put(to, 277.5, 7.9);
-    m.at(...p, eastward(279), () => {
+    const p = put(to, 280.4, 8.5);
+    m.at(...p, eastward(281), () => {
       for (const x of [-0.55, 0.55])
         m.box([x, 0, 0], [0.07, 1.8, 0.07], paint("#2a2b2c"));
       m.box([0, 1.72, 0], [1.36, 2.72, 0.14], paint("#1c1d1e", 0.03));
@@ -356,8 +391,8 @@ export function middleThings(m: Street, to: To) {
   }
   // Ticket machine of the city, green with a sloping face.
   {
-    const p = put(to, 158, -8.7);
-    m.at(...p, northward(158), () => {
+    const p = put(to, 160, -8.7);
+    m.at(...p, northward(160), () => {
       block(m, [0, 0, 0], [0.34, 1.55, 0.3], paint("#1f8a4c", 0.08), {
         r: 0.03,
       });
@@ -373,20 +408,20 @@ export function middleThings(m: Street, to: To) {
 
 /** Past the glass row, Pearl Marina and the car park of the First Collection. */
 export function westernThings(m: Street, to: To) {
-  for (const s of [308, 343.2, 392])
+  for (const s of [313, 348.4, 397])
     coneLamp(m, put(to, s, level(SOUTH_KERB, s) - 0.65));
-  parkingPlate(m, put(to, 343.2, -7.36, 2), northward(343), "392AP");
+  parkingPlate(m, put(to, 348.4, -6.5, 2), northward(348), "392AP");
   // Low wall of the car park, trees in cones of concrete and flags behind it.
-  wall(m, to, trace(SOUTH_BACK, 331, 371, 4), 0.86, "#b9b6ae", {
+  wall(m, to, trace(SOUTH_BACK, 337, 377, 4), 0.86, "#b9b6ae", {
     deep: 0.2,
     cap: 0,
   });
   for (const [x, z, wide] of [
-    [-1075.3, 942.2, 1.7],
-    [-1091.6, 951.5, 2.1],
-    [-1103.9, 950.2, 2.1],
-    [-1109.2, 942.4, 2.1],
-    [-1112.3, 940.9, 2.1],
+    [-1080.4, 940.4, 1.7],
+    [-1096.4, 953, 2.1],
+    [-1108, 949.4, 2.1],
+    [-1112.6, 941, 2.1],
+    [-1115.4, 939.6, 2.1],
   ]) {
     const [u, w] = to([x, z]);
     const p: [number, number, number] = [u, paving(x, z) - 0.1, w];
@@ -404,24 +439,24 @@ export function westernThings(m: Street, to: To) {
     });
   }
   for (const [s, colors, mark] of [
-    [349.4, ["#22439b"], "✶"],
-    [351.8, ["#22352d"], undefined],
-    [354.4, ["#b3202c", "#5a1f24"], undefined],
-    [362.4, ["#2d2a2b"], undefined],
-    [365, ["#e8e6e0"], undefined],
+    [354.6, ["#22439b"], "✶"],
+    [357, ["#22352d"], undefined],
+    [359.8, ["#b3202c", "#5a1f24"], undefined],
+    [368, ["#2d2a2b"], undefined],
+    [370.8, ["#e8e6e0"], undefined],
   ] as [number, string[], string | undefined][])
     drapedFlag(m, put(to, s, -11), 0.5, { colors, high: 7.4, mark });
   // Bins at the corner of Pearl Marina, notice of the city over the green one.
-  dogBin(m, put(to, 323.6, 4.7), westward(323));
-  drumBin(m, put(to, 324.8, 4.4), -way(324), {
+  dogBin(m, put(to, 329.6, 5), westward(329));
+  drumBin(m, put(to, 331, 4.8), -way(331), {
     color: "#a5a69f",
     feet: false,
   });
-  drumBin(m, put(to, 376, -5.4), -way(376));
+  drumBin(m, put(to, 382, -5), -way(382));
   // Post with a parking plate seen from its edge.
-  const p = put(to, 362, level(WEST_KERB, 362) + 0.55);
+  const p = put(to, 369, level(WEST_KERB, 369) + 0.55);
   rod(m, [...p, p[0], p[1] + 3.1, p[2]], 0.035, paint("#55595a"), 6);
-  parkingPlate(m, [p[0], p[1] + 2.05, p[2]], southward(362), "392AP");
+  parkingPlate(m, [p[0], p[1] + 2.05, p[2]], southward(369), "392AP");
   pearlWalls(m, to);
 }
 
@@ -450,13 +485,13 @@ function pearlWalls(m: Street, to: To) {
       );
     }
   };
-  run(281.5, 287.1, 0.9, 2.5);
-  run(291.2, 295.4, 0.05, 1.25);
-  run(290.8, 299, 1.7, 2.45);
-  run(301.4, 307.6, 0.1, 3.1);
-  run(315.4, 327, 0.1, 2.35);
+  run(284, 289.4, 0.95, 2.6);
+  run(292.4, 295.8, 0.05, 1.32);
+  run(293.4, 304, 1.7, 2.6);
+  run(306.6, 313.4, 0.1, 3.1);
+  run(320.8, 333, 0.1, 2.35);
   // It turns the corner beside the forecourt of the gym.
-  wall(m, to, [at(327, 7.7), at(326.6, 11.5), at(326.2, 19)], 2.35, white, {
+  wall(m, to, [at(333, 8.2), at(332.6, 12), at(332.2, 19.5)], 2.35, white, {
     deep: 0.28,
     cap: 0.12,
     foot: "#5b4c48",

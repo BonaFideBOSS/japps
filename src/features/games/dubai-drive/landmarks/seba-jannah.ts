@@ -27,14 +27,17 @@ function lane(f: Front) {
     { length: 7 },
     (_, k): Rect => [6.1, 4.5 + F * k, 9.3, 7.15 + F * k],
   );
-  const slim = Array.from(
-    { length: 6 },
-    (_, k): Rect => [23.6, 7.95 + F * k, 24.6, 10.15 + F * k],
+  const slim = [23.9, 26.4].flatMap((x) =>
+    Array.from(
+      { length: 6 },
+      (_, k): Rect => [x, 7.95 + F * k, x + 1.5, 10.15 + F * k],
+    ),
   );
   const glass: Rect = [10.6, 4.6, 23.4, 27.6];
-  const under: Rect = [1.6, -0.5, 10.2, 4];
-  f.wall([-1, -0.5, 26.6, TOP], TILE, [...tall, ...slim, glass, under]);
-  f.box([-1, TOP, 1, 30.3], [-2, 0], TILE);
+  const under: Rect = [2.2, -0.5, 10.2, 4];
+  f.wall([1.5, -0.5, 32.7, TOP], TILE, [...tall, ...slim, glass, under]);
+  f.box([1.5, TOP, 3.5, 30.3], [-2, 0], TILE);
+  f.box([28.6, TOP, 32.7, 29.4], [-2, 0], TILE);
   for (const r of tall) {
     f.loggia(r, WHITE, {
       deep: 1.4,
@@ -165,7 +168,7 @@ function lane(f: Front) {
   f.box([6, TOP, 14, 31.2], [-7, -1.6], TILE);
   f.box([13.3, TOP, 14.2, 33.6], [-7, -0.8], WHITE);
   f.box([14.2, TOP, 18, 30.6], [-6, -1], paint("#8fa4a4", 0.05));
-  f.rail([1, 6], TOP, { high: 0.8, z: -0.2 });
+  f.rail([3.5, 6], TOP, { high: 0.8, z: -0.2 });
   near(m, () => {
     for (const [x, turn] of [
       [7.2, 0.5],
@@ -332,12 +335,12 @@ function lounge(f: Front) {
 
 export function jannah(m: Street, to: To) {
   // Corners north-west, south-west of the slab, south-east and north-east.
-  const nw: Point = [-924, 982.8];
-  const sw: Point = [-938.9, 1004.8];
-  const se: Point = [-927.2, 1021.8];
-  const ne: Point = [-907.8, 993];
+  const nw: Point = [-923.2, 980.4];
+  const sw: Point = [-941.5, 1007.5];
+  const se: Point = [-913.9, 1027.4];
+  const ne: Point = [-894.4, 998.7];
   const base = paving(-925, 1000);
-  onWall(m, to(nw), to([-938.3, 1003.9]), lane, base);
+  onWall(m, to(nw), to(sw), lane, base);
   onWall(m, to(se), to(ne), lounge, base);
   onWall(
     m,
@@ -355,8 +358,8 @@ export function jannah(m: Street, to: To) {
     base,
   );
   // The southern end steps forward to the wall with the tree.
-  const inner: Point = [-921.6, 1013.4];
-  const back: Point = [-931.7, 1018.7];
+  const inner: Point = [-906.3, 1016.1];
+  const back: Point = [-927.6, 1022.6];
   onWall(
     m,
     to(sw),
@@ -378,11 +381,11 @@ export function jannah(m: Street, to: To) {
   m.plate(
     {
       y: base + TOP - 0.6,
-      p: [nw, sw, back, se, inner, [-916, 994]].map((p) => to(p as Point)),
+      p: [nw, sw, back, se, inner, [-909, 992]].map((p) => to(p as Point)),
     },
     paint("#b3b0a6"),
   );
   // Kiosk on the car park towards the lane.
-  const [x, z] = to([-934.6, 984.6]);
-  m.at(x, paving(-934, 985), z, Math.atan2(-21.1, -14.3), () => kiosk(m));
+  const [x, z] = to([-934.4, 981.8]);
+  m.at(x, paving(-934, 982), z, Math.atan2(-21.1, -14.3), () => kiosk(m));
 }

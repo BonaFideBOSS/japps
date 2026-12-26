@@ -8,12 +8,14 @@ import {
   packs,
   spread,
 } from "./compress";
-import { fetchPacked, gunzip, type Packed } from "./format";
+import { fetchPacked, gunzip, type Packed, stamped } from "./format";
 import {
+  buildLanes,
   buildMajorRoads,
   buildTile,
   type Fitout,
   fitout,
+  type Lanes,
   type MeshData,
   occupied,
   type TileData,
@@ -31,7 +33,15 @@ import { towersOf } from "./towers/tile";
 
 export type Request = {
   id: number;
-  type: "block" | "tile" | "relief" | "fit" | "tower" | "street" | "pack";
+  type:
+    | "block"
+    | "tile"
+    | "lanes"
+    | "relief"
+    | "fit"
+    | "tower"
+    | "street"
+    | "pack";
   i: number;
   j: number;
   base: string;
@@ -90,6 +100,7 @@ export type Response =
       result:
         | BlockResult
         | TileResult
+        | Lanes
         | ReliefMesh
         | FitResult
         | TowerParts
@@ -109,7 +120,7 @@ function terrain(base: string, i: number, j: number) {
   const key = `${i}_${j}`;
   let h = terrains.get(key);
   if (!h) {
-    h = fetch(`${base}/ground/${key}.bin`).then(async (response) => {
+    h = fetch(stamped(`${base}/ground/${key}.bin`)).then(async (response) => {
       const data = await gunzip(response);
       return {
         heights: decodeHeights(data),
@@ -147,7 +158,7 @@ function grove(base: string, i: number, j: number) {
 }
 
 async function picture(url: string) {
-  const response = await fetch(url);
+  const response = await fetch(stamped(url));
   if (!response.ok) throw new Error(`Map image unavailable: ${url}`);
   return createImageBitmap(await response.blob(), {
     colorSpaceConversion: "none",
@@ -238,6 +249,7 @@ async function run(
 ): Promise<
   | BlockResult
   | TileResult
+  | Lanes
   | ReliefMesh
   | FitResult
   | TowerParts
@@ -266,6 +278,13 @@ async function run(
       text: text?.mesh ?? null,
       letters: text && drawLettering(text),
     };
+  }
+  if (r.type === "lanes") {
+    const [h, packed] = await Promise.all([
+      terrain(r.base, r.i >> 2, r.j >> 2),
+      fetchPacked(`${r.base}/tiles/${name}.bin`),
+    ]);
+    return buildLanes(packed, tileGround(h.heights, r.i, r.j, h.relief));
   }
   if (r.type === "relief") {
     const h = await terrain(r.base, r.i >> 2, r.j >> 2);

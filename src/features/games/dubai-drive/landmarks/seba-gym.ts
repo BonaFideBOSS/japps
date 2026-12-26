@@ -464,8 +464,8 @@ function things(m: Street) {
 }
 
 export function gym(m: Street, to: To) {
-  const a: Point = [-1108.3, 912.4];
-  const b: Point = [-1081.56, 920.72];
+  const a: Point = [-1108.3, 913.3];
+  const b: Point = [-1081.56, 921.62];
   const base = paving(-1097, 917);
   onWall(
     m,

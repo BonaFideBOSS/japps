@@ -231,6 +231,11 @@ const TOWERS: Point[][] = [
   ringOf([247.6, 33.9, 236.1, 58.9, 283.4, 80.4, 294.9, 55.3]),
 ];
 
+/** The stone wall round the last tower ends where a drive passes. */
+const LAST_FOOT = ringOf([
+  232.1, 60.4, 284.9, 84.4, 293.6, 65, 290.5, 63.6, 295.7, 52.4, 246.1, 29.9,
+]);
+
 /** Three cream towers of thirteen storeys with bays of blue glass, on a stone wall. */
 export function creamTowers() {
   const m = new Model(800);
@@ -251,9 +256,9 @@ export function creamTowers() {
   });
   const pale = paint("#e2dccf", 0.12);
   const roof = paint("#cbc3b4");
-  for (const p of TOWERS) {
+  for (const [i, p] of TOWERS.entries()) {
     m.solid(
-      grow(p, 3),
+      i < 2 ? grow(p, 3) : LAST_FOOT,
       0,
       5.4,
       facade(cream, "#2c2723", {
@@ -312,7 +317,7 @@ export function whiteHotels() {
 // biome-ignore format: a table of coordinates
 const ELLINGTON = ringOf([-162.3, -16.1, -140, 19.3, -130.3, 20.5, -127, 2.4, -133.4, -11.3, -112.2, -107.5, -102.1, -115.5, -98.1, -138.1, -106.4, -139.2, -140.9, -116.4, -144.1, -101.8, -139.1, -96, -152.4, -32.7, -159.4, -29]);
 /** Plot of Ocean House beside it, twelve metres clear of its road. */
-const OCEAN = ringOf([-88, -104, -48, -92, -62, -42, -102, -54]);
+const OCEAN = ringOf([-86.2, -104, -46.2, -92, -60.2, -42, -100.2, -54]);
 
 export function ellington() {
   const m = new Model(700);
@@ -340,7 +345,7 @@ export function ellington() {
   onWalls(grow(OCEAN, -1.4), 7, 10, (x, z, turn) =>
     m.box([x, 18.5, z], [0.8, 18.5, 0.8], raw, turn),
   );
-  m.solid(plot(-75, -73, 9, 8, -0.29), 18.5, 41, raw, raw);
+  m.solid(plot(-73.2, -73, 9, 8, -0.29), 18.5, 41, raw, raw);
   return m;
 }
 

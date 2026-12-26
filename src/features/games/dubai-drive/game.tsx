@@ -472,6 +472,7 @@ export function DubaiDrive() {
         >
           Copernicus DEM © DLR, Airbus
         </a>
+        , NASA Blue Marble and Black Marble
       </p>
     </>
   );

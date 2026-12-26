@@ -22,15 +22,17 @@ import {
 import { shade } from "./street-kit";
 import { letters } from "./street-signs";
 
-const F = 3.77;
+const F = 3.5;
 /** Height of the lowest pair of bands, number of floors above it, the roof. */
-const LOW = 5.78;
+const LOW = 5.5;
 const FLOORS = 8;
 const TOP = LOW + F * FLOORS;
-const ROOF = 36.9;
+const ROOF = TOP + 0.95;
+/** Top of the white slabs, over the eaves. */
+const SLAB = TOP + 1.4;
 /** Ends of the house, its front to the street, the wall of the court, the back. */
 const EAST = -23.5;
-const WEST = 36;
+const WEST = 31;
 const FRONT = -12.2;
 const COURT = -16.9;
 const REAR = -37.2;
@@ -113,13 +115,13 @@ export function balconies(
 /** White slab with a column of square holes that one can see through. */
 function slab(m: Street, [a, b]: Point, z: number, deep: number) {
   const holes = count(0, 7).map(
-    (k): Hole => [a + 1.4, a + 3.2, 6.76 + F * k, 8.62 + F * k],
+    (k): Hole => [a + 1.4, a + 3.2, LOW + 0.96 + F * k, LOW + 2.68 + F * k],
   );
   const f = new Faces();
-  pierced(f, [a, b, -0.5, 37.4], holes, z);
-  f.quad([a, -0.5, z - deep], [a, -0.5, z], [a, 37.4, z], [a, 37.4, z - deep]);
-  f.quad([b, -0.5, z], [b, -0.5, z - deep], [b, 37.4, z - deep], [b, 37.4, z]);
-  f.quad([a, 37.4, z], [b, 37.4, z], [b, 37.4, z - deep], [a, 37.4, z - deep]);
+  pierced(f, [a, b, -0.5, SLAB], holes, z);
+  f.quad([a, -0.5, z - deep], [a, -0.5, z], [a, SLAB, z], [a, SLAB, z - deep]);
+  f.quad([b, -0.5, z], [b, -0.5, z - deep], [b, SLAB, z - deep], [b, SLAB, z]);
+  f.quad([a, SLAB, z], [b, SLAB, z], [b, SLAB, z - deep], [a, SLAB, z - deep]);
   for (const h of holes) lining(f, h, z, z - 0.36);
   f.into(m, WHITE);
   for (const h of holes) glazed(m, h, z - 0.36, [2, 1], DARK);
@@ -128,9 +130,9 @@ function slab(m: Street, [a, b]: Point, z: number, deep: number) {
 /** Fronts of both wings to Nasaq Street. */
 function street(m: Street) {
   slab(m, [9.5, 14], -10.3, 2.4);
-  bands(m, [14, 25.4], FRONT);
-  bands(m, [25.4, WEST], FRONT);
-  balconies(m, [25.4, 34.9], 1.9, FRONT);
+  bands(m, [14, 22.2], FRONT);
+  bands(m, [22.2, WEST], FRONT);
+  balconies(m, [22.2, 30.4], 1.9, FRONT);
   // The wing towards the roundabout: piers with balconies in between.
   bands(m, [EAST, -18.8], FRONT);
   bands(m, [-8.4, -1.3], FRONT);
@@ -143,18 +145,18 @@ function street(m: Street) {
     ).map(([p, q]): Hole => [p, q, LOW + F * k - 0.45, LOW + F * k + 2.75]),
   );
   const f = new Faces();
-  pierced(f, [-18.8, -8.4, 4.6, 37.2], holes, FRONT + 0.9);
+  pierced(f, [-18.8, -8.4, 4.6, SLAB], holes, FRONT + 0.9);
   f.quad(
     [-18.8, 4.6, FRONT],
     [-18.8, 4.6, FRONT + 0.9],
-    [-18.8, 37.2, FRONT + 0.9],
-    [-18.8, 37.2, FRONT],
+    [-18.8, SLAB, FRONT + 0.9],
+    [-18.8, SLAB, FRONT],
   );
   f.quad(
     [-8.4, 4.6, FRONT + 0.9],
     [-8.4, 4.6, FRONT],
-    [-8.4, 37.2, FRONT],
-    [-8.4, 37.2, FRONT + 0.9],
+    [-8.4, SLAB, FRONT],
+    [-8.4, SLAB, FRONT + 0.9],
   );
   f.into(m, WHITE);
   const inside = new Faces();
@@ -239,7 +241,7 @@ function round(m: Street) {
     bands(m, [at(12.6), w], 0, 4.4);
     bands(m, [at(23.6), at(12.6)], 0, 4.4);
     balconies(m, [at(23.4), at(13.4)], 1.9);
-    chest(m, [0, at(23.6)], [4.4, 37.2], [-0.6, 0.35], WHITE);
+    chest(m, [0, at(23.6)], [4.4, SLAB], [-0.6, 0.35], WHITE);
     // White edge over the ground floor, panels of cream stone and steel doors.
     const f = new Faces();
     f.slab(
@@ -296,14 +298,16 @@ function round(m: Street) {
 function behind(m: Street) {
   on(m, [WEST, FRONT], [WEST, REAR], 0, (w) => {
     bands(m, [0, w - 4.4], 0, 4.4);
-    chest(m, [w - 4.4, w], [-0.5, 37.2], [-0.6, 0.3], WHITE);
-    balconies(m, [6, 15], 1.6, 0);
+    chest(m, [w - 4.4, w], [-0.5, SLAB], [-0.6, 0.3], WHITE);
+    // A dark joint parts this end; its balconies hang at the rear corner.
+    chest(m, [11, 12.4], [4.4, TOP], [-0.3, 0.2], paint("#1c2126", 0.04));
+    balconies(m, [13.4, 20.4], 1.6, 0);
     chest(m, [0, w], [-0.5, 4.4], [-0.5, 0.02], CREAM);
   });
   on(m, [WEST, REAR], [EAST, REAR], 0, (w) => {
     bands(m, [0, w], 0, 4.4);
     for (const x of [0, 26, w - 4.4])
-      chest(m, [x, x + 4.4], [-0.5, 37.2], [-0.6, 0.35], WHITE);
+      chest(m, [x, x + 4.4], [-0.5, SLAB], [-0.6, 0.35], WHITE);
     balconies(m, [6, 15], 1.6, 0);
     balconies(m, [36, 45], 1.6, 0);
     chest(m, [0, w], [-0.5, 4.4], [-0.5, 0.02], CREAM);
@@ -340,7 +344,7 @@ function roof(m: Street) {
   for (const [x, z, w, d, h] of [
     [20, -26, 9, 8, 2.6],
     [-12, -26, 8, 8, 2.6],
-    [30, -30, 5, 4, 1.8],
+    [26, -30, 5, 4, 1.8],
   ])
     m.box([x, TOP + 1.7, z], [w, h, d], PLAIN);
 }

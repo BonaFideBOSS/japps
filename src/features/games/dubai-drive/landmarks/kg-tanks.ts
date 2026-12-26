@@ -1,6 +1,6 @@
 // Behind the flyover at KG Tower: a sandy track with a black fence, a yellow
 // wall and red pipes on blocks, and the eight cream tanks of the power station
-// with flat conical roofs. Heights from photographs of 25 December 2026, places
+// with flat conical roofs. Heights from photographs of December 2026, places
 // from OpenStreetMap.
 import { paint, stone, turned, type Vec } from "./coat";
 import { count } from "./kg-kit";

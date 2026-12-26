@@ -2,15 +2,15 @@
 // kiosk before it, and on the other side of the car park the kiosks and the wall
 // of louvred doors at block A. Words and colours after photographs from the
 // street, December 2026.
-import { goods, lamp, louvres, metal, paint, paved, weave } from "./coat";
+import { goods, lamp, metal, paint, weave } from "./coat";
 import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
-import { FOOT, RING_A, RING_B, UMBER } from "./marsa-central";
+import { FOOT, RING_B, UMBER } from "./marsa-central";
 import { before, hung } from "./marsa-kit";
 import { ROOMS, roomPane } from "./shop-room";
 import { potted } from "./street-green";
 import { bulbs, near as close, pool, type Street, shade } from "./street-kit";
-import { letters, notice, rows, shape } from "./street-signs";
+import { letters, rows, shape } from "./street-signs";
 
 const ORANGE = "#f0502a";
 const PALE = "#f4f3ee";
@@ -191,7 +191,7 @@ export function outlet(m: Street, near: (p: Point) => Point) {
       high: 0.46,
       wide: 2.3,
     });
-    letters(m, "CENTRAL 1 DUBAI", [l - 10.6, 5.15, 0.37], 0, {
+    letters(m, "CENTRAL 1 DUBAI", [l - 16.4, 5.15, 0.37], 0, {
       high: 0.6,
       wide: 9.2,
       font: "serif",
@@ -390,243 +390,6 @@ export function teaKiosk(m: Street) {
   glowing(m, "شاي", -8.3, 3, d, 1.2);
   shade(m, [0, 0, -0.2], 5.8, 3.8);
   pool(m, [-5, 0.03, 1.4], 8, "#ffd7a0");
-}
-
-/** Perfume kiosk: a white glass box with gold frames, +z towards the street. */
-export function oudKiosk(m: Street) {
-  const [w, d, h] = [3.4, 2.7, 2.35];
-  const gold = metal("#b98a3c", 0.25);
-  const white = paint("#ece9e2", 0.25);
-  m.box([0, 0, 0], [w, 0.12, d], paint("#d9d2c2", 0.1));
-  m.box([0, h, 0], [w + 0.1, 0.85, d + 0.1], white);
-  for (const [turn, wide, deep] of [
-    [0, w, d],
-    [Math.PI / 2, d, w],
-    [-Math.PI / 2, d, w],
-  ])
-    m.at(0, 0, 0, turn, () => {
-      const z = deep / 2;
-      const half = wide / 2;
-      roomPane(
-        m,
-        [
-          [-half + 0.1, 1.04],
-          [half - 0.1, 1.04],
-          [half - 0.1, h - 0.04],
-          [-half + 0.1, h - 0.04],
-        ],
-        {
-          room: { ...ROOMS.perfumery, tone: 0.35, deep: 1.6 },
-          wide,
-          high: h,
-          seed: 3,
-          z: z - 0.06,
-        },
-      );
-      // Counter behind the pane: grey wood with long eight-sided panels.
-      const wood = paint("#8d8578", 0.12);
-      field(m, [-half + 0.12, half - 0.12], [0.14, 1.04], z - 0.09, wood, 0.05);
-      const n = Math.max(2, Math.round((wide - 0.5) / 0.62));
-      for (let i = 0; i < n; i++) {
-        const x = -half + 0.35 + ((wide - 0.7) * (i + 0.5)) / n;
-        for (const [w2, tall, hue, k] of [
-          [0.42, 0.6, "#6f675b", 0.052],
-          [0.38, 0.56, "#9a9285", 0.058],
-        ] as const) {
-          const own = paint(hue, 0.12);
-          m.box(
-            [x, 0.6 - tall / 2, z - 0.09 + k],
-            [w2 * 0.62, tall, 0.004],
-            own,
-          );
-          m.box(
-            [x, 0.6 - tall / 2 + 0.08, z - 0.09 + k],
-            [w2, tall - 0.16, 0.004],
-            own,
-          );
-        }
-      }
-      for (const x of [-half + 0.05, half - 0.05])
-        field(m, [x - 0.07, x + 0.07], [0.1, h], z - 0.05, white, 0.08);
-      for (const y of [0.12, h - 0.06])
-        field(m, [-half + 0.1, half - 0.1], [y, y + 0.05], z, gold, 0.05);
-      for (const x of [-half + 0.14, half - 0.14])
-        field(m, [x - 0.025, x + 0.025], [0.12, h], z, gold, 0.05);
-    });
-  m.at(0, h + 0.44, d / 2 + 0.05, 0, () => {
-    letters(m, "عود الإمارات", [0.8, 0.12, 0], 0, {
-      high: 0.3,
-      wide: 1.5,
-      metal: true,
-      color: "#c79a4e",
-      deep: 0.03,
-    });
-    letters(m, "للعطور", [0.8, -0.22, 0], 0, {
-      high: 0.18,
-      wide: 0.7,
-      metal: true,
-      color: "#c79a4e",
-      deep: 0.02,
-    });
-    letters(m, "Oud El Emarat", [-0.85, 0, 0], 0, {
-      high: 0.2,
-      wide: 1.5,
-      font: "serif",
-      metal: true,
-      color: "#c79a4e",
-      deep: 0.02,
-    });
-  });
-  m.at(w / 2 + 0.05, h + 0.42, 0, Math.PI / 2, () => {
-    field(m, [-0.35, 0.35], [-0.34, 0.34], 0, metal("#a97b33", 0.3), 0.04);
-    letters(m, "عود", [0, 0.06, 0.045], 0, { high: 0.3, color: "#f6e7c4" });
-    letters(m, "OUD EL EMARAT", [0, -0.24, 0.045], 0, {
-      high: 0.055,
-      color: "#f6e7c4",
-    });
-  });
-  m.box([1.1, h + 0.85, -0.6], [0.85, 0.62, 0.35], paint("#d9d7d0", 0.05));
-  shade(m, [0, 0, 0], w, d);
-  pool(m, [0, 0.03, d / 2 + 0.8], 5, "#ffe2b0");
-}
-
-/** Shop for water pipes: glass between black posts, words from top to bottom. */
-export function smokeShop(m: Street) {
-  const [w, d, h] = [4.3, 2.2, 2.7];
-  const black = paint("#1a1b1d", 0.04);
-  m.box([0, 0, -d / 2 + 0.05], [w, h, 0.1], black);
-  m.box([0, h, 0], [w, 0.42, d], paint("#87898a", 0.12));
-  m.box([0, h + 0.42, 0], [w + 0.1, 0.06, d + 0.1], black);
-  letters(
-    m,
-    "Qaser Al barsha General Trading LLC",
-    [0, h + 0.21, d / 2 + 0.005],
-    0,
-    { high: 0.2, wide: 3.7, metal: true, color: "#e4e2da", deep: 0.02 },
-  );
-  for (const [turn, wide, deep] of [
-    [0, w, d],
-    [Math.PI / 2, d, w],
-  ])
-    m.at(0, 0, 0, turn, () => {
-      const half = wide / 2;
-      roomPane(
-        m,
-        [
-          [-half, 0.05],
-          [half, 0.05],
-          [half, h],
-          [-half, h],
-        ],
-        {
-          room: { ...ROOMS.souvenirs, tone: 0.85, deep: 1.4 },
-          wide,
-          high: h,
-          seed: 9,
-          z: deep / 2 - 0.05,
-        },
-      );
-      for (const x of [-half + 0.06, half - 0.06, half - 1.1])
-        field(m, [x - 0.06, x + 0.06], [0, h], deep / 2 - 0.04, black, 0.08);
-    });
-  letters(m, "SMOKING", [-w / 2 + 0.45, 1.35, d / 2 + 0.03], 0, {
-    high: 0.22,
-    font: "bold",
-    color: "#e9f2f4",
-    stack: true,
-  });
-  shade(m, [0, 0, 0], w, d);
-  pool(m, [0, 0.03, d / 2 + 0.6], 4.5, "#e8f0ff");
-}
-
-/** Wall of block A towards the relief walls: louvred doors, a staff door, dark lines. */
-export function louvreWall(m: Street, near: (p: Point) => Point) {
-  const ring = RING_A.map(near);
-  before(m, ring[0], ring[1], (l) => {
-    const z = -0.36;
-    field(m, [0, l], [0, 4.46], z, hung("#c9b8a2", 1.2, 1.5, 0.5), 0.06);
-    for (const y of [1.55, 3.05])
-      field(m, [0, l], [y, y + 0.05], z + 0.062, paint("#3a3633"), 0.012);
-    field(m, [0, l], [0, 0.18], z + 0.06, paved("#a8a49b", 1.2, 0.18), 0.24);
-    const slats = louvres("#b4b3ae", 0.72, 0.085);
-    for (const [a, n] of [
-      [0.35, 4],
-      [3.95, 4],
-      [7.35, 4],
-    ])
-      for (let i = 0; i < n; i++) {
-        const x = a + i * 0.74;
-        const foot = i === 0 && a > 1 ? 0.75 : 0.2;
-        field(m, [x + 0.01, x + 0.73], [foot, 3], z + 0.075, slats, 0.05);
-        close(m, () => {
-          for (const y of [0.45, 1.6, 2.8])
-            if (y > foot)
-              m.box(
-                [x + 0.02, y, z + 0.14],
-                [0.06, 0.09, 0.03],
-                paint("#26272a"),
-              );
-          if (i === 1)
-            m.box(
-              [x + 0.68, 1.45, z + 0.15],
-              [0.14, 0.22, 0.05],
-              paint("#1d1e20"),
-            );
-        });
-      }
-    close(m, () =>
-      notice(
-        m,
-        {
-          w: 0.34,
-          h: 0.5,
-          color: "#eceae4",
-          rows: [
-            { shapes: ["bolt"], high: 0.16, color: "#c4221c" },
-            { words: "DANGER", high: 0.05, color: "#c4221c" },
-            { words: "خطر", high: 0.06, color: "#c4221c" },
-            { words: "HIGH VOLTAGE", high: 0.035, color: "#26272a" },
-          ],
-        },
-        [5.35, 2.65, z + 0.13],
-        0,
-      ),
-    );
-    // Staff door of two leaves with small panes, and two windows.
-    field(
-      m,
-      [10.9, 12.3],
-      [0.1, 2.75],
-      z + 0.062,
-      metal("#a9a49b", 0.05),
-      0.05,
-    );
-    for (const x of [11, 11.68])
-      field(
-        m,
-        [x, x + 0.52],
-        [1.55, 2.6],
-        z + 0.112,
-        paint("#2c3a3a", 0.05),
-        0.015,
-      );
-    for (const [x, w] of [
-      [13.4, 1.05],
-      [15.6, 0.35],
-      [18.2, 1.05],
-      [22, 1.05],
-    ]) {
-      field(m, [x, x + w], [1.4, 2.6], z + 0.062, paint("#5b5752"), 0.03);
-      field(
-        m,
-        [x + 0.05, x + w - 0.05],
-        [1.45, 2.55],
-        z + 0.092,
-        metal("#2c5a5e", 0.05),
-        0.012,
-      );
-    }
-  });
 }
 
 /** Between the blocks: a low house with a band of ornament, a white garden wall. */

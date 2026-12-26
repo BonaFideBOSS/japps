@@ -3,7 +3,6 @@
 // that all of it can be tested.
 import { BLOCK, type MapIndex, TILE } from "../grid";
 import { hash } from "../hash";
-import { burning, rests } from "../living/moves";
 import { BEAT, travel } from "../surf";
 import {
   BUILT,
@@ -22,7 +21,11 @@ import {
   type TileSounds,
   WALL,
 } from "./names";
-import type { Sound } from "./synth";
+import { type Add, type Kind, natures, place } from "./natures";
+import { fallVoices, siteVoices, type Works } from "./works-voices";
+
+export { type Kind, natures } from "./natures";
+export type { Works } from "./works-voices";
 
 export interface Ear {
   x: number;
@@ -66,79 +69,21 @@ export interface Voice {
   z: number;
 }
 
-interface Nature {
-  sound: Sound;
-  /** Decibels at `near` metres and closer. */
-  level: number;
-  near: number;
-  /** Silent from here on. */
-  far: number;
-  /** Loss with distance: 1 for a point, less for a row or a field. */
-  fall: number;
-  /** How strongly it follows the wind. */
-  wind: number;
-  /** Most voices of this kind at once. */
-  most: number;
-}
-
-const kinds = {
-  palm: n("palm", -17, 6, 130, 0.85, 2, 2),
-  leaves: n("leaves", -19, 6, 120, 0.85, 2, 2),
-  scrub: n("scrub", -12, 3, 60, 0.8, 1.4, 2),
-  wall: n("lap", -11, 4, 140, 0.75, 0.35, 2),
-  roof: n("aircon", -13, 4, 110, 1, 0, 2),
-  louvre: n("vent", -15, 3, 80, 1, 0, 2),
-  corner: n("whistle", -17, 10, 120, 0.8, 2.2, 2),
-  transformer: n("transformer", -9, 2.5, 70, 1, 0, 1),
-  cooling: n("aircon", 0, 10, 320, 0.95, 0, 1),
-  escalator: n("escalator", -8, 3, 60, 1, 0, 1),
-  shaft: n("vent", -4, 3, 110, 1, 0, 1),
-  spray: n("spray", -9, 3, 160, 0.95, 0, 2),
-  jets: n("jets", -3, 14, 900, 0.8, 0, 3),
-  flag: n("flag", -11, 7, 130, 0.95, 1.6, 2),
-  halyard: n("halyard", -8, 6, 80, 1, 1.8, 1),
-  pontoon: n("creak0", -5, 4, 60, 1, 0.3, 1),
-  sand: n("sand", -9, 5, 60, 0.7, 3, 1),
-  /** Breakers one by one, and the whole beach behind them. */
-  breaker: n("wave0", -4, 7, 330, 0.8, 0.25, 3),
-  surf: n("surf", -12, 25, 2600, 0.62, 0.3, 1),
-  /** Wavelets under somebody who flies low over open water. */
-  chop: n("lap", -15, 3, 70, 0.7, 0.8, 1),
-  /** Building sites, see living/sites-data.ts; they work by day. */
-  hammer: n("hammer", -9, 12, 420, 0.9, 0, 2),
-  grinder: n("grinder", -12, 12, 380, 0.95, 0, 1),
-  crane: n("crane", -13, 14, 240, 0.95, 0, 1),
-  beeper: n("beeper", -17, 25, 460, 0.85, 0, 1),
-  arc: n("arc", -15, 5, 90, 1, 0, 1),
-  generator: n("generator", -14, 5, 170, 1, 0, 1),
-  net: n("net", -14, 8, 130, 0.9, 1.7, 1),
-  /** Rain on leaves, on sheets of metal, and running down the corners of houses. */
-  patter: n("patter", -14, 5, 70, 0.8, 0, 2),
-  drum: n("drum", -15, 4, 60, 1, 0, 1),
-  gutter: n("gutter", -13, 2.5, 45, 1, 0, 2),
-} satisfies Record<string, Nature>;
-export type Kind = keyof typeof kinds;
-export const natures: Record<Kind, Nature> = kinds;
-const order = Object.keys(kinds) as Kind[];
-
-function n(
-  sound: Sound,
-  level: number,
-  near: number,
-  far: number,
-  fall: number,
-  wind: number,
-  most: number,
-): Nature {
-  return { sound, level, near, far, fall, wind, most };
-}
-
 const clamp = (v: number, low: number, high: number) =>
   Math.min(Math.max(v, low), high);
 export const ease = (a: number, b: number, v: number) => {
   const t = clamp((v - a) / (b - a), 0, 1);
   return t * t * (3 - 2 * t);
 };
+
+/**
+ * Slow unrest of the wind in decibels. The gusts that one sees pass every fifteen
+ * seconds; an ear would soon count along if each were as loud as the last.
+ */
+const unrest = (time: number) =>
+  1.6 * Math.sin(time * 0.173 + 1) +
+  1.3 * Math.sin(time * 0.107 + 2.1) +
+  1.3 * Math.sin(time * 0.287 + 0.4);
 
 /** Decibels lost over a distance; fades out smoothly before the end. */
 export function falloff(kind: Kind, metres: number): number {
@@ -238,19 +183,6 @@ export interface Extras {
   flags: readonly (readonly number[])[];
   /** Building sites and what works there. */
   sites?: readonly Works[];
-}
-/** One building site as it is heard. */
-export interface Works {
-  x: number;
-  z: number;
-  /** Height of the floor that is being built. */
-  high: number;
-  /** Whether a motor of one of its cranes runs at a moment. */
-  crane?: (
-    time: number,
-  ) => { x: number; y: number; z: number; loud: number } | null;
-  /** Places of welders and whether they work at a moment. */
-  arcs: readonly (readonly [x: number, z: number, y: number])[];
 }
 const EMPTY: Extras = { places: {}, flags: [] };
 /** Flag of the Union, 123 m tall, beside the Etihad Museum. */
@@ -427,11 +359,12 @@ export class Surroundings {
     // Up in the air there is nothing near for rain to fall on.
     const wet = 20 * Math.log10(Math.max(ear.rain * (1 - 0.94 * inside), 1e-4));
     const blow = 20 * Math.log10(Math.max(ear.dust * force, 1e-4));
+    const more = unrest(ear.time);
     return {
       rain: -9 + wet - 13 * ease(6, 120, ear.y),
-      storm: -7 + blow,
-      grit: -13 + 1.4 * blow - 9 * ease(4, 90, ear.y),
-      wind: -11 + 20 * Math.log10(Math.max(force, 0.05)),
+      storm: -7 + 0.6 * blow + more,
+      grit: -13 + 1.1 * blow + more - 9 * ease(4, 90, ear.y),
+      wind: -11 + 20 * Math.log10(Math.max(force, 0.05)) + 0.8 * more,
       bright: clamp(700 + 2300 * force ** 1.4, 400, 7000),
       hum:
         -16 +
@@ -494,7 +427,8 @@ export class Surroundings {
     if (part === 1 && y < 1500) this.shoreVoices(ear, add);
     if (part !== 2) return;
     if (y < 400) this.extraVoices(ear, add);
-    if (y < 420) this.siteVoices(ear, add);
+    if (y < 420) siteVoices(ear, this.extras.sites ?? [], add);
+    fallVoices(ear, add);
     this.show(ear, add);
     // Over open water, away from any shore, wavelets lap below.
     if (ear.ground !== null && ear.ground < 0.3 && y < 60)
@@ -669,57 +603,6 @@ export class Surroundings {
     }
   }
 
-  /** Building sites: hammers and grinders by day, cranes and arcs as one sees them. */
-  private siteVoices(ear: Ear, add: Add) {
-    const { x, z, time } = ear;
-    const works = !rests(ear.night > 0.9, ear.rain, ear.dust);
-    this.extras.sites?.forEach((site, i) => {
-      const [dx, dz] = [site.x - x, site.z - z];
-      if (Math.abs(dx) > 470 || Math.abs(dz) > 470) return;
-      const own = hash(site.x, site.z);
-      const turn = own * 6.283;
-      const at = (r: number, a: number): [number, number] => [
-        site.x + Math.cos(turn + a) * r,
-        site.z + Math.sin(turn + a) * r,
-      ];
-      // Nets hang from the upper floors.
-      const [nx, nz] = at(16, 2);
-      if (site.high > 12)
-        add("net", nx, site.high * 0.8, nz, 0, 0.9 + 0.2 * own);
-      const [gx, gz] = at(24, 4);
-      add("generator", gx, 1, gz, ear.night ? 0 : -4, 0.94 + 0.12 * own);
-      if (!works) return;
-      // Trades take turns, so that a site is never the same for long.
-      const shift = Math.floor(time / 45 + own * 9);
-      const now = (k: number) => hash(shift + k * 3.7, i + 0.5);
-      const floor = site.high * (0.35 + 0.6 * now(1));
-      const [hx, hz] = at(12, now(2) * 6);
-      if (now(3) < 0.72) add("hammer", hx, floor, hz, 0, 0.9 + 0.2 * now(4));
-      const [cx, cz] = at(14, now(5) * 6);
-      if (now(6) < 0.34)
-        add(
-          "grinder",
-          cx,
-          site.high * (0.2 + 0.7 * now(7)),
-          cz,
-          0,
-          0.94 + 0.14 * own,
-        );
-      const [bx, bz] = at(34, now(8) * 6);
-      if (now(9) < 0.3) add("beeper", bx, 1, bz, 0, 0.93 + 0.16 * own);
-      const crane = site.crane?.(time);
-      if (crane)
-        add("crane", crane.x, crane.y, crane.z, crane.loud, 0.9 + 0.2 * own);
-      for (const [ax, az, ay] of site.arcs)
-        if (
-          Math.abs(ax - x) < 90 &&
-          Math.abs(az - z) < 90 &&
-          burning(ax, az, time)
-        )
-          add("arc", ax, ay, az, 0, 0.95 + 0.1 * own);
-    });
-  }
-
   /** The Dubai Fountain, in step with the jets one sees. */
   private show(ear: Ear, add: Add) {
     const [cx, cz] = SHOW;
@@ -731,26 +614,6 @@ export class Surroundings {
     }
   }
 }
-
-type Add = (
-  kind: Kind,
-  x: number,
-  y: number,
-  z: number,
-  extra: number,
-  rate?: number,
-  far?: number,
-) => void;
-
-/** A number for a thing at a place, exact to a metre. */
-const place = (kind: Kind, x: number, z: number) =>
-  kind === "surf" || kind === "chop" || kind === "sand"
-    ? order.indexOf(kind)
-    : (Math.round(x + 131072) * 262144 + Math.round(z + 131072)) * 32 +
-      order.indexOf(kind) +
-      32;
-
-// ----- waves ---------------------------------------------------------------
 
 /** The hash of the shaders, so that the wave one hears is the one one sees. */
 export function hash12(x: number, y: number): number {

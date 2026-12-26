@@ -663,8 +663,8 @@ export function expoCity(site: MetroStation) {
   // One track runs between the boxes, the other past the second one.
   box(m, -32, -18.8, [-1], -14);
   box(m, -9.2, 8.8, [1], -14);
-  hall(m, -91, -31.6, -1, [-54, -42]);
-  hall(m, 41, 8.4, 1, [16, 28]);
+  hall(m, -91, -31.6, -1, [-54, -40.9]);
+  hall(m, 41, 8.4, 1, [16, 29.1]);
   // Glass on slanting fins covers the platforms.
   for (const s of [1, -1])
     m.sheet(

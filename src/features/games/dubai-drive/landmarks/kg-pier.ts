@@ -8,7 +8,8 @@ import { near, type Street } from "./street-kit";
 
 export const CONCRETE = paint("#cdc0a6", 0.12);
 export const SHADE = paint("#b3a68d", 0.12);
-const GROOVE = paint("#80745f", 0.05);
+/** Grooves show only by their shade. */
+const GROOVE = paint("#a69a81", 0.08);
 
 export interface Pier {
   /** Height, and how far it reaches to both sides there, from the foot up. */

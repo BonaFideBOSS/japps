@@ -19,6 +19,7 @@ import {
   fins,
   flanks,
   piece,
+  porch,
   portal,
   pushed,
   ring,
@@ -28,10 +29,27 @@ import {
 import { MARASI, UPPER } from "./bay-sites";
 import { every, facade, grow, Model, metal, paint, panels } from "./coat";
 import { DEEP, Faces, finish, name } from "./jlt-kit";
+import { cutOut, lined, type Way } from "./passage";
 
 const WHITE = paint("#d6d6d2", 0.14);
 const CREAM = paint("#d3c9b3", 0.14);
 const GREY = paint("#a9aaa7", 0.12);
+
+/** Lanes below and between the podiums, half of their width with the kerbs. */
+const LANES: Way[] = [
+  // biome-ignore format: a list of places
+  { line: [[61, -67], [60.6, -63], [59.1, -43.5]], half: 3.55, high: 4.9 },
+  // biome-ignore format: a list of places
+  { line: [[-78.2, -195.3], [-77.8, -193.8], [-76.7, -190.8], [-75.3, -187.9], [-73.3, -184.8], [-70.6, -182.5], [-68.1, -181], [-65.7, -180.2], [-63.2, -179.8], [-59.4, -179.8], [-40, -180.4]], half: 3.55, high: 4.9 },
+  // biome-ignore format: a list of places
+  { line: [[87.8, -55.2], [93.1, -53.5], [97.2, -52.8], [110.5, -51.1], [119.4, -49.5], [127.7, -46.7], [135.8, -43], [143.9, -39.6], [159.9, -34.8], [175.6, -29.2], [191, -23], [206.2, -16.1], [228.3, -4.5]], half: 3.05, high: 4.9 },
+  // biome-ignore format: a list of places
+  { line: [[7, -153.7], [15, -122.4], [15.5, -120.4]], half: 3.55, high: 4.9 },
+  // biome-ignore format: a list of places
+  { line: [[226.6, -60.1], [222.5, -56.1], [218, -52.6], [212.7, -49.5]], half: 3.55, high: 4.9 },
+  // biome-ignore format: a list of places
+  { line: [[286.9, -52.5], [292.8, -59.7], [298.1, -64.4], [304, -66.9]], half: 3.05, high: 4.9 },
+];
 
 /** Bay's Edge to the Binary, with the Bugatti Residences behind. */
 export function upperBank() {
@@ -45,8 +63,10 @@ export function upperBank() {
     body: panels("#a3a6a8", 4, 2, 0),
     trim: GREY,
     back: 3,
-    doors: [186, 6],
+    doors: [186],
   });
+  // The canopy on the other side reaches over the lane there.
+  porch(m, towards(flanks(at("baysEdgeP")), 6), GREY, { high: 5.05 });
   const net = new Faces();
   const wall = towards(flanks(at("baysEdgeP")), 186);
   for (let i = 0; i < 16; i++) {
@@ -452,8 +472,17 @@ export function upperBank() {
     }
   }
 
+  for (const [name, back, way] of [
+    ["grosvenor", 2, 0],
+    ["baysEdgeP", 3, 0],
+    ["baysEdgeP", 3, 2],
+    ["blueBayP", 3, 2],
+  ] as const)
+    lined(m, grow(at(name), -back), LANES[way]);
+  lined(m, at("edgeA"), LANES[1]);
+  lined(m, at("edgeB"), LANES[3]);
   const damac = flanks(at("baysEdgeP"));
-  return finish(
+  const bank = finish(
     m,
     0,
     name("DAMAC", 15, "#e8e9e8", [sign(towards(damac, 186), 14, 17, 0.6)]),
@@ -461,6 +490,7 @@ export function upperBank() {
       sign(towards(flanks(at("blueBayP")), 196), 26, 15, 0.5),
     ]),
   );
+  return cutOut(bank, LANES, { whole: true });
 }
 
 /** From the Pullman to the Metropolis, Westburry and Imperial Avenue. */

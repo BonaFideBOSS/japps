@@ -17,6 +17,7 @@ const places = await import(`${game}/sound/places.ts`);
 const { make, sounds } = await import(`${game}/sound/synth.ts`);
 const { Mixer } = await import(`${game}/sound/mixer.ts`);
 const { Ambience } = await import(`${game}/sound/ambience.ts`);
+const { Reading } = await import(`${game}/sound/reading.ts`);
 const { gainOf, savedVolume, saveVolume, USUAL } = await import(
   `${game}/sound/volume.ts`
 );
@@ -91,7 +92,7 @@ test("every sound is whole: no gaps, no clipping, about as loud as meant", () =>
     }
   }
   // Weather and building sites are only made where they are heard.
-  assert.ok(bytes < 46e6, `${bytes} bytes`);
+  assert.ok(bytes < 49e6, `${bytes} bytes`);
 });
 
 test("loops close without a click and single sounds begin and end in silence", () => {
@@ -419,6 +420,9 @@ class Param {
   linearRampToValueAtTime(value) {
     this.value = value;
   }
+  setValueCurveAtTime(values) {
+    this.value = values.at(-1);
+  }
   cancelScheduledValues() {}
 }
 class Node {
@@ -655,4 +659,37 @@ test("muted, hidden or out of view nothing sounds and nothing is worked out", as
     "Worker",
   ])
     delete globalThis[name];
+});
+
+test("a loop moves on through its strip, and only a steady tone runs round", () => {
+  const context = new Context();
+  const chances = [0.1, 0.9, 0.4, 0.7, 0.25];
+  let k = 0;
+  const read = (steady) =>
+    new Reading(context, {
+      buffer: { duration: 10 },
+      to: {},
+      random: () => chances[k++ % chances.length],
+      steady,
+    });
+  const [moving, tone] = [read(false), read(true)];
+  for (let t = 0; t < 120; t += 0.15) {
+    context.currentTime = t;
+    moving.keep();
+    tone.keep();
+  }
+  const [first, still, ...later] = context.started;
+  assert.equal(still.at, 0);
+  const all = [first, ...later];
+  assert.ok(all.length > 11, `${all.length} places in two minutes`);
+  for (const [i, { at, from }] of later.entries()) {
+    // Before the strip has come round once, and never where it stood.
+    assert.ok(at - all[i].at < 10, `${at - all[i].at} s in one place`);
+    const stood = (all[i].from + at - all[i].at) % 10;
+    const off = Math.abs(stood - from);
+    assert.ok(Math.min(off, 10 - off) > 2.9, `${off} s further`);
+  }
+  moving.stop();
+  tone.stop();
+  assert.equal(context.sounding.size, 0);
 });

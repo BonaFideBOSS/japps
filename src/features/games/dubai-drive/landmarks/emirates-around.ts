@@ -3,6 +3,7 @@
 import type * as THREE from "three";
 import { lamp, Model, metal, paint, paved, type Vec } from "./coat";
 import { emiratesBasin } from "./emirates-around-basin";
+import { PLANS } from "./emirates-around-data";
 import {
   alMurad,
   citymax,
@@ -19,9 +20,13 @@ import { barshaMosque, paradeStand } from "./emirates-around-places";
 import { Faces, panel } from "./jlt-kit";
 import { later, type Point } from "./kit";
 import { group, type Sign, type Tower, words } from "./marina-north-kit";
+import { cutOut, lined, type Way } from "./passage";
 
 /** World position of the origin of all plans, the middle of the mall. */
 const MALL: Point = [-7450, 8780];
+
+/** Wall of a ground floor that stands back behind a lane. */
+const FOOT_WALL = paved("#8a7e6f", 2, 1.1);
 
 interface Place {
   name: string;
@@ -34,15 +39,30 @@ interface Place {
   within?: number;
 }
 
-const towers = (name: string, [x, z]: Point, list: Tower[]): Place => ({
+const towers = (
+  name: string,
+  [x, z]: Point,
+  list: Tower[],
+  /** Lanes under their edges, with the plans of the houses above. */
+  lanes: [Way, Point[][]][] = [],
+): Place => ({
   name,
   at: [MALL[0] + x, MALL[1] + z],
   build: () =>
-    group([x, z], 420, (m, signs) => {
-      const names: Sign[] = [];
-      for (const tower of list) tower(m, names);
-      signs.push(...names.map((n) => words(...n)));
-    }),
+    cutOut(
+      group([x, z], 420, (m, signs) => {
+        const names: Sign[] = [];
+        for (const tower of list) tower(m, names);
+        for (const [way, plans] of lanes)
+          for (const plan of plans) lined(m, plan, way, FOOT_WALL);
+        signs.push(...names.map((n) => words(...n)));
+      }),
+      lanes.map(([way]) => ({
+        ...way,
+        line: way.line.map(([u, v]): Point => [u - x, v - z]),
+      })),
+      { whole: true },
+    ),
 });
 
 /**
@@ -241,13 +261,46 @@ const PLACES: Place[] = [
     build: () => turnedBy(busStation(), 0.612),
     within: 1500,
   },
-  towers("Hotels on Mall Avenue", [-435, 165], [novotel, ibis, hiltonGarden]),
+  towers(
+    "Hotels on Mall Avenue",
+    [-435, 165],
+    [novotel, ibis, hiltonGarden],
+    [
+      [
+        {
+          line: [
+            [-386, 141.6],
+            [-478, 214.2],
+          ],
+          half: 3.05,
+          high: 4.55,
+        },
+        [PLANS.novotel, PLANS.ibis],
+      ],
+    ],
+  ),
   towers(
     "Offices beside Mall Avenue",
     [-400, 95],
     [flora, deyaar, cornerOffices],
   ),
-  towers("Millennium Al Barsha", [-451, 328], [millennium]),
+  towers(
+    "Millennium Al Barsha",
+    [-451, 328],
+    [millennium],
+    (
+      [
+        [
+          [-446, 396.9],
+          [-512.5, 312.9],
+        ],
+        [
+          [-461, 272.4],
+          [-395, 357.5],
+        ],
+      ] as Point[][]
+    ).map((line) => [{ line, half: 3.05, high: 5.1 }, [PLANS.millennium]]),
+  ),
   towers("DoubleTree Al Barsha", [52, 343], [doubleTree]),
   towers("Citymax at the mall", [345, 280], [citymax]),
   towers("Al Murad Towers", [81, 478], [alMurad]),

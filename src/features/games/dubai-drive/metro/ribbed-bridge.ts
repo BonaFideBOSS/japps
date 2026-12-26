@@ -2,16 +2,9 @@
 // outwards, dark glass behind close light ribs, on round piers with a broad
 // head. Links of a few metres are straight ribbed boxes.
 
-import {
-  finned,
-  Model,
-  metal,
-  oval,
-  paint,
-  panels,
-  type Vec,
-} from "../landmarks/coat";
+import { finned, Model, metal, oval, paint, panels } from "../landmarks/coat";
 import type { Point } from "../landmarks/kit";
+import { type Level, walkway } from "./bridge";
 
 const GREY = paint("#898781", 0.18);
 const SKIRT = metal("#868782", 0.2);
@@ -52,7 +45,7 @@ const SHORT = 26;
 export function ribbedBridge(
   tubes: number[][],
   posts: number[],
-  floor: number,
+  floor: Level,
   /** Closed roof of pale sheets, which the ribs leave free. */
   pale = false,
 ) {
@@ -61,13 +54,10 @@ export function ribbedBridge(
   const sill = pale ? 4 : 5;
   const [cx, cz] = [tubes[0][0], tubes[0][1]];
   for (const tube of tubes) {
-    const path: Vec[] = [];
+    const path = walkway(tube, floor, cx, cz);
     let total = 0;
-    for (let i = 0; i < tube.length; i += 2) {
-      if (i)
-        total += Math.hypot(tube[i] - tube[i - 2], tube[i + 1] - tube[i - 1]);
-      path.push([tube[i] - cx, floor, tube[i + 1] - cz]);
-    }
+    for (let i = 2; i < tube.length; i += 2)
+      total += Math.hypot(tube[i] - tube[i - 2], tube[i + 1] - tube[i - 1]);
     const side = total < SHORT ? STRAIGHT : BOWED;
     for (const half of [side, mirror(side)]) {
       const right = half === side;
@@ -121,7 +111,8 @@ export function ribbedBridge(
       for (let k = i > 1 ? 1 : 0; k <= n; k++) {
         const t = k / n;
         // Every rib is an angle: a face outwards and a web back to the glass.
-        m.at(a[0] + dx * t, floor, a[2] + dz * t, Math.atan2(-dz, dx), () => {
+        const y = a[1] + (b[1] - a[1]) * t;
+        m.at(a[0] + dx * t, y, a[2] + dz * t, Math.atan2(-dz, dx), () => {
           for (const web of [false, true])
             for (const rib of free)
               m.sheet(
@@ -148,7 +139,7 @@ export function ribbedBridge(
       [path[path.length - 1], path[path.length - 2]],
     ]) {
       const turn = Math.atan2(p[2] - q[2], q[0] - p[0]);
-      m.at(p[0], floor, p[2], turn, () =>
+      m.at(p[0], p[1], p[2], turn, () =>
         m.sheet(
           7,
           1,
@@ -163,7 +154,7 @@ export function ribbedBridge(
   }
   for (let i = 0; i < posts.length; i += 4) {
     const [x, z, ground, turn] = posts.slice(i, i + 4);
-    pier(m, x - cx, z - cz, ground - 0.6, floor - 0.75, turn);
+    pier(m, x - cx, z - cz, ground - 0.6, floor(x, z) - 0.75, turn);
   }
   const group = m.build();
   group.position.set(cx, 0, cz);

@@ -18,6 +18,8 @@ const moves = await import(`${living}/moves.ts`);
 const { heard } = await import(`${living}/heard.ts`);
 const plan = await import(`${living}/works-plan.ts`);
 const { FLASH } = await import(`${living}/flash-kinds.ts`);
+const walls = await import(`${living}/screens-data.ts`);
+const water = await import(`${living}/falls-data.ts`);
 const hearing = await import(
   "../src/features/games/dubai-drive/sound/hearing.ts"
 );
@@ -149,6 +151,22 @@ test("works rest at night, in rain and in a dust storm, and are loud otherwise",
     [false, 0, 1],
   ])
     assert.equal(moves.rests(night, rain, dust), true);
+  // Work goes on from morning to sunset, and stops at dusk.
+  const world = text("../world.ts");
+  const suns = world.slice(world.indexOf("const suns"));
+  for (const [time, rest] of Object.entries({
+    morning: false,
+    day: false,
+    afternoon: false,
+    sunset: false,
+    dusk: true,
+    night: true,
+  })) {
+    const night = suns.match(
+      new RegExp(`\\n {2}${time}: \\{[^}]*?\\n {4}night: ([\\d.]+)`),
+    );
+    assert.equal(moves.rests(Number(night?.[1]) > 0.9, 0, 0), rest, time);
+  }
   const works = new Set(["hammer", "grinder", "crane", "beeper", "arc"]);
   const city = new hearing.Surroundings({ x0: -20000, z0: -20000 });
   city.extras = { places: {}, flags: [], sites: heard() };
@@ -213,4 +231,116 @@ test("lamps of the road works are few, whole and of the right kind", () => {
   // Boards stand inside the closed ground and look out of it.
   for (const { at } of plan.BOARDS)
     assert.ok(plan.OVAL.some((p) => near(p, at) < 30));
+});
+
+// ----- walls of light and falling water -----
+
+test("walls of light have a size, a frame to hang in and a source", () => {
+  for (const row of walls.SCREENS) {
+    const [x, y, z, facing, wide, high, gx, gz, lean = 0] = row;
+    const name = `${x} ${z}`;
+    assert.ok(row.every(Number.isFinite), name);
+    assert.ok(facing >= 0 && facing < 360, `${name} looks to ${facing}`);
+    assert.ok(wide > 3 && wide < 60 && high > 2 && high < 40, name);
+    assert.ok(y > high / 2 && Math.abs(lean) < wide / 2, name);
+    assert.ok(near([x, z], [gx, gz]) < 160, `${name} far from its model`);
+  }
+  // Two screens of Jawhara with 177 square metres together, back to back.
+  const pair = walls.SCREENS.filter((r) => r[6] === walls.JAWHARA[0]);
+  const area = pair.reduce(
+    (sum, r) => sum + (r[4] - Math.abs(r[8]) / 2) * r[5],
+    0,
+  );
+  assert.equal(pair.length, 2);
+  assert.ok(Math.abs(area - 177) < 9, `${area} m2`);
+  assert.equal(Math.abs(pair[0][3] - pair[1][3]), 180);
+  const said = text("screens-data.ts").replaceAll("\n// ", " ");
+  assert.match(said, /invidis\.com, 23 February 2022/);
+  assert.match(said, /public aerial videos/);
+  assert.deepEqual(
+    walls.off([0, 0], 90, 5, 2).map((v) => Math.round(v * 100) / 100),
+    [5, 2],
+  );
+});
+
+test("the waterfall hangs from both edges of its bridge and is heard there", () => {
+  const [sea, bay] = water.FALLS.map(([x0, z0, x1, z1]) => {
+    const long = Math.hypot(x1 - x0, z1 - z0);
+    return {
+      long,
+      middle: [(x0 + x1) / 2, (z0 + z1) / 2],
+      // To the right of the way from bank to bank, where the foam drifts.
+      out: [-(z1 - z0) / long, (x1 - x0) / long],
+    };
+  });
+  for (const [one, other] of [
+    [sea, bay],
+    [bay, sea],
+  ]) {
+    assert.ok(one.long > 75 && one.long < 95, `${one.long} m`);
+    const [dx, dz] = [0, 1].map((k) => other.middle[k] - one.middle[k]);
+    assert.ok(dx * one.out[0] + dz * one.out[1] < -60, "falls onto the road");
+  }
+  assert.match(text("falls-data.ts"), /rta\.ae, 21 February 2024/);
+  const city = new hearing.Surroundings({ x0: -20000, z0: -20000 });
+  const loud = (x, z) => {
+    const pose = { x, z, y: 1.7, heading: 0, pitch: 0, ground: 3 };
+    const still = { night: 0, dunes: 0, speed: 0, rain: 0, dust: 0, time: 9 };
+    const all = city.voices({ ...pose, ...still }, () => 1);
+    return Math.max(
+      -99,
+      ...all.filter((v) => v.kind === "torrent").map((v) => v.loud),
+    );
+  };
+  assert.ok(loud(-1995, 1187) > -6);
+  assert.ok(loud(-2150, 1270) < loud(-1995, 1187) - 6);
+  assert.equal(loud(-1200, 1200), -99);
+});
+
+// ----- cost -----
+
+test("at most six meshes are on at any place, and none where nothing is near", async () => {
+  const { Living } = await import(`${living}/index.ts`);
+  const { shared } = await import(
+    "../src/features/games/dubai-drive/shaders.ts"
+  );
+  const { ESCALATORS } = await import(`${living}/escalators-data.ts`);
+  const { SAIL_AT } = await import(`${living}/sail.ts`);
+  const all = new Living();
+  all.settle(() => 0);
+  shared.uMotion.value = 2;
+  shared.uWind.value.w = 1;
+  const eye = shared.uSun.value.clone();
+  /** Meshes for the view itself; the light of floodlights goes into a map of its own. */
+  const on = (x, z, y, night) => {
+    shared.uNight.value = night;
+    all.look(eye.set(x, y, z));
+    const names = [];
+    all.group.traverse((o) => {
+      if (!o.isMesh || !o.visible || !(o.layers.mask & 1)) return;
+      if (o.geometry.instanceCount !== 0) names.push(o.name || o.uuid);
+    });
+    return names;
+  };
+  const places = [
+    ...SITES.map((r) => [r[1] + 20, r[2]]),
+    ...walls.SCREENS.map((r) => [r[0], r[2]]),
+    ...ESCALATORS.map((r) => [r[0], r[2]]),
+    ...water.FALLS.map((r) => [r[0], r[1]]),
+    ...plan.worksLights().map((r) => [r[0], r[1]]),
+    SAIL_AT,
+  ];
+  let most = 0;
+  for (const [x, z] of places)
+    for (const y of [2, 60])
+      for (const night of [0, 0.32, 1]) {
+        const now = on(x, z, y, night);
+        most = Math.max(most, now.length);
+        assert.ok(now.length <= 6, `${x} ${z}, night ${night}: ${now}`);
+      }
+  assert.ok(most > 3, `never more than ${most}`);
+  // Out in the desert, and high above the sea.
+  assert.deepEqual(on(30000, 30000, 2, 1), []);
+  assert.deepEqual(on(-30000, -9000, 300, 0), []);
+  all.dispose();
 });

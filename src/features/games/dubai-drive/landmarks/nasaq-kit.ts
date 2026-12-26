@@ -6,6 +6,8 @@ import * as THREE from "three";
 import { type Finish, facade, leaf, metal, paint, type Vec } from "./coat";
 import { Faces } from "./jlt-kit";
 import { adopt, type Point } from "./kit";
+import { lie } from "./nasaq-lie";
+import { SOFT, veil } from "./street-core";
 import { plant } from "./street-green";
 import { block, near, pane, rod, Street } from "./street-kit";
 import { faces, lathe, raw } from "./street-shapes";
@@ -13,35 +15,6 @@ import { faces, lathe, raw } from "./street-shapes";
 /** Origin of the plan: metres east and south of it, as in marina-east-plans.ts. */
 const PLAN: Point = [-13600, 13200];
 
-/**
- * Bare ground of the map in decimetres above the sea, every 50 m from the place
- * (-800, 800) of the plan to the east and, row by row, to the south.
- */
-const LIE = [
-  [0, 0, 8, 16, 16, 16, 16],
-  [0, 4, 16, 16, 16, 16, 16],
-  [0, 8, 16, 16, 16, 16, 16],
-  [0, 14, 18, 17, 17, 17, 17],
-  [20, 19, 19, 19, 19, 19, 19],
-  [21, 20, 20, 20, 20, 20, 20],
-  [22, 21, 21, 21, 21, 20, 20],
-];
-/** Its height at a place, on the same triangles as the ground, see grid.ts. */
-export function lie([x, z]: Point) {
-  const [u, v] = [(x + 800) / 50, (z - 800) / 50];
-  const i = Math.min(Math.max(Math.floor(u), 0), 5);
-  const j = Math.min(Math.max(Math.floor(v), 0), 5);
-  const [p, q] = [u - i, v - j];
-  const [a, b, c, d] = [
-    LIE[j][i],
-    LIE[j][i + 1],
-    LIE[j + 1][i],
-    LIE[j + 1][i + 1],
-  ];
-  return (
-    (p > q ? a + p * (b - a) + q * (d - b) : a + q * (c - a) + p * (d - c)) / 10
-  );
-}
 /** Top of the pavements above the sea, a finger over those of the map. */
 export const walk = (p: Point) => lie(p) + 0.25;
 
@@ -273,55 +246,58 @@ export function glassRail(
   });
 }
 
-/**
- * Railing of upright bars; from close by one sees them, from further its rails.
- * High up a pale veil stands for the bars.
- */
+/** Upright bars between four corners, drawn by one quad: fine from every distance. */
+export function pickets(
+  m: Street,
+  corners: Vec[],
+  { hex = "#e3ded2", size = 0.12, body = 0.95 } = {},
+) {
+  const [a, b, , d] = corners;
+  const far = (p: Vec, q: Vec) =>
+    Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]);
+  const [w, h] = [far(a, b), far(a, d)];
+  // The threads of the net cross on the slant; without a height they stand upright.
+  veil(
+    m,
+    corners,
+    [
+      [0, 0],
+      [w, 0],
+      [w, 0],
+      [0, 0],
+    ],
+    [w, h, size, body],
+    hex,
+    SOFT.net,
+  );
+}
+
+/** Railing of upright bars between two rails along a path. */
 export function barRail(
   m: Street,
   path: Point[],
   y: number,
   look: Finish,
-  { high = 1, step = 0.12, low = 0.08, bar = 0.022 } = {},
+  { high = 1, step = 0.12, low = 0.08 } = {},
 ) {
   const f = new Faces();
-  for (const h of y > 12 ? [high - 0.04] : [low, high - 0.04])
-    f.band(path, y + h, y + h + 0.045);
+  for (const h of [low, high - 0.04]) f.band(path, y + h, y + h + 0.045);
   f.into(m, look);
-  if (y > 12) {
-    const [r, g, b] = look.color;
-    const hex = `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
-    for (let i = 1; i < path.length; i++) {
-      const [a, b] = [path[i - 1], path[i]];
-      pane(
-        m,
-        [
-          [a[0], y + low, a[1]],
-          [b[0], y + low, b[1]],
-          [b[0], y + high, b[1]],
-          [a[0], y + high, a[1]],
-        ],
-        { hex, body: 0.34 },
-      );
-    }
-    return;
+  const [r, g, b] = look.color;
+  const hex = `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+  for (let i = 1; i < path.length; i++) {
+    const [p, q] = [path[i - 1], path[i]];
+    pickets(
+      m,
+      [
+        [p[0], y + low, p[1]],
+        [q[0], y + low, q[1]],
+        [q[0], y + high, q[1]],
+        [p[0], y + high, p[1]],
+      ],
+      { hex, size: step },
+    );
   }
-  near(m, () => {
-    const g = new Faces();
-    for (let i = 1; i < path.length; i++) {
-      const [a, b] = [path[i - 1], path[i]];
-      const l = long(a, b);
-      const n = Math.max(Math.round(l / step), 1);
-      for (const k of count(0, n)) {
-        const [p, q] = [
-          off(a, b, (l * k) / n - bar / 2),
-          off(a, b, (l * k) / n + bar / 2),
-        ];
-        g.band([p, q], y + low, y + high);
-      }
-    }
-    g.into(m, look);
-  });
 }
 
 /** Lamp let into a ceiling: one bright square that faces down. */

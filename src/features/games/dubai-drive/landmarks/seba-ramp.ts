@@ -22,7 +22,7 @@ export function garageRamp(m: Street, to: To) {
   // Along the ramp away from the street, and across it to the wall.
   const u: Point = [0.57, -0.82];
   const n: Point = [0.82, 0.57];
-  const o: Point = [-965.4, 986.6];
+  const o: Point = [-965.8, 983.1];
   const at = (a: number, b: number): Point => [
     o[0] + u[0] * a + n[0] * b,
     o[1] + u[1] * a + n[1] * b,
@@ -130,7 +130,7 @@ export function garageRamp(m: Street, to: To) {
           5,
         );
     },
-    paving(-958, 984),
+    paving(-958, 981),
   );
   gate(m, y(at(4.4, -0.9)), turn);
   stores(m, to);
@@ -179,8 +179,8 @@ function gate(m: Street, p: Vec, turn: number) {
 /** Grey bins, a store under a blue and white sheet, the dark flag of the tea house. */
 function stores(m: Street, to: To) {
   const y = (p: Point) => paving(...p) - 0.06;
-  const [x, z] = to([-943.6, 976.6]);
-  m.at(x, y([-943.6, 976.6]), z, 0.95, () => {
+  const [x, z] = to([-943.2, 973.2]);
+  m.at(x, y([-943.2, 973.2]), z, 0.95, () => {
     m.box([0, 0, 0], [6.4, 1.9, 2.4], paint("#4f5357", 0.03));
     m.box([4.2, 0, 0.3], [1.9, 1.4, 1.6], paint("#2b2d30", 0.03));
     m.box([-1, 0, -3.4], [7.6, 2.7, 3.4], paint("#cfc9b9", 0.04));
@@ -200,7 +200,7 @@ function stores(m: Street, to: To) {
     );
     m.box([-3.6, 0, 1.6], [1.4, 1.1, 0.9], louvres("#3c6b46", 0.2, 0.3));
   });
-  const p: Point = [-942.2, 1010.4];
+  const p: Point = [-946.6, 1010.6];
   const [u, w] = to(p);
   m.at(u, y(p), w, 1.1, () => {
     rod(m, [0, 0, 0, 0, 3.6, 0], 0.035, metal("#a9adae", 0.06), 6);

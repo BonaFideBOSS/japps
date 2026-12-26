@@ -1,7 +1,7 @@
 // Carriageways, junctions, flyovers, tunnels and the lines beside them.
 import earcut from "earcut";
 import { decodeLines, type Packed } from "./format";
-import { BLOCK, heightAt } from "./grid";
+import { BLOCK, heightAt, TILE } from "./grid";
 import { drape, type Ground, Mesh, type MeshData, offsets } from "./mesh";
 import { isQuay, quay } from "./quays";
 import {
@@ -83,7 +83,7 @@ export function lanesOf(arrays: Packed["arrays"], k: number): Lanes {
 }
 
 /** How worn the asphalt of a road looks, 1 to 15; a road without a name is in between. */
-function age(name: string | undefined) {
+export function age(name: string | undefined) {
   if (!name) return 5;
   // Both carriageways of a highway were laid at once.
   const plain = name.replace(/\s*\(.*/, "").toLowerCase();
@@ -111,6 +111,8 @@ export interface Girder {
 }
 /** Whether a hand-made bridge carries the road at a point, see rise.py. */
 const carried = (p: number[]) => (p[3] & 4) > 0;
+/** A road that ends this far from the middle of its tile goes on in the next one. */
+const BORDER = TILE / 2 - 0.02;
 
 export function roads(
   { arrays, meta }: Packed,
@@ -141,6 +143,7 @@ export function roads(
   const streetNames = meta.streets as string[];
   const xy = decodeLines(arrays.r_xy, r_n, 0.1);
   const beds = cuttings(arrays, xy);
+  const joints = jointsOf(arrays, xy);
   piers(arrays, ground, solid, xy);
   let at = 0;
   for (let k = 0; k < r_n.length; k++) {
@@ -164,8 +167,16 @@ export function roads(
         r_f[at],
       ]);
     }
+    // Where a street simply goes on in another piece, both end along the same edge.
+    const [front, back] = [
+      joints(k, line[0]),
+      joints(k, line[line.length - 1]),
+    ];
     if (!level) line = drape(line, ground);
     const n = offsets(line);
+    const last = line.length - 1;
+    if (front.on) n[0] = offsets([front.on, line[0], line[1]])[1];
+    if (back.on) n[last] = offsets([line[last - 1], line[last], back.on])[1];
     const along = [0];
     for (let i = 1; i < line.length; i++)
       along.push(
@@ -273,6 +284,48 @@ export function roads(
       }
       surface.index.push(v, v + 2, v + 1, v + 1, v + 2, v + 3);
     }
+    // At the border of a tile, and where more than two streets meet, every piece ends
+    // square to its own direction: a hair's breadth stays open between them and in a
+    // bend a wedge. A tongue under the other asphalt, longer towards the kerbs, fills both.
+    if (kind <= 8 && !(flag & 8))
+      for (const [i, inner, joint] of [
+        [0, 1, front],
+        [last, last - 1, back],
+      ] as const) {
+        if (!joint.open) continue;
+        const [p, b, e] = [line[i], line[inner], edge[i]];
+        const long = Math.hypot(p[0] - b[0], p[2] - b[2]) || 1;
+        const [ox, oz] = [(p[0] - b[0]) / long, (p[2] - b[2]) / long];
+        const climb = (e.mid + p[1] - edge[inner].mid - b[1]) / long;
+        const way = i ? 1 : -1;
+        const spot = (side: number, out: number) => {
+          const reach = out && 0.08 + Math.min(Math.abs(side) * e.w * 0.2, 1.4);
+          const x = p[0] + n[i][0] * e.w * -side + ox * reach;
+          const z = p[2] + n[i][1] * e.w * -side + oz * reach;
+          const land = ground(x, z);
+          const y =
+            (land + p[1]) * (1 - e.free) +
+            (e.mid + p[1] + climb * reach) * e.free;
+          const v = along[i] + way * reach;
+          const ends = [v, total - v, ...lane(side * e.w, e.w, v)];
+          surface.vertex(
+            x,
+            (p[1] < 0 ? y : Math.max(y, land)) + ROAD - (out ? 0.024 : 0.016),
+            z,
+            [side * e.w, phase + v, e.w, ...ends],
+            code,
+          );
+        };
+        const first = surface.count;
+        for (const side of [-1, 0, 1])
+          for (const out of [0, 1]) spot(side, out);
+        for (const q of [first, first + 2])
+          surface.index.push(
+            ...(i
+              ? [q, q + 1, q + 2, q + 2, q + 1, q + 3]
+              : [q, q + 2, q + 1, q + 1, q + 2, q + 3]),
+          );
+      }
     if (tram) tramRails(surface, line, n, edge, along, phase, lift, ground);
     if (level) continue;
     // Trams climb between low walls like a footbridge, not in the metro's trough.
@@ -292,6 +345,71 @@ export function roads(
     trench(line, edge, solid, lid, ground, (x, z) => bedAt(beds, k, x, z));
   }
   return { surface, solid, lid, streets, girders };
+}
+
+interface Joint {
+  /** The next point of the street that goes on here. */
+  on: number[] | null;
+  /** Several streets meet, or the next tile begins. */
+  open: boolean;
+}
+/** Tells for the ends of streets what comes behind them. */
+function jointsOf(
+  { r_n, r_a, r_xr }: Packed["arrays"],
+  xy: Float32Array,
+): (road: number, end: number[]) => Joint {
+  const at = (i: number) => [
+    xy[i * 2] + r_xr[i * 3] / 100,
+    0,
+    xy[i * 2 + 1] + r_xr[i * 3 + 1] / 100,
+  ];
+  const key = ([x, , z]: number[]) =>
+    Math.round((x + TILE) * 10) * 65536 + Math.round((z + TILE) * 10);
+  const ends = new Map<number, { road: number; next: number[] }[]>();
+  /** Streets that run on through the end of another. */
+  const through = new Set<number>();
+  const streets: [road: number, first: number, last: number][] = [];
+  for (let k = 0, i = 0; k < r_n.length; i += r_n[k++]) {
+    const last = i + r_n[k] - 1;
+    if (r_a[k * 6] > 8 || r_a[k * 6 + 1] & 8 || last <= i) continue;
+    streets.push([k, i, last]);
+    for (const [end, next] of [
+      [i, i + 1],
+      [last, last - 1],
+    ]) {
+      const place = key(at(end));
+      const list = ends.get(place);
+      if (list) list.push({ road: k, next: at(next) });
+      else ends.set(place, [{ road: k, next: at(next) }]);
+    }
+  }
+  for (const [, first, last] of streets)
+    for (let i = first + 1; i < last; i++) {
+      const place = key(at(i));
+      if (ends.has(place)) through.add(place);
+    }
+  return (road, end) => {
+    const place = key(end);
+    const all = ends.get(place) ?? [];
+    const others = all.filter((o) => o.road !== road);
+    const meets = through.has(place) || others.length > 1;
+    const [own] = all.filter((o) => o.road === road);
+    if (!own) return { on: null, open: false };
+    // Junction areas are one polygon, cut square to the streets that reach them.
+    const area = others.some((o) => (r_a[o.road * 6 + 5] >> 4) & 1);
+    if (others.length === 1 && !meets && !area) {
+      const [a, b] = [own.next, others[0].next].map((q) => {
+        const [dx, dz] = [q[0] - end[0], q[2] - end[2]];
+        const long = Math.hypot(dx, dz) || 1;
+        return [dx / long, dz / long];
+      });
+      // Bends of more than 50 degrees are corners.
+      if (a[0] * b[0] + a[1] * b[1] < -0.64)
+        return { on: others[0].next, open: false };
+    }
+    const border = Math.max(Math.abs(end[0]), Math.abs(end[2])) > BORDER;
+    return { on: null, open: border || meets || others.length > 0 };
+  };
 }
 
 /**

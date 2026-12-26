@@ -531,7 +531,7 @@ export function street(s: Stage) {
       lit(m, words, [l / 2, 4.6, 0.57], 0.44);
     });
   // Curved pavilion of brown-violet panes for coffee at the end of the row.
-  const [x, z] = s.p([-815, 245]);
+  const [x, z] = s.p([-817.6, 245]);
   m.at(x, 0, z, 0, () => {
     const at =
       (r: number, y: number) =>

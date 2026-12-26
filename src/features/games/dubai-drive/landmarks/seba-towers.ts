@@ -129,10 +129,10 @@ function studioOne(m: Street, to: To) {
   const top = foot + n * F;
   const base = paving(-1088, 1030);
   // Corners at the street east, at the street west, then the far end.
-  const a: Point = [-1065.9, 1015.1];
-  const b: Point = [-1086.5, 1008.8];
-  const c: Point = [-1098.8, 1049];
-  const d: Point = [-1078.2, 1055.2];
+  const a: Point = [-1069.6, 1014.8];
+  const b: Point = [-1090.2, 1008.5];
+  const c: Point = [-1102.5, 1048.7];
+  const d: Point = [-1081.9, 1054.9];
   const stone = hung(WHITE, 1.4, F / 3, 0.04);
   const white = paint(WHITE, 0.05);
   const end = (f: Front) => {
@@ -275,10 +275,10 @@ export function backTowers(m: Street, to: To) {
     m,
     to,
     [
-      [-1023.2, 1037.3],
-      [-1043, 1031.3],
-      [-1056.1, 1074.1],
-      [-1036.3, 1080.1],
+      [-1027.2, 1036.5],
+      [-1047, 1030.5],
+      [-1060.1, 1073.3],
+      [-1040.3, 1079.3],
     ],
     20,
   );
@@ -286,10 +286,10 @@ export function backTowers(m: Street, to: To) {
     m,
     to,
     [
-      [-976.6, 1051.3],
-      [-996.4, 1045.3],
-      [-1009.5, 1088.1],
-      [-989.7, 1094.1],
+      [-979.7, 1052.8],
+      [-999.5, 1046.8],
+      [-1012.6, 1089.6],
+      [-992.8, 1095.6],
     ],
     23,
   );

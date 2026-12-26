@@ -429,6 +429,12 @@ class Log {
   time = 0;
   behind = 0;
   longest = 0;
+  /** The same for the road itself, see World.lacks. */
+  nearBehind = 0;
+  /** The asphalt alone. */
+  bare = 0;
+  nearLongest = 0;
+  nearWhole = 0;
   /** Milliseconds until everything around was in place for the first time. */
   whole = 0;
   scale = 1;
@@ -438,6 +444,7 @@ class Log {
   clear() {
     this.frames = this.timed = this.measured = 0;
     this.time = this.behind = this.longest = this.whole = 0;
+    this.nearBehind = this.nearLongest = this.nearWhole = this.bare = 0;
     this.scale = 1;
     this.rung = 0;
     this.broken = false;
@@ -469,6 +476,10 @@ export interface RunResult {
   /** Longest such time, and how long a cold start took, in seconds. */
   longest: number;
   whole: number | null;
+  /** The same for road, kerbs and models up to 150 m ahead, and nothing else. */
+  near: { behind: number; longest: number; whole: number | null };
+  /** Seconds without asphalt somewhere on these 150 m. */
+  bare: number;
   before: Memory;
   after: Memory;
   /** Lowest share of the full resolution, and furthest step of savings. */
@@ -498,6 +509,8 @@ const allIn = (world: World) =>
 
 /** Frames after a jump that do not belong to the drive. */
 const JUMP = 4;
+/** Metres ahead at which the road is looked at. */
+const NEAR = [0, 40, 80, 115, 150];
 
 /**
  * Drives once along a route. The camera moves inside the game's own frame, just
@@ -519,6 +532,10 @@ function drive(
   controls.goTo(start, true);
   return new Promise<void>((done) => {
     let [gone, last, begun, since, skip] = [0, 0, 0, 0, JUMP];
+    /** Road ahead: how long it has been incomplete, and whether it is. */
+    let [open, lacking, bare, turn] = [0, cold, cold, 0];
+    const spot = { ...controls.pose };
+    const spots = NEAR.map(() => ({ x: 0, y: 0, z: 0 }));
     /** The figures still speak of the place before the jump. */
     let stale = cold;
     let paused = false;
@@ -566,6 +583,21 @@ function drive(
       since = waiting ? since + gap : 0;
       log.longest = Math.max(log.longest, since);
       if (!stale && !log.whole && allIn(world)) log.whole = log.time;
+      // Looked at every few frames only, so that it does not weigh on the figures.
+      if (turn++ % 6 === 0) {
+        NEAR.forEach((on, k) => {
+          route.place(Math.min(gone + on, route.length), spot);
+          Object.assign(spots[k], { x: spot.x, z: spot.z });
+          spots[k].y = world.eye.y;
+        });
+        const { road, all } = world.lacks(spots);
+        [bare, lacking] = [road > 0, all > 0];
+      }
+      if (bare) log.bare += gap;
+      if (lacking) log.nearBehind += gap;
+      open = lacking ? open + gap : 0;
+      log.nearLongest = Math.max(log.nearLongest, open);
+      if (!lacking && !log.nearWhole) log.nearWhole = log.time;
       log.scale = Math.min(log.scale, f.scale);
       log.rung = Math.max(log.rung, world["governor"].rung);
       if (skip > 0) skip--;
@@ -613,6 +645,12 @@ function resultOf(
     behind: log.time ? (log.behind / log.time) * 100 : 0,
     longest: log.longest / 1000,
     whole: log.whole ? log.whole / 1000 : null,
+    bare: log.bare / 1000,
+    near: {
+      behind: log.time ? (log.nearBehind / log.time) * 100 : 0,
+      longest: log.nearLongest / 1000,
+      whole: log.nearWhole ? log.nearWhole / 1000 : null,
+    },
     before,
     after,
     scale: log.scale,
@@ -742,7 +780,7 @@ async function headOf(world: World, index: MapIndex, strict: boolean) {
   ) as PerformanceResourceTiming[];
   const kept = files.some(
     (f) =>
-      f.name.endsWith("/dubai/city.bin") && f.transferSize < f.encodedBodySize,
+      f.name.includes("/dubai/city.bin") && f.transferSize < f.encodedBodySize,
   );
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   return [
@@ -753,6 +791,7 @@ async function headOf(world: World, index: MapIndex, strict: boolean) {
     `Quality ${Math.round(world.quality.share * 100)} % (${strict ? "chosen by hand" : "automatic"}); map ${version}`,
     ...(still ? ["Reduced motion is on: plants stand still."] : []),
     "Fixed: quality and resolution are held. Adaptive: the game may lower them.",
+    "Times of processor and graphics card include waiting for each other and for the screen.",
     `Cold: sets off with nothing loaded${kept ? ", but the browser has kept map files from an earlier visit" : ""}. Warm: all is in place.`,
   ].join("\n");
 }
@@ -761,6 +800,13 @@ const whole = (v: number) => v.toFixed(0);
 const ms = (v: number) => v.toFixed(1);
 const total = (m: Usage) => m.textures + m.buffers + m.targets;
 
+/** How long something was incomplete. */
+const missing = (
+  { behind, longest, whole: after }: RunResult["near"],
+  cold: boolean,
+) =>
+  `incomplete ${whole(behind)} % of the time, longest ${longest.toFixed(1)} s${cold ? `; first complete ${after === null ? "not before the end" : `after ${after.toFixed(1)} s`}` : ""}`;
+
 function linesOf(r: RunResult, number: number) {
   const { frame, code, card, before, after } = r;
   const free = (rate: number) =>
@@ -768,7 +814,8 @@ function linesOf(r: RunResult, number: number) {
       .map((k) =>
         workOf(frame[k], code[k], card === null ? null : card[k], rate),
       )
-      .map((work) => `${whole(spare(work, rate))} %`);
+      .map((work) => spare(work, rate))
+      .map((v) => `${whole(Math.abs(v))} % ${v < -0.5 ? "short" : "free"}`);
   const [fast, easy] = [free(60), free(30)];
   const page =
     before.page === null || after.page === null
@@ -778,8 +825,9 @@ function linesOf(r: RunResult, number: number) {
     `${number}. ${r.title}${r.broken ? " (interrupted)" : ""}${r.early ? " (not all loaded at the start)" : ""}`,
     `  frame ${ms(frame[0])} ms, 95% ${ms(frame[1])}, 99% ${ms(frame[2])}; stalls ${r.stalls.count}, longest ${whole(r.stalls.longest)} ms`,
     `  processor ${ms(code[0])} ms, 95% ${ms(code[1])}; graphics ${card ? `${ms(card[0])} ms, 95% ${ms(card[1])}` : "not told"}`,
-    `  spare at 60/s ${fast[0]}, slow frames ${fast[1]}; at 30/s ${easy[0]}, slow frames ${easy[1]}${card ? "" : " (processor only)"}`,
-    `  unfinished ahead ${whole(r.behind)} % of the time, longest ${r.longest.toFixed(1)} s${r.run.cold ? `; all in place ${r.whole === null ? "not yet at the end" : `after ${r.whole.toFixed(1)} s`}` : ""}`,
+    `  time in a frame at 60/s: ${fast[0]}, in the slowest 5% ${fast[1]}; at 30/s: ${easy[0]}, ${easy[1]}${card ? "" : " (processor only)"}`,
+    `  road ahead, 150 m: asphalt missing for ${r.bare.toFixed(1)} s in all; with kerbs and fronts ${missing(r.near, r.run.cold === true)}`,
+    `  whole city as far as it shows, ${missing(r, r.run.cold === true)}`,
     `  draw calls ${whole(r.draws[0])}, most ${whole(r.draws[1])}; triangles ${(r.triangles[0] / 1e6).toFixed(2)} M, most ${(r.triangles[1] / 1e6).toFixed(2)} M`,
     `  graphics memory ${whole(total(before))} to ${whole(total(after))} MB (textures ${whole(after.textures)}, shapes ${whole(after.buffers)}, pictures ${whole(after.targets)}); page ${page}`,
     `  lowest resolution ${whole(r.scale * 100)} %, savings ${r.rung} of ${LADDER.length - 1}`,

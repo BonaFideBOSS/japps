@@ -44,10 +44,12 @@ export const HALF = 26.02 * K;
 
 export const WHITE = paint("#e4e4e1", 0.14);
 const SOFFIT = paint("#cfcdc6", 0.08);
-export const COAL = paint("#7a7d82", 0.1);
-const CAP = paint("#9a9c9f", 0.08);
+export const COAL = paint("#66686e", 0.1);
+const CAP = paint("#6a6c71", 0.08);
 const LID = paint("#b0aea8");
 const FRAME = { frame: "#e9eae7", glass: "#3f5a5c", bar: 0.07, depth: 0.08 };
+/** Doors of the loggias: dark rooms behind white frames. */
+const DOORS = { frame: "#dfe0dc", glass: "#1b2426", bar: 0.06, depth: 0.05 };
 export const RAIL = metal("#cfd6d6", 0.08);
 export const LACE = weave("#8b8d92", "#4b4d53", 0.13);
 
@@ -215,22 +217,10 @@ function loggias(m: Street, [a, b]: Point, openings: Point[], z = 0) {
   inside.into(m, SOFFIT);
   holes.forEach(([p, q, y], i) => {
     const mid = (p + q) / 2;
-    m.box([mid, y - 0.8, z - 1.81], [q - p, OPEN + 0.9, 0.06], WHITE);
+    m.box([mid, y - 0.8, z - 1.81], [q - p, OPEN + 0.9, 0.06], SOFFIT);
     // Two rooms to a flat, a wall between them.
-    glazed(
-      m,
-      [p + 0.25, mid - 0.25, y - 0.72, y + 1.32],
-      z - 1.76,
-      [4, 1],
-      FRAME,
-    );
-    glazed(
-      m,
-      [mid + 0.25, q - 0.25, y - 0.72, y + 1.32],
-      z - 1.76,
-      [4, 1],
-      FRAME,
-    );
+    glazed(m, [p + 0.3, mid - 0.3, y - 0.72, y + 1.8], z - 1.76, [4, 1], DOORS);
+    glazed(m, [mid + 0.3, q - 0.3, y - 0.72, y + 1.8], z - 1.76, [4, 1], DOORS);
     m.box([mid, y - 0.7, z - 1.2], [0.14, OPEN + 0.7, 1.1], WHITE);
     glassRail(
       m,
@@ -251,81 +241,154 @@ function loggias(m: Street, [a, b]: Point, openings: Point[], z = 0) {
   });
 }
 
-/** The folded end of the house: balconies that bend round it, walls behind. */
+/** What one end of the house is made of, at the side of positive x, front first. */
+interface End {
+  /** White walls behind it all. */
+  core: Point[];
+  /** Balconies one over the other: the line of their rails. */
+  stacks: Point[][];
+  /** Tall fields of black glass in the end wall, from z to z. */
+  strips: Point[];
+  /** Windows behind the balconies: which wall of the core, from where to where. */
+  rooms: [wall: number, from: number, to: number][];
+}
+const NORTH_END: End = {
+  core: [
+    [HALF - 0.4, -1.5],
+    [HALF + 2, -2.3],
+    [HALF + 3.9, -4.3],
+    [HALF + 3.9, -DEEP + 0.2],
+    [HALF - 0.4, -DEEP + 0.2],
+  ],
+  stacks: [
+    [
+      [HALF, 0],
+      [HALF + 2.5, -0.9],
+      [HALF + 5.1, -3.5],
+      [HALF + 5.1, -5.7],
+      [HALF + 3.9, -5.7],
+    ],
+    [
+      [HALF + 3.9, -9.7],
+      [HALF + 5.7, -9.8],
+      [HALF + 6.2, -10.1],
+      [HALF + 6.4, -10.7],
+      [HALF + 6.4, -16.7],
+      [HALF + 6.2, -17.3],
+      [HALF + 5.7, -17.6],
+      [HALF + 3.9, -17.7],
+    ],
+  ],
+  strips: [
+    [-9.5, -5.9],
+    [-19.6, -17.9],
+  ],
+  rooms: [
+    [0, 0.5, 2.4],
+    [1, 0.3, 2.5],
+    [2, 6.2, 12.6],
+  ],
+};
+/** Seen from the south the balconies break in sharp kinks, nothing stands out far. */
+const SOUTH_END: End = {
+  core: [
+    [HALF - 0.4, -1.5],
+    [HALF + 1, -2.4],
+    [HALF + 1.5, -4.4],
+    [HALF + 1.5, -DEEP + 0.2],
+    [HALF - 0.4, -DEEP + 0.2],
+  ],
+  stacks: [
+    [
+      [HALF, 0],
+      [HALF + 1.6, -0.8],
+      [HALF + 2.8, -3.3],
+      [HALF + 2.8, -7.6],
+      [HALF + 1.5, -9.2],
+    ],
+    [
+      [HALF + 1.5, -12],
+      [HALF + 2.8, -13.4],
+      [HALF + 2.8, -18.4],
+      [HALF + 1.5, -20],
+    ],
+  ],
+  strips: [[-11.8, -9.4]],
+  rooms: [
+    [1, 0.2, 1.8],
+    [2, 0.6, 4.4],
+    [2, 9.4, 14.6],
+  ],
+};
+
+/** End of the house: balconies with solid rails, black glass between them. */
 function nose(m: Street, s: 1 | -1) {
-  const reach = PARK_LONG / 2 - HALF;
-  const half: Point[] = [
-    [HALF, 0],
-    [HALF + reach * 0.42, -0.5],
-    [HALF + reach * 0.62, -2.1],
-    [HALF + reach * 0.86, -3.6],
-    [HALF + reach, -6.4],
-    [HALF + reach, -DEEP / 2],
-  ];
-  const ring = [
-    ...half,
-    ...half
-      .slice(0, -1)
-      .reverse()
-      .map(([x, z]): Point => [x, -DEEP - z]),
-  ];
-  const path: Point[] =
-    s > 0 ? ring : ring.map(([x, z]): Point => [-x, z]).reverse();
-  const inner = path.map(([x, z]): Point => {
-    const mid: Point = [s * HALF, -DEEP / 2];
-    const l = Math.hypot(x - mid[0], z - mid[1]);
-    const k =
-      Math.abs(z) < 0.01 || Math.abs(z + DEEP) < 0.01
-        ? 1
-        : Math.max(l - 1.7, 0) / l;
-    return [mid[0] + (x - mid[0]) * k, mid[1] + (z - mid[1]) * k];
-  });
-  const bands = new Faces();
-  const wall = new Faces();
-  wall.band(inner, FOOT, TOP);
-  for (const k of count(0, FLOORS)) {
-    const y0 = k ? SILL + F * (k - 1) + OPEN : FOOT;
-    const y1 = k < FLOORS ? SILL + F * k : TOP;
-    bands.slab(path, y0, y1, true, y0 + 0.18);
-    if (k < FLOORS)
-      glassRail(m, path, y1 - 0.02, {
-        high: 0.74 * K,
-        gap: 0.03,
-        tone: GREEN,
-        rail: RAIL,
-      });
+  const { core, stacks, strips, rooms } = s > 0 ? SOUTH_END : NORTH_END;
+  const turned = (path: Point[]): Point[] =>
+    s > 0 ? path : path.map(([x, z]): Point => [-x, z]).reverse();
+  const [bands, wall] = [new Faces(), new Faces()];
+  wall.band(turned(core), FOOT, TOP);
+  m.plate(
+    { y: TOP - 0.05, p: [[s * (HALF - 1), -1.4], ...turned(core)] as Point[] },
+    LID,
+  );
+  for (const stack of stacks) {
+    const path = turned(stack);
+    for (const k of count(0, FLOORS)) {
+      const y0 = k ? SILL + F * (k - 1) + OPEN : FOOT;
+      const y1 = k < FLOORS ? SILL + F * k : TOP;
+      bands.slab(path, y0, y1, true, y0 + 0.18);
+      if (k < FLOORS)
+        glassRail(m, path, y1 - 0.02, {
+          high: 0.74 * K,
+          gap: 0.03,
+          tone: GREEN,
+          rail: RAIL,
+        });
+    }
   }
   bands.into(m, WHITE, SOFFIT);
-  wall.into(m, SOFFIT);
-  m.plate({ y: TOP - 0.05, p: path }, LID);
-  // Windows and thin columns behind the balconies.
-  for (const k of count(0, FLOORS - 1))
-    for (let i = 1; i < inner.length; i++) {
-      const [a, b] = [inner[i - 1], inner[i]];
-      const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (l < 1.6) continue;
-      m.at(
-        a[0],
-        SILL + F * k - 0.75,
-        a[1],
-        Math.atan2(a[1] - b[1], b[0] - a[0]),
-        () =>
-          glazed(
-            m,
-            [0.3, l - 0.3, 0, 2.1],
-            0.05,
-            [Math.max(Math.round(l / 0.8), 2), 1],
-            FRAME,
-          ),
+  wall.into(m, WHITE);
+  // Black glass over all storeys in a net of thin bars.
+  const end = core[2][0] + 0.06;
+  for (const [z0, z1] of strips) {
+    const [a, b] = turned([
+      [end, z1],
+      [end, z0],
+    ]);
+    m.at(a[0], 0, a[1], Math.atan2(a[1] - b[1], b[0] - a[0]), () => {
+      const w = z1 - z0;
+      m.box(
+        [w / 2, SILL - 0.7, 0],
+        [w, TOP - SILL - 0.7, 0.1],
+        paint("#26282b"),
       );
-    }
-  for (const i of [2, 3, 7, 8]) {
-    const [x, z] = path[i];
-    m.box(
-      [x - s * 0.35, FOOT, z + (z < -DEEP / 2 ? 0.35 : -0.35)],
-      [0.42, TOP - FOOT - 1, 0.42],
-      WHITE,
+      glazed(
+        m,
+        [0.15, w - 0.15, SILL - 0.55, TOP - 1.55],
+        0.06,
+        [Math.max(Math.round(w / 1.1), 1), FLOORS * 3],
+        { frame: "#8d9092", glass: "#121719", bar: 0.05, depth: 0.03 },
+      );
+    });
+  }
+  for (const [i, from, to] of rooms) {
+    const l = Math.hypot(
+      core[i + 1][0] - core[i][0],
+      core[i + 1][1] - core[i][1],
     );
+    const [a, b] = turned([core[i], core[i + 1]]);
+    const [p, q] = s > 0 ? [from, to] : [l - to, l - from];
+    m.at(a[0], 0, a[1], Math.atan2(a[1] - b[1], b[0] - a[0]), () => {
+      for (const k of count(0, FLOORS - 1))
+        glazed(
+          m,
+          [p, q, SILL + F * k - 0.75, SILL + F * k + 1.75],
+          0.05,
+          [Math.max(Math.round((q - p) / 0.85), 2), 1],
+          DOORS,
+        );
+    });
   }
 }
 

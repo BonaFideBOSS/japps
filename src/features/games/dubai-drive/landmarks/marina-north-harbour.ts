@@ -30,6 +30,7 @@ import {
   sized,
   type Tower,
 } from "./marina-north-kit";
+import { ringOf, soffit } from "./palm-coast-kit";
 
 /** Corners replaced by arcs of about `r` metres. */
 export const rounded = (ring: Point[], r: number, steps = 3): Point[] =>
@@ -68,6 +69,29 @@ function plates(m: Model, ring: Point[], ys: number[], out: number, f: Finish) {
   m.fine = false;
 }
 
+/** Height of the drives that pass below some of these houses. */
+const LOW = 4.8;
+/** What stands on the ground beside such a drive, and the ceiling `low` over it. */
+function stand(
+  m: Model,
+  ring: Point[],
+  feet: Point[][],
+  wall: Finish,
+  low = LOW,
+) {
+  for (const p of feet) m.solid(p, 0, low, wall, wall);
+  soffit(m, ring, low, wall);
+}
+/** Is a place on one of the walls of an outline? */
+const onWall = (ring: Point[], [x, z]: Point) =>
+  ring.some(([ax, az], i) => {
+    const [bx, bz] = ring[(i + 1) % ring.length];
+    const l = Math.hypot(bx - ax, bz - az);
+    const along = ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / l;
+    const out = ((x - ax) * (bz - az) - (z - az) * (bx - ax)) / l;
+    return along > 0 && along < l && Math.abs(out) < 0.4;
+  });
+
 /** Shops at street level, parking behind slats, a green roof with a pool. */
 function podium(
   m: Model,
@@ -76,13 +100,19 @@ function podium(
   wall: Finish,
   skin: Finish,
   band: Finish = wall,
+  feet?: Point[][],
 ) {
-  m.solid(ring, 0, high, wall, paint("#a9a497"));
+  if (feet) stand(m, ring, feet, wall);
+  m.solid(ring, feet ? LOW : 0, high, wall, paint("#a9a497"));
+  for (const s of (feet ?? [ring]).flatMap(sides)) {
+    if (s.w < 9 || !onWall(ring, [s.x, s.z])) continue;
+    const h = s.w / 2;
+    on(m, s, () => panel(m, -h + 0.6, h - 0.6, 0.1, 4.6, 0.06, shop()));
+  }
   for (const s of sides(ring)) {
     if (s.w < 9) continue;
     on(m, s, () => {
       const h = s.w / 2;
-      panel(m, -h + 0.6, h - 0.6, 0.1, 4.6, 0.06, shop());
       panel(m, -h + 1, h - 1, 6.2, high - 1.6, 0.06, skin);
       const f = new Faces();
       block(f, [-h, h], [4.8, 5.7], [0, 1]);
@@ -302,6 +332,15 @@ const finned = facade("#d9d4c8", "#3a3d3e", {
   depth: 0.6,
 });
 
+/** The podium of Beach Vista round the loop where cars set down below it. */
+const VISTA_FEET = [
+  ringOf([
+    35, -2331, -49.8, -2237, -12.9, -2204.1, -7, -2210.4, -31.2, -2235.4, -33.5,
+    -2237.9, -34.4, -2242.4, -33.3, -2246, -31.7, -2248.1, -30, -2249.3, -25.8,
+    -2250.8, -22.4, -2250.6, -18, -2248.6, -10.7, -2240.4, 5.6, -2224.5, 71.9,
+    -2298,
+  ]),
+];
 export const beachVista: Tower = (m) => {
   podium(
     m,
@@ -314,6 +353,8 @@ export const beachVista: Tower = (m) => {
     22,
     cream,
     slatted,
+    cream,
+    VISTA_FEET,
   );
   tower(
     m,
@@ -326,6 +367,7 @@ export const beachVista: Tower = (m) => {
     140,
     VISTA,
     40,
+    LOW,
   );
   tower(
     m,
@@ -352,31 +394,35 @@ export const sunriseBay: Tower = (m) => {
     19,
     paint("#d8d8d2", 0.2),
     louvres("#c9cbc7", 4, 0.5, 0.1),
-  );
-  tower(
-    m,
+    paint("#d8d8d2", 0.2),
     [
-      [-13.7, -2106.2],
-      [23.8, -2074.1],
-      [47.7, -2101.7],
-      [10.2, -2133.8],
+      ringOf([
+        111.7, -2180.2, 83.1, -2203.7, 81.3, -2202.2, 72.7, -2210.3, 10.2,
+        -2133.8, 47.7, -2101.7,
+      ]),
     ],
-    110,
-    SUNRISE,
-    40,
   );
-  tower(
-    m,
-    [
-      [111.7, -2180.2],
-      [73.6, -2211.6],
-      [51.2, -2184.1],
-      [88.9, -2152.6],
-    ],
-    110,
-    SUNRISE,
-    40,
-  );
+  // Lanes run along the feet of both towers, below the first floors.
+  const south: Point[] = [
+    [-13.7, -2106.2],
+    [23.8, -2074.1],
+    [47.7, -2101.7],
+    [10.2, -2133.8],
+  ];
+  const foot = ringOf([
+    -2.4, -2097.1, 23.8, -2074.1, 47.7, -2101.7, 10.2, -2133.8, 8.3, -2131.5,
+    10.4, -2129.7, -10.5, -2105.7, -2.2, -2098.6,
+  ]);
+  stand(m, south, [foot], paint(SUNRISE.wall, 0.2));
+  tower(m, south, 110, SUNRISE, 40, LOW);
+  const north: Point[] = [
+    [111.7, -2180.2],
+    [73.6, -2211.6],
+    [51.2, -2184.1],
+    [88.9, -2152.6],
+  ];
+  // It rises out of the podium.
+  tower(m, north, 110, SUNRISE, 40, LOW);
 };
 export const marinaVista: Tower = (m) => {
   podium(
@@ -664,6 +710,28 @@ export function rising(
 
 const bronze = looks(3.6).deep("#dfdcd3", "#4b4238", 0.22, 5, 0.03);
 const ivory = paint("#dfdcd3", 0.2);
+/** Podium and northern tower of Seapoint beside the way into the car park. */
+const SEAPOINT_FEET = [
+  [
+    ringOf([
+      -96.5, -2106.1, -33.6, -2175.3, -46.3, -2185.1, -56.1, -2179.7, -65.1,
+      -2173.3, -89.4, -2150.8, -95.6, -2157.4, -70.4, -2180.7, -60.7, -2187.7,
+      -53.4, -2191.5, -64.1, -2199.2, -120.5, -2139.4,
+    ]),
+  ],
+  [
+    ringOf([
+      -50.9, -2210.1, -53.3, -2210, -55.6, -2208.3, -67.6, -2195.6, -69.1,
+      -2193.2, -69, -2190.8, -67.1, -2189.1, -63.3, -2185.8, -53.6, -2191.6,
+      -37.2, -2199.4, -48.4, -2208.7,
+    ]),
+    ringOf([
+      -47.5, -2171.1, -45.1, -2169.7, -42.7, -2169.8, -40.5, -2171.5, -28.8,
+      -2184.8, -27.4, -2187.2, -27.5, -2189.6, -29.8, -2191.9, -37.6, -2189.4,
+      -50, -2183.2, -56.8, -2179.1,
+    ]),
+  ],
+];
 export const seapoint: Tower = (m) => {
   podium(
     m,
@@ -676,25 +744,22 @@ export const seapoint: Tower = (m) => {
     22,
     cream,
     louvres("#c2a878", 5, 1.4),
+    cream,
+    SEAPOINT_FEET[0],
   );
-  rising(
-    m,
-    rounded(
-      [
-        [-52.2, -2212],
-        [-71, -2191.9],
-        [-43.8, -2167.8],
-        [-25.5, -2188.5],
-      ],
-      5,
-    ),
-    0,
-    50,
-    3.6,
-    0.7,
-    bronze,
-    ivory,
+  const north = rounded(
+    [
+      [-52.2, -2212],
+      [-71, -2191.9],
+      [-43.8, -2167.8],
+      [-25.5, -2188.5],
+    ],
+    5,
   );
+  // A hand above the ceiling of the podium, which reaches below it.
+  const low = LOW + 0.08;
+  stand(m, north, SEAPOINT_FEET[1], ivory, low);
+  rising(m, north, low, 50, 3.6, 0.7, bronze, ivory);
   rising(
     m,
     rounded(

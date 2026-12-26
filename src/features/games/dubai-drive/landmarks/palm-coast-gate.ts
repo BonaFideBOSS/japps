@@ -25,6 +25,7 @@ import {
   pool,
   ringOf,
   type Site,
+  soffit,
   tiled,
 } from "./palm-coast-kit";
 import { Street } from "./street-kit";
@@ -38,6 +39,13 @@ const PODIUM = ringOf([
   920, 656.4, 791, 546.1, 733.1, 618.4, 952.7, 810.3, 975, 779, 984.3, 757, 981,
   730, 971, 708.6, 948, 684,
 ]);
+/** The same at the ground, where the ways to the decks of cars pass below it. */
+const PODIUM_FOOT = ringOf([
+  791, 546.1, 733.1, 618.4, 800.1, 677.1, 806.9, 677.3, 806.6, 681.3, 807.6,
+  683.8, 813.9, 689.5, 822.1, 694.9, 833.5, 703.6, 844.5, 713.1, 890.9, 756.6,
+  952.7, 810.3, 975, 779, 984.3, 757, 981, 730, 976.4, 720.2, 966.4, 714.4,
+  960.9, 709.6, 921.6, 672, 927.6, 665.7, 920, 656.4,
+]);
 const at = (p: Point[], x: number, z: number): Point[] =>
   p.map(([u, v]) => [u + x, v + z]);
 
@@ -47,19 +55,16 @@ export function palmBeachTowers() {
   const clad = paint("#a8957f", 0.12);
   const flat = paint("#d6cfc0");
   // Fourteen decks of cars behind big panels, shops and lobbies below.
-  m.solid(
-    PODIUM,
-    0,
-    7,
-    facade("#8f8171", "#2d373e", {
-      pane: 6,
-      storey: 7,
-      band: 0.2,
-      pier: 0.16,
-      depth: 0.8,
-    }),
-    flat,
-  );
+  const shops = facade("#8f8171", "#2d373e", {
+    pane: 6,
+    storey: 7,
+    band: 0.2,
+    pier: 0.16,
+    depth: 0.8,
+  });
+  m.solid(PODIUM_FOOT, 0, 4.8, shops, flat);
+  soffit(m, PODIUM, 4.8, clad);
+  m.solid(PODIUM, 4.8, 7, shops, flat);
   m.solid(grow(PODIUM, 0.4), 7, high, clad, flat);
   m.solid(grow(PODIUM, 0.9), high, high + 1.3, paint("#c8bba6", 0.2), flat);
   onWalls(PODIUM, 27, 60, (x, z, turn, i) => {
@@ -186,6 +191,16 @@ const BLOCKS = [
   [43, 13, 15, 2, 3], [66, 15, 12, 3, 2.6], [88, 22, 2, 7, 2.8], [89, 20, 10, 6, 3.4], [62, 12, 5, 2, 2.2],
 ];
 
+/**
+ * The lobby at the foot of the house, metres along it and across: the drive of the
+ * car park runs round it, below both ends of the house.
+ */
+const LOBBY = ringOf([
+  9.9, -4, 11.5, 17.4, 13.6, 24.8, 15.2, 28.2, 19.4, 32.7, 25.1, 35.5, 30.7,
+  37.1, 38.5, 37.9, 57.6, 37.9, 75.9, 36.4, 88.9, 36.7, 92, 35.7, 97.6, 31,
+  98.9, 26.8, 98.4, 21.1, 96.9, 17.1, 91.4, 9.3, 86.5, 3.7, 78.9, -4,
+]);
+
 export function oneAtPalm() {
   const m = new Model(900);
   const storey = 3.4;
@@ -209,25 +224,25 @@ export function oneAtPalm() {
   const dark = paint("#4b4a47");
   const L = 98.7;
   const ux: Point = [(ONE[1][0] - ONE[0][0]) / L, (ONE[1][1] - ONE[0][1]) / L];
+  /** A place `u` metres along the house and `v` across it. */
+  const spot = ([u, v]: Point): Point => [
+    ONE[0][0] + ux[0] * u - ux[1] * v,
+    ONE[0][1] + ux[1] * u + ux[0] * v,
+  ];
   /** Rectangle from u0 to u1 along the house, `out` metres wider on both sides. */
-  const part = (u0: number, u1: number, out: number): Point[] => {
-    const n: Point = [-ux[1], ux[0]];
-    return (
+  const part = (u0: number, u1: number, out: number): Point[] =>
+    (
       [
         [u0, -out],
         [u1, -out],
         [u1, 33.9 + out],
         [u0, 33.9 + out],
       ] as Point[]
-    ).map(
-      ([u, v]): Point => [
-        ONE[0][0] + ux[0] * u + n[0] * v,
-        ONE[0][1] + ux[1] * u + n[1] * v,
-      ],
-    );
-  };
+    ).map(spot);
   const top = 18 * storey;
-  m.solid(part(0, L, 0), 0, top, look, flat);
+  /** The slab over lobby and drive. */
+  const [low, deck] = [4.8, 5.6];
+  m.solid(part(0, L, 0), deck, top, look, flat);
   // The head of the house: three blocks of flats with gardens, a gap below each.
   for (const [u0, u1, from, to] of [
     [1, 33, 17, 20],
@@ -272,7 +287,7 @@ export function oneAtPalm() {
     m.fine = false;
   }
   for (const [u, w, first, n, out] of BLOCKS) {
-    const [y0, y1] = [first * storey, (first + n) * storey];
+    const [y0, y1] = [Math.max(first * storey, deck), (first + n) * storey];
     for (const s of [0, 1]) {
       const box = s ? boxOn(m, ONE[2], ONE[3]) : boxOn(m, ONE[0], ONE[1]);
       const x = s ? u : L - u;
@@ -305,18 +320,33 @@ export function oneAtPalm() {
       );
     }
   m.solid(
-    part(-3, L + 3, 4),
+    LOBBY.map(spot),
     0,
-    4.2,
+    low,
     facade(white, "#39474a", {
       pane: 4,
-      storey: 4.2,
+      storey: low,
       band: 0.16,
       pier: 0.08,
       depth: 1.2,
     }),
     flat,
   );
+  m.solid(part(-3, L + 3, 4), low, deck, pale, flat);
+  soffit(m, part(-3, L + 3, 4), low, pale);
+  for (const v of [-3.2, 7, 17, 27, 37.1]) {
+    const [x, z] = spot([-2.2, v]);
+    turned(
+      m,
+      [x, 0, z],
+      [
+        [0.45, 0],
+        [0.45, low],
+      ],
+      pale,
+      12,
+    );
+  }
   return m;
 }
 
@@ -368,8 +398,8 @@ export function ava() {
     m.box([x, top, z], [0.7, high, 0.7], pale);
   });
   m.solid(grow(crown, -4.5), top, top + 9, raw, raw);
-  // Hoarding round the foot.
-  onWalls(at(oval(43, 25, 12, -0.2, 3), 446, 396), 9, 5, (x, z, turn) =>
+  // Hoarding round the foot, behind the pavement of the road.
+  onWalls(at(oval(43, 23.2, 12, -0.2, 3), 446, 397.8), 9, 5, (x, z, turn) =>
     m.box([x, 0, z], [9.2, 2.6, 0.14], paint("#2b3a3f"), turn),
   );
   return m;
@@ -461,6 +491,14 @@ const NEW_MILE = ringOf([
   -652, -628.8, -658.4, -634.1, -651.3, -642.6, -684.3, -669.8, -693.5, -658.7,
   -696.7, -661.3, -703.8, -652.8,
 ]);
+/** Its shops beside the drive that cuts their corner, below the first floor. */
+const MILE_FOOT = ringOf([
+  -712.5, -638.9, -709.1, -636.1, -707.3, -636.7, -704.3, -636.8, -701.4,
+  -635.9, -698.6, -634.2, -683.4, -620.6, -681.3, -617.8, -680.6, -615.3,
+  -680.7, -612.7, -677.1, -609.7, -667.7, -621.2, -660.9, -615.7, -649.7, -629,
+  -656.1, -634.3, -649, -642.8, -684.5, -672, -693.7, -660.9, -696.9, -663.5,
+  -706.1, -652.6, -703.1, -650.2,
+]);
 export function newGoldenMile() {
   const m = new Model(700);
   const look = {
@@ -474,10 +512,12 @@ export function newGoldenMile() {
     slab: paint("#dcd0ba", 0.12),
     roof: paint("#c9bda6"),
   };
+  soffit(m, grow(NEW_MILE, 1.6), 5.1, look.slab);
+  m.solid(grow(NEW_MILE, 1.6), 5.1, 5.2, look.slab, look.roof);
   m.solid(
-    grow(NEW_MILE, 1.6),
+    MILE_FOOT,
     0,
-    5.2,
+    5.1,
     facade("#8d7a64", "#39403f", {
       pane: 5,
       storey: 5.2,

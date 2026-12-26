@@ -21,7 +21,7 @@ import { letters, rows, shape, trafficSign } from "./street-signs";
 const BLACK = paint("#3f464d", 0.08);
 export const GREY = metal("#8f9496", 0.05);
 /** Galvanised steel that has gone dull. */
-const PALE = paint("#8a887f", 0.12);
+const PALE = paint("#a29f93", 0.06);
 const DARK = "#1c1d1f";
 
 /** A bar of four sides between two points, `r` metres from its middle to an edge. */
@@ -173,6 +173,8 @@ export function signalHead(
   const box = paint("#141516");
   m.at(px, py, pz, t, () => {
     m.box([0, 0, 0.1], [0.3, 0.92, 0.16], box);
+    // Pale board behind the head: a border from the front, a cream back.
+    m.box([0, -0.06, 0.01], [0.44, 1.04, 0.05], paint("#dcd7c6", 0.1));
     for (const i of [0, 1, 2]) {
       const h = 0.76 - i * 0.29;
       m.bar(
@@ -306,13 +308,13 @@ export function tramOnly(
   m: Street,
   [x, y, z]: Vec,
   turn: number,
-  { high = 3.65, chevrons = true } = {},
+  { high = 3.65 } = {},
 ) {
   m.at(x, y, z, turn, () => {
     m.bar(
       [
         [0, 0, 0],
-        [0, high, 0],
+        [0, high - 0.1, 0],
       ],
       0.045,
       GREY,
@@ -320,77 +322,65 @@ export function tramOnly(
     );
     shade(m, [0, 0, 0], 0.16, 0.16, 0, { round: true });
     const f = 0.055;
-    shape(m, "disc", [0, high - 0.33, f], 0, { size: 0.72, color: "#e9eef2" });
-    shape(m, "disc", [0, high - 0.33, f + 0.002], 0, {
-      size: 0.68,
-      color: "#1c5fae",
+    // Blue disc, white plate, red plate and no entry touch each other.
+    const [disc, wide] = [high - 0.35, 0.68];
+    shape(m, "disc", [0, disc, f], 0, { size: 0.7, color: "#eef1f3" });
+    shape(m, "disc", [0, disc, f + 0.002], 0, {
+      size: 0.655,
+      color: "#1766b8",
       layer: 1,
     });
-    tram(m, high - 0.31, f + 0.004, 0.38, "#ffffff");
+    tram(m, disc + 0.02, f + 0.004, 0.36, "#ffffff");
+    const [a, b] = [high - 1.26, high - 1.82];
+    m.box([0, a, f - 0.014], [wide, 0.54, 0.014], paint("#26282a", 0.1));
     m.box(
-      [0, high - 1.24, f - 0.012],
-      [0.72, 0.48, 0.014],
-      paint("#1b1c1e", 0.1),
+      [0, a + 0.014, f - 0.006],
+      [wide - 0.028, 0.512, 0.01],
+      paint("#f1f0ec", 0.25),
     );
-    rows(
-      m,
-      [0, high - 1, f + 0.004],
-      0,
-      [0.69, 0.45],
-      [
-        {
-          words: "الترام فقط",
-          high: 0.12,
-          color: DARK,
-          ground: "#f1f0ec",
-          field: 0.4,
-          air: 0.05,
-        },
-        { words: "Tram Only", high: 0.115, color: DARK, air: 0.05 },
-      ],
+    letters(m, "الترام فقط", [0, a + 0.38, f + 0.006], 0, {
+      high: 0.14,
+      wide: 0.55,
+      color: DARK,
+    });
+    letters(m, "Tram Only", [0, a + 0.16, f + 0.006], 0, {
+      high: 0.115,
+      wide: 0.57,
+      color: DARK,
+    });
+    m.box([0, b, f - 0.014], [wide, 0.54, 0.014], paint("#e9e6df", 0.2));
+    m.box(
+      [0, b + 0.012, f - 0.006],
+      [wide - 0.024, 0.516, 0.01],
+      paint(RED, 0.25),
     );
-    m.box([0, high - 1.78, f - 0.012], [0.68, 0.52, 0.014], paint(RED, 0.25));
-    shape(m, "disc", [0, high - 1.38, f + 0.004], 0, {
+    shape(m, "disc", [0, b + 0.41, f + 0.006], 0, {
       size: 0.18,
       color: "#f4f3ee",
     });
-    shape(m, "walker", [0, high - 1.38, f + 0.006], 0, {
-      size: 0.13,
-      color: RED,
+    shape(m, "walker", [0, b + 0.41, f + 0.008], 0, {
+      size: 0.14,
+      color: "#2a2b2d",
       layer: 1,
     });
+    const white = "#f4f3ee";
     rows(
       m,
-      [0, high - 1.62, f + 0.004],
+      [0, b + 0.165, f + 0.006],
       0,
-      [0.66, 0.27],
+      [0.62, 0.27],
       [
-        { words: "ممنوع دخول منطقة الترام", high: 0.036, color: "#f4f3ee" },
-        { words: "غرامة المخالفين 1000 درهم", high: 0.036, color: "#f4f3ee" },
-        {
-          words: "Keep Off Tramway - Violators",
-          high: 0.034,
-          color: "#f4f3ee",
-        },
-        { words: "will be Fined AED 1,000", high: 0.034, color: "#f4f3ee" },
+        { words: "ممنوع دخول منطقة الترام", high: 0.036, color: white },
+        { words: "غرامة المخالفين 1000 درهم", high: 0.036, color: white },
+        { words: "Keep Off Tramway - Violators", high: 0.034, color: white },
+        { words: "will be Fined AED 1,000", high: 0.034, color: white },
       ],
     );
-    trafficSign(m, "no-entry", [0, high - 2.5, 0.01], 0, {
+    trafficSign(m, "no-entry", [0, high - 2.48, 0.01], 0, {
       high: 0.66,
-      size: 0.62,
+      size: 0.6,
       bare: true,
     });
-    if (!chevrons) return;
-    // Black and white plate that shows which way to pass.
-    m.box([-0.3, 0.35, f - 0.03], [0.34, 1.05, 0.014], paint("#eceae4", 0.25));
-    for (let i = 0; i < 5; i++)
-      shape(m, "chevron", [-0.3, 0.5 + i * 0.19, f - 0.01], Math.PI, {
-        size: 0.32,
-        tall: 0.2,
-        color: DARK,
-        roll: Math.PI / 2,
-        free: true,
-      });
   });
 }
 
@@ -607,7 +597,7 @@ export function ribbedLamp(
   } = {},
 ) {
   m.at(x, y, z, turn, () => {
-    m.box([0, 0, 0], [0.62, 0.05, 0.62], paint("#a7a59d", 0.03));
+    m.box([0, 0, 0], [0.62, 0.05, 0.62], paint("#858b87", 0.03));
     if (drum) {
       m.bar(
         [
@@ -633,40 +623,63 @@ export function ribbedLamp(
         18,
       );
       m.box([0, 2.12, 0.205], [0.13, 0.16, 0.03], paint("#1b1c1e"));
-    } else
+    } else {
+      // A foot of rough concrete with bolts, the fluted mast, its smooth collar.
+      const foot = paint("#8f9591", 0.03);
       turned(
         m,
         [0, 0.05, 0],
         [
-          [0.23, 0],
-          [0.22, 0.1],
+          [0.3, 0],
+          [0.285, 0.05],
+          [0.19, 0.12],
           [0.15, 0.13],
-          [0.145, ribs],
-          [0.16, ribs + 0.02],
-          [0.16, ribs + 0.16],
-          [0.1, ribs + 0.24],
         ],
-        PALE,
+        foot,
         16,
       );
-    if (!drum)
       near(m, () => {
-        for (let i = 0; i < 16; i++) {
-          const a = (i / 16) * Math.PI * 2;
+        for (let i = 0; i < 4; i++) {
+          const a = (i + 0.5) * (Math.PI / 2);
           m.box(
-            [Math.sin(a) * 0.148, 0.2, Math.cos(a) * 0.148],
-            [0.02, ribs - 0.2, 0.016],
-            PALE,
+            [Math.sin(a) * 0.25, 0.09, Math.cos(a) * 0.25],
+            [0.06, 0.035, 0.06],
+            paint("#24282a", 0.05),
             a,
           );
         }
       });
+      m.sheet(
+        60,
+        1,
+        (u, v): Vec => {
+          const i = Math.round(u * 60);
+          const a = u * Math.PI * 2;
+          const r = i % 2 ? 0.149 : 0.158;
+          return [Math.sin(a) * r, 0.15 + v * (ribs - 0.13), Math.cos(a) * r];
+        },
+        PALE,
+      );
+      turned(
+        m,
+        [0, ribs, 0],
+        [
+          [0.15, 0],
+          [0.166, 0.02],
+          [0.166, 0.2],
+          [0.158, 0.23],
+          [0.1, 0.27],
+        ],
+        PALE,
+        18,
+      );
+    }
     if (number)
-      letters(m, number, [0, ribs + 0.14, 0.162], 0, {
+      letters(m, number, [0, ribs + 0.12, 0.168], 0, {
         high: 0.09,
         font: "bold",
         color: DARK,
-        bend: 0.162,
+        bend: 0.168,
       });
     m.bar(
       [
@@ -722,9 +735,29 @@ export function ribbedLamp(
   });
 }
 
-/** Round bin in a ring of upright silver laths. */
-export function slotBin(m: Street, [x, y, z]: Vec) {
+/** Round bin in a ring of upright silver laths; `cart`: on a flat trolley. */
+export function slotBin(m: Street, [x, ground, z]: Vec, cart = false) {
   const silver = paint("#8f9497", 0.08);
+  const y = ground + (cart ? 0.17 : 0);
+  if (cart)
+    m.at(x, ground, z, -0.72, () => {
+      m.box([0, 0.12, 0], [1, 0.05, 0.66], paint("#7f8486", 0.06));
+      for (const [a, b] of [
+        [-0.4, -0.25],
+        [0.4, -0.25],
+        [-0.4, 0.25],
+        [0.4, 0.25],
+      ])
+        m.bar(
+          [
+            [a, 0.065, b - 0.03],
+            [a, 0.065, b + 0.03],
+          ],
+          0.065,
+          paint("#1d1e20"),
+          10,
+        );
+    });
   turned(
     m,
     [x, y, z],

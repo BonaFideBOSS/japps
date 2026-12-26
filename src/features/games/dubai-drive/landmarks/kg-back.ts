@@ -3,27 +3,33 @@
 // the blade sign of the supermarket with its cameras, trolleys and bins. Same
 // frame as the tower, see kg-kit.ts; after photographs from the street, December
 // 2026.
-import { louvres, metal, paint, turned, type Vec } from "./coat";
+import { louvres, metal, paint, rect, turned, type Vec } from "./coat";
 import { at, count, polish, Skin, STEEL, WHITE } from "./kg-kit";
 import { viva } from "./kg-shop";
 import { FOOT } from "./kg-tower";
 import { trolley } from "./kg-works";
 import type { Point } from "./kit";
-import { bin, near, rod, type Street } from "./street-kit";
+import { near, rod, type Street } from "./street-kit";
 import { letters, shape } from "./street-signs";
 
-const BLACK = paint("#2b2a29", 0.04);
-const LINE = paint("#6a635a", 0.03);
+const BLACK = paint("#151413", 0.03);
+const LINE = paint("#575149", 0.03);
 const DARK = paint("#17181a", 0.02);
 /** One slab. */
 const [LONG, HIGH] = [0.6, 0.3];
 const LOW = -0.3;
 
+/** Doors stand so far back in the wall. */
+const DEEP = 0.14;
+/** Middle of a door, its foot and size. */
+const [SILL, WIDE, TALL] = [0.16, 0.89, 2.25];
+
 /**
  * A wall of black slabs between two places of the plan, left to right as seen
- * from outside, with pale joints and a polish that mirrors the street.
+ * from outside, with pale joints and a polish that mirrors the street; `doors`
+ * are the middles of the openings, in metres from its left end.
  */
-function slabs(m: Street, a: Point, b: Point) {
+function slabs(m: Street, a: Point, b: Point, doors: number[] = []) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const [ux, uz] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
   const p = (s: number, y: number, out = 0): Vec => [
@@ -32,29 +38,60 @@ function slabs(m: Street, a: Point, b: Point) {
     a[1] + uz * s + ux * out,
   ];
   const on = [0, 0, 1, 0, 1, 1, 0, 1];
-  new Skin()
-    .quad([p(0, LOW), p(l, LOW), p(l, FOOT), p(0, FOOT)], on)
-    .into(m, BLACK);
-  polish(m, [
-    p(0, LOW, 0.02),
-    p(l, LOW, 0.02),
-    p(l, FOOT, 0.02),
-    p(0, FOOT, 0.02),
-  ]);
+  const black = new Skin();
+  const field = (s0: number, s1: number, y0: number, y1: number) => {
+    const corners = (out: number) => [
+      p(s0, y0, out),
+      p(s1, y0, out),
+      p(s1, y1, out),
+      p(s0, y1, out),
+    ];
+    black.quad(corners(0), on);
+    polish(m, corners(0.02));
+  };
+  let from = 0;
+  for (const s of doors) {
+    const [s0, s1] = [s - WIDE / 2, s + WIDE / 2];
+    field(from, s0, LOW, FOOT);
+    field(s0, s1, LOW, SILL);
+    field(s0, s1, SILL + TALL, FOOT);
+    // Sides, threshold and lintel of the opening.
+    for (const [q, y0, r, y1] of [
+      [s0, SILL, s0, SILL + TALL],
+      [s1, SILL + TALL, s1, SILL],
+      [s0, SILL + TALL, s1, SILL + TALL],
+      [s1, SILL, s0, SILL],
+    ])
+      black.quad([p(q, y0), p(q, y0, -DEEP), p(r, y1, -DEEP), p(r, y1)], on);
+    from = s1;
+  }
+  field(from, l, LOW, FOOT);
+  black.into(m, BLACK);
   near(m, () => {
     const f = new Skin();
     const line = (s0: number, s1: number, v0: number, v1: number) =>
       f.quad(
         [
-          p(s0, v0, 0.012),
-          p(s1, v0, 0.012),
-          p(s1, v1, 0.012),
-          p(s0, v1, 0.012),
+          p(s0, v0, 0.026),
+          p(s1, v0, 0.026),
+          p(s1, v1, 0.026),
+          p(s0, v1, 0.026),
         ],
         on,
       );
-    for (let y = FOOT - HIGH; y > 0.05; y -= HIGH) line(0, l, y, y + 0.006);
-    for (let s = 0.35; s < l - 0.1; s += LONG) line(s, s + 0.005, LOW, FOOT);
+    const open = (s: number) =>
+      doors.some((d) => Math.abs(d - s) < WIDE / 2 - 0.01);
+    for (let y = FOOT - HIGH; y > 0.05; y -= HIGH) {
+      const over = y < SILL + TALL && y > SILL;
+      let left = 0;
+      for (const d of over ? doors : []) {
+        line(left, d - WIDE / 2, y, y + 0.005);
+        left = d + WIDE / 2;
+      }
+      line(left, l, y, y + 0.005);
+    }
+    for (let s = 0.35; s < l - 0.1; s += LONG)
+      line(s, s + 0.004, open(s) ? SILL + TALL : LOW, FOOT);
     f.into(m, LINE);
   });
 }
@@ -75,7 +112,7 @@ const Z = 4.85;
 /** Steel door set back between the slabs; the first one has a plate over it. */
 function door(m: Street, u: number, telephone: boolean) {
   const [w, h] = [0.83, 2.17];
-  m.at(u, 0.25, Z, 0, () => {
+  m.at(u, SILL + 0.02, Z - DEEP, 0, () => {
     m.box([0, 0, 0.005], [w, h, 0.03], DARK);
     m.box([0.07, 0, 0.025], [w - 0.16, h - 0.05, 0.02], paint("#cfcabb", 0.1));
     m.box([0.1, 0, 0.04], [w - 0.24, h - 0.1, 0.02], paint("#e9e4d4", 0.14));
@@ -86,7 +123,6 @@ function door(m: Street, u: number, telephone: boolean) {
         [0.03, h, 0.05],
         paint("#a8a294", 0.08),
       );
-    m.box([0, -0.12, 0.1], [w + 0.35, 0.12, 0.2], paint("#3f4042", 0.02));
     near(m, () => {
       m.box([-0.17, 0.92, 0.06], [0.04, 0.1, 0.03], STEEL);
       m.box([-0.1, 0.96, 0.09], [0.15, 0.022, 0.022], STEEL);
@@ -107,13 +143,15 @@ function door(m: Street, u: number, telephone: boolean) {
           color: "#b8242c",
         });
       }
-      m.box([0, h + 0.05, 0.02], [0.25, 0.09, 0.01], paint("#8d867a", 0.05));
-      const look = { color: "#eceae2" };
-      letters(m, "غرفة الهاتف", [0, h + 0.115, 0.032], 0, {
+      // The plate hangs on the wall above the door.
+      const out = DEEP + 0.034;
+      m.box([0, h + 0.18, out], [0.27, 0.1, 0.012], paint("#a89f8e", 0.08));
+      const look = { color: "#3b3833" };
+      letters(m, "غرفة الهاتف", [0, h + 0.25, out + 0.012], 0, {
         ...look,
         high: 0.025,
       });
-      letters(m, "TELEPHONE ROOM", [0, h + 0.075, 0.032], 0, {
+      letters(m, "TELEPHONE ROOM", [0, h + 0.208, out + 0.012], 0, {
         ...look,
         high: 0.022,
       });
@@ -166,16 +204,16 @@ function recess(m: Street) {
   // A dish of 2.6 m on a frame of steel, on a foot of concrete.
   const [x, z] = [34.3, 6.75];
   const steel = metal("#c9c4b8", 0.05);
-  m.at(x, 0, z, Math.PI / 2 + 0.12, () => {
-    m.box([0, -0.1, 0], [2.9, 0.42, 1.5], paint("#b9ae9a", 0.04));
-    for (const s of [-1.1, 1.1]) {
+  m.at(x, 0, z, 0.35, () => {
+    m.box([0, -0.1, 0], [2.2, 0.42, 1.7], paint("#b9ae9a", 0.04));
+    for (const s of [-0.75, 0.75]) {
       rod(m, [s, 0.3, 0.45, s, 2.1, 0.45], 0.05, steel, 5);
       rod(m, [s, 0.3, -0.45, s, 2.1, -0.45], 0.05, steel, 5);
       rod(m, [s, 1.15, 0.45, s, 2.1, -0.45], 0.035, steel, 4);
     }
     for (const y of [1.15, 2.1])
       for (const w of [-0.45, 0.45])
-        rod(m, [-1.1, y, w, 1.1, y, w], 0.04, steel, 4);
+        rod(m, [-0.75, y, w, 0.75, y, w], 0.04, steel, 4);
     turned(
       m,
       [0, 0.3, 0],
@@ -187,7 +225,7 @@ function recess(m: Street) {
       10,
     );
     // A bowl looking up to the south-west.
-    const [r, deep, tilt] = [1.3, 0.4, 0.62];
+    const [r, deep, tilt] = [1.25, 0.46, 0.75];
     const put = (a: number, k: number, back = 0): Vec => {
       const [p, q, d] = [
         Math.cos(a) * r * k,
@@ -229,7 +267,12 @@ function recess(m: Street) {
 
 export function kgBack(m: Street) {
   for (const i of count(1, PATH.length - 1))
-    slabs(m, at(...PATH[i - 1]), at(...PATH[i]));
+    slabs(
+      m,
+      at(...PATH[i - 1]),
+      at(...PATH[i]),
+      i > 1 ? [] : [8.72 - PATH[0][0], 15.62 - PATH[0][0]],
+    );
   door(m, 8.72, true);
   door(m, 15.62, false);
   // White louvre over a lamp, both to the left of the second door.
@@ -250,16 +293,66 @@ export function kgBack(m: Street) {
     paint("#b08a62", 0.05),
     5,
   );
-  m.box([6.05, 3.7, Z + 0.022], [1.12, 0.88, 0.014], paint("#a9977b", 0.05));
-  m.box([5.75, 3.69, Z + 0.035], [0.56, 0.27, 0.03], BLACK);
+  // Bare render with steel anchors, a broken slab leaning in it, a dark field with
+  // brackets beside it, cables that hang out.
+  m.box([6.05, 3.7, Z + 0.03], [1.12, 0.88, 0.014], paint("#a4937a", 0.05));
+  m.box([5.75, 3.69, Z + 0.05], [0.56, 0.27, 0.03], BLACK, 0, 0.12);
+  m.box([5.2, 3.7, Z + 0.03], [0.56, 0.88, 0.014], paint("#3a352e", 0.02));
+  near(m, () => {
+    for (const [u, y] of [
+      [5.12, 4.32],
+      [5.32, 4.05],
+      [5.6, 4.35],
+      [6, 4.4],
+      [6.4, 4.32],
+      [5.75, 4.08],
+      [6.25, 3.98],
+    ])
+      m.box([u, y, Z + 0.045], [0.05, 0.07, 0.05], STEEL);
+    for (const [u, drop] of [
+      [5.05, 0.7],
+      [5.22, 0.45],
+      [5.36, 0.85],
+    ])
+      rod(
+        m,
+        [
+          u,
+          3.8,
+          Z + 0.06,
+          u + 0.05,
+          3.7 - drop * 0.5,
+          Z + 0.12,
+          u,
+          3.7 - drop,
+          Z + 0.07,
+        ],
+        0.012,
+        DARK,
+        4,
+      );
+  });
   sign(m);
   recess(m);
-  // Red bins and wire cages of the shop beside the corner.
-  for (const [u, v, turn] of [
-    [-1.6, -2.75, 0.75],
-    [-2.35, -2.1, 0.75],
-  ])
-    bin(m, [u, 0.14, -v], turn, { kind: "wheels", color: "#b3262a" });
+  // A wide red container on wheels and wire cages of the shop beside the corner.
+  m.at(-1.95, 0.14, 2.45, 0.75, () => {
+    const red = paint("#b3201f", 0.1);
+    m.tower(
+      [
+        { y: 0.16, p: rect(1.16, 0.84) },
+        { y: 1.14, p: rect(1.36, 1.04) },
+      ],
+      red,
+      red,
+    );
+    m.box([0, 1.14, 0], [1.4, 0.07, 1.08], paint("#4a1a18", 0.04));
+    m.box([0, 1.2, 0], [1.3, 0.06, 0.94], paint("#3a1615", 0.04));
+    for (const x of [-0.46, 0.46])
+      for (const z of [-0.3, 0.3])
+        m.box([x, 0, z], [0.06, 0.17, 0.16], paint("#1c1d1e", 0.02));
+    for (const x of [-0.7, 0.7])
+      m.box([x, 0.98, 0], [0.05, 0.05, 0.7], paint("#8f1a19", 0.05));
+  });
   trolley(m, [1.35, 0.14, 3.82], 0.45, "#cf4f2a");
   trolley(m, [-0.5, 0.14, 3.1], 0.6);
   trolley(m, [-3.4, 0.14, 1.45], 0.8);

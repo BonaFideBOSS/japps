@@ -22,6 +22,7 @@ import {
   plant,
   ringOf,
   type Site,
+  soffit,
   waves,
 } from "./palm-coast-kit";
 
@@ -39,6 +40,10 @@ interface Palace {
   steps: Point[];
   /** Radius of the great dome over the middle. */
   crown: number;
+  /** Outline at the foot where drives pass below the first floor. */
+  foot?: Point[];
+  /** Metres from the house to the outer columns of the porch, before the drive. */
+  porch: number;
 }
 
 /** Square turret with an arched window on every side and an onion dome. */
@@ -64,7 +69,8 @@ const turret = (
  * A long front in the manner of a European palace that climbs in steps to a great
  * dome over its middle, with a small dome on every step. +z looks at the beach.
  */
-function palace({ wall, shell, long, deep, steps, crown }: Palace) {
+function palace(one: Palace) {
+  const { wall, shell, long, deep, steps, crown, foot, porch } = one;
   const m = new Model(900);
   const plain = paint(wall, 0.16);
   const cap = paint(shell, 0.14);
@@ -84,7 +90,8 @@ function palace({ wall, shell, long, deep, steps, crown }: Palace) {
     pier: 0.3,
     depth: 2,
   });
-  m.solid(rect(long + 6, deep + 7), 0, 5.4, arcade, roof);
+  m.solid(foot ?? rect(long + 6, deep + 7), 0, 5.4, arcade, roof);
+  if (foot) soffit(m, rect(long + 7, deep + 8), 5.4, plain);
   m.solid(rect(long + 7, deep + 8), 5.4, 6.4, plain, roof);
   steps.forEach(([half, high], i) => {
     const d = deep - 1.6 + i * 1.2;
@@ -138,7 +145,7 @@ function palace({ wall, shell, long, deep, steps, crown }: Palace) {
   );
   m.box([0, 7.2, -deep / 2 - 10], [34, 1.6, 18], plain);
   for (let i = 0; i < 6; i++)
-    for (const z of [-3, -18])
+    for (const z of [-3, -porch])
       m.box([-15 + i * 6, 0, -deep / 2 + z], [1.1, 7.2, 1.1], plain);
   return m;
 }
@@ -161,6 +168,11 @@ const RAFFLES: Palace = {
     [30, 33.5],
   ],
   crown: 10,
+  foot: ringOf([
+    -105, 25.5, 105, 25.5, 105, -25.5, -79.5, -25.5, -79.5, -23, -105, -21.6,
+    -105, 9.4, -93.6, 15.4, -97.6, 22.8, -105, 19,
+  ]),
+  porch: 12.8,
 };
 const KEMPINSKI: Palace = {
   wall: "#e3d0a8",
@@ -174,12 +186,13 @@ const KEMPINSKI: Palace = {
     [29, 32],
   ],
   crown: 9,
+  porch: 16.8,
 };
 
 // ----- TH8 -----
 
 // biome-ignore format: a table of coordinates
-const TH8 = ringOf([-77.6, -191, -67.9, -189.7, -75.6, -131.1, -62.8, -134.2, -57.7, -130.2, -61.2, -125.6, -40.6, -112.3, -38.3, -115.9, -30, -110.6, -34.3, -104.1, -40.7, -108.5, -48.2, -97, -31.8, -86.6, -24.7, -97.6, -31.4, -102.2, -27, -109.1, 14.5, -79.1, 28.9, -78.6, 39.9, -71.4, 48.8, -80.1, 1, -113.2, -5.2, -103.7, -13.4, -106.7, -8.2, -114.7, -28, -123.6, -24.7, -128.7, -48.8, -144.3, -53.5, -137, -60.8, -141.7, -59.6, -149.9, -49.6, -148.6, -43.2, -196.8, -38.7, -196.2, -38.1, -200.3, -42.3, -200.8, -38.8, -227.2, -49.8, -228.6, -46.9, -238.7, -39.2, -240.3, -36.8, -232.2, -7.5, -238.1, 65.3, -262.8, 59.8, -281.6, 27.1, -272.1, 24.7, -280.2, 14.4, -277.2, 16.9, -268.5, 4.8, -265, 6.7, -258.3, 1, -256.7, -4.2, -258.6, -7.4, -269.6, 0.2, -271.8, -4.4, -287.3, -22.8, -282, -18.1, -266.3, -9, -266.3, -6.6, -257.9, -16.9, -251.7, -18.6, -257.5, -41.4, -250.9, -39.6, -245.1, -46.5, -243.1, -48.5, -250.2, -58.8, -252.8, -66.5, -198, -78.9, -199.8]);
+const TH8 = ringOf([-72.3, -190.3, -67.9, -189.7, -75.6, -131.1, -62.8, -134.2, -57.7, -130.2, -61.2, -125.6, -40.6, -112.3, -38.3, -115.9, -30, -110.6, -34.3, -104.1, -40.7, -108.5, -48.2, -97, -31.8, -86.6, -24.7, -97.6, -31.4, -102.2, -27, -109.1, 14.5, -79.1, 28.9, -78.6, 39.9, -71.4, 48.8, -80.1, 1, -113.2, -5.2, -103.7, -13.4, -106.7, -8.2, -114.7, -28, -123.6, -24.7, -128.7, -48.8, -144.3, -53.5, -137, -60.8, -141.7, -59.6, -149.9, -49.6, -148.6, -43.2, -196.8, -38.7, -196.2, -38.1, -200.3, -42.3, -200.8, -38.8, -227.2, -49.8, -228.6, -46.9, -238.7, -39.2, -240.3, -36.8, -232.2, -7.5, -238.1, 65.3, -262.8, 59.8, -281.6, 27.1, -272.1, 24.7, -280.2, 14.4, -277.2, 16.9, -268.5, 4.8, -265, 6.7, -258.3, 1, -256.7, -4.2, -258.6, -7.4, -269.6, 0.2, -271.8, -4.4, -287.3, -22.8, -282, -18.1, -266.3, -9, -266.3, -6.6, -257.9, -16.9, -251.7, -18.6, -257.5, -41.4, -250.9, -39.6, -245.1, -46.5, -243.1, -48.5, -250.2, -58.8, -252.8, -66.5, -198, -71, -198.7]);
 
 /** TH8: a white roof on seven storeys of sea-green glass round a garden. */
 export function th8() {
@@ -288,8 +301,9 @@ export function alef() {
   return m;
 }
 
+/** Mapped as well; its white parapets keep off the drives round the house. */
 // biome-ignore format: a table of coordinates
-const W_WINGS = ringOf([185, 916, 177.8, 898.2, 166.5, 882.4, 162.4, 882.7, 75.5, 1023.5, 91.9, 1077.9, 87.7, 1079.4, 99.1, 1110.2, 107.3, 1117.2, 115.9, 1136.4, 155.3, 1140.9, 155.3, 1136.9, 172.2, 1136.8, 185.7, 1117.7, 223.7, 1113.6, 241.4, 1077.3, 238.5, 1072.5, 221.7, 1071.9, 221.7, 1069.1, 201.3, 1071.2, 201.1, 1076.2, 134.8, 1057.9, 126.5, 1039.4]);
+const W_WINGS = ringOf([185, 916, 177.8, 898.2, 166.5, 882.4, 162.4, 882.7, 75.5, 1023.5, 84.8, 1045, 88.9, 1060, 91.9, 1077.9, 88.2, 1079.6, 95.9, 1101, 101.4, 1112, 107.3, 1117.2, 115.9, 1136.4, 137, 1138.8, 146.6, 1136.3, 164.2, 1136.3, 172.5, 1131, 177.4, 1118.9, 187.4, 1112.6, 220, 1112.7, 241.4, 1077.3, 238.5, 1072.5, 221.7, 1071.9, 221.7, 1069.1, 201.3, 1071.2, 201.1, 1076.2, 134.8, 1057.9, 126.5, 1039.4]);
 /** W Dubai: two wings with dark glass under a folded white roof. */
 export function wDubai() {
   const m = new Model(700);

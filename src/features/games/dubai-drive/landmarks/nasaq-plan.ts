@@ -14,9 +14,17 @@ export const ring = (r: number, from: number, to: number, n = 40): Point[] =>
     return [HUB[0] + Math.cos(a) * r, HUB[1] + Math.sin(a) * r];
   });
 
-/** A place before the front of Marina Pearl: x along it, z out to the street. */
+/**
+ * Front of Marina Pearl from end to end. The outline in the map lies 3.4 m too near
+ * to the street: two photographs and a second outline from the air agree on that.
+ */
+export const PEARL_FRONT: [Point, Point] = [
+  [-527.45, 886.05],
+  [-573.25, 937.85],
+];
+/** A place before that front: x along it, z out to the street. */
 export const pearl = (x: number, z: number): Point =>
-  off([-530, 883.8], [-575.8, 935.6], x + 34.57, z);
+  off(PEARL_FRONT[0], PEARL_FRONT[1], x + 34.57, z);
 /** The same before Marina Park. */
 export const park = (x: number, z: number): Point =>
   off([-603.9, 970.8], [-657.8, 1022.1], x + 37.2, z);
@@ -99,11 +107,12 @@ export const OUTER = smooth([
   [-655.7, 859.8],
 ]);
 export const INNER = smooth([
-  [-584, 897.8],
-  [-587.4, 894.6],
-  [-591.7, 891],
-  [-596, 887.4],
-  [-605.4, 879],
+  [-583.2, 895.9],
+  [-585.6, 893.9],
+  [-591.8, 889.1],
+  [-597.4, 884.9],
+  [-603.2, 880.2],
+  [-610.6, 873.2],
   [-617.6, 866],
   [-623.9, 860.2],
   [-627.4, 857.2],
@@ -127,9 +136,9 @@ export const INNER = smooth([
 ]);
 /** Garden wall of Westside Marina, from the cut corner to the bend and past it. */
 export const wallNorth: Point[] = smooth([
-  [-586.6, 899.6],
-  [-591.8, 895.2],
-  [-599, 889],
+  [-586.7, 897.4],
+  [-592.2, 893],
+  [-599, 887.4],
   [-606.2, 882.4],
   [-614, 874],
   [-621.4, 866.2],
@@ -196,20 +205,20 @@ export const glassLine: Point[] = [
 export const BED: [Point[], Point[]] = [
   [
     ...smooth([
-      pearl(-34.6, 20.2),
-      pearl(-20, 20.2),
-      pearl(-7.2, 20.1),
-      pearl(-2.4, 21.2),
-      pearl(-0.4, 22.6),
+      pearl(-34.6, 23.6),
+      pearl(-20, 23.6),
+      pearl(-7.2, 23.5),
+      pearl(-2.4, 24.7),
+      pearl(-0.4, 26),
       [-574.4, 894.8],
     ]),
     ...OUTER,
   ],
   [
     // Paved up to the shop in Zumurud Tower and the drive beside it.
-    pearl(-34.6, 39.35),
-    pearl(-24, 39.35),
-    pearl(-14.2, 39.35),
+    pearl(-34.6, 42.75),
+    pearl(-24, 42.75),
+    pearl(-14.2, 42.75),
     [-571.8, 879],
     ...bedLine,
     ...glassLine,
@@ -355,18 +364,36 @@ export const SOUTH = smooth([
 ]);
 export const west = (list: Point[], from: number, end = -790.4) =>
   list.filter(([x]) => x <= from && x >= end);
+/** Place before the hoarding and the fence of the mosque: `s` metres along the line
+ * of the front of Jannah Place to the south-west, `o` out from it. */
+export const mosque = (s: number, o: number): Point => [
+  -629.2 - 0.676 * s + 0.737 * o,
+  938.3 + 0.737 * s + 0.675 * o,
+];
+/** Beside a line, at a distance that goes over from one value to another. */
+const drawn = (list: Point[], d0: number, d1: number): Point[] => {
+  const [a, b] = [beside(list, d0), beside(list, d1)];
+  return a.map((p, i): Point => {
+    const t = Math.min((i / (a.length - 1)) * 2, 1);
+    return [p[0] + (b[i][0] - p[0]) * t, p[1] + (b[i][1] - p[1]) * t];
+  });
+};
 /** Hoarding and fence, and the kerb before them. */
 export const MOSQUE: [Point[], Point[]] = [
   [
     ...smooth([
       [-622.6, 941],
-      [-622.6, 947],
-      [-624.2, 953.6],
-      [-628, 960.6],
-      [-634, 967],
-      [-641, 973.8],
+      [-622.4, 947],
+      [-622.4, 952.5],
+      [-624.5, 956.4],
+      [-626.6, 957.8],
+      [-628.8, 958.6],
+      [-630.7, 960],
+      [-633, 962.8],
+      [-636.6, 967.2],
+      [-641.3, 973.2],
     ]),
-    ...beside(west(SEBA, -645, -722), 6.3),
+    ...drawn(west(SEBA, -645, -722), 6.3, 5),
     ...beside(west(NORTH, -738), 4.9),
   ],
   [
@@ -446,27 +473,29 @@ export const BLOCK: Point[] = [
     edge(21),
     edge(23.4),
     [-616.6, 927.2],
-    [-613, 929.4],
-    [-608, 930.1],
-    [-601.6, 928.6],
-    [-595.6, 924.6],
-    [-590, 919.4],
-    [-584.4, 912],
-    [-580.6, 905.6],
-    [-579, 902.8],
-    [-579.8, 900.4],
-    [-581.8, 898.5],
+    [-613, 929.6],
+    [-608, 930.4],
+    [-602, 929.3],
+    [-596, 926.4],
+    [-589.9, 921.4],
+    [-584.3, 914.4],
+    [-581, 909.5],
+    [-579.4, 906],
+    [-578.8, 903],
+    [-579.5, 900.3],
+    [-581.2, 897.6],
   ]),
 ];
 /** From the side of the gates back to the mouth of the street. */
 export const wallEast: Point[] = [
   [-617.1, 924.4],
-  [-613, 926.6],
-  [-607.4, 926.4],
-  [-601.6, 923],
-  [-594.4, 915.4],
-  [-586.6, 905.4],
-  [-584.9, 900.3],
+  [-613.5, 926.2],
+  [-608.8, 926],
+  [-604.8, 924.2],
+  [-599.6, 918.9],
+  [-593, 911.4],
+  [-586.4, 903.9],
+  [-586.7, 897.4],
 ];
 /** The line of the fence of the mosque. */
 export const fenceLine = MOSQUE[1].slice(12);
@@ -474,7 +503,7 @@ export const YARD: Point[] = [
   ...wallNorth,
   ...wallWest,
   ...wallSouth,
-  ...wallEast,
+  ...wallEast.slice(1, -1),
 ];
 
 /** Points spaced evenly along a line, `n` steps in all. */

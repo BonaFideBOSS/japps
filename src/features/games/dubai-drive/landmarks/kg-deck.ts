@@ -1,16 +1,7 @@
 // The deck round the foot of KG Tower: a brim of white plates with a slanting
 // balustrade of frosted glass, two pools, hedge, planters and the white wall of
 // the ramp with the name of the house. Same frame as the tower, see kg-kit.ts.
-import {
-  chrome,
-  lamp,
-  louvres,
-  metal,
-  oval,
-  paint,
-  paved,
-  turned,
-} from "./coat";
+import { lamp, louvres, metal, oval, paint, paved, turned } from "./coat";
 import { Faces } from "./jlt-kit";
 import {
   at,
@@ -24,7 +15,7 @@ import {
   WHITE,
 } from "./kg-kit";
 import type { Point } from "./kit";
-import { hedge, planter } from "./street-green";
+import { hedge, plant, planter } from "./street-green";
 import { bollard, pane, pool, rod, type Street, sunbed } from "./street-kit";
 import { letters } from "./street-signs";
 
@@ -61,8 +52,8 @@ export const RIM = path([
   [3.7, -6.7],
   [5.8, -6.95],
 ]);
-const PLATE = slabs("#f3f5f4", 0, 0.1);
-const UNDER = slabs("#e3ddd1", 0, 0.16);
+const PLATE = slabs("#d6d3cb", 0, 0.1);
+const UNDER = slabs("#c2b9a9", 0, 0.12);
 /** The first points of it go round the corner of the lobby. */
 export const LOBBY = 4;
 /** Over the lobby the underside ends at a band of panels. */
@@ -147,8 +138,8 @@ function brim(m: Street) {
     paint("#e6e2d8", 0.1),
   );
   // The glass leans out over the plates.
-  const [low, high] = [inset(RIM, 0.66), inset(RIM, 0.3)];
-  const behind = inset(RIM, 0.36);
+  const [low, high] = [inset(RIM, 0.66), inset(RIM, 0.46)];
+  const behind = inset(RIM, 0.52);
   for (let i = 1; i < RIM.length; i++) {
     const [a, b, c, d] = [low[i - 1], low[i], high[i], high[i - 1]];
     pane(
@@ -156,20 +147,20 @@ function brim(m: Street) {
       [
         [a[0], 6.79, a[1]],
         [b[0], 6.79, b[1]],
-        [c[0], 7.82, c[1]],
-        [d[0], 7.82, d[1]],
+        [c[0], 7.34, c[1]],
+        [d[0], 7.34, d[1]],
       ],
       { hex: "#a9c0b9", body: 0.72 },
     );
     const [e, f] = [behind[i - 1], behind[i]];
     rails.quad(
-      [d[0], 7.86, d[1]],
-      [c[0], 7.86, c[1]],
-      [f[0], 7.86, f[1]],
-      [e[0], 7.86, e[1]],
+      [d[0], 7.38, d[1]],
+      [c[0], 7.38, c[1]],
+      [f[0], 7.38, f[1]],
+      [e[0], 7.38, e[1]],
     );
   }
-  rails.band(high, 7.8, 7.86).into(m, WHITE);
+  rails.band(high, 7.32, 7.38).into(m, WHITE);
 }
 
 const STONES = paved("#a4978d", 0.55, 0.27);
@@ -317,11 +308,29 @@ function furniture(m: Street) {
     pool(m, [u, DECK, -v], 7, "#d9f2dc", 0.5);
   }
   // Clipped hedge behind the glass of the round end.
-  hedge(m, inset(RIM, 1.75).slice(10, 22), DECK, {
+  hedge(m, inset(RIM, 1.75).slice(9, 23), DECK, {
     wide: 1.25,
-    high: 0.95,
-    green: "olive",
+    high: 1.55,
+    green: "ficus",
   });
+  // Bushes that nobody clips, over the corner of the lobby and towards the car park.
+  const wild = inset(RIM, 1.5);
+  for (const k of count(0, 13)) {
+    const s = k / 13;
+    const [a, b] = s < 0.72 ? [wild[0], wild[1]] : [wild[1], wild[2]];
+    const w = s < 0.72 ? s / 0.72 : ((s - 0.72) / 0.28) * 0.75;
+    plant(
+      m,
+      [a[0] + (b[0] - a[0]) * w, DECK, a[1] + (b[1] - a[1]) * w],
+      "bush",
+      {
+        wide: 1.35 + (k % 3) * 0.2,
+        high: 1.55 + ((k * 5) % 4) * 0.22,
+        green: k % 3 ? "ficus" : "olive",
+        seed: k + 40,
+      },
+    );
+  }
   // White troughs with small trees close the deck towards the hotel.
   for (const i of count(0, 5)) {
     const t = 1.3 + i * 2.55;
@@ -389,26 +398,51 @@ export function kgDeck(m: Street) {
   ];
   m.plate({ y: WALL + 0.62, p: floor }, paint("#b5b1ab", 0.05));
   m.plate({ y: WALL + 0.02, p: floor }, paint("#4a4843", 0.05));
-  // Black posts and a dark back wall below it, small lamps in the ceiling.
+  // Below it an open hall for cars: black posts of granite, light strips in the
+  // ceiling, far back a brown wall with the pale doors of the lifts.
   new Faces()
     .band(
       path([
-        [51.5, 2.5],
-        [50.5, 7.4],
-        [29.5, 9],
+        [51.5, 1.5],
+        [50.8, 3.2],
+        [29.5, 3.6],
       ]),
       -0.6,
       WALL,
     )
-    .into(m, BLACK);
+    .into(m, paint("#131110", 0.03));
+  for (const [u, wide] of [
+    [46.2, 1.9],
+    [41.5, 1.1],
+    [34.2, 1.9],
+  ])
+    m.box([u, 0, -3.62], [wide, 2.4, 0.06], paint("#5f594d", 0.2));
   for (const u of [49.1, 44.6, 39.8, 35, 30.4]) {
     const v = 15.2 + (49.9 - u) * 0.053;
-    m.box([u, -0.6, -v], [0.75, WALL + 0.6, 0.75], paint("#1c1d20", 0.25));
-    m.box(
-      [u + 2.3, WALL - 0.03, 3 - v],
-      [0.24, 0.04, 0.24],
-      lamp("#fff1d6", 1.2),
-    );
+    for (const back of [0, 6.2]) {
+      m.box(
+        [u, -0.6, back - v],
+        [0.7, WALL + 0.6, 0.7],
+        paint("#17181a", 0.22),
+      );
+      // Polish on the side of the street.
+      pane(
+        m,
+        [
+          [u + 0.33, 0.1, back - v - 0.36],
+          [u - 0.33, 0.1, back - v - 0.36],
+          [u - 0.33, WALL, back - v - 0.36],
+          [u + 0.33, WALL, back - v - 0.36],
+        ],
+        { hex: "#000000", body: 0 },
+      );
+    }
+    for (const back of [1.4, 4.6, 8])
+      m.box(
+        [u + 2.3, WALL - 0.03, back - v],
+        [1.3, 0.04, 0.12],
+        lamp("#fff1d6", 1.3),
+      );
   }
   hedge(m, inset(RAMP, 0.95).slice(1), WALL + 0.62, { wide: 0.7, high: 0.9 });
   const turn = Math.PI - 0.053;
@@ -418,8 +452,8 @@ export function kgDeck(m: Street) {
     y,
     -(15.9 + (49.9 - u) * 0.053),
   ];
-  letters(m, "KG", on(44.9, 5.6), turn, { ...blue, high: 1.12, wide: 2.35 });
-  letters(m, "TOWER", on(41.75, 5.32), turn, {
+  letters(m, "KG", on(45.15, 5.6), turn, { ...blue, high: 1.12, wide: 2.35 });
+  letters(m, "TOWER", on(42.05, 5.32), turn, {
     ...blue,
     high: 0.56,
     wide: 3.1,
@@ -428,7 +462,7 @@ export function kgDeck(m: Street) {
 
 /** Round columns of polished steel under the brim, rings at head and foot. */
 export function column(m: Street, u: number, v: number, foot: number) {
-  const steel = chrome("#8e949b");
+  const steel = metal("#c3c8cb", 0.12);
   const at: [number, number, number] = [u, 0, -v];
   turned(
     m,

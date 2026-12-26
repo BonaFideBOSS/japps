@@ -159,12 +159,12 @@ const STEM: Pier["shape"] = [
 ];
 /** The same for the outer columns of the portal, which open to one side only. */
 const SIDE: Pier["shape"] = [
-  [-0.8, -1.3, 1.3],
-  [5.5, -1.3, 1.3],
-  [7.5, -1.3, 1.6],
-  [9.3, -1.3, 2.15],
-  [10.7, -1.3, 2.85],
-  [11.7, -1.3, 3.55],
+  [-0.8, -0.95, 0.95],
+  [5.5, -0.95, 0.95],
+  [7.5, -0.95, 1.2],
+  [9.3, -0.95, 1.7],
+  [10.7, -0.95, 2.35],
+  [11.7, -0.95, 3],
 ];
 
 function columns(m: Street) {
@@ -176,7 +176,8 @@ function columns(m: Street) {
     const [x, , z] = place(s, back, 0);
     pier(m, [x, z], turn(s), look);
   };
-  for (const s of [15.8, 48.3, 80.8, 113.3, 145.8, 178.3, 274.4, 314.8, 342]) {
+  // The last one stands between the two loops that pass below.
+  for (const s of [15.8, 48.3, 75, 106, 137, 178.3, 274.4, 314.8, 339.4]) {
     // Where the road falls the columns are shorter, all with the same head.
     const fall = top(s) - 17.25;
     const shape = STEM.map(([y, l, r]): [number, number, number] => [
@@ -212,15 +213,15 @@ function columns(m: Street) {
   }
   // The portal: a beam across the lane and the raised road on three columns.
   const s = 213;
-  put(s, -2.05, { shape: SIDE, deep: 3.1, ribs: [0.9, 0.35], aside: 0.35 });
+  put(s, -2.05, { shape: SIDE, deep: 1.9, ribs: [0.9, 0.35], aside: 0.35 });
   put(s, 10.6, {
     shape: SIDE.map(([y, , r]) => [y, -r, r]),
-    deep: 3.1,
+    deep: 1.9,
     ribs: [1.1, 0.4],
   });
   put(s, 24, {
     shape: SIDE.map(([y, l, r]) => [y, -r, -l]),
-    deep: 3.1,
+    deep: 1.9,
     ribs: [0.9, 0.35],
     aside: -0.35,
   });
@@ -303,15 +304,16 @@ function boards(m: Street) {
   };
   const steel = metal("#8f9496", 0.05);
   const s = 318;
-  const foot = place(s, 7.1, top(s));
+  const foot = place(s, 8.45, top(s));
   rod(
     m,
     [
-      [7.1, 0],
-      [7.1, 5.4],
-      [7.35, 6.4],
-      [8.1, 7.1],
-      [9, 7.35],
+      // Its foot stands beside the barrier, off the lane.
+      [8.45, 0],
+      [8.45, 5.4],
+      [8.65, 6.4],
+      [9.2, 7.1],
+      [9.9, 7.35],
       [11.6, 7.4],
     ].map(([back, y]) => place(s, back, foot[1] + y)),
     0.17,
@@ -329,8 +331,17 @@ function boards(m: Street) {
     ],
   });
   const g = 241;
-  for (const back of [9.4, 12]) {
-    const [x, y, z] = place(g, back, top(g));
+  // Both posts stand on the strip beside the barrier, arms carry the board.
+  for (const y of [9.9, 12.9])
+    rod(
+      m,
+      [9.4, 12.7].map((back) => place(g, back, top(g) + y)),
+      0.09,
+      steel,
+      6,
+    );
+  for (const along of [0, 1.2]) {
+    const [x, y, z] = place(g + along, 9.4, top(g));
     turned(
       m,
       [x, y, z],

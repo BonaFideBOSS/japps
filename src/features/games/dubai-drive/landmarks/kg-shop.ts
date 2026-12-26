@@ -2,17 +2,25 @@
 // with its boards, prints on the curved windows, black stone steps with white
 // lines. Same frame as the tower, see kg-kit.ts; measured on photographs from the
 // street, December 2026.
-import { type Finish, lamp, paint, paved, type Vec } from "./coat";
+import { type Finish, facade, lamp, paint, paved, type Vec } from "./coat";
 import { Faces } from "./jlt-kit";
 import { column } from "./kg-deck";
-import { at, count, inset, polish, Skin } from "./kg-kit";
+import { at, count, inset, polish, Skin, soft } from "./kg-kit";
 import type { Point } from "./kit";
 import { ROOMS, roomPane } from "./shop-front";
-import { pool, type Street } from "./street-kit";
+import { pane, pool, type Street } from "./street-kit";
 import { board, letters } from "./street-signs";
 
 const path = (list: Point[]) => list.map(([u, v]) => at(u, v));
 const GRANITE = paved("#26282b", 1.1, 0.6);
+/** Polished black tiles that mirror the street, thin joints between them. */
+const TILES = facade("#0a0b0c", "#0e0f11", {
+  pane: 0.6,
+  storey: 0.48,
+  band: 0.012,
+  pier: 0.01,
+  depth: 0,
+});
 const BLACK = paint("#1b1c1e", 0.05);
 const SLATE = paint("#4d5359", 0.3);
 const RED = "#c81e2a";
@@ -27,19 +35,22 @@ export const front = (s: number, d: number): Point =>
 export const FRONT_TURN = Math.PI + 0.406;
 
 /** Foot of the round end, and the windows that stand back above it. */
-const PLINTH = path([
-  [-0.51, 18.57],
-  [-1.94, 17.36],
-  [-2.83, 16.76],
-  [-3.67, 15.65],
-  [-4.69, 14.01],
-  [-5.46, 12.09],
-  [-5.86, 11.08],
-  [-5.95, 9.5],
-  [-6, 7.3],
-  [-5.83, 5.73],
-  [-5.42, 3.41],
-]);
+const PLINTH = soft(
+  path([
+    [-0.51, 18.57],
+    [-1.94, 17.36],
+    [-2.83, 16.76],
+    [-3.67, 15.65],
+    [-4.69, 14.01],
+    [-5.46, 12.09],
+    [-5.86, 11.08],
+    [-5.95, 9.5],
+    [-6, 7.3],
+    [-5.83, 5.73],
+    [-5.42, 3.41],
+  ]),
+  3,
+);
 const GLASS = inset(PLINTH, 0.35);
 /** Beyond the plinth the wall bends on to the corner at the lane. */
 export const BEND = path([
@@ -266,8 +277,23 @@ function wall(
 }
 
 function roundEnd(m: Street) {
-  const f = new Faces();
-  f.band(PLINTH, -0.6, 1.33).into(m, GRANITE);
+  // Polished black tiles bend with the wall, a low clear pane on top.
+  const foot = track(PLINTH);
+  wall(m, foot, [0, foot.long], [-0.6, 1.33], TILES);
+  for (const [a, b] of count(1, PLINTH.length - 1).map((i) => [
+    PLINTH[i - 1],
+    PLINTH[i],
+  ]))
+    pane(
+      m,
+      [
+        [a[0], 1.34, a[1] - 0.05],
+        [b[0], 1.34, b[1] - 0.05],
+        [b[0], 1.66, b[1] - 0.05],
+        [a[0], 1.66, a[1] - 0.05],
+      ],
+      { hex: "#a9c4bf", body: 0.12 },
+    );
   const lid = new Faces();
   for (let i = 1; i < PLINTH.length; i++) {
     const [a, b, c, d] = [PLINTH[i - 1], PLINTH[i], GLASS[i], GLASS[i - 1]];
@@ -327,14 +353,17 @@ function roundEnd(m: Street) {
     letters(m, "ڤيڤا", [0, 0.05, 0.02], 0, { high: 0.3, color: "#f0c9c4" });
   });
   // The second board hangs before that wall, under the brim.
-  const line = path([
-    [-6.5, 5.65],
-    [-5.95, 4.33],
-    [-5.5, 2.2],
-    [-4.7, 1],
-    [-3.35, -0.55],
-    [-1.45, -2.55],
-  ]);
+  const line = soft(
+    path([
+      [-6.5, 5.65],
+      [-5.95, 4.33],
+      [-5.5, 2.2],
+      [-4.7, 1],
+      [-3.35, -0.55],
+      [-1.45, -2.55],
+    ]),
+    3,
+  );
   const over = track(line);
   hang(m, line, [3.62, 5.12]);
   square(m, [...lift(over(0.7, 0.01), 4.35)], over(0.7)[1], 1.38);
@@ -459,14 +488,15 @@ function shopWall(m: Street) {
   // Doors stand open: the lit shop with its shelves behind them.
   const door = ([s0, s1]: Point, dark = false) => {
     const w = (s0 - s1) / 2;
-    m.at(...put((s0 + s1) / 2, FLOOR, 0.02), FRONT_TURN, () =>
+    // A room counts from its own left foot.
+    m.at(...put(s0, FLOOR, 0.02), FRONT_TURN, () =>
       roomPane(
         m,
         [
-          [-w, 0],
-          [w, 0],
-          [w, 1.98],
-          [-w, 1.98],
+          [0, 0],
+          [w * 2, 0],
+          [w * 2, 1.98],
+          [0, 1.98],
         ],
         {
           room: dark ? ROOMS.lobby : ROOMS.supermarket,

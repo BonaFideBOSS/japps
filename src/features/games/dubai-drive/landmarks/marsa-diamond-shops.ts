@@ -284,7 +284,7 @@ function garments(m: Street) {
 /** Canopy over the entrance: sheets of metal bent like a hull, the name on its edge. */
 function canopy(m: Street) {
   const [x0, x1] = [18.6, 29.6];
-  const skin = hung("#a9a7a1", 1.1, 5, 0.95);
+  const skin = hung("#7d8184", 1.1, 5, 0.95);
   const reach = (u: number) =>
     2.5 * (1 - 0.55 * Math.max(0, (u - 0.72) / 0.28) ** 2);
   const low = (u: number, v: number) => {
@@ -311,14 +311,15 @@ function canopy(m: Street) {
       const [x, y, z] = edge(0, u ? v : v);
       return [x, u ? 4.83 : y, z];
     },
-    hung("#d3d3d0", 1.1, 5, 0.95),
+    hung("#8b8f91", 1.1, 5, 0.95),
   );
   const bold = {
     high: 0.36,
     font: "bold",
     deep: 0.09,
-    color: "#232326",
-    side: "#17171a",
+    color: "#dfe2e3",
+    side: "#8f9496",
+    metal: true,
     free: true,
   } as const;
   letters(m, "Marina Diamond 2", [22.8, 4.62, 2.53], 0, { ...bold, wide: 3.9 });
@@ -459,13 +460,20 @@ function junction(m: Street, l: number) {
   field(m, [13, 14.5], [0, FASCIA], Z - 2.4, paint("#4a4744"), 0.1);
   field(m, [14.5, 18.4], [0, FASCIA], Z, STONE, 0.3);
   field(m, [14.5, 18.4], [0, 1.4], Z + 0.3, GRANITE, 0.05);
-  m.at(17, 0, -0.75, 0, () => {
-    m.box([0, 0.06, 0], [1.45, 1.55, 0.95], paint("#1d6fb8", 0.1));
-    m.box([0, 1.61, -0.05], [1.5, 0.1, 1.05], paint("#195f9f", 0.1));
-    field(m, [-0.5, 0.15], [0.55, 1.25], 0.476, paint("#7b4a2a", 0.1), 0.012);
-    m.box([0.42, 1.05, 0.48], [0.34, 0.3, 0.04], paint("#14507f"));
-    letters(m, "CLOTHES", [-0.18, 0.4, 0.482], 0, {
-      high: 0.1,
+  // Light blue box with soft edges and a brown window, beside the slope.
+  m.at(17.45, 0, -0.72, 0, () => {
+    const blue = paint("#2f8fd6", 0.12);
+    m.box([0, 0.08, 0], [0.82, 1.5, 0.86], blue);
+    m.box([0, 1.58, 0], [0.74, 0.07, 0.78], blue);
+    m.box([0, 1.65, 0], [0.6, 0.04, 0.64], blue);
+    m.box([0, 0, 0], [0.7, 0.08, 0.74], paint("#1c4e78"));
+    field(m, [-0.32, 0.32], [0.78, 1.4], 0.431, paint("#8a4f26", 0.25), 0.012);
+    for (const e of [-1, 1])
+      m.at(e * 0.411, 0, 0, (e * Math.PI) / 2, () =>
+        field(m, [-0.32, 0.32], [0.78, 1.4], 0, paint("#8a4f26", 0.25), 0.012),
+      );
+    letters(m, "CLOTHES", [0, 0.6, 0.436], 0, {
+      high: 0.09,
       font: "bold",
       color: "#f4f3ee",
     });

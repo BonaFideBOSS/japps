@@ -217,22 +217,29 @@ export function parkingSign(m: Street, at: Vec, turn: number, code: string) {
 const up = ([x, z]: Point, y = 0): Vec => [x, y, z];
 
 export const streetScenes = [
-  scene("Wave fence of King Salman Street", [299, -627], 220, (m, p) =>
+  scene("Wave fence of King Salman Street", [306, -627], 220, (m, p) =>
+    // In the median, a metre beside the lanes to the north.
     waveFence(
       m,
       (
         [
-          [268, -565],
-          [286, -594],
-          [303, -623],
-          [318, -650],
-          [330, -690],
+          [265, -568.8],
+          [277.2, -578.8],
+          [289.7, -590.3],
+          [301.6, -603.4],
+          [311.7, -616.8],
+          [320.7, -631.3],
+          [327.8, -645.3],
+          [333.4, -659],
+          [338.1, -673.8],
+          [341.1, -688.2],
         ] as Point[]
       ).map(p),
     ),
   ),
   scene("Garden wall of Al Mesk Tower", [997, -730], 300, (m, p) => {
-    const [a, b] = [p([1010, -690]), p([985, -770])];
+    // From the turning circle to the pavement of the street, past the low house.
+    const [a, b] = [p([1003.6, -720]), p([989, -757.1])];
     gardenWall(m, a, b, {
       high: 3.6,
       more: 0.6,
@@ -243,14 +250,18 @@ export const streetScenes = [
     });
     // Towards the street a stepped bed: hedges, cushion trees, low cover.
     const off = (q: Point, d: number): Point => [
-      q[0] + d * 0.955,
-      q[1] + d * -0.298,
+      q[0] + d * 0.931,
+      q[1] + d * -0.366,
     ];
     trimmed(m, [off(b, 0.4), off(a, 0.4)], 0, { wide: 0.9, high: 1.1 });
     trimmed(m, [off(b, 2.7), off(a, 2.7)], 0, { wide: 0.7, high: 0.6 });
     cushions(m, off(a, 1.9), off(b, 1.9), 10, 0.1);
-    trimmed(m, [off(b, -1.4), off(a, -1.4)], 4.1, { wide: 1, high: 0.8 });
-    parkingSign(m, up(off(p([1003, -712]), 6.2)), 1.2, "393C");
+    // Behind it a hedge on thin stems looks over the wall.
+    const back = [off(b, -1.4), off(a, -1.4)];
+    trimmed(m, back, 4.1, { wide: 1, high: 0.8 });
+    for (const { a: stem } of paced(back, 2.2))
+      m.bar([up(stem), up(stem, 4.3)], 0.06, paint("#6d5945"), 6);
+    parkingSign(m, up(p([1008.9, -713.8])), 1.2, "393C");
     // White sails over the playground behind the wall.
     for (const [x, z] of [
       [984, -724],
@@ -279,7 +290,8 @@ export const streetScenes = [
     });
   }),
   scene("Walls with ball lamps", [532, -204], 260, (m, p) => {
-    gardenWall(m, p([505, -180]), p([560, -228]), {
+    // It begins beyond the lanes that lead in to the houses, before their corner.
+    gardenWall(m, p([526, -195.8]), p([560, -228]), {
       high: 1.7,
       pier: 6,
       wide: 0.6,
@@ -289,8 +301,9 @@ export const streetScenes = [
     });
     trafficSign(m, "walk-cycle", up(p([530, -188])), 0.9);
   }),
-  scene("Signs at Murjan Avenue", [164, -458], 200, (m, p) => {
-    directionBoard(m, up(p([160, -455])), 2.4, {
+  scene("Signs at Murjan Avenue", [152, -470], 200, (m, p) => {
+    // On the lawn beside the lanes to the south, before the avenue leaves them.
+    directionBoard(m, up(p([152.6, -472.5])), 2.4, {
       w: 3.6,
       lines: [
         {
@@ -300,7 +313,7 @@ export const streetScenes = [
         },
       ],
     });
-    const post = p([168, -462]);
+    const post = p([150.5, -466.6]);
     m.box(up(post), [0.34, 2.2, 0.34], ribs("#cfc4ac", 0.11, "#7d725e"), 0.4);
     m.box(up(post, 2.2), [0.42, 0.5, 0.42], paint("#1d2f63", 0.2), 0.4);
     signpost(m, up([post[0], post[1] + 0.02]), [
@@ -351,10 +364,11 @@ export const streetScenes = [
     });
     parkingSign(m, up(p([789, -1052.6])), 2.6, "392A");
   }),
-  scene("Parking ground at Al Daal Street", [355, -672], 150, (m, p) => {
+  scene("Parking ground at Al Daal Street", [362, -680], 150, (m, p) => {
     let last: Point | null = null;
     for (let i = 0; i < 8; i++) {
-      const q = p([349 + i * 1.9, -679 + i * 2.1]);
+      // Along the outer kerb of the slip road.
+      const q = p([360.3 + i * 0.75 - i * i * 0.004, -669.6 - i * 2.77]);
       for (let k = 0; k < 5; k++)
         m.bar(
           [up(q, k * 0.2), up(q, (k + 1) * 0.2)],
@@ -421,19 +435,20 @@ export const streetScenes = [
   scene("Benches before Marina Quays", [-327, 84], 140, (m, p) => {
     const slats = ribs("#3a3431", 0.09, "#151312");
     const seat = ribs("#7a4332", 0.11, "#2a1510");
-    for (const [x, z] of [
-      [-322, 72],
-      [-323.6, 76],
-      [-330, 90],
-      [-332, 95],
-    ] as Point[]) {
+    // In a row along the kerb, at the back of the pavement.
+    for (const [x, z, turn] of [
+      [-314.75, 74.4, 1.22],
+      [-316.9, 80, 1.22],
+      [-323.55, 92.75, 1.13],
+      [-325.9, 97.75, 1.13],
+    ]) {
       const [u, v] = p([x, z]);
-      m.at(u, 0, v, 0.32, () => {
-        m.box([0, 0.03, 0], [2.6, 0.4, 0.86], slats);
+      m.at(u, 0.14, v, turn, () => {
+        m.box([0, -0.2, 0], [2.6, 0.63, 0.86], slats);
         m.box([0, 0.43, 0], [2.6, 0.06, 0.9], seat);
         m.bar(
           [
-            [1.3, 0.03, 0],
+            [1.3, -0.2, 0],
             [1.3, 0.43, 0],
           ],
           0.43,

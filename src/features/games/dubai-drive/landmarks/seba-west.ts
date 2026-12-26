@@ -20,10 +20,10 @@ const TAN = paint("#c0a088", 0.04);
 /** White house of the transformers: louvre doors to the street and to the drive. */
 export function substation(m: Street, to: To) {
   const ring: Point[] = [
-    [-1062.5, 947.2],
-    [-1068.9, 945.5],
-    [-1071.8, 956.4],
-    [-1065.4, 958.1],
+    [-1067.8, 945.8],
+    [-1074.2, 944.1],
+    [-1077.1, 955],
+    [-1070.7, 956.7],
   ];
   const y = paving(-1066, 950) - 0.1;
   const p = ring.map(to);
@@ -65,20 +65,20 @@ export function substation(m: Street, to: To) {
   m.plate({ y: y + high - 0.1, p }, paint("#bdb9ae"));
   // Blue round sign on its post and a slatted bin at the corner before the recess.
   {
-    const [u, w] = to([-1054.9, 946.2]);
+    const [u, w] = to([-1060.2, 944.8]);
     trafficSign(m, "keep-right", [u, y + 0.08, w], 1.2, {
       high: 2.5,
       size: 0.6,
     });
-    const [b, d] = to([-1056.1, 946]);
+    const [b, d] = to([-1061.4, 944.6]);
     drumBin(m, [b, y + 0.08, d], 0.3);
   }
   // Kerb in yellow and black round the fenced recess.
   const list: Point[] = [
-    [-1053, 949.6],
-    [-1056, 949.35],
-    [-1058.8, 949],
-    [-1061.3, 949.1],
+    [-1058.3, 948.2],
+    [-1061.3, 947.95],
+    [-1064.1, 947.6],
+    [-1066.6, 947.7],
   ];
   for (let i = 1; i < list.length; i++) {
     const [a, b] = [to(list[i - 1]), to(list[i])];
@@ -107,16 +107,16 @@ export function darkYard(m: Street, to: To) {
   const cap = paint("#71767c", 0.04);
   const wall: [Point, Point][] = [
     [
-      [-1082.9, 960.3],
-      [-1079.4, 944],
+      [-1088.2, 958.9],
+      [-1084.7, 942.6],
     ],
     [
-      [-1079.4, 944],
-      [-1073.2, 945.2],
+      [-1084.7, 942.6],
+      [-1078.5, 943.8],
     ],
     [
-      [-1073.2, 945.2],
-      [-1068.9, 945.5],
+      [-1078.5, 943.8],
+      [-1074.2, 944.1],
     ],
   ];
   // Both faces, the street seen from outside, the yard from within.
@@ -142,7 +142,7 @@ export function darkYard(m: Street, to: To) {
       },
       y,
     );
-  const [x, z] = to([-1058.6, 975.4]);
+  const [x, z] = to([-1063.9, 974]);
   const turn = Math.atan2(-6.1, 21.4);
   const dark = paint("#4d5157", 0.03);
   m.at(x, y, z, turn, () => {
@@ -160,7 +160,7 @@ export function darkYard(m: Street, to: To) {
       );
   });
   // White flat roof over glass towards the car park, west of the dark house.
-  const [u, w] = to([-1078.4, 973.6]);
+  const [u, w] = to([-1083.7, 972.2]);
   m.at(u, y, w, turn, () => {
     m.box([0, 6, 0], [12.6, 0.7, 13], WHITE);
     m.box([0, -0.3, -0.6], [11, 6.3, 10.6], tile("#23282c", 0));
@@ -172,9 +172,9 @@ export function darkYard(m: Street, to: To) {
 /** Pale block, tan wall and the steps at the western door of Al Husn. */
 export function westernEnd(m: Street, to: To) {
   const y = paving(-1143, 902) - 0.05;
-  const a: Point = [-1149.4, 896.8];
-  const b: Point = [-1140.6, 899.4];
-  const c: Point = [-1136.8, 886.4];
+  const a: Point = [-1149.4, 897.7];
+  const b: Point = [-1140.6, 900.3];
+  const c: Point = [-1136.8, 887.3];
   const slits: Rect[] = [
     [1.4, 1.2, 1.9, 5.4],
     [3, 1.2, 3.5, 5.4],
@@ -193,13 +193,13 @@ export function westernEnd(m: Street, to: To) {
   );
   onWall(m, to(b), to(c), (f) => f.wall([0, -0.4, f.wide, 7], PALE), y);
   m.plate(
-    { y: y + 6.7, p: [a, b, c, [-1145.6, 883.8] as Point].map(to) },
+    { y: y + 6.7, p: [a, b, c, [-1145.6, 884.7] as Point].map(to) },
     paint("#b8b3a7"),
   );
   // Tan wall towards the pavement, open beside the steps.
   for (const [p, q, high] of [
-    [[-1158, 896.6], [-1141.4, 901.6], 2.5],
-    [[-1141.4, 901.6], [-1140.4, 898.4], 2.5],
+    [[-1158, 897.5], [-1141.4, 902.5], 2.5],
+    [[-1141.4, 902.5], [-1140.4, 899.3], 2.5],
   ] as [Point, Point, number][])
     onWall(
       m,
@@ -213,8 +213,8 @@ export function westernEnd(m: Street, to: To) {
     );
   onWall(
     m,
-    to([-1141.2, 902]),
-    to([-1136.6, 903.4]),
+    to([-1141.2, 902.9]),
+    to([-1136.6, 904.3]),
     (f) => {
       const slab = tile("#54585c", 0.02);
       for (let i = 0; i < 5; i++)

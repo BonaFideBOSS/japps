@@ -127,12 +127,22 @@ day: morning, day, afternoon, sunset, dusk and night.
   with a touch of green or blue, lit from the ceiling, in groups as wide as a room. Far
   off, where a pixel holds many rooms, groups keep their own mean, so nothing sparkles.
 - **Weather** (`weather.ts`, chosen in the panel, `World.setWeather`): each kind changes the
-  light of the hour (`under`) and three uniforms. Morning fog lies on the ground up to about
+  light of the hour (`under`) and a few uniforms. Morning fog lies on the ground up to about
   100 m with a rolling top, so that towers stand out of it (`fogLeft`, `fogLight`,
-  `fogSun`); rain covers the sky, darkens the ground and stands in its hollows (`soak`),
-  where the small mirror picture of the lakes now lies in the street; a dust storm and the
-  haze of summer are thicker air in other colours, with the summer sun overhead. Under a
+  `fogSun`); the dust of a storm is the same, thinner and 1.5 km high. Both are brighter
+  overhead than along the ground. Rain covers the sky, darkens the ground and stands in its
+  hollows (`soak`), where the small mirror picture of the lakes now lies in the street in
+  place of the plain sky. The haze of summer is thicker air under a sun overhead. Under a
   clear sky nothing of this costs anything.
+- **Dry under a roof**: on a rainy day light falls from straight above, so the shadow maps
+  that exist anyway tell what lies under a bridge, an arcade or a canopy. Level ground looks
+  around itself in them (`rained`): it stays dry, with a soft edge 2 m wide, while masts and
+  signs keep nothing dry. Drops ask the same map where they are and end there
+  (`Rain.shelter`). Leaves are left out of the maps in the rain, because it drips through.
+- **What weather is measured on**: 47 press photographs of Dubai. Dust is nearly grey
+  there, not orange, and takes half of all contrast on 0.5 to 1.2 km. Fog is a cool grey, a
+  third brighter overhead, and half of the contrast is gone after some 90 m. Rain hardly
+  dims the distance: Burj Khalifa keeps more than half of its contrast from Al Quoz.
 - **Lakes and canals** at night are black and draw every lamp out into a long line: the
   small mirror picture is smeared up and down once (`still-water.ts`), and nearby each
   ripple shows a sharp piece of it. Lamps on promenades light their ground and the water.

@@ -2,7 +2,7 @@
 // a wave from floor to floor, on a two-storey foot of green glass, under a round
 // crown with an open gallery. The waves were laid flat from photographs from the
 // street of December 2026; the side towards the harbour follows the front (a guess).
-import { type Finish, metal, paint } from "./coat";
+import { type Finish, metal, paint, paved } from "./coat";
 import type { Point } from "./kit";
 import {
   chest,
@@ -41,7 +41,9 @@ const FLOOR = paint("#a89d8d", 0.05);
 const WALL = paint("#d8cdbc", 0.12);
 const STEEL = metal("#b7bcbe", 0.05);
 const BLUE = { hex: "#1e6390", body: 0.84 };
-const WINDOW = { frame: "#e8e6e0", glass: "#3a6684", bar: 0.09, depth: 0.05 };
+/** Stone of the pillars at the corners of the foot, grey slabs with joints. */
+const PILLAR = paved("#a6a9ac", 1.2, 0.9, 0.08);
+const WINDOW = { frame: "#e9e3d5", glass: "#38648c", bar: 0.08, depth: 0.05 };
 const TEAL = { frame: "#123f40", glass: "#0f6964", bar: 0.03, depth: 0.02 };
 
 interface Bead {
@@ -167,20 +169,20 @@ function balconies(m: Street) {
   ];
   for (const k of count(0, STOREYS - 1)) {
     const y = FIRST + F * k;
-    // The whole curve where one walks below it, every second point higher up.
+    // The edge keeps its whole curve; high up its floor and underside are coarser.
     const low = k < 6;
-    const thin = (path: Point[]) =>
-      low ? path : path.filter((_, i) => !(i % 2) || i === path.length - 1);
-    const edge = thin(ring(0, k));
+    const thin = (path: Point[], step: number) =>
+      path.filter((_, i) => !(i % step) || i === path.length - 1);
+    const edge = ring(0, k);
     white.band(edge, y, y + 0.86);
     if (low) {
       const back = ring(-0.16, k);
       if (k < 3) flat(white, ring(0, k), back, y, false);
       dark.band(back, y - 0.12, y);
       fan(soffit, back, y - 0.12, false);
-    } else fan(soffit, edge, y, false);
-    fan(floor, edge, y + 0.86, true);
-    const rail = thin(ring(-0.09, k));
+    } else fan(soffit, thin(edge, 2), y, false);
+    fan(floor, thin(edge, 3), y + 0.84, true);
+    const rail = ring(-0.09, k);
     for (let i = 1; i < rail.length; i++) {
       const [a, b] = [rail[i - 1], rail[i]];
       pane(
@@ -252,7 +254,7 @@ function rooms(m: Street) {
           m,
           [(w - wide) / 2, (w + wide) / 2, y, y + 2.42],
           0.05,
-          [2, 1],
+          [Math.round(wide / 0.95), 1],
           WINDOW,
         );
       }
@@ -275,13 +277,13 @@ function rooms(m: Street) {
         bay(
           curve(cuts[i - 1]),
           curve(cuts[i]),
-          i === 1 || i === 6 ? 1.9 : 2.5,
+          i === 1 || i === 6 ? 2.1 : i === 2 || i === 5 ? 2.8 : 3.6,
           s > 0,
         );
       m.at(SIDE - 2.2, 0, 0, Math.PI / 2, () => {
         for (const i of count(0, 7)) {
           const x = -14.4 + i * 4.1;
-          bay([x - 1.9, 0], [x + 1.9, 0], i % 3 === 1 ? 3 : 2.4);
+          bay([x - 1.9, 0], [x + 1.9, 0], i % 3 === 1 ? 3.3 : 2.8);
         }
       });
     });
@@ -324,11 +326,17 @@ function rooms(m: Street) {
   blade.into(m, paint("#8f9496", 0.06));
 }
 
+/**
+ * The drive along the harbour passes below the back of the tower, as mapped: the
+ * foot is open there from one long side to the other, between these two walls.
+ */
+const PASSAGE = { near: -9, far: -18.6 };
+
 /** Foot of green glass in steps, held at its corners by steel buttons. */
 function foot(m: Street) {
   const steps: [Point, Point][] = [
     [
-      [-11.5, 19.3],
+      [-12.2, 19.3],
       [-8, 19.3],
     ],
     [
@@ -361,7 +369,7 @@ function foot(m: Street) {
     ],
     [
       [8, 19.3],
-      [11.5, 19.3],
+      [12.2, 19.3],
     ],
   ];
   const glass = (a: Point, b: Point, close: boolean) =>
@@ -405,19 +413,24 @@ function foot(m: Street) {
   for (const s of [1, -1])
     m.at(0, 0, 0, s > 0 ? 0 : Math.PI, () => {
       for (const [a, b] of steps) glass(a, b, s > 0);
+      // Those at the back stand beyond the drive.
+      const out = s > 0 ? 0 : 1.7;
       for (const x of [-1, 1])
         chest(
           m,
-          [Math.min(x * 11.5, x * 12.1), Math.max(x * 11.5, x * 12.1)],
+          [Math.min(x * 12.2, x * 13.2), Math.max(x * 12.2, x * 13.2)],
           [-0.4, FIRST - 0.13],
-          [17.6, 19.5],
-          WHITE,
+          [17.6 + out, 19.6 + out],
+          PILLAR,
         );
-      // Long side: glass between white piers.
+      // Long side: glass between white piers, up to the drive.
+      const [from, to] = s > 0 ? [-17.4, -PASSAGE.near] : [PASSAGE.near, 17.4];
       m.at(11.6, 0, 0, Math.PI / 2, () => {
         for (const i of count(0, 5)) {
           const x = -17.4 + i * 5.8;
-          glass([x + 0.35, 0], [x + 5.45, 0], false);
+          const [a, b] = [Math.max(x + 0.35, from), Math.min(x + 5.45, to)];
+          if (b - a > 1) glass([a, 0], [b, 0], false);
+          if (x < from || x > to) continue;
           chest(
             m,
             [x - 0.35, x + 0.35],
@@ -428,18 +441,27 @@ function foot(m: Street) {
         }
       });
     });
-  m.solid(
-    [
-      [-11, 18.9],
-      [11, 18.9],
-      [11, -18.9],
-      [-11, -18.9],
-    ],
-    0,
-    FIRST - 0.2,
-    paint("#24403f", 0.1),
-    SOFFIT,
-  );
+  for (const [z0, z1] of [
+    [PASSAGE.near, 18.9],
+    [-18.9, PASSAGE.far],
+  ])
+    m.solid(
+      [
+        [-11, z1],
+        [11, z1],
+        [11, z0],
+        [-11, z0],
+      ],
+      0,
+      FIRST - 0.2,
+      paint("#24403f", 0.1),
+      SOFFIT,
+    );
+  // The wall towards the drive, and white beams over both its mouths.
+  glass([11.5, PASSAGE.near - 0.2], [-11.5, PASSAGE.near - 0.2], false);
+  const wide = PASSAGE.near - PASSAGE.far;
+  for (const x of [-11.6, 11.6])
+    m.box([x, 7.55, PASSAGE.near - wide / 2], [0.24, FIRST - 7.7, wide], WHITE);
 }
 
 /** Round crown: a ring, an open gallery on posts, white panels, a broad lid. */

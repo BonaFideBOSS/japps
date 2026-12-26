@@ -24,9 +24,9 @@ const IRON = paint("#1e1d1d", 0.04);
 const WARM = lamp("#ffe3b0", 0.8);
 
 /** Height of the low wall with its coping, of the piers, and of the iron on it. */
-const LOW = 0.62;
-const PIER = 1.98;
-const RISE = 1.24;
+const LOW = 0.42;
+const PIER = 1.4;
+const RISE = 1;
 
 /** Coping or cap: a slab that swells and draws in again, over a path or square. */
 function moulding(
@@ -80,7 +80,7 @@ function curl(
  * between them. Spears, leaves and scrolls are in `ornaments`.
  */
 function iron(m: Street, w: number, y: number) {
-  const n = Math.max(Math.round(w / 0.205), 2);
+  const n = Math.max(Math.round(w / 0.185), 2);
   const rails = new Faces();
   const both = (f: Faces, [a, b]: Point, y0: number, y1: number, z: number) =>
     f
@@ -100,7 +100,7 @@ function iron(m: Street, w: number, y: number) {
         y0,
         y1,
       );
-  for (const h of [0.02, 0.27, 0.86, 1.06])
+  for (const h of [0.02, 0.2, 0.68, 0.86])
     both(rails, [0, w], y + h, y + h + 0.032, 0.012);
   rails.into(m, IRON);
   near(m, () => {
@@ -121,7 +121,7 @@ function iron(m: Street, w: number, y: number) {
 
 /** What one sees of a field from a few steps: spears with leaves, scrolls. */
 export function ornaments(m: Street, w: number, y = LOW) {
-  const n = Math.max(Math.round(w / 0.205), 2);
+  const n = Math.max(Math.round(w / 0.185), 2);
   near(m, () => {
     const flat: Vec[] = [];
     for (const i of count(0, n)) {
@@ -198,7 +198,7 @@ function lantern(m: Street, [x, y, z]: Vec, k = 1) {
 /** Pier of the fence; at a gate it carries an onion of iron bands. */
 function pier(m: Street, p: Point, y: number, turn: number, gate: boolean) {
   const w = gate ? 0.86 : 0.7;
-  const high = gate ? PIER + 0.18 : PIER;
+  const high = gate ? PIER + 0.1 : PIER;
   m.at(p[0], y, p[1], turn, () => {
     m.box([0, -0.5, 0], [w, high + 0.5, w], STONE);
     m.box([0, high, 0], [w + 0.08, 0.28, w + 0.08], TRIM);
@@ -273,7 +273,7 @@ function pier(m: Street, p: Point, y: number, turn: number, gate: boolean) {
 /** Gate leaf in a black frame, opened inwards by `open`. */
 function leaf(m: Street, w: number, y: number, open: number) {
   m.at(0, y, 0, open, () => {
-    const h = 1.62;
+    const h = 1.42;
     for (const x of [0.03, w - 0.03])
       m.box([x, 0.06, 0], [0.06, h, 0.05], IRON);
     for (const v of [0.06, h]) m.box([w / 2, v, 0], [w, 0.06, 0.05], IRON);
@@ -347,7 +347,7 @@ export function gateway(
   a: Point,
   b: Point,
   y: (p: Point) => number,
-  open: Point = [1.15, -1.3],
+  open: Point = [-1.35, 1.35],
 ) {
   const l = long(a, b);
   const w = (l - 0.9) / 2;
@@ -493,9 +493,9 @@ export function schoolHouse(
   ring: Point[],
   y: number,
   windows: { wall: number; at: number[]; w?: number; h?: number }[],
-  high = 11.4,
+  high = 8.8,
 ) {
-  const tiers = [4.35, 8.55, high];
+  const tiers = [4.35, 7.15, high];
   m.tower(
     [
       { y: y - 1.2, p: ring },
@@ -510,7 +510,7 @@ export function schoolHouse(
     m.at(a[0], y, a[1], along(a, b), () => {
       for (const x of at) {
         arched(m, x, 0.42, w, h);
-        rosette(m, x, 9.75, 1.15);
+        rosette(m, x, 7.82, 0.95);
       }
     });
   }

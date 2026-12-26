@@ -17,7 +17,13 @@ import {
   type Vec,
   weave,
 } from "./coat";
-import { brookfield, burjDaman, currencyHouse, ritz } from "./difc-centre";
+import {
+  brookfield,
+  burjDaman,
+  currencyHouse,
+  HOTEL_DRIVE,
+  ritz,
+} from "./difc-centre";
 import {
   type Axes,
   axes,
@@ -41,6 +47,7 @@ import { Glazing } from "./difc-net";
 import { BLADES, COLUMNS, CORES, DECK_RING, LOBBIES } from "./difc-park-data";
 import { boxy, Faces, knots, name } from "./jlt-kit";
 import type { Point } from "./kit";
+import { cutOut } from "./passage";
 
 const WHITE = paint("#e9e9e4", 0.16);
 const TAN = "#c6b08e";
@@ -1506,8 +1513,12 @@ export function difcCentre() {
     currencyHouse(model);
     ritz(model);
   });
+  const drive = HOTEL_DRIVE.map((way) => ({
+    ...way,
+    line: way.line.map(([u, v]): Point => [u - CENTRE[0], v - CENTRE[1]]),
+  }));
   return joined(
-    m.build(),
+    cutOut(m.build(), drive),
     g.build(x, z),
     name("AL FATTAN CURRENCY HOUSE", 15, "#e6e2d6", [
       plaque(CENTRE, [236.2, 253.1], [272.1, 227], 0.34, 7),

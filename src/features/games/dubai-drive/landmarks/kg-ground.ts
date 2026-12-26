@@ -1,5 +1,5 @@
 // The ground of the corner at KG Tower: asphalt, block paving, the island with
-// its gravel bed, the car park and the kerbs, after photographs of 25 December
+// its gravel bed, the car park and the kerbs, after photographs of December
 // 2026. It lies a hand above the ground of the map and hides it; where streets
 // lead on, it slopes down to them.
 import { paint, paved, turned } from "./coat";
@@ -166,6 +166,21 @@ export const WALK = [
   STEP,
   ...BAYS.map(recessed),
 ];
+/** The bays climb towards the pavement, so that its kerb is only a low step. */
+export function bayLift(x: number, z: number) {
+  let far = 1e9;
+  for (let i = 1; i < BAYS.length; i++) {
+    const [[ax, az], [bx, bz]] = [BAYS[i - 1], BAYS[i]];
+    const l = (bx - ax) ** 2 + (bz - az) ** 2;
+    const t = ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / l;
+    const k = Math.min(Math.max(t, 0), 1);
+    far = Math.min(
+      far,
+      Math.hypot(x - ax - (bx - ax) * k, z - az - (bz - az) * k),
+    );
+  }
+  return 0.085 * Math.min(far / BAY, 1);
+}
 const SOUTH = plan([
   [-1183, 912.4],
   [-1167.6, 916.4],
@@ -215,32 +230,42 @@ export const BAND = soft(
   ]),
   2,
 );
-const ISLAND = soft(
-  plan([
-    [-1272, 880.3],
-    [-1271.2, 884],
-    [-1270.4, 888],
-    [-1269.8, 892],
-    [-1268.9, 897],
-    [-1268.4, 900.6],
-    [-1267.8, 901.3],
-    [-1267, 901],
-    [-1266.4, 899.7],
-    [-1264, 895.7],
-    [-1261.3, 892.5],
-    [-1258, 889.6],
-    [-1255.4, 888],
-    [-1254.8, 887.3],
-    [-1255.1, 886.6],
-    [-1258.9, 886],
-    [-1263, 884.4],
-    [-1266.8, 882.3],
-    [-1270, 880],
-    [-1271.3, 879.3],
-    [-1272, 880.3],
+/** The island, round in the west, its nose towards the junction cut off straight. */
+export const ISLAND = [
+  ...soft(
+    plan([
+      [-1272, 880.3],
+      [-1271.2, 884],
+      [-1270.4, 888],
+      [-1269.8, 892],
+      [-1268.9, 897],
+      [-1268.4, 900.6],
+      [-1267.8, 901.3],
+      [-1267, 901],
+      [-1266.4, 899.7],
+      [-1264, 895.7],
+      [-1261.3, 892.5],
+      [-1258.6, 890.1],
+      [-1256.6, 888.8],
+    ]),
+    3,
+  ),
+  ...plan([
+    [-1254.5, 887.6],
+    [-1254.2, 886.8],
   ]),
-  3,
-).slice(1);
+  ...soft(
+    plan([
+      [-1256, 886.3],
+      [-1258.9, 885.7],
+      [-1263, 884.4],
+      [-1266.8, 882.3],
+      [-1270, 880],
+      [-1271.3, 879.3],
+    ]),
+    3,
+  ),
+];
 const BED = plan([[-1264.7, 889.4]])[0];
 /** The car park of KG Tower and the drive to it. */
 /** Car park between the hotel and KG Tower, with the way in from the street. */
@@ -296,7 +321,11 @@ function stroke(
   line: Point[],
   wide: number,
   hex: string,
-  { up = 0.014, look = paint(hex, 0.02) } = {},
+  {
+    up = 0.014,
+    look = paint(hex, 0.02),
+    lift = (_x: number, _z: number): number => 0,
+  } = {},
 ) {
   const path = refine(line, 4);
   const side = (k: number, s: number): Point => {
@@ -312,7 +341,7 @@ function stroke(
     1,
     (u, v) => {
       const [x, z] = side(Math.round(u * (path.length - 1)), wide * (0.5 - v));
-      return [x, rise(x, z) + up, z];
+      return [x, rise(x, z) + up + lift(x, z), z];
     },
     look,
   );
@@ -368,18 +397,18 @@ function marks(m: Street) {
     ]),
   );
   for (const line of yellow) stroke(m, soft(line, 3), 0.18, YELLOW);
-  // White lines of the bays before Panoramic, a cross line every 5.5 m.
-  const by = (k: number) =>
-    BAYS.map(([x, z]): Point => [x + 0.29 * k, z - 0.957 * k]);
-  stroke(m, by(0.12), 0.12, WHITE, { up: 0.034 });
+  // Bays before Panoramic, one to every 5.5 m: a short bar at the edge of the lane,
+  // and from it a line to the kerb.
   const [px, pz] = plan([[-1198.1, 888]])[0];
   for (const k of count(-3, 5)) {
     const q = 5.5 * k;
-    const on = (z: number): Point => [
-      px + 0.9457 * q - 0.3251 * z,
-      pz + 0.3251 * q + 0.9457 * z,
+    const on = (z: number, along = 0): Point => [
+      px + 0.9457 * (q + along) - 0.3251 * z,
+      pz + 0.3251 * (q + along) + 0.9457 * z,
     ];
-    stroke(m, [on(8.95), on(10.2)], 0.1, WHITE, { up: 0.034 });
+    const over = { up: 0.034, lift: bayLift };
+    stroke(m, [on(8.92), on(9.8), on(10.68)], 0.1, WHITE, over);
+    stroke(m, [on(10.72, -0.65), on(10.72, 0.65)], 0.11, WHITE, over);
   }
   const white = (list: Point[], wide = 0.12) =>
     stroke(m, plan(list), wide, WHITE);
@@ -402,9 +431,10 @@ function marks(m: Street) {
     897.5 + e[1] * t + e[0] * n,
   ];
   for (let t = -18; t < 34; t += 6.2) white([lane(t, 0), lane(t + 2, 0)]);
-  white([lane(-17, 4.1), lane(20.5, 4.1)], 0.1);
-  for (let t = -16.6; t < 22; t += 6.1)
-    white([lane(t, 4.15), lane(t, 6.3)], 0.1);
+  for (let t = -16.6; t < 22; t += 6.1) {
+    white([lane(t - 0.6, 4.1), lane(t + 0.6, 4.1)], 0.1);
+    white([lane(t, 4.16), lane(t, 6.3)], 0.1);
+  }
   // The crossing behind the plaza, its strips along the lane, and the dashes
   // where cars give way.
   for (const i of count(0, 4)) {
@@ -491,7 +521,7 @@ function marks(m: Street) {
   ] as [Point, Point][])
     bays([p, q], 0.11);
   // Arrows, five metres long.
-  const arrow = (from: Point, to: Point, bend = false) => {
+  const arrow = (from: Point, to: Point, bend = false, up = 0.016) => {
     const [a, b] = plan([from, to]);
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const [u, w] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
@@ -499,7 +529,7 @@ function marks(m: Street) {
       a[0] + u * t - w * s,
       a[1] + w * t + u * s,
     ];
-    const y = rise(...a) + 0.016;
+    const y = rise(...a) + up;
     const look = paint(WHITE, 0.02);
     m.plate(
       { y, p: [p(0, -0.09), p(l - 1.9, -0.09), p(l - 1.9, 0.09), p(0, 0.09)] },
@@ -517,11 +547,11 @@ function marks(m: Street) {
   arrow([-1272.7, 898.4], [-1271.4, 903.6]);
   arrow([-1222.4, 897.2], [-1227.4, 895.6], true);
   arrow([-1245.7, 940.1], [-1242.2, 943.4]);
-  arrow([-1204.2, 916.8], [-1201.4, 915.6]);
-  arrow([-1185, 914.3], [-1185.3, 918.3]);
-  arrow([-1188.4, 917.9], [-1187.6, 914]);
-  arrow([-1189, 924], [-1190.6, 919.6]);
-  arrow([-1187.4, 920], [-1186.4, 924.4]);
+  arrow([-1204.2, 916.8], [-1201.4, 915.6], false, 0.055);
+  arrow([-1185, 914.3], [-1185.3, 918.3], false, 0.055);
+  arrow([-1188.4, 917.9], [-1187.6, 914], false, 0.055);
+  arrow([-1189, 924], [-1190.6, 919.6], false, 0.055);
+  arrow([-1187.4, 920], [-1186.4, 924.4], false, 0.055);
   // The car park: number 105, lanes in short strokes.
   for (const digit of [
     [
@@ -633,10 +663,10 @@ export function kgGround(m: Street) {
   );
   s.kerb([...NEAR].reverse())
     .kerb([...FAR])
-    .kerb([...WALK]);
+    // Low worn stones, the bays before them nearly as high.
+    .kerb([...WALK].reverse(), "kerb", 0.2);
   // The island: pale slabs, grey blocks and a round bed of gravel.
   s.lay(ISLAND, "blocks", ISLE, 0.6);
-  s.strip([...ISLAND, ISLAND[0]], "concrete", [0, -1.05], ISLE + 0.014);
   const ring = (r: number) =>
     count(0, 47).map((k): Point => {
       const a = (k / 48) * Math.PI * 2;
@@ -645,7 +675,7 @@ export function kgGround(m: Street) {
 
   marks(m);
   posts(m);
-  // Reddish field across the lane, two long blocks of pale stone on it.
+  // Reddish field across the lane.
   m.plate(
     {
       y: KERB + 0.014,
@@ -660,13 +690,6 @@ export function kgGround(m: Street) {
     },
     paved("#7f7370", 0.2, 0.1),
   );
-  for (const [x, z, wide] of [
-    [-1268.7, 869.6, 0.95],
-    [-1265.7, 870.7, 0.75],
-  ]) {
-    const [[u, w]] = plan([[x, z]]);
-    m.box([u, KERB, w], [wide, 0.72, 2.6], paint("#d5ccb2", 0.05), -0.16);
-  }
   m.plate({ y: ISLE + 0.07, p: ring(3.95) }, gravel("#7a7067", "#5e554d"));
   // Worn white kerb stones of the round bed, a few of them bare.
   const stones = ring(4.05);

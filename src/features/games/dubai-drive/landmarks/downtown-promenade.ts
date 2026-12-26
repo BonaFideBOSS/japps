@@ -347,6 +347,21 @@ function games(m: Model) {
 }
 
 /** Walls of the garden: two steps of stone with green hanging over them. */
+/** Width of the bank behind the fence: it ends before the drive of the tower. */
+const BANK: Point[] = [
+  [-11, 12],
+  [-0.8, 7.4],
+  [7.9, 7.4],
+  [31, 16.5],
+  [41, 19],
+];
+function bank(z: number) {
+  const i = BANK.findIndex(([at]) => at >= z);
+  if (i < 1) return BANK[i ? BANK.length - 1 : 0][1];
+  const [[a, p], [b, q]] = [BANK[i - 1], BANK[i]];
+  return p + ((q - p) * (z - a)) / (b - a);
+}
+
 function terrace(m: Model) {
   const line = smooth(FENCE, 3);
   const high = (z: number) =>
@@ -407,8 +422,12 @@ function terrace(m: Model) {
       },
       hang,
     );
-    // Behind it the garden falls back to the drive.
-    const far = beside(part, -19);
+    // Behind it the garden falls back to the drive, which comes closer in the north.
+    const wide = beside(part, -19);
+    const far = part.map(([x, z], i): Point => {
+      const k = bank(z) / 19;
+      return [x + (wide[i][0] - x) * k, z + (wide[i][1] - z) * k];
+    });
     m.sheet(
       back.length - 1,
       4,
@@ -427,24 +446,22 @@ function terrace(m: Model) {
       LAWN,
     );
     // Rows of clipped hedges climb the bank.
-    for (const [d, f] of [
-      [5.4, 0.9],
-      [9.4, 0.58],
-    ]) {
-      const row = beside(part, -d);
-      m.run(
-        row.map(
-          (p, i): Vec => [p[0], groundAt(...p) + high(part[i][1]) * f, p[1]],
-        ),
-        [
-          [0.6, -0.6],
-          [0.6, 0.8],
-          [-0.6, 0.8],
-          [-0.6, -0.6],
-        ],
-        d < 6 ? HEDGE : BLOOMS,
-      );
-    }
+    for (const d of [5.4, 9.4])
+      for (const stretch of runs(part, ([, z]) => bank(z) > d + 1.3))
+        m.run(
+          beside(stretch, -d).map((p, i): Vec => {
+            const z = stretch[i][1];
+            const fall = Math.cos(((d - 1.7) / (bank(z) - 1.7)) * Math.PI);
+            return [p[0], groundAt(...p) + high(z) * (0.5 + 0.5 * fall), p[1]];
+          }),
+          [
+            [0.6, -0.6],
+            [0.6, 0.8],
+            [-0.6, 0.8],
+            [-0.6, -0.6],
+          ],
+          d < 6 ? HEDGE : BLOOMS,
+        );
   }
   if (!west.length) return;
   // Round bastion beside the stairs, and the stairs up into the garden.

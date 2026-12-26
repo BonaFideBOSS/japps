@@ -7,7 +7,7 @@ import { fabric, lamp, louvres, metal, paint, turned, type Vec } from "./coat";
 import { plan, rise } from "./kg-ground";
 import { count } from "./kg-kit";
 import type { Point } from "./kit";
-import { hedge, potted, tree } from "./street-green";
+import { hedge, plant, potted, tree } from "./street-green";
 import { near, pool, rod, type Street } from "./street-kit";
 import { letters, shape } from "./street-signs";
 
@@ -31,7 +31,9 @@ function stand(
   );
 }
 
-/** A place on the street that signs and boxes here face. */
+const STEM = paint("#5b4a39", 0.02);
+
+/** Things along the drive turn their faces to this side of the street. */
 const STREET: Point = [-1193, 896.5];
 
 /** Box of pale render: a grille on the left, small windows with meters. */
@@ -144,30 +146,69 @@ function stop(m: Street, from: Point, to: Point) {
   });
 }
 
-/** Big round pots with a shrub and a slender young tree in each. */
+/** A young tree on a thin stem, hardly wider than a man. */
+function slim(m: Street, [x, y, z]: Vec, high: number, seed: number) {
+  rod(m, [x, y, z, x + 0.04, y + high * 0.75, z], 0.022, STEM, 4);
+  plant(m, [x + 0.02, y + high * 0.3, z], "bush", {
+    wide: 0.55,
+    high: high * 0.42,
+    green: "ficus",
+    seed,
+  });
+  plant(m, [x + 0.05, y + high * 0.62, z], "bush", {
+    wide: 0.42,
+    high: high * 0.38,
+    green: "olive",
+    seed: seed + 7,
+  });
+}
+
+/** Big black pots like spheres cut open, a shrub and a slim young tree in each. */
 function pots(m: Street) {
-  const places: [Point, number][] = [
-    [[-1192, 919.7], 0],
-    [[-1193.8, 915.95], 1],
-    [[-1195.6, 915.2], 2],
-    [[-1196.8, 914.4], 3],
-  ];
-  for (const [p, seed] of places) {
+  for (const [seed, p] of (
+    [
+      [-1190.9, 922.3],
+      [-1192.9, 919.5],
+      [-1194.7, 917.3],
+    ] as Point[]
+  ).entries()) {
     const [[x, z]] = plan([p]);
     const y = rise(x, z) + (seed ? 0.14 : 0);
-    potted(m, [x, y, z], {
-      shape: "round",
-      wide: 1.35,
-      high: 1.12,
-      color: "#26272a",
-      plant: "bush",
-      grows: { wide: 1.45, high: 0.7, seed },
+    turned(
+      m,
+      [x, y, z],
+      [
+        [0.42, 0],
+        [0.6, 0.16],
+        [0.72, 0.42],
+        [0.74, 0.62],
+        [0.68, 0.88],
+        [0.6, 1],
+        [0.55, 1],
+        [0.53, 0.86],
+        [0, 0.84],
+      ],
+      paint("#1c1d1f", 0.05),
+      20,
+    );
+    plant(m, [x, y + 0.84, z], "bush", {
+      wide: 1.25,
+      high: 0.75,
+      green: "ficus",
+      seed,
     });
-    tree(m, [x, y + 0.95, z], "olive", {
-      high: 2.5 + (seed % 2) * 0.4,
-      wide: 1,
-      seed: seed + 3,
-    });
+    slim(m, [x, y + 0.9, z], 2.1, seed + 3);
+  }
+  // Three more stand in the row of shrubs before the hall.
+  for (const [k, p] of (
+    [
+      [-1198.5, 921.9],
+      [-1202.1, 920.6],
+      [-1206.6, 919.2],
+    ] as Point[]
+  ).entries()) {
+    const [[x, z]] = plan([p]);
+    slim(m, [x, rise(x, z), z], 2.9, k + 20);
   }
 }
 

@@ -174,9 +174,13 @@ float sandAt(vec2 p, float px) {
   if (gust <= 0.) return 0.;
   vec2 q = vec2(p.x + p.y, p.y - p.x) * .7071;
   q.x -= uTime * 4.2;
-  q.y += (noise4(q * vec2(.085, .031)).b - .5) * 6.;
+  // Bent by soft curves: a coarse picture would fold all streaks along the same lines.
+  float sway = noise4(q * vec2(.011, .007)).b * 9.;
+  q.y += sin(q.x * .13 + sway) * 2.1 + sin(q.x * .31 - sway * 1.7) * .8;
   float s = noise4(q * vec2(.21, 2.1)).g * .6 + noise4(q * vec2(.63, 5.7)).r * .4;
-  return smoothstep(.52, .84, s) * gust * smoothstep(.4, .08, px);
+  // Here and there a gust has sand to carry, not on every road at once.
+  float patches = smoothstep(.5, .74, noise4(p * .0047 + 3.).r * .7 + noise4(p * .019).g * .3);
+  return smoothstep(.56, .88, s) * gust * patches * smoothstep(.4, .08, px);
 }
 `;
 

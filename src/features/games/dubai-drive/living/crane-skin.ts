@@ -7,14 +7,12 @@ import { windShader } from "../wind";
 import { BAYS } from "./crane-shape";
 import { movesShader } from "./moves";
 import { ALONE, MAST, PART } from "./parts";
+import { rest } from "./rest";
 
 /** 2 / height of the picture in pixels, set before each drawing. */
 export const pixel = { value: 0.002 };
 
 const is = (part: keyof typeof PART) => `part == ${PART[part]}.`;
-
-/** 1 while the sites rest, set by index.ts after the rule in moves.ts. */
-export const rest = { value: 0 };
 
 /** Nothing drawn by a mesh is thinner than a pixel, whichever picture it is for. */
 export function keepPixel(mesh: THREE.Mesh) {
@@ -204,6 +202,7 @@ export const clock = {
   uWind: shared.uWind,
   uGust: shared.uGust,
   uAir: shared.uAir,
+  uFog: shared.uFog,
   uRest: rest,
   uPixel: pixel,
 };

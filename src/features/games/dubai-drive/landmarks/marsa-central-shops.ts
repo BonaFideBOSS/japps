@@ -1,21 +1,15 @@
 // The ground floor of Central 1 Dubai, block A: its name on the brown band, the
 // shops towards Al Sayorah Street and the corner restaurant with its terrace.
 // Words, places and colours after photographs from the street, December 2026.
-import { grow, lamp, louvres, metal, paint, paved } from "./coat";
+import { grow, louvres, metal, paint, paved } from "./coat";
 import { Faces } from "./jlt-kit";
 import type { Point } from "./kit";
 import { BROWN, FOOT, RING_A } from "./marsa-central";
-import { before, hung, RAIL } from "./marsa-kit";
+import { hedges, restaurant, terrace } from "./marsa-grill";
+import { before, clearRail, hung } from "./marsa-kit";
 import { shopFront } from "./shop-front";
-import { climber, planter, potted } from "./street-green";
-import {
-  chair,
-  near as close,
-  parasol,
-  pool,
-  type Street,
-  table,
-} from "./street-kit";
+import { climber, potted } from "./street-green";
+import { near as close, type Street } from "./street-kit";
 import { letters, poster, roundSign, rows, shape } from "./street-signs";
 
 /** The brown band over the shops: its foot, its top and the glass on it. */
@@ -67,32 +61,6 @@ const badge = (m: Street, x: number, y: number, z: number, r: number) =>
       { words: "RESTAURANT", high: r * 0.1, color: "#f3f1ec" },
     ],
   });
-
-/** Yellow field with bubbles between the boards of the restaurant. */
-function bubbles(
-  m: Street,
-  [x0, x1]: Point,
-  y0: number,
-  y1: number,
-  z: number,
-) {
-  field(m, [x0, x1], [y0, y1], z, paint("#f0b91c", 0.4), 0.06);
-  close(m, () => {
-    const w = x1 - x0;
-    for (let i = 0; i < 9; i++)
-      shape(
-        m,
-        "disc",
-        [
-          x0 + w * (0.2 + 0.6 * ((i * 0.618) % 1)),
-          y0 + (y1 - y0) * (0.08 + 0.1 * i),
-          z + 0.064,
-        ],
-        0,
-        { size: 0.12 + 0.09 * ((i * 0.37) % 1), color: "#f7d76b" },
-      );
-  });
-}
 
 /** Shops from the west corner to the cut south corner; x runs along the wall. */
 function sayorah(m: Street, l: number) {
@@ -425,17 +393,7 @@ function sayorah(m: Street, l: number) {
       cell: [0.09, 0.26],
     },
   });
-  // Grey boxes with tall ficus hedges stand before it.
-  for (let i = 0; i < 3; i++)
-    planter(m, [27.4 + i * 1.42, 0, 4.1], 0, {
-      long: 1.34,
-      deep: 0.72,
-      high: 0.74,
-      color: "#646b71",
-      hedge: 1.02,
-      green: "ficus",
-      seed: 5 + i,
-    });
+  hedges(m);
   // A white counter at the corner towards the tea kiosk.
   m.box([-1.7, 0, 0.9], [2.7, 1.12, 1.1], paint("#eceae5", 0.15));
 
@@ -446,271 +404,35 @@ function sayorah(m: Street, l: number) {
   restaurant(m, [33.37, l], 0);
 }
 
-const EDGE = "#7d8a99";
-
-/** One side of the corner restaurant: x from x0 to x1, side 0 or the cut corner. */
-function restaurant(m: Street, [x0, x1]: Point, side: 0 | 1) {
-  const [y0, y1] = [3.27, 4.4];
-  field(m, [x0, x1], [y0, y1], 0, paint("#1d1d1f", 0.04), 0.14);
-  m.box(
-    [(x0 + x1) / 2, y1, 0.1],
-    [x1 - x0 + 0.1, 0.07, 0.24],
-    paint("#c2242c", 0.35),
-  );
-  const white = { color: "#f5f4ef", light: "front", strong: 0.7 } as const;
-  if (side === 0) {
-    letters(m, "Tea &", [x0 + 0.72, 4.08, 0.145], 0, {
-      ...white,
-      high: 0.3,
-      font: "script",
-      weight: 700,
-      deep: 0.03,
-    });
-    letters(m, "Coffee", [x0 + 1.12, 3.74, 0.145], 0, {
-      high: 0.31,
-      font: "script",
-      weight: 700,
-      deep: 0.03,
-      color: "#f4c51d",
-      light: "front",
-    });
-    letters(m, "MULTI CUISINE", [x0 + 0.95, 3.42, 0.145], 0, {
-      ...white,
-      high: 0.17,
-      wide: 1.62,
-      font: "bold",
-    });
-    // The window of the tea counter with its green line of light.
-    shopFront(m, [(x0 + x1) / 2, 0, BACK], 0, x1 - x0, {
-      trade: "cafe",
-      high: 3.1,
-      bay: 0.95,
-      doors: [],
-      sill: 1,
-      frame: "#1b1c1e",
-      transom: 0,
-    });
-    for (const [x, y, w, h] of [
-      [(x0 + x1) / 2, 3.06, x1 - x0 - 0.1, 0.04],
-      [x0 + 0.08, 1.05, 0.04, 2],
-    ])
-      m.box([x, y, BACK + 0.16], [w, h, 0.04], lamp("#33ff66", 0.9));
-    return;
-  }
-  bubbles(m, [x0, x0 + 0.78], y0, y1, 0.14);
-  badge(m, x0 + 2.35, 3.86, 0.14, 0.62);
-  bubbles(m, [x0 + 3.9, x0 + 4.62], y0, y1, 0.14);
-  letters(m, "Grill & Chill", [x0 + 6.7, 3.98, 0.145], 0, {
-    ...white,
-    high: 0.46,
-    wide: 3.7,
-    font: "round",
-    weight: 700,
-    deep: 0.05,
-  });
-  letters(m, "Restaurant", [x0 + 6.7, 3.5, 0.145], 0, {
-    high: 0.17,
-    color: "#1d1d1f",
-    ground: "#f0b91c",
-    field: 0.07,
-    font: "bold",
-  });
-  bubbles(m, [x0 + 8.9, x0 + 9.5], y0, y1, 0.14);
-  letters(m, "جريل آند تشيل", [x0 + 11.6, 3.92, 0.145], 0, {
-    ...white,
-    high: 0.4,
-    wide: 3.1,
-    deep: 0.05,
-  });
-  letters(m, "مطعم", [x0 + 11.6, 3.5, 0.145], 0, {
-    high: 0.17,
-    color: "#1d1d1f",
-    ground: "#f0b91c",
-    field: 0.07,
-  });
-  // A blue-grey ledge below the boards with the cuisines standing on it.
-  m.box(
-    [(x0 + x1) / 2, 3.05, 0.2],
-    [x1 - x0 + 0.3, 0.2, 0.62],
-    paint(EDGE, 0.1),
-  );
-  for (const [x, words, w] of [
-    [1.55, "MULTICUISINE", 2.3],
-    [4.1, "CHINESE", 1.7],
-    [7.1, "CONTINENTAL", 3],
-  ] as const)
-    letters(m, words, [x0 + x, 3.15, 0.52], 0, {
-      ...white,
-      high: 0.27,
-      wide: w,
-      font: "heavy",
-      deep: 0.05,
-    });
-  shopFront(m, [(x0 + x1) / 2, 0, BACK], 0, x1 - x0 - 0.2, {
-    trade: "restaurant",
-    high: 3,
-    bay: 1.7,
-    doors: [5],
-    frame: "#3a3c40",
-    transom: 0,
-  });
-  // Posters on the glass.
-  close(m, () => {
-    const z = BACK + 0.13;
-    const sheet = (
-      x: number,
-      w: number,
-      seed: number,
-      colors: [string, string],
-    ) => {
-      m.box([x, 0.55, z], [w, 2.35, 0.012], paint("#17171a", 0.1));
-      poster(m, [x, 1.15, z + 0.02], 0, { w: w - 0.16, h: 1.05, seed, colors });
-    };
-    sheet(x0 + 1.9, 3.2, 1, ["#b5571c", "#7a1f14"]);
-    letters(m, "It’s time to", [x0 + 1.25, 2.6, z + 0.03], 0, {
-      high: 0.13,
-      font: "script",
-      color: "#f0b91c",
-    });
-    letters(m, "GRILL", [x0 + 1.4, 2.25, z + 0.03], 0, {
-      high: 0.36,
-      font: "heavy",
-      color: "#f3efe2",
-    });
-    letters(m, "Chicken", [x0 + 1.9, 1.93, z + 0.03], 0, {
-      high: 0.13,
-      font: "script",
-      color: "#f0b91c",
-    });
-    letters(m, "Super Tasty", [x0 + 2.9, 2.28, z + 0.03], 0, {
-      high: 0.13,
-      font: "script",
-      color: "#f0b91c",
-    });
-    sheet(x0 + 5.3, 3.2, 7, ["#8f2f4a", "#d08a3a"]);
-    letters(m, "FRESH", [x0 + 4.3, 2.62, z + 0.03], 0, {
-      high: 0.22,
-      font: "heavy",
-      color: "#f2a91f",
-    });
-    letters(m, "JUICE", [x0 + 4.3, 2.32, z + 0.03], 0, {
-      high: 0.22,
-      font: "heavy",
-      color: "#f3efe2",
-    });
-    letters(m, "BURGER", [x0 + 6, 2.3, z + 0.03], 0, {
-      high: 0.22,
-      font: "heavy",
-      color: "#f2a91f",
-    });
-    letters(m, "SANDWICH", [x0 + 5.95, 2, z + 0.03], 0, {
-      high: 0.2,
-      font: "heavy",
-      color: "#f3efe2",
-    });
-  });
-}
-
-/** White tables and black chairs behind pots with ficus, two parasols on arms. */
-function terrace(m: Street, l: number) {
-  const pot = (x: number, z: number, s = 1, i = 0) =>
-    potted(m, [x, 0.1, z], {
-      shape: "round",
-      wide: 0.62,
-      high: 0.62,
-      color: "#8f9394",
-      made: "stone",
-      plant: "ball",
-      grows: { wide: 1.02 * s, high: 1.12 * s, green: "ficus", seed: 11 + i },
-    });
-  // They stand on a low slab of pale stone, round at its outer corner.
-  m.solid(
-    [
-      [-1.75, 0.3],
-      [-1.6, 5.9],
-      [0, 7.45],
-      [0.3, 7.6],
-      [6.2, 7.6],
-      [8.4, 7.3],
-      [10.1, 6.4],
-      [10.4, 0.3],
-    ],
-    -0.1,
-    0.1,
-    paved("#6f6d69", 1.2, 0.35),
-    paint("#8d8b86", 0.05),
-  );
-  const line: [number, number, number][] = [
-    [-1.3, 5.45, 1],
-    [1.04, 7.15, 1.08],
-    [2.6, 7.2, 0.96],
-    [4.1, 7.2, 1.04],
-    [5.6, 7.15, 0.94],
-    [7.1, 7, 1.06],
-    [8.5, 6.65, 1],
-    [9.75, 5.9, 0.96],
-  ];
-  line.forEach(([x, z, s], i) => {
-    pot(x, z, s, i);
-  });
-  for (const [x, z, t] of [
-    [-0.4, 2.4, 0.1],
-    [1.6, 2.7, 0],
-    [3.7, 2.8, 0.05],
-    [6, 2.7, 0],
-    [8.2, 2.4, 0.1],
-    [2.7, 5.5, 0],
-    [4.6, 5.6, 0.05],
-    [6.6, 5.4, 0],
-    [8.4, 4.9, 0],
-  ]) {
-    table(m, [x, 0.1, z], t, {
-      shape: "square",
-      size: 0.8,
-      high: 0.75,
-      color: "#f1f0ec",
-      foot: "post",
-      laid: Math.round(x * 7) + 3,
-    });
-    for (const e of [0, 1, 2, 3]) {
-      const a = t + (e * Math.PI) / 2;
-      chair(
-        m,
-        [x + Math.sin(a) * 0.68, 0.1, z + Math.cos(a) * 0.68],
-        a + Math.PI,
-        { kind: "metal", color: "#26272a" },
-      );
-    }
-  }
-  for (const [x, z, t] of [
-    [0.71, 4.79, 2.64],
-    [6, 5.35, 2.64],
-  ])
-    parasol(m, [x, 0.1, z], t, {
-      wide: 3.1,
-      stand: "arm",
-      color: "#cfcbbd",
-      pole: "#3f444b",
-    });
-  pool(m, [l / 2 - 1, 0.12, 3], 9, "#ffe2b8");
-}
-
 /** The brown band round the house, its glass rail and the walls below it. */
 export function centralShops(m: Street, near: (p: Point) => Point) {
   const ring = RING_A.map(near);
   const brown = hung(BROWN, 1.2, 12, 0.9);
   const f = new Faces();
   const g = new Faces();
-  ring.forEach((a, k) => {
-    const b = ring[(k + 1) % ring.length];
-    // Towards Al Marsa Street the band is closed up to the rail.
-    const high = k === 4 || k === 3 ? TOP : HIGH;
-    f.band([a, b], LOW, high);
-    if (high === HIGH) g.band([a, b], HIGH, TOP);
+  // At the corner the band towards Al Sayorah Street ends with a face of its own;
+  // over the restaurant it begins a step behind that.
+  const cut = near([-422.13, 911.66]);
+  const edge = [...ring.slice(0, 4), cut, ring[4]];
+  edge.forEach((a, k) => {
+    const b = edge[(k + 1) % edge.length];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    // Towards Al Marsa Street and over the restaurant the band is closed up to
+    // the height of the glass; at the side street the glass begins at the bay.
+    const closed = k > 3 ? l : k === 0 ? 8.5 : 0;
+    const to = (d: number): Point => [
+      a[0] + ((b[0] - a[0]) * d) / l,
+      a[1] + ((b[1] - a[1]) * d) / l,
+    ];
+    if (closed) f.band([a, to(closed)], LOW, TOP);
+    if (closed < l) {
+      f.band([to(closed), b], LOW, HIGH);
+      clearRail(m, g, [to(closed), b], [0], [HIGH, TOP - 0.04]);
+    }
   });
   f.into(m, brown);
-  g.into(m, RAIL);
-  m.plate({ y: FOOT, p: ring }, paint("#a9a196"));
+  g.into(m, paint("#c6cacb", 0.08));
+  m.plate({ y: FOOT, p: edge }, paint("#a9a196"));
   // The walls stand back below the band, just behind the shops.
   m.solid(grow(ring, -0.38), -0.5, LOW, paint("#8b8781"), paint("#5a5552"));
   m.plate({ y: LOW + 0.005, p: ring }, paint("#4a4744"));

@@ -203,7 +203,9 @@ if (kind < 1.5) {
   c *= mix(.55, 1., smoothstep(0., .09, at.x));
 } else if (kind > 15.5) {
   vec2 grit; c = asphalt(at, px, grit);
-  c = mix(c * .74, c * 1.5 + vec3(.012, .011, .009), .5);
+  // As worn as the street beside it, if that is known; see road-material.ts.
+  float laid = floor((vOn.z - 16.) * 32. + .5);
+  c = laid > .5 ? c * mix(vec3(.94, .95, .97), vec3(1.34, 1.3, 1.22), (laid - 1.) / 14.) : mix(c * .74, c * 1.5 + vec3(.012, .011, .009), .5);
   lean.xz = grit; gRough = .93;
 } else if (kind > 12.5) {
   vec2 q = at / vec2(.075, .045); float row = floor(q.y);

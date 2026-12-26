@@ -991,7 +991,7 @@ export function jafzaViews() {
 
 // ----- Ibn Battuta Gate --------------------------------------------------------------------
 
-export const BATTUTA: Point = [-16005, 17280];
+export const BATTUTA: Point = [-16004.95, 17280.05];
 /** The arch between the hotel and the offices: 60 m high and open to the sky. */
 export function ibnBattutaGate() {
   const m = new Model(800);
@@ -1006,10 +1006,13 @@ export function ibnBattutaGate() {
   // Its front looks to the south-west, towards the car park.
   const f = at0(37.3);
   const [half, top, deep] = [21, 58, 14.9];
-  /** Half width of a horseshoe opening of radius r at height y. */
+  /**
+   * Horseshoe opening of radius r. Its feet stand 22.4 m apart, as far as the houses on
+   * both sides, so that both carriageways of the street pass between them.
+   */
   const centre = 33;
   const outline = (r: number, n = 26): Point[] => {
-    const low = -0.62;
+    const low = -0.36;
     const list: Point[] = [];
     for (let i = 0; i <= n; i++) {
       const a = low + ((Math.PI - low * 2) * i) / n;

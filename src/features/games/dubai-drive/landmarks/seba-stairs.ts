@@ -21,9 +21,9 @@ const STEEL = metal("#b9bcbc", 0.08);
 const STEP = paint("#a9a6a4", 0.04);
 
 export function stairHouse(m: Street, to: To) {
-  const a: Point = [-852.9, 1040.4];
-  const b: Point = [-851.2, 1049.2];
-  const y = paving(-853, 1046) - 0.1;
+  const a: Point = [-842.9, 1038.4];
+  const b: Point = [-841.2, 1046.6];
+  const y = paving(-843, 1043) - 0.1;
   onWall(
     m,
     to(a),
@@ -211,8 +211,8 @@ export function stairHouse(m: Street, to: To) {
   );
   // Low lilac wall in front, a black foot and an oval lamp on it.
   const [c, d]: Point[] = [
-    [-853.6, 1040.8],
-    [-855.6, 1050.2],
+    [-843.6, 1038.3],
+    [-845.6, 1047.7],
   ];
   onWall(
     m,

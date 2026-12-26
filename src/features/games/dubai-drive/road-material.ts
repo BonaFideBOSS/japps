@@ -14,7 +14,8 @@ vec3 asphalt(vec2 p, float px, out vec2 grainN) {
   if (n1 > 0.) { stone = noise4(p * 85.); dust = noise4(p * 210. + 9.); }
   float g = (stone.r - .5) * .5 * n1 + (dust.g - .5) * .42 * n2;
   grainN = ((stone.gb - .5) * n1 + (dust.rb - .5) * .8 * n2) * .42;
-  vec3 c = vec3(.07, .072, .0755) * (.72 + .36 * broad.r + .16 * mid.r + .1 * (fine.r - .5));
+  // Neutral grey: on 129 photographs of streets it is darker and less blue than it was.
+  vec3 c = vec3(.0602, .06, .0598) * (.72 + .36 * broad.r + .16 * mid.r + .1 * (fine.r - .5));
   c *= 1. + g;
   // Pale chips polished free by traffic.
   c += smoothstep(.8, .95, stone.a) * n1 * .042;

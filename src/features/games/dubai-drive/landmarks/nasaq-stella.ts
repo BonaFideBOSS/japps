@@ -3,7 +3,7 @@
 // corner and a dark glass crown; before it a white house of three storeys with a
 // garden on its roof. Read off photographs from the street, December 2026; the
 // sides towards the harbour follow the front (a guess).
-import { leaf, metal, paint, paved } from "./coat";
+import { leaf, metal, paint } from "./coat";
 import type { Point } from "./kit";
 import {
   CLEAR,
@@ -16,6 +16,7 @@ import {
   off,
   on,
   pane,
+  rod,
   type Street,
 } from "./nasaq-kit";
 import { plant } from "./street-green";
@@ -83,7 +84,7 @@ const WHITE = paint("#e9e7e1", 0.15);
 const UNDER = paint("#cfc9bd", 0.12);
 const GLASS = { frame: "#1f3a63", glass: "#24508a", bar: 0.06, depth: 0.03 };
 const CROWN = { frame: "#1c2d47", glass: "#223f66", bar: 0.05, depth: 0.03 };
-const PANELS = paved("#dedbd4", 1.5, 0.75, 0.13);
+const SMOOTH = paint("#e2dfd8", 0.13);
 const STEEL = metal("#b6babc", 0.05);
 
 /** Slabs of one side with their solid wedges and clear rails. */
@@ -193,16 +194,17 @@ export function gardenHouse(m: Street, to: Place) {
   ];
   const HIGH = 14.6;
   const [c, s, w, b] = [corner, south, west, back].map(to);
-  // Side to the south-east, seen from the street: x from its southern end. A tall
-  // open hall, two floors of glass between white slabs, a plain wall at the right.
+  // Side to the south-east, seen from the street: x from its southern end. A broad
+  // flat roof runs out over it; far back below lie dark glass and a plain white wall.
+  const EAVE = 5.5;
+  const LIP = 12.9;
   on(m, s, c, 0, (l) => {
-    const deep = -2.4;
+    const deep = -EAVE;
     const f = new Faces();
-    f.quad([14, -0.5, 0], [l, -0.5, 0], [l, 12.2, 0], [14, 12.2, 0]);
-    f.quad([14, -0.5, deep], [14, -0.5, 0], [14, 12.2, 0], [14, 12.2, deep]);
+    f.quad([14, -0.5, deep], [l, -0.5, deep], [l, LIP, deep], [14, LIP, deep]);
     f.quad(
-      [-1.5, 12.2, 1.4],
-      [l + 1.4, 12.2, 1.4],
+      [-1.5, LIP, 1.4],
+      [l + 1.4, LIP, 1.4],
       [l + 1.4, HIGH + 0.6, 1.4],
       [-1.5, HIGH + 0.6, 1.4],
     );
@@ -210,68 +212,75 @@ export function gardenHouse(m: Street, to: Place) {
       f.slab(
         [
           [0, deep],
-          [0, 0],
-          [14, 0],
+          [0, deep + 1.3],
+          [14, deep + 1.3],
           [14, deep],
         ],
         y,
         y + 0.62,
         true,
       );
-    f.into(m, PANELS);
+    f.into(m, SMOOTH);
     for (const [a, b] of [
       [0, 0.5],
       [10.9, 11.35],
     ])
-      chest(m, [a, b], [-0.5, 12.2], [deep, 0.05], PANELS);
+      chest(m, [a, b], [-0.5, LIP], [deep, 0.05], SMOOTH);
     const u = new Faces();
     u.quad(
-      [-1.5, 12.2, -4.5],
-      [l + 1.4, 12.2, -4.5],
-      [l + 1.4, 12.2, 1.4],
-      [-1.5, 12.2, 1.4],
+      [-1.5, LIP, deep],
+      [l + 1.4, LIP, deep],
+      [l + 1.4, LIP, 1.4],
+      [-1.5, LIP, 1.4],
     );
     u.into(m, UNDER);
-    const panes = { frame: "#3e464c", glass: "#2f4c66", bar: 0.06 };
+    const panes = { frame: "#2f363b", glass: "#1f2f40", bar: 0.06 };
     for (const [y0, y1] of [
       [0, 6],
       [6.62, 9.4],
-      [10.02, 12.2],
+      [10.02, LIP],
     ]) {
       glazed(m, [0.5, 10.9, y0, y1], deep, [5, y0 ? 1 : 2], panes);
       glazed(m, [11.35, 14, y0, y1], deep, [2, y0 ? 1 : 2], panes);
     }
   });
-  // Side to the north-east with one tall window in a deep reveal.
+  // Side to the north-east: smooth and white, one window in a deep niche, whose
+  // right half is a slanting white cheek.
   on(m, c, w, 0, (l) => {
+    const [n0, n1, foot] = [8.6, 14.4, 5.2];
     const f = new Faces();
     f.quad(
-      [-1.4, -0.5, 0],
-      [6.6, -0.5, 0],
-      [6.6, HIGH + 0.6, 0],
+      [-1.4, LIP, 0],
+      [l, LIP, 0],
+      [l, HIGH + 0.6, 0],
       [-1.4, HIGH + 0.6, 0],
     );
+    f.quad([EAVE, -0.5, 0], [n0, -0.5, 0], [n0, LIP, 0], [EAVE, LIP, 0]);
+    f.quad([n1, -0.5, 0], [l, -0.5, 0], [l, LIP, 0], [n1, LIP, 0]);
+    f.quad([n0, -0.5, 0], [n1, -0.5, 0], [n1, foot, 0], [n0, foot, 0]);
     f.quad(
-      [9.4, -0.5, 0],
-      [l, -0.5, 0],
-      [l, HIGH + 0.6, 0],
-      [9.4, HIGH + 0.6, 0],
+      [n0 + 3, foot, -2.4],
+      [n1, foot, 0],
+      [n1, LIP, 0],
+      [n0 + 3, LIP, -2.4],
     );
-    f.quad(
-      [6.6, 12.6, 0],
-      [9.4, 12.6, 0],
-      [9.4, HIGH + 0.6, 0],
-      [6.6, HIGH + 0.6, 0],
-    );
-    f.quad([6.6, -0.5, 0], [9.4, -0.5, 0], [9.4, 6.8, 0], [6.6, 6.8, 0]);
-    f.quad([9.4, 6.8, -1.2], [9.4, 6.8, 0], [9.4, 12.6, 0], [9.4, 12.6, -1.2]);
-    f.into(m, PANELS);
-    glazed(m, [6.6, 9.4, 6.8, 12.6], -1.2, [2, 3], {
-      frame: "#3e464c",
-      glass: "#222c33",
+    f.quad([n0, LIP, -2.4], [n0, LIP, 0], [n1, LIP, 0], [n1, LIP, -2.4]);
+    f.quad([n0, foot, 0], [n1, foot, 0], [n1, foot, -2.4], [n0, foot, -2.4]);
+    f.into(m, SMOOTH);
+    glazed(m, [n0, n0 + 3, foot, LIP], -2.4, [2, 3], {
+      frame: "#2f363b",
+      glass: "#161c21",
       bar: 0.06,
     });
-    for (const x of [14.5, 19])
+    // A pipe runs down beside the eaves and along below the roof.
+    rod(
+      m,
+      [EAVE + 1, 0, 0.12, EAVE + 1, LIP + 0.5, 0.12, n0 + 3.4, LIP + 0.5, 0.12],
+      0.07,
+      UNDER,
+      4,
+    );
+    for (const x of [18.5, 22.5])
       glazed(m, [x, x + 1.8, 8.4, 12], 0.03, [1, 2], {
         frame: "#4d5256",
         glass: "#2c3a44",
@@ -283,7 +292,7 @@ export function gardenHouse(m: Street, to: Place) {
     [b, s],
   ])
     on(m, p, q, 0, (l) => {
-      chest(m, [0, l], [-0.5, HIGH + 0.6], [-0.4, 0], PANELS);
+      chest(m, [0, l], [-0.5, HIGH + 0.6], [-0.4, 0], SMOOTH);
       for (const x of count(1, Math.floor(l / 4) - 1))
         glazed(m, [x * 4 - 0.8, x * 4 + 0.8, 8.6, 11.8], 0.03, [1, 2], {
           frame: "#4d5256",

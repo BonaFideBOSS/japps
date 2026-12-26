@@ -349,8 +349,8 @@ function mustaqbal() {
   for (const each of BOARDS) board(m, { ...each, at: here([each.at])[0] });
   const spot = (x: number, z: number) => here([[x, z]])[0];
   for (const [x, z, t] of [
-    [1160, -2204, -0.785],
-    [1281, -2300, 2.356],
+    [1168.2, -2187, -0.785],
+    [1282.5, -2315, 2.356],
   ])
     detour(m, spot(x, z), t, 1);
   cabins(m, spot(1170, -2240), 1.45, 3);
@@ -382,7 +382,7 @@ function mustaqbal() {
     });
   }
   for (let k = 0; k < 7; k++) {
-    const [x, z] = spot(1172 + k * 2.2, -2181 - k * 0.6);
+    const [x, z] = spot(1172 + k * 2.2, -2181 + k * 1.1);
     cone(m, [x, 0.05, z]);
   }
   const group = m.build();

@@ -42,7 +42,24 @@ function spots(line: Point[], step: number, start = step / 2) {
   return out;
 }
 
-/** Flat strip between two distances to the right of a line. */
+/**
+ * Where the ground falls along a stretch: z in the plan, and metres above the
+ * ground at the middle of that stretch. The others are level.
+ */
+const FALLS: Record<string, Point[] | undefined> = {
+  // biome-ignore format: a line of heights
+  Shams: [[475, -0.54], [487, -0.46], [505, -0.33], [532, -0.27], [550, -0.16], [577, -0.09], [596, 0], [612, 0.08], [620, 0.1]],
+};
+function fall(line: Point[] | undefined, z: number) {
+  if (!line) return 0;
+  let i = 1;
+  while (i < line.length - 1 && z > line[i][0]) i++;
+  const [a, b] = [line[i - 1], line[i]];
+  const t = Math.min(Math.max((z - a[0]) / (b[0] - a[0]), 0), 1);
+  return a[1] + (b[1] - a[1]) * t;
+}
+
+/** Strip between two distances to the right of a line, on ground of height `up`. */
 const strip = (
   m: Model,
   line: Point[],
@@ -50,15 +67,85 @@ const strip = (
   x1: number,
   y: number,
   look: Finish,
+  up: (p: Point) => number = () => 0,
+  /** Which way its end runs, if that is not square. */
+  way?: Point,
 ) =>
   m.run(
-    line.map(([x, z]): Vec => [x, y, z]),
+    line.map(([x, z]): Vec => [x, y + up([x, z]), z]),
     [
       [x1, 0],
       [x0, 0],
     ],
     look,
+    way && [undefined, behind(line, way)],
   );
+
+/** A line and the way of the street on which it ends, both in the plan. */
+interface End {
+  line: Point[];
+  way: Point;
+}
+/**
+ * Where a stretch meets another street, its carriageway ends along the kerb of
+ * that street, and the wide footway at the back of the pavement there.
+ */
+const MOUTHS: Record<string, { lane: End; walk: End } | undefined> = {
+  Shams: {
+    lane: {
+      // biome-ignore format: a line of places
+      line: [[-968.6, 468.5], [-1081.7, 600.1], [-1110, 631.2], [-1116.36, 636.31]],
+      way: [-0.9991, 0.0434],
+    },
+    walk: {
+      line: [
+        [-968.6, 468.5],
+        [-1081.7, 600.1],
+        [-1112.03, 633.43],
+      ],
+      way: [-0.9938, -0.1112],
+    },
+  },
+};
+/** One metre to the right of the last piece of a line. */
+function rightOf(line: Point[]): Point {
+  const [p, q] = line.slice(-2);
+  const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+  return [(p[1] - q[1]) / l, (q[0] - p[0]) / l];
+}
+/** A point behind a line from which the mitre at its end runs along `way`. */
+function behind(line: Point[], [u, v]: Point): Vec {
+  const [x, z] = line[line.length - 1];
+  const [rx, rz] = rightOf(line);
+  const k = 2 * (rx * u + rz * v);
+  return [x + k * v - rz, 0, z - k * u + rx];
+}
+/** Places on the slanted end of a line, so many metres to its right. */
+function onEnd(line: Point[], [u, v]: Point) {
+  const [x, z] = line[line.length - 1];
+  const [rx, rz] = rightOf(line);
+  const l = 1 / (rx * u + rz * v);
+  return (off: number): Point => [x + u * l * off, z + v * l * off];
+}
+/** Metres that a place lies before the street on which a line ends. */
+const before = ({ line, way: [u, v] }: End, [x, z]: Point) => {
+  const [a, b] = line[line.length - 1];
+  return (z - b) * u - (x - a) * v;
+};
+
+/** A line with a point every few metres, but for the last `whole` metres. */
+const bending = (line: Point[], whole = 0) =>
+  line.flatMap((p, i): Point[] => {
+    const q = line[i + 1];
+    if (!q) return [p];
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const free = Math.max(l - (i === line.length - 2 ? whole : 0), 0);
+    const n = Math.max(Math.ceil(free / 6), 1);
+    return Array.from({ length: n }, (_, j) => {
+      const t = (free * j) / (n * l);
+      return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    });
+  });
 
 const black = paint("#1c1f1e", 0.05);
 const setts = paved("#4c4e52", 0.18, 0.18, 0.25);
@@ -66,8 +153,8 @@ const pale = paved("#75726b", 0.18, 0.18, 0.25);
 const granite = paved("#9d9a92", 0.9, 0.4, 0.3);
 
 /** Black cast-iron lamp with two lanterns on curved arms. */
-function lantern(m: Model, [x, z]: Point, turn: number) {
-  m.at(x, 0, z, turn, () => {
+function lantern(m: Model, [x, z]: Point, turn: number, y = 0) {
+  m.at(x, y, z, turn, () => {
     m.bar(
       [
         [0, 0, 0],
@@ -113,6 +200,16 @@ function lantern(m: Model, [x, z]: Point, turn: number) {
     }
   });
 }
+/** Where other streets cut through the footway, which has no beds there. */
+const CROSSED: Point[] = [
+  [1, -619],
+  [-137, -462.5],
+  [-153, -444],
+  [-980.4, 487.1],
+];
+const crossed = (x: number, z: number) =>
+  CROSSED.some(([u, v]) => Math.hypot(x - u, z - v) < 4);
+
 /** One stretch of the street: what lies on it and stands along it. */
 function street(group: string) {
   const lines = WALK[group];
@@ -125,40 +222,76 @@ function street(group: string) {
   const half = 3.3;
   // Old lanterns stand near the hotels at both ends of the street.
   const old = group !== "Rimal" && group !== "Bahar";
+  const up = ([, z]: Point) => fall(FALLS[group], z + oz);
   lines.forEach((plan, k) => {
     let line = around(plan, [ox, oz]);
+    // On falling ground the strips bend with it every few metres.
+    if (FALLS[group]) line = bending(line);
     // The sea lies to the right of the way when it runs north-east.
     const [a, b] = [line[0], line[line.length - 1]];
     if (b[0] - a[0] > 0) line = [...line].reverse();
+    const mouth = MOUTHS[group];
+    // Its last piece is whole, or its slanted end would cross the point before.
+    const lane = mouth ? bending(around(mouth.lane.line, [ox, oz]), 12) : line;
+    const slant = mouth?.lane.way;
     m.fine = false;
     for (const s of [-1, 1])
       strip(
         m,
-        line,
+        lane,
         s < 0 ? -half : half - 0.85,
         s < 0 ? -half + 0.85 : half,
         0.17,
         setts,
+        up,
+        slant,
       );
     m.fine = true;
-    strip(m, line, -half + 0.85, half - 0.85, 0.12, pale);
+    strip(m, lane, -half + 0.85, half - 0.85, 0.12, pale, up, slant);
+    if (mouth) {
+      // Over the last metre the setts lean down to the asphalt.
+      const spot = onEnd(lane, mouth.lane.way);
+      const on = (off: number, y: number): Vec => {
+        const [x, z] = spot(off);
+        return [x, y + up(spot(0)), z];
+      };
+      for (const [p, q, y, look] of [
+        [-half, -half + 0.85, 0.17, setts],
+        [-half + 0.85, half - 0.85, 0.12, pale],
+        [half - 0.85, half, 0.17, setts],
+      ] as const)
+        m.run(
+          [on(q, y), on(p, y)],
+          [
+            [1.2, 0.02 - y],
+            [0, 0],
+          ],
+          look,
+        );
+    }
     // Panels of pale setts, each in a dark frame, with a pale joint between.
-    for (const { at, dir } of spots(line, 14.5, 5))
-      for (const k of [-0.62, 0.62])
+    for (const { at, dir } of spots(lane, 14.5, 5))
+      for (const k of [-0.62, 0.62]) {
+        if (mouth && before(mouth.lane, [at[0] + ox, at[1] + oz]) < 2.7)
+          continue;
         m.box(
-          [at[0] + dir[0] * k, 0.13, at[1] + dir[1] * k],
+          [at[0] + dir[0] * k, 0.13 + up(at), at[1] + dir[1] * k],
           [0.85, 0.045, half * 2 - 1.6],
           setts,
           Math.atan2(-dir[1], dir[0]),
         );
+      }
+    // On the side of the footway the granite ends where the pavement turns off.
     for (const s of [-1, 1])
       strip(
         m,
-        line,
+        s < 0 && mouth ? lane.slice(0, -1) : lane,
         s < 0 ? -half - 1.35 : half + 0.25,
         s < 0 ? -half - 0.25 : half + 1.35,
         0.2,
         granite,
+        up,
+        s < 0 ? undefined : slant,
       );
     const out = (p: Point, d: Point, off: number): Point => [
       p[0] - d[1] * off,
@@ -170,14 +303,17 @@ function street(group: string) {
           m,
           out(at, dir, (i % 2 ? 1 : -1) * (half + 1.9)),
           Math.atan2(-dir[1], dir[0]),
+          up(at),
         );
       });
     // Between the two roundabouts see jbr-street.ts for all that stands there.
     if (!old) return;
     // Banners in the colours of the country on tall dark posts.
     spots(line, 48, 20).forEach(({ at, dir }) => {
-      const [x, z] = out(at, dir, -half - 1.7);
-      m.at(x, 0, z, Math.atan2(-dir[1], dir[0]), () => {
+      let [x, z] = out(at, dir, -half - 1.7);
+      // Beside the drive that crosses the footway, not in it.
+      if (crossed(x + ox, z + oz)) [x, z] = [x + dir[0] * 6, z + dir[1] * 6];
+      m.at(x, up(at), z, Math.atan2(-dir[1], dir[0]), () => {
         m.box([0, 0, 0], [0.2, 6.8, 0.2], black);
         m.box([0.65, 6.45, 0], [1.2, 0.06, 0.06], black);
         const f = (x0: number, x1: number, y0: number, y1: number, c: string) =>
@@ -193,19 +329,46 @@ function street(group: string) {
       });
     });
     // Slabs of the wide footway along the arcades.
-    strip(
-      m,
-      line,
-      -half - 11,
-      -half - 1.35,
-      0.145,
-      planks("#a4907c", "#626266", 0.6, 0.3, { turn: k * 0.2, glow: 0.6 }),
-    );
+    const slabs = (turn: number) =>
+      planks("#a4907c", "#626266", 0.6, 0.3, { turn, glow: 0.6 });
+    const [far, near] = [-half - 11, -half - 1.35];
+    const walk = mouth ? bending(around(mouth.walk.line, [ox, oz]), 12) : line;
+    const most = mouth ? walk.slice(0, -1) : walk;
+    strip(m, most, far, near, 0.145, slabs(k * 0.2), up);
+    if (mouth) {
+      // The last of them are cut along the pavement of the other street.
+      const [x, z] = most[most.length - 1];
+      const [rx, rz] = rightOf(walk);
+      const spot = onEnd(walk, mouth.walk.way);
+      const piece = new THREE.BufferGeometry();
+      const corners = [
+        [x + rx * near, z + rz * near],
+        spot(near),
+        spot(far),
+        [x + rx * far, z + rz * far],
+      ] as Point[];
+      piece.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(
+          corners.flatMap(([a, b], i) => [
+            a,
+            0.145 + up(i % 3 ? walk[walk.length - 1] : [x, z]),
+            b,
+          ]),
+          3,
+        ),
+      );
+      piece.setIndex([0, 1, 2, 0, 2, 3]);
+      piece.computeVertexNormals();
+      m.add(piece, slabs(Math.atan2(rz, rx)));
+    }
     // Beds in clay and stone before the terraces, some with a shrub.
     spots(line, 5.4, 3).forEach(({ at, dir }, i) => {
       if ((i * 7 + k * 3) % 11 > 5) return;
       const [x, z] = out(at, dir, -half - 6.9);
-      m.at(x, 0.15, z, Math.atan2(-dir[1], dir[0]), () => {
+      if (crossed(x + ox, z + oz)) return;
+      if (mouth && before(mouth.walk, [x + ox, z + oz]) < 1.6) return;
+      m.at(x, 0.15 + up(at), z, Math.atan2(-dir[1], dir[0]), () => {
         const pot = [
           paint("#a4624a", 0.35),
           paint("#d2cabb", 0.4),

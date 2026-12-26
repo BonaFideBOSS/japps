@@ -1,11 +1,11 @@
 // What stands on the pavements and islands of the junction of Al Marsa and Al
 // Sayorah Street: fences, red posts, signals, signs of the tram, lamps, bins and
 // cabinets. After photographs from the street, December 2026.
-import { metal, paint } from "./coat";
+import { lamp, metal, paint, turned } from "./coat";
 import type { Point } from "./kit";
-import { POSTS } from "./marsa-ground";
-import { AREAS } from "./marsa-ground-data";
-import { lie, long, part } from "./marsa-line";
+import { clipped } from "./marsa-front";
+import { lie } from "./marsa-line";
+import { POSTS } from "./marsa-paint";
 import {
   noWalking,
   posterColumn,
@@ -28,8 +28,8 @@ import {
   tramOnly,
 } from "./marsa-things";
 import { tramEnd, tramSides } from "./marsa-tram";
-import { beside, dense } from "./street-ground";
-import { cabinet, near as close, type Street } from "./street-kit";
+import { dense } from "./street-ground";
+import { cabinet, near as close, pool, type Street } from "./street-kit";
 import { letters, shape, trafficSign } from "./street-signs";
 
 /** Turn of something that looks from one place to another. */
@@ -47,20 +47,32 @@ const placed =
     return [x, lie(p[0], p[1]) + up, z];
   };
 
+/** Fence of wire mesh on the narrow island before Marina Diamond 2. */
+const MESH: Point[] = [
+  [-466.4, 913.3],
+  [-463.4, 915.9],
+  [-459, 919.9],
+  [-454.5, 924],
+  [-451.7, 926.8],
+  [-449.6, 929],
+  [-448.1, 930.9],
+];
+
 /** Fences: round the lawns of the big island, and mesh on the narrow one. */
 function fences(m: Street, near: To) {
   for (const line of [
     [
-      [-415.4, 931.5],
-      [-417.6, 931.5],
-      [-419.9, 931.5],
-      [-420.1, 933.2],
-      [-420.4, 935.4],
-      [-421.2, 937.6],
+      [-414.9, 928.4],
+      [-417.1, 928.5],
+      [-419.4, 928.6],
+      [-419.2, 930.3],
+      [-419, 932.5],
+      [-418.7, 935.6],
+      [-418.4, 938.2],
     ],
     [
-      [-411.1, 931.2],
-      [-416.6, 938.2],
+      [-410.6, 927.9],
+      [-414.6, 933.2],
     ],
     [
       [-427.4, 942.3],
@@ -73,8 +85,7 @@ function fences(m: Street, near: To) {
     ],
   ] as Point[][])
     diamondFence(m, line.map(near), 0);
-  const run = beside(dense(AREAS.diamond.kerbs[0], 1.5), -5.95);
-  meshFence(m, part(run, 14, long(run) - 20).map(near), 0.02);
+  meshFence(m, dense(MESH, 1.5).map(near), 0.02);
 }
 
 /** Red posts on the line that parts the two ways; two were run over. */
@@ -92,12 +103,16 @@ function signals(m: Street, at: At) {
   ];
   for (const [p, way, look] of [
     // From Al Marsa Street, at both sides of the lanes and beyond them.
-    [[-410.7, 931.6], 0, { walk: -1.7 }],
-    [[-396.4, 928.4], 0, {}],
-    [[-414.6, 947.4], 0, { arm: 5.2 }],
+    [[-410.2, 928.3], 0, { walk: -1.7 }],
+    [[-395, 931], 0, {}],
+    [[-412.3, 950.5], 0, { arm: 5.2 }],
     // From Al Sayorah Street, before the track.
-    [[-443.2, 939.6], 1, { walk: 1.5 }],
+    [[-442, 941.7], 1, { walk: 1.5 }],
     [[-446.6, 951.2], 1, {}],
+    [[-447.7, 931.9], 1, {}],
+    [[-441.4, 930.5], 1, {}],
+    [[-443.5, 928], 1, {}],
+    [[-460.2, 919], 1, {}],
     [[-427.8, 942.1], 1, { heads: 2 }],
   ] as [Point, number, Parameters<typeof signal>[3]][])
     signal(m, at(p), facing(p, way ? sayorah : marsa), { way, ...look });
@@ -108,16 +123,16 @@ function plates(
   m: Street,
   [x, y, z]: [number, number, number],
   turn: number,
-  list: [number, number, number][],
+  list: [number, number, number, string?][],
   disc = 0,
 ) {
   const steel = metal("#a9adae", 0.05);
   const back = paint("#b9bbb9", 0.08);
   m.at(x, y, z, turn, () => {
     const top = Math.max(...list.map(([y0, , h]) => y0 + h), disc);
-    steelPost(m, [0, 0, 0], top + 0.15, 0.055);
-    for (const [y0, w, h] of list) {
-      m.box([0, y0, 0.1], [w, h, 0.012], back);
+    steelPost(m, [0, 0, 0], top + 0.03, 0.055);
+    for (const [y0, w, h, hue] of list) {
+      m.box([0, y0, 0.1], [w, h, 0.012], hue ? paint(hue, 0.08) : back);
       for (const k of [0.16, 0.84])
         m.box([0, y0 + h * k - 0.02, 0.078], [w * 0.92, 0.04, 0.03], steel);
     }
@@ -136,44 +151,49 @@ export function junctionThings(m: Street, near: To) {
   signals(m, at);
   tramEnd(m, near);
 
-  // Tram only: a sign on either side of the track, seen by who turns.
-  const eye: Point = [-419, 934];
-  for (const p of [
-    [-433.6, 935.2],
-    [-438, 933.4],
+  // Tram only: at the near end of the ribbed box, and beyond the track.
+  for (const only of [
+    [-429.3, 933.2],
+    [-435.6, 936.7],
   ] as Point[])
-    tramOnly(m, at(p), facing(p, eye));
+    tramOnly(m, at(only), facing(only, [-416, 934]));
+  // Signs for those who come from the north, seen here from behind.
   const north: Point = [-470, 900];
-  plates(m, at([-421.4, 935.4]), facing([-421.4, 935.4], north), [
-    [1.2, 0.6, 0.68],
+  plates(m, at([-419, 933.2]), facing([-419, 933.2], north), [
+    [1.27, 0.3, 0.7],
   ]);
+  const mast: Point = [-418.9, 937];
   plates(
     m,
-    at([-423.75, 936.15], ROAD),
-    facing([-423.75, 936.15], north),
+    at(mast),
+    facing(mast, north),
     [
-      [0.98, 1.15, 0.75],
-      [1.85, 1.25, 0.5],
-      [2.52, 1.25, 0.6],
+      [0.82, 1.2, 0.8, "#dcd9cd"],
+      [1.62, 1.28, 0.74, "#7b7f81"],
+      [2.36, 1.2, 0.78, "#aba596"],
     ],
-    4.03,
+    3.86,
+  );
+  const [bx, by, bz] = at(mast);
+  m.at(bx, by, bz, facing(mast, north), () =>
+    m.box([-0.32, 1.06, 0.03], [0.36, 0.31, 0.13], paint("#cfc7ae", 0.06)),
   );
 
   // Corner of Al Raiha Street: marker at the tip, lamp, warning of the tracks.
   const comes: Point = [-352, 858];
-  markerPlate(m, at([-382.6, 895]), facing([-382.6, 895], comes));
-  noStopOnTracks(m, at([-392, 906.2]), facing([-392, 906.2], comes));
-  noStopOnTracks(m, at([-381.5, 908.3]), facing([-381.5, 908.3], comes));
-  ribbedLamp(m, at([-386.2, 898.8]), facing([-386.2, 898.8], [-379, 905]), {
+  markerPlate(m, at([-385.3, 897.4]), facing([-385.3, 897.4], comes));
+  noStopOnTracks(m, at([-394.4, 907.6]), facing([-394.4, 907.6], comes));
+  noStopOnTracks(m, at([-384.3, 918.1]), facing([-384.3, 918.1], comes));
+  ribbedLamp(m, at([-388.5, 899.8]), facing([-388.5, 899.8], [-381, 906]), {
     ribs: 3.3,
     drum: true,
   });
-  const gives: Point = [-400.4, 909.8];
+  const gives: Point = [-402.5, 911];
   trafficSign(m, "yield", at(gives), facing(gives, comes), { high: 3.1 });
   noWalking(m, at(gives), facing(gives, comes), 2.3);
-  roofedPost(m, at([-401.6, 912.4]), facing([-401.6, 912.4], comes));
+  roofedPost(m, at([-408.6, 918.4]), facing([-408.6, 918.4], comes));
   // Nose of the big island, and the plates behind its fences.
-  markerPlate(m, at([-410.3, 930.8]), facing([-410.3, 930.8], comes));
+  markerPlate(m, at([-409.8, 927.5]), facing([-409.8, 927.5], comes));
   streetName(m, at([-418.4, 940.9]), facing([-418.4, 940.9], comes), [
     "شارع السابورة",
     "Al Sayora St",
@@ -193,33 +213,110 @@ export function junctionThings(m: Street, near: To) {
     [-426.4, 944.6],
   ] as Point[])
     solarPost(m, at(p), 0.4);
-  cameras(m, at([-376, 902.5]), facing([-376, 902.5], [-400, 930]));
+  cameras(m, at([-377.1, 909.1]), facing([-377.1, 909.1], [-400, 936]));
 
+  funnelLamp(m, at([-400.3, 887.2]));
   // Pavement of Central 1 Dubai: lamp 141 with the speed limit, bin, cabinets.
-  const lamp: Point = [-419.8, 923.7];
-  ribbedLamp(m, at(lamp), facing(lamp, [-421, 932]), { number: "141" });
-  const [lx, ly, lz] = at(lamp);
-  m.at(lx, ly, lz, facing(lamp, [-404, 926.5]), () =>
+  const big: Point = [-419.9, 920.8];
+  ribbedLamp(m, at(big), facing(big, [-421, 929]), { number: "141" });
+  const [lx, ly, lz] = at(big);
+  m.at(lx, ly, lz, facing(big, [-410.8, 924.9]), () =>
     trafficSign(m, 60, [0, 0, 0.17], 0, { high: 3.35, size: 0.74, bare: true }),
   );
-  ribbedLamp(m, at([-443.4, 911.2]), facing([-443.4, 911.2], [-448, 916]));
+  ribbedLamp(m, at([-444.2, 909.1]), facing([-444.2, 909.1], [-448.6, 914]));
   close(m, () => {
-    slotBin(m, at([-432.7, 915.8]));
+    slotBin(m, at([-432.8, 913.2]), true);
     slotBin(m, at([-331.6, 827.2]));
     for (const [x, z, h] of [
-      [-435.6, 914.3, 1.75],
-      [-436.8, 913.3, 1.85],
+      [-435.8, 911.4, 1.6],
+      [-437, 910.6, 1.66],
     ])
-      cabinet(m, at([x, z]), 0.72, { size: [0.95, h, 0.5], color: "#c9cbc4" });
-    const [sx, sy, sz] = at([-434.8, 912.7]);
+      cabinet(m, at([x, z]), 0.72, { size: [0.95, h, 0.5], color: "#9f9e96" });
+    const [sx, sy, sz] = at([-435.1, 910.4]);
     m.box([sx, sy, sz], [1.2, 0.45, 0.5], paint("#b5b3ac", 0.03), -0.72);
   });
   // Lamps before Marina Diamond 2.
   for (const p of [
-    [-459.4, 931.3],
-    [-479.7, 913.6],
+    [-461.2, 926.2],
+    [-481.2, 908.6],
   ] as Point[])
-    ribbedLamp(m, at(p), facing(p, [p[0] + 7, p[1] - 7.2]), { ribs: 1.9 });
+    ribbedLamp(m, at(p), facing(p, [p[0] + 7, p[1] - 7.2]), {
+      ribs: 2.2,
+      high: 9.7,
+      reach: 2.1,
+    });
+  // Two warnings one above the other on the kerb of the block beyond, seen from
+  // behind.
+  const [wx, wy, wz] = at([-475.4, 891.8]);
+  m.at(wx, wy, wz, facing([-475.4, 891.8], [-486, 880]), () => {
+    steelPost(m, [0, 0, 0], 4.5, 0.045);
+    for (const up of [3.15, 3.95])
+      shape(m, "triangle", [0, up, 0.07], Math.PI, {
+        size: 0.86,
+        color: "#a9adae",
+      });
+  });
+  // Clipped hedge between the carriageways beyond the track, and the concrete
+  // block at its head.
+  clipped(
+    m,
+    (
+      [
+        [-414.2, 954],
+        [-424.9, 967.3],
+        [-439.9, 986],
+        [-453, 1002.4],
+      ] as Point[]
+    ).map(near),
+    -0.15,
+    { wide: 2.6, high: 1.45, hue: "#8b9145" },
+  );
+  const [hx, hy, hz] = at([-412.2, 951.4]);
+  m.at(hx, hy, hz, Math.atan2(-0.624, 0.781), () =>
+    m.box([0, -0.2, 0], [0.55, 1.05, 2.2], paint("#b9b2a4", 0.05)),
+  );
+  // Cameras over the track.
+  cameras(m, at([-446.8, 924]), facing([-446.8, 924], [-420, 940]));
+}
+
+/** Small lamp for the pavement: a grey mast with a head like a funnel. */
+function funnelLamp(m: Street, [x, y, z]: [number, number, number]) {
+  const grey = paint("#8b8f91", 0.08);
+  m.bar(
+    [
+      [x, y, z],
+      [x, y + 4.85, z],
+    ],
+    0.055,
+    grey,
+    8,
+  );
+  m.box([x, y, z], [0.3, 0.03, 0.3], grey);
+  turned(
+    m,
+    [x, y + 4.8, z],
+    [
+      [0.06, 0],
+      [0.09, 0.1],
+      [0.27, 0.36],
+      [0.3, 0.4],
+      [0.28, 0.44],
+      [0, 0.47],
+    ],
+    grey,
+    14,
+  );
+  turned(
+    m,
+    [x, y + 4.83, z],
+    [
+      [0.1, 0.09],
+      [0.24, 0.3],
+    ],
+    lamp("#ffe6bd", 0.9),
+    14,
+  );
+  pool(m, [x, y + 0.03, z], 6, "#ffe0b0");
 }
 
 /** Post of galvanised steel with two cameras. */

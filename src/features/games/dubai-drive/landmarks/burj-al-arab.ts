@@ -13,6 +13,53 @@ import {
   type Vec,
 } from "./coat";
 import type { Point } from "./kit";
+import { cutOut, lined, type Way } from "./passage";
+
+const H = 292;
+// Mapped corners relative to the centre (x east, z south).
+const mast = [-46, -34];
+const ends = [
+  [48, -7],
+  [-1, 49],
+];
+const axis = [0.8, 0.6];
+/** The front edge rises almost straight, then sweeps back to the mast. */
+const reach = (t: number) => (1 - t ** 2.7) ** 0.8;
+const spot = (k: number, u: number, y: number): Vec => {
+  const r = reach(Math.min(y / H, 1)) * u;
+  return [
+    mast[0] + (ends[k][0] - mast[0]) * r,
+    y,
+    mast[1] + (ends[k][1] - mast[1]) * r,
+  ];
+};
+
+/** Panels of the sail between its trusses, the lowest of them so high up. */
+export const PANELS = 12;
+export const FOOT = 17;
+export const TALL = (H - 8 - FOOT) / PANELS;
+/** The sail from one wing to the other (u from 0 to 1) at a height. */
+export const sailAt = (u: number, y: number, extra = 0): Vec => {
+  const [a, b] = [spot(0, 1, y), spot(1, 1, y)];
+  const w = reach(Math.min(y / H, 1));
+  const belly = Math.sin(u * Math.PI) ** 0.8 * (19 * w + extra) + extra * 0.2;
+  return [
+    a[0] + (b[0] - a[0]) * u + axis[0] * belly,
+    y,
+    a[2] + (b[2] - a[2]) * u + axis[1] * belly,
+  ];
+};
+/** Metres by which the cloth swells between two trusses. */
+export const swell = (y: number) =>
+  Math.abs(Math.sin(((y - FOOT) / TALL) * Math.PI)) ** 0.7 * 1.1;
+
+/** The service lane along the foot of the sail and its loop below the tower. */
+const SERVICE: Way[] = [
+  // biome-ignore format: a list of places
+  { line: [[53.5, 11], [46.3, 19.5], [36.9, 30.8], [32.1, 36.9], [24.7, 44.9], [22.5, 47.5]], half: 3.55, high: 5.4 },
+  // biome-ignore format: a list of places
+  { line: [[53.5, 11], [45.2, 8], [36.8, 5.3], [26.1, 2.8], [17.5, 0.9], [14.6, 0.5], [11.7, 0.4], [9.2, 0.8], [6.9, 1.6], [4.4, 3.6], [3.5, 5.6], [3.2, 7.8], [3.1, 11.7], [3.6, 15.6], [4.8, 20.2], [6.5, 24.7], [8.5, 29], [10.7, 32.7], [15, 38.9], [17.2, 41.4], [20.9, 43.4], [24.7, 44.9]], half: 3.55, high: 5.4 },
+];
 
 /**
  * Burj Al Arab, 321 m. Two wings open in a V towards Jumeirah Beach, where the
@@ -21,26 +68,8 @@ import type { Point } from "./kit";
  */
 export function burjAlArab() {
   const m = new Model(2600);
-  const H = 292;
-  // Mapped corners relative to the centre (x east, z south).
-  const mast = [-46, -34];
-  const ends = [
-    [48, -7],
-    [-1, 49],
-  ];
-  const axis = [0.8, 0.6];
   const white = paint("#f3f3ef", 0.1);
   const steel = paint("#f6f6f3", 0.16);
-  // The front edge rises almost straight, then sweeps back to the mast.
-  const reach = (t: number) => (1 - t ** 2.7) ** 0.8;
-  const spot = (k: number, u: number, y: number): Vec => {
-    const r = reach(Math.min(y / H, 1)) * u;
-    return [
-      mast[0] + (ends[k][0] - mast[0]) * r,
-      y,
-      mast[1] + (ends[k][1] - mast[1]) * r,
-    ];
-  };
   // Outward direction of each wing's long wall.
   const out = ends.map(([x, z], k) => {
     const [dx, dz] = [x - mast[0], z - mast[1]];
@@ -155,32 +184,19 @@ export function burjAlArab() {
       );
   }
 
-  // The sail: twelve panels of coated glass fabric held by curved trusses.
-  const sailAt = (u: number, y: number, extra = 0): Vec => {
-    const [a, b] = [spot(0, 1, y), spot(1, 1, y)];
-    const w = reach(Math.min(y / H, 1));
-    const belly = Math.sin(u * Math.PI) ** 0.8 * (19 * w + extra) + extra * 0.2;
-    return [
-      a[0] + (b[0] - a[0]) * u + axis[0] * belly,
-      y,
-      a[2] + (b[2] - a[2]) * u + axis[1] * belly,
-    ];
-  };
-  const panels = 12;
-  const foot = 17;
-  const tall = (H - 8 - foot) / panels;
+  // The sail: twelve panels of coated glass fabric held by curved trusses. After dark
+  // living/sail.ts lies over it with the programme of its floodlights.
   m.sheet(
     26,
-    panels * 6,
+    PANELS * 6,
     (u, v) => {
-      const y = foot + v * (H - 8 - foot);
-      const s = Math.sin(((y - foot) / tall) * Math.PI);
-      return sailAt(1 - u, y, Math.abs(s) ** 0.7 * 1.1);
+      const y = FOOT + v * TALL * PANELS;
+      return sailAt(1 - u, y, swell(y));
     },
     fabric("#f7f6f1", 0.42),
   );
-  for (let i = 0; i <= panels; i++) {
-    const y = foot + i * tall;
+  for (let i = 0; i <= PANELS; i++) {
+    const y = FOOT + i * TALL;
     m.fine = i > 0;
     m.bar(
       Array.from({ length: 17 }, (_, j) => sailAt(j / 16, y, 0.4)),
@@ -190,11 +206,12 @@ export function burjAlArab() {
     );
   }
   m.fine = false;
-  // Lobby glass and the porte-cochere under the sail.
+  // Lobby glass and the porte-cochere under the sail: its roof lies above the round
+  // drive, which climbs to the forecourt six metres over the service lane.
   m.sheet(
     20,
     1,
-    (u, v) => sailAt(1 - u, v * foot, -1),
+    (u, v) => sailAt(1 - u, v * FOOT, -1),
     facade("#d9dcdc", "#2f5566", {
       pane: 2.4,
       storey: 5.6,
@@ -207,17 +224,17 @@ export function burjAlArab() {
     20,
     2,
     (u, v) => {
-      const p = sailAt(1 - u, 7.5 - v * 1.2, 0);
+      const p = sailAt(1 - u, 12.5 - v * 1.2, 0);
       return [p[0] + axis[0] * v * 13, p[1], p[2] + axis[1] * v * 13];
     },
     metal("#dfe3e4", 0.2),
   );
   for (const u of [0.2, 0.35, 0.65, 0.8]) {
-    const p = sailAt(u, 6.6, 0);
+    const p = sailAt(u, 11.6, 0);
     m.bar(
       [
-        [p[0] + axis[0] * 11, 0, p[2] + axis[1] * 11],
-        [p[0] + axis[0] * 11, 6.6, p[2] + axis[1] * 11],
+        [p[0] + axis[0] * 9, 0, p[2] + axis[1] * 9],
+        [p[0] + axis[0] * 9, 11.6, p[2] + axis[1] * 9],
       ],
       0.35,
       white,
@@ -393,8 +410,8 @@ export function burjAlArab() {
     }
   });
 
-  // Forecourt fountain on the round drive.
-  const drive = [mx + axis[0] * 128, mz + axis[1] * 128];
+  // Forecourt fountain in the middle of the round drive.
+  const drive = [52.6, 47.4];
   turned(
     m,
     [drive[0], 0, drive[1]],
@@ -414,5 +431,28 @@ export function burjAlArab() {
     spray("#eef8fb", 0.7),
     10,
   );
-  return m.build();
+  const foot = Array.from({ length: 17 }, (_, k): Point => {
+    const [x, , z] = sailAt(k / 16, 2, -1);
+    return [x, z];
+  });
+  for (const way of SERVICE) lined(m, [...foot, [mx, mz]], way);
+  const house = cutOut(m.build(), SERVICE);
+  // Two concrete barriers of the map stand against the walls of these lanes: a plinth
+  // takes in the short one, and a block the open end of the other.
+  const plinth = new Model(600);
+  const grey = paint("#a29e95", 0.12);
+  plinth.box(
+    [45.65, -0.4, 14.95],
+    [0.72, 2.02, 3.98],
+    grey,
+    Math.atan2(-2.3, 2.9),
+  );
+  plinth.box(
+    [45.97, -0.4, 11.97],
+    [0.72, 2.24, 1.1],
+    grey,
+    Math.atan2(-0.931, -0.364),
+  );
+  house.add(plinth.build());
+  return house;
 }

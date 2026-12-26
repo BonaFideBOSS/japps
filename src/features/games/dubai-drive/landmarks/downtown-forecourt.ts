@@ -61,7 +61,7 @@ import { clipped, led, pool } from "./marina-walk-skin";
 const [CX, CZ] = [-166.6, -111.2];
 // biome-ignore format: a list of places
 const BASINS: Point[][] = [
-  [[-160.2, -77.9], [-152.6, -78.6], [-145.6, -81.6], [-139.1, -87.1], [-133.5, -94.7], [-130, -103.4], [-128.7, -112], [-130.3, -120.5], [-132.1, -124.3], [-136.2, -120.5], [-140.6, -114.4], [-143.1, -107.4], [-144.2, -100.7], [-147, -95.4], [-151.5, -90.6], [-157.5, -87.2], [-163, -85.9], [-166.5, -82.6], [-167.4, -79.2]],
+  [[-160.2, -77.9], [-152.6, -78.6], [-145.6, -81.6], [-139.1, -87.1], [-133.5, -94.7], [-130, -103.4], [-128.7, -112], [-130.3, -120.5], [-132.1, -124.3], [-136.2, -120.5], [-140.6, -114.4], [-143.1, -107.4], [-144.2, -100.7], [-147, -95.4], [-151.5, -90.6], [-157.5, -87.2], [-162.6, -86], [-165, -83], [-165.8, -78.7]],
   [[-181.8, -144.4], [-177.2, -146.6], [-172.4, -148], [-167.3, -148.7], [-162.3, -148.5], [-157.3, -147.5], [-146.8, -143.1], [-153.6, -139.6], [-157.6, -138.1], [-161.9, -137.4], [-166.3, -137.3], [-170.6, -138.1], [-174.7, -139.5]],
   [[-197.2, -116.2], [-195, -112.2], [-192.1, -103.5], [-191.5, -98.9], [-192.1, -87.6], [-196.9, -91.1], [-199.3, -95.2], [-202.2, -104.2], [-202.7, -108.9], [-202.6, -113.7], [-201.4, -121.5]],
   ring(CX, CZ, 11.4, 24),
@@ -249,41 +249,100 @@ export const STRUNG: Point[] = [EDGE, EDGE2, EDGE3].flatMap((line, i) =>
   along(beside(line, 2.6), i ? 13.5 : 13, 6).map(({ at }) => at),
 );
 // biome-ignore format: a list of places
-export const TALL: Point[] = [[-222, -110], [-219, -93], [-213, -80], [-205, -70], [-196, -62], [-234.5, -119], [-228, -127], [-226, -100], [-222, -84], [-187, -160], [-178, -163], [-168, -165], [-157, -166], [-146, -167.5], [-133, -162], [-139, -152], [-128, -147], [-122, -166], [-111, -171], [-103, -180]];
+export const TALL: Point[] = [[-222, -110], [-219, -93], [-213, -80], [-205, -70], [-196, -62], [-234.5, -119], [-228, -127], [-226, -100], [-222, -84], [-178, -163], [-168, -165], [-157, -166], [-146, -167.5], [-133, -162], [-139, -152], [-122, -166]];
+
+// biome-ignore format: a list of places
+/** Middle lines of the drives and ramps that cross the pavement of the boulevard. */
+const DRIVES: Point[][] = [
+  [[-290.5, -92.2], [-266.8, -112.8], [-261.2, -117.7], [-259.1, -121.8], [-258.9, -124.9], [-259.8, -131.5]],
+  [[-97.3, -207.8], [-91.1, -202.6], [-77.6, -196.1]],
+  [[-95.2, -205.4], [-95.6, -197.8], [-98.1, -187.1]],
+  [[-32.8, -221.5], [-31.4, -214.9], [-31.8, -212.2], [-33.6, -205.2], [-25.2, -208], [-16.9, -205.2]],
+  [[-19.3, -211.8], [-19.9, -220], [-19.6, -224.8]],
+  [[15, -211.7], [13.6, -218.5], [15.7, -228.5], [18.3, -234.2]],
+  [[72.4, -248.9], [87.4, -246.8], [128.5, -246.9], [135.7, -241.3]],
+  [[159.6, -265.8], [163.3, -257]],
+  [[163.6, -267.4], [167.3, -258.6]],
+];
+/** Half of their asphalt, with the kerb. */
+const HALF = 3.1;
+const offDrives = ([x, z]: Point, more = 0) =>
+  DRIVES.every((line) =>
+    line.every(([ax, az], i) => {
+      const [bx, bz] = line[i + 1] ?? [ax, az];
+      const [u, v] = [bx - ax, bz - az];
+      const t = ((x - ax) * u + (z - az) * v) / (u * u + v * v || 1);
+      const k = Math.min(Math.max(t, 0), 1);
+      return Math.hypot(ax + u * k - x, az + v * k - z) > HALF + more;
+    }),
+  );
+/** The stretches of a line between the drives, with a corner every few metres. */
+const between = (line: Point[], more = 0) =>
+  runs(
+    line.flatMap((p, i): Point[] => {
+      const q = line[i + 1];
+      if (!q) return [p];
+      const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]));
+      return Array.from({ length: n }, (_, k) => [
+        p[0] + ((q[0] - p[0]) * k) / n,
+        p[1] + ((q[1] - p[1]) * k) / n,
+      ]);
+    }),
+    (p) => offDrives(p, more),
+  ).map((part) => part.filter((_, i) => i % 8 === 0 || i === part.length - 1));
+
+// biome-ignore format: a list of places
+/** Pavement of the boulevard from 0.4 m behind its kerb, without the drives and ramps. */
+const PAVEMENT: Point[][] = [
+  [[-269.1, -118.6], [-284.8, -106.5], [-299.9, -93.7], [-314.3, -80.3], [-328.1, -66.2], [-340.7, -51.5], [-333.9, -45.7], [-321.5, -60.1], [-308, -73.9], [-294, -87], [-289.4, -90.9], [-292.4, -94.3], [-268.7, -115], [-265.8, -117.3], [-263.3, -119.6], [-262.2, -121.4], [-261.9, -123.5]],
+  [[-265.5, -110.1], [-235.2, -130.8], [-240.3, -138.3], [-256.1, -127.4], [-256, -126.5], [-256.3, -121.2], [-257.3, -118.3], [-259, -115.8], [-261.9, -112.9]],
+  [[-115.8, -197.9], [-131.2, -193.4], [-146.3, -188], [-161.2, -182], [-176, -175.1], [-172, -166.5], [-157.5, -173.3], [-142.9, -179.1], [-128.2, -184.4], [-113.4, -188.7], [-99.7, -191.9], [-99.2, -193.7], [-98.3, -199.5], [-98.2, -202]],
+  [[-83.7, -205.2], [-88.5, -204.2], [-82.8, -201.3]],
+  [[-83.1, -195.6], [-86.3, -197], [-92.4, -200.3], [-92.5, -198.9], [-93.4, -193.4]],
+  [[-17.6, -219.7], [-17.2, -216.6], [-16.1, -211.9], [10.5, -218.4], [10.8, -222.5], [11.9, -227]],
+  [[-29.2, -216.8], [-29.2, -213.4], [-29.7, -210.4], [-25.2, -211.1], [-20.7, -210.7], [-21.8, -215.8], [-22.2, -218.5]],
+  [[68.1, -242.2], [19, -228.8], [17.9, -226.3], [16.7, -221.3], [16.6, -220], [23.9, -221.8], [70.2, -234.5], [98.1, -241.6], [108.9, -243.9], [85.8, -243.9], [78.4, -244.8]],
+  [[98.2, -249.8], [121, -249.8], [124.8, -250], [129, -249.8], [132.4, -248.4], [139.1, -249.6], [161.7, -253], [159.7, -256.3], [157.9, -260.5], [137.8, -257.5], [116.9, -253.8]],
+];
 
 /** Pavement of the boulevard with its palms, lamps, planters and seats. */
 function pavement(m: Model) {
+  for (const part of PAVEMENT) lay(m, part, 0.25, SLABS);
   for (const [edge, wide] of [
     [EDGE, 9],
     [EDGE2, 9.5],
     [EDGE3, 8],
   ] as [Point[], number][]) {
     const line = smooth(edge, 2);
-    // It lies a little above the pavement of the map.
-    band(m, beside(line, wide / 2 + 0.4), wide, 0.25, SLABS);
-    band(m, beside(line, 1.1), 0.6, 0.29, BAND);
-    band(m, beside(line, 4.3), 0.5, 0.29, BAND);
-    band(m, beside(line, wide - 0.5), 0.7, 0.29, BAND);
+    // Dark bands lie a little above the slabs.
+    for (const [off, w] of [
+      [1.1, 0.6],
+      [4.3, 0.5],
+      [wide - 0.5, 0.7],
+    ])
+      for (const part of between(beside(line, off), 0.3))
+        band(m, part, w, 0.29, BAND);
     for (const { at, turn } of along(beside(line, 1.4), 27, 12))
-      mast(m, at, turn);
+      if (offDrives(at, 0.6)) mast(m, at, turn);
     const back = beside(line, wide + 1.1);
     for (const part of runs(back, (p) => !(p[0] > -262 && p[0] < -236)))
-      for (let i = 0; i + 4 < part.length; i += 5) {
-        wall(m, part.slice(i, i + 4), 1.7, 1.05, HEDGE, { from: 0 });
-        wall(m, beside(part.slice(i, i + 4), -1.35), 0.9, 0.42, PETALS, {
-          from: 0,
-        });
-      }
+      for (let i = 0; i + 4 < part.length; i += 5)
+        for (const hedge of between(part.slice(i, i + 4), 2.2)) {
+          wall(m, hedge, 1.7, 1.05, HEDGE, { from: 0 });
+          wall(m, beside(hedge, -1.35), 0.9, 0.42, PETALS, { from: 0 });
+        }
     m.fine = true;
     for (const {
       at: [x, z],
       turn,
     } of along(beside(line, wide - 0.2), 27, 24))
-      m.box([x, groundAt(x, z) + 0.22, z], [3, 0.5, 0.8], PALE, turn);
+      if (offDrives([x, z], 1.7))
+        m.box([x, groundAt(x, z) + 0.22, z], [3, 0.5, 0.8], PALE, turn);
     // Shallow bowls of concrete planted with green.
     for (const {
       at: [x, z],
     } of along(beside(line, 2.8), 40, 20)) {
+      if (!offDrives([x, z], 1.2)) continue;
       const y = groundAt(x, z) + 0.22;
       m.bar(
         [
@@ -300,6 +359,7 @@ function pavement(m: Model) {
     for (const {
       at: [x, z],
     } of along(beside(line, 2.2), 40, 34)) {
+      if (!offDrives([x, z], 0.6)) continue;
       const y = groundAt(x, z) + 0.22;
       m.bar(
         [
@@ -315,6 +375,7 @@ function pavement(m: Model) {
     m.fine = false;
   }
   STRUNG.forEach((p) => {
+    if (!offDrives(p, 1.1)) return;
     glow(m, p, STRINGS, 1.1);
     // Rods of light stand round every trunk.
     m.fine = true;
@@ -342,7 +403,7 @@ function apron(m: Model) {
   const west: Point[] = [[-240, -128], [-229, -134], [-222, -131], [-214, -139], [-205.6, -128], [-208.6, -112], [-207.6, -101], [-203, -90], [-195, -80.6], [-188, -76], [-189, -62], [-200, -48], [-204, -28], [-219, -53.7], [-227.5, -100], [-228, -112]];
   lay(m, west, 0.12, SETTS);
   // biome-ignore format: a list of places
-  const junction: Point[] = [[-226, -157.4], [-237, -150], [-229, -134], [-222, -131], [-214, -139], [-203, -128.5], [-194.6, -139], [-186, -146], [-176, -153.2], [-186, -170], [-196, -164], [-211, -160]];
+  const junction: Point[] = [[-233.4, -143.2], [-229, -134], [-222, -131], [-214, -139], [-203, -128.5], [-194.6, -139], [-186, -146], [-176, -153.2], [-186, -170], [-196, -164], [-200, -162.7], [-206.4, -159.4], [-210.7, -157.1], [-218.9, -152.5], [-224.7, -148.8], [-227.9, -146.8]];
   lay(m, junction, 0.12, SETTS);
   // biome-ignore format: a list of places
   const north: Point[] = [[-196, -164], [-186, -170], [-160.5, -175.5], [-130, -186], [-98, -194.5], [-96.5, -180], [-101, -170.4], [-114.6, -160.4], [-126, -156], [-137.5, -143], [-149.2, -151.4], [-162, -154.4], [-176, -153.2]];
@@ -379,8 +440,8 @@ function apron(m: Model) {
     [[[-178, -159.6], [-163.5, -160.4], [-163.5, -164], [-178, -163.6]], 0.45, HEDGE],
     [[[-158, -160.8], [-144.6, -158], [-143.4, -161.4], [-157.4, -164.6]], 0.9, HEDGE],
     [[[-160, -168.4], [-138, -174.6], [-137, -172], [-159.6, -166]], 0.4, PETALS],
-    [[[-133, -152], [-126.4, -159.6], [-129, -161.6], [-135.8, -154.4]], 1.2, HEDGE],
-    [[[-121.4, -163], [-107.4, -168.6], [-104.2, -176.6], [-107, -177.8], [-110.4, -171], [-122.6, -165.8]], 0.95, HEDGE],
+    [[[-133.7, -152.6], [-131.5, -155.8], [-127.3, -160.3], [-129, -161.6], [-135.8, -154.4]], 1.2, HEDGE],
+    [[[-121.4, -165.5], [-113.2, -170.8], [-110, -173.4], [-106.5, -178.2], [-108.7, -179.7], [-112.1, -175.2], [-114.8, -172.9], [-123, -167.6]], 0.95, HEDGE],
   ];
   for (const [outline, h, finish] of beds)
     bed(m, outline, h, finish, { edge: DARK });
@@ -422,12 +483,15 @@ function apron(m: Model) {
   m.fine = false;
 }
 
-/** Long low house of steel panels by the boulevard, and the wall with the name. */
+/**
+ * Long low house of steel panels between the boulevard and the drive that leaves the
+ * basins, and the wall with the name.
+ */
 function pavilion(m: Model) {
   const y = groundAt(-84, -186) + 0.1;
   const skin = panels("#b9b1a6", 2.2, 1.6, 0, 0.55);
   // biome-ignore format: a list of places
-  const plan: Point[] = [[-101.5, -187], [-99, -191.6], [-93, -193.6], [-75.5, -188.2], [-72.6, -184.6], [-73.8, -181.4], [-91, -180.4], [-99.6, -182.6]];
+  const plan: Point[] = [[-94, -187], [-92.4, -191.8], [-89.8, -192.7], [-75.5, -188.2], [-72.6, -184.6], [-73.8, -181.4], [-88, -180.5], [-94.6, -182]];
   const loop = smooth(plan, 4, true).reverse();
   m.solid(loop, y, y + 4.4, skin, paint("#a59f95"));
   m.box(
@@ -442,20 +506,20 @@ function pavilion(m: Model) {
     finned("#7c3d22", "#4a2a18", 0.6, 2.4),
     0.05,
   );
-  // The name at the turn from the boulevard, white letters on stone.
-  const at: Point = [-195.6, -152.6];
+  // The name between the two drives from the boulevard, white letters on stone.
+  const at: Point = [-197.7, -157.7];
   const g = groundAt(...at) + 0.1;
   const turn = 0.62;
   m.box([at[0], g, at[1]], [11, 1.5, 0.7], stone("#b3aa9b", 0.3), turn);
   bed(
     m,
     [
-      [-203, -147.4],
-      [-201.6, -144.6],
-      [-187.6, -154.6],
-      [-189, -157.4],
+      [-203, -155.9],
+      [-200.9, -153.5],
+      [-193.2, -159],
+      [-193.2, -162.4],
     ],
-    0.55,
+    0.35,
     HEDGE,
   );
   m.at(at[0], g, at[1], turn, () =>
@@ -522,10 +586,19 @@ function link(m: Model) {
     ],
     paint("#cfc6b6", 0.55),
   );
+  // Piers every 21 m, but beside the lanes of the boulevard and of the drives, and on
+  // their medians.
+  const inLanes = (x: number) =>
+    (x > 101 && x < 134.5) || (x > -224 && x < -156);
   for (const {
     at: [x, z],
     turn,
-  } of along(LINK, 21, 14)) {
+  } of [
+    ...along(LINK, 21, 14).filter(({ at: [x] }) => !inLanes(x)),
+    { at: [117.5, -272] as Point, turn: 1.867 },
+    { at: [-172.2, -269.2] as Point, turn: 2.807 },
+    { at: [-200.2, -278.9] as Point, turn: 2.807 },
+  ]) {
     const g = groundAt(x, z);
     m.box([x, g, z], [1.1, y0 - g, 1.5], stone("#c9c0b0", 0.3), turn);
   }

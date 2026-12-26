@@ -19,6 +19,7 @@ import {
 import type { Point } from "../landmarks/kit";
 import { keptAs } from "../layers";
 import type { Pod } from "./data";
+import type { Snug } from "./mend";
 
 const { abs, hypot, max, min, sign } = Math;
 
@@ -77,7 +78,7 @@ interface Roof {
   out: (s: number) => number;
 }
 
-const roofOf = (deep: number, both: boolean): Roof =>
+const roofOf = (deep: number, both: boolean, behind: number): Roof =>
   both
     ? {
         back: -deep - 1.9,
@@ -87,7 +88,7 @@ const roofOf = (deep: number, both: boolean): Roof =>
         out: () => 3.3,
       }
     : {
-        back: -deep - 1.3,
+        back: -deep - behind,
         front: deep + 1.35,
         under: (s) => 3 + 1.72 * s ** 2.3,
         top: (s) => 3.12 + 1.68 * (1 - (1 - s) ** 1.35),
@@ -98,17 +99,31 @@ const roofOf = (deep: number, both: boolean): Roof =>
  * One shelter with its doors at +z unless `faces` says otherwise. `deck` is
  * the height of its floor above the street.
  */
-export function tramStop(l: number, w: number, faces: Faces = 1, deck = 0.45) {
+export function tramStop(
+  l: number,
+  w: number,
+  faces: Faces = 1,
+  deck = 0.45,
+  snug?: Snug,
+) {
   const m = new Model(420);
   const turn = faces < 0 ? Math.PI : 0;
-  m.at(0, 0, 0, turn, () => shelter(m, l, w, !faces, deck));
+  const z = (snug?.shift ?? 0) * (faces || 1);
+  m.at(0, 0, z, turn, () => shelter(m, l, w, !faces, deck, snug));
   return m;
 }
 
-function shelter(m: Model, l: number, w: number, both: boolean, deck: number) {
+function shelter(
+  m: Model,
+  l: number,
+  w: number,
+  both: boolean,
+  deck: number,
+  snug?: Snug,
+) {
   const long = min(max(l, 43), 46);
-  const deep = min(max(w / 2 - 0.15, 2.1), 2.6);
-  const roof = roofOf(deep, both);
+  const deep = snug?.deep ?? min(max(w / 2 - 0.15, 2.1), 2.6);
+  const roof = roofOf(deep, both, snug?.behind ?? 1.3);
   const wide = roof.front - roof.back;
   const across = (z: number) => (z - roof.back) / wide;
   /** Underside of the roof above a place in the hall. */
@@ -309,7 +324,9 @@ function shelter(m: Model, l: number, w: number, both: boolean, deck: number) {
       m.box([b + e * 0.8, -0.05, z * 1.3], [0.2, 1, 0.2], TUBE);
   }
   m.fine = false;
-  if (!both) stele(m, x + 6.4, -deep - 0.75);
+  // Beside a lane it stands beyond the ramp instead of behind the shelter.
+  if (snug) stele(m, x + 12, 1.1 - (snug.shift ?? 0));
+  else if (!both) stele(m, x + 6.4, -deep - 0.75);
 }
 
 /** Slim board seven metres tall beside the stop. */
@@ -367,14 +384,14 @@ export function facing(q: Pod, pods: Pod[]): Faces {
 const built = new Map<string, THREE.Group>();
 
 /** A shelter in its place; stops of the same size share their geometry. */
-export function tramPod(q: Pod, pods: Pod[], deck?: number) {
+export function tramPod(q: Pod, pods: Pod[], snug?: Snug) {
   const [, , x, z, ground, turn, l, w] = q;
   const faces = facing(q, pods);
   const size = [min(max(Math.round(l), 43), 46), Math.round(w * 2) / 2];
-  const key = keptAs([...size, faces, deck].join());
+  const key = keptAs([...size, faces, ...Object.values(snug ?? {})].join());
   let model = built.get(key);
   if (!model) {
-    model = tramStop(size[0], size[1], faces, deck).build();
+    model = tramStop(size[0], size[1], faces, undefined, snug).build();
     built.set(key, model);
   }
   const group = model.clone();

@@ -45,14 +45,14 @@ function tiers(m: Street) {
   const band = new Skin();
   const by = (d: number) => inset(EDGE, d);
   plates(band, [by(1.45), FOOT], [by(1.45), HEAD], EDGE);
-  band.into(m, slabs("#efe8da", 0, 0.12));
+  band.into(m, slabs("#cfc6b6", 0, 0.1));
   const lower = new Skin();
   plates(lower, [by(0.55), 4.3], [by(1.45), FOOT + 0.02], EDGE);
   for (let i = 1; i < BELLY.length; i++) {
     const [[a, y0], [b, y1]] = [BELLY[i - 1], BELLY[i]];
     plates(lower, [by(a), y0], [by(b), y1], EDGE);
   }
-  lower.into(m, slabs("#ddd6c9", 0, 0.14));
+  lower.into(m, slabs("#bbb1a0", 0, 0.12));
   // Both ends are cut off flat.
   const cut = paint("#cfc8ba", 0.1);
   for (const [i, e] of [
@@ -86,7 +86,7 @@ function side(m: Street) {
       [wall[0], 6.38, wall[1]],
     ],
     [0, 0.4, l, 0.4, l, 1.3, 0, 1.3],
-  ).into(m, slabs("#f1ebdf", 0, 0.12));
+  ).into(m, slabs("#cfc6b6", 0, 0.1));
   // Frameless green glass, the dark hall behind it.
   const at = (t: number, y: number, back = 0): [number, number, number] => [
     wall[0] + (joint[0] - wall[0]) * t - back * 0.95,

@@ -63,11 +63,11 @@ export class Machines {
   private all = numbers(MOST);
   private some = numbers(SOLID);
   private few = numbers(FULL);
-  private meshes: THREE.Mesh<
-    THREE.InstancedBufferGeometry,
-    THREE.MeshStandardMaterial
-  >[];
+  /** Solids, bars from afar, bars from close by, and last the lamps. */
+  readonly meshes: readonly THREE.Mesh<THREE.InstancedBufferGeometry>[];
   private lamps = craneLamps();
+  /** Machines whose lamps would be seen after dark. */
+  private lit = 0;
   private last = new THREE.Vector3(1e9, 0, 0);
   /** The nearest machines, for whoever wants to hear them. */
   close: Machine[] = [];
@@ -97,13 +97,14 @@ export class Machines {
       mesh(machineBlocks().build(), blocks, this.some),
       mesh(machineBars(true).build(), bars, this.all),
       mesh(machineBars(false).build(), bars, this.few),
+      this.lamps,
     ];
     for (const [name, attribute] of this.all)
       this.lamps.geometry.setAttribute(name, attribute);
     this.lamps.geometry.instanceCount = 0;
     this.lamps.frustumCulled = false;
     this.group.add(this.lamps);
-    for (const each of [...this.meshes.slice(1), this.lamps]) keepPixel(each);
+    for (const each of this.meshes.slice(1)) keepPixel(each);
   }
 
   /** Puts the masts on the ground, as far as that is known by now. */
@@ -128,7 +129,8 @@ export class Machines {
   }
 
   /** Chooses what is drawn from here; cheap, and only after some way. */
-  look(eye: THREE.Vector3) {
+  look(eye: THREE.Vector3, night = 1) {
+    this.lamps.visible = night > 0.1 && this.lit > 0;
     if (this.last.distanceTo(eye) < Math.max(4, this.last.y * 0.05)) return;
     this.last.copy(eye);
     const reach = FAR * Math.min(Math.max(thrift.reach, 0.6), 1.3);
@@ -151,12 +153,13 @@ export class Machines {
     this.write(this.all, [...rest, ...full], solid);
     this.write(this.some, solid, solid);
     this.write(this.few, full, solid);
-    const counts = [solid.length, rest.length, full.length];
+    const counts = [solid.length, rest.length, full.length, seen.length];
     this.meshes.forEach((mesh, k) => {
       mesh.geometry.instanceCount = counts[k];
       mesh.visible = counts[k] > 0;
     });
-    this.lamps.geometry.instanceCount = seen.length;
+    this.lit = seen.length;
+    this.lamps.visible = night > 0.1 && this.lit > 0;
   }
 
   private write(
@@ -187,9 +190,9 @@ export class Machines {
   }
 
   dispose() {
-    for (const { geometry, material } of [...this.meshes, this.lamps]) {
+    for (const { geometry, material } of this.meshes) {
       geometry.dispose();
-      material.dispose();
+      (material as THREE.Material).dispose();
     }
   }
 }

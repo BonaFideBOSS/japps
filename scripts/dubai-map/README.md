@@ -53,6 +53,7 @@ Afterwards `pnpm test` looks at every finished tile (`tests/dubai-drive-city.tes
 | `test_communities.py`, `test_facts.py`  | Tests of `communities.py`, `homes.py` and `facts.py`                               |
 | `homes.py`                              | Used by `tiles.py`: kinds of houses, outbuildings, gardens                         |
 | `blocks.py`, `tiles.py`, `roadtiles.py` | The packed files in `public/dubai`                                                 |
+| `around.py`                             | Country round the map, and all its streets at night, for views from high up        |
 | `towers.py`, `towers/`, `TOWERS.md`     | Towers described one by one: who wants to add one reads `TOWERS.md`                |
 | `register.py`                           | The list of every item of the map and what comes next, see ledger/README.md        |
 | `relief.py`                             | Where dunes and rock are sculpted; run it after `blocks.py`                        |
@@ -152,6 +153,7 @@ and of streets everything but the paving and the distance of trees.
 
 - [Overture Maps](https://overturemaps.org) 2026-12-16.0: © OpenStreetMap contributors (ODbL) and Microsoft building footprints (ODbL). The derived files in `public/dubai` are therefore available under the [ODbL](https://opendatacommons.org/licenses/odbl/).
 - Contains modified Copernicus Sentinel data 2026 (Sentinel-2, 13 and 16 December).
+- The country round the map and its lights: NASA Blue Marble Next Generation and Black Marble 2016, from NASA's Global Imagery Browse Services (GIBS). NASA's imagery is free of rights; `around.py` fetches it.
 - Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The [licence](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) asks for this notice.
 
 The line below the game (`game.tsx`) names all of them in short and has to change with this list.

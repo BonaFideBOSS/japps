@@ -2,8 +2,7 @@
 // panes of glass, a middle in grey slabs round a glazed hall, shops below. Its
 // front was laid flat from photographs of December 2026 and read off in metres:
 // x runs from its middle, y from the pavement, z out from the front of the wings.
-import { type Finish, lamp, metal, paint, type Vec, weave } from "./coat";
-import { slabs } from "./kg-kit";
+import { lamp, type Vec } from "./coat";
 import type { Point } from "./kit";
 import {
   chest,
@@ -17,68 +16,30 @@ import {
   pierced,
   type Street,
 } from "./nasaq-kit";
+import {
+  balcony,
+  DEEP,
+  EAVES,
+  F,
+  FIRST,
+  FLOORS,
+  GREY,
+  LACE,
+  LID,
+  mirrored,
+  PEARL_LONG,
+  PINK,
+  RAIL,
+  SAND,
+  SHADE,
+  type Side,
+  SLAB,
+  stretch,
+  TUBE,
+  windowWall,
+} from "./nasaq-pearl-kit";
+import { rear, terrace } from "./nasaq-pearl-rear";
 import { rod } from "./street-shapes";
-
-/** Foot of the first floor, storeys, and the underside of the roof slab. */
-const FIRST = 4.55;
-const F = 3.45;
-const FLOORS = 5;
-const EAVES = FIRST + F * FLOORS - 0.35;
-export const PEARL_LONG = 69.2;
-const DEEP = 19.6;
-
-const SAND = paint("#ddd0ad", 0.14);
-const SHADE = paint("#c9bb98", 0.1);
-const PINK = paint("#cfa489", 0.12);
-const SLAB = slabs("#b9bdbd", 0.5, 0.08, F);
-const GREY = paint("#bfc3c4", 0.1);
-const TUBE = metal("#dcdcd6", 0.12);
-const LACE = weave("#e6dcc0", "#6d6350", 0.11);
-const LID = paint("#b3ada0");
-const RAIL = metal("#d5d8d8", 0.08);
-const LOOK = { frame: "#dedcd3", glass: "#46545a" };
-
-/** Works on one half of the house: `x` puts a stretch on its side. */
-type Side = 1 | -1;
-const stretch = (s: Side, a: number, b: number): Point =>
-  s > 0 ? [a, b] : [-b, -a];
-/** A line of the plan on its side, listed left to right as seen from outside. */
-const mirrored = (s: Side, path: Point[]): Point[] =>
-  s > 0 ? path : path.map(([x, z]): Point => [-x, z]).reverse();
-
-/** Balcony along a path: solid front, clear panes on it, slab below. */
-function balcony(
-  m: Street,
-  path: Point[],
-  y: number,
-  look: Finish,
-  front = 0.88,
-) {
-  const f = new Faces();
-  f.slab(path, y, y + front, true, y + 0.14);
-  // The inner side of the front.
-  const back = path.map(([x, z]): Point => [x, z - 0.12]).reverse();
-  f.band(back, y + 0.14, y + front);
-  f.into(m, look, SHADE);
-  glassRail(m, path, y + front - 0.03, {
-    high: 0.85,
-    gap: 0.06,
-    tone: { hex: "#5d6d70", body: 0.5 },
-    rail: RAIL,
-  });
-}
-
-/** Three windows and a door behind a balcony, white frames in small panes. */
-function windowWall(
-  m: Street,
-  [a, b]: Point,
-  y: number,
-  z: number,
-  cols: number,
-) {
-  glazed(m, [a, b, y + 0.14, y + 2.35], z, [cols, 1], { ...LOOK, bar: 0.07 });
-  glazed(m, [a, b, y + 2.35, y + 2.95], z, [cols, 1], { ...LOOK, bar: 0.07 });
-}
 
 /** Middle in grey slabs: a slanting front with one wide opening to a storey. */
 function middle(m: Street, s: Side) {
@@ -114,19 +75,19 @@ function middle(m: Street, s: Side) {
         const [x0, x1, y0, y1] = h;
         const y = y0 - 0.9;
         // The room of the balcony behind the wall.
-        lining(rear, [x0 - 0.25, x1 + 0.25, y + 0.14, y1], -0.35, -1.7);
+        lining(rear, [x0 - 0.25, x1 + 0.25, y + 0.14, y1], -0.35, -1.15);
         windowWall(
           m,
           [x0 - 0.2, x1 + 0.2],
           y,
-          -1.7,
+          -1.15,
           Math.max(Math.round((x1 - x0) / 0.8), 2),
         );
         rear.quad(
-          [x0 - 0.25, y + 3.05, -1.69],
-          [x1 + 0.25, y + 3.05, -1.69],
-          [x1 + 0.25, y1, -1.69],
-          [x0 - 0.25, y1, -1.69],
+          [x0 - 0.25, y + 3.05, -1.14],
+          [x1 + 0.25, y + 3.05, -1.14],
+          [x1 + 0.25, y1, -1.14],
+          [x0 - 0.25, y1, -1.14],
         );
         glassRail(
           m,
@@ -385,15 +346,15 @@ function hall(m: Street) {
     chord(5.6, 1.6, -0.8),
   ];
   for (const [line, r] of [
-    [front, 0.05],
-    [rear, 0.045],
-    [low, 0.045],
+    [front, 0.065],
+    [rear, 0.055],
+    [low, 0.055],
   ] as [Vec[], number][])
     rod(m, line, r, TUBE, 4);
   near(m, () => {
     for (const i of count(0, n)) {
-      rod(m, [front[i], low[i]], 0.032, TUBE, 4);
-      rod(m, [rear[i], low[i]], 0.032, TUBE, 4);
+      rod(m, [front[i], low[i]], 0.042, TUBE, 4);
+      rod(m, [rear[i], low[i]], 0.042, TUBE, 4);
       if (i < n) {
         rod(m, [front[i], low[i + 1]], 0.028, TUBE, 4);
         rod(m, [low[i], rear[i + 1]], 0.028, TUBE, 4);
@@ -409,17 +370,17 @@ function girders(m: Street) {
   const n = 8;
   const step = (x1 - x0) / n;
   for (const z of [1.7, 0.4]) {
-    rod(m, [x0, y1, z, x1, y1, z], 0.045, TUBE, 4);
-    rod(m, [x0 + step / 2, y0, z, x1 - step / 2, y0, z], 0.045, TUBE, 4);
+    rod(m, [x0, y1, z, x1, y1, z], 0.06, TUBE, 4);
+    rod(m, [x0 + step / 2, y0, z, x1 - step / 2, y0, z], 0.06, TUBE, 4);
     near(m, () => {
       for (const i of count(0, n - 1)) {
         const x = x0 + i * step;
         for (const d of [-0.05, 0.05]) {
-          rod(m, [x, y1, z + d, x + step / 2, y0, z + d], 0.026, TUBE, 4);
+          rod(m, [x, y1, z + d, x + step / 2, y0, z + d], 0.036, TUBE, 4);
           rod(
             m,
             [x + step / 2, y0, z + d, x + step, y1, z + d],
-            0.026,
+            0.036,
             TUBE,
             4,
           );
@@ -482,7 +443,9 @@ function gable(m: Street, s: Side) {
       windowWall(m, [a, b], y - 0.14, -0.06, i % 2 ? 5 : 6);
     for (const k of count(0, FLOORS - 1)) {
       const y = FIRST + F * k;
-      if (k < 3) {
+      // Over the terrace of the northern end there are windows only.
+      if (s < 0 && !k) continue;
+      if (k < 3 || s < 0) {
         const [a, b] = flip(2.7, 9.3);
         balcony(
           m,
@@ -496,6 +459,8 @@ function gable(m: Street, s: Side) {
           SAND,
         );
       }
+      // The upper two run round the corner, see `rear`.
+      if (s < 0 && k > 2) continue;
       const [c, d] = flip(10.9, 17.4);
       balcony(
         m,
@@ -516,10 +481,10 @@ function gable(m: Street, s: Side) {
 function base(m: Street) {
   const half = PEARL_LONG / 2;
   const ring: Point[] = [
-    [-half, 0.05],
+    [-30.5, 0.05],
     [half, 0.05],
     [half, -DEEP],
-    [-half, -DEEP],
+    [-30.5, -DEEP],
   ];
   m.tower(
     [
@@ -530,20 +495,20 @@ function base(m: Street) {
     LID,
   );
   // Upper storeys behind the fronts.
-  m.box([0, FIRST, -DEEP / 2 - 1.3], [61.1, F * FLOORS, DEEP - 2.9], SAND);
-  for (const s of [1, -1]) {
-    const line: Point[] =
-      s > 0
-        ? [
-            [30.3, 0.05],
-            [half, 0.05],
-            [half, -DEEP],
-          ]
-        : [
-            [-half, -DEEP],
-            [-half, 0.05],
-            [-30.3, 0.05],
-          ];
+  // It lies further back in the middle, where the loggias are cut into the slant.
+  for (const s of [1, -1])
+    m.box(
+      [s * 23, FIRST, -DEEP / 2 - 1.3],
+      [14.8, F * FLOORS, DEEP - 2.9],
+      SAND,
+    );
+  m.box([0, FIRST, -DEEP / 2 - 2.3], [31.4, F * FLOORS, DEEP - 4.9], SAND);
+  for (const s of [1]) {
+    const line: Point[] = [
+      [30.3, 0.05],
+      [half, 0.05],
+      [half, -DEEP],
+    ];
     const f = new Faces();
     f.band(line, FIRST, FIRST + 0.95);
     f.band(
@@ -565,6 +530,8 @@ function base(m: Street) {
 /** The house above its shops, which stand in nasaq-pearl-shops.ts. */
 export function pearlHouse(m: Street) {
   base(m);
+  terrace(m);
+  rear(m);
   hall(m);
   girders(m);
   roofs(m);

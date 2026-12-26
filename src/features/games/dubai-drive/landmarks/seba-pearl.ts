@@ -252,9 +252,9 @@ function side(f: Front, flip: boolean, words: boolean) {
 /** Low white car park towards the lane, open in long slots. */
 function carPark(m: Street, to: To) {
   const white = paint("#cbc7ba", 0.05);
-  const a: Point = [-1050.2, 931.2];
-  const b: Point = [-1024.1, 938.2];
-  const c: Point = [-1018.1, 917.9];
+  const a: Point = [-1051.8, 930.2];
+  const b: Point = [-1025.7, 937.2];
+  const c: Point = [-1019.7, 916.9];
   const base = paving(-1037, 935);
   const slots: Rect[] = [
     [2.1, 3.35, 6.8, 4.25],
@@ -310,7 +310,7 @@ function carPark(m: Street, to: To) {
   // The ramp's upper wall behind the front one, a storey higher at the corner.
   onWall(
     m,
-    to([-1031.4, 936.2]),
+    to([-1033, 935.2]),
     to(b),
     (f) => {
       f.wall([0, 6, f.wide, 6.8], white, [], 0.01);
@@ -319,7 +319,7 @@ function carPark(m: Street, to: To) {
     base,
   );
   m.plate(
-    { y: base + 4.9, p: [a, b, c, [-1044.1, 910.9] as Point].map(to) },
+    { y: base + 4.9, p: [a, b, c, [-1045.7, 909.9] as Point].map(to) },
     paint("#8d8a82"),
   );
 }
@@ -354,10 +354,10 @@ function board(f: Front, x: number) {
 export function pearl(m: Street, to: To) {
   // Corners south-west, south-east, north-east, north-west.
   const [a, b, c, d]: Point[] = [
-    [-1071.9, 923.6],
-    [-1049.2, 930.7],
-    [-1037.2, 890.5],
-    [-1059.9, 883.4],
+    [-1074.3, 922],
+    [-1051.6, 929.1],
+    [-1039.6, 888.9],
+    [-1062.3, 881.8],
   ];
   const base = paving(-1060, 920);
   onWall(m, to(a), to(b), (f) => street(f, true), base);
@@ -366,7 +366,7 @@ export function pearl(m: Street, to: To) {
   onWall(m, to(d), to(a), (f) => side(f, true, false), base);
   const ring = [a, b, c, d].map(to);
   m.plate({ y: base + TOP - 0.9, p: ring }, paint("#a9a69d"));
-  const [cx, cz] = to([-1054.5, 907]);
+  const [cx, cz] = to([-1056.9, 905.4]);
   // Underside, and the car park floor set back behind columns.
   m.at(cx, base, cz, Math.atan2(-7.1, 22.7), () => {
     m.box([0, LOW + 0.02, 0], [23.6, 0.2, 41.6], PALE);

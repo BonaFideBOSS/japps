@@ -220,7 +220,7 @@ function side(f: Front, words: boolean) {
     f.wall([18.6, 4, w, 28], PINK, last);
     f.wall(
       [18.6, 28, w, 34],
-      facade("#2b4f86", "#1f56b4", {
+      facade("#2a6cb4", "#1f74c4", {
         pane: 1.5,
         storey: 1.5,
         band: 0.04,
@@ -279,10 +279,10 @@ function blade(f: Front) {
 
 export function husn(m: Street, to: To) {
   // Corners of the front part south-west and south-east, then back.
-  const a: Point = [-1137.1, 903.2];
-  const b: Point = [-1112.1, 910.5];
-  const c: Point = [-1102.5, 877.9];
-  const d: Point = [-1127.5, 870.6];
+  const a: Point = [-1137.1, 904.1];
+  const b: Point = [-1112.1, 911.4];
+  const c: Point = [-1102.5, 878.8];
+  const d: Point = [-1127.5, 871.5];
   const base = paving(-1118, 900);
   onWall(m, to(a), to(b), street, base);
   onWall(m, to(b), to(c), (f) => side(f, true), base);
@@ -355,7 +355,7 @@ export function husn(m: Street, to: To) {
     m.box(
       [-4.6, 28, -13],
       [15, 6.2, 9],
-      facade("#2b4f86", "#1f56b4", {
+      facade("#2a6cb4", "#1f74c4", {
         pane: 1.5,
         storey: 1.7,
         band: 0.04,

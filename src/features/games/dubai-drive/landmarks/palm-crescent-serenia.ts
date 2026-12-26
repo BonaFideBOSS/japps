@@ -60,12 +60,15 @@ export function sereniaLiving() {
 // ----- Orla and SLS: clad half way, behind white hoardings -----
 
 const HOARD = paint("#e8e8e4", 0.2);
-/** Hoarding 3 m high along the edges of a plot, except those in `open`. */
+/** Hoarding 3 m high from a to b. */
+const hoard = (m: Model, a: Point, b: Point) => {
+  const { l, turn, x, z } = span(a, b);
+  m.box([x, 0, z], [l, 3, 0.16], HOARD, turn);
+};
+/** The same along the edges of a plot, except those in `open`. */
 const hoarding = (m: Model, plot: Point[], open: number[] = []) =>
   plot.forEach((a, i) => {
-    if (open.includes(i)) return;
-    const { l, turn, x, z } = span(a, plot[(i + 1) % plot.length]);
-    m.box([x, 0, z], [l, 3, 0.16], HOARD, turn);
+    if (!open.includes(i)) hoard(m, a, plot[(i + 1) % plot.length]);
   });
 
 const ORLA: Point = [-16385, 8205];
@@ -91,7 +94,7 @@ export function orla() {
     paint("#cfcac0"),
   );
   for (const [x, z, a, b, turn, n] of [
-    [-33, -33, 27, 16, 0.55, 14],
+    [-29.6, -33, 24.4, 16, 0.55, 14],
     [12, -11, 27, 15.5, -0.5, 14],
     [-18, 16, 24, 15, -0.2, 12],
     [40, 17, 20, 14, 0.4, 10],
@@ -107,7 +110,10 @@ export function orla() {
         "#8f9494",
       ),
     );
-  hoarding(m, ORLA_PLOT, [1]);
+  hoarding(m, ORLA_PLOT, [1, 2]);
+  // The drive from the roundabout comes in through the edge towards Orla Infinity.
+  hoard(m, ORLA_PLOT[2], [-103.6, 43.3]);
+  hoard(m, [-112, 40.1], ORLA_PLOT[3]);
   // Name on the hoarding along the road.
   const [a, b] = [ORLA_PLOT[3], ORLA_PLOT[0]];
   const { turn, l } = span(a, b);
@@ -267,7 +273,8 @@ export function crescentVillas() {
     [[-94, -118], [175, -8], 13],
     [[-140, -50], [108, 42], 12],
     [[-152, -6], [70, 94], 11],
-    [[-140, 18], [82, 124], 11],
+    // The drive from the crescent road ends where the row would begin.
+    [[-117.8, 28.6], [82, 124], 10],
   ];
   rows.forEach(([a, b, n], r) => {
     const { turn } = span(a, b);

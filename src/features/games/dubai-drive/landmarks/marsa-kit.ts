@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { type Finish, metal, paint, stone, type Vec } from "./coat";
 import { type Faces, panel } from "./jlt-kit";
 import type { Point } from "./kit";
-import { Street } from "./street-kit";
+import { pane, Street } from "./street-kit";
 
 /** Origin of the plan of the Marina in the world; x runs east, z south. */
 export const PLAN: Point = [-13600, 13200];
@@ -66,11 +66,6 @@ export const hung = (
   ],
 });
 
-/**
- * Greenish clear glass of a balcony, seen against the wall behind it. Paint, not
- * metal: that would mirror the lit city at night, and the whole tower would glow.
- */
-export const RAIL = paint("#7fa9a6");
 export const STEEL = metal("#b4b7b7", 0.06);
 export const DARK = paint("#26282a", 0.03);
 
@@ -95,6 +90,36 @@ export function strips(
     if (open) front.band(path, y - low, y + high);
     else front.slab(path, y - low, y + high, true, y + 0.04);
     glass.band(path, y + high, y + rail);
+  }
+}
+
+/**
+ * Clear glass on closed balcony fronts: panes along a path, and the thin steel
+ * tube that runs on top of them.
+ */
+export function clearRail(
+  m: Street,
+  steel: Faces,
+  path: Point[],
+  floors: number[],
+  [y0, y1]: Point,
+  { hex = "#a8c9d3", body = 0.24 } = {},
+) {
+  for (const y of floors) {
+    for (let i = 0; i + 1 < path.length; i++) {
+      const [[ax, az], [bx, bz]] = [path[i], path[i + 1]];
+      pane(
+        m,
+        [
+          [ax, y + y0, az],
+          [bx, y + y0, bz],
+          [bx, y + y1, bz],
+          [ax, y + y1, az],
+        ],
+        { hex, body },
+      );
+    }
+    steel.band(path, y + y1, y + y1 + 0.045);
   }
 }
 

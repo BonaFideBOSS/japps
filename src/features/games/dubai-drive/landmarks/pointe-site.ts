@@ -415,8 +415,9 @@ function pit(m: Model, at: Spot, [long, wide]: [number, number], turn: number) {
 
 /** The small house of the utilities at the outer end of the right bay. */
 function substation(m: Model) {
-  const [x, z] = xz([320.4, -39.8]);
-  m.at(x, 0, z, 0.81, () => {
+  // Its long side lies along the end of the street before it.
+  const [x, z] = xz([318.3, -42.9]);
+  m.at(x, 0, z, -0.765, () => {
     m.solid(
       [
         [-7, -4.2],

@@ -51,6 +51,7 @@ export class CityReflection {
     eye: THREE.Vector3,
     state: string,
     clear: THREE.IUniform<number>,
+    mood = "",
   ) {
     const { renderer, rig, at } = this;
     if (this.side < 0) {
@@ -61,6 +62,7 @@ export class CityReflection {
       );
       if (moved < STEP + at.y * 0.05 && state === this.known) return;
       this.known = state;
+      this.mood = mood;
       this.side = 0;
       // From above the traffic, or the nearest wall would fill the picture.
       rig.position.set(eye.x, eye.y + 11, eye.z);
@@ -92,6 +94,15 @@ export class CityReflection {
     const { x, y, z } = rig.position;
     uCityAt.value.set(x, y, z, 1);
   }
+
+  /**
+   * Whether the light has changed since the last view, or a view is half done. That
+   * cannot wait: glass and water would go on showing the sky of another hour.
+   */
+  outOfDate(mood: string) {
+    return this.side >= 0 || mood !== this.mood;
+  }
+  private mood = "";
 
   /** Takes a new view even if nothing moved. */
   forget() {

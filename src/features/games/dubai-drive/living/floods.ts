@@ -57,6 +57,13 @@ void main() {
     this.mesh.instanceMatrix.needsUpdate = true;
   }
 
+  /** They are lit after dark, and count where the map of lamp light reaches. */
+  look(eye: THREE.Vector3, night: number) {
+    this.mesh.visible =
+      night > 0.2 &&
+      this.list.some(([x, z]) => Math.hypot(x - eye.x, z - eye.z) < 2600);
+  }
+
   dispose() {
     this.mesh.geometry.dispose();
     this.mesh.material.dispose();

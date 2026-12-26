@@ -30,8 +30,9 @@ const FLIGHTS: [Point, Point][] = [
     [-343, 191.2],
   ],
   [
-    [-371.2, 193.4],
-    [-359.3, 206.8],
+    // Clear of the ramp that climbs beside it.
+    [-371.9, 194.1],
+    [-360, 207.5],
   ],
 ];
 
@@ -206,9 +207,10 @@ export function fourWayBridge() {
     [-357.5, 174.2],
     [-396, 131],
     [-424.6, 154],
-    [-377, 192],
+    [-378.4, 193.7],
     [-394.6, 139],
-    [-416.5, 157],
+    // On the island between the slip road and the junction.
+    [-412.4, 157.7],
   ];
   for (const [x, z] of columns)
     m.bar(

@@ -1,5 +1,5 @@
 // What the models of the corner at KG Tower share: its places and heights, and
-// walls hung with slabs. Everything is measured on photographs of 25 December
+// walls hung with slabs. Everything is measured on photographs of December
 // 2026 and on street pictures of the other sides of the tower.
 import * as THREE from "three";
 import { type Finish, facade, metal, paint, type Vec } from "./coat";

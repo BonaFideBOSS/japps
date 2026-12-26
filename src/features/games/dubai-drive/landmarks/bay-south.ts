@@ -20,6 +20,7 @@ import {
   fins,
   flanks,
   length,
+  porch,
   portal,
   pushed,
   sign,
@@ -39,11 +40,27 @@ import {
 } from "./coat";
 import { DEEP, Faces, finish, name } from "./jlt-kit";
 import type { Point } from "./kit";
+import { cutOut, lined, type Way } from "./passage";
 
 const WHITE = paint("#d6d6d2", 0.14);
 const CREAM = paint("#d3c6ac", 0.14);
 const GREY = paint("#a9aaa7", 0.12);
 const POOLS = [342, 330];
+/** Lanes below the podiums: along Ivory 1, before the Hyde, into the car park of the Bayz. */
+const LANES: Way[] = [
+  [
+    [-170.9, 137],
+    [-223.4, 93.5],
+  ],
+  [
+    [553, -85.5],
+    [508, -82.4],
+  ],
+  [
+    [521.9, -16],
+    [522.3, 9.1],
+  ],
+].map((line) => ({ line: line as Point[], half: 3.55, high: 4.9 }));
 
 /** O-14, 106 m: a white shell with some thousand round holes. */
 function o14(m: Model, plot: Point[], ring: Point[]) {
@@ -630,8 +647,14 @@ export function southBank() {
     body: look("#b9bab6", "#55595a", 5, 4.4, 0.5, 0.2, 0.4),
     trim: WHITE,
     back: 3,
-    doors: [167, 347],
+    doors: [167],
   });
+  // The canopy stands beside the way into the car park.
+  const front = towards(flanks(at("bayz")), 347);
+  porch(m, front, WHITE, {
+    along: front.path[0][0] > 525 ? 7 : front.long - 7,
+  });
+  lined(m, grow(at("bayz"), -3), LANES[2]);
   shaft(m, {
     ring: bayz,
     y0: 19,
@@ -682,8 +705,10 @@ export function southBank() {
       body: look("#cbbfa8", "#7c7766", 4.4, 4, 0.5, 0.4, 0.3),
       trim: CREAM,
       back: 1.5,
-      doors: [40, 220],
+      // A lane takes the room for a canopy on the other side of the first one.
+      doors: k === "ivory1" ? [220] : [40, 220],
     });
+    if (k === "ivory1") lined(m, grow(at(k), -1.5), LANES[0]);
     shaft(m, {
       ring: p,
       y0: 0,
@@ -716,8 +741,11 @@ export function southBank() {
     body: look("#cfd0cc", "#59636a", 1.7, 6, 0.24, 0.55, 0.4),
     trim: WHITE,
     back: 3,
-    doors: [172, 352],
+    doors: [352],
   });
+  // Its canopy reaches over the drive before the doors.
+  porch(m, towards(flanks(at("hyde")), 172), WHITE, { high: 5.05 });
+  lined(m, grow(at("hyde"), -3), LANES[1]);
   shaft(m, {
     ring: hyde,
     y0: 19,
@@ -738,11 +766,12 @@ export function southBank() {
   }
   jag.into(m, paint("#dedfdc", 0.9));
   cage(m, hyde, 95, 6, WHITE, 6, 0.7);
-  return finish(
+  const row = finish(
     m,
     0,
     name("VOLANTE", 10, "#efe9da", [
       sign(towards(flanks(at("volante")), 150), 14, 14, 0.5),
     ]),
   );
+  return cutOut(row, LANES, { whole: true });
 }

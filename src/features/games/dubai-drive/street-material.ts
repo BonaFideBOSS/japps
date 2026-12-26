@@ -193,14 +193,17 @@ if (code > 29.5 && code < 30.5) {
     gRough = .5;
   } else if (code < 55.5) {
     // Advertising: plain fields of colour, lit from inside at night.
-    float seed_ = floor(vMat.r * 255. + .5), pick_ = hash12(vec2(seed_, 3.)), hue = hash12(vec2(seed_, 11.));
+    float seed_ = floor(vMat.r * 255. + .5);
+    // One large board in four is a wall of diodes and changes its picture every ten seconds.
+    if (mod(seed_, 4.) < .5 && uMotion > .5) seed_ = mod(seed_ + 29. * floor(uTime / 10. + seed_ * .37), 251.);
+    float pick_ = hash12(vec2(seed_, 3.)), hue = hash12(vec2(seed_, 11.));
     vec3 a = .5 + .5 * cos(6.283 * (hue + vec3(0., .33, .67))), b = .5 + .5 * cos(6.283 * (hue + .45 + .2 * pick_ + vec3(0., .33, .67)));
     float split = smoothstep(.0, .01, q.y - .34 - .3 * pick_ + (q.x - .5) * (hue - .5) * 1.2);
     c = mix(mix(a, vec3(.9), .25), b * .5, split);
     c = mix(c, vec3(.92), step(length((q - vec2(.5, .34 + .2 * pick_)) * vec2(1., 1.9)), .3) * .9);
     float words = step(.2, q.x) * step(q.x, .8 - .3 * hash12(vec2(floor(q.y * 22.), pick_))) * step(.78, q.y) * step(q.y, .93) * step(.4, fract(q.y * 22.));
     c = mix(c, vec3(.92), words) * .62; gRough = .35;
-    gGlow = c * uNight * 1.5;
+    gGlow = c * uNight * .6;
   } else {
     // Kerbs of markets and petrol stations.
     float e = min(fract(q.x), 1. - fract(q.x));

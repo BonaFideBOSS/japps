@@ -57,7 +57,7 @@ const EDGE = lamp("#f5f2e8", 1);
 const FRONT: Point[] = [[54.8, -203.4], [60.5, -207.5], [66.9, -211.1], [73.6, -213.9], [80.6, -216], [88.6, -217.3], [96.7, -217.7], [104.8, -217.1], [112.7, -215.5], [120.4, -212.9], [128.3, -211.9], [135.8, -217], [148.8, -208.5], [162.9, -214.6], [170, -208.7]];
 /** Olive trees with lights on the way to the doors, planted by the map. */
 // biome-ignore format: a list of places
-export const OLIVES: Point[] = [[19, -216], [25.6, -211], [32, -206], [38, -201], [26.6, -223.6], [33, -218.6], [39.4, -213.6], [45, -208.6]];
+export const OLIVES: Point[] = [[19, -216], [25.6, -211], [32, -206], [26.6, -223.6], [33, -218.6], [39.4, -213.6]];
 
 const face = (a: Point, b: Point) => Math.atan2(-(b[1] - a[1]), b[0] - a[0]);
 
@@ -236,8 +236,9 @@ function screen(m: Model, [x, y, z]: Vec, w: number, h: number) {
 
 /** Garden in front of the doors: hedges in a fan and the walk between trees. */
 function approach(m: Model) {
+  // It ends at the drive that turns round it.
   // biome-ignore format: a list of places
-  lay(m, [[12, -228], [22, -231.4], [64, -243], [78, -240], [66, -226], [52, -212], [43, -203], [30, -196], [18, -200], [16, -212]], 0.225, SLABS);
+  lay(m, [[67.9, -242.1], [19.4, -229], [18.1, -226.2], [17, -221.3], [16.7, -218.5], [17.4, -214.2], [19.3, -210.3], [22.2, -207.3], [24.5, -206.3], [27.4, -205.6], [30.4, -205.1], [33.2, -205.1], [35.7, -205.6], [38.1, -206.5], [41.9, -209.5], [48.8, -215.9], [52.8, -219], [61.3, -224.2], [66.4, -226.5], [78, -240]], 0.225, SLABS);
   // biome-ignore format: a list of places
   const strips: Point[][] = [
     [[19.6, -222.4], [23.5, -226.6], [30.4, -219.6], [26.6, -215.6]],
@@ -245,7 +246,6 @@ function approach(m: Model) {
     [[40.6, -232.6], [47, -225.4], [50.8, -228.8], [44.2, -234.2]],
     [[49.2, -234.8], [54.4, -229.2], [57, -231.8], [51.8, -236.6]],
     [[56, -237], [60, -232.8], [62.4, -235], [58.6, -238.6]],
-    [[14.4, -209.4], [18.4, -210.6], [22, -204.6], [18.4, -202.2]],
   ];
   strips.forEach((s, i) => {
     bed(m, s, i % 3 === 2 ? 0.35 : 0.5, i % 3 === 2 ? PETALS : HEDGE);
@@ -253,8 +253,8 @@ function approach(m: Model) {
   band(
     m,
     [
-      [14, -222],
-      [34, -204],
+      [17.2, -219.1],
+      [32.2, -205.6],
     ],
     0.7,
     0.27,
@@ -263,8 +263,8 @@ function approach(m: Model) {
   for (const p of OLIVES) glow(m, p, STRINGS, 0.45);
   m.fine = true;
   for (const p of [
-    [17, -206],
-    [29, -200],
+    [21.5, -209.5],
+    [29, -207],
     [48, -222],
     [52, -232],
   ] as Point[])
@@ -284,12 +284,17 @@ function approach(m: Model) {
     ],
     panels("#c2bab0", 1.8, 2.1, 0, 0.5),
   );
-  m.box(
-    [-13, g, -193],
-    [9, 3.4, 0.5],
-    finned("#8a4526", "#3a1a0c", 6, 0.35),
-    -0.35,
-  );
+  // Two leaves beside the ramp, which passes between them.
+  for (const [s, wide] of [
+    [-3.74, 1.5],
+    [4.03, 1],
+  ])
+    m.box(
+      [-13 + s * Math.cos(0.35), g, -193 + s * Math.sin(0.35)],
+      [wide, 3.4, 0.5],
+      finned("#8a4526", "#3a1a0c", 6, 0.35),
+      -0.35,
+    );
   for (const [x, z] of [
     [-3, -204],
     [-19, -190],
@@ -478,8 +483,8 @@ function stairs(m: Model) {
     ];
   });
   m.bar(tube, 0.52, chrome("#c9ced1", 0.1), 9);
-  // Round house of steel panels under a white ring on the boulevard.
-  const [kx, kz] = [108, 673.6];
+  // Round house of steel panels under a white ring that ends before the boulevard.
+  const [kx, kz] = [107.5, 671.8];
   const k = groundAt(kx, kz) + 0.2;
   m.solid(
     ring(kx, kz, 4.4, 18),
@@ -489,19 +494,19 @@ function stairs(m: Model) {
     DARK,
   );
   m.solid(
-    ring(kx - 1, kz, 9.4, 28),
+    ring(kx - 1, kz, 9, 28),
     k + 3.7,
     k + 4.35,
     paint("#e3e5e5", 0.4),
     paint("#d5d7d6"),
   );
-  m.plate({ y: k + 3.66, p: ring(kx - 1, kz, 9.2, 28) }, paint("#e9e6dc", 0.9));
+  m.plate({ y: k + 3.66, p: ring(kx - 1, kz, 8.8, 28) }, paint("#e9e6dc", 0.9));
   for (let i = 0; i < 6; i++) {
     const t = i * 1.05 + 0.3;
     m.bar(
       [
-        [kx - 1 + Math.cos(t) * 7.6, k, kz + Math.sin(t) * 7.6],
-        [kx - 1 + Math.cos(t) * 7.6, k + 3.8, kz + Math.sin(t) * 7.6],
+        [kx - 1 + Math.cos(t) * 7.4, k, kz + Math.sin(t) * 7.4],
+        [kx - 1 + Math.cos(t) * 7.4, k + 3.8, kz + Math.sin(t) * 7.4],
       ],
       0.24,
       STEEL,

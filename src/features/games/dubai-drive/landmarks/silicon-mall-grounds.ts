@@ -57,10 +57,12 @@ const STREET: Point[] = [
 ];
 /** The wall between the pavement and the lane along the mall. */
 const WALL: Point[] = [
-  [63.4, -88.5],
-  [66.1, -87.2],
-  [90.7, -47.9],
-  [108.6, -16.9],
+  [64.7, -89.6],
+  [66.5, -87.7],
+  [70.3, -82.9],
+  [73.8, -77.7],
+  [93.2, -46],
+  [109.5, -17.4],
 ];
 /** Beside the way out, from the fountain to the pavement. */
 const EXIT: Point[] = [
@@ -69,10 +71,12 @@ const EXIT: Point[] = [
   [60.8, -97.3],
 ];
 const WALL_EAST: Point[] = [
-  [111.4, -11.8],
-  [132.6, 27.6],
-  [143.9, 51.8],
-  [170, 110.7],
+  [112.3, -12.3],
+  [131.9, 24.1],
+  [142.3, 45],
+  [151.5, 64.9],
+  [169.6, 107],
+  [171.1, 109.4],
 ];
 /** The curved fence round the ramp in front of the east block. */
 const RAMP: Point[] = [
@@ -218,11 +222,11 @@ function pavements(m: Model) {
     m,
     [
       [60.3, -114.7],
-      [67.3, -106.6],
-      [76, -92.9],
-      [68, -96.5],
-      [59.5, -100],
       [56.5, -107.5],
+      [59.5, -100],
+      [74.6, -93.5],
+      [68.3, -103.5],
+      [61.7, -113],
     ],
     PAVED,
     PINK,
@@ -230,11 +234,12 @@ function pavements(m: Model) {
   area(
     m,
     [
-      [76.5, -88],
+      [74.6, -86.5],
+      [78.4, -85.2],
       ...kerb.slice(4, 6),
       [118.5, -20],
       [110.4, -16.5],
-      ...[...WALL].reverse().slice(0, 3),
+      ...[...WALL].reverse().slice(0, 4),
     ],
     PAVED,
     PINK,
@@ -265,15 +270,15 @@ function pavements(m: Model) {
   m.fine = true;
   const bands: [Point, Point][] = [
     [
-      [18, -176],
+      [15.4, -174.5],
       [4, -168],
     ],
     [
-      [30, -160],
+      [27.5, -158.7],
       [20, -154.5],
     ],
     [
-      [42, -142],
+      [40.5, -141.8],
       [30, -140],
     ],
   ];
@@ -548,8 +553,9 @@ function fences(m: Model) {
       [
         [-14.4, -162.3],
         [2.8, -155.8],
-        [10.7, -144.7],
-        [29.7, -120.5],
+        [10.4, -144.2],
+        [35, -111.8],
+        [37.7, -108.8],
         [43.1, -105.4],
       ],
       3,
@@ -621,11 +627,11 @@ function fences(m: Model) {
 }
 
 // biome-ignore format: masts
-const LANE: Point[] = [[98.3,-31.4],[91.8,-42],[84.8,-52.5],[78.8,-63.2],[72.3,-73.7],[65.2,-83.9]];
+const LANE: Point[] = [[95,-29.6],[88.9,-40.4],[82.4,-51],[76,-61.5],[69.5,-72],[62.8,-81.9]];
 // biome-ignore format: masts
-const LANE_EAST: Point[] = [[118,4.2],[128.8,24.6],[138,45],[146.8,65],[156,86]];
+const LANE_EAST: Point[] = [[114.7,6],[125.6,26.3],[135.6,46.2],[144.7,66],[153.8,86.9]];
 // biome-ignore format: masts
-const LOOP: Point[] = [[-9.5,-129],[-22.5,-146.2],[3.6,-115],[-60,-170.6],[30.5,-132.5],[16,-152.5]];
+const LOOP: Point[] = [[-11.6,-127.2],[-24.8,-143.9],[5.2,-117.3],[-60,-170.6],[30.5,-132.5],[16,-152.5]];
 // biome-ignore format: masts
 const GATE: Point[] = [[132,152],[118,163],[104,171]];
 // biome-ignore format: light columns
@@ -644,11 +650,12 @@ function furniture(m: Model) {
     m.box([x, y, z], [0.34, 3.2, 0.34], WHITE, 0.6);
     m.box([x, y + 3.2, z], [0.34, 1, 0.34], HEAD, 0.6);
   }
-  shelter(m, 95.2, -44.4, Math.atan2(0.85, 0.53));
+  // Its open side looks at the lay-by, its back stands before the wall.
+  shelter(m, 96.4, -45.1, along + Math.PI);
   // Two slim signs at the ways in and out, and the dark pylon at the corner.
   for (const [x, z] of [
-    [54, -92.4],
-    [50.6, -108.4],
+    [53.2, -91.2],
+    [51.9, -105.5],
   ]) {
     const y = ground(x, z);
     m.box([x, y, z], [1.1, 4.2, 0.5], WHITE, 0.5);

@@ -145,6 +145,7 @@ function front(
   seed: number,
   fine: boolean,
   hue: (x: number) => Finish | undefined = () => undefined,
+  tables = true,
 ) {
   const n = Math.max(Math.round((x1 - x0) / 5.2), 1);
   const w = (x1 - x0) / n;
@@ -174,7 +175,7 @@ function front(
   }
   // The far wall lies behind this one.
   const pointed = kind === "walk" ? (seed % 2 ? 1 : 0) : 1;
-  if (kind === "walk") terrace(m, x0, n, w, seed);
+  if (kind === "walk" && tables) terrace(m, x0, n, w, seed);
   if (kind === "walk") {
     for (const { from, to, look } of runs)
       pierced(
@@ -371,6 +372,60 @@ function stairs(m: Model, foot: Point, head: Point, wide: number) {
       );
     m.fine = false;
   });
+}
+
+/** How thick the arm of a deck is where it hangs over the street. */
+const ARM = 1.35;
+/**
+ * An arm of the deck over the street: walls round its foot on the other side,
+ * and a slab between parapets above the lanes.
+ */
+function armOver(m: Model, { foot, span }: NonNullable<Deck["arm"]>) {
+  const [corner, near, far, back] = span;
+  const under = DECK - ARM;
+  m.fine = false;
+  m.plate(
+    { y: DECK, p: outward([corner, ...foot, back]) },
+    paved("#b7a183", 0.4, 0.2, 0.2),
+  );
+  // Seen from below, and the plain wall of the deck behind it.
+  m.sheet(
+    1,
+    1,
+    (u, v): Vec => {
+      const [x, z] = u ? (v ? near : far) : v ? corner : back;
+      return [x, under + 0.015, z];
+    },
+    wall,
+  );
+  along(m, corner, back, (l) => panel(m, 0, l, -0.5, DECK, 0, ochre));
+  for (const fine of [false, true]) {
+    m.fine = fine;
+    foot.forEach((a, i) => {
+      const b = foot[(i + 1) % foot.length];
+      along(m, a, b, (l) => {
+        if (i < foot.length - 1) front(m, [0, l], "side", i, fine);
+        else if (!fine) panel(m, 0, l, -0.5, DECK, 0, ochre);
+      });
+    });
+    for (const [a, b] of [
+      [corner, near],
+      [far, back],
+    ])
+      along(m, a, b, (l) => {
+        const mid = l / 2;
+        if (!fine) {
+          m.box([mid, under, -0.15], [l, ARM, 0.3], wall);
+          m.box([mid, DECK, -0.2], [l, 1.25, 0.34], wall);
+          return;
+        }
+        m.box([mid, under - 0.02, 0.1], [l, 0.3, 0.5], trim);
+        m.box([mid, DECK - 0.45, 0.1], [l, 0.35, 0.5], trim);
+        slotted(m, [0, l], DECK, -0.02);
+        m.box([mid, DECK + 1.06, -0.1], [l, 0.22, 0.6], trim);
+      });
+  }
+  m.fine = false;
 }
 
 /** Radius of the round courts, and the places on the rim they lie nearest. */
@@ -774,8 +829,9 @@ export function deck(name: string) {
             a[0] + ((b[0] - a[0]) * x) / l + group.origin[0],
             a[1] + ((b[1] - a[1]) * x) / l + group.origin[1],
           );
+        const room = !plan.tight?.some((p) => project(a, b, p).off < 1);
         for (const s of stretches(l, gapsOf[i]))
-          front(m, s, kinds[i], i, fine, hue);
+          front(m, s, kinds[i], i, fine, hue, room);
         for (const g of gapsOf[i]) {
           const [x0, x1] = [g.at - g.wide / 2, g.at + g.wide / 2];
           if (!g.garage) continue;
@@ -814,6 +870,7 @@ export function deck(name: string) {
   };
   walls(false);
   walls(true);
+  if (plan.arm) armOver(m, plan.arm);
   pools(m, plan);
   for (const p of plan.lawns)
     m.plate({ y: DECK + 0.12, p: outward(p) }, leaf("#6d8f3f"));

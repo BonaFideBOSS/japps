@@ -844,9 +844,9 @@ function botanica(place: Place) {
   place.m.plate({ y: 16.6, p: place.ring(p) }, paint("#b5b1a6"));
   place.rim(p, 17.4, 18.3, 0.2, white);
   place.sign(
-    [290.7, -849.2],
-    [240.1, -785.5],
-    72,
+    [287, -841.7],
+    [240.3, -785.3],
+    63.8,
     14,
     "BOTANICA",
     1.5,
@@ -970,9 +970,11 @@ function habtoor(place: Place) {
     m.fine = false;
   });
   const g = PLANS.habtoorBase;
+  // Shops along the pavement, three floors of offices above them.
+  const SHOPS = 3.4;
   place.solid(
     g,
-    0,
+    SHOPS,
     11.6,
     facade("#51402f", "#23282a", {
       pane: 8,
@@ -983,10 +985,13 @@ function habtoor(place: Place) {
     }),
     paint("#8c8375"),
   );
-  place.solid(
-    g,
-    -2,
-    3.4,
+  const foot = place.ring(facingOut(g));
+  place.m.run(
+    [...foot, foot[0]].map(([x, z]): Vec => [x, 0, z]),
+    [
+      [0, -2],
+      [0, SHOPS],
+    ],
     facade("#5b4733", "#3a3b38", {
       pane: 3.4,
       storey: 3.4,
@@ -994,7 +999,6 @@ function habtoor(place: Place) {
       pier: 0.1,
       depth: 0.4,
     }),
-    lid,
   );
   place.rim(g, 10.6, 12.4, 0.25, paint("#6b543c", 0.2));
   place.sign(

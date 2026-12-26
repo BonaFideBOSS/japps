@@ -27,8 +27,9 @@ import {
   WHITE,
   words,
 } from "./big-west-kit";
-import { facade, louvres, paint, type Vec } from "./coat";
+import { facade, grow, louvres, paint, type Vec } from "./coat";
 import type { Point } from "./kit";
+import { cutOut, lined, type Way } from "./passage";
 import type { Street } from "./street-core";
 
 const BLUE = facade("#1d4796", "#1a3f86", {
@@ -203,13 +204,14 @@ function ikea(m: Street, land: Land) {
   hall(
     m,
     [
-      [-168, -84],
-      [-158, -92],
+      // Its corners to the lane of the lorries keep off that lane.
+      [-164.6, -83],
+      [-158, -91],
       [-142, -92],
       [-142, -78],
       [-161, -72],
-      [-163, -40],
-      [-168, -40],
+      [-161.3, -60],
+      [-164.2, -60],
     ],
     3.4,
     GREY,
@@ -223,6 +225,7 @@ function mall(m: Street) {
   const ring: Point[] = [[-18, -61], [43.2, -59.7], [92, -70], [92, 2.6], [93.7, 75.5], [25.7, 77], [25.8, 100], [-94.9, 100], [-94.9, 85.5], [-123.8, 86.5], [-122.9, 44.3], [-138.7, 44.2], [-138.7, 40], [-18, 40]];
   const top = 13.4;
   hall(m, ring, top, GREY, { roof: PALE_ROOF, trim: WHITE });
+  lined(m, ring, LANES[4], GREY);
   hall(m, rect(30, -44, 90, 72), 16.6, GREY, {
     roof: PALE_ROOF,
     foot: top - 1,
@@ -338,6 +341,25 @@ function decks(
   }
 }
 
+/** Lanes that drive in below the houses, in the metres of the plan. */
+const LANES: Way[] = [
+  // Below the edge of the northern deck, with two ways into it.
+  // biome-ignore format: a list of places
+  { line: [[207.2, -73.1], [209, -40.3], [209.5, -36.3], [210.1, -32.2], [210.4, -28.2], [209.9, -24.2], [208.4, -20.9], [206.5, -17.8], [204.6, -14.7], [203.2, -11.5]], half: 3.55, high: 5.2 },
+  // biome-ignore format: a list of places
+  { line: [[222.9, -14.9], [204.9, -14.8]], half: 3.05, high: 5.2 },
+  // biome-ignore format: a list of places
+  { line: [[220, -28.7], [216.6, -26.1], [213.1, -24.8], [208.4, -23.9]], half: 3.05, high: 5.2 },
+  // Behind the gate of the mall, and into its yard.
+  // biome-ignore format: a list of places
+  { line: [[-129.8, 44.3], [-129.6, 50.6], [-128.7, 73.2], [-128.5, 80.6], [-129.5, 85.1], [-131, 88.3]], half: 3.05, high: 5.2 },
+  // biome-ignore format: a list of places
+  { line: [[106.6, -52.8], [96.8, -54], [88.4, -54.8], [83, -54.6], [79, -53.5], [77.2, -50.7], [76.5, -47.7], [75.9, -38.1]], half: 3.55, high: 5 },
+  // Into the southern deck, where the ground lies higher.
+  // biome-ignore format: a list of places
+  { line: [[46.5, 218.7], [22.2, 218.1]], half: 2.8, high: 8.4 },
+];
+
 function carDecks(m: Street) {
   const top = 13.8;
   // biome-ignore format: corners of the mapped outline
@@ -366,6 +388,13 @@ function carDecks(m: Street) {
     ],
     top - 0.6,
   );
+  // The floor above the lanes and spaces on the ground, on columns behind the lane
+  // that takes the place of its wall.
+  m.plate({ y: 5.4, p: grow(north, -0.4) }, SLAB);
+  // biome-ignore format: a list of places
+  for (const [x, z] of [[202.3, -78], [202.5, -69.5], [203, -61], [203.5, -52.5], [203.9, -44], [204.1, -35.5]])
+    m.box([x, DEEP, z], [0.8, 5.4 - DEEP, 0.8], GREY);
+  lined(m, south, LANES[5], GREY);
   const y = top - 1.28;
   deckBays(m, [112, -70, 204, -4], y + 0.02);
   deckBays(m, [-88, 172, 22, 232], y - 0.58);
@@ -518,28 +547,46 @@ const FESTIVAL_RISE: Rise = { from: [-17150, 18250], rows: [
 [-2.5,-2.1,-1.6,-1,-0.3,0.4,1.1,1.9,2.8,3.6,4.4,5.2],
 ] };
 
+const BEARING = 38;
+const plaza = place(
+  "Festival Plaza",
+  [-16862, 18577],
+  BEARING,
+  FESTIVAL_RISE,
+  420,
+  (m, land) => {
+    ikea(m, land);
+    mall(m);
+    gate(m, land, [43, -60.6], [-10, -62], true);
+    gate(m, land, [-138.7, 46], [-124.6, 86.5], false);
+    carDecks(m);
+    pylon(m, land, -176, -74);
+    // Lamps on the medians and pavements of the streets round the mall.
+    for (const [x, z] of [
+      [-60, -102.3],
+      [0, -86],
+      [60, -83],
+      [-176, 0],
+      [-150.5, 60],
+    ] as Point[])
+      mast(m, [x, land.y(x, z), z], 10, 0, 1);
+  },
+);
+
 export const festival: Place[] = [
-  place(
-    "Festival Plaza",
-    [-16862, 18577],
-    38,
-    FESTIVAL_RISE,
-    420,
-    (m, land) => {
-      ikea(m, land);
-      mall(m);
-      gate(m, land, [43, -60.6], [-10, -62], true);
-      gate(m, land, [-138.7, 46], [-124.6, 86.5], false);
-      carDecks(m);
-      pylon(m, land, -176, -74);
-      for (const [x, z] of [
-        [-60, -110],
-        [0, -86],
-        [60, -90],
-        [-176, 0],
-        [-160, 60],
-      ] as Point[])
-        mast(m, [x, land.y(x, z), z], 10, 0, 1);
+  {
+    ...plaza,
+    build: () => {
+      const turn = ((90 - BEARING) * Math.PI) / 180;
+      const [c, s] = [Math.cos(turn), Math.sin(turn)];
+      return cutOut(
+        plaza.build(),
+        LANES.map((way) => ({
+          ...way,
+          line: way.line.map(([x, z]): Point => [x * c + z * s, z * c - x * s]),
+        })),
+        { whole: true },
+      );
     },
-  ),
+  },
 ];

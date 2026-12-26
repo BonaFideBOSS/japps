@@ -7,24 +7,19 @@ import { blockA, blockB } from "./marsa-central";
 import { centralShops } from "./marsa-central-shops";
 import { diamond } from "./marsa-diamond";
 import { diamondShops } from "./marsa-diamond-shops";
-import { dreamGarden, dreamShops } from "./marsa-dream";
+import { dreamShops } from "./marsa-dream";
 import { dreamTower } from "./marsa-dream-tower";
 import { junctionGround } from "./marsa-ground";
 import { horizonFoot } from "./marsa-horizon";
 import { horizonDeck, horizonTower } from "./marsa-horizon-tower";
+import { marsaKiosks } from "./marsa-kiosks";
 import { marsaPart } from "./marsa-kit";
 import { marinaLiving } from "./marsa-living";
 import { millenniumTower } from "./marsa-millennium";
 import { millenniumFoot } from "./marsa-millennium-foot";
-import {
-  betweenBlocks,
-  louvreWall,
-  oudKiosk,
-  outlet,
-  smokeShop,
-  teaKiosk,
-} from "./marsa-outlet";
+import { betweenBlocks, outlet, teaKiosk } from "./marsa-outlet";
 import { carPark, trackSigns } from "./marsa-park";
+import { dreamGarden } from "./marsa-relief";
 import { marinaResidence } from "./marsa-residence";
 import { alongTheTram, junctionThings, sideRoadSigns } from "./marsa-street";
 import { walkGround, walkThings } from "./marsa-walk";
@@ -41,7 +36,7 @@ const stand = (
 ) => m.at(x, 0, z, turn, () => build(m));
 
 /** Towards Al Marsa Street. */
-const MARSA = 0.84;
+const _MARSA = 0.84;
 
 /** Middle of the ground of the junction. */
 const GROUND: Point = [-430, 915];
@@ -126,10 +121,7 @@ export const marsa = [
     (m, near) => {
       blockA(m, near);
       centralShops(m, near);
-      louvreWall(m, near);
-      // Alone, things as small as these would rank last when memory runs short.
-      stand(m, near([-399, 901.3]), MARSA, oudKiosk);
-      stand(m, near([-401.9, 904.4]), MARSA, smokeShop);
+      marsaKiosks(m, near);
     },
     [110, 600],
   ),

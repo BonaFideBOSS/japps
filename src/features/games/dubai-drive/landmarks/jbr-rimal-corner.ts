@@ -188,7 +188,13 @@ export function steps(s: Site) {
           side,
         );
       });
-    flight(m, [24.5, 25.6], [-2, -14.6], [0, DECK], metal("#5b6064"));
+    // The belt below the steps, which move: see living/escalators.ts.
+    m.sheet(
+      1,
+      1,
+      (u, v): Vec => [24.5 + 1.1 * u, DECK * (1 - v) - 0.14, -14.6 + 12.6 * v],
+      metal("#3c4044"),
+    );
     // Wall of the block behind, with the dark picture on it.
     m.at(16.4, 0, 0, Math.PI / 2, () => {
       pierce(m, [0, 17], [-0.4, DECK + 1.2], [], pale);

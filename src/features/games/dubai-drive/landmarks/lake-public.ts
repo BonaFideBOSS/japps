@@ -122,12 +122,15 @@ export function pavilion(m: Street) {
       ],
       shop("#5c7072", "#ffd49a", 2.6, STOREY, 57 + k, 0.5),
     );
+    // The edge towards the drive ends at its lane.
+    const [first] = s.at(0, 0, 0);
+    const ends = Math.abs(first - B[0]) < 1 ? [0.3, 0.9] : [0.9, 0.3];
     slab(
       m,
       s,
       [
-        -0.9,
-        s.l + 0.9,
+        -ends[0],
+        s.l + ends[1],
         y + STOREY - 0.28,
         y + STOREY + 0.14,
         -back[Math.min(k + 1, 2)] - 0.5,
@@ -203,7 +206,8 @@ export function pavilion(m: Street) {
     const u = w0 + ((w1 - w0) * (i + 0.5)) / n;
     awning(m, drive.at(u, G + 3.5, 0), drive.turn, {
       wide: (w1 - w0) / n + 0.02,
-      out: 1.8,
+      // The lane passes close to the wall.
+      out: 0.7,
       color: "#d8552c",
     });
   }
@@ -392,8 +396,9 @@ export function footbridge(m: Street) {
       m.fine = false;
     }
   }
-  // Two square columns with four struts each, the first beside the ramp.
-  for (const u of [10.7, 36]) {
+  // Two square columns with four struts each, the first beside the ramp, the second
+  // on the pavement behind the roundabout.
+  for (const u of [10.7, 43.5]) {
     const [x, z] = w.at(u);
     const t = w.along(u);
     const foot = groundAt(x, z) - 0.4;
@@ -430,14 +435,14 @@ export function footbridge(m: Street) {
 }
 
 const KERB = flags("#c9c6bc", "#a7a49b", 1.4, 0.5, 0.35);
-const GREEN = clipped("#4f8033");
 const LIME = clipped("#7fa03a");
-/** Brick ramp between low walls up to the drive of the hotel, hedges beside it. */
+/** Brick ramp between low walls up to the drive of the hotel, a hedge beside it. */
 export function ramp(m: Street) {
+  // Beside the lane that passes the pavilion, clear of its kerb.
   const w = new Way([
-    [449.3, 263.3],
-    [461.9, 271.5],
-    [474.9, 279.9],
+    [448.4, 264.7],
+    [461.3, 272.4],
+    [474.7, 280.3],
     [486.4, 287.3],
   ]);
   const up = (u: number) => LIFT + 0.6 * Math.min(u / w.l, 1) ** 1.2;
@@ -484,11 +489,11 @@ export function ramp(m: Street) {
     level(a, b, 0.45, KERB);
     side(a, -0.6, 0.45, KERB, true);
     side(b, -0.6, 0.45, KERB, false);
-    // Hedges in two heights and two greens.
-    const [c, d] = s < 0 ? [-3.6, -1.8] : [1.8, 3.4];
-    level(c, d, 0.95, s < 0 ? GREEN : LIME);
-    side(c, -1.2, 0.95, s < 0 ? GREEN : LIME, true);
-    side(d, -1.2, 0.95, s < 0 ? GREEN : LIME, false);
   }
+  // Hedge on the side away from the lane.
+  const [c, d] = [1.8, 3.4];
+  level(c, d, 0.95, LIME);
+  side(c, -1.2, 0.95, LIME, true);
+  side(d, -1.2, 0.95, LIME, false);
 }
 const BRICK = flags("#8f5f55", "#64504b", 0.3, 0.1, 0.4);

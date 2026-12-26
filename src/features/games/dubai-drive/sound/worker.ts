@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 // Makes sounds and finds the places they come from, away from the page and from
 // the workers that build the city.
-import { fetchPacked } from "../format";
+import { fetchPacked, stamped } from "../format";
 import { shoreOf, type TileSounds, tileSounds } from "./places";
 import { make, type Sound, type Take } from "./synth";
 
@@ -19,7 +19,7 @@ export type Answer =
   | { id: number; result: null };
 
 async function shore(url: string) {
-  const response = await fetch(url);
+  const response = await fetch(stamped(url));
   if (!response.ok) throw new Error(url);
   const image = await createImageBitmap(await response.blob(), {
     colorSpaceConversion: "none",

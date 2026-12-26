@@ -559,38 +559,43 @@ function expoMall(m: Street) {
   machines(m, [44, -254, 130, -230], 21.4, 61, 0.5);
 }
 
-/** Slopes of sand and dry grass between the halls and the road. */
+/**
+ * Slopes of sand and dry grass between the lane along the halls and Exhibition
+ * Boulevard: x and both feet, first the one at the lane, at either end.
+ */
+const BANKS: [Vec, Vec][] = [
+  [
+    [304, 61, 76],
+    [428, 61, 76],
+  ],
+  [
+    [438, 61, 76],
+    [485, 61, 76],
+  ],
+  [
+    [496, 59, 77.5],
+    [552, 71, 89.5],
+  ],
+  [
+    [572, 76, 94],
+    [597, 76, 99.5],
+  ],
+];
 function slopes(m: Street, land: Land) {
-  const bank = (x0: number, x1: number) => {
-    const y = (x: number, z: number) => land.y(x, z);
-    quad(
-      m,
-      [
-        [x0, y(x0, 82) - 0.1, 80],
-        [x1, y(x1, 82) - 0.1, 80],
-        [x1, y(x1, 56) + 1.3, 56],
-        [x0, y(x0, 56) + 1.3, 56],
-      ],
-      DUNE,
-    );
-    quad(
-      m,
-      [
-        [x0, y(x0, 56) + 1.3, 56],
-        [x1, y(x1, 56) + 1.3, 56],
-        [x1, y(x1, 50) - 0.1, 53],
-        [x0, y(x0, 50) - 0.1, 53],
-      ],
-      DUNE,
-    );
+  const foot = (x: number, z: number): Vec => [x, land.y(x, z) - 0.1, z];
+  const crest = ([x, back, front]: Vec): Vec => {
+    const z = back + (front - back) * 0.25;
+    return [x, land.y(x, z) + 1.3, z];
   };
-  for (const [a, b] of [
-    [300, 372],
-    [384, 470],
-    [482, 560],
-    [572, 640],
-  ] as Point[])
-    bank(a, b);
+  for (const [a, b] of BANKS) {
+    const [p, q] = [crest(a), crest(b)];
+    const [near, far] = [foot(a[0], a[2]), foot(b[0], b[2])];
+    const [from, to] = [foot(a[0], a[1]), foot(b[0], b[1])];
+    quad(m, [near, far, q, p], DUNE);
+    quad(m, [to, from, p, q], DUNE);
+    quad(m, [from, near, p, p], DUNE);
+    quad(m, [far, to, q, q], DUNE);
+  }
 }
 
 // biome-ignore format: a table of heights

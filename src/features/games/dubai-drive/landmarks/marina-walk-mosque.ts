@@ -246,7 +246,9 @@ export function goldenMosque() {
       [-31, F - 0.4],
       [26, F - 0.4],
       [24.5, -19.5],
-      [-22.8, -19],
+      // The corner is cut off along the road that passes behind.
+      [-16.2, -19.1],
+      [-22.9, -15],
       [-23, -1],
       [-31.5, 1],
     ];
